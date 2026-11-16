@@ -1,0 +1,41 @@
+.root {
+  position: relative;
+  flex-shrink: 0;
+  width: 22px;
+  height: 14px;
+  border-radius: var(--radius-rounded);
+  background-color: var(--switch-bg);
+  transition:
+    background-color 0.15s ease-out,
+    opacity 0.15s ease-out;
+
+  &:focus-visible {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  &[data-checked] {
+    background-color: var(--accent);
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+  }
+}
+
+.thumb {
+  position: absolute;
+  inset: 2px 10px 2px 2px;
+  border-radius: 5px;
+  background-color: var(--switch-thumb);
+  transition:
+    left 0.1s ease-out,
+    right 0.1s ease-out 0.05s;
+
+  &[data-checked] {
+    inset: 2px 2px 2px 10px;
+    transition:
+      right 0.1s ease-out,
+      left 0.1s ease-out 0.05s;
+  }
+}

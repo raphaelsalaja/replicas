@@ -1,0 +1,9 @@
+{
+  "name": "replicas",
+  "private": true,
+  "packageManager": "pnpm@12.14.0",
+  "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "build": "pnpm --filter playground build"
+  }
+}

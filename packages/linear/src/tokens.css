@@ -1,0 +1,152 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: lch(97.94% 0.5 282);
+  --bg-secondary: lch(92.44% 0.5 282);
+  --bg-tertiary: lch(90.94% 0.5 282);
+  --bg-quaternary: lch(94.44% 0.5 282);
+  --bg-sidebar: lch(94.44% 0.5 282);
+
+  --border-primary: lch(95.24% 0 282);
+  --border-secondary: lch(88.49% 0 282);
+  --border-tertiary: lch(84.44% 0 282);
+
+  --text-primary: lch(9.794% 0 282);
+  --text-secondary: lch(19.588% 1.25 282);
+  --text-tertiary: lch(39.176% 1.25 282);
+  --text-quaternary: lch(64.64% 1.25 282);
+
+  --surface-bg: lch(100% 0 282);
+  --surface-border: lch(91.9% 0 282);
+  --surface-divider: lch(91.9% 0 282);
+  --surface-text: lch(20% 1 282);
+  --surface-text-strong: lch(10% 0 282);
+  --surface-text-muted: lch(40% 1 282);
+  --surface-highlight: lch(95% 0 282);
+
+  --dialog-bg: lch(100% 0 282);
+  --dialog-text: lch(20% 1 282);
+  --overlay: lch(0% 0 0 / 0.25);
+
+  --accent: lch(53% 52.26 286.91);
+  --accent-hover: lch(47% 50.26 286.91);
+  --accent-text: lch(100% 5 286.91);
+
+  --chip-bg: lch(100% 0 282);
+  --chip-bg-hover: lch(95.886% 0 282);
+  --chip-text: lch(40% 1 282);
+  --chip-ring: lch(0% 0 0 / 0.088);
+  --chip-ring-hover: lch(0% 0 0 / 0.147);
+
+  --ghost-text: lch(18.888% 1.25 282);
+  --ghost-text-hover: lch(9.444% 0 282);
+  --ghost-bg-hover: lch(0% 0 0 / 0.06);
+
+  --switch-bg: lch(82.484% 0.054 281.837);
+  --switch-thumb: lch(100% 5 286.91);
+
+  --shadow-low: lch(0% 0 0 / 0.02) 0 3px 6px -2px, lch(0% 0 0 / 0.04) 0 1px 1px 0;
+  --shadow-menu:
+    lch(0% 0 0 / 0.02) 0 6px 18px 0, lch(0% 0 0 / 0.04) 0 3px 9px 0,
+    lch(0% 0 0 / 0.04) 0 1px 1px 0;
+  --shadow-dialog:
+    lch(0% 0 0 / 0.08) 0 9px 48px 0, lch(0% 0 0 / 0.1) 0 6px 24px 0,
+    lch(0% 0 0 / 0.04) 0 1px 1px 0;
+
+  --focus-ring: #5e69d1;
+
+  --font-regular:
+    "Inter Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  --font-monospace:
+    "Berkeley Mono", "SFMono Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+
+  --font-size-micro: 0.6875rem;
+  --font-size-mini: 0.75rem;
+  --font-size-small: 0.8125rem;
+  --font-size-regular: 0.9375rem;
+  --font-size-large: 1.125rem;
+  --font-size-title3: 1.25rem;
+  --font-size-title2: 1.5rem;
+  --font-size-title1: 2.25rem;
+
+  --font-weight-light: 300;
+  --font-weight-normal: 450;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --radius-control: 8px;
+  --radius-menu: 12px;
+  --radius-dialog: 21px;
+  --radius-kbd: 4px;
+  --radius-rounded: 9999px;
+
+  --speed-quick: 0.1s;
+  --speed-highlight-fade-out: 0.15s;
+  --speed-regular: 0.25s;
+  --speed-slow: 0.35s;
+
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-primary: lch(5.52% 0.4 272);
+  --bg-secondary: lch(7.32% 0.85 272);
+  --bg-tertiary: lch(8.22% 1.3 272);
+  --bg-quaternary: lch(9.345% 0.85 272);
+  --bg-sidebar: lch(2.595% 0.4 272);
+
+  --border-primary: lch(9.84% 1.48 272);
+  --border-secondary: lch(14.16% 1.48 272);
+  --border-tertiary: lch(16.32% 1.48 272);
+
+  --text-primary: lch(100% 0 272);
+  --text-secondary: lch(90.451% 1.2 272);
+  --text-tertiary: lch(61.803% 1.2 272);
+  --text-quaternary: lch(36.975% 1.2 272);
+
+  --surface-bg: lch(12.72% 0.85 272);
+  --surface-border: lch(25.68% 1.93 272);
+  --surface-divider: lch(20.28% 1.93 272);
+  --surface-text: lch(91.178% 1.425 272);
+  --surface-text-strong: lch(100% 0 272);
+  --surface-text-muted: lch(64.714% 1.425 272);
+  --surface-highlight: lch(20.82% 1.3 272);
+
+  --dialog-bg: lch(9.232% 0.85 272);
+  --dialog-text: lch(90.826% 1.425 272);
+  --overlay: lch(0% 0 0 / 0.4);
+
+  --accent: lch(47.918% 59.303 288.421);
+  --accent-hover: lch(52.418% 61.103 288.421);
+  --accent-text: lch(100% 5 288.421);
+
+  --chip-bg: lch(17.574% 1.589 272);
+  --chip-bg-hover: lch(22.202% 1.975 272);
+  --chip-text: lch(64.805% 1.65 272);
+  --chip-ring: lch(100% 0 0 / 0.149);
+  --chip-ring-hover: lch(100% 0 0 / 0.248);
+
+  --ghost-text: lch(90.155% 1.2 272);
+  --ghost-text-hover: lch(100% 0 272);
+  --ghost-bg-hover: lch(10.149% 0.689 272);
+
+  --switch-bg: lch(48.296% 1.13 271.996);
+  --switch-thumb: lch(100% 5 288.421);
+
+  --shadow-low: lch(0% 0 0 / 0.3) 0 0.5px 1px 1px;
+  --shadow-menu:
+    lch(0% 0 0 / 0.125) 0 3px 8px 0, lch(0% 0 0 / 0.125) 0 2px 5px 0,
+    lch(0% 0 0 / 0.125) 0 1px 1px 0;
+  --shadow-dialog:
+    lch(0% 0 0 / 0.1) 0 4px 40px 0, lch(0% 0 0 / 0.125) 0 3px 20px 0,
+    lch(0% 0 0 / 0.125) 0 3px 12px 0, lch(0% 0 0 / 0.125) 0 2px 8px 0,
+    lch(0% 0 0 / 0.125) 0 1px 1px 0;
+}

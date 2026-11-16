@@ -1,0 +1,30 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--overlay);
+}
+
+.popup {
+  box-sizing: border-box;
+  position: fixed;
+  top: 140px;
+  left: 50%;
+  translate: -50% 0;
+  width: calc(100vw - 24px);
+  max-width: 750px;
+  padding: 0.5px;
+  border-radius: var(--radius-dialog);
+  background-color: var(--dialog-bg);
+  box-shadow: var(--shadow-dialog);
+  color: var(--dialog-text);
+  outline: none;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.1px;
+  line-height: 1.6;
+  color: var(--surface-text-strong);
+}

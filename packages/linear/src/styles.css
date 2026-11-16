@@ -1,0 +1,12 @@
+@import "@fontsource-variable/inter";
+@import "./tokens.css";
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-regular);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-normal);
+  -webkit-font-smoothing: antialiased;
+}
