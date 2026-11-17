@@ -1,0 +1,118 @@
+[data-style="mintlify"] {
+  .ui-pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+  }
+
+  .ui-pagination-button {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--mint-gray-500);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 16px;
+    letter-spacing: -0.2px;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-current="page"]) {
+        background-color: rgb(10 13 12 / 0.03);
+        color: var(--mint-gray-900);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    &[aria-current="page"] {
+      background-color: var(--mint-gray-50);
+      color: var(--mint-gray-900);
+    }
+
+    &[data-direction] {
+      color: var(--mint-gray-400);
+
+      @media (hover: hover) {
+        &:hover:not(:disabled) {
+          color: var(--mint-gray-500);
+        }
+      }
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-pagination-gap {
+    min-width: 20px;
+    color: var(--mint-gray-400);
+    font-size: var(--font-size-mini);
+    text-align: center;
+  }
+
+  &[data-theme="dark"] {
+    & .ui-pagination-button {
+      color: var(--mint-gray-400);
+
+      @media (hover: hover) {
+        &:hover:not(:disabled, [aria-current="page"]) {
+          background-color: rgb(255 255 255 / 0.06);
+          color: var(--mint-gray-50);
+        }
+      }
+
+      &[aria-current="page"] {
+        background-color: rgb(255 255 255 / 0.1);
+        color: var(--mint-gray-50);
+      }
+
+      &[data-direction] {
+        color: var(--mint-gray-600);
+
+        @media (hover: hover) {
+          &:hover:not(:disabled) {
+            color: var(--mint-gray-500);
+          }
+        }
+      }
+    }
+
+    & .ui-pagination-gap {
+      color: var(--mint-gray-600);
+    }
+  }
+}

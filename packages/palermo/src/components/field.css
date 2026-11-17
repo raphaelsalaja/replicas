@@ -1,0 +1,53 @@
+[data-style="palermo"] {
+  .ui-field {
+    --field-error: var(--color-text-red);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ui-field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+    user-select: none;
+
+    &[data-disabled] {
+      color: var(--text-quaternary);
+    }
+  }
+
+  .ui-field-item .ui-field-label {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-field-description {
+    margin: 0;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-mini);
+  }
+
+  .ui-field-error {
+    color: var(--field-error);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-field-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    & .ui-field-description {
+      padding-left: 21px;
+    }
+  }
+}

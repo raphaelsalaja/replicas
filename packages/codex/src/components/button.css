@@ -1,0 +1,176 @@
+[data-style="codex"] {
+  .ui-button {
+    --button-height: var(--control-lg);
+    --button-gutter: 14px;
+    --button-fg: var(--text-primary);
+    --button-bg: transparent;
+    --button-bg-hover: var(--ghost-bg-hover);
+    --button-bg-active: var(--alpha-10);
+    --button-border: transparent;
+    --button-border-hover: var(--button-border);
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: var(--button-height);
+    margin: 0;
+    padding: 0 var(--button-gutter);
+    border: 1px solid var(--button-border);
+    border-radius: var(--radius-rounded);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: 20px;
+    letter-spacing: -0.08px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--speed-quick) ease,
+      border-color var(--speed-quick) ease,
+      color var(--speed-quick) ease,
+      opacity var(--speed-quick) ease,
+      scale var(--speed-quick) ease;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-loading]) {
+        border-color: var(--button-border-hover);
+        background-color: var(--button-bg-hover);
+      }
+    }
+
+    &:active:not([data-disabled], [data-loading]) {
+      background-color: var(--button-bg-active);
+      scale: 0.98;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    &[data-disabled]:not([data-loading]) {
+      --button-fg: var(--text-disabled);
+      --button-bg: var(--button-disabled-bg);
+      --button-border: transparent;
+
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-button[data-size="small"] {
+    --button-height: var(--control-sm);
+    --button-gutter: 12px;
+
+    gap: 4px;
+    font-weight: var(--font-weight-medium);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-button[data-size="medium"] {
+    --button-height: var(--control-lg);
+    --button-gutter: 14px;
+  }
+
+  .ui-button[data-size="large"] {
+    --button-height: var(--control-2xl);
+    --button-gutter: 16px;
+  }
+
+  .ui-button[data-icon-only] {
+    width: var(--button-height);
+    padding: 0;
+  }
+
+  .ui-button[data-variant="primary"] {
+    --button-fg: var(--accent-text);
+    --button-bg: var(--accent);
+    --button-bg-hover: var(--accent-hover);
+    --button-bg-active: var(--accent-hover);
+  }
+
+  .ui-button:is(:not([data-variant]), [data-variant="secondary"]) {
+    --button-bg: var(--button-secondary-bg);
+    --button-bg-hover: var(--button-secondary-bg-hover);
+    --button-bg-active: var(--bg-tertiary);
+    --button-border: var(--button-ring);
+    --button-border-hover: var(--button-ring-hover);
+  }
+
+  .ui-button[data-variant="soft"] {
+    --button-bg: var(--button-soft-bg);
+    --button-bg-hover: var(--button-soft-bg-hover);
+    --button-bg-active: var(--button-soft-bg-hover);
+  }
+
+  .ui-button[data-variant="ghost"] {
+    --button-bg-hover: var(--ghost-bg-hover);
+    --button-bg-active: var(--alpha-10);
+
+    &[data-disabled]:not([data-loading]) {
+      --button-bg: transparent;
+    }
+  }
+
+  .ui-button[data-variant="danger"] {
+    --button-fg: #ffffff;
+    --button-bg: var(--danger);
+    --button-bg-hover: var(--danger-hover);
+    --button-bg-active: var(--danger-hover);
+
+    &:focus-visible {
+      outline-color: var(--red-200);
+    }
+  }
+
+  .ui-button[data-loading] {
+    color: transparent;
+    cursor: wait;
+
+    & > :not(.ui-button-spinner) {
+      opacity: 0;
+    }
+  }
+
+  .ui-button-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid var(--button-fg);
+    border-radius: var(--radius-rounded);
+    mask-image: conic-gradient(transparent 15%, #000);
+    animation: codex-spinner-spin 0.8s linear infinite;
+  }
+
+  .ui-button[data-size="large"] .ui-button-spinner {
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button-spinner {
+      animation-duration: 2s;
+    }
+  }
+}

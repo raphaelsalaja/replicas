@@ -1,0 +1,56 @@
+[data-style="palermo"] {
+  .ui-text {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-text:is([data-variant="title-regular"], [data-variant="title-small"], [data-variant="title-mini"], [data-variant="heading"]) {
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-title);
+  }
+
+  .ui-text[data-variant="title-regular"] {
+    font-size: var(--font-size-title1);
+    line-height: var(--line-height-title1);
+  }
+
+  .ui-text:is([data-variant="title-small"], [data-variant="heading"]) {
+    font-size: var(--font-size-title2);
+    line-height: var(--line-height-title2);
+  }
+
+  .ui-text[data-variant="title-mini"] {
+    font-size: var(--font-size-title3);
+    line-height: var(--line-height-large);
+  }
+
+  .ui-text:is([data-variant="body-regular"], [data-variant="paragraph-regular"]) {
+    font-size: var(--font-size-regular);
+    line-height: var(--line-height-regular);
+  }
+
+  .ui-text[data-variant="body-mini"] {
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+  }
+
+  .ui-text[data-variant="body-micro"] {
+    font-size: var(--font-size-micro);
+    line-height: var(--line-height-micro);
+  }
+
+  .ui-text[data-tone="secondary"] {
+    color: var(--text-secondary);
+  }
+
+  .ui-text[data-tone="tertiary"] {
+    color: var(--text-tertiary);
+  }
+
+  .ui-text[data-tone="quaternary"] {
+    color: var(--text-quaternary);
+  }
+}

@@ -1,0 +1,91 @@
+[data-style="cursor"] {
+  .ui-textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 28px;
+    margin: 0;
+    padding: 4px 8px;
+    border: 1px solid var(--cursor-stroke-secondary);
+    border-radius: var(--radius-control);
+    background-color: var(--cursor-bg-input);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
+    letter-spacing: 0;
+    resize: none;
+    field-sizing: content;
+    outline: none;
+    transition:
+      border-color var(--speed-highlight-fade-out) ease,
+      background-color var(--speed-highlight-fade-out) ease,
+      color var(--speed-highlight-fade-out) ease;
+
+    &::placeholder {
+      color: color-mix(in srgb, var(--text-secondary) 50%, transparent);
+    }
+
+    &:focus {
+      border-color: var(--cursor-stroke-primary);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--cursor-red);
+    }
+
+    &:disabled {
+      border-color: var(--cursor-stroke-tertiary);
+      background-color: var(--cursor-bg-quinary);
+      color: var(--text-quaternary);
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-textarea[data-variant="elevated"] {
+    background-color: var(--cursor-elevated);
+  }
+
+  .ui-textarea[data-variant="ghost"] {
+    border-color: transparent;
+    background-color: transparent;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background-color: var(--cursor-bg-quaternary);
+      }
+    }
+
+    &:focus {
+      border-color: var(--cursor-stroke-primary);
+    }
+  }
+
+  .ui-textarea[data-variant="unfilled"] {
+    min-height: 18px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  .ui-textarea[data-size="md"] {
+    min-height: 24px;
+    padding: 2px 5px;
+    border-radius: 6px;
+  }
+
+  .ui-textarea[data-size="lg"] {
+    min-height: 28px;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+
+  .ui-textarea[data-size="xl"] {
+    min-height: 32px;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+}

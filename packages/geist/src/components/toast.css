@@ -1,0 +1,194 @@
+[data-style="geist"] {
+  .ui-toast-viewport {
+    position: fixed;
+    z-index: 1;
+    right: 24px;
+    bottom: 34px;
+    width: 420px;
+    max-width: calc(100vw - 48px);
+  }
+
+  .ui-toast {
+    --gap: 20px;
+    --peek: 18.75px;
+    --scale: calc(max(0, 1 - (var(--toast-index) * 0.05)));
+    --shrink: calc(1 - var(--scale));
+    --height: var(--toast-frontmost-height, var(--toast-height));
+    --offset-y: calc(
+      var(--toast-offset-y) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-movement-y)
+    );
+    box-sizing: border-box;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: calc(1000 - var(--toast-index));
+    width: 100%;
+    height: var(--height);
+    border-radius: var(--radius-menu);
+    background-color: var(--ds-background-100);
+    box-shadow: var(--ds-shadow-toast);
+    color: var(--ds-gray-1000);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 21px;
+    -webkit-font-smoothing: antialiased;
+    cursor: default;
+    user-select: none;
+    transform-origin: bottom center;
+    transform: translateX(var(--toast-swipe-movement-x))
+      translateY(
+        calc(var(--toast-swipe-movement-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
+      )
+      scale(var(--scale));
+    transition:
+      transform 0.35s var(--ds-ease-toast),
+      opacity 0.35s var(--ds-ease-toast),
+      height 0.35s var(--ds-ease-toast);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: calc(var(--gap) + 1px);
+    }
+
+    &[data-expanded] {
+      height: var(--toast-height);
+      transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--offset-y));
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      transform: translateY(calc(100% + 24px));
+    }
+
+    &[data-limited] {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+
+      &[data-swipe-direction="down"] {
+        transform: translateY(calc(var(--toast-swipe-movement-y) + 100% + 24px));
+      }
+
+      &[data-swipe-direction="right"] {
+        transform: translateX(calc(var(--toast-swipe-movement-x) + 100% + 24px)) translateY(var(--offset-y));
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow:
+        var(--ds-shadow-toast),
+        var(--ds-focus-ring);
+    }
+  }
+
+  .ui-toast-content {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 16px 16px;
+    overflow: hidden;
+    transition: opacity 0.35s var(--ds-ease-toast);
+
+    &[data-behind] {
+      opacity: 0;
+    }
+
+    &[data-expanded] {
+      opacity: 1;
+    }
+  }
+
+  .ui-toast-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-toast-title {
+    margin: 0;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 21px;
+    color: var(--ds-gray-1000);
+  }
+
+  .ui-toast-description {
+    margin: 0;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 21px;
+    color: var(--ds-gray-900);
+  }
+
+  .ui-toast-action {
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 12px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: var(--ds-gray-1000);
+    color: var(--ds-background-100);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.15s var(--ds-ease-in-out),
+      box-shadow 0.15s var(--ds-ease-in-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ds-primary-hover);
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--ds-focus-ring);
+    }
+  }
+
+  .ui-toast-close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--ds-gray-1000);
+    cursor: pointer;
+    transition:
+      background-color 0.15s var(--ds-ease-in-out),
+      box-shadow 0.15s var(--ds-ease-in-out);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ds-gray-alpha-200);
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--ds-focus-ring);
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "button": {
+    "variant": ["solid", "outline", "bordered", "ghost", "ghost-neutral", "link", "danger", "ghost-danger"],
+    "size": ["xs", "sm", "md"],
+    "features": ["iconOnly", "loading"]
+  },
+  "toggle-group": {
+    "size": ["md", "lg"]
+  },
+  "avatar": {
+    "size": ["xs", "sm", "md", "lg"],
+    "shape": ["circle", "rounded"]
+  },
+  "badge": {
+    "variant": ["primary", "secondary", "danger", "success", "warning"]
+  },
+  "tag": {
+    "features": ["remove"]
+  },
+  "label": {
+    "features": ["optional"]
+  },
+  "link": {
+    "variant": ["primary", "danger", "neutral"]
+  },
+  "text": {
+    "variant": ["h1", "h2", "h3", "subtitle", "body", "caption"],
+    "tone": ["body", "secondary", "danger", "success", "warning"]
+  },
+  "banner": {
+    "variant": ["warning", "danger", "info"]
+  },
+  "card": {
+    "variant": ["raised", "flush"]
+  },
+  "skeleton": {
+    "variant": ["line", "input"]
+  },
+  "spinner": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  }
+}

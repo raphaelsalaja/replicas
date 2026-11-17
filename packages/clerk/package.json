@@ -1,0 +1,8 @@
+{
+  "name": "@replicas/clerk",
+  "private": true,
+  "exports": {
+    "./styles.css": "./src/styles.css",
+    "./manifest.json": "./manifest.json"
+  }
+}

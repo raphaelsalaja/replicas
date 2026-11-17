@@ -1,0 +1,52 @@
+[data-style="mintlify"] {
+  .ui-checkbox {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background-color: var(--mint-surface-2);
+    box-shadow: var(--mint-shadow-weak);
+    color: var(--mint-on-brand);
+    cursor: pointer;
+    transition:
+      background-color 0.15s var(--ease-out-quad),
+      box-shadow 0.15s var(--ease-out-quad),
+      opacity 0.15s var(--ease-out-quad);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
+        background-color: var(--button-secondary-bg-hover);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--mint-shadow-weak-focus);
+    }
+
+    &[data-checked],
+    &[data-indeterminate] {
+      background-color: var(--mint-brand-base);
+      box-shadow: var(--mint-shadow-layer-1), var(--mint-shadow-inset);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  .ui-checkbox-indicator {
+    display: flex;
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}

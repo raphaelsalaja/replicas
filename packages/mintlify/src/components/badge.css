@@ -1,0 +1,171 @@
+[data-style="mintlify"] {
+  .ui-badge {
+    --badge-bg: #f5f5f4;
+    --badge-text: #57534e;
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 24px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    letter-spacing: -0.1px;
+    white-space: nowrap;
+    vertical-align: middle;
+
+    & svg {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-badge[data-size="xs"] {
+    gap: 2px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    letter-spacing: -0.2px;
+  }
+
+  .ui-badge[data-size="sm"] {
+    gap: 3px;
+    height: 20px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    letter-spacing: -0.2px;
+  }
+
+  .ui-badge:is([data-size="md"], [data-size="medium"]) {
+    gap: 4px;
+    height: 24px;
+    padding: 2px 8px;
+    border-radius: 8px;
+  }
+
+  .ui-badge[data-size="lg"] {
+    gap: 4px;
+    height: 28px;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .ui-badge:is([data-variant="gray"], [data-variant="default"]) {
+    --badge-bg: #f5f5f4;
+    --badge-text: #57534e;
+  }
+
+  .ui-badge:is([data-variant="blue"], [data-variant="info"]) {
+    --badge-bg: rgb(37 99 235 / 0.2);
+    --badge-text: #1d4ed8;
+  }
+
+  .ui-badge:is([data-variant="green"], [data-variant="success"]) {
+    --badge-bg: rgb(22 163 74 / 0.2);
+    --badge-text: #15803d;
+  }
+
+  .ui-badge:is([data-variant="yellow"], [data-variant="warning"]) {
+    --badge-bg: rgb(202 138 4 / 0.1);
+    --badge-text: #a16207;
+  }
+
+  .ui-badge[data-variant="orange"] {
+    --badge-bg: rgb(234 88 12 / 0.2);
+    --badge-text: #c2410c;
+  }
+
+  .ui-badge:is([data-variant="red"], [data-variant="error"]) {
+    --badge-bg: rgb(220 38 38 / 0.2);
+    --badge-text: #b91c1c;
+  }
+
+  .ui-badge[data-variant="purple"] {
+    --badge-bg: rgb(147 51 234 / 0.2);
+    --badge-text: #7e22ce;
+  }
+
+  .ui-badge[data-variant="white"] {
+    --badge-bg: rgb(255 255 255 / 0.95);
+    --badge-text: rgb(11 12 14 / 0.6);
+  }
+
+  .ui-badge[data-variant="surface"] {
+    --badge-bg: rgb(255 255 255 / 0.95);
+    --badge-text: #78787a;
+  }
+
+  .ui-badge:is([data-variant="white-destructive"], [data-variant="surface-destructive"]) {
+    --badge-bg: rgb(255 255 255 / 0.95);
+    --badge-text: #e6483d;
+  }
+
+  .ui-badge:is([data-variant="white"], [data-variant="surface"], [data-variant="white-destructive"], [data-variant="surface-destructive"]) {
+    box-shadow: inset 0 0 0 1px rgb(11 12 14 / 0.08);
+  }
+
+  &[data-theme="dark"] {
+    & .ui-badge:is(:not([data-variant]), [data-variant="gray"], [data-variant="default"]) {
+      --badge-bg: #44403c;
+      --badge-text: #a8a29e;
+    }
+
+    & .ui-badge:is([data-variant="blue"], [data-variant="info"]) {
+      --badge-text: #93c5fd;
+    }
+
+    & .ui-badge:is([data-variant="green"], [data-variant="success"]) {
+      --badge-text: #86efac;
+    }
+
+    & .ui-badge:is([data-variant="yellow"], [data-variant="warning"]) {
+      --badge-bg: rgb(202 138 4 / 0.3);
+      --badge-text: #fde047;
+    }
+
+    & .ui-badge[data-variant="orange"] {
+      --badge-text: #fdba74;
+    }
+
+    & .ui-badge:is([data-variant="red"], [data-variant="error"]) {
+      --badge-text: #fca5a5;
+    }
+
+    & .ui-badge[data-variant="purple"] {
+      --badge-text: #d8b4fe;
+    }
+
+    & .ui-badge[data-variant="surface"] {
+      --badge-bg: #262727;
+      --badge-text: #d7d7d7;
+    }
+
+    & .ui-badge[data-variant="surface-destructive"] {
+      --badge-bg: #262727;
+    }
+
+    & .ui-badge:is([data-variant="surface"], [data-variant="surface-destructive"]) {
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+    }
+  }
+
+  .ui-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: var(--radius-rounded);
+    background-color: currentColor;
+  }
+}

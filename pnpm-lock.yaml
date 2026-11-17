@@ -171,48 +171,33 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@replicas/aave':
+        specifier: workspace:*
+        version: link:../../packages/aave
+      '@replicas/clerk':
+        specifier: workspace:*
+        version: link:../../packages/clerk
       '@replicas/codex':
         specifier: workspace:*
         version: link:../../packages/codex
       '@replicas/cursor':
         specifier: workspace:*
         version: link:../../packages/cursor
-      '@replicas/dia':
-        specifier: workspace:*
-        version: link:../../packages/dia
-      '@replicas/figma':
-        specifier: workspace:*
-        version: link:../../packages/figma
       '@replicas/geist':
         specifier: workspace:*
         version: link:../../packages/geist
-      '@replicas/github':
-        specifier: workspace:*
-        version: link:../../packages/github
       '@replicas/interfere':
         specifier: workspace:*
         version: link:../../packages/interfere
       '@replicas/linear':
         specifier: workspace:*
         version: link:../../packages/linear
-      '@replicas/notion':
+      '@replicas/mintlify':
         specifier: workspace:*
-        version: link:../../packages/notion
+        version: link:../../packages/mintlify
       '@replicas/palermo':
         specifier: workspace:*
         version: link:../../packages/palermo
-      '@replicas/raycast':
-        specifier: workspace:*
-        version: link:../../packages/raycast
-      '@replicas/resend':
-        specifier: workspace:*
-        version: link:../../packages/resend
-      '@replicas/stripe':
-        specifier: workspace:*
-        version: link:../../packages/stripe
-      '@replicas/supabase':
-        specifier: workspace:*
-        version: link:../../packages/supabase
       '@replicas/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -225,6 +210,9 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+      sugar-high:
+        specifier: ^2.7.0
+        version: 2.7.0
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -239,17 +227,26 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  packages/aave:
+    dependencies:
+      '@fontsource-variable/inter':
+        specifier: ^5.3.0
+        version: 5.3.0
+
+  packages/clerk: {}
+
   packages/codex: {}
 
   packages/cursor: {}
 
-  packages/dia: {}
-
-  packages/figma: {}
-
-  packages/geist: {}
-
-  packages/github: {}
+  packages/geist:
+    dependencies:
+      '@fontsource-variable/geist':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@fontsource-variable/geist-mono':
+        specifier: ^5.3.0
+        version: 5.3.0
 
   packages/interfere: {}
 
@@ -259,17 +256,17 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
 
-  packages/notion: {}
+  packages/mintlify:
+    dependencies:
+      '@fontsource-variable/inter':
+        specifier: ^5.3.0
+        version: 5.3.0
 
-  packages/palermo: {}
-
-  packages/raycast: {}
-
-  packages/resend: {}
-
-  packages/stripe: {}
-
-  packages/supabase: {}
+  packages/palermo:
+    dependencies:
+      '@fontsource-variable/geist-mono':
+        specifier: ^5.3.0
+        version: 5.3.0
 
   packages/ui:
     dependencies:
@@ -342,6 +339,12 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/geist-mono@5.3.0':
+    resolution: {integrity: sha512-vBbuwDEo9AkrqADMXOrlAR3DFcJi4/JxeuU43FoiQERnNwsfXNnvxvReZG02cQKmyk4DZkZdBZX3oTDvy2zBAw==}
+
+  '@fontsource-variable/geist@5.3.0':
+    resolution: {integrity: sha512-j0m+vLQuG5XAYoHtGCVu0spvlGreR3EzpECUVzkFmI1mTVnAO38l/NEPDCFgZ177JxzYJCLSmTQibIiYPilGrA==}
 
   '@fontsource-variable/inter@5.3.0':
     resolution: {integrity: sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA==}
@@ -794,6 +797,9 @@ packages:
       babel-plugin-macros:
         optional: true
 
+  sugar-high@2.7.0:
+    resolution: {integrity: sha512-N9Ed+lQ3lvmWVKf+TBXgp5p2Lfwqx8VIInD8K1BvWvkyLuEZ7mjPB2KFa5vuAs71T4P16hAcI4343Y3pD0zddw==}
+
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
@@ -858,6 +864,10 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource-variable/geist-mono@5.3.0': {}
+
+  '@fontsource-variable/geist@5.3.0': {}
 
   '@fontsource-variable/inter@5.3.0': {}
 
@@ -1170,6 +1180,8 @@ snapshots:
     dependencies:
       client-only: 0.0.1
       react: 19.3.1
+
+  sugar-high@2.7.0: {}
 
   tslib@2.9.1: {}
 

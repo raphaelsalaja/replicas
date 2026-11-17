@@ -1,0 +1,217 @@
+[data-style="interfere"] {
+  .ui-command-palette-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: var(--black-a5);
+    transition: opacity var(--speed-regular) var(--ease-in-out-quad);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  &[data-theme="dark"] .ui-command-palette-backdrop {
+    background-color: var(--black-a8);
+  }
+
+  .ui-command-palette-viewport {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 20vh 16px 16px;
+    pointer-events: none;
+  }
+
+  .ui-command-palette {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    width: 100%;
+    max-width: 720px;
+    overflow: hidden;
+    border-radius: var(--radius-3xl);
+    background-color: var(--color-component-on-sunken);
+    box-shadow: var(--s-extra-large);
+    color: var(--color-primary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    outline: none;
+    pointer-events: auto;
+    transition-property: opacity, scale;
+    transition-duration: var(--speed-regular);
+    transition-timing-function: var(--ease-in-out-quad);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  .ui-command-palette-input-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 4px 4px 14px;
+  }
+
+  .ui-command-palette-search {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--color-secondary-foreground);
+  }
+
+  .ui-command-palette-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    margin: 0;
+    padding: 0 10px 0 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: var(--color-primary-foreground);
+    font: inherit;
+    font-feature-settings: inherit;
+    font-weight: var(--font-weight-semimedium);
+    outline: none;
+
+    &::placeholder {
+      color: var(--color-tertiary-foreground);
+      opacity: 1;
+    }
+  }
+
+  .ui-command-palette-list {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 456px;
+    padding-bottom: 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 8px;
+    outline: none;
+
+    &:empty {
+      padding: 0;
+    }
+  }
+
+  .ui-command-palette-group {
+    display: flex;
+    flex-direction: column;
+    padding: 0 8px;
+  }
+
+  .ui-command-palette-item + .ui-command-palette-item {
+    margin-top: 2px;
+  }
+
+  .ui-command-palette-group-label {
+    padding: 8px;
+    color: var(--color-tertiary-foreground);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+  }
+
+  .ui-command-palette-item {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 8px 10px 8px 8px;
+    border-radius: var(--radius-lg);
+    color: var(--color-primary-foreground);
+    font-weight: var(--font-weight-semimedium);
+    cursor: default;
+    user-select: none;
+    outline: none;
+
+    &[data-highlighted] {
+      background-color: var(--color-transparent-hover);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  }
+
+  .ui-command-palette-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--color-tertiary-foreground);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .ui-command-palette-item[data-highlighted] & {
+      color: var(--color-primary-foreground);
+    }
+  }
+
+  .ui-command-palette-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-command-palette-shortcut {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+    margin-inline-start: auto;
+    color: var(--color-secondary-foreground);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+  }
+
+  .ui-command-palette-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    color: var(--color-secondary-foreground);
+    font-weight: var(--font-weight-semimedium);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .ui-command-palette-footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    box-sizing: content-box;
+    gap: 16px;
+    min-height: 28px;
+    padding: 6px 8px 6px 16px;
+    border-top: 0.5px solid var(--color-border-default);
+    color: var(--color-tertiary-foreground);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+}

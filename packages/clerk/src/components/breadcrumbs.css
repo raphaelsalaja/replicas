@@ -1,0 +1,56 @@
+[data-style="clerk"] {
+  .ui-breadcrumbs {
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-breadcrumbs-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-breadcrumbs-item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .ui-breadcrumbs-link {
+    border-radius: var(--clerk-radius-sm);
+    color: var(--clerk-muted-foreground);
+    text-decoration: none;
+    outline: 0;
+    transition: color var(--clerk-duration-controls);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--clerk-foreground);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--clerk-ring);
+    }
+  }
+
+  .ui-breadcrumbs-page {
+    color: var(--clerk-foreground);
+  }
+
+  .ui-breadcrumbs-separator {
+    display: inline-flex;
+    color: var(--clerk-neutral-400);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

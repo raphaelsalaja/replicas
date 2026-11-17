@@ -1,0 +1,95 @@
+[data-style="mintlify"] {
+  .ui-button-group {
+    display: inline-flex;
+    isolation: isolate;
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+    }
+
+    & > .ui-button:is([data-variant="secondary"], :not([data-variant])) {
+      height: 34px;
+      padding: 6px 12px;
+      border: 1px solid var(--mint-gray-200);
+      background-color: var(--bg-primary);
+      box-shadow: none;
+      color: var(--mint-gray-700);
+      letter-spacing: normal;
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: color-mix(in srgb, var(--mint-gray-600) 5%, var(--bg-primary));
+          color: var(--mint-gray-700);
+        }
+      }
+
+      &[data-icon-only] {
+        width: 34px;
+        padding: 0;
+      }
+    }
+
+    & > .ui-button:focus-visible {
+      z-index: 1;
+      box-shadow: none;
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .ui-button-group[data-orientation="horizontal"] > .ui-button {
+    &:first-child {
+      border-radius: 12px 0 0 12px;
+    }
+
+    &:last-child {
+      border-radius: 0 12px 12px 0;
+    }
+
+    &:only-child {
+      border-radius: 12px;
+    }
+
+    &:not(:first-child, :last-child) {
+      border-radius: 0;
+    }
+
+    &:not(:last-child) {
+      border-right-width: 0;
+    }
+  }
+
+  .ui-button-group[data-orientation="vertical"] > .ui-button {
+    &:first-child {
+      border-radius: 12px 12px 0 0;
+    }
+
+    &:last-child {
+      border-radius: 0 0 12px 12px;
+    }
+
+    &:only-child {
+      border-radius: 12px;
+    }
+
+    &:not(:first-child, :last-child) {
+      border-radius: 0;
+    }
+
+    &:not(:last-child) {
+      border-bottom-width: 0;
+    }
+  }
+
+  &[data-theme="dark"] .ui-button-group > .ui-button:is([data-variant="secondary"], :not([data-variant])) {
+    border-color: rgb(255 255 255 / 0.07);
+    color: var(--mint-gray-300);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: rgb(223 225 224 / 0.05);
+        color: var(--mint-gray-200);
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+[data-style="palermo"] {
+  .ui-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: var(--radius-4);
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-fill-tertiary);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    outline: none;
+    transition: text-decoration-color 0.15s;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .ui-link[data-variant="subtle"] {
+    color: var(--text-secondary);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text-primary);
+      }
+    }
+  }
+
+  .ui-link-external {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+  }
+}

@@ -1,0 +1,65 @@
+[data-style="clerk"] {
+  .ui-otp-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-otp-field-input {
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 2px 0;
+    border: 0;
+    border-radius: var(--clerk-radius-md);
+    background-color: transparent;
+    box-shadow: var(--clerk-shadow-input);
+    color: var(--clerk-input-foreground);
+    caret-color: var(--clerk-input-foreground);
+    font-family: inherit;
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-large);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+    transition-property: background-color, box-shadow, opacity;
+    transition-timing-function: ease;
+    transition-duration: var(--clerk-duration-slow);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        box-shadow: var(--clerk-shadow-input-hover);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--clerk-shadow-input-focus);
+    }
+
+    &[data-invalid] {
+      box-shadow: var(--clerk-shadow-input-invalid);
+    }
+
+    &[data-invalid]:focus-visible {
+      box-shadow: var(--clerk-shadow-input-invalid-focus);
+    }
+
+    @media (max-width: 640px) {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  .ui-otp-field-separator {
+    width: 8px;
+    height: 1px;
+    border-radius: 999px;
+    background-color: var(--clerk-neutral-400);
+  }
+}

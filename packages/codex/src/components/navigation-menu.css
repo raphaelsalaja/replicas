@@ -1,0 +1,196 @@
+[data-style="codex"] {
+  .ui-navigation-menu {
+    min-width: max-content;
+  }
+
+  .ui-navigation-menu-list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-navigation-menu-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--control-lg);
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--ghost-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    letter-spacing: -0.08px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition: background-color var(--speed-quick) ease;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ghost-bg-hover);
+        color: var(--ghost-text-hover);
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--ghost-bg-hover);
+      color: var(--ghost-text-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    &[data-disabled] {
+      color: var(--text-disabled);
+    }
+  }
+
+  .ui-navigation-menu-positioner {
+    box-sizing: border-box;
+    width: var(--positioner-width);
+    height: var(--positioner-height);
+    max-width: var(--available-width);
+    outline: none;
+    transition:
+      top var(--speed-slow) var(--ease-enter),
+      left var(--speed-slow) var(--ease-enter);
+
+    &::before {
+      content: "";
+      position: absolute;
+    }
+
+    &[data-side="bottom"]::before {
+      top: calc(var(--side-offset) * -1);
+      right: 0;
+      left: 0;
+      height: var(--side-offset);
+    }
+
+    &[data-side="top"]::before {
+      right: 0;
+      bottom: calc(var(--side-offset) * -1);
+      left: 0;
+      height: var(--side-offset);
+    }
+
+    &[data-side="left"]::before {
+      top: 0;
+      right: calc(var(--side-offset) * -1);
+      bottom: 0;
+      width: var(--side-offset);
+    }
+
+    &[data-side="right"]::before {
+      top: 0;
+      bottom: 0;
+      left: calc(var(--side-offset) * -1);
+      width: var(--side-offset);
+    }
+  }
+
+  .ui-navigation-menu-popup {
+    box-sizing: border-box;
+    position: relative;
+    width: var(--popup-width);
+    height: var(--popup-height);
+    border-radius: var(--radius-menu);
+    background-color: var(--surface-bg);
+    box-shadow: var(--shadow-menu);
+    color: var(--surface-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--speed-slow) var(--ease-enter),
+      scale var(--speed-slow) var(--ease-enter),
+      width var(--speed-slow) var(--ease-enter),
+      height var(--speed-slow) var(--ease-enter);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.95;
+    }
+
+    &[data-ending-style] {
+      transition-duration: 0.2s;
+      transition-timing-function: var(--ease-exit);
+    }
+  }
+
+  .ui-navigation-menu-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .ui-navigation-menu-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    min-width: 240px;
+    max-width: 340px;
+    padding: 6px 0;
+  }
+
+  .ui-navigation-menu-link {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 36px;
+    margin: 0 6px;
+    padding: 8px 10px;
+    border-radius: var(--radius-control);
+    color: var(--surface-text);
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--surface-highlight);
+        color: var(--surface-text-strong);
+      }
+    }
+
+    &:focus-visible {
+      background-color: var(--surface-highlight);
+      color: var(--surface-text-strong);
+    }
+
+    &[data-active] {
+      color: var(--surface-text-strong);
+    }
+  }
+
+  .ui-navigation-menu-title {
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+  }
+
+  .ui-navigation-menu-description {
+    margin-top: 2px;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+}

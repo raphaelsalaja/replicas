@@ -1,0 +1,49 @@
+[data-style="aave"] {
+  .ui-empty {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 48px 32px 40px;
+    color: var(--fg-3);
+    font-family: var(--font-regular);
+    text-align: center;
+  }
+
+  .ui-empty-icon {
+    display: flex;
+    color: var(--fg-4);
+
+    & svg {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  .ui-empty-title {
+    margin: 0;
+    color: var(--fg-1);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+  }
+
+  .ui-empty-description {
+    margin: -1em 0 0;
+    color: var(--fg-3);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.35;
+  }
+
+  .ui-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+}

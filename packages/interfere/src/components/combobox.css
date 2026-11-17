@@ -1,0 +1,221 @@
+[data-style="interfere"] {
+  .ui-combobox-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 128px;
+    height: 32px;
+    margin: 0;
+    padding: 6px 8px 6px 10px;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-component-on-container-strong);
+    box-shadow:
+      0 0 0 0.5px transparent inset,
+      var(--s-default);
+    color: var(--color-primary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    outline: none;
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 75ms;
+    transition-timing-function: var(--ease-out);
+
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      background-color: var(--color-tertiary-foreground);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.5 6.25 8 9.75l3.5-3.5' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      transition: transform var(--speed-regular) var(--ease-default);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-component-on-container-strong-hover);
+      }
+    }
+
+    &:focus-visible,
+    &[data-popup-open] {
+      background-color: var(--color-component-on-container-subtle-hover);
+      box-shadow:
+        0 0 0 0.5px var(--color-brand-border-focus) inset,
+        0 0 0 1px var(--color-brand-border-focus),
+        var(--s-default);
+    }
+
+    &[data-popup-open]::after {
+      transform: rotate(180deg);
+    }
+
+    &[data-disabled] {
+      background-color: var(--color-disabled);
+      box-shadow: 0 0 0 0.5px transparent inset;
+      color: var(--color-disabled-foreground);
+      cursor: not-allowed;
+
+      &::after {
+        background-color: var(--color-disabled-foreground);
+      }
+    }
+  }
+
+  .ui-combobox-positioner {
+    z-index: 100;
+    outline: none;
+  }
+
+  .ui-combobox-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: max(224px, var(--anchor-width));
+    max-width: var(--available-width);
+    max-height: min(24rem, var(--available-height));
+    overflow: hidden;
+    border-radius: var(--radius-menu);
+    background-color: var(--surface-bg);
+    box-shadow: var(--shadow-menu);
+    color: var(--surface-text);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, transform, translate, scale;
+    transition-duration: var(--speed-regular);
+    transition-timing-function: var(--ease-default);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  .ui-combobox-input {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    width: 100%;
+    height: 32px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-bottom: 0.5px solid var(--color-border-default);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--color-primary-foreground);
+    font-family: inherit;
+    font-feature-settings: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semimedium);
+    outline: none;
+
+    &::placeholder {
+      color: var(--color-secondary-foreground);
+    }
+  }
+
+  .ui-combobox-list {
+    box-sizing: border-box;
+    max-height: 288px;
+    padding: 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 4px;
+    outline: none;
+
+    &:empty {
+      padding: 0;
+    }
+  }
+
+  .ui-combobox-item {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: var(--radius-md);
+    color: var(--color-primary-foreground);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semimedium);
+    line-height: 20px;
+    cursor: default;
+    user-select: none;
+    outline: none;
+
+    &[data-highlighted] {
+      background-color: var(--color-transparent-hover);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  }
+
+  .ui-combobox-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-combobox-indicator {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--color-secondary-foreground);
+
+    & svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .ui-combobox-shortcut {
+    margin-inline-start: 8px;
+    padding-top: 1px;
+    color: var(--color-secondary-foreground);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+  }
+
+  .ui-combobox-empty:not(:empty) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    color: var(--color-secondary-foreground);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semimedium);
+  }
+
+  .ui-combobox-separator {
+    height: 0.5px;
+    margin: 4px -4px;
+    background-color: var(--color-border-default);
+  }
+}

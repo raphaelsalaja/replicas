@@ -1,0 +1,43 @@
+[data-style="codex"] {
+  .ui-tooltip-popup {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 280px;
+    padding: 4px 8px;
+    border-radius: var(--radius-md);
+    background-color: var(--tooltip-bg);
+    color: var(--tooltip-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--speed-quick) ease,
+      scale var(--speed-quick) ease;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.96;
+    }
+
+    &[data-instant] {
+      transition: none;
+    }
+  }
+
+  .ui-tooltip-label {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-tooltip-popup > kbd {
+    margin-right: -4px;
+    background-color: transparent;
+    color: inherit;
+    opacity: 0.6;
+  }
+}

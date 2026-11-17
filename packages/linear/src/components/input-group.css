@@ -1,0 +1,90 @@
+[data-style="linear"] {
+  .ui-input-group {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    border: 0.5px solid var(--input-border);
+    border-radius: var(--radius-control);
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    transition: border 0.15s;
+
+    @media (hover: hover) {
+      &:hover:not(:focus-within) {
+        border-color: var(--input-border-hover);
+        transition-duration: 0s;
+      }
+    }
+
+    &:focus-within {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    &:has(.ui-input-group-input[data-disabled]) {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-input-group[data-size="small"] {
+    height: 26px;
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-input-group[data-size="medium"] {
+    height: 28px;
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-input-group[data-size="large"] {
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  .ui-input-group-addon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    padding: 0 0 0 10px;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+
+    &:last-child {
+      padding: 0 10px 0 0;
+    }
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-input-group-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+    outline: none;
+
+    &::placeholder {
+      color: var(--text-faint);
+    }
+
+    .ui-input-group-addon + & {
+      padding-left: 8px;
+    }
+  }
+}

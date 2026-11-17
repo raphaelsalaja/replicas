@@ -1,0 +1,49 @@
+[data-style="clerk"] {
+  .ui-alert-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--overlay);
+    animation: clerk-dialog-backdrop 150ms ease;
+  }
+
+  .ui-alert-dialog-popup {
+    box-sizing: border-box;
+    position: fixed;
+    top: 4rem;
+    left: 50%;
+    translate: -50% 0;
+    width: calc(100vw - 2.5rem);
+    max-width: 25rem;
+    overflow: hidden;
+    border-radius: var(--clerk-radius-xl);
+    background-color: var(--clerk-background);
+    box-shadow: var(--clerk-shadow-popover);
+    color: var(--clerk-foreground);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    animation: clerk-dialog-popup 180ms ease-out;
+
+    @media (max-width: 640px) {
+      top: 2.5rem;
+    }
+  }
+
+  .ui-alert-dialog-title {
+    margin: 0;
+    color: var(--clerk-foreground);
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-large);
+  }
+
+  .ui-alert-dialog-description {
+    margin: 0;
+    color: var(--clerk-muted-foreground);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-small);
+  }
+}

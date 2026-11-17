@@ -1,0 +1,48 @@
+[data-style="mintlify"] {
+  .ui-tooltip-popup {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 6px;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: var(--mint-primary-dark);
+    color: #ffffff;
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+    -webkit-font-smoothing: antialiased;
+    transform-origin: var(--transform-origin);
+    transition: opacity var(--speed-highlight-fade-out) var(--ease-out-quad);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+
+    &[data-instant] {
+      transition: none;
+    }
+  }
+
+  .ui-tooltip-label {
+    white-space: nowrap;
+  }
+
+  .ui-tooltip-popup > kbd {
+    box-sizing: border-box;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    border-radius: 3px;
+    background-color: rgb(255 255 255 / 0.16);
+    color: rgb(255 255 255 / 0.8);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    text-align: center;
+  }
+}

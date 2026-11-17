@@ -1,0 +1,116 @@
+[data-style="palermo"] {
+  .ui-tag {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-bg-quaternary);
+    color: var(--text-primary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-mini);
+    white-space: nowrap;
+
+    &[data-removable] {
+      padding-inline-end: 4px;
+    }
+  }
+
+  .ui-tag[data-size="small"] {
+    padding: 4px 10px;
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+
+    &[data-removable] {
+      padding-inline-end: 6px;
+    }
+  }
+
+  .ui-tag[data-variant="outline"] {
+    border: 1px solid var(--color-fill-quaternary);
+    background-color: transparent;
+  }
+
+  .ui-tag[data-variant="green"] {
+    background-color: var(--color-bg-green);
+    color: var(--color-text-green);
+  }
+
+  .ui-tag[data-variant="red"] {
+    background-color: var(--color-bg-red);
+    color: var(--color-text-red);
+  }
+
+  .ui-tag[data-variant="orange"] {
+    background-color: var(--color-bg-orange);
+    color: var(--color-text-orange);
+  }
+
+  .ui-tag[data-variant="blue"] {
+    background-color: var(--color-bg-blue);
+    color: var(--color-text-blue);
+  }
+
+  .ui-tag[data-variant="purple"] {
+    background-color: var(--color-bg-purple);
+    color: var(--color-text-purple);
+  }
+
+  .ui-tag[data-variant="gray"] {
+    color: var(--text-secondary);
+  }
+
+  .ui-tag-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: var(--radius-rounded);
+    background-color: var(--tag-color);
+  }
+
+  .ui-tag-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-tag-remove {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: inherit;
+    opacity: 0.6;
+    cursor: pointer;
+    outline: none;
+    transition:
+      opacity 0.15s,
+      background-color 0.15s;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-control-hover-opacity);
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      opacity: 1;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

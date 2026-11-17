@@ -1,0 +1,29 @@
+[data-style="geist"] {
+  .ui-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 4px;
+    color: var(--ds-gray-900);
+    font-size: inherit;
+    text-decoration: none;
+    transition: color 0.1s var(--ds-ease-in-out);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ds-gray-1000);
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--ds-focus-ring);
+    }
+  }
+
+  .ui-link-external {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}

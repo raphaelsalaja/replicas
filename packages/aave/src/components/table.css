@@ -1,0 +1,105 @@
+[data-style="aave"] {
+  .ui-table-container {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px 10px;
+    overflow-x: auto;
+    border-radius: var(--card-radius);
+    background: var(--elevated-0);
+    box-shadow:
+      0 2px 4px 0 var(--shadow-color-low),
+      0 0 0 1px var(--border-1);
+  }
+
+  .ui-table {
+    --table-row-padding: 0.9rem;
+    --table-row-height: 72px;
+
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  .ui-table[data-variant="slim"] {
+    --table-row-padding: 8px;
+    --table-row-height: 48px;
+  }
+
+  .ui-table[data-variant="tall"] {
+    --table-row-padding: 18px;
+  }
+
+  .ui-table-caption {
+    padding: 0 10px 16px;
+    color: var(--fg-3);
+    font-size: var(--font-size-small);
+    line-height: 1.35;
+    text-align: left;
+    caption-side: top;
+  }
+
+  .ui-table-head {
+    height: auto;
+    padding: 0 10px 16px;
+    border-bottom: 1px solid var(--table-item-hover-2);
+    color: var(--fg-3);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.1s;
+
+    &[aria-sort] {
+      cursor: pointer;
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--fg-1);
+        }
+      }
+    }
+  }
+
+  .ui-table-row {
+    transition: background-color 30ms;
+  }
+
+  .ui-table-cell {
+    box-sizing: border-box;
+    height: var(--table-row-height);
+    padding: var(--table-row-padding) 10px;
+    border-bottom: 1px solid var(--border-0);
+    color: var(--fg-1);
+    font-weight: var(--font-weight-medium);
+    vertical-align: middle;
+    transition: background-color 30ms;
+
+    &:first-child {
+      border-radius: 8px 0 0 8px;
+    }
+
+    &:last-child {
+      border-radius: 0 8px 8px 0;
+    }
+  }
+
+  .ui-table-body .ui-table-row {
+    @media (hover: hover) {
+      &:hover .ui-table-cell {
+        border-bottom-color: transparent;
+        background-color: var(--table-item-hover-2);
+      }
+    }
+  }
+
+  .ui-table-body .ui-table-row:last-child .ui-table-cell {
+    border-bottom: 0;
+  }
+}

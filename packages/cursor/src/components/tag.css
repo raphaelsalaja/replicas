@@ -1,0 +1,140 @@
+[data-style="cursor"] {
+  .ui-tag {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid var(--cursor-stroke-secondary);
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
+    letter-spacing: -0.08px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+  }
+
+  .ui-tag[data-size="sm"] {
+    height: 20px;
+    gap: 4px;
+    padding: 0 8px;
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    letter-spacing: 0;
+  }
+
+  .ui-tag:is([data-size="md"], [data-size="medium"]) {
+    height: 24px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+
+  .ui-tag[data-size="lg"] {
+    height: 28px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  .ui-tag[data-size="xl"] {
+    height: 32px;
+    gap: 6px;
+    padding: 0 12px;
+    font-size: var(--font-size-regular);
+    line-height: 22px;
+    letter-spacing: -0.15px;
+  }
+
+  .ui-tag[data-removable] {
+    padding-inline-end: 4px;
+  }
+
+  .ui-tag:is([data-variant="outline"], [data-variant="default"]) {
+    border-color: var(--cursor-stroke-secondary);
+    background-color: transparent;
+  }
+
+  .ui-tag[data-variant="secondary"] {
+    border-color: transparent;
+    background-color: var(--cursor-bg-tertiary);
+  }
+
+  .ui-tag-dot {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--tag-color, currentColor);
+  }
+
+  .ui-tag-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-tag-remove {
+    appearance: none;
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: color-mix(in srgb, currentColor 52%, transparent);
+    font: inherit;
+    cursor: pointer;
+    transition: color var(--speed-quick) ease;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: currentColor;
+      }
+    }
+
+    &:focus-visible {
+      color: currentColor;
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+  }
+
+  .ui-tag[data-size="sm"] .ui-tag-remove {
+    width: 14px;
+    height: 14px;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-tag[data-size="xl"] .ui-tag-remove {
+    width: 20px;
+    height: 20px;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

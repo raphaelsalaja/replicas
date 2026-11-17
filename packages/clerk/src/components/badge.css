@@ -1,0 +1,62 @@
+[data-style="clerk"] {
+  .ui-badge {
+    --badge-fg: var(--clerk-neutral-600);
+    --badge-bg: var(--clerk-neutral-50);
+    --badge-ring: var(--clerk-neutral-100);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 1px;
+    padding: 1px 6px;
+    border: 0;
+    border-radius: var(--clerk-radius-sm);
+    background-color: var(--badge-bg);
+    box-shadow:
+      0 0 0 1px var(--badge-ring),
+      var(--clerk-shadow-badge);
+    color: var(--badge-fg);
+    font-family: inherit;
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-micro);
+    white-space: nowrap;
+  }
+
+  .ui-badge[data-variant="secondary"] {
+    --badge-fg: var(--clerk-primary-foreground);
+    --badge-bg: var(--clerk-primary);
+    --badge-ring: transparent;
+
+    box-shadow: var(--clerk-shadow-badge);
+  }
+
+  .ui-badge:is([data-variant="danger"], [data-variant="error"]) {
+    --badge-fg: var(--clerk-danger);
+    --badge-bg: var(--clerk-danger-50);
+    --badge-ring: var(--clerk-danger-300);
+  }
+
+  .ui-badge[data-variant="success"] {
+    --badge-fg: var(--clerk-success);
+    --badge-bg: var(--clerk-success-50);
+    --badge-ring: var(--clerk-success-300);
+  }
+
+  .ui-badge[data-variant="warning"] {
+    --badge-fg: var(--clerk-warning);
+    --badge-bg: var(--clerk-warning-50);
+    --badge-ring: var(--clerk-warning-300);
+  }
+
+  .ui-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}

@@ -22,6 +22,14 @@
     font-size: var(--font-size-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
+
+    &[data-size="small"] {
+      max-width: 440px;
+    }
+
+    &[data-size="large"] {
+      max-width: 750px;
+    }
   }
 
   .ui-dialog-title {

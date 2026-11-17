@@ -1,0 +1,67 @@
+[data-style="geist"] {
+  .ui-avatar {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    vertical-align: middle;
+    border-radius: var(--radius-rounded);
+    background-color: var(--ds-gray-100);
+    color: var(--ds-gray-900);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    user-select: none;
+
+    transition: background-color 0.2s var(--ds-ease-in-out);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--ds-gray-alpha-400);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+  }
+
+  .ui-avatar[data-size="16"] {
+    width: 16px;
+    height: 16px;
+    font-size: 7px;
+  }
+
+  .ui-avatar:is([data-size="24"], [data-size="small"]) {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+
+  .ui-avatar:is([data-size="32"], [data-size="medium"]) {
+    width: 32px;
+    height: 32px;
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-avatar:is([data-size="48"], [data-size="large"]) {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .ui-avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ui-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-transform: uppercase;
+  }
+}

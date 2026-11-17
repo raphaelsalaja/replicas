@@ -8,15 +8,15 @@
     margin: 0;
     border: none;
     font-family: inherit;
-    color: var(--text-primary);
+    color: var(--input-text);
     outline: none;
     transition:
+      border 0.15s,
       background-color 0.15s,
-      box-shadow 0.15s,
       opacity 0.15s;
 
     &::placeholder {
-      color: var(--text-quaternary);
+      color: var(--text-faint);
     }
 
     &[data-disabled] {
@@ -30,31 +30,52 @@
 
   .ui-input[data-variant="default"] {
     height: 32px;
-    padding: 0 10px;
+    padding: 0 12px;
+    border: 0.5px solid var(--input-border);
     border-radius: var(--radius-control);
-    background-color: var(--chip-bg);
+    background-color: var(--input-bg);
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-normal);
-    box-shadow:
-      0 0 0 0.5px var(--chip-ring),
-      var(--shadow-low);
+    font-weight: 400;
+    font-feature-settings: "calt" 0;
 
     @media (hover: hover) {
       &:hover:not([data-disabled], :focus-visible) {
-        box-shadow:
-          0 0 0 0.5px var(--chip-ring-hover),
-          var(--shadow-low);
+        border-color: var(--input-border-hover);
+        transition-duration: 0s;
       }
     }
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
     }
 
-    &[data-invalid] {
-      box-shadow:
-        0 0 0 0.5px var(--input-ring-invalid),
-        var(--shadow-low);
+    &:is([data-invalid], [aria-invalid="true"]) {
+      border-color: var(--input-ring-invalid);
+    }
+
+    &[data-size="small"] {
+      height: 26px;
+      font-size: var(--font-size-mini);
+    }
+
+    &[data-size="medium"] {
+      height: 28px;
+      font-size: var(--font-size-mini);
+    }
+
+    &[data-size="normal"] {
+      height: 32px;
+    }
+
+    &[data-size="large"] {
+      height: 44px;
+      border-radius: 10px;
+    }
+
+    &[data-size="xlarge"] {
+      height: 48px;
+      border-radius: 10px;
     }
   }
 
@@ -65,14 +86,18 @@
   }
 
   .ui-input[data-variant="title"] {
-    font-size: var(--font-size-large);
+    font-size: var(--font-size-title2);
     font-weight: var(--font-weight-semibold);
-    letter-spacing: -0.1px;
+    line-height: 32px;
+    letter-spacing: -0.16px;
+    color: var(--text-primary);
   }
 
   .ui-input[data-variant="description"] {
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-normal);
-    line-height: 1.5;
+    line-height: 24px;
+    letter-spacing: -0.1px;
+    color: var(--text-secondary);
   }
 }

@@ -1,0 +1,12 @@
+[data-style="palermo"] {
+  .ui-context-menu-trigger {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  .ui-menu-positioner[style*="position: fixed"] > .ui-menu-popup {
+    min-width: 200px;
+    border-radius: var(--radius-control);
+    translate: none;
+  }
+}

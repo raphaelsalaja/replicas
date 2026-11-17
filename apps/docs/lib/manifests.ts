@@ -1,0 +1,38 @@
+import aave from "@replicas/aave/manifest.json";
+import clerk from "@replicas/clerk/manifest.json";
+import codex from "@replicas/codex/manifest.json";
+import cursor from "@replicas/cursor/manifest.json";
+import geist from "@replicas/geist/manifest.json";
+import interfere from "@replicas/interfere/manifest.json";
+import linear from "@replicas/linear/manifest.json";
+import mintlify from "@replicas/mintlify/manifest.json";
+import palermo from "@replicas/palermo/manifest.json";
+import type { StyleId } from "./styles";
+
+export type ComponentManifest = { features?: string[] } & Record<string, string[] | undefined>;
+export type Manifest = Record<string, ComponentManifest>;
+
+export const manifests: Record<StyleId, Manifest> = {
+  linear,
+  geist,
+  palermo,
+  cursor,
+  interfere,
+  clerk,
+  aave,
+  mintlify,
+  codex,
+};
+
+export function axes(style: StyleId, slug: string) {
+  return Object.entries(manifests[style][slug] ?? {}).flatMap(([prop, values]) =>
+    prop === "features" || !values?.length ? [] : [{ prop, values }],
+  );
+}
+
+export const hasFeature = (style: StyleId, slug: string, feature: string) =>
+  manifests[style][slug]?.features?.includes(feature) ?? false;
+
+const plurals: Record<string, string> = { variant: "Variants", size: "Sizes", shape: "Shapes", tone: "Tones" };
+
+export const axisTitle = (prop: string) => plurals[prop] ?? `${prop[0].toUpperCase()}${prop.slice(1)}s`;

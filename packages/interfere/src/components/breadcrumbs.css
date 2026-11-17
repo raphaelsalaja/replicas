@@ -1,0 +1,93 @@
+[data-style="interfere"] {
+  .ui-breadcrumbs {
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+  }
+
+  .ui-breadcrumbs-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    color: var(--color-secondary-foreground);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    overflow-wrap: break-word;
+    list-style: none;
+    user-select: none;
+  }
+
+  .ui-breadcrumbs-item {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ui-breadcrumbs-link,
+  .ui-breadcrumbs-page {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+
+    & svg {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: var(--color-tertiary-foreground);
+    }
+
+    &:has(> svg:first-child:not(:last-child)) {
+      padding-inline-start: 4px;
+    }
+  }
+
+  .ui-breadcrumbs-link {
+    color: var(--color-secondary-foreground);
+    text-decoration: none;
+    cursor: default;
+    transition: color var(--speed-quick) var(--ease-default), background-color var(--speed-quick) var(--ease-default);
+
+    & svg {
+      transition: color var(--speed-quick) var(--ease-default);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-transparent-hover);
+        color: var(--color-primary-foreground);
+
+        & svg {
+          color: var(--color-secondary-foreground);
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 0;
+    }
+  }
+
+  .ui-breadcrumbs-page {
+    color: var(--color-primary-foreground);
+  }
+
+  .ui-breadcrumbs-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 16px;
+    color: var(--color-disabled-foreground);
+
+    & svg {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

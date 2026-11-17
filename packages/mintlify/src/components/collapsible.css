@@ -1,0 +1,77 @@
+[data-style="mintlify"] {
+  .ui-collapsible-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    margin: 0;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 12px;
+    background-color: transparent;
+    color: var(--mint-gray-600);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    user-select: none;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: rgb(80 83 81 / 0.05);
+        color: var(--mint-gray-900);
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &[data-theme="dark"] .ui-collapsible-trigger {
+    color: var(--mint-gray-400);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: rgb(223 225 224 / 0.05);
+        color: var(--mint-gray-200);
+      }
+    }
+  }
+
+  .ui-collapsible-caret {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    color: var(--mint-gray-400);
+    transform: rotate(-90deg);
+    transition: transform 0.2s;
+
+    [data-panel-open] > & {
+      transform: none;
+    }
+  }
+
+  .ui-collapsible-panel {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    transition: height var(--speed-regular) var(--ease-out-quad);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+}

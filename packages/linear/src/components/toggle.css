@@ -66,7 +66,7 @@
     font-size: var(--font-size-mini);
   }
 
-  .ui-toggle[data-size="large"] {
+  .ui-toggle[data-size="normal"] {
     height: 32px;
     min-width: 32px;
     padding: 0 12px;
@@ -78,7 +78,20 @@
     }
   }
 
+  .ui-toggle[data-size="large"] {
+    height: 44px;
+    min-width: 44px;
+    padding: 0 18px;
+    font-size: var(--font-size-small);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
   .ui-toggle[data-icon-only] {
-    padding: 0 2px;
+    aspect-ratio: 1;
+    padding: 0;
   }
 }

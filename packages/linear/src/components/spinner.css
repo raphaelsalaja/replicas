@@ -1,0 +1,40 @@
+@keyframes linear-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+[data-style="linear"] {
+  .ui-spinner {
+    --spinner-size: 16px;
+
+    box-sizing: border-box;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--spinner-size);
+    height: var(--spinner-size);
+    border: 1.5px solid color-mix(in lch, var(--text-tertiary) 25%, transparent);
+    border-top-color: var(--text-tertiary);
+    border-radius: var(--radius-rounded);
+    vertical-align: middle;
+    animation: linear-spinner-spin 0.7s linear infinite;
+  }
+
+  .ui-spinner[data-size="small"] {
+    --spinner-size: 12px;
+  }
+
+  .ui-spinner[data-size="medium"] {
+    --spinner-size: 16px;
+  }
+
+  .ui-spinner[data-size="large"] {
+    --spinner-size: 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-spinner {
+      animation-duration: 2s;
+    }
+  }
+}

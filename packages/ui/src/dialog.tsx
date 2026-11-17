@@ -2,11 +2,15 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Popup({ className, ...props }: Omit<BaseDialog.Popup.Props, "className"> & { className?: string }) {
+function Popup({
+  className,
+  size,
+  ...props
+}: Omit<BaseDialog.Popup.Props, "className"> & { className?: string; size?: string }) {
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className="ui-dialog-backdrop" />
-      <BaseDialog.Popup className={join("ui-dialog-popup", className)} {...props} />
+      <BaseDialog.Popup className={join("ui-dialog-popup", className)} data-size={size} {...props} />
     </BaseDialog.Portal>
   );
 }

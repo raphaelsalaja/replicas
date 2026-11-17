@@ -1,16 +1,12 @@
 import { Input as BaseInput } from "@base-ui/react/input";
+import { join } from "./utils";
 
-export type InputProps = Omit<BaseInput.Props, "className"> & {
+export type InputProps = Omit<BaseInput.Props, "className" | "size"> & {
   className?: string;
-  variant?: "default" | "title" | "description";
+  variant?: string;
+  size?: string;
 };
 
-export function Input({ className, variant = "default", ...props }: InputProps) {
-  return (
-    <BaseInput
-      className={className ? `${"ui-input"} ${className}` : "ui-input"}
-      data-variant={variant}
-      {...props}
-    />
-  );
+export function Input({ className, variant = "default", size, ...props }: InputProps) {
+  return <BaseInput className={join("ui-input", className)} data-variant={variant} data-size={size} {...props} />;
 }

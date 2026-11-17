@@ -1,0 +1,99 @@
+[data-style="codex"] {
+  .ui-menu-positioner {
+    outline: none;
+  }
+
+  .ui-menu-popup {
+    box-sizing: border-box;
+    min-width: 220px;
+    padding: 6px 0;
+    border-radius: var(--radius-menu);
+    background-color: var(--surface-bg);
+    box-shadow: var(--shadow-menu);
+    color: var(--surface-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--speed-slow) var(--ease-enter),
+      scale var(--speed-slow) var(--ease-enter);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.95;
+    }
+
+    &[data-ending-style] {
+      transition-duration: 0.2s;
+      transition-timing-function: var(--ease-exit);
+    }
+  }
+
+  .ui-menu-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    margin: 0 6px;
+    padding: 6px 10px;
+    border-radius: var(--radius-control);
+    color: var(--surface-text);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+
+    &[data-highlighted],
+    &[data-popup-open] {
+      background-color: var(--surface-highlight);
+      color: var(--surface-text-strong);
+    }
+
+    &[data-disabled] {
+      color: var(--text-disabled);
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-menu-label {
+    flex: 1;
+    min-width: 0;
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-menu-shortcut {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 16px;
+    color: var(--surface-text-muted);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-menu-key {
+    min-width: 1ch;
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    text-align: center;
+    color: var(--surface-text-muted);
+  }
+
+  .ui-menu-separator {
+    height: 1px;
+    margin: 4px 16px;
+    background-color: var(--surface-divider);
+  }
+}

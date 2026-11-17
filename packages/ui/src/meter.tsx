@@ -2,8 +2,13 @@ import { Meter as BaseMeter } from "@base-ui/react/meter";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Root({ className, ...props }: Omit<BaseMeter.Root.Props, "className"> & { className?: string }) {
-  return <BaseMeter.Root className={join("ui-meter", className)} {...props} />;
+function Root({
+  className,
+  variant,
+  size,
+  ...props
+}: Omit<BaseMeter.Root.Props, "className"> & { className?: string; variant?: string; size?: string }) {
+  return <BaseMeter.Root className={join("ui-meter", className)} data-variant={variant} data-size={size} {...props} />;
 }
 
 function Label({ className, ...props }: Omit<BaseMeter.Label.Props, "className"> & { className?: string }) {

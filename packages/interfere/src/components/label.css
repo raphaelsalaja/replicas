@@ -1,0 +1,32 @@
+[data-style="interfere"] {
+  .ui-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-secondary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    user-select: none;
+    transition: color 0.1s var(--ease-out);
+  }
+
+  .ui-label:is([data-size="sm"], [data-size="small"]) {
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-label-required {
+    margin-inline-start: -6px;
+    color: var(--color-danger-foreground);
+  }
+
+  .ui-label-optional {
+    color: var(--color-tertiary-foreground);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-semimedium);
+    line-height: 16px;
+  }
+}

@@ -1,0 +1,82 @@
+[data-style="codex"] {
+  .ui-badge {
+    --badge-bg: var(--soft-secondary-bg);
+    --badge-text: var(--soft-secondary-text);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .ui-badge:is([data-size="sm"], [data-size="small"]) {
+    height: 20px;
+    padding: 0 5px;
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-badge:is([data-size="md"], [data-size="medium"]) {
+    height: 22px;
+    padding: 0 6px;
+  }
+
+  .ui-badge:is([data-size="lg"], [data-size="large"]) {
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 6px;
+  }
+
+  .ui-badge:is([data-variant="secondary"], [data-variant="default"]) {
+    --badge-bg: var(--soft-secondary-bg);
+    --badge-text: var(--soft-secondary-text);
+  }
+
+  .ui-badge[data-variant="success"] {
+    --badge-bg: var(--soft-success-bg);
+    --badge-text: var(--soft-success-text);
+  }
+
+  .ui-badge[data-variant="warning"] {
+    --badge-bg: var(--soft-warning-bg);
+    --badge-text: var(--soft-warning-text);
+  }
+
+  .ui-badge[data-variant="caution"] {
+    --badge-bg: var(--soft-caution-bg);
+    --badge-text: var(--soft-caution-text);
+  }
+
+  .ui-badge:is([data-variant="danger"], [data-variant="error"]) {
+    --badge-bg: var(--soft-danger-bg);
+    --badge-text: var(--soft-danger-text);
+  }
+
+  .ui-badge[data-variant="info"] {
+    --badge-bg: var(--soft-info-bg);
+    --badge-text: var(--soft-info-text);
+  }
+
+  .ui-badge[data-variant="discovery"] {
+    --badge-bg: var(--soft-discovery-bg);
+    --badge-text: var(--soft-discovery-text);
+  }
+
+  .ui-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}

@@ -2,6 +2,11 @@
   "name": "@replicas/geist",
   "private": true,
   "exports": {
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./manifest.json": "./manifest.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0"
   }
 }

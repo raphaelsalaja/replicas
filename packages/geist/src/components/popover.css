@@ -1,0 +1,46 @@
+[data-style="geist"] {
+  .ui-popover-positioner {
+    outline: none;
+  }
+
+  .ui-popover-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 240px;
+    max-width: min(320px, var(--available-width));
+    padding: 12px;
+    border-radius: var(--radius-menu);
+    background-color: var(--surface-bg);
+    box-shadow: var(--shadow-menu);
+    color: var(--surface-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transition: opacity 0.15s var(--ds-ease-in-out);
+
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  .ui-popover-title {
+    margin: 0;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.28px;
+    line-height: 20px;
+    color: var(--ds-gray-1000);
+  }
+
+  .ui-popover-description {
+    margin: 0;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    color: var(--ds-gray-900);
+  }
+}

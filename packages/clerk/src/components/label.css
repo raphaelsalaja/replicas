@@ -1,0 +1,26 @@
+[data-style="clerk"] {
+  .ui-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--clerk-foreground);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+    user-select: none;
+  }
+
+  .ui-label-required {
+    margin-inline-start: -6px;
+    color: var(--clerk-danger);
+  }
+
+  .ui-label-optional {
+    margin-inline-start: auto;
+    color: var(--clerk-muted-foreground);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-micro);
+  }
+}

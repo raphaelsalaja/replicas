@@ -1,0 +1,93 @@
+[data-style="palermo"] {
+  .ui-textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    font-family: inherit;
+    color: var(--text-primary);
+    resize: none;
+    field-sizing: content;
+    outline: none;
+
+    &::placeholder {
+      color: var(--text-tertiary);
+      font-weight: var(--font-weight-normal);
+      user-select: none;
+    }
+  }
+
+  .ui-textarea:is([data-variant="default"], [data-variant="control"]) {
+    min-height: 82px;
+    padding: 8px;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-control);
+    background-color: var(--color-control-bg);
+    box-shadow: var(--shadow-low);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-regular);
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, :focus-visible) {
+        background-color: var(--color-control-hover);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-low-focus);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--color-fill-red);
+    }
+
+    &:disabled {
+      background-color: var(--bg-tertiary);
+      box-shadow: none;
+      color: var(--text-quaternary);
+      cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--text-quaternary);
+      }
+    }
+
+    &[readonly] {
+      cursor: default;
+    }
+  }
+
+  &[data-theme="dark"] .ui-textarea:is([data-variant="default"], [data-variant="control"]) {
+    background-color: var(--color-bg-secondary);
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, :focus-visible) {
+        background-color: var(--color-control-bg);
+      }
+    }
+
+    &:disabled {
+      background-color: var(--bg-tertiary);
+    }
+  }
+
+  .ui-textarea[data-variant="chromeless"] {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    font-size: var(--font-size-regular);
+    line-height: var(--line-height-regular);
+
+    &:disabled {
+      color: var(--text-quaternary);
+    }
+  }
+
+  .ui-textarea[data-size="small"] {
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+}

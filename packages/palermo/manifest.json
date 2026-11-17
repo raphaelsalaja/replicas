@@ -1,0 +1,83 @@
+{
+  "button": {
+    "variant": ["primary", "secondary", "tertiary", "ghost", "subtle", "destructive", "dashed"],
+    "size": ["micro", "small", "regular", "large"],
+    "features": ["iconOnly", "loading"]
+  },
+  "input": {
+    "variant": ["control", "chromeless"],
+    "size": ["mini", "small", "regular"]
+  },
+  "textarea": {
+    "variant": ["control", "chromeless"],
+    "size": ["small", "regular"]
+  },
+  "input-group": {
+    "size": ["mini", "small", "regular"]
+  },
+  "select": {
+    "size": ["micro", "small", "regular", "large"]
+  },
+  "tabs": {
+    "variant": ["default", "segmented", "strip"]
+  },
+  "toggle": {
+    "size": ["micro", "small", "regular", "large"],
+    "features": ["iconOnly"]
+  },
+  "toggle-group": {
+    "size": ["small", "regular"]
+  },
+  "switch": {
+    "size": ["default", "sm", "lg"]
+  },
+  "avatar": {
+    "size": ["64", "48", "40", "32", "24"],
+    "shape": ["square", "circle"]
+  },
+  "kbd": {
+    "variant": ["light", "dark"]
+  },
+  "progress": {
+    "size": ["sm", "md", "lg"]
+  },
+  "dialog": {
+    "size": ["md", "lg", "xl"]
+  },
+  "badge": {
+    "variant": ["default", "red", "blue", "green", "amber", "yellow", "purple", "orange", "gray", "cyan"],
+    "size": ["micro", "small", "default", "large"]
+  },
+  "tag": {
+    "variant": ["fill", "outline", "green", "red", "orange", "blue", "purple", "gray"]
+  },
+  "text": {
+    "variant": [
+      "title-regular",
+      "title-small",
+      "title-mini",
+      "body-regular",
+      "body-small",
+      "body-mini",
+      "body-micro",
+      "paragraph-regular",
+      "paragraph-small"
+    ],
+    "tone": ["primary", "secondary", "tertiary", "quaternary"]
+  },
+  "banner": {
+    "variant": ["green", "red", "orange", "blue", "grey", "white"]
+  },
+  "card": {
+    "variant": ["primary", "secondary", "tertiary", "quaternary"]
+  },
+  "table": {
+    "variant": ["default", "comfortable"]
+  },
+  "spinner": {
+    "size": ["16", "24", "32", "48"]
+  },
+  "button-group": {
+    "variant": ["primary", "secondary", "ghost"]
+  }
+}

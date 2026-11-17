@@ -49,6 +49,12 @@
     &[data-disabled] {
       opacity: 0.6;
     }
+
+    &[data-size="normal"] {
+      height: 32px;
+      padding: 0 12px;
+      font-size: var(--font-size-small);
+    }
   }
 
   .ui-select-positioner {

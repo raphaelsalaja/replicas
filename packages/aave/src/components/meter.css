@@ -1,0 +1,60 @@
+[data-style="aave"] {
+  .ui-meter {
+    display: grid;
+    grid-template-areas:
+      "label label"
+      "track value";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    width: 240px;
+    max-width: 100%;
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 1;
+  }
+
+  .ui-meter-label {
+    grid-area: label;
+    color: var(--fg-3);
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
+  }
+
+  .ui-meter-value {
+    grid-area: value;
+    color: var(--fg-1);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-meter-track {
+    grid-area: track;
+    height: 0.625rem;
+    overflow: hidden;
+    border-radius: 6.25rem;
+    background-color: var(--bg-4);
+  }
+
+  .ui-meter-indicator {
+    min-width: 0.625rem;
+    border-radius: 6.25rem;
+    background-color: var(--purple-1);
+    transition: width var(--duration-smooth) var(--ease-smooth);
+  }
+
+  .ui-meter[data-variant="health"] {
+    & .ui-meter-track {
+      height: 6px;
+      border-radius: 3px;
+      background-color: var(--border-1);
+    }
+
+    & .ui-meter-indicator {
+      min-width: 0;
+      border-radius: 3px;
+      background-color: var(--valid);
+    }
+  }
+}

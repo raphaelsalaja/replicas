@@ -1,0 +1,109 @@
+[data-style="mintlify"] {
+  .ui-number-field {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-number-field-scrubArea {
+    color: var(--mint-text-strong);
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    cursor: ew-resize;
+    user-select: none;
+
+    & label {
+      cursor: inherit;
+    }
+  }
+
+  .ui-number-field-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 2px;
+    border-radius: 6px;
+    background-color: var(--mint-surface-1);
+    box-shadow: var(--mint-shadow-weak);
+    transition: box-shadow 0.15s var(--ease-out-quad);
+
+    &:has(.ui-number-field-input:focus-visible) {
+      box-shadow: var(--mint-shadow-weak-focus);
+    }
+
+    &[data-invalid] {
+      box-shadow: var(--mint-shadow-weak-destructive);
+    }
+  }
+
+  .ui-number-field-input {
+    box-sizing: border-box;
+    width: 6ch;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 4px;
+    border: none;
+    background: transparent;
+    color: var(--mint-text-strong);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+
+    &::placeholder {
+      color: var(--mint-text-weak);
+    }
+  }
+
+  .ui-number-field-stepper {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--mint-icon-base);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--mint-hover-base-strong);
+        color: var(--mint-text-strong);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+    }
+
+    &[data-disabled] {
+      color: var(--mint-icon-weaker);
+      cursor: default;
+    }
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}

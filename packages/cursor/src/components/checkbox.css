@@ -1,0 +1,55 @@
+[data-style="cursor"] {
+  .ui-checkbox {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--cursor-stroke-primary);
+    border-radius: 4px;
+    background-color: var(--cursor-bg-tertiary);
+    color: var(--accent-text);
+    transition:
+      background-color var(--speed-quick) ease,
+      border-color var(--speed-quick) ease;
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    &[data-checked],
+    &[data-indeterminate] {
+      border-color: var(--accent);
+      background-color: var(--accent);
+    }
+
+    &[data-disabled] {
+      border-color: var(--cursor-stroke-tertiary);
+      background-color: var(--cursor-bg-quinary);
+      color: var(--text-quaternary);
+    }
+  }
+
+  .ui-checkbox-indicator {
+    display: flex;
+    transition:
+      scale var(--speed-quick) var(--ease-out-quad),
+      opacity var(--speed-quick) var(--ease-out-quad),
+      filter var(--speed-quick) var(--ease-out-quad);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.75;
+      filter: blur(1px);
+    }
+
+    & svg {
+      width: 10px;
+      height: 10px;
+    }
+  }
+}

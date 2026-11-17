@@ -1,0 +1,57 @@
+[data-style="mintlify"] {
+  .ui-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .ui-field-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mint-text-strong);
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    user-select: none;
+
+    &[data-disabled] {
+      color: var(--mint-text-weak);
+    }
+  }
+
+  .ui-field-item .ui-field-label {
+    font-size: 14px;
+    font-weight: var(--font-weight-normal);
+
+    &:not([data-disabled]) {
+      color: var(--mint-text-strong);
+    }
+  }
+
+  .ui-field-description {
+    margin: 0;
+    color: var(--mint-text-weak);
+    font-size: 13px;
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+  }
+
+  .ui-field-error {
+    color: var(--mint-destructive-text);
+    font-size: 13px;
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+  }
+
+  .ui-field-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    & .ui-field-description {
+      padding-left: 22px;
+    }
+  }
+}

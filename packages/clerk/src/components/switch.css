@@ -1,0 +1,51 @@
+[data-style="clerk"] {
+  .ui-switch {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: 24px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--clerk-neutral-150);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06) inset;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.2s;
+
+    &:focus-visible {
+      box-shadow:
+        0 0 0 1px rgb(0 0 0 / 0.06) inset,
+        var(--clerk-ring);
+    }
+
+    &[data-checked] {
+      background-color: var(--clerk-primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-switch-thumb {
+    position: absolute;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--clerk-background);
+    box-shadow: var(--clerk-shadow-switch);
+    transform: translateX(0);
+    transition: transform 0.2s;
+
+    &[data-checked] {
+      transform: translateX(8px);
+    }
+  }
+}

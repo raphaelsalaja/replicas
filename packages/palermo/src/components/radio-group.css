@@ -1,0 +1,59 @@
+[data-style="palermo"] {
+  .ui-radio-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ui-radio-group-item {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid var(--color-fill-tertiary);
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-checked]) {
+        border-color: var(--color-fill-secondary);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
+
+    &[data-checked] {
+      border-color: var(--color-fill-primary);
+      background-color: var(--color-fill-primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.2;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-radio-group-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-fill-inverse);
+
+    &[data-unchecked] {
+      display: none;
+    }
+  }
+}

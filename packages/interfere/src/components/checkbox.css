@@ -1,0 +1,91 @@
+[data-style="interfere"] {
+  .ui-checkbox {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-white-fill);
+    will-change: transform;
+    transition-property: transform, scale, background-color, color;
+    transition-duration: var(--speed-regular);
+    transition-timing-function: var(--ease-out-quint);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -16px;
+    }
+
+    &:not([data-disabled]):not([data-checked]):not([data-indeterminate]) {
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--color-transparent-hover);
+        }
+      }
+
+      &:active {
+        background-color: var(--color-transparent-active);
+      }
+    }
+
+    &:not([data-disabled]):active {
+      scale: 0.97;
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    &[data-checked],
+    &[data-indeterminate] {
+      border-color: transparent;
+      background-color: var(--color-brand-solid);
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--color-brand-solid-hover);
+        }
+      }
+
+      &:active {
+        background-color: var(--color-brand-solid-active);
+      }
+    }
+
+    &[data-disabled] {
+      border-color: transparent;
+      background-color: var(--color-disabled);
+      cursor: not-allowed;
+
+      &[data-checked],
+      &[data-indeterminate] {
+        background-color: var(--color-brand-solid-disabled);
+      }
+    }
+  }
+
+  .ui-checkbox-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &[data-unchecked]:not([data-indeterminate]) {
+      display: none;
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}

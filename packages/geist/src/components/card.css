@@ -1,0 +1,65 @@
+[data-style="geist"] {
+  .ui-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-control);
+    background-color: var(--ds-background-100);
+    box-shadow: var(--ds-shadow-border);
+    color: var(--ds-gray-1000);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-card[data-variant="small"] {
+    box-shadow: var(--ds-shadow-border-small);
+  }
+
+  .ui-card[data-variant="medium"] {
+    border-radius: var(--radius-menu);
+    box-shadow: var(--ds-shadow-border-medium);
+  }
+
+  .ui-card[data-variant="large"] {
+    border-radius: var(--radius-menu);
+    box-shadow: var(--ds-shadow-border-large);
+  }
+
+  .ui-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 20px 0;
+  }
+
+  .ui-card-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: var(--font-weight-semibold);
+    line-height: 26px;
+    letter-spacing: -0.4px;
+  }
+
+  .ui-card-description {
+    margin: 0;
+    color: var(--ds-gray-900);
+  }
+
+  .ui-card-content {
+    padding: 16px 20px 20px;
+    color: var(--ds-gray-900);
+  }
+
+  .ui-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 56px;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    border-top: 1px solid var(--ds-gray-alpha-400);
+    background-color: var(--ds-background-200);
+  }
+}

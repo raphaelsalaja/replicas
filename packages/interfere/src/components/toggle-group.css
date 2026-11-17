@@ -1,0 +1,101 @@
+[data-style="interfere"] {
+  .ui-toggle-group-group {
+    --toggle-group-indicator-border: var(--gray-6);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-md);
+    background-color: var(--color-component);
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    & > .ui-toggle {
+      border-color: transparent;
+      background-color: transparent;
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: transparent;
+          color: var(--color-primary-foreground);
+        }
+      }
+
+      &[data-pressed] {
+        border: 1px solid var(--toggle-group-indicator-border);
+        background-color: var(--color-component-on-container-strong);
+        color: var(--color-primary-foreground);
+
+        @media (hover: hover) {
+          &:hover:not([data-disabled]) {
+            background-color: var(--color-component-on-container-strong);
+          }
+        }
+      }
+    }
+
+    &[data-disabled] > .ui-toggle {
+      color: var(--color-disabled-foreground);
+    }
+  }
+
+  &[data-theme="dark"] .ui-toggle-group-group {
+    --toggle-group-indicator-border: var(--gray-7);
+  }
+
+  .ui-toggle-group-group[data-size="sm"] {
+    border-radius: var(--radius-sm);
+
+    & > .ui-toggle {
+      gap: 4px;
+      height: 24px;
+      min-width: 24px;
+      padding: 0 8px;
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  .ui-toggle-group-group[data-size="md"] > .ui-toggle {
+    height: 28px;
+    min-width: 28px;
+    padding: 0 10px;
+    border-radius: var(--radius-md);
+  }
+
+  .ui-toggle-group-group[data-size="lg"] {
+    border-radius: var(--radius-lg);
+
+    & > .ui-toggle {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-lg);
+    }
+  }
+
+  .ui-toggle-group-group:is([data-size="xl"], [data-size="2xl"]) {
+    border-radius: var(--radius-lg);
+
+    & > .ui-toggle {
+      height: 40px;
+      min-width: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-lg);
+      font-size: var(--font-size-regular);
+      line-height: 24px;
+    }
+  }
+
+  .ui-toggle-group-group[data-size="2xl"] > .ui-toggle {
+    height: 48px;
+    min-width: 48px;
+    padding: 0 20px;
+  }
+
+  .ui-toggle-group-group > .ui-toggle[data-icon-only] {
+    padding: 0;
+  }
+}

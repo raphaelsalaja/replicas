@@ -1,0 +1,86 @@
+[data-style="cursor"] {
+  .ui-table-container {
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: auto;
+    padding: 4px 0 6px;
+    border-radius: 12px;
+    background-color: var(--cursor-elevated);
+    box-shadow: 0 0 0 1px var(--cursor-stroke-tertiary);
+  }
+
+  .ui-table-container[data-variant="pane"] {
+    border-radius: 8px;
+  }
+
+  .ui-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    letter-spacing: -0.08px;
+    text-align: left;
+  }
+
+  .ui-table-head,
+  .ui-table-cell {
+    padding: 12px 8px;
+    vertical-align: middle;
+    background: linear-gradient(var(--cursor-stroke-quaternary), var(--cursor-stroke-quaternary)) left bottom / 100% 1px no-repeat;
+
+    &:first-child {
+      padding-left: 10px;
+      background-position: right bottom;
+      background-size: calc(100% - 8px) 1px;
+    }
+
+    &:last-child {
+      padding-right: 10px;
+      background-position: left bottom;
+      background-size: calc(100% - 8px) 1px;
+    }
+
+    &:only-child {
+      background-position: center bottom;
+      background-size: calc(100% - 16px) 1px;
+    }
+  }
+
+  .ui-table-head {
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .ui-table-cell:first-child {
+    color: var(--text-primary);
+  }
+
+  .ui-table-body .ui-table-row:last-child .ui-table-cell {
+    background: none;
+  }
+
+  .ui-table-container[data-variant="pane"] .ui-table-cell {
+    padding-block: 10px;
+  }
+
+  .ui-table-head[data-align="end"],
+  .ui-table-cell[data-align="end"] {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .ui-table-caption {
+    caption-side: bottom;
+    padding: 8px 10px 2px;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    text-align: left;
+  }
+}

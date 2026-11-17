@@ -3,8 +3,20 @@ import type { ReactNode } from "react";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Trigger({ className, ...props }: Omit<BaseSelect.Trigger.Props, "className"> & { className?: string }) {
-  return <BaseSelect.Trigger className={join("ui-select-trigger", className)} {...props} />;
+function Trigger({
+  className,
+  variant,
+  size,
+  ...props
+}: Omit<BaseSelect.Trigger.Props, "className"> & { className?: string; variant?: string; size?: string }) {
+  return (
+    <BaseSelect.Trigger
+      className={join("ui-select-trigger", className)}
+      data-variant={variant}
+      data-size={size}
+      {...props}
+    />
+  );
 }
 
 type PopupProps = Omit<BaseSelect.Popup.Props, "className"> & {

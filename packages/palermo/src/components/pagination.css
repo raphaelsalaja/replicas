@@ -1,0 +1,98 @@
+[data-style="palermo"] {
+  .ui-pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ui-pagination-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0 6px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-mini);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: scale 0.3s ease-out;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-current="page"]) {
+        background-color: var(--color-control-hover-opacity);
+        color: var(--text-primary);
+      }
+    }
+
+    &:active:not(:disabled) {
+      scale: 0.97;
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    & svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-pagination-button:is([aria-current="page"], [data-direction]) {
+    background-color: var(--color-control-bg);
+    box-shadow: var(--shadow-low);
+    color: var(--text-primary);
+  }
+
+  .ui-pagination-button[data-direction] {
+    padding: 5px;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background-color: var(--color-control-hover);
+      }
+    }
+
+    &:disabled {
+      background-color: var(--color-bg-secondary);
+      box-shadow: none;
+      color: var(--text-quaternary);
+      cursor: not-allowed;
+    }
+  }
+
+  &[data-theme="dark"] .ui-pagination-button:is([aria-current="page"], [data-direction]):not(:disabled) {
+    background-color: var(--color-bg-secondary);
+
+    @media (hover: hover) {
+      &[data-direction]:hover {
+        background-color: var(--color-control-bg);
+      }
+    }
+  }
+
+  .ui-pagination-gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+    user-select: none;
+  }
+}

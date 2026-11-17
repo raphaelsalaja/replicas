@@ -1,0 +1,19 @@
+[data-style="codex"] {
+  .ui-kbd {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: var(--radius-kbd);
+    background-color: var(--alpha-08);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+  }
+}

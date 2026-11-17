@@ -1,0 +1,64 @@
+[data-style="clerk"] {
+  .ui-checkbox {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--clerk-radius-sm);
+    background-color: var(--clerk-input);
+    color: var(--clerk-primary-foreground);
+    box-shadow:
+      0 0 0 1px var(--clerk-neutral-150),
+      0 0 1px 0 var(--clerk-neutral-100);
+    cursor: pointer;
+    outline: transparent solid 2px;
+    outline-offset: 2px;
+    transition-property: background-color, box-shadow, opacity;
+    transition-timing-function: ease;
+    transition-duration: var(--clerk-duration-slow);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        box-shadow:
+          0 0 0 1px var(--clerk-neutral-300),
+          0 0 1px 0 var(--clerk-neutral-150);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow:
+        0 0 0 1px var(--clerk-neutral-300),
+        0 0 1px 0 var(--clerk-neutral-150),
+        0 0 0 4px var(--clerk-neutral-150);
+    }
+
+    &[data-checked],
+    &[data-indeterminate] {
+      background-color: var(--clerk-primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-checkbox-indicator {
+    display: flex;
+
+    &[data-unchecked] {
+      display: none;
+    }
+
+    & svg {
+      width: 8px;
+      height: 8px;
+    }
+  }
+}

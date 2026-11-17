@@ -2,8 +2,13 @@ import { Progress as BaseProgress } from "@base-ui/react/progress";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Root({ className, ...props }: Omit<BaseProgress.Root.Props, "className"> & { className?: string }) {
-  return <BaseProgress.Root className={join("ui-progress", className)} {...props} />;
+function Root({
+  className,
+  variant,
+  size,
+  ...props
+}: Omit<BaseProgress.Root.Props, "className"> & { className?: string; variant?: string; size?: string }) {
+  return <BaseProgress.Root className={join("ui-progress", className)} data-variant={variant} data-size={size} {...props} />;
 }
 
 function Label({ className, ...props }: Omit<BaseProgress.Label.Props, "className"> & { className?: string }) {

@@ -1,0 +1,39 @@
+[data-style="mintlify"] {
+  .ui-spinner {
+    --spinner-size: 16px;
+
+    box-sizing: border-box;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--spinner-size);
+    height: var(--spinner-size);
+    border: 1.5px solid var(--mint-icon-weaker);
+    border-top-color: var(--mint-text-strong);
+    border-radius: var(--radius-rounded);
+    animation: mintlify-spinner-spin 1.2s linear infinite;
+
+    &[data-size="small"] {
+      --spinner-size: 12px;
+    }
+
+    &[data-size="medium"] {
+      --spinner-size: 16px;
+    }
+
+    &[data-size="large"] {
+      --spinner-size: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-spinner {
+      animation-duration: 3s;
+    }
+  }
+}
+
+@keyframes mintlify-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,20 @@
+[data-style="mintlify"] {
+  .ui-kbd {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border: 1px solid var(--mint-stroke-base);
+    border-radius: 4px;
+    background-color: var(--mint-surface-1);
+    color: var(--mint-text-weak);
+    font-family: var(--font-regular);
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    white-space: nowrap;
+  }
+}

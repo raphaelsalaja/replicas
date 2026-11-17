@@ -1,0 +1,56 @@
+[data-style="palermo"] {
+  .ui-checkbox {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid var(--color-fill-tertiary);
+    border-radius: var(--radius-kbd);
+    background-color: transparent;
+    color: var(--color-fill-inverse);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
+        border-color: var(--color-fill-secondary);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
+
+    &[data-checked],
+    &[data-indeterminate] {
+      border-color: var(--color-fill-primary);
+      background-color: var(--color-fill-primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.2;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-checkbox-indicator {
+    display: flex;
+
+    &[data-unchecked] {
+      display: none;
+    }
+
+    & svg {
+      width: 10px;
+      height: 10px;
+    }
+  }
+}

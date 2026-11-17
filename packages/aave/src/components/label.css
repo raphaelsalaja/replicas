@@ -1,0 +1,22 @@
+[data-style="aave"] {
+  .ui-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+  }
+
+  .ui-label-required {
+    margin-left: -3px;
+    color: var(--danger);
+  }
+
+  .ui-label-optional {
+    color: var(--fg-4);
+    font-weight: var(--font-weight-normal);
+  }
+}

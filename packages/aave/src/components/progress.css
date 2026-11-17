@@ -1,0 +1,83 @@
+@keyframes aave-progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+[data-style="aave"] {
+  .ui-progress {
+    display: grid;
+    grid-template-areas:
+      "label label"
+      "track value";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    width: 240px;
+    max-width: 100%;
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 1;
+  }
+
+  .ui-progress-label {
+    grid-area: label;
+    color: var(--fg-3);
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
+  }
+
+  .ui-progress-value {
+    grid-area: value;
+    color: var(--fg-1);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-progress-track {
+    grid-area: track;
+    position: relative;
+    height: 0.625rem;
+    overflow: hidden;
+    border-radius: 6.25rem;
+    background-color: var(--bg-4);
+  }
+
+  .ui-progress-indicator {
+    min-width: 0.625rem;
+    border-radius: 6.25rem;
+    background-color: var(--purple-1);
+    transition: width var(--duration-smooth) var(--ease-smooth);
+
+    &[data-indeterminate] {
+      width: 40%;
+      animation: aave-progress-indeterminate 1.2s var(--ease-in-out-quad) infinite;
+    }
+  }
+
+  .ui-progress[data-variant="health"] {
+    & .ui-progress-track {
+      height: 6px;
+      border-radius: 3px;
+      background-color: var(--border-1);
+    }
+
+    & .ui-progress-indicator {
+      min-width: 0;
+      border-radius: 3px;
+      background-color: var(--valid);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-progress-indicator[data-indeterminate] {
+      width: 100%;
+      animation: none;
+      opacity: 0.5;
+    }
+  }
+}

@@ -1,0 +1,52 @@
+[data-style="cursor"] {
+  .ui-menubar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .ui-menubar-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--ghost-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
+    letter-spacing: -0.08px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    transition:
+      background-color var(--speed-quick) ease,
+      color var(--speed-quick) ease;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ghost-bg-hover);
+        color: var(--ghost-text-hover);
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--ghost-bg-hover);
+      color: var(--ghost-text-hover);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    &[data-disabled] {
+      color: var(--text-quaternary);
+    }
+  }
+}

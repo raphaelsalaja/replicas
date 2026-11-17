@@ -1,0 +1,43 @@
+[data-style="geist"] {
+  .ui-skeleton {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 5px;
+    background-color: var(--ds-gray-100);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 -200% 0 0;
+      background-image: linear-gradient(
+        to right,
+        var(--ds-gray-100),
+        var(--ds-gray-200),
+        var(--ds-gray-100)
+      );
+      background-size: 50% 100%;
+      animation: geist-skeleton-shimmer 1.5s ease-in-out infinite reverse;
+    }
+  }
+
+  .ui-skeleton:is([data-variant="pill"], [data-variant="rounded"], [data-variant="circle"]) {
+    border-radius: var(--radius-rounded);
+  }
+
+  .ui-skeleton[data-variant="squared"] {
+    border-radius: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-skeleton::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes geist-skeleton-shimmer {
+  to {
+    transform: translateX(-50%);
+  }
+}

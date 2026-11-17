@@ -1,7 +1,0 @@
-{
-  "name": "@replicas/raycast",
-  "private": true,
-  "exports": {
-    "./styles.css": "./src/styles.css"
-  }
-}

@@ -1,0 +1,105 @@
+[data-style="geist"] {
+  .ui-menu-positioner {
+    outline: none;
+  }
+
+  .ui-menu-popup {
+    box-sizing: border-box;
+    min-width: 200px;
+    max-height: var(--available-height);
+    padding: 6px;
+    overflow-y: auto;
+    border-radius: var(--radius-menu);
+    background-color: var(--surface-bg);
+    box-shadow: var(--shadow-menu);
+    color: var(--surface-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transition: opacity 0.15s var(--ds-ease-in-out);
+
+    &[data-side="bottom"] {
+      translate: 0 6px;
+    }
+
+    &[data-side="top"] {
+      translate: 0 -6px;
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  .ui-menu-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 8px;
+    border-radius: 6px;
+    color: var(--surface-text);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+
+    &[data-highlighted] {
+      background-color: var(--surface-highlight);
+    }
+
+    &[data-disabled] {
+      color: var(--ds-gray-700);
+      cursor: default;
+    }
+
+    & svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-menu-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-menu-shortcut {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    padding-left: 12px;
+    font-size: var(--font-size-micro);
+    color: var(--ds-gray-700);
+  }
+
+  .ui-menu-key {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: var(--radius-kbd);
+    background-color: var(--ds-background-100);
+    box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
+    color: var(--ds-gray-1000);
+    font-family: inherit;
+    font-size: var(--font-size-micro);
+    line-height: 1;
+  }
+
+  .ui-menu-separator {
+    height: 1px;
+    margin: 6px -6px;
+    border: none;
+    background-color: var(--surface-divider);
+  }
+}

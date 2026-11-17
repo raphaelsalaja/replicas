@@ -1,0 +1,56 @@
+[data-style="geist"] {
+  .ui-toggle-group-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    padding: 4px;
+    border-radius: var(--radius-control);
+    background-color: var(--ds-background-100);
+    box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
+
+    & > .ui-toggle {
+      border-radius: var(--radius-kbd);
+    }
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+
+    &[data-size="small"] > .ui-toggle {
+      height: 24px;
+      min-width: 24px;
+      padding: 0 12px;
+    }
+
+    &[data-size="medium"] > .ui-toggle {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 12px;
+    }
+
+    &[data-size="large"] {
+      border-radius: 8px;
+
+      & > .ui-toggle {
+        height: 32px;
+        min-width: 32px;
+        padding: 0 16px;
+        border-radius: var(--radius-control);
+        font-size: var(--font-size-regular);
+        line-height: 24px;
+      }
+    }
+
+    @media (hover: hover) {
+      & > [aria-pressed]:not([data-pressed]):hover {
+        background-color: transparent;
+      }
+    }
+  }
+}

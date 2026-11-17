@@ -1,0 +1,84 @@
+[data-style="aave"] {
+  .ui-toggle {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10rem;
+    background-color: transparent;
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-variation-settings: "wght" 400, "opsz" 14;
+    font-weight: var(--font-weight-normal);
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    opacity: 0.3;
+    transition:
+      background-color 0.2s,
+      opacity 0.2s,
+      font-variation-settings 0.2s;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-color);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-pressed]) {
+        opacity: 0.5;
+      }
+    }
+
+    &[data-pressed] {
+      background-color: var(--bg-4);
+      font-variation-settings: "wght" 500, "opsz" 16;
+      font-weight: var(--font-weight-medium);
+      opacity: 1;
+    }
+
+    &[data-disabled] {
+      opacity: 0.15;
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-toggle:is([data-size="sm"], [data-size="small"]) {
+    height: 28px;
+    padding: 0 8px;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-toggle:is([data-size="md"], [data-size="medium"]) {
+    height: 36px;
+    padding: 0 14px;
+  }
+
+  .ui-toggle[data-size="large"] {
+    height: 40px;
+    padding: 0 18px;
+  }
+
+  .ui-toggle[data-icon-only] {
+    aspect-ratio: 1;
+    padding: 0;
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "button": {
+    "variant": ["primary", "secondary", "soft", "ghost", "danger"],
+    "size": ["small", "medium"],
+    "features": ["iconOnly", "loading"]
+  },
+  "input": {
+    "variant": ["outline", "soft"],
+    "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+  },
+  "textarea": {
+    "variant": ["outline", "soft"],
+    "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+  },
+  "input-group": {
+    "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+  },
+  "select": {
+    "variant": ["outline", "soft", "ghost"],
+    "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+  },
+  "tabs": {
+    "variant": ["pill", "segmented"],
+    "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+  },
+  "toggle": {
+    "variant": ["ghost", "outline"],
+    "size": ["small", "medium"],
+    "features": ["iconOnly"]
+  },
+  "toggle-group": {
+    "variant": ["segmented", "ghost"],
+    "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+  },
+  "avatar": {
+    "size": ["20", "24", "28", "32", "40", "48"]
+  },
+  "badge": {
+    "variant": ["secondary", "success", "warning", "caution", "danger", "info", "discovery"],
+    "size": ["sm", "md", "lg"],
+    "features": ["dot"]
+  },
+  "tag": {
+    "size": ["md", "lg", "xl", "2xl", "3xl"],
+    "features": ["color", "remove"]
+  },
+  "tag-input": {
+    "size": ["md", "lg", "xl", "2xl", "3xl"]
+  },
+  "label": {
+    "features": ["required", "optional"]
+  },
+  "link": {
+    "variant": ["primary", "underline"]
+  },
+  "text": {
+    "variant": [
+      "heading-2xl",
+      "heading-xl",
+      "heading-lg",
+      "heading-md",
+      "heading-sm",
+      "heading-xs",
+      "text-lg",
+      "text-md",
+      "text-sm",
+      "text-xs"
+    ],
+    "tone": ["secondary", "tertiary"]
+  },
+  "banner": {
+    "variant": ["primary", "info", "success", "warning", "caution", "danger", "discovery"]
+  },
+  "skeleton": {
+    "variant": ["text", "circle", "rect"]
+  }
+}

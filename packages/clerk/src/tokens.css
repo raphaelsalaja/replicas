@@ -1,0 +1,205 @@
+[data-style="clerk"] {
+  color-scheme: light;
+
+  --clerk-background: #ffffff;
+  --clerk-input: #ffffff;
+  --clerk-foreground: #212126;
+  --clerk-input-foreground: #131316;
+  --clerk-muted-foreground: rgb(33 33 38 / 0.65);
+  --clerk-primary: #2f3037;
+  --clerk-primary-hover: color-mix(in srgb, #2f3037, white 20%);
+  --clerk-primary-foreground: #ffffff;
+  --clerk-primary-light: hsl(from #2f3037 h s calc(l + ((97 - l) / 7)));
+  --clerk-primary-dark: hsl(from #2f3037 h s calc(l - ((l - 12) / 7)));
+
+  --clerk-neutral-25: rgb(0 0 0 / 0.02);
+  --clerk-neutral-50: rgb(0 0 0 / 0.03);
+  --clerk-neutral-100: rgb(0 0 0 / 0.07);
+  --clerk-neutral-150: rgb(0 0 0 / 0.11);
+  --clerk-neutral-200: rgb(0 0 0 / 0.15);
+  --clerk-neutral-300: rgb(0 0 0 / 0.28);
+  --clerk-neutral-400: rgb(0 0 0 / 0.41);
+  --clerk-neutral-500: rgb(0 0 0 / 0.53);
+  --clerk-neutral-600: rgb(0 0 0 / 0.62);
+  --clerk-neutral-700: rgb(0 0 0 / 0.73);
+
+  --clerk-danger: #ef4444;
+  --clerk-danger-hover: hsl(from #ef4444 h s calc(l - ((l - 12) / 7)));
+  --clerk-danger-50: rgb(239 68 68 / 0.03);
+  --clerk-danger-200: rgb(239 68 68 / 0.15);
+  --clerk-danger-400: rgb(239 68 68 / 0.41);
+  --clerk-danger-500: rgb(239 68 68 / 0.53);
+  --clerk-danger-300: rgb(239 68 68 / 0.28);
+  --clerk-danger-light: hsl(from #ef4444 h s calc(l + ((97 - l) / 7)));
+  --clerk-success: #22c543;
+  --clerk-success-50: rgb(34 197 67 / 0.03);
+  --clerk-success-300: rgb(34 197 67 / 0.28);
+  --clerk-warning: #f36b16;
+  --clerk-warning-50: rgb(243 107 22 / 0.03);
+  --clerk-warning-100: rgb(243 107 22 / 0.07);
+  --clerk-warning-300: rgb(243 107 22 / 0.28);
+
+  --clerk-muted: linear-gradient(var(--clerk-neutral-50), var(--clerk-neutral-50)),
+    linear-gradient(var(--clerk-background), var(--clerk-background));
+
+  --clerk-shadow-button:
+    0 1px 1px 0 rgb(255 255 255 / 0.07) inset, 0 2px 3px 0 rgb(34 42 53 / 0.2),
+    0 1px 1px 0 rgb(0 0 0 / 0.24);
+  --clerk-shadow-outline: 0 2px 3px -1px rgb(0 0 0 / 0.08), 0 1px 0 0 rgb(0 0 0 / 0.02);
+  --clerk-shadow-menu: 0 5px 15px 0 rgb(0 0 0 / 0.08), 0 15px 35px -5px rgb(0 0 0 / 0.2);
+  --clerk-shadow-card-content: 0 0 2px 0 rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  --clerk-shadow-badge: 0 2px 0 -1px rgb(0 0 0 / 0.04);
+  --clerk-shadow-segmented: 0 1px 2px 0 rgb(0 0 0 / 0.08);
+  --clerk-shadow-switch:
+    0 2px 2px -1px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 4px -2px rgb(0 0 0 / 0.06);
+  --clerk-ring: 0 0 0 4px var(--clerk-neutral-200);
+  --clerk-shadow-popover: var(--clerk-shadow-menu), 0 0 0 1px var(--clerk-neutral-100);
+  --clerk-shadow-solid: 0 0 0 1px var(--clerk-primary), var(--clerk-shadow-button);
+  --clerk-shadow-outline-ring: 0 0 0 1px var(--clerk-neutral-100), var(--clerk-shadow-outline);
+  --clerk-shadow-input: 0 0 0 1px var(--clerk-neutral-150), 0 0 1px 0 var(--clerk-neutral-100);
+  --clerk-shadow-input-hover: 0 0 0 1px var(--clerk-neutral-300), 0 0 1px 0 var(--clerk-neutral-150);
+  --clerk-shadow-input-focus: var(--clerk-shadow-input-hover), var(--clerk-ring);
+  --clerk-shadow-input-invalid: 0 0 0 1px var(--clerk-danger-400), 0 0 1px 0 var(--clerk-danger-200);
+  --clerk-shadow-input-invalid-hover: 0 0 0 1px var(--clerk-danger-500), 0 0 1px 0 var(--clerk-danger-200);
+  --clerk-shadow-input-invalid-focus: var(--clerk-shadow-input-invalid-hover), 0 0 0 4px var(--clerk-danger-200);
+  --clerk-shadow-badge-ring: 0 0 0 1px var(--clerk-neutral-100), var(--clerk-shadow-badge);
+  --clerk-shadow-table:
+    0 0 2px 0 rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(25 28 33 / 0.12), 0 0 0 1px var(--clerk-neutral-100);
+
+  --clerk-radius-sm: 4px;
+  --clerk-radius-md: 6px;
+  --clerk-radius-lg: 8px;
+  --clerk-radius-xl: 12px;
+
+  --clerk-duration-controls: 100ms;
+  --clerk-duration-fast: 120ms;
+  --clerk-duration-slow: 200ms;
+  --clerk-duration-slower: 280ms;
+  --clerk-duration-drawer: 500ms;
+  --clerk-ease-bezier: cubic-bezier(0.32, 0.72, 0, 1);
+  --clerk-ease-slow-bezier: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --bg-primary: var(--clerk-background);
+  --bg-secondary: color-mix(in srgb, var(--clerk-background), black 3%);
+  --bg-tertiary: color-mix(in srgb, var(--clerk-background), black 7%);
+  --bg-quaternary: color-mix(in srgb, var(--clerk-background), black 2%);
+  --bg-sidebar: color-mix(in srgb, var(--clerk-background), black 3%);
+
+  --border-primary: var(--clerk-neutral-100);
+  --border-secondary: var(--clerk-neutral-150);
+  --border-tertiary: var(--clerk-neutral-300);
+
+  --text-primary: var(--clerk-foreground);
+  --text-secondary: var(--clerk-neutral-600);
+  --text-tertiary: var(--clerk-muted-foreground);
+  --text-quaternary: var(--clerk-neutral-400);
+
+  --surface-bg: var(--clerk-background);
+  --surface-border: var(--clerk-neutral-100);
+  --surface-divider: var(--clerk-neutral-100);
+  --surface-text: var(--clerk-foreground);
+  --surface-text-strong: var(--clerk-foreground);
+  --surface-text-muted: var(--clerk-muted-foreground);
+  --surface-highlight: var(--clerk-neutral-50);
+
+  --dialog-bg: var(--clerk-background);
+  --dialog-text: var(--clerk-foreground);
+  --overlay: rgb(0 0 0 / 0.73);
+
+  --accent: var(--clerk-primary);
+  --accent-hover: var(--clerk-primary-hover);
+  --accent-text: var(--clerk-primary-foreground);
+
+  --chip-bg: var(--clerk-background);
+  --chip-bg-hover: color-mix(in srgb, var(--clerk-background), black 3%);
+  --chip-text: var(--clerk-neutral-600);
+  --chip-ring: var(--clerk-neutral-100);
+  --chip-ring-hover: var(--clerk-neutral-150);
+
+  --ghost-text: var(--clerk-neutral-600);
+  --ghost-text-hover: var(--clerk-neutral-700);
+  --ghost-bg-hover: var(--clerk-neutral-50);
+
+  --switch-bg: var(--clerk-neutral-150);
+  --switch-thumb: var(--clerk-background);
+
+  --shadow-low: var(--clerk-shadow-outline);
+  --shadow-menu: var(--clerk-shadow-menu);
+  --shadow-dialog: var(--clerk-shadow-menu), 0 0 0 1px var(--clerk-neutral-100);
+
+  --focus-ring: var(--clerk-neutral-200);
+
+  --font-regular:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+  --font-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --font-size-micro: 0.6875rem;
+  --font-size-mini: 0.75rem;
+  --font-size-small: 0.8125rem;
+  --font-size-regular: 0.8125rem;
+  --font-size-large: 1.0625rem;
+  --font-size-title3: 1.0625rem;
+  --font-size-title2: 1.5rem;
+  --font-size-title1: 1.5rem;
+
+  --line-height-micro: calc(16 / 11);
+  --line-height-mini: calc(16 / 12);
+  --line-height-small: calc(18 / 13);
+  --line-height-large: calc(24 / 17);
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --radius-control: var(--clerk-radius-md);
+  --radius-menu: var(--clerk-radius-md);
+  --radius-dialog: var(--clerk-radius-xl);
+  --radius-kbd: var(--clerk-radius-sm);
+  --radius-rounded: 9999px;
+
+  --speed-quick: 0.1s;
+  --speed-highlight-fade-out: 0.12s;
+  --speed-regular: 0.2s;
+  --speed-slow: 0.28s;
+
+  --ease-out-quad: ease-out;
+  --ease-out-cubic: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quad: ease;
+}
+
+[data-style="clerk"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --clerk-background: #212126;
+  --clerk-input: #26262b;
+  --clerk-foreground: #ffffff;
+  --clerk-input-foreground: #ffffff;
+  --clerk-muted-foreground: rgb(255 255 255 / 0.65);
+  --clerk-primary: #ffffff;
+  --clerk-primary-hover: color-mix(in srgb, #ffffff, white 20%);
+  --clerk-primary-foreground: #000000;
+  --clerk-primary-light: hsl(from #ffffff h s calc(l + ((97 - l) / 7)));
+  --clerk-primary-dark: hsl(from #ffffff h s calc(l - ((l - 12) / 7)));
+
+  --clerk-neutral-25: rgb(255 255 255 / 0.02);
+  --clerk-neutral-50: rgb(255 255 255 / 0.03);
+  --clerk-neutral-100: rgb(255 255 255 / 0.07);
+  --clerk-neutral-150: rgb(255 255 255 / 0.11);
+  --clerk-neutral-200: rgb(255 255 255 / 0.15);
+  --clerk-neutral-300: rgb(255 255 255 / 0.28);
+  --clerk-neutral-400: rgb(255 255 255 / 0.41);
+  --clerk-neutral-500: rgb(255 255 255 / 0.53);
+  --clerk-neutral-600: rgb(255 255 255 / 0.62);
+  --clerk-neutral-700: rgb(255 255 255 / 0.73);
+
+  --bg-secondary: color-mix(in srgb, var(--clerk-background), white 3%);
+  --bg-tertiary: color-mix(in srgb, var(--clerk-background), white 7%);
+  --bg-quaternary: color-mix(in srgb, var(--clerk-background), white 2%);
+  --bg-sidebar: color-mix(in srgb, var(--clerk-background), white 3%);
+
+  --chip-bg-hover: color-mix(in srgb, var(--clerk-background), white 3%);
+}

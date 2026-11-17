@@ -1,0 +1,122 @@
+[data-style="aave"] {
+  .ui-number-field {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    font-family: var(--font-regular);
+
+    &[data-disabled] {
+      opacity: 0.3;
+    }
+  }
+
+  .ui-number-field-scrubArea {
+    color: var(--fg-1);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+    cursor: ew-resize;
+    user-select: none;
+
+    & label {
+      cursor: inherit;
+    }
+  }
+
+  .ui-number-field-group {
+    --input-ring: var(--input-border);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 4px;
+    border-radius: var(--radius-control);
+    background-color: var(--input-bg);
+    box-shadow: 0 0 0 1px var(--input-ring);
+    transition:
+      box-shadow 0.2s,
+      background-color 0.2s;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --input-ring: var(--input-border-hover);
+      }
+    }
+
+    &:has(.ui-number-field-input:focus-visible) {
+      --input-ring: var(--input-border-hover);
+
+      background-color: var(--bg-2);
+    }
+
+    &[data-invalid] {
+      --input-ring: var(--danger);
+    }
+  }
+
+  .ui-number-field-input {
+    box-sizing: border-box;
+    width: 6ch;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 4px;
+    border: none;
+    background: transparent;
+    color: var(--fg-1);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+
+    &::placeholder {
+      color: var(--fg-4);
+    }
+  }
+
+  .ui-number-field-stepper {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--button-bg-4);
+    color: var(--fg-1);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--bg-5);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-color);
+      outline-offset: 1px;
+    }
+
+    &[data-disabled] {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}

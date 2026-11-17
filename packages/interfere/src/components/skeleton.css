@@ -1,0 +1,35 @@
+[data-style="interfere"] {
+  .ui-skeleton {
+    display: block;
+    height: 64px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-component);
+    animation: interfere-skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  .ui-skeleton[data-variant="text"] {
+    height: 20px;
+    height: 1lh;
+    border-radius: var(--radius-sm);
+  }
+
+  .ui-skeleton[data-variant="card"] {
+    border-radius: var(--radius-xl);
+  }
+
+  .ui-skeleton[data-variant="circle"] {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-rounded);
+  }
+}
+
+@keyframes interfere-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

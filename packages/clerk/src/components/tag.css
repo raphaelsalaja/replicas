@@ -1,0 +1,76 @@
+[data-style="clerk"] {
+  .ui-tag {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    margin-inline-end: 1px;
+    padding: 2px 6px;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--clerk-radius-sm);
+    background-color: var(--clerk-neutral-50);
+    box-shadow: var(--clerk-shadow-badge-ring);
+    color: var(--clerk-primary);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-mini);
+    white-space: nowrap;
+    transition: background-color var(--clerk-duration-controls);
+
+    &[data-removable] {
+      padding-inline-end: 4px;
+    }
+
+    &[data-removable]:hover {
+      background-color: var(--clerk-neutral-100);
+    }
+  }
+
+  .ui-tag-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--tag-color);
+  }
+
+  .ui-tag-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-tag-remove {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--clerk-radius-sm);
+    background: transparent;
+    color: var(--clerk-muted-foreground);
+    cursor: pointer;
+    outline: 0;
+    transition: color var(--clerk-duration-controls);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .ui-tag:hover > & {
+      color: var(--clerk-danger);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--clerk-ring);
+    }
+  }
+}

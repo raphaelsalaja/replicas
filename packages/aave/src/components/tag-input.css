@@ -1,0 +1,131 @@
+[data-style="aave"] {
+  .ui-tag-input {
+    --input-ring: var(--input-border);
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 4px 5px;
+    border-radius: var(--radius-control);
+    background-color: var(--input-bg);
+    box-shadow: 0 0 0 1px var(--input-ring);
+    color: var(--input-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    cursor: text;
+    transition:
+      box-shadow 0.2s,
+      background-color 0.2s;
+
+    @media (hover: hover) {
+      &:hover:not(:focus-within) {
+        --input-ring: var(--input-border-hover);
+      }
+    }
+
+    &:focus-within {
+      --input-ring: var(--input-border-hover);
+
+      background-color: var(--bg-2);
+    }
+  }
+
+  .ui-tag-input:is([data-size="sm"], [data-size="small"]) {
+    min-height: 32px;
+    padding: 3px;
+  }
+
+  .ui-tag-input-chips {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-tag-input-chip {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 26px;
+    padding: 4px 5px 4px 9px;
+    border-radius: 2rem;
+    background-color: var(--bg-4);
+    color: var(--fg-1);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+    white-space: nowrap;
+    outline: none;
+    transition: box-shadow 0.2s;
+
+    &:focus-visible,
+    &[data-highlighted] {
+      box-shadow: 0 0 0 2px var(--focus-color);
+    }
+
+    .ui-tag-input:is([data-size="sm"], [data-size="small"]) & {
+      height: 24px;
+      padding-block: 3px;
+    }
+  }
+
+  .ui-tag-input-chip-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-tag-input-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--fg-3);
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--selected-2);
+        color: var(--fg-1);
+      }
+    }
+  }
+
+  .ui-tag-input-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 60px;
+    height: 26px;
+    margin: 0;
+    padding: 0 7px;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--font-weight-normal);
+    outline: none;
+
+    &::placeholder {
+      color: var(--fg-4);
+    }
+  }
+}

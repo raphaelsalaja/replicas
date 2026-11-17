@@ -1,0 +1,49 @@
+[data-style="linear"] {
+  .ui-badge {
+    --badge-color: var(--text-tertiary);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background-color: color-mix(in lch, var(--badge-color) 12%, transparent);
+    color: var(--badge-color);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .ui-badge[data-variant="default"] {
+    --badge-color: var(--text-tertiary);
+  }
+
+  .ui-badge[data-variant="info"] {
+    --badge-color: var(--status-blue);
+  }
+
+  .ui-badge[data-variant="success"] {
+    --badge-color: var(--status-green);
+  }
+
+  .ui-badge[data-variant="warning"] {
+    --badge-color: var(--status-amber);
+  }
+
+  .ui-badge[data-variant="error"] {
+    --badge-color: var(--status-red);
+  }
+
+  .ui-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}

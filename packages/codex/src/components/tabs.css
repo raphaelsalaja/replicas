@@ -1,0 +1,176 @@
+[data-style="codex"] {
+  .ui-tabs-list {
+    --tab-height: var(--control-md);
+    --tab-gutter: 12px;
+    --tab-font-size: var(--font-size-small);
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .ui-tabs-tab {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: var(--tab-height);
+    margin: 0;
+    padding: 0 var(--tab-gutter);
+    border: 0;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--tab-font-size);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    letter-spacing: -0.08px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition:
+      background-color var(--speed-quick) ease,
+      color var(--speed-quick) ease,
+      box-shadow var(--speed-quick) ease;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-active]) {
+        background-color: var(--ghost-bg-hover);
+        color: var(--text-primary);
+      }
+    }
+
+    &[data-active] {
+      background-color: var(--button-soft-bg);
+      color: var(--text-primary);
+    }
+
+    &[data-disabled] {
+      color: var(--text-disabled);
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .ui-tabs-list[data-orientation="vertical"] & {
+      justify-content: flex-start;
+      border-radius: var(--radius-control);
+    }
+  }
+
+  .ui-tabs-list[data-variant="segmented"] {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--gray-100);
+
+    &[data-orientation="vertical"] {
+      border-radius: var(--radius-xl);
+    }
+
+    & .ui-tabs-tab {
+      height: calc(var(--tab-height) - 4px);
+      font-weight: var(--font-weight-semibold);
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled], [data-active]) {
+          background-color: color-mix(in srgb, var(--gray-200) 50%, transparent);
+        }
+      }
+
+      &[data-active] {
+        background-color: #ffffff;
+        box-shadow: var(--shadow-thumb);
+      }
+    }
+  }
+
+  &[data-theme="dark"] .ui-tabs-list[data-variant="segmented"] {
+    background-color: #0d0d0d;
+
+    & .ui-tabs-tab[data-active] {
+      background-color: #303030;
+    }
+  }
+
+  .ui-tabs-list[data-size="3xs"] {
+    --tab-height: var(--control-3xs);
+    --tab-gutter: 8px;
+    --tab-font-size: var(--font-size-mini);
+  }
+
+  .ui-tabs-list[data-size="2xs"] {
+    --tab-height: var(--control-2xs);
+    --tab-gutter: 8px;
+    --tab-font-size: var(--font-size-mini);
+  }
+
+  .ui-tabs-list[data-size="xs"] {
+    --tab-height: var(--control-xs);
+    --tab-gutter: 10px;
+  }
+
+  .ui-tabs-list:is([data-size="sm"], [data-size="small"]) {
+    --tab-height: var(--control-sm);
+    --tab-gutter: 10px;
+  }
+
+  .ui-tabs-list:is([data-size="md"], [data-size="medium"]) {
+    --tab-height: var(--control-md);
+    --tab-gutter: 12px;
+  }
+
+  .ui-tabs-list[data-size="lg"] {
+    --tab-height: var(--control-lg);
+    --tab-gutter: 14px;
+  }
+
+  .ui-tabs-list:is([data-size="xl"], [data-size="large"]) {
+    --tab-height: var(--control-xl);
+    --tab-gutter: 16px;
+  }
+
+  .ui-tabs-list[data-size="2xl"] {
+    --tab-height: var(--control-2xl);
+    --tab-gutter: 16px;
+  }
+
+  .ui-tabs-list[data-size="3xl"] {
+    --tab-height: var(--control-3xl);
+    --tab-gutter: 18px;
+    --tab-font-size: var(--font-size-regular);
+  }
+
+  .ui-tabs-panel {
+    border-radius: var(--radius-control);
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    outline: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  }
+}

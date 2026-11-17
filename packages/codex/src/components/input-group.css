@@ -1,0 +1,138 @@
+[data-style="codex"] {
+  .ui-input-group {
+    --input-height: var(--control-md);
+    --input-gutter: 12px;
+    --input-ring: var(--input-border);
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    height: var(--input-height);
+    border-radius: var(--radius-md);
+    background-color: var(--input-bg);
+    box-shadow: inset 0 0 0 1px var(--input-ring);
+    color: var(--input-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    transition: box-shadow var(--speed-quick) ease;
+
+    @media (hover: hover) {
+      &:hover:not(:focus-within) {
+        --input-ring: var(--input-border-hover);
+      }
+    }
+
+    &:focus-within {
+      --input-ring: var(--input-border-focus);
+    }
+
+    &:has(.ui-input-group-input:is([data-invalid], [aria-invalid="true"])) {
+      --input-ring: var(--input-border-invalid);
+    }
+
+    &:has(.ui-input-group-input[data-disabled]) {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-input-group[data-size="3xs"] {
+    --input-height: var(--control-3xs);
+    --input-gutter: 8px;
+
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-input-group[data-size="2xs"] {
+    --input-height: var(--control-2xs);
+    --input-gutter: 8px;
+
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-input-group[data-size="xs"] {
+    --input-height: var(--control-xs);
+    --input-gutter: 8px;
+
+    border-radius: var(--radius-sm);
+  }
+
+  .ui-input-group:is([data-size="sm"], [data-size="small"]) {
+    --input-height: var(--control-sm);
+    --input-gutter: 10px;
+  }
+
+  .ui-input-group[data-size="lg"] {
+    --input-height: var(--control-lg);
+  }
+
+  .ui-input-group:is([data-size="xl"], [data-size="large"]) {
+    --input-height: var(--control-xl);
+    --input-gutter: 14px;
+
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-regular);
+  }
+
+  .ui-input-group[data-size="2xl"] {
+    --input-height: var(--control-2xl);
+    --input-gutter: 16px;
+
+    border-radius: var(--radius-xl);
+    font-size: var(--font-size-regular);
+  }
+
+  .ui-input-group[data-size="3xl"] {
+    --input-height: var(--control-3xl);
+    --input-gutter: 16px;
+
+    border-radius: var(--radius-xl);
+    font-size: var(--font-size-regular);
+  }
+
+  .ui-input-group-addon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    padding: 0 0 0 var(--input-gutter);
+    color: var(--text-secondary);
+    white-space: nowrap;
+
+    &:last-child {
+      padding: 0 var(--input-gutter) 0 0;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-input-group-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 var(--input-gutter);
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--font-weight-normal);
+    outline: none;
+
+    &::placeholder {
+      color: var(--text-faint);
+    }
+
+    .ui-input-group-addon + & {
+      padding-left: 6px;
+    }
+  }
+}

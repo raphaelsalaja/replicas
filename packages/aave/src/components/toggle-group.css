@@ -1,0 +1,101 @@
+[data-style="aave"] {
+  .ui-toggle-group-group {
+    --toggle-group-highlight: var(--bg-4);
+    --toggle-group-item-radius: 10rem;
+    --toggle-group-item-height: 30px;
+    --toggle-group-item-padding: 0 14px;
+    --toggle-group-item-size: var(--font-size-small);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    height: 36px;
+    padding: 3px;
+    border-radius: 10rem;
+    background-color: var(--bg-2);
+    box-shadow: 0 2px 4px 0 var(--shadow-secondary-btn), 0 0 0 1px var(--border-secondary-btn);
+    font-family: var(--font-regular);
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    &[data-disabled] {
+      opacity: 0.3;
+    }
+
+    & > .ui-toggle {
+      height: var(--toggle-group-item-height);
+      padding: var(--toggle-group-item-padding);
+      border-radius: var(--toggle-group-item-radius);
+      font-size: var(--toggle-group-item-size);
+
+      &[data-pressed] {
+        background-color: var(--toggle-group-highlight);
+      }
+
+      &[data-icon-only] {
+        padding: 0;
+      }
+    }
+
+    &[data-orientation="vertical"] > .ui-toggle {
+      justify-content: flex-start;
+      border-radius: 9px;
+    }
+  }
+
+  .ui-toggle-group-group:is([data-size="sm"], [data-size="small"]) {
+    --toggle-group-item-padding: 0 8px;
+  }
+
+  .ui-toggle-group-group[data-variant="icons"] {
+    --toggle-group-item-padding: 4px 8px;
+  }
+
+  .ui-toggle-group-group[data-variant="secondary"] {
+    --toggle-group-highlight: var(--bg-3);
+    --toggle-group-item-radius: 6px;
+    --toggle-group-item-size: var(--font-size-mini);
+
+    border-radius: 8px;
+    background-color: var(--bg-4);
+    box-shadow: none;
+
+    &:is([data-size="sm"], [data-size="small"]) {
+      --toggle-group-item-height: 22px;
+
+      height: 28px;
+    }
+  }
+
+  .ui-toggle-group-group[data-variant="card"] {
+    --toggle-group-highlight: var(--surface-seg-control);
+
+    background-color: var(--surface-seg-control-group);
+    box-shadow: none;
+  }
+
+  .ui-toggle-group-group[data-variant="stacked"] {
+    --toggle-group-highlight: var(--selected);
+    --toggle-group-item-radius: 8px;
+    --toggle-group-item-height: auto;
+    --toggle-group-item-padding: 8px 18px;
+
+    height: auto;
+    padding: 2px;
+    border-radius: 10px;
+    background-color: var(--bg-2);
+  }
+
+  .ui-toggle-group-group[data-variant="ghost"] {
+    --toggle-group-highlight: var(--surface-seg-control-group);
+
+    background-color: transparent;
+    box-shadow: none;
+  }
+}

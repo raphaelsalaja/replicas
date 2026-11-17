@@ -1,0 +1,50 @@
+[data-style="mintlify"] {
+  .ui-otp-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-otp-field-input {
+    box-sizing: border-box;
+    width: 36px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--mint-surface-1);
+    box-shadow: var(--mint-shadow-weak);
+    color: var(--mint-text-strong);
+    font-family: var(--font-monospace);
+    font-size: 16px;
+    font-weight: var(--font-weight-medium);
+    line-height: 24px;
+    text-align: center;
+    caret-color: var(--mint-text-strong);
+    outline: none;
+    transition: box-shadow 0.15s var(--ease-out-quad);
+
+    &:focus-visible {
+      box-shadow: var(--mint-shadow-weak-focus);
+    }
+
+    &:is([data-invalid], [aria-invalid="true"]) {
+      box-shadow: var(--mint-shadow-weak-destructive);
+    }
+
+    &[data-disabled] {
+      background-color: var(--mint-sunken-1);
+    }
+  }
+
+  .ui-otp-field-separator {
+    width: 8px;
+    height: 1px;
+    background-color: var(--mint-stroke-strong);
+  }
+}

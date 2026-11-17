@@ -1,7 +1,0 @@
-{
-  "name": "@replicas/notion",
-  "private": true,
-  "exports": {
-    "./styles.css": "./src/styles.css"
-  }
-}

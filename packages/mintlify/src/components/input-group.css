@@ -1,0 +1,86 @@
+[data-style="mintlify"] {
+  .ui-input-group {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 32px;
+    padding: 0 6px 0 8px;
+    border-radius: 6px;
+    background-color: var(--mint-surface-1);
+    color: var(--mint-text-strong);
+    font-size: 14px;
+    line-height: 20px;
+    transition: background-color 0.15s var(--ease-out-quad);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: var(--mint-shadow-weak);
+      pointer-events: none;
+      transition: box-shadow 0.15s var(--ease-out-quad);
+    }
+
+    &:focus-within::after {
+      box-shadow: var(--mint-shadow-weak-focus);
+    }
+
+    &:has([aria-invalid="true"], [data-invalid])::after {
+      box-shadow: var(--mint-shadow-weak-destructive);
+    }
+
+    &[data-disabled] {
+      background-color: var(--mint-sunken-1);
+      opacity: 0.5;
+    }
+
+    &[data-size="small"] {
+      height: 28px;
+    }
+
+    &:is([data-size="base"], [data-size="medium"], [data-size="large"]) {
+      height: 32px;
+    }
+  }
+
+  .ui-input-group-addon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    color: var(--mint-text-weak);
+    font-size: 14px;
+    white-space: nowrap;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      color: var(--mint-icon-base);
+    }
+  }
+
+  .ui-input-group-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: var(--font-weight-normal);
+    letter-spacing: -0.001em;
+    outline: none;
+
+    &::placeholder {
+      color: var(--mint-text-weak);
+    }
+  }
+}

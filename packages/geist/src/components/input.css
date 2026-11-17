@@ -1,0 +1,95 @@
+[data-style="geist"] {
+  .ui-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border: none;
+    font-family: inherit;
+    color: var(--ds-foreground);
+    outline: none;
+    transition: box-shadow 0.15s var(--ds-ease-in-out);
+
+    &::placeholder {
+      color: var(--ds-gray-700);
+    }
+
+    &[data-disabled] {
+      color: var(--ds-gray-700);
+      cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--ds-accents-3);
+      }
+    }
+  }
+
+  .ui-input[data-variant="default"] {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-control);
+    background-color: var(--ds-background-100);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], :focus-visible) {
+        box-shadow: 0 0 0 1px var(--ds-gray-alpha-500);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--ds-focus-border);
+    }
+
+    &[data-invalid] {
+      box-shadow:
+        0 0 0 1px var(--ds-red-900),
+        0 0 0 4px var(--ds-red-300);
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled], :focus-visible) {
+          box-shadow:
+            0 0 0 1px var(--ds-red-900),
+            0 0 0 4px var(--ds-red-500);
+        }
+      }
+    }
+
+    &[data-disabled] {
+      background-color: var(--ds-gray-100);
+    }
+
+    &[data-size="small"] {
+      height: 32px;
+    }
+
+    &[data-size="large"] {
+      height: 40px;
+      border-radius: 8px;
+      font-size: var(--font-size-regular);
+      line-height: 24px;
+    }
+  }
+
+  .ui-input[data-variant="title"],
+  .ui-input[data-variant="description"] {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .ui-input[data-variant="title"] {
+    font-size: var(--font-size-title3);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.96px;
+    line-height: 32px;
+  }
+
+  .ui-input[data-variant="description"] {
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: 24px;
+  }
+}

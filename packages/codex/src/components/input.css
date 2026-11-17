@@ -1,0 +1,147 @@
+[data-style="codex"] {
+  .ui-input {
+    --input-height: var(--control-md);
+    --input-gutter: 12px;
+    --input-radius: var(--radius-md);
+    --input-font-size: var(--font-size-small);
+    --input-ring: var(--input-border);
+
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border: none;
+    font-family: inherit;
+    color: var(--input-text);
+    outline: none;
+    transition:
+      box-shadow var(--speed-quick) ease,
+      background-color var(--speed-quick) ease,
+      opacity var(--speed-quick) ease;
+
+    &::placeholder {
+      color: var(--text-faint);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-input:is(:not([data-variant]), [data-variant="default"], [data-variant="outline"], [data-variant="soft"]) {
+    height: var(--input-height);
+    padding: 0 var(--input-gutter);
+    border-radius: var(--input-radius);
+    background-color: var(--input-bg);
+    box-shadow: inset 0 0 0 1px var(--input-ring);
+    font-size: var(--input-font-size);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], :focus-visible) {
+        --input-ring: var(--input-border-hover);
+      }
+    }
+
+    &:focus-visible {
+      --input-ring: var(--input-border-focus);
+    }
+
+    &:is([data-invalid], [aria-invalid="true"]) {
+      --input-ring: var(--input-border-invalid);
+    }
+
+    &[data-size="3xs"] {
+      --input-height: var(--control-3xs);
+      --input-gutter: 8px;
+      --input-radius: var(--radius-sm);
+      --input-font-size: var(--font-size-mini);
+    }
+
+    &[data-size="2xs"] {
+      --input-height: var(--control-2xs);
+      --input-gutter: 8px;
+      --input-radius: var(--radius-sm);
+      --input-font-size: var(--font-size-mini);
+    }
+
+    &[data-size="xs"] {
+      --input-height: var(--control-xs);
+      --input-gutter: 8px;
+      --input-radius: var(--radius-sm);
+    }
+
+    &:is([data-size="sm"], [data-size="small"]) {
+      --input-height: var(--control-sm);
+      --input-gutter: 10px;
+    }
+
+    &:is([data-size="md"], [data-size="medium"]) {
+      --input-height: var(--control-md);
+    }
+
+    &[data-size="lg"] {
+      --input-height: var(--control-lg);
+    }
+
+    &:is([data-size="xl"], [data-size="large"]) {
+      --input-height: var(--control-xl);
+      --input-gutter: 14px;
+      --input-radius: var(--radius-lg);
+      --input-font-size: var(--font-size-regular);
+    }
+
+    &[data-size="2xl"] {
+      --input-height: var(--control-2xl);
+      --input-gutter: 16px;
+      --input-radius: var(--radius-xl);
+      --input-font-size: var(--font-size-regular);
+    }
+
+    &[data-size="3xl"] {
+      --input-height: var(--control-3xl);
+      --input-gutter: 16px;
+      --input-radius: var(--radius-xl);
+      --input-font-size: var(--font-size-regular);
+    }
+  }
+
+  .ui-input[data-variant="soft"] {
+    --input-ring: transparent;
+
+    background-color: var(--input-soft-bg);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], :focus-visible) {
+        --input-ring: transparent;
+      }
+    }
+
+    &:focus-visible {
+      --input-ring: var(--alpha-20);
+    }
+  }
+
+  .ui-input[data-variant="title"],
+  .ui-input[data-variant="description"] {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .ui-input[data-variant="title"] {
+    font-size: var(--font-size-title2);
+    font-weight: var(--font-weight-semibold);
+    line-height: 28px;
+    letter-spacing: -0.25px;
+    color: var(--text-primary);
+  }
+
+  .ui-input[data-variant="description"] {
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: 24px;
+    color: var(--text-secondary);
+  }
+}

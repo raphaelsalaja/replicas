@@ -1,0 +1,111 @@
+[data-style="cursor"] {
+  .ui-number-field {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-number-field-scrubArea {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+    letter-spacing: -0.08px;
+    color: var(--text-primary);
+    cursor: ew-resize;
+    user-select: none;
+
+    & label {
+      cursor: inherit;
+    }
+  }
+
+  .ui-number-field-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: 112px;
+    height: 28px;
+    padding: 0 1px;
+    border: 1px solid var(--cursor-stroke-secondary);
+    border-radius: var(--radius-control);
+    background-color: var(--cursor-bg-input);
+    transition: border-color var(--speed-highlight-fade-out) ease;
+
+    &:has(.ui-number-field-input:focus) {
+      border-color: var(--cursor-stroke-primary);
+    }
+
+    &[data-invalid] {
+      border-color: var(--cursor-red);
+    }
+  }
+
+  .ui-number-field-input {
+    box-sizing: border-box;
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--text-primary);
+    outline: none;
+
+    &::placeholder {
+      color: color-mix(in srgb, var(--text-secondary) 50%, transparent);
+    }
+  }
+
+  .ui-number-field-stepper {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--cursor-icon-secondary);
+    cursor: default;
+    user-select: none;
+    transition:
+      background-color var(--speed-quick) ease,
+      color var(--speed-quick) ease;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        color: var(--text-primary);
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    &[data-disabled] {
+      color: var(--text-quaternary);
+    }
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}

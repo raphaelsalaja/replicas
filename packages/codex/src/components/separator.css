@@ -1,0 +1,17 @@
+[data-style="codex"] {
+  .ui-separator {
+    flex-shrink: 0;
+    border: 0;
+    background-color: var(--border-secondary);
+
+    &[data-orientation="horizontal"] {
+      width: 100%;
+      height: 1px;
+    }
+
+    &[data-orientation="vertical"] {
+      align-self: stretch;
+      width: 1px;
+    }
+  }
+}

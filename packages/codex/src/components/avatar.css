@@ -1,0 +1,73 @@
+[data-style="codex"] {
+  .ui-avatar {
+    --avatar-size: 28px;
+    --avatar-image-border: var(--alpha-04);
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    overflow: hidden;
+    vertical-align: middle;
+    border-radius: var(--radius-rounded);
+    background-color: var(--button-soft-bg);
+    color: var(--text-primary);
+    font-size: calc(var(--avatar-size) * 0.5);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    user-select: none;
+  }
+
+  &[data-theme="dark"] .ui-avatar {
+    --avatar-image-border: var(--alpha-15);
+  }
+
+  .ui-avatar[data-size="20"] {
+    --avatar-size: 20px;
+  }
+
+  .ui-avatar:is([data-size="24"], [data-size="small"]) {
+    --avatar-size: 24px;
+  }
+
+  .ui-avatar:is([data-size="28"], [data-size="medium"]) {
+    --avatar-size: 28px;
+  }
+
+  .ui-avatar[data-size="32"] {
+    --avatar-size: 32px;
+  }
+
+  .ui-avatar:is([data-size="40"], [data-size="large"]) {
+    --avatar-size: 40px;
+  }
+
+  .ui-avatar[data-size="48"] {
+    --avatar-size: 48px;
+  }
+
+  .ui-avatar[data-shape="square"] {
+    border-radius: var(--radius-md);
+  }
+
+  .ui-avatar-image {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    outline: 1px solid var(--avatar-image-border);
+    outline-offset: -1px;
+    object-fit: cover;
+  }
+
+  .ui-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-transform: uppercase;
+  }
+}

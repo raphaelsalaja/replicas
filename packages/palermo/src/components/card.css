@@ -1,0 +1,57 @@
+[data-style="palermo"] {
+  .ui-card {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    overflow: hidden;
+    border-radius: var(--radius-12);
+    background-color: var(--color-bg-base);
+    box-shadow: var(--shadow-medium);
+    color: var(--text-primary);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-card[data-variant="secondary"] {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .ui-card[data-variant="tertiary"] {
+    background-color: var(--color-bg-tertiary);
+  }
+
+  .ui-card[data-variant="quaternary"] {
+    background-color: var(--color-bg-quaternary);
+  }
+
+  .ui-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ui-card-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-title3);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-large);
+    letter-spacing: var(--letter-spacing-title);
+  }
+
+  .ui-card-description {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}

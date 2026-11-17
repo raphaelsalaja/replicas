@@ -1,0 +1,90 @@
+[data-style="mintlify"] {
+  .ui-banner {
+    --banner-bg: var(--mint-callout-note-bg);
+    --banner-border: var(--mint-callout-note-border);
+    --banner-text: var(--mint-callout-note-text);
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+    overflow: hidden;
+    border: 1px solid var(--banner-border);
+    border-radius: 16px;
+    background-color: var(--banner-bg);
+    color: var(--banner-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-banner[data-variant="note"] {
+    --banner-bg: var(--mint-callout-note-bg);
+    --banner-border: var(--mint-callout-note-border);
+    --banner-text: var(--mint-callout-note-text);
+  }
+
+  .ui-banner[data-variant="warning"] {
+    --banner-bg: var(--mint-callout-warning-bg);
+    --banner-border: var(--mint-callout-warning-border);
+    --banner-text: var(--mint-callout-warning-text);
+  }
+
+  .ui-banner[data-variant="info"] {
+    --banner-bg: var(--mint-callout-info-bg);
+    --banner-border: var(--mint-callout-info-border);
+    --banner-text: var(--mint-callout-info-text);
+  }
+
+  .ui-banner:is([data-variant="tip"], [data-variant="check"], [data-variant="success"]) {
+    --banner-bg: var(--mint-callout-tip-bg);
+    --banner-border: var(--mint-callout-tip-border);
+    --banner-text: var(--mint-callout-tip-text);
+  }
+
+  .ui-banner:is([data-variant="danger"], [data-variant="error"]) {
+    --banner-bg: var(--mint-callout-danger-bg);
+    --banner-border: var(--mint-callout-danger-border);
+    --banner-text: var(--mint-callout-danger-text);
+  }
+
+  .ui-banner-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: 16px;
+    height: 20px;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-banner-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-banner-title {
+    margin: 0;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .ui-banner-description {
+    margin: 0;
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-banner-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    align-self: center;
+    gap: 8px;
+  }
+}

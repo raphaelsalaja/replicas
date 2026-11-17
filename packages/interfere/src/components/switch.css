@@ -1,0 +1,116 @@
+[data-style="interfere"] {
+  .ui-switch {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-start;
+    width: 24px;
+    height: 16px;
+    margin: 0;
+    padding: 2px;
+    border: 0;
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-component);
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: var(--speed-quick);
+    transition-timing-function: var(--ease-default);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: var(--radius-rounded);
+    }
+
+    @media (pointer: coarse) {
+      &::before {
+        inset: -6px;
+      }
+    }
+
+    &:not([data-disabled]) {
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--color-component-hover);
+        }
+      }
+
+      &:active {
+        background-color: var(--color-component-active);
+      }
+
+      &[data-checked] {
+        background-color: var(--color-brand-solid);
+
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--color-brand-solid-hover);
+          }
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    &[data-disabled] {
+      background-color: var(--color-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-switch-thumb {
+    display: block;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-on-brand-solid-foreground);
+    pointer-events: none;
+    transition-property: translate, width;
+    transition-duration: var(--speed-quick);
+    transition-timing-function: ease;
+
+    .ui-switch:not([data-disabled]):hover > & {
+      width: 14px;
+    }
+
+    .ui-switch:not([data-disabled]):active > & {
+      width: 16px;
+    }
+
+    &[data-checked] {
+      translate: calc(20px - 100%) 0;
+    }
+
+    .ui-switch[data-disabled] > & {
+      background-color: var(--color-disabled-foreground);
+    }
+  }
+
+  .ui-switch[data-size="md"] {
+    width: 44px;
+    height: 28px;
+
+    & > .ui-switch-thumb {
+      width: 24px;
+      height: 24px;
+
+      &[data-checked] {
+        translate: calc(40px - 100%) 0;
+      }
+    }
+
+    &:not([data-disabled]):hover > .ui-switch-thumb {
+      width: 26px;
+    }
+
+    &:not([data-disabled]):active > .ui-switch-thumb {
+      width: 28px;
+    }
+  }
+}

@@ -1,0 +1,111 @@
+[data-style="cursor"] {
+  .ui-badge {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background-color: var(--cursor-bg-tertiary);
+    color: var(--text-primary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+    letter-spacing: 0;
+    white-space: nowrap;
+    -webkit-font-smoothing: antialiased;
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-badge[data-size="sm"] {
+    padding: 0 4px;
+  }
+
+  .ui-badge:is([data-size="md"], [data-size="medium"]) {
+    padding: 2px 4px;
+  }
+
+  .ui-badge-dot {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  .ui-badge:is([data-variant="secondary"], [data-variant="default"]) {
+    background-color: var(--cursor-bg-tertiary);
+    color: var(--text-primary);
+
+    & .ui-badge-dot {
+      background-color: var(--cursor-icon-tertiary);
+    }
+  }
+
+  .ui-badge:is([data-variant="accent"], [data-variant="info"]) {
+    background-color: var(--cursor-bg-accent-tertiary);
+    color: var(--cursor-text-accent);
+
+    & .ui-badge-dot {
+      background-color: var(--cursor-icon-accent);
+    }
+  }
+
+  .ui-badge[data-variant="success"] {
+    background-color: var(--cursor-bg-success-soft);
+    color: var(--cursor-text-success);
+
+    & .ui-badge-dot {
+      background-color: var(--cursor-icon-green);
+    }
+  }
+
+  .ui-badge[data-variant="warning"] {
+    background-color: var(--cursor-bg-warning-soft);
+    color: var(--cursor-text-warning);
+
+    & .ui-badge-dot {
+      background-color: var(--cursor-icon-yellow);
+    }
+  }
+
+  .ui-badge:is([data-variant="danger"], [data-variant="error"]) {
+    background-color: var(--cursor-bg-danger-soft);
+    color: var(--cursor-text-danger);
+
+    & .ui-badge-dot {
+      background-color: var(--cursor-icon-red);
+    }
+  }
+
+  .ui-badge[data-variant="cyan"] {
+    background-color: var(--cursor-bg-cyan-secondary);
+    color: var(--cursor-text-cyan);
+  }
+
+  .ui-badge[data-variant="purple"] {
+    background-color: var(--cursor-bg-purple-secondary);
+    color: var(--cursor-text-purple);
+  }
+
+  .ui-badge[data-variant="magenta"] {
+    background-color: var(--cursor-bg-magenta-secondary);
+    color: var(--cursor-text-magenta);
+  }
+
+  .ui-badge[data-variant="orange"] {
+    background-color: var(--cursor-bg-orange-secondary);
+    color: var(--cursor-text-orange);
+  }
+
+  .ui-badge[data-variant="brand"] {
+    background-color: var(--cursor-bg-brand-secondary);
+    color: var(--cursor-text-brand);
+  }
+}

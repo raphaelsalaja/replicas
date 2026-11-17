@@ -4,11 +4,12 @@ const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : bas
 
 type RootProps = Omit<BaseAvatar.Root.Props, "className"> & {
   className?: string;
-  size?: "small" | "medium" | "large";
+  size?: string;
+  shape?: string;
 };
 
-function Root({ className, size = "medium", ...props }: RootProps) {
-  return <BaseAvatar.Root className={join("ui-avatar", className)} data-size={size} {...props} />;
+function Root({ className, size = "medium", shape, ...props }: RootProps) {
+  return <BaseAvatar.Root className={join("ui-avatar", className)} data-size={size} data-shape={shape} {...props} />;
 }
 
 function Image({ className, ...props }: Omit<BaseAvatar.Image.Props, "className"> & { className?: string }) {

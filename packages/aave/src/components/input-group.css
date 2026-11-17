@@ -1,0 +1,108 @@
+[data-style="aave"] {
+  .ui-input-group {
+    --input-ring: var(--input-border);
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-control);
+    background-color: var(--input-bg);
+    box-shadow: 0 0 0 1px var(--input-ring);
+    color: var(--input-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    transition:
+      box-shadow 0.2s,
+      background-color 0.2s;
+
+    @media (hover: hover) {
+      &:hover:not(:focus-within) {
+        --input-ring: var(--input-border-hover);
+      }
+    }
+
+    &:focus-within {
+      --input-ring: var(--input-border-hover);
+
+      background-color: var(--bg-2);
+    }
+
+    &:has(.ui-input-group-input[data-disabled]) {
+      background-color: var(--bg-3);
+      opacity: 0.6;
+    }
+  }
+
+  .ui-input-group:is([data-size="sm"], [data-size="small"]) {
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--sunken-1);
+    box-shadow: none;
+
+    &:focus-within {
+      box-shadow: 0 0 0 1px var(--input-ring);
+    }
+  }
+
+  .ui-input-group:is([data-size="md"], [data-size="medium"]) {
+    height: 36px;
+  }
+
+  .ui-input-group:is([data-size="lg"], [data-size="large"]) {
+    height: 40px;
+  }
+
+  .ui-input-group[data-size="xl"] {
+    height: 44px;
+    padding: 0 17px;
+    border-radius: 12px;
+    font-size: var(--font-size-regular);
+  }
+
+  .ui-input-group-addon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    margin-right: 8px;
+    color: var(--fg-3);
+    white-space: nowrap;
+
+    &:last-child {
+      margin-right: 0;
+      margin-left: 8px;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-input-group-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--font-weight-normal);
+    outline: none;
+
+    &::placeholder {
+      color: var(--fg-4);
+    }
+
+    .ui-input-group-addon + & {
+      padding-left: 0;
+    }
+  }
+}

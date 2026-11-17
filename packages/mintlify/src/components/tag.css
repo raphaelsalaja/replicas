@@ -1,0 +1,103 @@
+[data-style="mintlify"] {
+  .ui-tag {
+    --tag-bg: rgb(245 245 244 / 0.5);
+    --tag-text: rgb(87 83 78);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: var(--tag-bg);
+    color: var(--tag-text);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    white-space: nowrap;
+    vertical-align: middle;
+
+    &[data-removable] {
+      padding-right: 4px;
+    }
+  }
+
+  .ui-tag[data-variant="required"] {
+    --tag-bg: rgb(254 226 226 / 0.5);
+    --tag-text: rgb(220 38 38);
+  }
+
+  &[data-theme="dark"] {
+    & .ui-tag {
+      --tag-bg: rgb(255 255 255 / 0.05);
+      --tag-text: rgb(231 229 228);
+    }
+
+    & .ui-tag[data-variant="required"] {
+      --tag-bg: rgb(248 113 113 / 0.1);
+      --tag-text: rgb(252 165 165);
+    }
+  }
+
+  .ui-tag-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: var(--radius-rounded);
+    background-color: var(--tag-color, currentColor);
+  }
+
+  .ui-tag-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-tag-remove {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background-color: transparent;
+    color: inherit;
+    opacity: 0.6;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      opacity 0.15s;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: rgb(10 13 12 / 0.05);
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 0;
+      opacity: 1;
+    }
+  }
+
+  &[data-theme="dark"] .ui-tag-remove {
+    @media (hover: hover) {
+      &:hover {
+        background-color: rgb(255 255 255 / 0.08);
+      }
+    }
+  }
+}

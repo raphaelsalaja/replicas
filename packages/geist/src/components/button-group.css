@@ -1,0 +1,44 @@
+[data-style="geist"] {
+  .ui-button-group {
+    display: inline-flex;
+    align-items: stretch;
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+    }
+
+    & > .ui-button {
+      position: relative;
+
+      &:focus-visible {
+        z-index: 1;
+      }
+    }
+
+    &[data-orientation="horizontal"] > .ui-button {
+      &:not(:first-child) {
+        margin-left: 1px;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+
+      &:not(:last-child) {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+    }
+
+    &[data-orientation="vertical"] > .ui-button {
+      &:not(:first-child) {
+        margin-top: 1px;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+      }
+
+      &:not(:last-child) {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+    }
+  }
+}

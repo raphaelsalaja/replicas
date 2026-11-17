@@ -1,0 +1,107 @@
+[data-style="clerk"] {
+  .ui-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--clerk-radius-xl);
+    background-color: var(--clerk-background);
+    box-shadow: var(--clerk-shadow-popover);
+    color: var(--clerk-foreground);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+
+    &:has(> .ui-card-footer) {
+      background: var(--clerk-muted);
+    }
+  }
+
+  .ui-card-header,
+  .ui-card-content {
+    background-color: var(--clerk-background);
+  }
+
+  .ui-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 32px 40px 0;
+    text-align: center;
+
+    &:last-child,
+    &:has(+ .ui-card-footer) {
+      padding-bottom: 32px;
+    }
+  }
+
+  .ui-card-title {
+    margin: 0;
+    color: var(--clerk-foreground);
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-large);
+  }
+
+  .ui-card-description {
+    margin: 0;
+    color: var(--clerk-muted-foreground);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-small);
+    text-wrap: pretty;
+  }
+
+  .ui-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px 40px;
+  }
+
+  .ui-card:has(> .ui-card-footer) > :nth-last-child(2) {
+    position: relative;
+    z-index: 1;
+    border-radius: 0 0 var(--clerk-radius-lg) var(--clerk-radius-lg);
+    box-shadow:
+      var(--clerk-shadow-card-content),
+      0 0 0 1px var(--clerk-neutral-50);
+    clip-path: inset(0 -8px -8px);
+  }
+
+  .ui-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: -8px;
+    padding: 24px 32px 16px;
+    color: var(--clerk-muted-foreground);
+  }
+
+  .ui-card[data-variant="flush"] {
+    gap: 32px;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    & > .ui-card-header,
+    & > .ui-card-content,
+    & > .ui-card-footer {
+      padding: 0;
+      background: transparent;
+    }
+
+    & > :nth-last-child(2) {
+      border-radius: 0;
+      box-shadow: none;
+      clip-path: none;
+    }
+
+    & > .ui-card-footer {
+      margin-top: 0;
+    }
+  }
+}

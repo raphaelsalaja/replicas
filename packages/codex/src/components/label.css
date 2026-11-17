@@ -1,0 +1,23 @@
+[data-style="codex"] {
+  .ui-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+  }
+
+  .ui-label-required {
+    margin-left: -4px;
+    color: var(--danger-text);
+  }
+
+  .ui-label-optional {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+  }
+}

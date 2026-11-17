@@ -1,0 +1,44 @@
+[data-style="linear"] {
+  .ui-link {
+    display: inline;
+    border-radius: 2px;
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in lch, currentColor 35%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    transition:
+      color 0.15s,
+      text-decoration-color 0.15s;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text-primary);
+        text-decoration-color: currentColor;
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 1px;
+    }
+  }
+
+  .ui-link[data-variant="muted"] {
+    color: var(--text-tertiary);
+  }
+
+  .ui-link[data-variant="accent"] {
+    color: var(--accent);
+  }
+
+  .ui-link-external {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 2px;
+    vertical-align: -1px;
+  }
+}

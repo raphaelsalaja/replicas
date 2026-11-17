@@ -1,0 +1,96 @@
+[data-style="cursor"] {
+  .ui-input-group {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 28px;
+    padding: 4px 8px;
+    border: 1px solid var(--cursor-stroke-secondary);
+    border-radius: var(--radius-control);
+    background-color: var(--cursor-bg-input);
+    transition:
+      color var(--speed-highlight-fade-out) ease,
+      background-color var(--speed-highlight-fade-out) ease,
+      border-color var(--speed-highlight-fade-out) ease;
+
+    &:focus-within {
+      border-color: var(--cursor-stroke-primary);
+    }
+
+    &:has([aria-invalid="true"]) {
+      border-color: var(--cursor-red);
+    }
+
+    &:has(:disabled) {
+      border-color: var(--cursor-stroke-tertiary);
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-input-group[data-size="md"] {
+    gap: 4px;
+    height: 24px;
+    padding: 4px 5px;
+    border-radius: 6px;
+  }
+
+  .ui-input-group[data-size="lg"] {
+    gap: 6px;
+    height: 28px;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+
+  .ui-input-group[data-size="xl"] {
+    gap: 8px;
+    height: 32px;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+
+  .ui-input-group-addon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    color: var(--cursor-icon-secondary);
+    font-size: var(--font-size-small);
+    line-height: 18px;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-input-group-input {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
+    letter-spacing: 0;
+    outline: none;
+
+    &::placeholder {
+      color: color-mix(in srgb, var(--text-secondary) 50%, transparent);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--text-quaternary);
+      }
+    }
+  }
+}

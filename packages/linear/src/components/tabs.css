@@ -2,7 +2,7 @@
   .ui-tabs-list {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
 
     &[data-orientation="vertical"] {
       flex-direction: column;
@@ -11,16 +11,17 @@
   }
 
   .ui-tabs-tab {
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    height: 24px;
+    height: 28px;
     margin: 0;
-    padding: 0 8px;
-    border: none;
+    padding: 0 10px;
+    border: 0.5px solid transparent;
     border-radius: var(--radius-rounded);
-    background-color: transparent;
+    background-color: var(--button-secondary-bg);
     color: var(--text-tertiary);
     font-family: inherit;
     font-size: var(--font-size-mini);
@@ -31,26 +32,38 @@
     cursor: default;
     transition:
       background-color 0.15s,
-      color 0.15s,
-      box-shadow 0.15s;
+      color 0.15s;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow:
+        0 0 0 0.5px var(--button-ring),
+        var(--shadow-low);
+      pointer-events: none;
+    }
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
     }
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-active]) {
-        background-color: var(--ghost-bg-hover);
-        color: var(--ghost-text-hover);
+        background-color: var(--bg-hover);
+        color: var(--text-secondary);
       }
     }
 
     &[data-active] {
-      background-color: var(--chip-bg);
+      background-color: var(--button-tab-active);
       color: var(--text-primary);
-      box-shadow:
-        0 0 0 0.5px var(--chip-ring),
-        var(--shadow-low);
+
+      &::after {
+        box-shadow: 0 0 0 0.5px var(--button-ring);
+      }
     }
 
     &[data-disabled] {
@@ -61,6 +74,22 @@
       width: 14px;
       height: 14px;
       flex-shrink: 0;
+    }
+  }
+
+  .ui-tabs-list[data-size="small"] .ui-tabs-tab {
+    height: 24px;
+    padding: 0 8px;
+  }
+
+  .ui-tabs-list[data-size="normal"] .ui-tabs-tab {
+    height: 32px;
+    padding: 0 12px;
+    font-size: var(--font-size-small);
+
+    & svg {
+      width: 16px;
+      height: 16px;
     }
   }
 

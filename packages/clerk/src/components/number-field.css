@@ -1,0 +1,120 @@
+[data-style="clerk"] {
+  .ui-number-field {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-number-field-scrubArea {
+    color: var(--clerk-foreground);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+    cursor: ew-resize;
+    user-select: none;
+
+    & label {
+      cursor: inherit;
+    }
+  }
+
+  .ui-number-field-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 4px;
+    border-radius: var(--clerk-radius-md);
+    background-color: var(--clerk-input);
+    box-shadow: var(--clerk-shadow-input);
+    transition-property: background-color, box-shadow;
+    transition-timing-function: ease;
+    transition-duration: var(--clerk-duration-slow);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        box-shadow: var(--clerk-shadow-input-hover);
+      }
+    }
+
+    &:has(.ui-number-field-input:focus) {
+      box-shadow: var(--clerk-shadow-input-focus);
+    }
+
+    &[data-invalid] {
+      box-shadow: var(--clerk-shadow-input-invalid);
+    }
+
+    &[data-invalid]:has(.ui-number-field-input:focus) {
+      box-shadow: var(--clerk-shadow-input-invalid-focus);
+    }
+  }
+
+  .ui-number-field-input {
+    box-sizing: border-box;
+    width: 6ch;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--clerk-input-foreground);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+
+    &::placeholder {
+      color: var(--clerk-muted-foreground);
+    }
+  }
+
+  .ui-number-field-stepper {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--clerk-radius-sm);
+    background-color: transparent;
+    color: var(--clerk-muted-foreground);
+    cursor: pointer;
+    user-select: none;
+    outline: 0;
+    transition-property: background-color, color, box-shadow;
+    transition-duration: var(--clerk-duration-controls);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--clerk-neutral-50);
+        color: var(--clerk-foreground);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--clerk-ring);
+    }
+
+    &[data-disabled] {
+      color: var(--clerk-neutral-300);
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}

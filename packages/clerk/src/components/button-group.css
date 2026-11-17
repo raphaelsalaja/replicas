@@ -1,0 +1,56 @@
+[data-style="clerk"] {
+  .ui-button-group {
+    display: inline-flex;
+    isolation: isolate;
+    border-radius: var(--clerk-radius-md);
+    box-shadow: var(--clerk-shadow-outline-ring);
+
+    & > .ui-button[data-variant] {
+      --button-shadow: 0 0 #0000;
+    }
+
+    & > .ui-button {
+      border-radius: 0;
+
+      &:focus-visible {
+        z-index: 1;
+      }
+    }
+  }
+
+  .ui-button-group[data-orientation="horizontal"] > .ui-button {
+    &:first-child {
+      border-start-start-radius: var(--clerk-radius-md);
+      border-end-start-radius: var(--clerk-radius-md);
+    }
+
+    &:last-child {
+      border-start-end-radius: var(--clerk-radius-md);
+      border-end-end-radius: var(--clerk-radius-md);
+    }
+
+    & + .ui-button {
+      border-inline-start: 1px solid var(--clerk-neutral-100);
+    }
+  }
+
+  .ui-button-group[data-orientation="vertical"] {
+    flex-direction: column;
+
+    & > .ui-button {
+      &:first-child {
+        border-start-start-radius: var(--clerk-radius-md);
+        border-start-end-radius: var(--clerk-radius-md);
+      }
+
+      &:last-child {
+        border-end-start-radius: var(--clerk-radius-md);
+        border-end-end-radius: var(--clerk-radius-md);
+      }
+
+      & + .ui-button {
+        border-top: 1px solid var(--clerk-neutral-100);
+      }
+    }
+  }
+}

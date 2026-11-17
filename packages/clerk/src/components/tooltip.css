@@ -1,0 +1,63 @@
+[data-style="clerk"] {
+  .ui-tooltip-popup {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 240px;
+    padding: 4px 6px;
+    border-radius: var(--clerk-radius-md);
+    background-color: black;
+    color: white;
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      opacity var(--clerk-duration-slow),
+      transform var(--clerk-duration-slow);
+
+    &[data-side="top"] {
+      translate: 0 2px;
+    }
+
+    &[data-side="bottom"] {
+      translate: 0 -2px;
+    }
+
+    &[data-side="left"] {
+      translate: 2px 0;
+    }
+
+    &[data-side="right"] {
+      translate: -2px 0;
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    &[data-side="top"][data-starting-style],
+    &[data-side="top"][data-ending-style] {
+      transform: translateY(4px);
+    }
+
+    &[data-instant] {
+      transition-duration: 0s;
+    }
+  }
+
+  .ui-tooltip-label {
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-tooltip-popup > kbd {
+    padding: 0 4px;
+    border-radius: var(--clerk-radius-sm);
+    background-color: rgb(255 255 255 / 0.15);
+    box-shadow: none;
+    color: rgb(255 255 255 / 0.73);
+  }
+}

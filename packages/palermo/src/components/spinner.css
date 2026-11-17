@@ -1,0 +1,60 @@
+[data-style="palermo"] {
+  .ui-spinner,
+  .ui-button-spinner {
+    --spinner-size: 16px;
+    --spinner-ring: #e8e8e8;
+    --spinner-head: #000;
+    --spinner-inset: calc(var(--spinner-size) / 16);
+    --spinner-stroke: calc(var(--spinner-size) * 1.5 / 16);
+    box-sizing: border-box;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--spinner-size);
+    height: var(--spinner-size);
+    border-radius: var(--radius-rounded);
+    background:
+      conic-gradient(from 0deg, transparent, var(--spinner-head) 90deg, transparent 90deg),
+      var(--spinner-ring);
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--spinner-inset) - var(--spinner-stroke) - 0.5px),
+      #000 calc(100% - var(--spinner-inset) - var(--spinner-stroke)),
+      #000 calc(100% - var(--spinner-inset)),
+      transparent calc(100% - var(--spinner-inset) + 0.5px)
+    );
+    vertical-align: middle;
+    animation: palermo-spinner-spin 0.4s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: palermo-spinner-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  }
+
+  .ui-spinner:is([data-size="16"], [data-size="medium"]) {
+    --spinner-size: 16px;
+  }
+
+  .ui-spinner:is([data-size="24"], [data-size="large"]) {
+    --spinner-size: 24px;
+  }
+
+  .ui-spinner[data-size="32"] {
+    --spinner-size: 32px;
+  }
+
+  .ui-spinner[data-size="48"] {
+    --spinner-size: 48px;
+  }
+}
+
+@keyframes palermo-spinner-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes palermo-spinner-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

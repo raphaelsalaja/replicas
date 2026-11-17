@@ -1,0 +1,26 @@
+[data-style="geist"] {
+  .ui-kbd {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: var(--radius-kbd);
+    background-color: var(--ds-background-100);
+    box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 1;
+    color: var(--ds-gray-1000);
+
+    &[data-size="small"] {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 4px;
+      font-size: var(--font-size-micro);
+    }
+  }
+}

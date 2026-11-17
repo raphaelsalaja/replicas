@@ -1,0 +1,206 @@
+[data-style="palermo"] {
+  .ui-toast-viewport {
+    position: fixed;
+    z-index: 1;
+    right: 32px;
+    bottom: 32px;
+    width: 384px;
+    max-width: calc(100vw - 32px);
+  }
+
+  .ui-toast {
+    --gap: 16px;
+    --peek: 14px;
+    --scale: calc(max(0, 1 - (var(--toast-index) * 0.05)));
+    --shrink: calc(1 - var(--scale));
+    --height: var(--toast-frontmost-height, var(--toast-height));
+    --offset-y: calc(
+      var(--toast-offset-y) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-movement-y)
+    );
+    box-sizing: border-box;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: calc(1000 - var(--toast-index));
+    width: 100%;
+    height: var(--height);
+    border-radius: var(--radius-12);
+    background-color: var(--color-bg-primary);
+    box-shadow: var(--shadow-high);
+    color: var(--text-primary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
+    cursor: default;
+    user-select: none;
+    transform-origin: bottom center;
+    transform: translateX(var(--toast-swipe-movement-x))
+      translateY(
+        calc(var(--toast-swipe-movement-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
+      )
+      scale(var(--scale));
+    transition:
+      transform var(--speed-slow) var(--ease-toast),
+      opacity var(--speed-slow) var(--ease-toast),
+      filter var(--speed-slow) var(--ease-toast),
+      height var(--speed-slow) var(--ease-toast);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: calc(var(--gap) + 1px);
+    }
+
+    &[data-expanded] {
+      height: var(--toast-height);
+      transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--offset-y));
+    }
+
+    &[data-starting-style] {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(16px);
+    }
+
+    &[data-limited] {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+      filter: blur(6px);
+
+      &[data-swipe-direction="down"] {
+        transform: translateY(calc(var(--toast-swipe-movement-y) + 100% + 32px));
+      }
+
+      &[data-swipe-direction="right"] {
+        transform: translateX(calc(var(--toast-swipe-movement-x) + 100% + 32px)) translateY(var(--offset-y));
+      }
+    }
+
+    &[data-swiping] {
+      transition-duration: 0s;
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+  }
+
+  .ui-toast-content {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    overflow: hidden;
+    transition: opacity var(--speed-slow) var(--ease-toast);
+
+    &[data-behind] {
+      opacity: 0;
+    }
+
+    &[data-expanded] {
+      opacity: 1;
+    }
+  }
+
+  .ui-toast-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-toast-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-regular);
+  }
+
+  .ui-toast-description {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-toast-action {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    align-self: center;
+    height: 24px;
+    padding: 0 8px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: var(--chip-bg);
+    box-shadow: var(--shadow-low);
+    color: var(--chip-text);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-mini);
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--chip-bg-hover);
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+  }
+
+  .ui-toast-close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-4);
+    background-color: transparent;
+    color: var(--text-tertiary);
+    opacity: 0.7;
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color 0.15s,
+      opacity 0.15s;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--bg-secondary);
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible {
+      opacity: 1;
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+  }
+}

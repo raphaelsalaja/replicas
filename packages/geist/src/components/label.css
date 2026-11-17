@@ -1,0 +1,20 @@
+[data-style="geist"] {
+  .ui-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    color: var(--ds-gray-900);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 19.5px;
+    cursor: default;
+  }
+
+  .ui-label-required {
+    color: var(--ds-red-900);
+  }
+
+  .ui-label-optional {
+    color: var(--ds-gray-700);
+  }
+}

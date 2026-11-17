@@ -1,0 +1,91 @@
+[data-style="palermo"] {
+  .ui-button-group {
+    display: inline-flex;
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-low);
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+    }
+  }
+
+  .ui-button-group[data-orientation] > .ui-button {
+    box-shadow: none;
+
+    &:active {
+      scale: 1;
+    }
+  }
+
+  .ui-button-group[data-orientation="horizontal"] > .ui-button {
+    &:not(:first-child) {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+
+    &:not(:last-child) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+
+  .ui-button-group[data-orientation="vertical"] > .ui-button {
+    &:not(:first-child) {
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+
+    &:not(:last-child) {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+
+  .ui-button-group:not([data-variant="ghost"]) > .ui-button + .ui-button::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 1px;
+    background-color: currentColor;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .ui-button-group[data-orientation="vertical"]:not([data-variant="ghost"]) > .ui-button + .ui-button::before {
+    inset-block: 0 auto;
+    inset-inline: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .ui-button-group[data-variant="primary"] > .ui-button:not([data-disabled]) {
+    background-color: var(--accent);
+    color: var(--accent-text);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--accent-hover);
+      }
+    }
+  }
+
+  .ui-button-group[data-variant="ghost"] {
+    box-shadow: none;
+
+    & > .ui-button:not([data-disabled]) {
+      background-color: transparent;
+      color: var(--ghost-text);
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--ghost-bg-hover);
+        }
+      }
+    }
+
+    &:has(> .ui-button:hover:not([data-disabled])) > .ui-button:not(:hover, [data-disabled]) {
+      background-color: color-mix(in srgb, var(--color-control-hover-opacity) 50%, transparent);
+    }
+  }
+}

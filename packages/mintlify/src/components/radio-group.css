@@ -1,0 +1,63 @@
+[data-style="mintlify"] {
+  .ui-radio-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ui-radio-group-item {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-rounded);
+    background-color: var(--mint-surface-2);
+    box-shadow: var(--mint-shadow-weak);
+    cursor: pointer;
+    transition:
+      background-color 0.15s var(--ease-out-quad),
+      box-shadow 0.15s var(--ease-out-quad),
+      opacity 0.15s var(--ease-out-quad);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-checked]) {
+        background-color: var(--button-secondary-bg-hover);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--mint-shadow-weak-focus);
+    }
+
+    &[data-checked] {
+      background-color: var(--mint-brand-base);
+      box-shadow: var(--mint-shadow-layer-1), var(--mint-shadow-inset);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  .ui-radio-group-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &[data-checked]::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-rounded);
+      background-color: var(--mint-on-brand);
+    }
+  }
+}

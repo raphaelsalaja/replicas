@@ -1,0 +1,144 @@
+[data-style="codex"] {
+  .ui-toggle {
+    --toggle-height: var(--control-lg);
+    --toggle-gutter: 14px;
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: var(--toggle-height);
+    min-width: var(--toggle-height);
+    margin: 0;
+    padding: 0 var(--toggle-gutter);
+    border: 1px solid transparent;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    letter-spacing: -0.08px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition:
+      background-color var(--speed-quick) ease,
+      border-color var(--speed-quick) ease,
+      color var(--speed-quick) ease,
+      opacity var(--speed-quick) ease;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-pressed]) {
+        background-color: var(--ghost-bg-hover);
+        color: var(--text-primary);
+      }
+    }
+
+    &[data-pressed] {
+      background-color: var(--button-soft-bg);
+      color: var(--text-primary);
+    }
+
+    &[data-disabled] {
+      color: var(--text-disabled);
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-toggle[data-variant="outline"] {
+    border-color: var(--button-ring);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-pressed]) {
+        border-color: var(--button-ring-hover);
+        background-color: var(--alpha-02);
+      }
+    }
+
+    &[data-pressed] {
+      border-color: var(--button-ring-hover);
+      background-color: var(--button-soft-bg);
+    }
+  }
+
+  .ui-toggle[data-size="3xs"] {
+    --toggle-height: var(--control-3xs);
+    --toggle-gutter: 8px;
+
+    gap: 3px;
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-toggle[data-size="2xs"] {
+    --toggle-height: var(--control-2xs);
+    --toggle-gutter: 8px;
+
+    gap: 4px;
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-toggle[data-size="xs"] {
+    --toggle-height: var(--control-xs);
+    --toggle-gutter: 10px;
+
+    gap: 4px;
+  }
+
+  .ui-toggle:is([data-size="sm"], [data-size="small"]) {
+    --toggle-height: var(--control-sm);
+    --toggle-gutter: 12px;
+
+    gap: 4px;
+  }
+
+  .ui-toggle[data-size="md"] {
+    --toggle-height: var(--control-md);
+    --toggle-gutter: 14px;
+  }
+
+  .ui-toggle:is([data-size="lg"], [data-size="medium"]) {
+    --toggle-height: var(--control-lg);
+    --toggle-gutter: 14px;
+  }
+
+  .ui-toggle[data-size="xl"] {
+    --toggle-height: var(--control-xl);
+    --toggle-gutter: 16px;
+  }
+
+  .ui-toggle:is([data-size="2xl"], [data-size="large"]) {
+    --toggle-height: var(--control-2xl);
+    --toggle-gutter: 18px;
+  }
+
+  .ui-toggle[data-size="3xl"] {
+    --toggle-height: var(--control-3xl);
+    --toggle-gutter: 20px;
+
+    font-size: var(--font-size-regular);
+  }
+
+  .ui-toggle:is([data-size="3xs"], [data-size="2xs"], [data-size="xs"], [data-size="sm"], [data-size="small"]) svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ui-toggle[data-icon-only] {
+    width: var(--toggle-height);
+    padding: 0;
+  }
+}

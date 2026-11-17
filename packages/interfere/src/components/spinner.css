@@ -1,0 +1,51 @@
+[data-style="interfere"] {
+  .ui-spinner,
+  .ui-button-spinner {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    background: conic-gradient(color-mix(in srgb, currentColor 15%, transparent), currentColor);
+    mask:
+      repeating-conic-gradient(from -6deg, #000 0deg 12deg, transparent 12deg 30deg),
+      radial-gradient(closest-side, transparent 48%, #000 52%, #000 94%, transparent 98%);
+    mask-composite: intersect;
+    animation: interfere-spinner-spin 1.2s steps(12) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  .ui-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    color: var(--color-secondary-foreground-solid);
+  }
+
+  .ui-spinner[data-size="12"] {
+    width: 12px;
+    height: 12px;
+  }
+
+  .ui-spinner[data-size="14"] {
+    width: 14px;
+    height: 14px;
+  }
+
+  .ui-spinner[data-size="20"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ui-spinner[data-size="24"] {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@keyframes interfere-spinner-spin {
+  to {
+    rotate: 360deg;
+  }
+}

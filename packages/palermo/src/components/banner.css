@@ -1,0 +1,96 @@
+[data-style="palermo"] {
+  .ui-banner {
+    --banner-icon: var(--color-fill-secondary);
+    --banner-description: var(--text-secondary);
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--color-fill-quaternary);
+    border-radius: var(--radius-6);
+    background-color: var(--color-bg-secondary);
+    color: var(--text-primary);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+
+    &:not(:has(.ui-banner-description)) {
+      align-items: center;
+    }
+  }
+
+  .ui-banner:is([data-variant="green"], [data-variant="success"]) {
+    --banner-icon: var(--color-green-base);
+    --banner-description: color-mix(in srgb, var(--text-primary) 70%, transparent);
+    border-color: var(--color-green-border);
+    background-color: color-mix(in srgb, var(--color-green-muted-fill) 50%, transparent);
+  }
+
+  .ui-banner:is([data-variant="blue"], [data-variant="info"]) {
+    --banner-icon: var(--color-blue-base);
+    --banner-description: color-mix(in srgb, var(--text-primary) 70%, transparent);
+    border-color: var(--color-blue-border);
+    background-color: var(--color-blue-muted-fill);
+  }
+
+  .ui-banner:is([data-variant="orange"], [data-variant="warning"]) {
+    --banner-icon: var(--color-orange-base);
+    --banner-description: color-mix(in srgb, var(--text-primary) 70%, transparent);
+    border-color: var(--color-orange-border);
+    background-color: var(--color-orange-muted-fill);
+  }
+
+  .ui-banner:is([data-variant="red"], [data-variant="error"]) {
+    --banner-icon: var(--color-red-base);
+    --banner-description: color-mix(in srgb, var(--text-primary) 70%, transparent);
+    border-color: var(--color-red-border);
+    background-color: var(--color-red-muted-fill);
+  }
+
+  .ui-banner[data-variant="white"] {
+    background-color: var(--color-bg-primary);
+  }
+
+  .ui-banner-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 1lh;
+    color: var(--banner-icon);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-banner-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-banner-title {
+    margin: 0;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-banner-description {
+    margin: 2px 0 0;
+    color: var(--banner-description);
+  }
+
+  .ui-banner-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    align-self: center;
+    gap: 8px;
+
+    & .ui-button {
+      min-height: 24px;
+      font-size: var(--font-size-mini);
+      line-height: var(--line-height-mini);
+    }
+  }
+}

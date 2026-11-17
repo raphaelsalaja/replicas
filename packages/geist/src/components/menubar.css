@@ -1,0 +1,52 @@
+[data-style="geist"] {
+  .ui-menubar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ui-menubar-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    margin: 0;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--ds-gray-900);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition:
+      background-color 0.15s var(--ds-ease-in-out),
+      color 0.15s var(--ds-ease-in-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ds-gray-alpha-100);
+        color: var(--ds-gray-1000);
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--ds-gray-alpha-200);
+      color: var(--ds-gray-1000);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--ds-focus-ring);
+    }
+
+    &[data-disabled] {
+      color: var(--ds-gray-700);
+      cursor: not-allowed;
+    }
+  }
+}
