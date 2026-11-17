@@ -1,0 +1,7 @@
+[data-style="dia"] {
+  color-scheme: light;
+}
+
+[data-style="dia"][data-theme="dark"] {
+  color-scheme: dark;
+}

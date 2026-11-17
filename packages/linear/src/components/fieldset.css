@@ -1,0 +1,24 @@
+[data-style="linear"] {
+  .ui-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .ui-fieldset-legend {
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid var(--border-secondary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: normal;
+    color: var(--text-primary);
+
+    &[data-disabled] {
+      color: var(--text-quaternary);
+    }
+  }
+}

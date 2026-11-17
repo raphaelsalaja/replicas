@@ -1,0 +1,62 @@
+@keyframes linear-progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+[data-style="linear"] {
+  .ui-progress {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 8px;
+    width: 240px;
+    max-width: 100%;
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+  }
+
+  .ui-progress-label {
+    font-weight: var(--font-weight-normal);
+    color: var(--text-secondary);
+  }
+
+  .ui-progress-value {
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-tertiary);
+  }
+
+  .ui-progress-track {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    background-color: var(--switch-bg);
+  }
+
+  .ui-progress-indicator {
+    border-radius: inherit;
+    background-color: var(--accent);
+    transition: width var(--speed-regular) var(--ease-out-quad);
+
+    &[data-indeterminate] {
+      width: 40%;
+      animation: linear-progress-indeterminate 1.2s var(--ease-in-out-quad) infinite;
+    }
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-progress-indicator[data-indeterminate] {
+      width: 100%;
+      animation: none;
+      opacity: 0.5;
+    }
+  }
+}

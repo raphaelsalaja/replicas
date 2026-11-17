@@ -1,5 +1,4 @@
-:root,
-[data-theme="light"] {
+[data-style="linear"] {
   color-scheme: light;
 
   --bg-primary: lch(97.94% 0.5 282);
@@ -94,7 +93,7 @@
   --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
 }
 
-[data-theme="dark"] {
+[data-style="linear"][data-theme="dark"] {
   color-scheme: dark;
 
   --bg-primary: lch(5.52% 0.4 272);

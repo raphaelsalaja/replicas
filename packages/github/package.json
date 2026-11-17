@@ -1,0 +1,7 @@
+{
+  "name": "@replicas/github",
+  "private": true,
+  "exports": {
+    "./styles.css": "./src/styles.css"
+  }
+}

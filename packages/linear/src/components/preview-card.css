@@ -1,0 +1,44 @@
+[data-style="linear"] {
+  .ui-preview-card-trigger {
+    border-radius: var(--radius-kbd);
+    color: inherit;
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    outline: none;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+    }
+  }
+
+  .ui-preview-card-positioner {
+    outline: none;
+  }
+
+  .ui-preview-card-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 320px;
+    max-width: var(--available-width);
+    padding: 12px 14px;
+    border: 0.5px solid var(--surface-border);
+    border-radius: var(--radius-menu);
+    background-color: var(--surface-bg);
+    box-shadow: var(--shadow-menu);
+    color: var(--surface-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@replicas/geist",
+  "private": true,
+  "exports": {
+    "./styles.css": "./src/styles.css"
+  }
+}

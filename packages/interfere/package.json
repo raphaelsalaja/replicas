@@ -1,0 +1,7 @@
+{
+  "name": "@replicas/interfere",
+  "private": true,
+  "exports": {
+    "./styles.css": "./src/styles.css"
+  }
+}

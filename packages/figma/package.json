@@ -1,0 +1,7 @@
+{
+  "name": "@replicas/figma",
+  "private": true,
+  "exports": {
+    "./styles.css": "./src/styles.css"
+  }
+}

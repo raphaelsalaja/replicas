@@ -1,0 +1,7 @@
+{
+  "name": "@replicas/supabase",
+  "private": true,
+  "exports": {
+    "./styles.css": "./src/styles.css"
+  }
+}

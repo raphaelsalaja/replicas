@@ -1,0 +1,7 @@
+[data-style="cursor"] {
+  color-scheme: light;
+}
+
+[data-style="cursor"][data-theme="dark"] {
+  color-scheme: dark;
+}

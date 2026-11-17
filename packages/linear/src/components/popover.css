@@ -1,0 +1,41 @@
+[data-style="linear"] {
+  .ui-popover-positioner {
+    outline: none;
+  }
+
+  .ui-popover-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 224px;
+    max-width: min(320px, var(--available-width));
+    padding: 12px 14px;
+    border: 0.5px solid var(--surface-border);
+    border-radius: var(--radius-menu);
+    background-color: var(--surface-bg);
+    box-shadow: var(--shadow-menu);
+    color: var(--surface-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+  }
+
+  .ui-popover-title {
+    margin: 0;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    color: var(--surface-text-strong);
+  }
+
+  .ui-popover-description {
+    margin: 0;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+    color: var(--surface-text-muted);
+  }
+}

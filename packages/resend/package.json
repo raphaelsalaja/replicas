@@ -1,0 +1,7 @@
+{
+  "name": "@replicas/resend",
+  "private": true,
+  "exports": {
+    "./styles.css": "./src/styles.css"
+  }
+}

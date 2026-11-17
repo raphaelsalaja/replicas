@@ -1,0 +1,27 @@
+[data-style="linear"] {
+  .ui-toggle-group-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--ghost-bg-hover);
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+      border-radius: calc(var(--radius-menu) + 2px);
+    }
+
+    &[data-disabled] {
+      opacity: 0.6;
+    }
+
+    @media (hover: hover) {
+      & > [aria-pressed]:not([data-pressed]):hover {
+        background-color: transparent;
+      }
+    }
+  }
+}

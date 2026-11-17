@@ -1,0 +1,125 @@
+[data-style="linear"] {
+  .ui-number-field {
+    --number-field-ring-invalid: lch(56% 64 30);
+
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  &[data-theme="dark"] .ui-number-field {
+    --number-field-ring-invalid: lch(62% 58 30);
+  }
+
+  .ui-number-field-scrubArea {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: normal;
+    color: var(--text-primary);
+    cursor: ew-resize;
+    user-select: none;
+
+    & label {
+      cursor: inherit;
+    }
+  }
+
+  .ui-number-field-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 4px;
+    border-radius: var(--radius-control);
+    background-color: var(--chip-bg);
+    box-shadow:
+      0 0 0 0.5px var(--chip-ring),
+      var(--shadow-low);
+    transition: box-shadow 0.15s;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        box-shadow:
+          0 0 0 0.5px var(--chip-ring-hover),
+          var(--shadow-low);
+      }
+    }
+
+    &:has(.ui-number-field-input:focus-visible) {
+      outline: 1px solid var(--focus-ring);
+    }
+
+    &[data-invalid] {
+      box-shadow:
+        0 0 0 0.5px var(--number-field-ring-invalid),
+        var(--shadow-low);
+    }
+  }
+
+  .ui-number-field-input {
+    box-sizing: border-box;
+    width: 6ch;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 4px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--text-primary);
+    outline: none;
+
+    &::placeholder {
+      color: var(--text-quaternary);
+    }
+  }
+
+  .ui-number-field-stepper {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-kbd);
+    background-color: transparent;
+    color: var(--text-tertiary);
+    cursor: default;
+    user-select: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ghost-bg-hover);
+        color: var(--ghost-text-hover);
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+    }
+
+    &[data-disabled] {
+      color: var(--text-quaternary);
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}

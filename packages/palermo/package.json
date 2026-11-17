@@ -1,0 +1,7 @@
+{
+  "name": "@replicas/palermo",
+  "private": true,
+  "exports": {
+    "./styles.css": "./src/styles.css"
+  }
+}

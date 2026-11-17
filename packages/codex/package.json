@@ -1,0 +1,7 @@
+{
+  "name": "@replicas/codex",
+  "private": true,
+  "exports": {
+    "./styles.css": "./src/styles.css"
+  }
+}

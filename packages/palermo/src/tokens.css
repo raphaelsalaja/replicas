@@ -1,0 +1,7 @@
+[data-style="palermo"] {
+  color-scheme: light;
+}
+
+[data-style="palermo"][data-theme="dark"] {
+  color-scheme: dark;
+}

@@ -1,0 +1,36 @@
+{
+  "name": "docs",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@replicas/codex": "workspace:*",
+    "@replicas/cursor": "workspace:*",
+    "@replicas/dia": "workspace:*",
+    "@replicas/figma": "workspace:*",
+    "@replicas/geist": "workspace:*",
+    "@replicas/github": "workspace:*",
+    "@replicas/interfere": "workspace:*",
+    "@replicas/linear": "workspace:*",
+    "@replicas/notion": "workspace:*",
+    "@replicas/palermo": "workspace:*",
+    "@replicas/raycast": "workspace:*",
+    "@replicas/resend": "workspace:*",
+    "@replicas/stripe": "workspace:*",
+    "@replicas/supabase": "workspace:*",
+    "@replicas/ui": "workspace:*",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

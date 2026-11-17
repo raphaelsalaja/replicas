@@ -1,0 +1,78 @@
+[data-style="linear"] {
+  .ui-input {
+    --input-ring-invalid: lch(56% 64 30);
+
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border: none;
+    font-family: inherit;
+    color: var(--text-primary);
+    outline: none;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s,
+      opacity 0.15s;
+
+    &::placeholder {
+      color: var(--text-quaternary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  &[data-theme="dark"] .ui-input {
+    --input-ring-invalid: lch(62% 58 30);
+  }
+
+  .ui-input[data-variant="default"] {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: var(--radius-control);
+    background-color: var(--chip-bg);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    box-shadow:
+      0 0 0 0.5px var(--chip-ring),
+      var(--shadow-low);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], :focus-visible) {
+        box-shadow:
+          0 0 0 0.5px var(--chip-ring-hover),
+          var(--shadow-low);
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+    }
+
+    &[data-invalid] {
+      box-shadow:
+        0 0 0 0.5px var(--input-ring-invalid),
+        var(--shadow-low);
+    }
+  }
+
+  .ui-input[data-variant="title"],
+  .ui-input[data-variant="description"] {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .ui-input[data-variant="title"] {
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.1px;
+  }
+
+  .ui-input[data-variant="description"] {
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,75 @@
+[data-style="linear"] {
+  .ui-slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 4px;
+    width: 240px;
+    max-width: 100%;
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-slider-label {
+    font-weight: var(--font-weight-normal);
+    color: var(--text-secondary);
+  }
+
+  .ui-slider-value {
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-tertiary);
+  }
+
+  .ui-slider-control {
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    padding-block: 6px;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .ui-slider-track {
+    width: 100%;
+    height: 4px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--switch-bg);
+  }
+
+  .ui-slider-indicator {
+    border-radius: inherit;
+    background-color: var(--accent);
+  }
+
+  .ui-slider-thumb {
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--switch-thumb);
+    box-shadow:
+      0 0 0 0.5px var(--chip-ring),
+      var(--shadow-low);
+    transition: box-shadow 0.15s;
+
+    &:has(:focus-visible) {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        box-shadow:
+          0 0 0 0.5px var(--chip-ring-hover),
+          var(--shadow-low);
+      }
+    }
+  }
+}

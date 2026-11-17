@@ -1,0 +1,7 @@
+[data-style="geist"] {
+  color-scheme: light;
+}
+
+[data-style="geist"][data-theme="dark"] {
+  color-scheme: dark;
+}

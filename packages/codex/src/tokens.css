@@ -1,0 +1,7 @@
+[data-style="codex"] {
+  color-scheme: light;
+}
+
+[data-style="codex"][data-theme="dark"] {
+  color-scheme: dark;
+}
