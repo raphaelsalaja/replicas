@@ -8,7 +8,6 @@ import kumo from "@replicas/kumo/manifest.json";
 import linear from "@replicas/linear/manifest.json";
 import mintlify from "@replicas/mintlify/manifest.json";
 import palermo from "@replicas/palermo/manifest.json";
-import shadcn from "@replicas/shadcn/manifest.json";
 import type { StyleId } from "./styles";
 
 export type ComponentManifest = { features?: string[] } & Record<string, string[] | undefined>;
@@ -25,7 +24,6 @@ export const manifests: Record<StyleId, Manifest> = {
   mintlify,
   codex,
   kumo,
-  shadcn,
 };
 
 export function axes(style: StyleId, slug: string) {

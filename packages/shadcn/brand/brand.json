@@ -1,8 +1,0 @@
-{
-  "name": "shadcn/ui",
-  "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/components/icons.tsx",
-  "colors": [
-    { "name": "shadcn/ui Black", "hex": "#000000" },
-    { "name": "shadcn/ui White", "hex": "#FFFFFF" }
-  ]
-}

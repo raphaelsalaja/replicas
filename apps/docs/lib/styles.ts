@@ -9,7 +9,6 @@ export const styles = {
   mintlify: { name: "Mintlify", url: "https://mintlify.com" },
   codex: { name: "Codex", url: "https://openai.com/codex" },
   kumo: { name: "Kumo", url: "https://kumo-ui.com" },
-  shadcn: { name: "shadcn/ui", url: "https://ui.shadcn.com" },
 } satisfies Record<string, { name: string; url: string }>;
 
 export type StyleId = keyof typeof styles;

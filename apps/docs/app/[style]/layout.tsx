@@ -4,7 +4,6 @@ import "@replicas/kumo/fonts.css";
 import "@replicas/linear/fonts.css";
 import "@replicas/mintlify/fonts.css";
 import "@replicas/palermo/fonts.css";
-import "@replicas/shadcn/fonts.css";
 import "../globals.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
