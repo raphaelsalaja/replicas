@@ -1,52 +1,46 @@
 "use client";
 
-import type { ComponentType } from "react";
-import { examples as modules } from "@/examples";
-import { axes, axisTitle, hasFeature } from "@/lib/manifests";
+import type { ReactNode } from "react";
+import { anchor, axes, axisTitle } from "@/lib/manifests";
 import { samples } from "@/lib/samples";
 import type { StyleId } from "@/lib/styles";
 import { CodeBlock } from "./code-block";
 import { useStyle } from "./style-provider";
 
-export type StaticExample = { name: string; title: string; code: string };
+export type ExampleEntry = { id: string; title: string };
+export type StaticExample = ExampleEntry & { code: string; node: ReactNode };
 
-const anchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-
-export function visibleExamples(style: StyleId, slug: string, examples: StaticExample[]) {
-  const exampleModule = modules[slug];
+function sampleSections(style: StyleId, slug: string) {
   const sample = samples[slug];
-  const variantSections = sample
-    ? axes(style, slug).map(({ prop, values }) => ({
-        id: anchor(axisTitle(prop)),
-        title: axisTitle(prop),
-        stack: sample.stack,
-        render: () => values.map((value) => <span key={value}>{sample.render({ [prop]: value })}</span>),
-        code: values.map((value) => sample.code({ [prop]: value })).join("\n"),
-      }))
-    : [];
-  const staticSections = examples.flatMap(({ name, title, code }) => {
-    const feature = exampleModule?.features?.[name];
-    const Component = exampleModule?.[name] as ComponentType | undefined;
-    if (!Component || (feature && !hasFeature(style, slug, feature))) return [];
-    return [{ id: anchor(title), title, stack: false, render: () => <Component />, code }];
-  });
-  return [...variantSections, ...staticSections];
+  if (!sample) return [];
+  return axes(style, slug).map(({ prop, values }) => ({
+    id: anchor(axisTitle(prop)),
+    title: axisTitle(prop),
+    stack: sample.stack,
+    node: values.map((value) => <span key={value}>{sample.render({ [prop]: value })}</span>),
+    code: values.map((value) => sample.code({ [prop]: value })).join("\n"),
+  }));
 }
 
-export function Examples({ slug, examples }: { slug: string; examples: StaticExample[] }) {
+export const exampleIndex = (style: StyleId, slug: string, statics: ExampleEntry[]): ExampleEntry[] => [
+  ...sampleSections(style, slug).map(({ id, title }) => ({ id, title })),
+  ...statics,
+];
+
+export function Examples({ slug, statics }: { slug: string; statics: StaticExample[] }) {
   const { style } = useStyle();
-  const sections = visibleExamples(style, slug, examples);
+  const sections = [...sampleSections(style, slug), ...statics.map((example) => ({ ...example, stack: false }))];
   if (sections.length === 0) return null;
 
   return (
     <>
       <h2 id="examples">Examples</h2>
-      {sections.map(({ id, title, stack, render, code }) => (
+      {sections.map(({ id, title, stack, node, code }) => (
         <section key={id} className="example-section">
           <h3 id={id}>{title}</h3>
           <div className="example">
             <div className="demo-stage" data-stack={stack || undefined}>
-              {render()}
+              {node}
             </div>
             <CodeBlock code={code} className="example-code" />
           </div>

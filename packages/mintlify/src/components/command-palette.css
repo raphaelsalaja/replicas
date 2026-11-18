@@ -2,7 +2,7 @@
   .ui-command-palette-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgb(0 0 0 / 0.4);
+    background-color: var(--overlay);
     transition: opacity var(--duration-long) var(--ease-dialog);
 
     &[data-starting-style],
@@ -147,7 +147,7 @@
     outline: none;
 
     &[data-highlighted] {
-      background-color: rgb(0 0 0 / 0.03);
+      background-color: var(--command-palette-highlight);
     }
 
     &[data-disabled] {
@@ -196,7 +196,7 @@
       height: 18px;
       padding: 0 4px;
       border-radius: 6px;
-      background-color: rgb(10 13 12 / 0.05);
+      background-color: var(--command-palette-kbd-bg);
       font: inherit;
       text-align: center;
     }
@@ -230,7 +230,7 @@
 
   &[data-theme="dark"] {
     & .ui-command-palette-input-group {
-      border-color: rgb(255 255 255 / 0.1);
+      border-color: var(--border-secondary);
     }
 
     & .ui-command-palette-search,
@@ -243,8 +243,8 @@
     }
 
     & .ui-command-palette-input {
-      color: #ffffff;
-      caret-color: #ffffff;
+      color: var(--text-primary);
+      caret-color: var(--text-primary);
 
       &::placeholder {
         color: var(--mint-gray-700);
@@ -252,19 +252,11 @@
     }
 
     & .ui-command-palette-item {
-      color: #ffffff;
-
-      &[data-highlighted] {
-        background-color: rgb(255 255 255 / 0.05);
-      }
-    }
-
-    & .ui-command-palette-shortcut kbd {
-      background-color: rgb(255 255 255 / 0.05);
+      color: var(--text-primary);
     }
 
     & .ui-command-palette-footer {
-      border-top-color: rgb(255 255 255 / 0.1);
+      border-top-color: var(--surface-divider);
     }
   }
 

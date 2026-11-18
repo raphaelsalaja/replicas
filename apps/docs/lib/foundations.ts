@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { getComponents } from "./docs";
-import { type StyleId, styles } from "./styles";
+import type { StyleId } from "./styles";
 
 export type Token = { name: string; light: string; dark: string };
 export type TokenGroup = { id: string; tokens: Token[] };
@@ -179,8 +179,4 @@ async function load(style: StyleId): Promise<Foundation> {
   };
 }
 
-export async function getFoundations() {
-  const ids = Object.keys(styles) as StyleId[];
-  const entries = await Promise.all(ids.map(async (id) => [id, await load(id)] as const));
-  return Object.fromEntries(entries) as Record<StyleId, Foundation>;
-}
+export const getFoundation = load;

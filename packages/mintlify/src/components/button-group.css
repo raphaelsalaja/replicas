@@ -82,12 +82,12 @@
   }
 
   &[data-theme="dark"] .ui-button-group > .ui-button:is([data-variant="secondary"], :not([data-variant])) {
-    border-color: rgb(255 255 255 / 0.07);
+    border-color: var(--surface-border);
     color: var(--mint-gray-300);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: rgb(223 225 224 / 0.05);
+        background-color: var(--surface-highlight);
         color: var(--mint-gray-200);
       }
     }

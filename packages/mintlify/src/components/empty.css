@@ -6,14 +6,13 @@
     align-items: center;
     gap: 4px;
     padding: 40px 24px;
-    border: 1px dashed rgb(10 13 12 / 0.1);
+    border: 1px dashed var(--card-ring);
     border-radius: 16px;
     color: var(--mint-gray-600);
     text-align: center;
   }
 
   &[data-theme="dark"] .ui-empty {
-    border-color: rgb(255 255 255 / 0.1);
     color: var(--mint-gray-400);
   }
 
@@ -39,7 +38,7 @@
   }
 
   &[data-theme="dark"] .ui-empty-title {
-    color: #ffffff;
+    color: var(--text-primary);
   }
 
   .ui-empty-description {

@@ -34,6 +34,7 @@ export { NumberField } from "./number-field";
 export { OtpField } from "./otp-field";
 export { Pagination, type PaginationProps } from "./pagination";
 export { Popover } from "./popover";
+export { PortalContainer } from "./portal";
 export { PreviewCard } from "./preview-card";
 export { Progress } from "./progress";
 export { RadioGroup } from "./radio-group";

@@ -1,6 +1,6 @@
 "use client";
 
-import { type StaticExample, visibleExamples } from "./examples";
+import { type ExampleEntry, exampleIndex } from "./examples";
 import { useStyle } from "./style-provider";
 
 type Entry = { id: string; title: string; children?: { id: string; title: string }[] };
@@ -12,15 +12,15 @@ export function Toc({
   after,
 }: {
   slug?: string;
-  examples?: StaticExample[];
+  examples?: ExampleEntry[];
   before: Entry[];
   after?: Entry[];
 }) {
   const { style } = useStyle();
-  const shown = slug && examples ? visibleExamples(style, slug, examples) : [];
+  const shown = slug && examples ? exampleIndex(style, slug, examples) : [];
   const entries = [
     ...before,
-    ...(shown.length ? [{ id: "examples", title: "Examples", children: shown.map(({ id, title }) => ({ id, title })) }] : []),
+    ...(shown.length ? [{ id: "examples", title: "Examples", children: shown }] : []),
     ...(after ?? []),
   ];
 

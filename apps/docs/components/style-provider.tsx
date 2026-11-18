@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, use, useState, type ReactNode } from "react";
+import { createContext, type ReactNode, use, useSyncExternalStore } from "react";
 import type { StyleId, Theme } from "@/lib/styles";
 
 type StyleContext = {
@@ -12,31 +12,30 @@ type StyleContext = {
 
 const Context = createContext<StyleContext | null>(null);
 
-function persist(key: "style" | "theme", value: string) {
-  document.documentElement.dataset[key] = value;
+const persist = (key: "style" | "theme", value: string) => {
   document.cookie = `${key}=${value}; path=/; max-age=31536000; samesite=lax`;
-}
+};
 
-export function StyleProvider({
-  initialStyle,
-  initialTheme,
-  children,
-}: {
-  initialStyle: StyleId;
-  initialTheme: Theme;
-  children: ReactNode;
-}) {
-  const [style, setStyleState] = useState(initialStyle);
-  const [theme, setThemeState] = useState(initialTheme);
+const subscribe = (callback: () => void) => {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+};
+
+const readTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
+export function StyleProvider({ style, children }: { style: StyleId; children: ReactNode }) {
+  const theme = useSyncExternalStore(subscribe, readTheme, () => "light" as const);
 
   const setStyle = (next: StyleId) => {
+    if (next === style) return;
     persist("style", next);
-    setStyleState(next);
+    window.location.reload();
   };
 
   const setTheme = (next: Theme) => {
     persist("theme", next);
-    setThemeState(next);
+    document.documentElement.dataset.theme = next;
   };
 
   return <Context value={{ style, theme, setStyle, setTheme }}>{children}</Context>;

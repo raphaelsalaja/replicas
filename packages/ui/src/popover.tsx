@@ -1,4 +1,5 @@
 import { Popover as BasePopover } from "@base-ui/react/popover";
+import { usePortalContainer } from "./portal";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -11,7 +12,7 @@ type PopupProps = Omit<BasePopover.Popup.Props, "className"> & {
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 4, ...props }: PopupProps) {
   return (
-    <BasePopover.Portal>
+    <BasePopover.Portal container={usePortalContainer()}>
       <BasePopover.Positioner className="ui-popover-positioner" side={side} align={align} sideOffset={sideOffset}>
         <BasePopover.Popup className={join("ui-popover-popup", className)} {...props} />
       </BasePopover.Positioner>

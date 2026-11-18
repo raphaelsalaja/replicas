@@ -17,5 +17,7 @@ export type Theme = "light" | "dark";
 
 export const defaultStyle: StyleId = "linear";
 
+export const styleIds = Object.keys(styles) as StyleId[];
+
 export const isStyleId = (value: string | undefined): value is StyleId =>
-  value !== undefined && value in styles;
+  value !== undefined && Object.hasOwn(styles, value);

@@ -14,7 +14,7 @@
     border-radius: 3px;
     background-color: var(--switch-bg);
     box-shadow:
-      inset 0 0 0 0.5px rgb(0 0 0 / 0.08),
+      inset 0 0 0 0.5px var(--switch-ring),
       var(--mint-shadow-layer-1);
     cursor: pointer;
     transition: background-color var(--duration-short) var(--ease-out);
@@ -45,7 +45,7 @@
 
   &[data-theme="dark"] .ui-switch:not(:focus-visible) {
     box-shadow:
-      0 0 0 0.5px rgb(255 255 255 / 0.16),
+      0 0 0 0.5px var(--switch-ring),
       var(--mint-shadow-layer-1);
   }
 

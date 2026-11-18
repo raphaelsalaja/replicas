@@ -4,14 +4,14 @@
     display: flex;
     align-items: flex-end;
     column-gap: 24px;
-    border-bottom: 1px solid var(--mint-gray-200);
+    border-bottom: 1px solid var(--tabs-border);
 
     &[data-orientation="vertical"] {
       flex-direction: column;
       align-items: stretch;
       row-gap: 4px;
       border-bottom: 0;
-      border-left: 1px solid var(--mint-gray-200);
+      border-left: 1px solid var(--tabs-border);
     }
   }
 
@@ -99,13 +99,13 @@
 
       @media (hover: hover) {
         &:hover:not([data-disabled], [data-active]) {
-          background-color: rgb(10 13 12 / 0.03);
+          background-color: var(--bg-hover);
           color: var(--mint-gray-900);
         }
       }
 
       &[data-active] {
-        background-color: rgb(10 13 12 / 0.03);
+        background-color: var(--bg-hover);
         color: var(--mint-gray-950);
       }
     }
@@ -126,10 +126,6 @@
   }
 
   &[data-theme="dark"] {
-    & .ui-tabs-list {
-      border-color: rgb(223 225 224 / 0.1);
-    }
-
     & .ui-tabs-tab {
       color: var(--mint-gray-200);
 
@@ -149,14 +145,12 @@
 
       @media (hover: hover) {
         &:hover:not([data-disabled], [data-active]) {
-          background-color: rgb(255 255 255 / 0.06);
           color: var(--mint-gray-200);
         }
       }
 
       &[data-active] {
-        background-color: rgb(255 255 255 / 0.06);
-        color: #ffffff;
+        color: var(--text-primary);
       }
     }
 

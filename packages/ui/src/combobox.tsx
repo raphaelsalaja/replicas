@@ -1,5 +1,6 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import type { ReactNode } from "react";
+import { usePortalContainer } from "./portal";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -16,7 +17,7 @@ type PopupProps = Omit<BaseCombobox.Popup.Props, "className"> & {
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 4, ...props }: PopupProps) {
   return (
-    <BaseCombobox.Portal>
+    <BaseCombobox.Portal container={usePortalContainer()}>
       <BaseCombobox.Positioner className="ui-combobox-positioner" side={side} align={align} sideOffset={sideOffset}>
         <BaseCombobox.Popup className={join("ui-combobox-popup", className)} {...props} />
       </BaseCombobox.Positioner>

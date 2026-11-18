@@ -1,7 +1,9 @@
-import type { NextRequest } from "next/server";
 import { llmsTxt } from "@/lib/markdown";
 import { markdown } from "@/lib/respond";
+import { siteUrl } from "@/lib/site";
 
-export async function GET(request: NextRequest) {
-  return markdown(await llmsTxt(request.nextUrl.origin));
+export const dynamic = "force-static";
+
+export async function GET() {
+  return markdown(await llmsTxt(siteUrl));
 }

@@ -1,10 +1,11 @@
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
+import { usePortalContainer } from "./portal";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
 function Popup({ className, ...props }: Omit<BaseAlertDialog.Popup.Props, "className"> & { className?: string }) {
   return (
-    <BaseAlertDialog.Portal>
+    <BaseAlertDialog.Portal container={usePortalContainer()}>
       <BaseAlertDialog.Backdrop className="ui-alert-dialog-backdrop" />
       <BaseAlertDialog.Popup className={join("ui-alert-dialog-popup", className)} {...props} />
     </BaseAlertDialog.Portal>

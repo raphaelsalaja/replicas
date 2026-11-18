@@ -1,5 +1,6 @@
 import { NavigationMenu as BaseNavigationMenu } from "@base-ui/react/navigation-menu";
 import type { CSSProperties, ReactNode } from "react";
+import { usePortalContainer } from "./portal";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -48,7 +49,7 @@ type PopupProps = Omit<BaseNavigationMenu.Popup.Props, "className"> & {
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 4, ...props }: PopupProps) {
   return (
-    <BaseNavigationMenu.Portal>
+    <BaseNavigationMenu.Portal container={usePortalContainer()}>
       <BaseNavigationMenu.Positioner
         className="ui-navigation-menu-positioner"
         side={side}

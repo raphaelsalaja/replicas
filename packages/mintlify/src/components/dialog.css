@@ -71,7 +71,7 @@
   }
 
   &[data-theme="dark"] .ui-dialog-title {
-    color: #ffffff;
+    color: var(--text-primary);
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -43,8 +43,8 @@
     height: 24px;
     padding: 2px 4px 2px 8px;
     border-radius: 6px;
-    background-color: rgb(245 245 244 / 0.5);
-    color: rgb(87 83 78);
+    background-color: var(--tag-neutral-bg);
+    color: var(--tag-neutral-text);
     font-family: var(--font-monospace);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
@@ -91,21 +91,14 @@
 
     @media (hover: hover) {
       &:hover {
-        background-color: rgb(10 13 12 / 0.05);
+        background-color: var(--tag-remove-bg-hover);
         opacity: 1;
       }
     }
   }
 
-  &[data-theme="dark"] {
-    & .ui-tag-input-chip {
-      background-color: rgb(255 255 255 / 0.05);
-      color: rgb(231 229 228);
-    }
-
-    & .ui-tag-input-chip-remove:hover {
-      background-color: rgb(255 255 255 / 0.08);
-    }
+  &[data-theme="dark"] .ui-tag-input-chip-remove:hover {
+    background-color: var(--tag-remove-bg-hover);
   }
 
   .ui-tag-input-input {

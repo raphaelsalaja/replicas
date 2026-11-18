@@ -10,7 +10,7 @@ import { CodeBlock } from "./code-block";
 import { useStyle } from "./style-provider";
 import { Toc } from "./toc";
 
-type Slice = {
+export type Slice = {
   brand?: Token[];
   families?: Token[];
   colors?: TokenGroup[];
@@ -403,17 +403,32 @@ function sections(slug: FoundationSlug, data: Slice, style: StyleId, theme: Them
   }
 }
 
-export function FoundationView({ slug, data }: { slug: FoundationSlug; data: Record<string, Slice> }) {
+export function FoundationView({
+  slug,
+  data,
+  markdown,
+  origin,
+}: {
+  slug: FoundationSlug;
+  data: Slice;
+  markdown: string;
+  origin: string;
+}) {
   const { style, theme } = useStyle();
   const { title, subtitle } = foundationPages[slug];
-  const list = sections(slug, data[style] ?? {}, style, theme);
+  const list = sections(slug, data, style, theme);
 
   return (
     <>
       <main className="content foundation">
         <h1>{title}</h1>
         <p className="subtitle">{subtitle}</p>
-        <PageActions page={`/foundations/${slug}`} task={`Use {app}'s ${title.toLowerCase()} in this project.`} />
+        <PageActions
+          page={`/foundations/${slug}`}
+          task={`Use {app}'s ${title.toLowerCase()} in this project.`}
+          text={markdown}
+          origin={origin}
+        />
         {list.length === 0 && <p className="foundation-empty">{styles[style].name} doesn't define any of these tokens.</p>}
         {list.map(({ id, title: heading, body }) => (
           <section key={id} className="foundation-section">

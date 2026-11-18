@@ -1,10 +1,10 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
+import { useDocsPath } from "./nav-link";
 
 export function NavGroup({ label, hrefs, children }: { label: string; hrefs: string[]; children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useDocsPath();
   const active = hrefs.includes(pathname);
   const [open, setOpen] = useState(active);
 

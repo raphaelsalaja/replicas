@@ -1,0 +1,47 @@
+import "@replicas/aave/fonts.css";
+import "@replicas/geist/fonts.css";
+import "@replicas/kumo/fonts.css";
+import "@replicas/linear/fonts.css";
+import "@replicas/mintlify/fonts.css";
+import "@replicas/palermo/fonts.css";
+import "@replicas/shadcn/fonts.css";
+import "../globals.css";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Sidebar } from "@/components/sidebar";
+import { StyleProvider } from "@/components/style-provider";
+import { isStyleId, styleIds } from "@/lib/styles";
+import { themeScript } from "@/lib/theme";
+
+export const metadata: Metadata = {
+  title: {
+    template: "%s · Replicas",
+    default: "Replicas",
+  },
+};
+
+export const dynamicParams = false;
+
+export const generateStaticParams = () => styleIds.map((style) => ({ style }));
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[style]">) {
+  const { style } = await params;
+  if (!isStyleId(style)) notFound();
+
+  return (
+    <html lang="en" data-style={style} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
+        <StyleProvider style={style}>
+          <div className="shell">
+            <Sidebar />
+            {children}
+          </div>
+        </StyleProvider>
+      </body>
+    </html>
+  );
+}

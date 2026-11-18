@@ -25,7 +25,7 @@
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: rgb(80 83 81 / 0.05);
+        background-color: var(--surface-highlight);
         color: var(--mint-gray-900);
       }
     }
@@ -41,7 +41,6 @@
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: rgb(223 225 224 / 0.05);
         color: var(--mint-gray-200);
       }
     }

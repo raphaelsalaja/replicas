@@ -1,5 +1,6 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
 import type { ReactNode } from "react";
+import { usePortalContainer } from "./portal";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -37,7 +38,7 @@ function Popup({
   ...props
 }: PopupProps) {
   return (
-    <BaseSelect.Portal>
+    <BaseSelect.Portal container={usePortalContainer()}>
       <BaseSelect.Positioner
         className="ui-select-positioner"
         side={side}

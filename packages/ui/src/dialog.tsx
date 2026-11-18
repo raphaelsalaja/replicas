@@ -1,4 +1,5 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import { usePortalContainer } from "./portal";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -8,7 +9,7 @@ function Popup({
   ...props
 }: Omit<BaseDialog.Popup.Props, "className"> & { className?: string; size?: string }) {
   return (
-    <BaseDialog.Portal>
+    <BaseDialog.Portal container={usePortalContainer()}>
       <BaseDialog.Backdrop className="ui-dialog-backdrop" />
       <BaseDialog.Popup className={join("ui-dialog-popup", className)} data-size={size} {...props} />
     </BaseDialog.Portal>

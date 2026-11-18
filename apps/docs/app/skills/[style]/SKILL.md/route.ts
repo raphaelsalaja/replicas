@@ -1,10 +1,14 @@
-import type { NextRequest } from "next/server";
 import { skillMarkdown } from "@/lib/markdown";
 import { markdown } from "@/lib/respond";
-import { isStyleId } from "@/lib/styles";
+import { siteUrl } from "@/lib/site";
+import { isStyleId, styleIds } from "@/lib/styles";
 
-export async function GET(request: NextRequest, { params }: RouteContext<"/skills/[style]/SKILL.md">) {
+export const dynamicParams = false;
+
+export const generateStaticParams = () => styleIds.map((style) => ({ style }));
+
+export async function GET(_: Request, { params }: RouteContext<"/skills/[style]/SKILL.md">) {
   const { style } = await params;
   if (!isStyleId(style)) return new Response("Not found", { status: 404 });
-  return markdown(await skillMarkdown(style, request.nextUrl.origin));
+  return markdown(await skillMarkdown(style, siteUrl));
 }

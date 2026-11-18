@@ -77,6 +77,6 @@
   }
 
   &[data-theme="dark"] .ui-drawer-title {
-    color: #ffffff;
+    color: var(--text-primary);
   }
 }

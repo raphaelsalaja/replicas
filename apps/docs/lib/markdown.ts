@@ -2,8 +2,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getBrands } from "./brand";
 import { getComponent, getComponents, getDemoCode } from "./docs";
+import { describeFidelity, getFidelity } from "./fidelity";
 import { type FoundationSlug, foundationPages } from "./foundation-pages";
-import { getFoundations, getTokens, type Token } from "./foundations";
+import { getFoundation, getTokens, type Token } from "./foundations";
 import { axes } from "./manifests";
 import { type StyleId, styles } from "./styles";
 
@@ -29,12 +30,13 @@ const intro = (style: StyleId) =>
   `Measured from the running ${styles[style].name} app (${host(styles[style].url)}). Keep every value exact. Map the tokens onto the project's own theme variables instead of hard-coding them.`;
 
 export async function componentMarkdown(style: StyleId, slug: string, origin: string) {
-  const [{ title, subtitle, source }, css, structure, demo, { tokens, resolved }] = await Promise.all([
+  const [{ title, subtitle, source }, css, structure, demo, { tokens, resolved }, fidelity] = await Promise.all([
     getComponent(slug),
     read(style, "src", "components", `${slug}.css`),
     read("ui", "src", `${slug}.tsx`),
     getDemoCode(slug),
     getTokens(style),
+    getFidelity(style, slug),
   ]);
   const { name } = styles[style];
   const used = new Set(css?.match(/var\(--[\w-]+/g)?.map((match) => match.slice(4)));
@@ -48,6 +50,7 @@ export async function componentMarkdown(style: StyleId, slug: string, origin: st
     `# ${name} ${title}`,
     subtitle,
     `Build a ${title} in this project that looks and behaves like ${name}'s. ${intro(style)} ${behaviour}`,
+    fidelity && `Fidelity: ${describeFidelity(fidelity)}`,
     variants.length && ["## Variants", variants.map(({ prop, values }) => `- \`${prop}\`: ${values.map((value) => `\`${value}\``).join(", ")}`).join("\n")].join("\n\n"),
     ["## Tokens", tokenTable(tokens.filter((token) => used.has(token.name)).map(resolved))].join("\n\n"),
     css
@@ -68,7 +71,7 @@ export async function componentMarkdown(style: StyleId, slug: string, origin: st
 export async function foundationMarkdown(style: StyleId, slug: FoundationSlug) {
   const { name } = styles[style];
   const { title, subtitle } = foundationPages[slug];
-  const foundation = (await getFoundations())[style];
+  const foundation = await getFoundation(style);
   const { resolved } = await getTokens(style);
   const table = (tokens: Token[]) => tokenTable(tokens.map(resolved));
   let body: string[];

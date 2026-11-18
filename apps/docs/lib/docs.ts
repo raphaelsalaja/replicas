@@ -22,7 +22,14 @@ const read = (slug: string) => readFile(path.join(dir, `${slug}.md`), "utf8");
 
 const isBase = async (slug: string) => (await readdir(dir)).includes(`${slug}.md`);
 
-export async function getComponents(): Promise<ComponentDoc[]> {
+let components: Promise<ComponentDoc[]> | undefined;
+
+export const getComponents = () => {
+  components ??= loadComponents();
+  return components;
+};
+
+async function loadComponents(): Promise<ComponentDoc[]> {
   const files = (await readdir(dir)).filter((file) => file.endsWith(".md"));
   const base = await Promise.all(
     files.map(async (file) => {
@@ -113,18 +120,23 @@ export async function getComponent(slug: string): Promise<ComponentPageDoc> {
   };
 }
 
-export type ExampleDoc = { name: string; title: string; code: string };
+export type ExampleDoc = { name: string; title: string; code: string; feature?: string };
 
 const titleCase = (name: string) => name.replace(/(?<=[a-z0-9])(?=[A-Z])/g, " ");
 
 export async function getExamples(slug: string): Promise<ExampleDoc[]> {
   const source = await readFile(path.join(process.cwd(), "examples", `${slug}.tsx`), "utf8").catch(() => "");
+  const features = Object.fromEntries(
+    [...(source.match(/^export const features = \{(.*)\};$/m)?.[1] ?? "").matchAll(/(\w+): "([\w-]+)"/g)].map(
+      ([, name, feature]) => [name, feature],
+    ),
+  );
   return source
     .split(/^(?=export function )/m)
     .slice(1)
     .map((chunk) => {
       const name = chunk.match(/^export function (\w+)/)?.[1] ?? "";
-      return { name, title: titleCase(name), code: chunk.trim().replace(/^export /, "") };
+      return { name, title: titleCase(name), code: chunk.trim().replace(/^export /, ""), feature: features[name] };
     });
 }
 

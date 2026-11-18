@@ -71,11 +71,11 @@
     }
 
     & .ui-table-header {
-      border-bottom-color: rgb(255 255 255 / 0.1);
+      border-bottom-color: var(--border-secondary);
     }
 
     & .ui-table-body .ui-table-row {
-      border-bottom-color: rgb(255 255 255 / 0.05);
+      border-bottom-color: var(--mint-special-grey);
     }
   }
 }

@@ -1,5 +1,6 @@
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
 import type { ReactNode } from "react";
+import { usePortalContainer } from "./portal";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -16,7 +17,7 @@ type PopupProps = Omit<BaseAutocomplete.Popup.Props, "className"> & {
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 4, ...props }: PopupProps) {
   return (
-    <BaseAutocomplete.Portal>
+    <BaseAutocomplete.Portal container={usePortalContainer()}>
       <BaseAutocomplete.Positioner className="ui-autocomplete-positioner" side={side} align={align} sideOffset={sideOffset}>
         <BaseAutocomplete.Popup className={join("ui-autocomplete-popup", className)} {...props} />
       </BaseAutocomplete.Positioner>

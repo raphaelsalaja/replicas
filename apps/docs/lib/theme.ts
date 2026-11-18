@@ -1,0 +1,1 @@
+export const themeScript = `try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)/);document.documentElement.dataset.theme=m?m[1]:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){}`;

@@ -1,14 +1,10 @@
-"use client";
-
-import { demos } from "@/demos";
+import type { ReactNode } from "react";
 import { CodeBlock } from "./code-block";
 
-export function Demo({ slug, code }: { slug: string; code?: string }) {
-  const Component = demos[slug];
-
+export function Demo({ children, code }: { children?: ReactNode; code?: string }) {
   return (
     <div className="example" id="demo">
-      <div className="demo-stage">{Component ? <Component /> : <p className="demo-empty">Not built yet</p>}</div>
+      <div className="demo-stage">{children ?? <p className="demo-empty">Not built yet</p>}</div>
       {code ? <CodeBlock code={code} className="example-code" /> : null}
     </div>
   );

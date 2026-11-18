@@ -3,6 +3,7 @@
   "private": true,
   "exports": {
     "./styles.css": "./src/styles.css",
+    "./fonts.css": "./src/fonts.css",
     "./manifest.json": "./manifest.json"
   },
   "dependencies": {

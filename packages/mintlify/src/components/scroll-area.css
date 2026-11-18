@@ -1,14 +1,9 @@
 [data-style="mintlify"] {
   .ui-scroll-area {
-    --scroll-area-thumb: rgb(10 13 12 / 0.15);
-    --scroll-area-thumb-hover: rgb(10 13 12 / 0.25);
+    --scroll-area-thumb: var(--scrollbar-thumb);
+    --scroll-area-thumb-hover: var(--scrollbar-thumb-hover);
 
     box-sizing: border-box;
-  }
-
-  &[data-theme="dark"] .ui-scroll-area {
-    --scroll-area-thumb: rgb(255 255 255 / 0.15);
-    --scroll-area-thumb-hover: rgb(255 255 255 / 0.25);
   }
 
   .ui-scroll-area-viewport {

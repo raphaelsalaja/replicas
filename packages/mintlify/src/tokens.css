@@ -144,6 +144,7 @@
 
   --switch-bg: var(--mint-sunken-1);
   --switch-thumb: var(--mint-on-color);
+  --switch-ring: rgb(0 0 0 / 0.08);
 
   --bg-hover: rgb(10 13 12 / 0.03);
   --text-faint: var(--mint-gray-400);
@@ -173,6 +174,46 @@
   --status-green: #16a34a;
   --status-amber: #ca8a04;
   --status-red: #dc2626;
+
+  --scrollbar-thumb: rgb(10 13 12 / 0.15);
+  --scrollbar-thumb-hover: rgb(10 13 12 / 0.25);
+  --accordion-stroke: rgb(223 225 224 / 0.7);
+  --avatar-ring: rgb(10 13 12 / 0.06);
+  --tabs-border: var(--mint-gray-200);
+  --command-palette-highlight: rgb(0 0 0 / 0.03);
+  --command-palette-kbd-bg: rgb(10 13 12 / 0.05);
+  --tooltip-kbd-bg: rgb(255 255 255 / 0.16);
+  --tooltip-kbd-text: rgb(255 255 255 / 0.8);
+
+  --tag-neutral-bg: rgb(245 245 244 / 0.5);
+  --tag-neutral-text: rgb(87 83 78);
+  --tag-required-bg: rgb(254 226 226 / 0.5);
+  --tag-required-text: rgb(220 38 38);
+  --tag-remove-bg-hover: rgb(10 13 12 / 0.05);
+
+  --badge-neutral-bg: #f5f5f4;
+  --badge-neutral-text: #57534e;
+  --badge-gray-bg: var(--badge-neutral-bg);
+  --badge-gray-text: var(--badge-neutral-text);
+  --badge-blue-bg: rgb(37 99 235 / 0.2);
+  --badge-blue-text: #1d4ed8;
+  --badge-green-bg: rgb(22 163 74 / 0.2);
+  --badge-green-text: #15803d;
+  --badge-yellow-bg: rgb(202 138 4 / 0.1);
+  --badge-yellow-text: #a16207;
+  --badge-orange-bg: rgb(234 88 12 / 0.2);
+  --badge-orange-text: #c2410c;
+  --badge-red-bg: rgb(220 38 38 / 0.2);
+  --badge-red-text: #b91c1c;
+  --badge-purple-bg: rgb(147 51 234 / 0.2);
+  --badge-purple-text: #7e22ce;
+  --badge-white-bg: rgb(255 255 255 / 0.95);
+  --badge-white-text: rgb(11 12 14 / 0.6);
+  --badge-white-ring: rgb(11 12 14 / 0.08);
+  --badge-surface-bg: var(--badge-white-bg);
+  --badge-surface-text: #78787a;
+  --badge-surface-ring: var(--badge-white-ring);
+  --badge-destructive-text: #e6483d;
 
   --shadow-low: var(--mint-shadow-weak);
   --shadow-menu: 0 20px 25px -5px rgb(112 115 113 / 0.05), 0 8px 10px -6px rgb(112 115 113 / 0.05);
@@ -353,6 +394,7 @@
 
   --switch-bg: var(--mint-sunken-1);
   --switch-thumb: var(--mint-on-color);
+  --switch-ring: rgb(255 255 255 / 0.16);
 
   --bg-hover: rgb(255 255 255 / 0.06);
   --text-faint: var(--mint-gray-500);
@@ -382,6 +424,33 @@
   --status-green: #4ade80;
   --status-amber: #facc15;
   --status-red: #f87171;
+
+  --scrollbar-thumb: rgb(255 255 255 / 0.15);
+  --scrollbar-thumb-hover: rgb(255 255 255 / 0.25);
+  --accordion-stroke: rgb(255 255 255 / 0.1);
+  --avatar-ring: rgb(255 255 255 / 0.06);
+  --tabs-border: rgb(223 225 224 / 0.1);
+  --command-palette-highlight: rgb(255 255 255 / 0.05);
+  --command-palette-kbd-bg: rgb(255 255 255 / 0.05);
+
+  --tag-neutral-bg: rgb(255 255 255 / 0.05);
+  --tag-neutral-text: rgb(231 229 228);
+  --tag-required-bg: rgb(248 113 113 / 0.1);
+  --tag-required-text: rgb(252 165 165);
+  --tag-remove-bg-hover: rgb(255 255 255 / 0.08);
+
+  --badge-gray-bg: #44403c;
+  --badge-gray-text: #a8a29e;
+  --badge-blue-text: #93c5fd;
+  --badge-green-text: #86efac;
+  --badge-yellow-bg: rgb(202 138 4 / 0.3);
+  --badge-yellow-text: #fde047;
+  --badge-orange-text: #fdba74;
+  --badge-red-text: #fca5a5;
+  --badge-purple-text: #d8b4fe;
+  --badge-surface-bg: #262727;
+  --badge-surface-text: #d7d7d7;
+  --badge-surface-ring: rgb(255 255 255 / 0.14);
 
   --shadow-low: var(--mint-shadow-weak);
   --shadow-menu: 0 0 0 0 transparent;

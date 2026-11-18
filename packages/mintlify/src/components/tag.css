@@ -1,7 +1,7 @@
 [data-style="mintlify"] {
   .ui-tag {
-    --tag-bg: rgb(245 245 244 / 0.5);
-    --tag-text: rgb(87 83 78);
+    --tag-bg: var(--tag-neutral-bg);
+    --tag-text: var(--tag-neutral-text);
 
     box-sizing: border-box;
     display: inline-flex;
@@ -25,20 +25,8 @@
   }
 
   .ui-tag[data-variant="required"] {
-    --tag-bg: rgb(254 226 226 / 0.5);
-    --tag-text: rgb(220 38 38);
-  }
-
-  &[data-theme="dark"] {
-    & .ui-tag {
-      --tag-bg: rgb(255 255 255 / 0.05);
-      --tag-text: rgb(231 229 228);
-    }
-
-    & .ui-tag[data-variant="required"] {
-      --tag-bg: rgb(248 113 113 / 0.1);
-      --tag-text: rgb(252 165 165);
-    }
+    --tag-bg: var(--tag-required-bg);
+    --tag-text: var(--tag-required-text);
   }
 
   .ui-tag-dot {
@@ -78,7 +66,7 @@
 
     @media (hover: hover) {
       &:hover {
-        background-color: rgb(10 13 12 / 0.05);
+        background-color: var(--tag-remove-bg-hover);
         opacity: 1;
       }
     }
@@ -87,14 +75,6 @@
       outline: 2px solid var(--focus-ring);
       outline-offset: 0;
       opacity: 1;
-    }
-  }
-
-  &[data-theme="dark"] .ui-tag-remove {
-    @media (hover: hover) {
-      &:hover {
-        background-color: rgb(255 255 255 / 0.08);
-      }
     }
   }
 }

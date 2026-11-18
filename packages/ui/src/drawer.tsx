@@ -1,4 +1,5 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
+import { usePortalContainer } from "./portal";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -8,7 +9,7 @@ function Root({ swipeDirection = "right", ...props }: BaseDrawer.Root.Props) {
 
 function Popup({ className, ...props }: Omit<BaseDrawer.Popup.Props, "className"> & { className?: string }) {
   return (
-    <BaseDrawer.Portal>
+    <BaseDrawer.Portal container={usePortalContainer()}>
       <BaseDrawer.Backdrop className="ui-drawer-backdrop" />
       <BaseDrawer.Viewport className="ui-drawer-viewport">
         <BaseDrawer.Popup className={join("ui-drawer-popup", className)} {...props} />

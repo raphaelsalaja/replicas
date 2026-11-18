@@ -1,9 +1,21 @@
 import type { NextConfig } from "next";
+import { defaultStyle, styleIds } from "./lib/styles";
+
+const page = "/:section(overview|foundations|components)/:slug.md";
+const style = `(?<style>${styleIds.join("|")})`;
 
 const config: NextConfig = {
   transpilePackages: ["@replicas/ui"],
   agentRules: false,
-  rewrites: async () => [{ source: "/:section(overview|foundations|components)/:slug.md", destination: "/md/:section/:slug" }],
+  experimental: {
+    globalNotFound: true,
+  },
+  redirects: async () => [{ source: "/", destination: "/overview/quick-start", permanent: false }],
+  rewrites: async () => [
+    { source: page, has: [{ type: "query", key: "style", value: style }], destination: "/md/:style/:section/:slug" },
+    { source: page, has: [{ type: "cookie", key: "style", value: style }], destination: "/md/:style/:section/:slug" },
+    { source: page, destination: `/md/${defaultStyle}/:section/:slug` },
+  ],
 };
 
 export default config;

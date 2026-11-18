@@ -1,4 +1,5 @@
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
+import { usePortalContainer } from "./portal";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -15,7 +16,7 @@ type PopupProps = Omit<BasePreviewCard.Popup.Props, "className"> & {
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 8, ...props }: PopupProps) {
   return (
-    <BasePreviewCard.Portal>
+    <BasePreviewCard.Portal container={usePortalContainer()}>
       <BasePreviewCard.Positioner className="ui-preview-card-positioner" side={side} align={align} sideOffset={sideOffset}>
         <BasePreviewCard.Popup className={join("ui-preview-card-popup", className)} {...props} />
       </BasePreviewCard.Positioner>

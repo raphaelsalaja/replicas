@@ -1,4 +1,5 @@
 import { Toast as BaseToast } from "@base-ui/react/toast";
+import { usePortalContainer } from "./portal";
 
 function List() {
   const { toasts } = BaseToast.useToastManager();
@@ -25,7 +26,7 @@ function Provider({ children, ...props }: BaseToast.Provider.Props) {
   return (
     <BaseToast.Provider {...props}>
       {children}
-      <BaseToast.Portal>
+      <BaseToast.Portal container={usePortalContainer()}>
         <BaseToast.Viewport className="ui-toast-viewport">
           <List />
         </BaseToast.Viewport>

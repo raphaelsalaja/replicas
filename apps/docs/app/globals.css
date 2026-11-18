@@ -234,10 +234,39 @@ details.nav-group {
   line-height: 28px;
 }
 
-.source {
-  display: inline-block;
+.page-links {
+  display: flex;
+  gap: 16px;
   margin: 16px 0 24px;
+}
+
+.source {
   font-size: 14px;
+}
+
+.fidelity {
+  margin: -12px 0 24px;
+  color: var(--docs-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.compare-section .fidelity {
+  margin: -8px 0 12px;
+}
+
+.style-scope {
+  border: 1px solid var(--docs-border);
+  border-radius: 12px;
+
+  & > .demo-stage {
+    border-radius: inherit;
+  }
+}
+
+.style-scope-portal {
+  position: relative;
+  z-index: 1;
 }
 
 .example {

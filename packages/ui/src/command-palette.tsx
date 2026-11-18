@@ -1,6 +1,7 @@
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type { ComponentProps, ReactNode } from "react";
+import { usePortalContainer } from "./portal";
 import { join } from "./utils";
 
 type PopupProps = Omit<BaseAutocomplete.Root.Props<unknown>, "open" | "inline" | "children"> & {
@@ -11,7 +12,7 @@ type PopupProps = Omit<BaseAutocomplete.Root.Props<unknown>, "open" | "inline" |
 
 function Popup({ className, label = "Command palette", children, ...props }: PopupProps) {
   return (
-    <BaseDialog.Portal>
+    <BaseDialog.Portal container={usePortalContainer()}>
       <BaseDialog.Backdrop className="ui-command-palette-backdrop" />
       <BaseDialog.Viewport className="ui-command-palette-viewport">
         <BaseDialog.Popup className={join("ui-command-palette", className)} aria-label={label}>
