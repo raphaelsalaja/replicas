@@ -45,7 +45,7 @@
 
   .ui-table-body .ui-table-row {
     & > .ui-table-cell {
-      transition: background-color var(--clerk-duration-controls);
+      transition: background-color var(--duration-controls);
     }
 
     @media (hover: hover) {

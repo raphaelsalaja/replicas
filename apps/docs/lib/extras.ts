@@ -169,6 +169,53 @@ export const extras: Record<string, Extra> = {
       { name: "Footer", description: "Renders a <div> for hints along the bottom edge.", props: [className] },
     ],
   },
+  "data-table": {
+    title: "Data Table",
+    subtitle: "A table with sortable columns, row selection and pages, built on TanStack Table.",
+    anatomy: `<DataTable
+  columns={columns}
+  data={rows}
+  getRowId={(row) => row.id}
+  selectable
+  pageSize={10}
+/>`,
+    parts: [
+      {
+        name: "DataTable",
+        description: "Renders a Table inside a <div>, with a footer for the selection count and pagination.",
+        props: [
+          { name: "columns", type: "DataTableColumn<T>[]", description: "Column definitions. Keep them stable, at module scope or in a memo." },
+          { name: "data", type: "T[]", description: "The rows to show." },
+          { name: "getRowId", type: "(row: T) => string", description: "Returns a stable ID for each row, used for selection." },
+          { name: "selectable", type: "boolean", default: "false", description: "Adds a checkbox column and a select-all checkbox for the current page." },
+          { name: "onSelectionChange", type: "(ids: string[]) => void", description: "Called with the selected row IDs whenever the selection changes." },
+          { name: "pageSize", type: "number", description: "Rows per page. Leave it out to show every row." },
+          { name: "empty", type: "ReactNode", default: "'No results.'", description: "Shown in place of the rows when there is no data." },
+          variant(),
+          { name: "aria-label", type: "string", description: "Accessible name for the table." },
+          className,
+        ],
+        attributes: [
+          { name: "data-selectable", type: "-", description: "Present on the root when rows can be selected." },
+          { name: "data-selected", type: "-", description: "Present on a selected row." },
+          { name: "data-sorted", type: "'asc' | 'desc'", description: "Present on a sort button while its column is sorted." },
+          { name: "data-align", type: "'start' | 'end'", description: "Present on head and cells of an aligned column." },
+        ],
+      },
+      {
+        name: "DataTableColumn",
+        description: "Describes one column.",
+        props: [
+          { name: "id", type: "string", description: "Unique column ID." },
+          { name: "header", type: "ReactNode", description: "Content of the column heading." },
+          { name: "value", type: "(row: T) => string | number | Date", description: "The value used for sorting, and shown when there is no cell." },
+          { name: "cell", type: "(row: T) => ReactNode", description: "Custom cell content." },
+          { name: "sortable", type: "boolean", default: "false", description: "Makes the heading a sort button. Needs value." },
+          { name: "align", type: "'start' | 'end'", default: "'start'", description: "Text alignment. Use end for numbers." },
+        ],
+      },
+    ],
+  },
   empty: {
     title: "Empty",
     subtitle: "A placeholder for views that have nothing to show yet.",
@@ -317,7 +364,7 @@ export const extras: Record<string, Extra> = {
   tag: {
     title: "Tag",
     subtitle: "A label for categorising items, with an optional colour and remove button.",
-    anatomy: `<Tag color="#5e6ad2" onRemove={remove}>Design</Tag>`,
+    anatomy: `<Tag color="#bb87fc" onRemove={remove}>Design</Tag>`,
     parts: [
       {
         name: "Tag",

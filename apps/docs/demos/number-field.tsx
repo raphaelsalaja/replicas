@@ -7,9 +7,9 @@ export default function NumberFieldDemo() {
   const id = useId();
 
   return (
-    <NumberField.Root id={id} defaultValue={2} min={1} max={8}>
+    <NumberField.Root id={id} defaultValue={5} min={1} max={50}>
       <NumberField.ScrubArea>
-        <label htmlFor={id}>Cycle duration (weeks)</label>
+        <label htmlFor={id}>Seats</label>
       </NumberField.ScrubArea>
       <NumberField.Group>
         <NumberField.Decrement />

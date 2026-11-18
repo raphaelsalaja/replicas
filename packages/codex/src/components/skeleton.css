@@ -8,7 +8,7 @@
   .ui-skeleton {
     display: block;
     background-color: var(--alpha-08);
-    animation: codex-skeleton-pulse 2s var(--ease-move) infinite;
+    animation: codex-skeleton-pulse var(--duration-placeholder-pulse) ease-in-out infinite;
   }
 
   .ui-skeleton[data-variant="text"] {
@@ -31,6 +31,7 @@
     width: 100%;
     height: 64px;
     border-radius: var(--radius-xl);
+    corner-shape: var(--corner-shape);
   }
 
   @media (prefers-reduced-motion: reduce) {

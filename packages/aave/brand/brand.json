@@ -1,0 +1,12 @@
+{
+  "name": "Aave",
+  "source": "https://aave.com/brand",
+  "colors": [
+    { "name": "Aave Purple", "hex": "#978EFF" },
+    { "name": "Aave Plum", "hex": "#4C1F5E" },
+    { "name": "Aave Orchid", "hex": "#C18FFF" },
+    { "name": "Aave Lavender", "hex": "#BAB7FF" },
+    { "name": "Aave Green", "hex": "#99F984" },
+    { "name": "Aave Lime", "hex": "#EFFFA8" }
+  ]
+}

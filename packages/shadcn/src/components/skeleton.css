@@ -1,0 +1,29 @@
+[data-style="shadcn"] {
+  .ui-skeleton {
+    display: block;
+    border-radius: var(--radius-md);
+    background-color: var(--muted);
+    animation: shadcn-skeleton-pulse var(--duration-pulse) var(--ease-pulse) infinite;
+  }
+
+  .ui-skeleton[data-variant="text"] {
+    height: 1em;
+    height: 1lh;
+  }
+
+  .ui-skeleton[data-variant="circle"] {
+    border-radius: 9999px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-skeleton {
+      animation: none;
+    }
+  }
+}
+
+@keyframes shadcn-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

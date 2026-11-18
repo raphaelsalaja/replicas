@@ -3,11 +3,12 @@
   100% {
     transform: translateX(0);
   }
-  25% {
-    transform: translateX(-4px);
-  }
+  25%,
   75% {
     transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-4px);
   }
 }
 
@@ -32,8 +33,8 @@
     outline: none;
     -webkit-font-smoothing: antialiased;
     transition:
-      box-shadow 0.2s,
-      background-color 0.2s;
+      box-shadow var(--duration-quick),
+      background-color var(--duration-quick);
 
     &::placeholder {
       color: var(--fg-4);
@@ -62,7 +63,7 @@
     &:is([data-invalid], [aria-invalid="true"]) {
       --input-ring: var(--danger);
 
-      animation: aave-input-shake var(--duration-snappy) ease-in-out;
+      animation: aave-input-shake var(--duration-snappy) var(--ease-shake) both;
     }
 
     &:is([data-size="sm"], [data-size="small"]) {
@@ -94,24 +95,12 @@
     }
   }
 
-  .ui-input[data-variant="title"],
-  .ui-input[data-variant="description"] {
+  .ui-input[data-variant="flat"] {
     height: auto;
     padding: 0;
     border-radius: 0;
     background-color: transparent;
     box-shadow: none;
-  }
-
-  .ui-input[data-variant="title"] {
-    color: var(--fg-1);
-    font-size: var(--font-size-large);
-    font-weight: var(--font-weight-medium);
-    line-height: 24px;
-  }
-
-  .ui-input[data-variant="description"] {
-    color: var(--fg-3);
     font-size: var(--font-size-small);
     line-height: 1.35;
   }

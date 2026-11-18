@@ -18,8 +18,8 @@
     line-height: 16px;
     user-select: none;
     cursor: default;
-    transition-property: color, background-color;
-    transition-duration: var(--speed-quick);
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: var(--default-transition-duration), var(--default-transition-duration), var(--default-transition-duration), var(--duration-popup);
     transition-timing-function: var(--ease-out);
 
     &:focus-visible {
@@ -46,7 +46,7 @@
     height: 8px;
     color: var(--color-tertiary-foreground);
     transform: rotate(-90deg);
-    transition: transform var(--speed-regular) var(--ease-out);
+    transition: transform var(--duration-popup) var(--ease-out);
 
     [data-panel-open] > & {
       transform: none;
@@ -57,11 +57,18 @@
     box-sizing: border-box;
     height: var(--collapsible-panel-height);
     overflow: hidden;
-    transition: height var(--speed-regular) var(--ease-out);
+    transition:
+      height var(--duration-spring-collapsible) var(--ease-spring-collapsible),
+      opacity var(--duration-spring-collapsible-fade) var(--ease-spring-collapsible-fade) var(--delay-spring-collapsible-fade);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      transition-delay: 0s;
     }
   }
 }

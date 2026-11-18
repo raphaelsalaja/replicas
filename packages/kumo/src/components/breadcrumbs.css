@@ -1,0 +1,85 @@
+[data-style="kumo"] {
+  .ui-breadcrumbs {
+    min-width: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .ui-breadcrumbs-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  .ui-breadcrumbs[data-size="sm"] .ui-breadcrumbs-list {
+    gap: 2px;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .ui-breadcrumbs-item {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+
+    &:has(.ui-breadcrumbs-page) {
+      flex-shrink: 1;
+    }
+  }
+
+  .ui-breadcrumbs-link {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-color-kumo-subtle);
+    text-decoration: none;
+    white-space: nowrap;
+    outline: none;
+
+    &:focus-visible {
+      border-radius: 4px;
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+  }
+
+  .ui-breadcrumbs-page {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--text-color-kumo-default);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-breadcrumbs-separator {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--text-color-kumo-inactive);
+
+    & svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    & path {
+      stroke-width: 1.85;
+    }
+  }
+}

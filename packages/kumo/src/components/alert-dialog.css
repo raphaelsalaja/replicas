@@ -1,0 +1,76 @@
+[data-style="kumo"] {
+  .ui-alert-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--color-kumo-recessed);
+    opacity: 0.8;
+    transition: all var(--duration-popup) var(--ease-default);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  .ui-alert-dialog-popup {
+    box-sizing: border-box;
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    width: 384px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    border-radius: 12px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-dialog);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: var(--font-features);
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transform: translateX(-50%);
+    transition:
+      scale var(--duration-popup) var(--ease-default),
+      opacity var(--duration-popup) var(--ease-default);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
+
+  .ui-alert-dialog-title {
+    margin: 0;
+    color: var(--text-color-kumo-default);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+  }
+
+  .ui-alert-dialog-description {
+    margin: 0;
+    color: var(--text-color-kumo-subtle);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 639px) {
+    .ui-alert-dialog-popup {
+      top: 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-alert-dialog-backdrop,
+    .ui-alert-dialog-popup {
+      transition: none;
+    }
+  }
+}

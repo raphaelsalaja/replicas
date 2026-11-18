@@ -21,10 +21,6 @@
     background-color: var(--mint-surface-2);
     box-shadow: var(--mint-shadow-weak);
     cursor: pointer;
-    transition:
-      background-color 0.15s var(--ease-out-quad),
-      box-shadow 0.15s var(--ease-out-quad),
-      opacity 0.15s var(--ease-out-quad);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-checked]) {

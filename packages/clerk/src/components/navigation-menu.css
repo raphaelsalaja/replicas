@@ -32,7 +32,7 @@
     cursor: pointer;
     outline: 0;
     transition-property: background-color, color;
-    transition-duration: var(--clerk-duration-controls);
+    transition-duration: var(--duration-controls);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
@@ -111,8 +111,8 @@
     -webkit-font-smoothing: antialiased;
     outline: none;
     transition:
-      width var(--clerk-duration-slower) var(--clerk-ease-slow-bezier),
-      height var(--clerk-duration-slower) var(--clerk-ease-slow-bezier);
+      width var(--duration-slower) var(--ease-slow-bezier),
+      height var(--duration-slower) var(--ease-slow-bezier);
 
     [data-side="bottom"] > & {
       translate: 0 4px;
@@ -155,7 +155,7 @@
     user-select: none;
     outline: none;
     transition-property: background-color, color;
-    transition-duration: var(--clerk-duration-controls);
+    transition-duration: var(--duration-controls);
 
     @media (hover: hover) {
       &:hover {

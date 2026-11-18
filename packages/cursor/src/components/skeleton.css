@@ -4,7 +4,7 @@
     opacity: 1;
   }
   50% {
-    opacity: 0.4;
+    opacity: 0.5;
   }
 }
 
@@ -15,7 +15,7 @@
     height: 1lh;
     border-radius: 6px;
     background-color: var(--cursor-bg-tertiary);
-    animation: cursor-skeleton-pulse 2s ease infinite;
+    animation: cursor-skeleton-pulse var(--cursor-duration-2s) var(--ease) infinite;
   }
 
   .ui-skeleton[data-variant="text"] {

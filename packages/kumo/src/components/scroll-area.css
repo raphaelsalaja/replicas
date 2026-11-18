@@ -1,0 +1,64 @@
+[data-style="kumo"] {
+  .ui-scroll-area {
+    box-sizing: border-box;
+  }
+
+  .ui-scroll-area-viewport {
+    box-sizing: border-box;
+    height: 100%;
+    border-radius: inherit;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+    }
+  }
+
+  .ui-scroll-area-scrollbar {
+    box-sizing: border-box;
+    display: flex;
+    margin: 6px 2px 6px 0;
+    padding: 1px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-popup) var(--ease-default);
+
+    &[data-orientation="vertical"] {
+      width: 8px;
+    }
+
+    &[data-orientation="horizontal"] {
+      height: 8px;
+      margin: 0 6px 2px;
+    }
+
+    &[data-hovering],
+    &[data-scrolling] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  .ui-scroll-area-thumb {
+    border-radius: 9999px;
+    background-color: var(--color-kumo-contrast);
+    opacity: 0.1;
+    transition: opacity var(--duration-popup) var(--ease-default);
+
+    &[data-orientation="vertical"] {
+      width: 100%;
+    }
+
+    &[data-orientation="horizontal"] {
+      height: 100%;
+    }
+
+    &:hover {
+      opacity: 0.2;
+    }
+
+    &:active {
+      opacity: 0.3;
+    }
+  }
+}

@@ -16,8 +16,8 @@
     color: var(--input-text);
     font-family: inherit;
     font-size: var(--font-size-small);
-    line-height: 20px;
-    transition: box-shadow var(--speed-quick) ease;
+    line-height: 18px;
+    transition: box-shadow var(--transition-duration-basic) var(--ease-basic);
 
     @media (hover: hover) {
       &:hover:not(:focus-within) {

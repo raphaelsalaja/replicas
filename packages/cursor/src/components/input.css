@@ -9,9 +9,9 @@
     color: var(--text-primary);
     outline: none;
     transition:
-      border-color var(--speed-highlight-fade-out) ease,
-      background-color var(--speed-highlight-fade-out) ease,
-      color var(--speed-highlight-fade-out) ease;
+      border-color var(--cursor-duration-normal) var(--ease),
+      background-color var(--cursor-duration-normal) var(--ease),
+      color var(--cursor-duration-normal) var(--ease);
 
     &::placeholder {
       color: color-mix(in srgb, var(--text-secondary) 50%, transparent);
@@ -99,30 +99,12 @@
     }
   }
 
-  .ui-input[data-variant="title"],
-  .ui-input[data-variant="description"] {
+  .ui-input[data-variant="flat"] {
     padding: 0;
     background-color: transparent;
-  }
-
-  .ui-input[data-variant="title"] {
-    font-size: var(--font-size-large);
-    font-weight: var(--font-weight-medium);
-    line-height: 21px;
-
-    &::placeholder {
-      color: var(--text-quaternary);
-    }
-  }
-
-  .ui-input[data-variant="description"] {
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
     line-height: 18px;
     letter-spacing: -0.08px;
-
-    &::placeholder {
-      color: color-mix(in srgb, var(--text-secondary) 50%, transparent);
-    }
   }
 }

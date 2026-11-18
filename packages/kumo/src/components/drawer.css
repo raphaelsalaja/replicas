@@ -1,0 +1,89 @@
+[data-style="kumo"] {
+  .ui-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--color-kumo-recessed);
+    opacity: calc(0.8 * (1 - var(--drawer-swipe-progress, 0)));
+    transition: opacity var(--duration-sheet) var(--ease-sheet);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms);
+    }
+
+    &[data-swiping] {
+      transition-duration: 0s;
+    }
+  }
+
+  .ui-drawer-viewport {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px;
+  }
+
+  .ui-drawer-popup {
+    box-sizing: border-box;
+    width: 448px;
+    max-width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 12px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-dialog);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: var(--font-features);
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transform: translate3d(var(--drawer-swipe-movement-x, 0px), 0, 0);
+    transition: transform var(--duration-sheet) var(--ease-sheet);
+    will-change: transform;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      transform: translate3d(calc(100% + 8px), 0, 0);
+    }
+
+    &[data-ending-style] {
+      transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms);
+    }
+
+    &[data-swiping] {
+      transition-duration: 0s;
+      user-select: none;
+    }
+  }
+
+  .ui-drawer-title {
+    margin: 0;
+    color: var(--text-color-kumo-default);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .ui-drawer-title ~ p:not([class]) {
+    color: var(--text-color-kumo-subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-drawer-backdrop,
+    .ui-drawer-popup {
+      transition: none;
+    }
+  }
+}

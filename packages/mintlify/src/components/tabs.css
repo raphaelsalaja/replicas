@@ -35,9 +35,6 @@
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
-    transition:
-      border-color 0.15s,
-      color 0.15s;
 
     &:focus-visible {
       border-radius: 4px;
@@ -99,9 +96,6 @@
       font-weight: var(--font-weight-medium);
       line-height: 20px;
       letter-spacing: -0.35px;
-      transition:
-        background-color 0.15s,
-        color 0.15s;
 
       @media (hover: hover) {
         &:hover:not([data-disabled], [data-active]) {

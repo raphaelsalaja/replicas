@@ -9,7 +9,7 @@
     height: 16px;
     background-color: var(--ds-gray-700);
     mask: var(--geist-spinner-mask) center / 100% 100% no-repeat;
-    animation: geist-spinner-spin 1s steps(10) infinite;
+    animation: geist-spinner-spin var(--duration-spinner) steps(10) infinite;
   }
 
   .ui-spinner[data-size="sm"] {

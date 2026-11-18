@@ -10,8 +10,8 @@
     border-radius: var(--radius-rounded);
     background-color: var(--switch-bg);
     transition:
-      background-color 0.15s ease-out,
-      opacity 0.15s ease-out;
+      background-color var(--speed-highlight-fade-out) ease-out,
+      opacity var(--speed-highlight-fade-out) ease-out;
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
@@ -46,15 +46,24 @@
     border-radius: var(--radius-rounded);
     background-color: var(--switch-thumb);
     transition:
-      left 0.1s ease-out,
-      right 0.1s ease-out 0.05s;
+      left var(--speed-quick) ease-out,
+      right var(--speed-quick) ease-out var(--duration-switch-stagger);
 
     &[data-checked] {
       left: var(--switch-travel);
       right: var(--switch-inset);
       transition:
-        right 0.1s ease-out,
-        left 0.1s ease-out 0.05s;
+        right var(--speed-quick) ease-out,
+        left var(--speed-quick) ease-out var(--duration-switch-stagger);
+    }
+  }
+
+  .ui-switch:not([data-disabled]):is(:hover, :active) .ui-switch-thumb {
+    right: calc(var(--switch-travel) - 2px);
+
+    &[data-checked] {
+      left: calc(var(--switch-travel) - 2px);
+      right: var(--switch-inset);
     }
   }
 }

@@ -6,62 +6,84 @@
   .ui-menu-popup {
     box-sizing: border-box;
     min-width: 220px;
-    padding: 6px 0;
+    padding: 4px;
     border-radius: var(--radius-menu);
+    corner-shape: var(--corner-shape);
     background-color: var(--surface-bg);
     box-shadow: var(--shadow-menu);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    line-height: 20px;
-    -webkit-font-smoothing: antialiased;
+    font-weight: var(--font-weight-normal);
+    line-height: calc(13px * 1.4286);
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--speed-slow) var(--ease-enter),
-      scale var(--speed-slow) var(--ease-enter);
+      opacity var(--duration-menu-enter) var(--cubic-enter),
+      transform var(--duration-menu-enter) var(--cubic-enter);
 
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
-      scale: 0.95;
+      transform: scale(0.95);
     }
 
     &[data-ending-style] {
-      transition-duration: 0.2s;
-      transition-timing-function: var(--ease-exit);
+      transition-duration: var(--duration-menu-exit);
+      transition-timing-function: var(--cubic-exit);
     }
   }
 
   .ui-menu-item {
+    position: relative;
+    isolation: isolate;
     box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 6px;
-    min-height: 36px;
-    margin: 0 6px;
-    padding: 6px 10px;
-    border-radius: var(--radius-control);
+    padding: 5px 8px;
     color: var(--surface-text);
     cursor: pointer;
     user-select: none;
     outline: none;
 
-    &[data-highlighted],
-    &[data-popup-open] {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: var(--radius-xl);
+      corner-shape: var(--corner-shape);
       background-color: var(--surface-highlight);
-      color: var(--surface-text-strong);
+      opacity: 0;
+      transform: scale(0.98);
+      transition: transform var(--transition-duration-basic) var(--cubic-enter);
+    }
+
+    &[data-highlighted]::before,
+    &[data-popup-open]::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    &[data-highlighted]:active::before {
+      transform: scale(0.98);
     }
 
     &[data-disabled] {
-      color: var(--text-disabled);
+      opacity: 0.5;
       cursor: not-allowed;
+
+      &::before {
+        display: none;
+      }
     }
 
     & svg {
-      width: 20px;
-      height: 20px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
+      color: var(--icon-secondary);
     }
   }
 
@@ -76,7 +98,7 @@
     align-items: center;
     gap: 2px;
     margin-left: 16px;
-    color: var(--surface-text-muted);
+    color: var(--text-tertiary);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
   }
@@ -86,14 +108,13 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
-    line-height: 20px;
     text-align: center;
-    color: var(--surface-text-muted);
+    color: var(--text-tertiary);
   }
 
   .ui-menu-separator {
     height: 1px;
-    margin: 4px 16px;
+    margin: 4px 8px;
     background-color: var(--surface-divider);
   }
 }

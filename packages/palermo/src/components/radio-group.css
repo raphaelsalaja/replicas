@@ -21,9 +21,6 @@
     background-color: transparent;
     cursor: pointer;
     outline: none;
-    transition:
-      background-color 0.15s,
-      border-color 0.15s;
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-checked]) {

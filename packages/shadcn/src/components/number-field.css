@@ -1,0 +1,121 @@
+[data-style="shadcn"] {
+  .ui-number-field {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-number-field-scrubArea {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-none);
+    cursor: ew-resize;
+    user-select: none;
+
+    & label {
+      cursor: inherit;
+    }
+  }
+
+  .ui-number-field-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 32px;
+    padding: 0 3px;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-lg);
+    background-color: transparent;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--duration-transition);
+    transition-timing-function: var(--ease-in-out);
+
+    &:focus-within {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px var(--ring-focus);
+    }
+
+    &[data-invalid] {
+      border-color: var(--destructive);
+      box-shadow: 0 0 0 3px var(--ring-destructive);
+    }
+  }
+
+  &[data-theme="dark"] .ui-number-field-group {
+    background-color: var(--input-tint);
+  }
+
+  .ui-number-field-input {
+    box-sizing: border-box;
+    width: 6ch;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--text-sm--line-height);
+    text-align: center;
+    outline: none;
+
+    &::placeholder {
+      color: var(--muted-foreground);
+    }
+  }
+
+  .ui-number-field-stepper {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: min(var(--radius-md), 10px);
+    background-color: transparent;
+    color: var(--foreground);
+    outline: none;
+    cursor: default;
+    user-select: none;
+    transition: all var(--duration-transition) var(--ease-in-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--muted-hover);
+      }
+    }
+
+    &:focus-visible {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px var(--ring-focus);
+    }
+
+    &:active {
+      translate: 0 1px;
+    }
+
+    &[data-disabled] {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      stroke-width: 2;
+    }
+  }
+}

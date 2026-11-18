@@ -93,8 +93,8 @@
     cursor: pointer;
     outline: none;
     transition:
-      opacity 0.15s,
-      background-color 0.15s;
+      opacity var(--default-transition-duration) var(--default-transition-timing-function),
+      background-color var(--default-transition-duration) var(--default-transition-timing-function);
 
     @media (hover: hover) {
       &:hover {

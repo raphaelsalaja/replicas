@@ -13,7 +13,6 @@
     color: var(--mint-text-strong);
     font-size: 14px;
     line-height: 20px;
-    transition: background-color 0.15s var(--ease-out-quad);
 
     &::after {
       content: "";
@@ -22,7 +21,6 @@
       border-radius: inherit;
       box-shadow: var(--mint-shadow-weak);
       pointer-events: none;
-      transition: box-shadow 0.15s var(--ease-out-quad);
     }
 
     &:focus-within::after {

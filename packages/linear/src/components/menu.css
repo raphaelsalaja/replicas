@@ -16,6 +16,22 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--duration-spring-menu-open-opacity) var(--ease-spring-menu-open-opacity),
+      scale var(--duration-spring-menu-open) var(--ease-spring-menu-open);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.98;
+    }
+
+    &[data-ending-style] {
+      transition:
+        opacity var(--duration-spring-menu-close) var(--ease-spring-menu-close-opacity),
+        scale var(--duration-spring-menu-close) var(--ease-spring-menu-close);
+    }
   }
 
   .ui-menu-item {
@@ -29,7 +45,7 @@
     cursor: default;
     user-select: none;
     outline: none;
-    transition: color 0.15s;
+    transition: color var(--speed-highlight-fade-out);
 
     &::before {
       content: "";

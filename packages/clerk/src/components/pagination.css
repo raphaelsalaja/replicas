@@ -30,7 +30,7 @@
     cursor: pointer;
     outline: 0;
     transition-property: background-color, color, opacity, box-shadow;
-    transition-duration: var(--clerk-duration-controls);
+    transition-duration: var(--duration-controls);
 
     & svg {
       width: 16px;

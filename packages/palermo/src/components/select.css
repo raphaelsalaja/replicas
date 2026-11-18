@@ -90,7 +90,7 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transition: opacity 0.1s;
+    transition: opacity var(--duration-fast) var(--ease-popup);
 
     &[data-ending-style] {
       opacity: 0;

@@ -41,9 +41,9 @@
       )
       scale(var(--scale));
     transition:
-      transform 0.35s var(--ds-ease-toast),
-      opacity 0.35s var(--ds-ease-toast),
-      height 0.35s var(--ds-ease-toast);
+      transform var(--duration-toast) var(--ease-toast),
+      opacity var(--duration-toast) var(--ease-toast),
+      height var(--duration-toast) var(--ease-toast);
 
     &::after {
       content: "";
@@ -59,9 +59,9 @@
       transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--offset-y));
     }
 
-    &[data-starting-style],
-    &[data-ending-style] {
-      transform: translateY(calc(100% + 24px));
+    &[data-starting-style] {
+      opacity: 0;
+      transform: translateY(100%);
     }
 
     &[data-limited] {
@@ -70,6 +70,11 @@
 
     &[data-ending-style] {
       opacity: 0;
+      transform: scale(0.98);
+      transition:
+        transform var(--duration-toast-exit) var(--ease-toast-exit),
+        opacity var(--duration-toast-exit) var(--ease-toast-exit),
+        height var(--duration-toast-exit) var(--ease-toast-exit);
 
       &[data-swipe-direction="down"] {
         transform: translateY(calc(var(--toast-swipe-movement-y) + 100% + 24px));
@@ -95,7 +100,7 @@
     gap: 16px;
     padding: 15px 16px 16px;
     overflow: hidden;
-    transition: opacity 0.35s var(--ds-ease-toast);
+    transition: opacity var(--duration-toast) var(--ease-toast);
 
     &[data-behind] {
       opacity: 0;
@@ -143,8 +148,8 @@
     white-space: nowrap;
     cursor: pointer;
     transition:
-      background-color 0.15s var(--ds-ease-in-out),
-      box-shadow 0.15s var(--ds-ease-in-out);
+      background-color var(--default-transition-duration) var(--ease-in-out),
+      box-shadow var(--default-transition-duration) var(--ease-in-out);
 
     @media (hover: hover) {
       &:hover {
@@ -172,8 +177,8 @@
     color: var(--ds-gray-1000);
     cursor: pointer;
     transition:
-      background-color 0.15s var(--ds-ease-in-out),
-      box-shadow 0.15s var(--ds-ease-in-out);
+      background-color var(--default-transition-duration) var(--ease-in-out),
+      box-shadow var(--default-transition-duration) var(--ease-in-out);
 
     & svg {
       width: 16px;

@@ -33,8 +33,8 @@
     cursor: pointer;
     outline: none;
     transition:
-      background-color 0.15s,
-      color 0.15s;
+      background-color var(--default-transition-duration) var(--default-transition-timing-function),
+      color var(--default-transition-duration) var(--default-transition-timing-function);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
@@ -66,10 +66,10 @@
     max-width: var(--available-width);
     outline: none;
     transition:
-      top 0.25s var(--ease-smooth),
-      left 0.25s var(--ease-smooth),
-      width 0.25s var(--ease-smooth),
-      height 0.25s var(--ease-smooth);
+      top var(--duration-smooth) var(--ease-smooth),
+      left var(--duration-smooth) var(--ease-smooth),
+      width var(--duration-smooth) var(--ease-smooth),
+      height var(--duration-smooth) var(--ease-smooth);
 
     &::before {
       content: "";
@@ -121,10 +121,10 @@
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
-      opacity 0.1s,
-      scale 0.1s,
-      width 0.25s var(--ease-smooth),
-      height 0.25s var(--ease-smooth);
+      opacity var(--duration-fast) var(--ease-popup),
+      scale var(--duration-fast) var(--ease-popup),
+      width var(--duration-smooth) var(--ease-smooth),
+      height var(--duration-smooth) var(--ease-smooth);
 
     &[data-starting-style],
     &[data-ending-style] {

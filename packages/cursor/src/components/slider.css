@@ -62,7 +62,7 @@
     border: 1px solid var(--cursor-stroke-primary);
     border-radius: var(--radius-rounded);
     background-color: var(--text-primary);
-    transition: scale var(--speed-quick) var(--ease-out-quad);
+    transition: transform var(--cursor-duration-fast) var(--ease-sharp);
 
     &:has(:focus-visible) {
       outline: 1px solid var(--focus-ring);
@@ -70,7 +70,7 @@
     }
 
     &[data-dragging] {
-      scale: 1.05;
+      transform: scale(1.05);
     }
   }
 }

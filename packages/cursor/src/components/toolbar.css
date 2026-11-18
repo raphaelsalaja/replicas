@@ -48,8 +48,8 @@
     user-select: none;
     cursor: default;
     transition:
-      background-color var(--speed-quick) ease,
-      color var(--speed-quick) ease;
+      background-color var(--cursor-duration-fast) var(--ease),
+      color var(--cursor-duration-fast) var(--ease);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
@@ -94,7 +94,7 @@
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
     outline: none;
-    transition: border-color var(--highlight-fade-out) ease;
+    transition: border-color var(--cursor-duration-normal) var(--ease);
 
     &::placeholder {
       color: color-mix(in srgb, var(--text-secondary) 50%, transparent);

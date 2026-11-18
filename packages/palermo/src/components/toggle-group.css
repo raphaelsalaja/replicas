@@ -18,9 +18,9 @@
 
     & > .ui-toggle {
       transition:
-        background-color var(--speed-regular) var(--ease-smooth),
-        box-shadow var(--speed-regular) var(--ease-smooth),
-        color 0.15s;
+        background-color var(--duration-smooth) var(--ease-smooth),
+        box-shadow var(--duration-smooth) var(--ease-smooth),
+        color var(--duration-smooth) var(--ease-smooth);
     }
 
     & > .ui-toggle[data-size="small"] {

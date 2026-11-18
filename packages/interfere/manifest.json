@@ -91,6 +91,9 @@
   "table": {
     "variant": ["default", "striped"]
   },
+  "data-table": {
+    "variant": ["default", "striped"]
+  },
   "skeleton": {
     "variant": ["block", "card", "circle", "text"]
   },

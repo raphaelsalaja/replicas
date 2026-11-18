@@ -37,7 +37,7 @@
     cursor: pointer;
     outline: 0;
     transition-property: background-color, color, box-shadow, opacity;
-    transition-duration: var(--clerk-duration-controls);
+    transition-duration: var(--duration-controls);
 
     &[data-orientation="horizontal"] {
       margin-bottom: -1px;

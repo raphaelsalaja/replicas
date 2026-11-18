@@ -75,7 +75,7 @@
   }
 
   .ui-table[data-variant="interactive"] .ui-table-body .ui-table-cell {
-    transition: background-color 0.15s var(--ds-ease-in-out);
+    transition: background-color var(--default-transition-duration) var(--ease-in-out);
   }
 
   @media (hover: hover) {

@@ -12,7 +12,7 @@
     font-size: var(--font-size-small);
     line-height: 20px;
     cursor: text;
-    transition: box-shadow 0.15s var(--ds-ease-in-out);
+    transition: box-shadow var(--default-transition-duration) var(--ease-in-out);
 
     @media (hover: hover) {
       &:hover:not(:focus-within) {
@@ -83,8 +83,8 @@
     color: var(--ds-gray-700);
     cursor: pointer;
     transition:
-      background-color 0.15s var(--ds-ease-in-out),
-      color 0.15s var(--ds-ease-in-out);
+      background-color var(--default-transition-duration) var(--ease-in-out),
+      color var(--default-transition-duration) var(--ease-in-out);
 
     @media (hover: hover) {
       &:hover {

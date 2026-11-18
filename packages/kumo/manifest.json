@@ -1,0 +1,85 @@
+{
+  "button": {
+    "variant": ["primary", "secondary", "ghost", "destructive", "secondary-destructive", "outline"],
+    "size": ["xs", "sm", "base", "lg"],
+    "features": ["iconOnly", "loading"]
+  },
+  "input": {
+    "variant": ["default", "error"],
+    "size": ["xs", "sm", "base", "lg"]
+  },
+  "textarea": {
+    "variant": ["default", "error"],
+    "size": ["xs", "sm", "base", "lg"]
+  },
+  "input-group": {
+    "size": ["xs", "sm", "base", "lg"]
+  },
+  "select": {
+    "size": ["xs", "sm", "base", "lg"]
+  },
+  "tabs": {
+    "variant": ["segmented", "underline"],
+    "size": ["base", "sm"]
+  },
+  "switch": {
+    "size": ["sm", "base", "lg"]
+  },
+  "dialog": {
+    "size": ["base", "sm", "lg", "xl"]
+  },
+  "badge": {
+    "variant": [
+      "primary",
+      "secondary",
+      "error",
+      "warning",
+      "success",
+      "destructive",
+      "info",
+      "beta",
+      "outline",
+      "red",
+      "green",
+      "neutral",
+      "orange",
+      "purple",
+      "teal",
+      "teal-subtle",
+      "blue"
+    ],
+    "features": ["dot"]
+  },
+  "tag": {
+    "features": ["remove"]
+  },
+  "label": {
+    "features": ["optional"]
+  },
+  "link": {
+    "variant": ["inline", "current", "plain"]
+  },
+  "text": {
+    "variant": [
+      "heading",
+      "heading1",
+      "heading2",
+      "heading3",
+      "body",
+      "secondary",
+      "success",
+      "error",
+      "mono",
+      "mono-secondary"
+    ]
+  },
+  "banner": {
+    "variant": ["default", "alert", "error", "secondary"]
+  },
+  "table": {
+    "variant": ["default", "compact"]
+  },
+  "spinner": {
+    "size": ["sm", "base", "lg"]
+  }
+}

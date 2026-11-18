@@ -18,7 +18,7 @@
     width: 240px;
     max-width: 100%;
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: 18px;
   }
 
   &[data-theme="dark"] .ui-progress {
@@ -48,11 +48,11 @@
   .ui-progress-indicator {
     border-radius: inherit;
     background-color: var(--accent);
-    transition: width var(--speed-regular) var(--ease-move);
+    transition: width var(--transition-duration-relaxed) var(--ease-out);
 
     &[data-indeterminate] {
       width: 40%;
-      animation: codex-progress-indeterminate 1.2s var(--ease-move) infinite;
+      animation: codex-progress-indeterminate 1.2s var(--cubic-move) infinite;
     }
   }
 

@@ -1,0 +1,123 @@
+[data-style="kumo"] {
+  .ui-badge {
+    --badge-dot: var(--color-kumo-badge-neutral);
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background-color: var(--color-kumo-badge-inverted);
+    color: var(--text-color-kumo-badge-inverted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+
+    & > svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-badge[data-variant="secondary"] {
+    background-color: var(--color-kumo-fill);
+    color: var(--text-color-kumo-badge-neutral-subtle);
+  }
+
+  .ui-badge:is([data-variant="error"], [data-variant="danger"]) {
+    --badge-dot: var(--color-kumo-badge-red);
+    background-color: var(--color-kumo-danger-tint);
+    color: var(--text-color-kumo-danger);
+  }
+
+  .ui-badge[data-variant="warning"] {
+    --badge-dot: var(--color-kumo-badge-orange);
+    background-color: var(--color-kumo-warning-tint);
+    color: var(--text-color-kumo-warning);
+  }
+
+  .ui-badge[data-variant="success"] {
+    --badge-dot: var(--color-kumo-success);
+    background-color: var(--color-kumo-success-tint);
+    color: var(--text-color-kumo-success);
+  }
+
+  .ui-badge[data-variant="info"] {
+    --badge-dot: var(--color-kumo-info);
+    background-color: var(--color-kumo-info-tint);
+    color: var(--text-color-kumo-info);
+  }
+
+  .ui-badge[data-variant="beta"] {
+    border: 1px dashed var(--color-kumo-brand);
+    background-color: transparent;
+    color: var(--text-color-kumo-link);
+  }
+
+  .ui-badge[data-variant="outline"] {
+    border: 1px solid var(--color-kumo-fill);
+    background-color: var(--color-kumo-base);
+    color: var(--text-color-kumo-default);
+  }
+
+  .ui-badge:is([data-variant="red"], [data-variant="destructive"]) {
+    background-color: var(--color-kumo-badge-red);
+    color: #fff;
+  }
+
+  .ui-badge[data-variant="green"] {
+    background-color: var(--color-kumo-badge-green);
+    color: #fff;
+  }
+
+  .ui-badge[data-variant="neutral"] {
+    background-color: var(--color-kumo-badge-neutral);
+    color: #fff;
+  }
+
+  .ui-badge[data-variant="orange"] {
+    background-color: var(--color-kumo-badge-orange);
+    color: #000;
+  }
+
+  .ui-badge[data-variant="purple"] {
+    background-color: var(--color-kumo-badge-purple);
+    color: #fff;
+  }
+
+  .ui-badge[data-variant="teal"] {
+    background-color: var(--color-kumo-badge-teal);
+    color: #fff;
+  }
+
+  .ui-badge[data-variant="teal-subtle"] {
+    background-color: transparent;
+    color: var(--text-color-kumo-badge-teal-subtle);
+  }
+
+  .ui-badge[data-variant="blue"] {
+    background-color: var(--color-kumo-badge-blue);
+    color: #fff;
+  }
+
+  .ui-badge:has(> .ui-badge-dot) {
+    gap: 6px;
+    border: 0;
+    background-color: transparent;
+    box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+    color: var(--text-color-kumo-default);
+  }
+
+  .ui-badge-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background-color: var(--badge-dot);
+  }
+}

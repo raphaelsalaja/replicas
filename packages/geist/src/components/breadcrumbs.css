@@ -16,7 +16,7 @@
     color: var(--ds-gray-900);
     font-size: var(--font-size-small);
     line-height: 20px;
-    transition: color 0.2s var(--ds-ease-in-out);
+    transition: color var(--duration-normal) var(--ease-in-out);
 
     @media (hover: hover) {
       &:hover {

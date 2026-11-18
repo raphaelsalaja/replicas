@@ -10,7 +10,7 @@
     border: 1.5px solid var(--mint-icon-weaker);
     border-top-color: var(--mint-text-strong);
     border-radius: var(--radius-rounded);
-    animation: mintlify-spinner-spin 1.2s linear infinite;
+    animation: mintlify-spinner-spin var(--duration-spinner) linear infinite;
 
     &[data-size="small"] {
       --spinner-size: 12px;
@@ -27,7 +27,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ui-spinner {
-      animation-duration: 3s;
+      animation-duration: var(--duration-spinner-reduced);
     }
   }
 }

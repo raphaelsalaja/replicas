@@ -23,7 +23,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--overlay);
-    animation: clerk-dialog-backdrop 150ms ease;
+    animation: clerk-dialog-backdrop var(--duration-modal-backdrop) var(--ease-common);
   }
 
   .ui-dialog-popup {
@@ -44,7 +44,7 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    animation: clerk-dialog-popup 180ms ease-out;
+    animation: clerk-dialog-popup var(--duration-modal) var(--ease-out);
 
     @media (max-width: 640px) {
       top: 2.5rem;

@@ -41,10 +41,11 @@
       )
       scale(var(--scale));
     transition:
-      transform var(--speed-slow) var(--ease-toast),
-      opacity var(--speed-slow) var(--ease-toast),
-      filter var(--speed-slow) var(--ease-toast),
-      height var(--speed-slow) var(--ease-toast);
+      transform var(--duration-toast) var(--ease-toast),
+      scale var(--duration-toast) var(--ease-toast),
+      opacity var(--duration-toast) var(--ease-toast),
+      filter var(--duration-toast) var(--ease-toast),
+      height var(--duration-toast) var(--ease-toast);
 
     &::after {
       content: "";
@@ -63,7 +64,7 @@
     &[data-starting-style] {
       opacity: 0;
       filter: blur(6px);
-      transform: translateY(16px);
+      transform: translateY(100%);
     }
 
     &[data-limited] {
@@ -73,6 +74,7 @@
     &[data-ending-style] {
       opacity: 0;
       filter: blur(6px);
+      scale: 0.9;
 
       &[data-swipe-direction="down"] {
         transform: translateY(calc(var(--toast-swipe-movement-y) + 100% + 32px));
@@ -100,7 +102,7 @@
     gap: 12px;
     padding: 16px;
     overflow: hidden;
-    transition: opacity var(--speed-slow) var(--ease-toast);
+    transition: opacity var(--duration-toast) var(--ease-toast);
 
     &[data-behind] {
       opacity: 0;
@@ -182,8 +184,8 @@
     cursor: pointer;
     outline: none;
     transition:
-      background-color 0.15s,
-      opacity 0.15s;
+      background-color var(--duration-fade) var(--ease-out),
+      opacity var(--duration-fade) var(--ease-out);
 
     & svg {
       width: 16px;

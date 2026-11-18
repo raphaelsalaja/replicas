@@ -44,7 +44,7 @@
     white-space: nowrap;
     user-select: none;
     cursor: default;
-    transition: color var(--speed-regular) var(--ease-in-out-quad);
+    transition: color var(--duration-popup) var(--ease-in-out);
 
     &::after {
       content: "";

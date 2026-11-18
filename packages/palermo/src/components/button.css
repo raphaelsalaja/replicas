@@ -15,7 +15,7 @@
     user-select: none;
     cursor: pointer;
     outline: none;
-    transition: scale 0.3s ease-out;
+    transition: scale var(--duration-press) var(--ease-out);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
@@ -200,15 +200,33 @@
   .ui-button[data-loading] {
     color: transparent;
     cursor: progress;
+    transition:
+      scale var(--duration-press) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
 
     & > :not(.ui-button-spinner) {
       opacity: 0;
+      transition: opacity var(--duration-fast) var(--ease-out);
     }
   }
 
-  .ui-button-spinner {
+  .ui-button > .ui-button-spinner {
     position: absolute;
     inset: 0;
     margin: auto;
+    animation:
+      palermo-button-spinner-in var(--duration-smooth) var(--ease-out),
+      palermo-spinner-spin var(--duration-button-spin) linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: palermo-spinner-pulse var(--duration-pulse) var(--ease-pulse) infinite;
+    }
+  }
+}
+
+@keyframes palermo-button-spinner-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
   }
 }

@@ -2,24 +2,24 @@
 
 import { Select } from "@replicas/ui";
 
-const priorities = [
-  { value: "none", label: "No priority" },
-  { value: "urgent", label: "Urgent" },
-  { value: "high", label: "High" },
-  { value: "medium", label: "Medium" },
-  { value: "low", label: "Low" },
+const roles = [
+  { value: "viewer", label: "Viewer" },
+  { value: "commenter", label: "Commenter" },
+  { value: "editor", label: "Editor" },
+  { value: "admin", label: "Admin" },
+  { value: "owner", label: "Owner" },
 ];
 
 export default function SelectDemo() {
   return (
-    <Select.Root items={priorities} defaultValue="none">
-      <Select.Trigger aria-label="Priority">
+    <Select.Root items={roles} defaultValue="viewer">
+      <Select.Trigger aria-label="Role">
         <Select.Value />
       </Select.Trigger>
       <Select.Popup>
-        {priorities.map((priority, index) => (
-          <Select.Item key={priority.value} value={priority.value} shortcut={index}>
-            {priority.label}
+        {roles.map((role, index) => (
+          <Select.Item key={role.value} value={role.value} shortcut={index}>
+            {role.label}
           </Select.Item>
         ))}
       </Select.Popup>

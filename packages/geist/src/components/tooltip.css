@@ -17,7 +17,7 @@
     text-align: center;
     text-wrap: balance;
     -webkit-font-smoothing: antialiased;
-    transition: opacity 0.1s var(--ds-ease-in);
+    animation: geist-tooltip-fade-in var(--duration-fast) ease-in forwards;
 
     &::before {
       content: "";
@@ -68,11 +68,6 @@
       }
     }
 
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-    }
-
     &:has(> kbd) {
       gap: 4px;
       padding: 4px 4px 4px 8px;
@@ -91,5 +86,17 @@
     box-shadow: none;
     color: inherit;
     font-size: var(--font-size-micro);
+  }
+}
+
+@keyframes geist-tooltip-fade-in {
+  from {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  to {
+    opacity: 1;
+    pointer-events: all;
   }
 }

@@ -15,8 +15,8 @@
     font-weight: var(--font-weight-normal);
     outline: none;
     transition:
-      box-shadow 0.2s,
-      background-color 0.2s;
+      box-shadow var(--duration-quick),
+      background-color var(--duration-quick);
 
     &::placeholder {
       color: var(--fg-4);
@@ -53,8 +53,8 @@
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--speed-quick) ease,
-      transform var(--speed-quick) ease;
+      opacity var(--duration-quick) var(--ease-popup),
+      transform var(--duration-quick) var(--ease-popup);
 
     &[data-starting-style],
     &[data-ending-style] {

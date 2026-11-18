@@ -4,7 +4,7 @@
     inset: 0;
     z-index: 50;
     background-color: var(--overlay);
-    transition: opacity var(--speed-regular) var(--ease-default);
+    transition: opacity var(--duration-popup) var(--ease-in-out);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -35,8 +35,8 @@
     outline: none;
     translate: -50% -50%;
     transition-property: opacity, scale;
-    transition-duration: var(--speed-regular);
-    transition-timing-function: var(--ease-default);
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-in-out);
 
     &[data-starting-style],
     &[data-ending-style] {

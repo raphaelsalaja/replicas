@@ -4,11 +4,15 @@
     inset: 0;
     background-color: var(--overlay);
     opacity: calc(1 - var(--drawer-swipe-progress, 0));
-    transition: opacity var(--speed-regular) var(--ease-out-quint);
+    transition: opacity var(--duration-drawer) var(--ease-drawer);
 
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
+    }
+
+    &[data-ending-style] {
+      transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--duration-drawer-exit));
     }
 
     &[data-swiping] {
@@ -42,11 +46,15 @@
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform: translateX(var(--drawer-swipe-movement-x, 0px));
-    transition: transform var(--speed-regular) var(--ease-out-quint);
+    transition: transform var(--duration-drawer) var(--ease-drawer);
 
     &[data-starting-style],
     &[data-ending-style] {
       transform: translateX(calc(100% + 6px));
+    }
+
+    &[data-ending-style] {
+      transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--duration-drawer-exit));
     }
 
     &[data-swiping] {

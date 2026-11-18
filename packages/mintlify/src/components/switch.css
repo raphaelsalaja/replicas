@@ -17,9 +17,7 @@
       inset 0 0 0 0.5px rgb(0 0 0 / 0.08),
       var(--mint-shadow-layer-1);
     cursor: pointer;
-    transition:
-      background-color 0.15s var(--ease-out-quad),
-      opacity 0.15s var(--ease-out-quad);
+    transition: background-color var(--duration-short) var(--ease-out);
 
     &:focus-visible {
       box-shadow:
@@ -60,7 +58,9 @@
     border-radius: 2px;
     background-color: var(--switch-thumb);
     box-shadow: var(--mint-shadow-weak);
-    transition: translate 0.15s var(--ease-out-quad);
+    transition:
+      translate var(--duration-short) var(--ease-out),
+      background-color var(--duration-short) var(--ease-out);
 
     &[data-checked] {
       translate: var(--switch-travel) 0;

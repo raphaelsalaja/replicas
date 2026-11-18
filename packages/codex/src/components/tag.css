@@ -1,6 +1,6 @@
 [data-style="codex"] {
   .ui-tag {
-    --tag-height: 24px;
+    --tag-height: var(--control-2xs);
 
     box-sizing: border-box;
     display: inline-flex;
@@ -9,14 +9,15 @@
     max-width: 100%;
     height: var(--tag-height);
     padding: 0 8px;
-    border: 0;
-    border-radius: var(--radius-md);
-    background-color: var(--soft-secondary-bg);
-    color: var(--soft-secondary-text);
+    border: 1px solid var(--border-secondary);
+    border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
+    background-color: transparent;
+    color: var(--text-primary);
     font-family: inherit;
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
-    line-height: 20px;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-mini);
     white-space: nowrap;
     user-select: none;
 
@@ -25,32 +26,15 @@
     }
   }
 
-  &[data-theme="dark"] .ui-tag {
-    background-color: var(--gray-400);
-    color: #ffffff;
+  .ui-tag:is([data-size="compact"], [data-size="medium"]) {
+    --tag-height: var(--control-2xs);
   }
 
-  .ui-tag[data-size="md"] {
-    --tag-height: 20px;
+  .ui-tag[data-size="composer"] {
+    --tag-height: var(--control-sm);
 
-    border-radius: var(--radius-sm);
-    font-size: var(--font-size-mini);
-    line-height: 16px;
-  }
-
-  .ui-tag:is([data-size="lg"], [data-size="medium"]),
-  .ui-tag[data-size="xl"] {
-    --tag-height: 24px;
-  }
-
-  .ui-tag[data-size="2xl"] {
-    --tag-height: 28px;
-  }
-
-  .ui-tag[data-size="3xl"] {
-    --tag-height: 32px;
-
-    padding: 0 10px;
+    font-size: var(--font-size-small);
+    line-height: 18px;
 
     &[data-removable] {
       padding-right: 6px;
@@ -81,12 +65,13 @@
     flex-shrink: 0;
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--radius-xs);
     background-color: transparent;
-    color: inherit;
-    opacity: 0.7;
+    color: var(--icon-secondary);
     cursor: pointer;
-    transition: opacity var(--speed-quick) ease;
+    transition:
+      background-color var(--transition-duration-basic) var(--ease-basic),
+      color var(--transition-duration-basic) var(--ease-basic);
 
     & svg {
       width: 16px;
@@ -95,14 +80,14 @@
 
     @media (hover: hover) {
       &:hover {
-        opacity: 1;
+        background-color: var(--ghost-bg-hover);
+        color: var(--text-primary);
       }
     }
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 0;
-      opacity: 1;
+      outline: none;
+      box-shadow: 0 0 0 2px var(--focus-ring);
     }
   }
 }

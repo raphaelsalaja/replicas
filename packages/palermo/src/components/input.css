@@ -78,37 +78,20 @@
     }
   }
 
-  .ui-input:is([data-variant="title"], [data-variant="description"], [data-variant="chromeless"]) {
+  .ui-input:is([data-variant="flat"], [data-variant="chromeless"]) {
     padding: 0;
     background-color: transparent;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-small);
 
     &[data-disabled] {
       color: var(--text-quaternary);
     }
-  }
-
-  .ui-input[data-variant="chromeless"] {
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-normal);
-    line-height: var(--line-height-small);
 
     &[data-size="mini"] {
       font-size: var(--font-size-mini);
       line-height: var(--line-height-mini);
     }
-  }
-
-  .ui-input[data-variant="title"] {
-    font-size: var(--font-size-large);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-large);
-    letter-spacing: var(--letter-spacing-title);
-  }
-
-  .ui-input[data-variant="description"] {
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-normal);
-    line-height: var(--line-height-small);
-    color: var(--text-secondary);
   }
 }

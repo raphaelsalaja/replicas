@@ -10,7 +10,7 @@
     font-weight: var(--font-weight-medium);
     line-height: 20px;
     user-select: none;
-    transition: color 0.1s var(--ease-out);
+    transition: color var(--duration-label) var(--ease-out);
   }
 
   .ui-label:is([data-size="sm"], [data-size="small"]) {

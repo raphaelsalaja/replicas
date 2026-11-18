@@ -8,12 +8,12 @@ export default function FieldsetDemo() {
       <Fieldset.Legend>Team details</Fieldset.Legend>
       <Field.Root>
         <Field.Label>Name</Field.Label>
-        <Field.Control defaultValue="Engineering" />
+        <Field.Control defaultValue="Marketing" />
       </Field.Root>
       <Field.Root>
-        <Field.Label>Identifier</Field.Label>
-        <Field.Control defaultValue="ENG" />
-        <Field.Description>Used in issue IDs like ENG-123.</Field.Description>
+        <Field.Label>Handle</Field.Label>
+        <Field.Control defaultValue="marketing" />
+        <Field.Description>Used in links like example.com/marketing.</Field.Description>
       </Field.Root>
     </Fieldset.Root>
   );

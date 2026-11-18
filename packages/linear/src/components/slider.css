@@ -57,7 +57,7 @@
     box-shadow:
       0 0 0 0.5px var(--chip-ring),
       var(--shadow-low);
-    transition: box-shadow 0.15s;
+    transition: box-shadow var(--speed-highlight-fade-out);
 
     &:has(:focus-visible) {
       outline: 1px solid var(--focus-ring);

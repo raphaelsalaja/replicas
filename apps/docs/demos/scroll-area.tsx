@@ -2,17 +2,17 @@
 
 import { ScrollArea } from "@replicas/ui";
 
-const issues = [
-  ["ENG-412", "Sync cycle progress to project updates"],
-  ["ENG-409", "Keyboard shortcut for moving issues between views"],
-  ["ENG-405", "Label picker loses focus after creating a label"],
-  ["ENG-398", "Triage inbox shows archived issues"],
-  ["ENG-391", "Roadmap timeline flickers on zoom"],
-  ["ENG-387", "Add priority to issue templates"],
-  ["ENG-380", "Slack notifications for project milestones"],
-  ["ENG-374", "Sub-issue count is wrong in board view"],
-  ["ENG-369", "Allow custom statuses per team"],
-  ["ENG-361", "GitHub branch names ignore team prefix"],
+const activity = [
+  ["09:41", "Alex Rivera shared Quarterly report with you"],
+  ["09:12", "Jordan Lee commented on Launch plan"],
+  ["08:57", "Morgan Chen uploaded 12 photos to Brand assets"],
+  ["08:30", "Sam Patel renamed Budget draft to Budget 2027"],
+  ["Mon", "Taylor Kim joined the Marketing team"],
+  ["Mon", "Alex Rivera moved Invoices to Finance"],
+  ["Sun", "Jordan Lee restored Meeting notes from the bin"],
+  ["Sat", "Morgan Chen created the folder Client work"],
+  ["Fri", "Sam Patel changed the workspace name"],
+  ["Thu", "Taylor Kim invited two guests to Website redesign"],
 ];
 
 export default function ScrollAreaDemo() {
@@ -20,9 +20,9 @@ export default function ScrollAreaDemo() {
     <ScrollArea.Root style={{ width: 320, height: 200 }}>
       <ScrollArea.Viewport>
         <ScrollArea.Content style={{ minWidth: 0, padding: "4px 0" }}>
-          {issues.map(([id, title]) => (
+          {activity.map(([time, title]) => (
             <div
-              key={id}
+              key={title}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -32,7 +32,7 @@ export default function ScrollAreaDemo() {
                 fontSize: "var(--font-size-small)",
               }}
             >
-              <span style={{ flexShrink: 0, width: 64, color: "var(--text-tertiary)", whiteSpace: "nowrap" }}>{id}</span>
+              <span style={{ flexShrink: 0, width: 64, color: "var(--text-tertiary)", whiteSpace: "nowrap" }}>{time}</span>
               <span
                 style={{
                   overflow: "hidden",

@@ -25,7 +25,7 @@ export default function OtpFieldDemo() {
         id={`${id}-description`}
         style={{ margin: 0, fontSize: "var(--font-size-mini)", color: "var(--text-tertiary)" }}
       >
-        Enter the code we sent to raphael@linear.app
+        Enter the code we sent to raphael@example.com
       </p>
     </div>
   );

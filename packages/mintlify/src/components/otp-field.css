@@ -27,7 +27,6 @@
     text-align: center;
     caret-color: var(--mint-text-strong);
     outline: none;
-    transition: box-shadow 0.15s var(--ease-out-quad);
 
     &:focus-visible {
       box-shadow: var(--mint-shadow-weak-focus);

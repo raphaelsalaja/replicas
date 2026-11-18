@@ -25,8 +25,8 @@
     user-select: none;
     cursor: default;
     transition:
-      background-color var(--speed-quick) ease,
-      color var(--speed-quick) ease;
+      background-color var(--cursor-duration-fast) var(--ease),
+      color var(--cursor-duration-fast) var(--ease);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {

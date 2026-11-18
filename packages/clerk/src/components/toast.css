@@ -42,9 +42,9 @@
       )
       scale(var(--scale));
     transition:
-      transform var(--clerk-duration-drawer) var(--clerk-ease-bezier),
-      opacity var(--clerk-duration-drawer) var(--clerk-ease-bezier),
-      height var(--clerk-duration-slow) ease-out;
+      transform var(--duration-drawer) var(--ease-bezier),
+      opacity var(--duration-drawer) var(--ease-bezier),
+      height var(--duration-slow) ease-out;
 
     &::after {
       content: "";
@@ -95,7 +95,7 @@
     gap: 12px;
     padding: 12px 12px 12px 16px;
     overflow: hidden;
-    transition: opacity var(--clerk-duration-slow) ease-out;
+    transition: opacity var(--duration-slow) ease-out;
 
     &[data-behind] {
       opacity: 0;
@@ -147,7 +147,7 @@
     cursor: pointer;
     outline: 0;
     transition-property: background-color, box-shadow;
-    transition-duration: var(--clerk-duration-controls);
+    transition-duration: var(--duration-controls);
 
     @media (hover: hover) {
       &:hover {
@@ -177,7 +177,7 @@
     cursor: pointer;
     outline: 0;
     transition-property: background-color, color, box-shadow;
-    transition-duration: var(--clerk-duration-controls);
+    transition-duration: var(--duration-controls);
 
     & svg {
       width: 12px;

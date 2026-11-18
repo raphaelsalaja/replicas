@@ -9,7 +9,7 @@ export default function PopoverDemo() {
       <Popover.Popup>
         <Popover.Title>Mobile app launch</Popover.Title>
         <Popover.Description>
-          On track. 12 of 18 issues done, next milestone is the public beta on Dec 3.
+          On track. 12 of 18 tasks done, next milestone is the public beta on Dec 3.
         </Popover.Description>
         <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 8 }}>
           <Popover.Close render={<Button size="small">Done</Button>} />

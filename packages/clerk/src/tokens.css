@@ -71,13 +71,22 @@
   --clerk-radius-lg: 8px;
   --clerk-radius-xl: 12px;
 
-  --clerk-duration-controls: 100ms;
-  --clerk-duration-fast: 120ms;
-  --clerk-duration-slow: 200ms;
-  --clerk-duration-slower: 280ms;
-  --clerk-duration-drawer: 500ms;
-  --clerk-ease-bezier: cubic-bezier(0.32, 0.72, 0, 1);
-  --clerk-ease-slow-bezier: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-common: ease;
+  --ease-out: ease-out;
+  --ease-bezier: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-slow-bezier: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --duration-controls: 100ms;
+  --duration-fast: 120ms;
+  --duration-modal-backdrop: 150ms;
+  --duration-modal: 180ms;
+  --duration-slow: 200ms;
+  --duration-focus-ring: 200ms;
+  --duration-slower: 280ms;
+  --duration-spinner: 400ms;
+  --duration-text-field: 450ms;
+  --duration-drawer: 500ms;
+  --duration-slowest: 600ms;
 
   --bg-primary: var(--clerk-background);
   --bg-secondary: color-mix(in srgb, var(--clerk-background), black 3%);
@@ -160,15 +169,15 @@
   --radius-kbd: var(--clerk-radius-sm);
   --radius-rounded: 9999px;
 
-  --speed-quick: 0.1s;
-  --speed-highlight-fade-out: 0.12s;
-  --speed-regular: 0.2s;
-  --speed-slow: 0.28s;
+  --speed-quick: var(--duration-controls);
+  --speed-highlight-fade-out: var(--duration-fast);
+  --speed-regular: var(--duration-slow);
+  --speed-slow: var(--duration-slower);
 
-  --ease-out-quad: ease-out;
-  --ease-out-cubic: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-quad: ease;
+  --ease-out-quad: var(--ease-out);
+  --ease-out-cubic: var(--ease-bezier);
+  --ease-out-quint: var(--ease-slow-bezier);
+  --ease-in-out-quad: var(--ease-common);
 }
 
 [data-style="clerk"][data-theme="dark"] {

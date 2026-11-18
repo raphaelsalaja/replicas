@@ -190,18 +190,42 @@
   --radius-12: 12px;
   --radius-16: 16px;
 
-  --speed-quick: 0.1s;
-  --speed-highlight-fade-out: 0.15s;
-  --speed-regular: 0.25s;
-  --speed-slow: 0.35s;
-
-  --ease-out-quad: cubic-bezier(0, 0, 0.2, 1);
-  --ease-out-cubic: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-quad: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-too-cool: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-quint: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-toast: cubic-bezier(0.27, 0, 0.07, 1.01);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-drawer: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-popup: ease;
+  --ease-fade: ease-out;
+  --ease-sweep: ease-in-out;
+  --ease-pulse: cubic-bezier(0.4, 0, 0.6, 1);
+  --default-transition-timing-function: var(--ease-in-out);
+
+  --duration-fast: 100ms;
+  --default-transition-duration: 150ms;
+  --duration-fade: 200ms;
+  --duration-smooth: 250ms;
+  --duration-press: 300ms;
+  --duration-toast: 350ms;
+  --duration-drawer: 500ms;
+  --duration-button-spin: 400ms;
+  --duration-spin: 750ms;
+  --duration-progress: 1.4s;
+  --duration-spin-bar: 1.5s;
+  --duration-pulse: 2s;
+
+  --speed-quick: var(--duration-fast);
+  --speed-highlight-fade-out: 0s;
+  --speed-regular: var(--duration-smooth);
+  --speed-slow: var(--duration-toast);
+
+  --ease-out-quad: var(--ease-out);
+  --ease-out-cubic: var(--ease-drawer);
+  --ease-out-quint: var(--ease-quint);
+  --ease-in-out-quad: var(--ease-too-cool);
 }
 
 [data-style="palermo"][data-theme="dark"] {

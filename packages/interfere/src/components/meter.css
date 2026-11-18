@@ -36,6 +36,6 @@
   .ui-meter-indicator {
     border-radius: inherit;
     background-color: var(--color-brand-solid);
-    transition: width var(--speed-regular) var(--ease-out);
+    transition: width var(--duration-popup) var(--ease-out);
   }
 }

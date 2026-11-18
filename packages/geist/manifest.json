@@ -72,6 +72,9 @@
   "table": {
     "variant": ["default", "striped", "bordered", "interactive"]
   },
+  "data-table": {
+    "variant": ["default", "striped", "bordered", "interactive"]
+  },
   "skeleton": {
     "variant": ["default", "pill", "rounded", "squared"]
   },

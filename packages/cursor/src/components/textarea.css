@@ -20,9 +20,9 @@
     field-sizing: content;
     outline: none;
     transition:
-      border-color var(--speed-highlight-fade-out) ease,
-      background-color var(--speed-highlight-fade-out) ease,
-      color var(--speed-highlight-fade-out) ease;
+      border-color var(--cursor-duration-normal) var(--ease),
+      background-color var(--cursor-duration-normal) var(--ease),
+      color var(--cursor-duration-normal) var(--ease);
 
     &::placeholder {
       color: color-mix(in srgb, var(--text-secondary) 50%, transparent);

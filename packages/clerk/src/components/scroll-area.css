@@ -20,7 +20,7 @@
     background-color: var(--clerk-neutral-50);
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--clerk-duration-slow);
+    transition: opacity var(--duration-slow);
 
     &[data-orientation="vertical"] {
       width: 6px;
@@ -44,7 +44,7 @@
   .ui-scroll-area-thumb {
     border-radius: var(--clerk-radius-sm);
     background-color: var(--clerk-neutral-600);
-    transition: background-color var(--clerk-duration-controls);
+    transition: background-color var(--duration-fast) var(--ease-common);
 
     &[data-orientation="vertical"] {
       width: 100%;

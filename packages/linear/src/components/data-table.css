@@ -1,0 +1,116 @@
+[data-style="linear"] {
+  .ui-data-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .ui-data-table-sort {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    white-space: nowrap;
+    cursor: default;
+    transition: color var(--speed-highlight-fade-out);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text-secondary);
+        transition-duration: var(--speed-highlight-fade-in);
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    &[data-sorted] {
+      color: var(--text-secondary);
+    }
+  }
+
+  .ui-data-table-sort-icon {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    color: var(--text-quaternary);
+    transition: color var(--speed-highlight-fade-out);
+  }
+
+  .ui-data-table-sort:is(:hover, [data-sorted]) .ui-data-table-sort-icon {
+    color: currentColor;
+  }
+
+  .ui-data-table .ui-table-head[data-align="end"],
+  .ui-data-table .ui-table-cell[data-align="end"] {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .ui-data-table .ui-data-table-select {
+    width: 14px;
+    padding-right: 0;
+
+    & > .ui-checkbox {
+      display: flex;
+    }
+  }
+
+  .ui-data-table[data-selectable] .ui-table-cell:first-child {
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  .ui-data-table[data-selectable] .ui-table-cell:nth-child(2) {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-data-table .ui-table-body .ui-table-row[data-selected] {
+    background-color: color-mix(in lch, var(--accent) 6%, var(--bg-primary));
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: color-mix(in lch, var(--accent) 10%, var(--bg-primary));
+      }
+    }
+  }
+
+  .ui-data-table .ui-table-body .ui-table-row:has(.ui-data-table-empty) {
+    background-color: transparent;
+  }
+
+  .ui-data-table .ui-table-cell.ui-data-table-empty {
+    height: 120px;
+    color: var(--text-tertiary);
+    font-weight: var(--font-weight-normal);
+    text-align: center;
+  }
+
+  .ui-data-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 28px;
+    padding: 0 12px;
+  }
+
+  .ui-data-table-summary {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    font-variant-numeric: tabular-nums;
+  }
+}

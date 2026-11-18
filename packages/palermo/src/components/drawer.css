@@ -4,7 +4,7 @@
     inset: 0;
     background-color: var(--overlay-drawer);
     opacity: calc(1 - var(--drawer-swipe-progress, 0));
-    transition: opacity 0.2s var(--ease-out-quad);
+    transition: opacity var(--duration-fade) var(--ease-fade);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -42,10 +42,10 @@
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform: translateX(var(--drawer-swipe-movement-x, 0px));
-    animation: palermo-drawer-in 0.5s var(--ease-drawer);
+    animation: palermo-drawer-in var(--duration-drawer) var(--ease-drawer) forwards;
 
     &[data-ending-style] {
-      animation: palermo-drawer-out 0.15s var(--ease-in-out-quad) forwards;
+      animation: palermo-drawer-out var(--default-transition-duration) var(--ease-sweep) forwards;
     }
 
     &[data-swiping] {

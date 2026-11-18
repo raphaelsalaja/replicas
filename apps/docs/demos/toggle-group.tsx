@@ -9,25 +9,25 @@ export default function ToggleGroupDemo() {
         <Toggle size="small" value="list">
           List
         </Toggle>
-        <Toggle size="small" value="board">
-          Board
+        <Toggle size="small" value="grid">
+          Grid
         </Toggle>
-        <Toggle size="small" value="timeline">
-          Timeline
+        <Toggle size="small" value="calendar">
+          Calendar
         </Toggle>
       </ToggleGroup>
-      <ToggleGroup multiple defaultValue={["urgent", "high"]} aria-label="Priority">
-        <Toggle size="small" value="urgent">
-          Urgent
+      <ToggleGroup multiple defaultValue={["bold"]} aria-label="Formatting">
+        <Toggle size="small" value="bold">
+          Bold
         </Toggle>
-        <Toggle size="small" value="high">
-          High
+        <Toggle size="small" value="italic">
+          Italic
         </Toggle>
-        <Toggle size="small" value="medium">
-          Medium
+        <Toggle size="small" value="underline">
+          Underline
         </Toggle>
-        <Toggle size="small" value="low">
-          Low
+        <Toggle size="small" value="strikethrough">
+          Strikethrough
         </Toggle>
       </ToggleGroup>
     </>

@@ -13,7 +13,7 @@
     cursor: text;
     transition-property: background-color, color, opacity, box-shadow;
     transition-timing-function: ease;
-    transition-duration: var(--clerk-duration-slow);
+    transition-duration: var(--duration-focus-ring);
 
     @media (hover: hover) {
       &:hover {
@@ -54,7 +54,7 @@
     white-space: nowrap;
     cursor: pointer;
     outline: 0;
-    transition: background-color var(--clerk-duration-controls);
+    transition: background-color var(--duration-controls);
 
     @media (hover: hover) {
       &:hover {
@@ -87,7 +87,7 @@
     background: transparent;
     color: var(--clerk-muted-foreground);
     cursor: pointer;
-    transition: color var(--clerk-duration-controls);
+    transition: color var(--duration-controls);
 
     & svg {
       width: 16px;

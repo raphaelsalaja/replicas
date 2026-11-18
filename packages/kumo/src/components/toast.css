@@ -1,0 +1,222 @@
+[data-style="kumo"] {
+  .ui-toast-viewport {
+    position: fixed;
+    z-index: 1;
+    top: auto;
+    right: 16px;
+    bottom: 16px;
+    width: calc(100% - 32px);
+
+    @media (min-width: 640px) {
+      right: 32px;
+      bottom: 32px;
+      width: 340px;
+    }
+  }
+
+  .ui-toast {
+    --gap: 12px;
+    --peek: 12px;
+    --scale: calc(max(0, 1 - (var(--toast-index) * 0.1)));
+    --shrink: calc(1 - var(--scale));
+    --height: var(--toast-frontmost-height, var(--toast-height));
+    --offset-y: calc(
+      var(--toast-offset-y) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-movement-y)
+    );
+    box-sizing: border-box;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: calc(1000 - var(--toast-index));
+    width: 100%;
+    height: var(--height);
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--color-kumo-base);
+    background-clip: padding-box;
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-lg);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    cursor: default;
+    user-select: none;
+    transform-origin: bottom;
+    transform: translateX(var(--toast-swipe-movement-x))
+      translateY(
+        calc(var(--toast-swipe-movement-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
+      )
+      scale(var(--scale));
+    transition:
+      transform var(--duration-toast) var(--ease-toast),
+      opacity var(--duration-toast),
+      height var(--duration-popup);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: calc(var(--gap) + 1px);
+    }
+
+    &[data-expanded] {
+      height: var(--toast-height);
+      transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--offset-y));
+    }
+
+    &[data-starting-style] {
+      transform: translateY(150%);
+    }
+
+    &[data-limited] {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+
+      &:not([data-limited], [data-swipe-direction]) {
+        transform: translateY(150%);
+      }
+
+      &[data-swipe-direction="down"] {
+        transform: translateY(calc(var(--toast-swipe-movement-y) + 150%));
+      }
+
+      &[data-swipe-direction="up"] {
+        transform: translateY(calc(var(--toast-swipe-movement-y) - 150%));
+      }
+
+      &[data-swipe-direction="right"] {
+        transform: translateX(calc(var(--toast-swipe-movement-x) + 150%)) translateY(var(--offset-y));
+      }
+
+      &[data-swipe-direction="left"] {
+        transform: translateX(calc(var(--toast-swipe-movement-x) - 150%)) translateY(var(--offset-y));
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow:
+        0 0 0 2px var(--color-kumo-brand),
+        var(--shadow-lg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-property: opacity;
+    }
+  }
+
+  .ui-toast-content {
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 24px;
+    transition: opacity var(--duration-toast-content);
+
+    &[data-behind] {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    &[data-expanded] {
+      pointer-events: auto;
+      opacity: 1;
+    }
+  }
+
+  .ui-toast-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .ui-toast-title {
+    margin: 0;
+    color: var(--text-color-kumo-default);
+    font-size: 0.975rem;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  .ui-toast-description {
+    margin: 0;
+    color: color-mix(in oklab, var(--text-color-kumo-default) 70%, transparent);
+    font-size: 0.925rem;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  .ui-toast-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    height: 26px;
+    margin-top: 8px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 6px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+
+    &:hover {
+      background-color: var(--color-kumo-control);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+  }
+
+  .ui-toast-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--text-color-kumo-subtle);
+    cursor: pointer;
+    outline: none;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    & path {
+      stroke-width: 0.75;
+    }
+
+    &:hover {
+      background-color: color-mix(in oklab, currentColor 15%, transparent);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+  }
+}

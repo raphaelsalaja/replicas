@@ -18,7 +18,7 @@
     cursor: text;
     transition-property: background-color, color, opacity, box-shadow;
     transition-timing-function: ease;
-    transition-duration: var(--clerk-duration-slow);
+    transition-duration: var(--duration-focus-ring);
 
     @media (hover: hover) {
       &:hover:not(:has([data-disabled])) {

@@ -34,8 +34,8 @@
     user-select: none;
     cursor: pointer;
     transition:
-      background-color 0.15s,
-      color 0.15s;
+      background-color var(--duration-short) var(--ease-in-out),
+      color var(--duration-short) var(--ease-in-out);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
@@ -82,11 +82,6 @@
     height: var(--positioner-height);
     max-width: var(--available-width);
     outline: none;
-    transition:
-      top var(--speed-regular) var(--ease-out-quint),
-      left var(--speed-regular) var(--ease-out-quint),
-      width var(--speed-regular) var(--ease-out-quint),
-      height var(--speed-regular) var(--ease-out-quint);
 
     &::before {
       content: "";
@@ -137,18 +132,6 @@
     line-height: 20px;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform-origin: var(--transform-origin);
-    transition:
-      scale var(--speed-quick) var(--ease-out-quad),
-      opacity var(--speed-quick) var(--ease-out-quad),
-      width var(--speed-regular) var(--ease-out-quint),
-      height var(--speed-regular) var(--ease-out-quint);
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-      scale: 0.95;
-    }
   }
 
   .ui-navigation-menu-viewport {
@@ -182,7 +165,6 @@
     cursor: pointer;
     user-select: none;
     outline: none;
-    transition: background-color 0.15s;
 
     @media (hover: hover) {
       &:hover {

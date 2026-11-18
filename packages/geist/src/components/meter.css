@@ -32,6 +32,6 @@
   .ui-meter-indicator {
     border-radius: inherit;
     background-color: var(--ds-blue-700);
-    transition: width 0.1s var(--ds-ease-in);
+    transition: width var(--duration-fast) var(--ease-in);
   }
 }

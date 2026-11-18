@@ -24,8 +24,8 @@
     resize: none;
     outline: none;
     transition-property: color, background-color, border-color, box-shadow;
-    transition-duration: var(--speed-quick);
-    transition-timing-function: var(--ease-out);
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
 
     &::placeholder {
       color: var(--color-tertiary-foreground);

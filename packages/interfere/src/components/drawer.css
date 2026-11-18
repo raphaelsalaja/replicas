@@ -5,7 +5,7 @@
     z-index: 50;
     background-color: var(--overlay);
     opacity: calc(1 - var(--drawer-swipe-progress, 0));
-    transition: opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+    transition: opacity var(--duration-drawer) var(--ease-drawer);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -49,7 +49,7 @@
     outline: none;
     pointer-events: auto;
     transform: translateX(var(--drawer-swipe-movement-x, 0px));
-    transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+    transition: transform var(--duration-drawer) var(--ease-drawer);
 
     &[data-starting-style],
     &[data-ending-style] {

@@ -7,6 +7,8 @@ import {
   Button,
   ButtonGroup,
   Card,
+  DataTable,
+  type DataTableColumn,
   Dialog,
   Input,
   InputGroup,
@@ -46,6 +48,16 @@ const label = (props: Props) => {
 const fruits = [
   { label: "Apple", value: "apple" },
   { label: "Banana", value: "banana" },
+];
+
+type Row = { id: string; status: string };
+const rows: Row[] = [
+  { id: "INV-1042", status: "Paid" },
+  { id: "INV-1041", status: "Pending" },
+];
+const rowColumns: DataTableColumn<Row>[] = [
+  { id: "id", header: "Invoice", value: (row) => row.id, sortable: true },
+  { id: "status", header: "Status", value: (row) => row.status, sortable: true },
 ];
 
 export const samples: Record<string, Sample> = {
@@ -100,6 +112,11 @@ export const samples: Record<string, Sample> = {
     ),
     code: (props) =>
       `<Card.Root${attrs(props)}>\n  <Card.Header>\n    <Card.Title>${label(props)}</Card.Title>\n    <Card.Description>Grouped content.</Card.Description>\n  </Card.Header>\n</Card.Root>`,
+  },
+  "data-table": {
+    stack: true,
+    render: (props) => <DataTable {...props} aria-label="Invoices" columns={rowColumns} data={rows} getRowId={(row) => row.id} />,
+    code: (props) => `<DataTable${attrs(props)} columns={columns} data={rows} getRowId={(row) => row.id} />`,
   },
   dialog: {
     render: (props) => (
@@ -205,14 +222,14 @@ export const samples: Record<string, Sample> = {
       <Table.Root {...props}>
         <Table.Header>
           <Table.Row>
-            <Table.Head>Issue</Table.Head>
+            <Table.Head>Invoice</Table.Head>
             <Table.Head>Status</Table.Head>
           </Table.Row>
         </Table.Header>
         <Table.Body>
           <Table.Row>
-            <Table.Cell>ENG-142</Table.Cell>
-            <Table.Cell>In Progress</Table.Cell>
+            <Table.Cell>INV-1042</Table.Cell>
+            <Table.Cell>Paid</Table.Cell>
           </Table.Row>
         </Table.Body>
       </Table.Root>
@@ -240,9 +257,9 @@ export const samples: Record<string, Sample> = {
   "tag-input": {
     stack: true,
     render: (props) => (
-      <TagInput {...props} items={["Bug", "Feature", "Design"]} defaultValue={["Bug"]} aria-label="Labels" />
+      <TagInput {...props} items={["Design", "Marketing", "Research"]} defaultValue={["Design"]} aria-label="Tags" />
     ),
-    code: (props) => `<TagInput${attrs(props)} items={labels} defaultValue={["Bug"]} />`,
+    code: (props) => `<TagInput${attrs(props)} items={tags} defaultValue={["Design"]} />`,
   },
   text: {
     stack: true,

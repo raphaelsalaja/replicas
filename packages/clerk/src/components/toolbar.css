@@ -53,7 +53,7 @@
     cursor: pointer;
     outline: 0;
     transition-property: background-color, color, box-shadow, opacity;
-    transition-duration: var(--clerk-duration-controls);
+    transition-duration: var(--duration-controls);
 
     &:focus-visible {
       box-shadow: var(--clerk-ring);
@@ -97,7 +97,7 @@
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
     outline: none;
-    transition: background-color var(--clerk-duration-controls);
+    transition: background-color var(--duration-controls);
 
     &::placeholder {
       color: var(--clerk-muted-foreground);

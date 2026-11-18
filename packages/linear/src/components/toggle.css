@@ -17,10 +17,10 @@
     user-select: none;
     cursor: default;
     transition:
-      background-color 0.15s,
-      color 0.15s,
-      box-shadow 0.15s,
-      opacity 0.15s;
+      background-color var(--speed-highlight-fade-out),
+      color var(--speed-highlight-fade-out),
+      box-shadow var(--speed-highlight-fade-out),
+      opacity var(--speed-highlight-fade-out);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);

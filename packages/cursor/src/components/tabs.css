@@ -40,8 +40,8 @@
     user-select: none;
     cursor: default;
     transition:
-      background-color var(--speed-highlight-fade-out) ease,
-      color var(--speed-highlight-fade-out) ease;
+      background-color var(--cursor-duration-normal) var(--ease),
+      color var(--cursor-duration-normal) var(--ease);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);

@@ -47,11 +47,11 @@
   .ui-progress-indicator {
     border-radius: inherit;
     background-color: var(--color-brand-solid);
-    transition: width var(--speed-regular) var(--ease-out);
+    transition: width var(--duration-popup) var(--ease-out);
 
     &[data-indeterminate] {
       width: 40%;
-      animation: interfere-progress-indeterminate 1.2s var(--ease-in-out-cubic) infinite;
+      animation: interfere-progress-indeterminate var(--duration-spinner) var(--ease-in-out-cubic) infinite;
     }
   }
 

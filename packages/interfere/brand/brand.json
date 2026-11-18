@@ -1,0 +1,9 @@
+{
+  "name": "Interfere",
+  "source": "https://design.interfere.com/brand",
+  "colors": [
+    { "name": "Interfere Black", "hex": "#000000" },
+    { "name": "Interfere White", "hex": "#FFFFFF" },
+    { "name": "Interfere Blue", "hex": "#0090FF" }
+  ]
+}

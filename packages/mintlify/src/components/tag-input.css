@@ -15,7 +15,6 @@
     font-family: inherit;
     font-size: 14px;
     cursor: text;
-    transition: box-shadow 0.15s var(--ease-out-quad);
 
     &:focus-within {
       box-shadow: var(--mint-shadow-weak-focus);

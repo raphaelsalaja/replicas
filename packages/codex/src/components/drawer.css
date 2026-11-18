@@ -4,7 +4,7 @@
     inset: 0;
     background-color: var(--overlay);
     opacity: calc(1 - var(--drawer-swipe-progress, 0));
-    transition: opacity var(--speed-slow) var(--ease-enter);
+    transition: opacity var(--modal-enter-duration) var(--cubic-enter);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -12,8 +12,8 @@
     }
 
     &[data-ending-style] {
-      transition-duration: 0.2s;
-      transition-timing-function: var(--ease-exit);
+      transition-duration: var(--duration-modal-backdrop-exit);
+      transition-timing-function: var(--cubic-exit);
     }
 
     &[data-swiping] {
@@ -39,16 +39,17 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     border-radius: var(--radius-dialog);
+    corner-shape: var(--corner-shape);
     background-color: var(--dialog-bg);
     box-shadow: var(--shadow-dialog);
     color: var(--dialog-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: 18px;
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform: translateX(var(--drawer-swipe-movement-x, 0px));
-    transition: transform var(--speed-slow) var(--ease-enter);
+    transition: transform var(--modal-enter-duration) var(--cubic-enter);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -56,8 +57,8 @@
     }
 
     &[data-ending-style] {
-      transition-duration: 0.25s;
-      transition-timing-function: var(--ease-exit);
+      transition-duration: var(--modal-exit-duration);
+      transition-timing-function: var(--cubic-exit);
     }
 
     &[data-swiping] {

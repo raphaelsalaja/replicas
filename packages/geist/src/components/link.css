@@ -7,7 +7,7 @@
     color: var(--ds-gray-900);
     font-size: inherit;
     text-decoration: none;
-    transition: color 0.1s var(--ds-ease-in-out);
+    transition: color var(--duration-fast) var(--ease-in-out);
 
     @media (hover: hover) {
       &:hover {

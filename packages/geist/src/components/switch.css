@@ -10,7 +10,7 @@
     border-radius: 14px;
     background-color: var(--switch-bg);
     cursor: pointer;
-    transition: background-color 0.15s var(--ds-ease-out);
+    transition: background-color var(--default-transition-duration) var(--ease-out);
 
     &:focus-visible {
       outline: none;
@@ -42,7 +42,7 @@
     background-color: var(--switch-thumb);
     background-clip: padding-box;
     box-shadow: var(--ds-switch-thumb-shadow);
-    transition: transform 0.15s var(--ds-ease-in-out);
+    transition: transform var(--default-transition-duration) var(--ease-in-out);
 
     &[data-checked] {
       transform: translateX(14px);

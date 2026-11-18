@@ -19,10 +19,6 @@
     letter-spacing: -0.001em;
     resize: vertical;
     outline: none;
-    transition:
-      box-shadow 0.15s var(--ease-out-quad),
-      background-color 0.15s var(--ease-out-quad),
-      opacity 0.15s var(--ease-out-quad);
 
     &::placeholder {
       color: var(--mint-text-weak);
@@ -46,13 +42,12 @@
     }
   }
 
-  .ui-textarea[data-variant="description"] {
+  .ui-textarea[data-variant="flat"] {
     min-height: 0;
     padding: 0;
     border-radius: 0;
     background-color: transparent;
     box-shadow: none;
-    color: var(--text-secondary);
     font-size: var(--font-size-regular);
     line-height: 28px;
     letter-spacing: -0.2px;

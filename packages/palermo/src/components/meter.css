@@ -42,6 +42,6 @@
   .ui-meter-indicator {
     border-radius: inherit;
     background-color: var(--accent);
-    transition: width 0.15s var(--ease-out-quad);
+    transition: width var(--default-transition-duration) var(--ease-out);
   }
 }

@@ -9,7 +9,7 @@
     gap: 4px;
     height: 22px;
     padding: 0 6px;
-    border-radius: 4px;
+    border-radius: var(--radius-xs);
     background-color: var(--badge-bg);
     color: var(--badge-text);
     font-family: inherit;
@@ -24,6 +24,7 @@
     height: 20px;
     padding: 0 5px;
     font-size: var(--font-size-mini);
+    letter-spacing: 0.025em;
   }
 
   .ui-badge:is([data-size="md"], [data-size="medium"]) {
@@ -34,7 +35,7 @@
   .ui-badge:is([data-size="lg"], [data-size="large"]) {
     height: 24px;
     padding: 0 8px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
   }
 
   .ui-badge:is([data-variant="secondary"], [data-variant="default"]) {

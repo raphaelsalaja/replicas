@@ -1,10 +1,7 @@
-import * as ui from "@replicas/ui";
 import type { Metadata } from "next";
-import { ApiReference, partId } from "@/components/api-reference";
-import { CodeBlock } from "@/components/code-block";
+import { Prompt } from "@/components/agent-actions";
 import { Demo } from "@/components/demo";
 import { Examples } from "@/components/examples";
-import { Installation } from "@/components/installation";
 import { Toc } from "@/components/toc";
 import { getComponent, getComponents, getDemoCode, getExamples } from "@/lib/docs";
 
@@ -17,23 +14,13 @@ export async function generateMetadata({ params }: PageProps<"/components/[slug]
   return { title };
 }
 
-const exportName = (slug: string) => slug.replace(/(^|-)([a-z])/g, (_, __, letter: string) => letter.toUpperCase());
-
-const exported = (slug: string, part: string) => {
-  const name = exportName(slug);
-  const value = (ui as Record<string, unknown>)[name];
-  if (typeof value === "function") return part === name || part === "Root";
-  return part === name || (typeof value === "object" && value !== null && part in value);
-};
-
 export default async function ComponentPage({ params }: PageProps<"/components/[slug]">) {
   const { slug } = await params;
-  const [{ title, subtitle, anatomy, parts: allParts, source }, demoCode, examples] = await Promise.all([
+  const [{ title, subtitle, source }, demoCode, examples] = await Promise.all([
     getComponent(slug),
     getDemoCode(slug),
     getExamples(slug),
   ]);
-  const parts = allParts.filter(({ name }) => exported(slug, name));
 
   return (
     <>
@@ -50,45 +37,12 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
 
         <Demo slug={slug} code={demoCode} />
 
-        <h2 id="installation">Installation</h2>
-        <Installation name={exportName(slug)} />
-
-        {anatomy ? (
-          <>
-            <h2 id="usage">Usage</h2>
-            <p>Import the component and assemble its parts.</p>
-            <CodeBlock code={anatomy} />
-          </>
-        ) : null}
+        <h2 id="prompt">Prompt</h2>
+        <Prompt slug={slug} title={title} />
 
         <Examples slug={slug} examples={examples} />
-
-        {parts.length ? (
-          <>
-            <h2 id="api-reference">API Reference</h2>
-            <ApiReference parts={parts} />
-          </>
-        ) : null}
       </main>
-      <Toc
-        slug={slug}
-        examples={examples}
-        before={[
-          { id: "installation", title: "Installation" },
-          ...(anatomy ? [{ id: "usage", title: "Usage" }] : []),
-        ]}
-        after={
-          parts.length
-            ? [
-                {
-                  id: "api-reference",
-                  title: "API Reference",
-                  children: parts.map(({ name }) => ({ id: partId(name), title: name })),
-                },
-              ]
-            : []
-        }
-      />
+      <Toc slug={slug} examples={examples} before={[{ id: "prompt", title: "Prompt" }]} />
     </>
   );
 }

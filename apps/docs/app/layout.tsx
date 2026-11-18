@@ -7,6 +7,8 @@ import "@replicas/clerk/styles.css";
 import "@replicas/aave/styles.css";
 import "@replicas/mintlify/styles.css";
 import "@replicas/codex/styles.css";
+import "@replicas/kumo/styles.css";
+import "@replicas/shadcn/styles.css";
 import "./globals.css";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";

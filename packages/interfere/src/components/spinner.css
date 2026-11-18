@@ -8,7 +8,7 @@
       repeating-conic-gradient(from -6deg, #000 0deg 12deg, transparent 12deg 30deg),
       radial-gradient(closest-side, transparent 48%, #000 52%, #000 94%, transparent 98%);
     mask-composite: intersect;
-    animation: interfere-spinner-spin 1.2s steps(12) infinite;
+    animation: interfere-spinner-spin var(--duration-spinner) steps(12) infinite;
 
     @media (prefers-reduced-motion: reduce) {
       animation: none;

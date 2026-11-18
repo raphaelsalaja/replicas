@@ -1,0 +1,10 @@
+{
+  "name": "Profound",
+  "source": "https://www.tryprofound.com/brand",
+  "naming": "Write Profound as one word with a capital P. Treat feature names as proper nouns and capitalise them, such as Profound Agents.",
+  "colors": [
+    { "name": "Profound Light", "hex": "#FFFFFF" },
+    { "name": "Profound Dark", "hex": "#000000" },
+    { "name": "Profound Blue", "hex": "#376CFF" }
+  ]
+}

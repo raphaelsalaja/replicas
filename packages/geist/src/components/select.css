@@ -23,8 +23,8 @@
     user-select: none;
     cursor: pointer;
     transition:
-      box-shadow 0.2s var(--ds-ease-in-out),
-      color 0.2s var(--ds-ease-in-out);
+      box-shadow var(--duration-normal) var(--ease-in-out),
+      color var(--duration-normal) var(--ease-in-out);
 
     &::after {
       content: "";
@@ -37,7 +37,7 @@
       background-color: var(--ds-gray-700);
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='m14.06 5.5-.53.53-4.82 4.82a1 1 0 0 1-1.42 0L2.47 6.03l-.53-.53L3 4.44l.53.53L8 9.44l4.47-4.47.53-.53z'/%3E%3C/svg%3E")
         center / contain no-repeat;
-      transition: background-color 0.15s var(--ds-ease-in);
+      transition: background-color var(--default-transition-duration) var(--ease-in);
     }
 
     @media (hover: hover) {
@@ -93,7 +93,7 @@
     line-height: 20px;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transition: opacity 0.15s var(--ds-ease-in-out);
+    transition: opacity var(--default-transition-duration) var(--ease-in-out);
 
     &[data-side="bottom"] {
       translate: 0 4px;

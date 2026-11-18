@@ -1,0 +1,57 @@
+[data-style="kumo"] {
+  .ui-link {
+    --link-decoration-mix: 35%;
+    display: inline;
+    border-radius: 2px;
+    color: var(--text-color-kumo-link);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklch, currentColor var(--link-decoration-mix), transparent);
+    text-decoration-thickness: 0.0625em;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+    outline: none;
+    transition-property: color, text-decoration-color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-default);
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+  }
+
+  &[data-theme="dark"] .ui-link {
+    --link-decoration-mix: 65%;
+  }
+
+  .ui-link[data-variant="current"] {
+    color: currentColor;
+  }
+
+  .ui-link[data-variant="plain"] {
+    text-decoration-line: none;
+
+    &:hover {
+      color: color-mix(in oklab, var(--text-color-kumo-link) 70%, transparent);
+    }
+  }
+
+  .ui-link-external {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.125em;
+
+    & path {
+      stroke-width: 1.17;
+    }
+  }
+
+  &[data-theme="dark"] .ui-link-external path {
+    stroke-width: 1.33;
+  }
+}

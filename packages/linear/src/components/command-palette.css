@@ -33,13 +33,20 @@
     outline: none;
     transform-origin: 50% 0;
     transition:
-      opacity var(--speed-quick) var(--ease-out-quad),
-      transform var(--speed-quick) var(--ease-out-quad);
+      opacity var(--duration-spring-menu-open-opacity) var(--ease-spring-menu-open-opacity),
+      scale var(--duration-spring-menu-open) var(--ease-spring-menu-open);
 
-    &[data-starting-style],
+    &[data-starting-style] {
+      opacity: 0;
+      scale: 0.98;
+    }
+
     &[data-ending-style] {
       opacity: 0;
-      transform: scale(0.98);
+      scale: 0.96;
+      transition:
+        opacity var(--duration-spring-menu-close) var(--ease-spring-menu-close-opacity),
+        scale var(--duration-spring-menu-close) var(--ease-spring-menu-close);
     }
   }
 

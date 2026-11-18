@@ -18,7 +18,7 @@
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-mini);
     white-space: nowrap;
-    transition: background-color var(--clerk-duration-controls);
+    transition: background-color var(--duration-controls);
 
     &[data-removable] {
       padding-inline-end: 4px;
@@ -58,7 +58,7 @@
     color: var(--clerk-muted-foreground);
     cursor: pointer;
     outline: 0;
-    transition: color var(--clerk-duration-controls);
+    transition: color var(--duration-controls);
 
     & svg {
       width: 16px;

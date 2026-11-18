@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--overlay);
-    transition: opacity var(--speed-slow) var(--ds-ease-swift);
+    transition: opacity var(--ds-motion-overlay-duration) var(--ds-motion-overlay-timing);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -31,13 +31,13 @@
     -webkit-font-smoothing: antialiased;
     outline: none;
     transition:
-      opacity var(--speed-slow) var(--ds-ease-swift),
-      scale var(--speed-slow) var(--ds-ease-swift);
+      opacity var(--ds-motion-overlay-duration) var(--ds-motion-overlay-timing),
+      transform var(--ds-motion-overlay-duration) var(--ds-motion-overlay-timing);
 
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
-      scale: 0.96;
+      transform: scale(var(--ds-motion-overlay-scale));
     }
 
     & > :last-child:not(:first-child) {

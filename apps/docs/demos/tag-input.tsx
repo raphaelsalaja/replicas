@@ -2,12 +2,12 @@
 
 import { TagInput } from "@replicas/ui";
 
-const labels = ["Bug", "Feature", "Design", "Performance", "Security", "Documentation"];
+const tags = ["Design", "Marketing", "Finance", "Research", "Sales", "Support"];
 
 export default function TagInputDemo() {
   return (
     <div style={{ width: 320 }}>
-      <TagInput items={labels} defaultValue={["Bug", "Design"]} placeholder="Add labels…" aria-label="Labels" />
+      <TagInput items={tags} defaultValue={["Design", "Research"]} placeholder="Add tags…" aria-label="Tags" />
     </div>
   );
 }

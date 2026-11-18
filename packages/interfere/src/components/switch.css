@@ -14,8 +14,8 @@
     border-radius: var(--radius-rounded);
     background-color: var(--color-component);
     transition-property: color, background-color, border-color, box-shadow;
-    transition-duration: var(--speed-quick);
-    transition-timing-function: var(--ease-default);
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-in-out);
 
     &::before {
       content: "";
@@ -72,8 +72,8 @@
     background-color: var(--color-on-brand-solid-foreground);
     pointer-events: none;
     transition-property: translate, width;
-    transition-duration: var(--speed-quick);
-    transition-timing-function: ease;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-switch);
 
     .ui-switch:not([data-disabled]):hover > & {
       width: 14px;

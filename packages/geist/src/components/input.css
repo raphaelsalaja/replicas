@@ -8,7 +8,7 @@
     font-family: inherit;
     color: var(--ds-foreground);
     outline: none;
-    transition: box-shadow 0.15s var(--ds-ease-in-out);
+    transition: box-shadow var(--default-transition-duration) var(--ease-in-out);
 
     &::placeholder {
       color: var(--ds-gray-700);
@@ -74,20 +74,9 @@
     }
   }
 
-  .ui-input[data-variant="title"],
-  .ui-input[data-variant="description"] {
+  .ui-input[data-variant="flat"] {
     padding: 0;
     background-color: transparent;
-  }
-
-  .ui-input[data-variant="title"] {
-    font-size: var(--font-size-title3);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: -0.96px;
-    line-height: 32px;
-  }
-
-  .ui-input[data-variant="description"] {
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-normal);
     line-height: 24px;

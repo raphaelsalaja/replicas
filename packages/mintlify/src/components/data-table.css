@@ -1,0 +1,99 @@
+[data-style="mintlify"] {
+  .ui-data-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .ui-data-table-sort {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .ui-data-table-sort-icon {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    color: var(--text-quaternary);
+  }
+
+  .ui-data-table-sort:hover .ui-data-table-sort-icon {
+    color: var(--text-tertiary);
+  }
+
+  .ui-data-table-sort[data-sorted] .ui-data-table-sort-icon {
+    color: currentColor;
+  }
+
+  .ui-data-table :is(.ui-table-head, .ui-table-cell)[data-align="end"] {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .ui-data-table .ui-data-table-select {
+    width: 16px;
+    padding-right: 0;
+
+    & > .ui-checkbox {
+      display: flex;
+    }
+  }
+
+  .ui-data-table .ui-table-head.ui-data-table-select {
+    padding-bottom: 10px;
+  }
+
+  .ui-data-table .ui-table-cell.ui-data-table-select {
+    vertical-align: middle;
+  }
+
+  .ui-data-table .ui-table-body .ui-table-row[data-selected] {
+    background-color: color-mix(in srgb, var(--accent) 5%, transparent);
+  }
+
+  &[data-theme="dark"] .ui-data-table .ui-table-body .ui-table-row[data-selected] {
+    background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .ui-data-table .ui-table-cell.ui-data-table-empty {
+    height: 120px;
+    color: var(--text-tertiary);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .ui-data-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 28px;
+  }
+
+  .ui-data-table-summary {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    letter-spacing: -0.2px;
+    font-variant-numeric: tabular-nums;
+  }
+}

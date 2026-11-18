@@ -16,7 +16,6 @@
     line-height: 20px;
     letter-spacing: -0.001em;
     outline: none;
-    transition: box-shadow 0.15s var(--ease-out-quad);
 
     &::placeholder {
       color: var(--mint-text-weak);
@@ -53,8 +52,8 @@
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
-      scale var(--speed-quick) var(--ease-out-quad),
-      opacity var(--speed-quick) var(--ease-out-quad);
+      scale var(--duration-menu) var(--ease-out),
+      opacity var(--duration-menu) var(--ease-out);
 
     &[data-starting-style],
     &[data-ending-style] {

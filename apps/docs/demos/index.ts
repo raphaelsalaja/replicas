@@ -15,6 +15,7 @@ import collapsible from "./collapsible";
 import combobox from "./combobox";
 import commandPalette from "./command-palette";
 import contextMenu from "./context-menu";
+import dataTable from "./data-table";
 import dialog from "./dialog";
 import drawer from "./drawer";
 import empty from "./empty";
@@ -73,6 +74,7 @@ export const demos: Record<string, ComponentType> = {
   combobox,
   "command-palette": commandPalette,
   "context-menu": contextMenu,
+  "data-table": dataTable,
   dialog,
   drawer,
   empty,

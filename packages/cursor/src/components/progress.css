@@ -77,11 +77,11 @@
   .ui-progress-indicator {
     border-radius: inherit;
     background-color: var(--progress-fill);
-    transition: width var(--speed-regular) var(--ease-out-quad);
+    transition: width var(--cursor-duration-slow) var(--ease-sharp);
 
     &[data-indeterminate] {
       width: 34%;
-      animation: cursor-progress-indeterminate 1s linear infinite;
+      animation: cursor-progress-indeterminate var(--cursor-duration-1s) var(--ease-linear) infinite;
     }
   }
 

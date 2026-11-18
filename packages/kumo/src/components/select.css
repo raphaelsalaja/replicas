@@ -1,0 +1,200 @@
+[data-style="kumo"] {
+  .ui-select-trigger {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: max-content;
+    height: 36px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background-color: var(--color-kumo-control);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+
+    &::after {
+      content: "";
+      width: var(--select-icon-size, 16px);
+      height: var(--select-icon-size, 16px);
+      flex-shrink: 0;
+      background-color: var(--text-color-kumo-subtle);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M181.66 170.34a8 8 0 0 1 0 11.32l-48 48a8 8 0 0 1-11.32 0l-48-48a8 8 0 0 1 11.32-11.32L128 212.69l42.34-42.35a8 8 0 0 1 11.32 0Zm-96-84.68L128 43.31l42.34 42.35a8 8 0 0 0 11.32-11.32l-48-48a8 8 0 0 0-11.32 0l-48 48a8 8 0 0 0 11.32 11.32Z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
+
+    &:focus {
+      box-shadow:
+        0 0 0 1px color-mix(in oklab, var(--color-kumo-focus) 50%, transparent),
+        var(--shadow-xs);
+    }
+
+    &:focus-visible {
+      box-shadow:
+        inset 0 0 0 2px var(--color-kumo-brand),
+        var(--shadow-xs);
+    }
+
+    &[data-placeholder] {
+      color: var(--text-color-kumo-placeholder);
+    }
+
+    &[data-disabled] {
+      background-color: color-mix(in oklab, var(--color-kumo-control) 50%, transparent);
+      color: var(--text-color-kumo-subtle);
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &:is([data-variant="error"], [aria-invalid="true"]) {
+      box-shadow:
+        0 0 0 1px var(--color-kumo-danger),
+        var(--shadow-xs);
+
+      &:focus {
+        box-shadow:
+          0 0 0 1.5px color-mix(in oklab, var(--color-kumo-danger) 50%, transparent),
+          var(--shadow-xs);
+      }
+    }
+
+    &[data-size="xs"] {
+      --select-icon-size: 12px;
+      gap: 4px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    &:is([data-size="sm"], [data-size="small"]) {
+      --select-icon-size: 14px;
+      gap: 4px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    &:is([data-size="lg"], [data-size="large"]) {
+      --select-icon-size: 18px;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+    }
+  }
+
+  .ui-select-positioner {
+    outline: none;
+  }
+
+  .ui-select-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: var(--anchor-width);
+    max-width: var(--available-width);
+    max-height: var(--available-height);
+    padding: 6px 0;
+    border-radius: 8px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-lg);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: var(--font-features);
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+  }
+
+  .ui-select-list {
+    box-sizing: border-box;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: none;
+    scroll-padding-block: 8px;
+    outline: none;
+  }
+
+  .ui-select-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 6px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+
+    &[data-highlighted] {
+      background-color: var(--color-kumo-tint);
+    }
+
+    &:focus-visible {
+      position: relative;
+      z-index: 50;
+      box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    &[data-disabled] {
+      pointer-events: none;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .ui-select-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-select-indicator {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-select-shortcut {
+    margin-left: auto;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+  }
+
+  .ui-select-separator {
+    height: 1px;
+    margin: 4px 0;
+    background-color: var(--color-kumo-hairline);
+  }
+}

@@ -1,0 +1,62 @@
+@keyframes kumo-skeleton-shimmer {
+  0% {
+    transform: translate(-100%);
+  }
+
+  100% {
+    transform: translate(100%);
+  }
+}
+
+[data-style="kumo"] {
+  .ui-skeleton {
+    --skeleton-fill: #f3f4f6;
+    --skeleton-shine: #00000014;
+    --skeleton-inset: 0px;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--skeleton-fill);
+    background-clip: content-box;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: var(--skeleton-inset) 0;
+      background: linear-gradient(90deg, transparent 0%, var(--skeleton-shine) 50%, transparent 100%);
+      animation: kumo-skeleton-shimmer var(--duration-shimmer) ease-in-out infinite;
+    }
+  }
+
+  &[data-theme="dark"] .ui-skeleton {
+    --skeleton-fill: #ffffff0f;
+    --skeleton-shine: #ffffff0d;
+  }
+
+  .ui-skeleton[data-variant="text"] {
+    --skeleton-inset: calc((1lh - 8px) / 2);
+    box-sizing: border-box;
+    width: 100%;
+    height: 1lh;
+    padding-block: var(--skeleton-inset);
+  }
+
+  .ui-skeleton[data-variant="circle"] {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  .ui-skeleton[data-variant="rect"] {
+    width: 100%;
+    height: 64px;
+    border-radius: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-skeleton::after {
+      animation: none;
+    }
+  }
+}

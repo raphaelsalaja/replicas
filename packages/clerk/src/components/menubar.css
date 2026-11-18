@@ -25,7 +25,7 @@
     cursor: pointer;
     outline: 0;
     transition-property: background-color, color;
-    transition-duration: var(--clerk-duration-controls);
+    transition-duration: var(--duration-controls);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {

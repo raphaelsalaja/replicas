@@ -16,7 +16,7 @@
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
-    transition: opacity 0.15s;
+    transition: opacity var(--default-transition-duration) var(--ease-popup);
 
     &[data-side="top"] {
       translate: 0 4px;
@@ -39,7 +39,8 @@
       opacity: 0;
     }
 
-    &[data-instant] {
+    &[data-instant],
+    &[data-ending-style] {
       transition: none;
     }
   }

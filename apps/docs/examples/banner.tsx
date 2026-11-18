@@ -7,7 +7,7 @@ export function WithActions() {
     <Banner.Root variant="warning" style={{ width: "100%" }}>
       <Banner.Content>
         <Banner.Title>Your trial ends in 3 days</Banner.Title>
-        <Banner.Description>Upgrade to keep unlimited issues and integrations.</Banner.Description>
+        <Banner.Description>Upgrade to keep unlimited storage and integrations.</Banner.Description>
       </Banner.Content>
       <Banner.Actions>
         <Button size="small" variant="ghost">

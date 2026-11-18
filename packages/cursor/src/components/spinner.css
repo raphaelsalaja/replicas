@@ -31,7 +31,7 @@
       radial-gradient(closest-side, transparent 57%, #000 58% 95%, transparent 96%),
       repeating-conic-gradient(from -6deg, #000 0 12deg, transparent 12deg 45deg);
     mask-composite: intersect;
-    animation: cursor-spinner-spin 1s steps(8) infinite;
+    animation: cursor-spinner-spin var(--cursor-duration-1s) var(--ease-linear) infinite;
   }
 
   .ui-spinner[data-size="xs"] {
@@ -66,7 +66,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ui-spinner {
-      animation: cursor-spinner-pulse 2s ease-in-out infinite;
+      animation: cursor-spinner-pulse var(--cursor-duration-2s) var(--ease) infinite;
     }
   }
 }

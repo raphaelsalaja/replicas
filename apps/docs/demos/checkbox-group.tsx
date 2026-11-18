@@ -4,16 +4,16 @@ import { Checkbox, CheckboxGroup } from "@replicas/ui";
 import { useId, useState } from "react";
 
 const events = [
-  { value: "assigned", label: "Issue assigned to me" },
+  { value: "shared", label: "Files shared with me" },
   { value: "mentioned", label: "Mentions in comments" },
-  { value: "status", label: "Status changes" },
+  { value: "digest", label: "Weekly summary" },
 ];
 
 const label = { display: "flex", alignItems: "center", gap: 8, color: "var(--text-secondary)" };
 
 export default function CheckboxGroupDemo() {
   const id = useId();
-  const [value, setValue] = useState(["assigned", "mentioned"]);
+  const [value, setValue] = useState(["shared", "mentioned"]);
 
   return (
     <CheckboxGroup

@@ -16,14 +16,15 @@
     user-select: none;
     cursor: pointer;
     transition:
-      background-color 0.15s var(--ds-ease-in-out),
-      color 0.15s var(--ds-ease-in-out),
-      box-shadow 0.15s var(--ds-ease-in-out),
-      transform 0.15s var(--ds-ease-in-out);
+      background-color var(--default-transition-duration) var(--ease-in-out),
+      color var(--default-transition-duration) var(--ease-in-out),
+      box-shadow var(--default-transition-duration) var(--ease-in-out),
+      transform var(--default-transition-duration) var(--ease-in-out);
 
     &:focus-visible {
       outline: none;
       box-shadow: var(--ds-focus-ring);
+      transition: none;
     }
 
     & svg {
@@ -148,7 +149,7 @@
     margin-right: 3px;
     background-color: currentColor;
     mask: var(--geist-spinner-mask) center / 100% 100% no-repeat;
-    animation: geist-spinner-spin 1s steps(10) infinite;
+    animation: geist-spinner-spin var(--duration-spinner) steps(10) infinite;
   }
 
   .ui-button:is([data-size="tiny"], [data-size="small"]) .ui-button-spinner {

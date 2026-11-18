@@ -13,7 +13,7 @@
     font-weight: var(--font-weight-medium);
     text-decoration: none;
     cursor: default;
-    transition: color var(--speed-quick) var(--ease-out);
+    transition: color var(--default-transition-duration) var(--ease-out);
 
     @media (hover: hover) {
       &:hover {

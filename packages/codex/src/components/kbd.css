@@ -4,16 +4,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
     border: 0;
-    border-radius: var(--radius-kbd);
-    background-color: var(--alpha-08);
+    border-radius: var(--radius-sm);
+    background-color: var(--button-secondary-bg);
     color: var(--text-secondary);
     font-family: inherit;
     font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     line-height: 1;
   }
 }

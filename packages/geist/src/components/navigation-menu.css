@@ -121,11 +121,6 @@
     line-height: 20px;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transition: opacity 0.15s var(--ds-ease-in-out);
-
-    &[data-ending-style] {
-      opacity: 0;
-    }
   }
 
   .ui-navigation-menu-viewport {

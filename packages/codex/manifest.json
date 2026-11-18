@@ -1,7 +1,7 @@
 {
   "button": {
-    "variant": ["primary", "secondary", "soft", "ghost", "danger"],
-    "size": ["small", "medium"],
+    "variant": ["primary", "secondary", "outline", "ghost", "accent", "danger"],
+    "size": ["compact", "toolbar", "medium", "large"],
     "features": ["iconOnly", "loading"]
   },
   "input": {
@@ -20,17 +20,17 @@
     "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
   },
   "tabs": {
-    "variant": ["pill", "segmented"],
-    "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+    "variant": ["segmented", "inset"],
+    "size": ["compact", "toolbar", "medium"]
   },
   "toggle": {
     "variant": ["ghost", "outline"],
-    "size": ["small", "medium"],
+    "size": ["compact", "toolbar", "medium"],
     "features": ["iconOnly"]
   },
   "toggle-group": {
-    "variant": ["segmented", "ghost"],
-    "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
+    "variant": ["segmented", "inset"],
+    "size": ["compact", "toolbar", "medium"]
   },
   "avatar": {
     "size": ["20", "24", "28", "32", "40", "48"]
@@ -41,11 +41,14 @@
     "features": ["dot"]
   },
   "tag": {
-    "size": ["md", "lg", "xl", "2xl", "3xl"],
+    "size": ["compact", "composer"],
     "features": ["color", "remove"]
   },
   "tag-input": {
-    "size": ["md", "lg", "xl", "2xl", "3xl"]
+    "size": ["compact", "composer"]
+  },
+  "pagination": {
+    "size": ["compact", "toolbar", "medium"]
   },
   "label": {
     "features": ["required", "optional"]
@@ -55,14 +58,13 @@
   },
   "text": {
     "variant": [
-      "heading-2xl",
-      "heading-xl",
+      "heading-app",
       "heading-lg",
       "heading-md",
       "heading-sm",
       "heading-xs",
       "text-lg",
-      "text-md",
+      "text-base",
       "text-sm",
       "text-xs"
     ],

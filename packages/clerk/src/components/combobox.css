@@ -23,7 +23,7 @@
     cursor: pointer;
     outline: 0;
     transition-property: background-color, color, box-shadow, opacity;
-    transition-duration: var(--clerk-duration-controls);
+    transition-duration: var(--duration-controls);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
@@ -69,7 +69,7 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    animation: clerk-menu-dropdown var(--clerk-duration-slower) var(--clerk-ease-slow-bezier);
+    animation: clerk-menu-dropdown var(--duration-slower) var(--ease-slow-bezier);
 
     &[data-side="bottom"] {
       translate: 0 2px;
@@ -77,7 +77,6 @@
 
     &[data-side="top"] {
       translate: 0 -2px;
-      animation-name: clerk-menu-dropup;
     }
   }
 

@@ -19,7 +19,7 @@
     user-select: none;
     cursor: pointer;
     outline: none;
-    transition: background-color 0.15s;
+    transition: background-color var(--duration-fast) var(--ease-out);
 
     &:focus-visible {
       box-shadow: var(--shadow-focus);
@@ -45,7 +45,7 @@
     padding: 4px;
     color: var(--text-secondary);
     transform: rotate(-90deg);
-    transition: transform 0.2s var(--ease-out-quad);
+    transition: transform var(--duration-fade) var(--ease-out);
 
     [data-panel-open] > & {
       transform: none;
@@ -56,7 +56,7 @@
     box-sizing: border-box;
     height: var(--collapsible-panel-height);
     overflow: hidden;
-    transition: height 0.2s var(--ease-out-quad);
+    transition: height var(--duration-fade) var(--ease-fade);
 
     &[data-starting-style],
     &[data-ending-style] {

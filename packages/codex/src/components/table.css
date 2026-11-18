@@ -12,7 +12,7 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
-    line-height: 20px;
+    line-height: 18px;
   }
 
   .ui-table-caption {
@@ -36,7 +36,7 @@
   }
 
   .ui-table-row {
-    transition: background-color var(--speed-quick) ease;
+    transition: background-color var(--transition-duration-basic) var(--ease-basic);
   }
 
   .ui-table-body .ui-table-row {

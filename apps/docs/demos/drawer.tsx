@@ -3,24 +3,24 @@
 import { Button, Drawer } from "@replicas/ui";
 
 const properties = [
-  ["Status", "In Progress"],
-  ["Priority", "High"],
-  ["Assignee", "Raphael Salaja"],
-  ["Cycle", "Cycle 24"],
-  ["Estimate", "3 points"],
+  ["Owner", "Alex Rivera"],
+  ["Type", "PDF document"],
+  ["Size", "2.4 MB"],
+  ["Created", "12 November"],
+  ["Shared with", "4 people"],
 ];
 
 export default function DrawerDemo() {
   return (
     <Drawer.Root>
-      <Drawer.Trigger render={<Button>Issue details</Button>} />
+      <Drawer.Trigger render={<Button>File details</Button>} />
       <Drawer.Popup>
         <Drawer.Content style={{ display: "flex", flexDirection: "column", gap: 18, padding: "18px 18.5px" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <span style={{ fontSize: "var(--font-size-mini)", color: "var(--text-tertiary)" }}>PGD-12</span>
-            <Drawer.Title>Fix sync on reconnect</Drawer.Title>
+            <span style={{ fontSize: "var(--font-size-mini)", color: "var(--text-tertiary)" }}>Documents</span>
+            <Drawer.Title>Quarterly report</Drawer.Title>
             <Drawer.Description style={{ margin: 0, color: "var(--surface-text-muted)" }}>
-              Offline edits are dropped when the socket reconnects after sleep.
+              Revenue, costs and headcount for October to December.
             </Drawer.Description>
           </div>
           <dl style={{ display: "grid", gridTemplateColumns: "96px 1fr", rowGap: 10, margin: 0 }}>

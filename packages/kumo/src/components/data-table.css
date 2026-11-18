@@ -1,0 +1,85 @@
+[data-style="kumo"] {
+  .ui-data-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .ui-data-table-sort {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+  }
+
+  .ui-data-table-sort-icon {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    color: var(--text-color-kumo-subtle);
+  }
+
+  .ui-data-table-sort:is(:hover, [data-sorted]) .ui-data-table-sort-icon {
+    color: var(--text-color-kumo-default);
+  }
+
+  .ui-data-table .ui-table-head[data-align="end"],
+  .ui-data-table .ui-table-cell[data-align="end"] {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .ui-data-table .ui-data-table-select {
+    width: 16px;
+    padding-right: 0;
+
+    & > .ui-checkbox {
+      display: flex;
+    }
+  }
+
+  .ui-data-table .ui-table-body .ui-table-row[data-selected] {
+    --kumo-table-row-bg: var(--color-kumo-tint);
+    background-color: var(--color-kumo-tint);
+  }
+
+  .ui-data-table .ui-table-body .ui-table-row:has(.ui-data-table-empty) {
+    background-color: transparent;
+  }
+
+  .ui-data-table .ui-table-cell.ui-data-table-empty {
+    padding: 32px;
+    color: var(--text-color-kumo-subtle);
+    text-align: center;
+  }
+
+  .ui-data-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .ui-data-table-summary {
+    color: var(--text-color-kumo-subtle);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+}

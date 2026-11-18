@@ -31,8 +31,8 @@
     text-align: center;
     outline: none;
     transition-property: color, background-color, box-shadow;
-    transition-duration: var(--speed-quick);
-    transition-timing-function: var(--ease-default);
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-in-out);
 
     &:focus-visible {
       background-color: var(--color-brand-subtle);

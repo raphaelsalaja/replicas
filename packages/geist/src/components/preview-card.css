@@ -44,7 +44,7 @@
     line-height: 20px;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transition: opacity 0.15s cubic-bezier(0.3, 0.57, 0.07, 0.95);
+    transition: opacity var(--default-transition-duration) var(--ease-context-card);
 
     &::before {
       content: "";

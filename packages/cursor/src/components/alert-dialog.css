@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--overlay);
-    transition: opacity var(--speed-regular) var(--ease-out-quad);
+    transition: opacity var(--cursor-duration-slow) var(--ease-sharp);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -30,14 +30,15 @@
     letter-spacing: -0.08px;
     -webkit-font-smoothing: antialiased;
     outline: none;
+    transform-origin: 50%;
     transition:
-      opacity var(--speed-regular) var(--ease-out-quad),
-      scale var(--speed-regular) var(--ease-out-quad);
+      opacity var(--cursor-duration-slow) var(--ease-sharp),
+      transform var(--cursor-duration-slow) var(--ease-sharp);
 
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
-      scale: 0.97;
+      transform: scale(0.97);
     }
   }
 

@@ -2,11 +2,11 @@
 
 import { Combobox } from "@replicas/ui";
 
-const statuses = ["Backlog", "Todo", "In Progress", "Done", "Canceled"];
+const statuses = ["Draft", "In review", "Approved", "Published", "Archived"];
 
 export default function ComboboxDemo() {
   return (
-    <Combobox.Root items={statuses} defaultValue="Todo">
+    <Combobox.Root items={statuses} defaultValue="Draft">
       <Combobox.Trigger aria-label="Status">
         <Combobox.Value />
       </Combobox.Trigger>

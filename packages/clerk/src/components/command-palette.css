@@ -3,12 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--overlay);
-    transition: opacity 150ms ease;
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-    }
+    animation: clerk-dialog-backdrop var(--duration-modal-backdrop) var(--ease-common);
   }
 
   .ui-command-palette-viewport {
@@ -41,15 +36,7 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transition-property: opacity, transform;
-    transition-duration: 180ms;
-    transition-timing-function: ease-out;
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-      transform: translateY(0.5rem);
-    }
+    animation: clerk-dialog-popup var(--duration-modal) var(--ease-out);
   }
 
   .ui-command-palette-input-group {
@@ -200,7 +187,7 @@
   @media (prefers-reduced-motion: reduce) {
     .ui-command-palette,
     .ui-command-palette-backdrop {
-      transition-duration: 0ms;
+      animation: none;
     }
   }
 }

@@ -1,6 +1,29 @@
-@keyframes linear-skeleton-pulse {
+@keyframes linear-skeleton-enter {
+  0% {
+    opacity: 0;
+  }
+
   50% {
-    opacity: 0.5;
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes linear-skeleton-pulse {
+  0%,
+  20% {
+    opacity: 0.3;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.3;
   }
 }
 
@@ -8,7 +31,16 @@
   .ui-skeleton {
     display: block;
     background-color: var(--bg-tertiary);
-    animation: linear-skeleton-pulse 1.6s var(--ease-in-out-quad) infinite;
+    opacity: 0;
+    animation:
+      linear-skeleton-enter var(--duration-skeleton-enter) ease,
+      linear-skeleton-pulse var(--duration-skeleton-pulse) ease var(--duration-skeleton-enter) infinite;
+
+    @supports (animation-delay: calc(sibling-index() * 1s)) {
+      animation-delay:
+        calc((sibling-index() - 1) * var(--duration-skeleton-stagger)),
+        calc((sibling-index() - 1) * var(--duration-skeleton-stagger) + var(--duration-skeleton-enter));
+    }
   }
 
   .ui-skeleton[data-variant="text"] {
@@ -35,6 +67,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ui-skeleton {
+      opacity: 1;
       animation: none;
     }
   }

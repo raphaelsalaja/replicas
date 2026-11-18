@@ -32,7 +32,6 @@
     border-radius: 6px;
     background-color: var(--mint-surface-1);
     box-shadow: var(--mint-shadow-weak);
-    transition: box-shadow 0.15s var(--ease-out-quad);
 
     &:has(.ui-number-field-input:focus-visible) {
       box-shadow: var(--mint-shadow-weak-focus);
@@ -80,9 +79,6 @@
     color: var(--mint-icon-base);
     cursor: pointer;
     user-select: none;
-    transition:
-      background-color 0.15s,
-      color 0.15s;
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {

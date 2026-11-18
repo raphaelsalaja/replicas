@@ -1,0 +1,253 @@
+[data-style="shadcn"] {
+  .ui-toast-viewport {
+    position: fixed;
+    z-index: 50;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    width: auto;
+    max-width: 24rem;
+    margin-inline: auto;
+    outline: none;
+    pointer-events: none;
+
+    @media (min-width: 40rem) {
+      left: auto;
+      width: 100%;
+      margin-inline: 0;
+    }
+  }
+
+  .ui-toast {
+    --gap: 0.75rem;
+    --peek: 0.75rem;
+    --scale: calc(max(0, 1 - (var(--toast-index) * 0.1)));
+    --shrink: calc(1 - var(--scale));
+    --height: var(--toast-frontmost-height, var(--toast-height));
+    --offset-y: calc(
+      var(--toast-offset-y) * -1 + calc(var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-movement-y)
+    );
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: calc(1000 - var(--toast-index));
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--height);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-2xl);
+    background-color: var(--popover);
+    box-shadow: var(--shadow-lg);
+    color: var(--popover-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    outline: none;
+    pointer-events: auto;
+    user-select: none;
+    cursor: default;
+    will-change: transform;
+    transform-origin: bottom;
+    transform: translateX(var(--toast-swipe-movement-x))
+      translateY(
+        calc(var(--toast-swipe-movement-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
+      )
+      scale(var(--scale));
+    transition:
+      transform var(--duration-toast) var(--ease-out-quint),
+      opacity var(--duration-toast),
+      height var(--duration-toast-height);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: calc(var(--gap) + 1px);
+    }
+
+    &[data-expanded] {
+      height: var(--toast-height);
+      transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--offset-y));
+    }
+
+    &[data-limited] {
+      opacity: 0;
+    }
+
+    &[data-starting-style] {
+      transform: translateY(150%);
+    }
+
+    &[data-ending-style]:not([data-limited]):not([data-swipe-direction]) {
+      transform: translateY(150%);
+    }
+
+    &[data-ending-style][data-swipe-direction="down"] {
+      transform: translateY(calc(var(--toast-swipe-movement-y) + 150%));
+    }
+
+    &[data-ending-style][data-swipe-direction="up"] {
+      transform: translateY(calc(var(--toast-swipe-movement-y) - 150%));
+    }
+
+    &[data-ending-style][data-swipe-direction="left"] {
+      transform: translateX(calc(var(--toast-swipe-movement-x) - 150%)) translateY(var(--offset-y));
+    }
+
+    &[data-ending-style][data-swipe-direction="right"] {
+      transform: translateX(calc(var(--toast-swipe-movement-x) + 150%)) translateY(var(--offset-y));
+    }
+
+    &:focus-visible {
+      border-color: var(--ring);
+      box-shadow:
+        0 0 0 3px var(--ring-focus),
+        var(--shadow-lg);
+    }
+  }
+
+  .ui-toast-content {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    padding: 16px;
+    overflow: hidden;
+    transition: opacity var(--duration-toast-content) var(--ease-out-quint);
+
+    &[data-behind] {
+      opacity: 0;
+    }
+
+    &[data-expanded] {
+      opacity: 1;
+    }
+  }
+
+  .ui-toast-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-toast-title {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--text-sm--line-height);
+  }
+
+  .ui-toast-description {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  .ui-toast-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 28px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: min(var(--radius-md), 12px);
+    background-color: var(--background);
+    background-clip: padding-box;
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: var(--font-weight-medium);
+    line-height: var(--text-sm--line-height);
+    white-space: nowrap;
+    outline: none;
+    cursor: default;
+    transition: all var(--duration-transition) var(--ease-in-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--muted);
+        color: var(--foreground);
+      }
+    }
+
+    &:focus-visible {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px var(--ring-focus);
+    }
+
+    &:active {
+      translate: 0 1px;
+    }
+  }
+
+  &[data-theme="dark"] .ui-toast-action {
+    border-color: var(--input);
+    background-color: var(--input-tint);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--input-tint-hover);
+      }
+    }
+  }
+
+  .ui-toast-close {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: min(var(--radius-md), 12px);
+    background-color: transparent;
+    background-clip: padding-box;
+    color: var(--muted-foreground);
+    outline: none;
+    cursor: default;
+    transition: all var(--duration-transition) var(--ease-in-out);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--muted-hover);
+        color: var(--foreground);
+      }
+    }
+
+    &:focus-visible {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px var(--ring-focus);
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+    & path {
+      stroke-width: 1.333;
+    }
+  }
+}

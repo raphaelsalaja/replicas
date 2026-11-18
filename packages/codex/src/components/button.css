@@ -1,11 +1,11 @@
 [data-style="codex"] {
   .ui-button {
-    --button-height: var(--control-lg);
-    --button-gutter: 14px;
+    --button-height: var(--control-md);
+    --button-gutter: 16px;
     --button-fg: var(--text-primary);
-    --button-bg: transparent;
-    --button-bg-hover: var(--ghost-bg-hover);
-    --button-bg-active: var(--alpha-10);
+    --button-bg: var(--button-secondary-bg);
+    --button-bg-hover: var(--button-secondary-bg-hover);
+    --button-bg-active: var(--button-secondary-bg-hover);
     --button-border: transparent;
     --button-border-hover: var(--button-border);
 
@@ -14,29 +14,28 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
     height: var(--button-height);
     margin: 0;
     padding: 0 var(--button-gutter);
     border: 1px solid var(--button-border);
-    border-radius: var(--radius-rounded);
+    border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background-color: var(--button-bg);
     color: var(--button-fg);
     font-family: inherit;
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-semibold);
-    line-height: 20px;
-    letter-spacing: -0.08px;
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background-color var(--speed-quick) ease,
-      border-color var(--speed-quick) ease,
-      color var(--speed-quick) ease,
-      opacity var(--speed-quick) ease,
-      scale var(--speed-quick) ease;
+      background-color var(--transition-duration-basic) var(--ease-basic),
+      border-color var(--transition-duration-basic) var(--ease-basic),
+      color var(--transition-duration-basic) var(--ease-basic),
+      opacity var(--transition-duration-basic) var(--ease-basic);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-loading]) {
@@ -47,50 +46,51 @@
 
     &:active:not([data-disabled], [data-loading]) {
       background-color: var(--button-bg-active);
-      scale: 0.98;
     }
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
+      outline: none;
+      box-shadow: 0 0 0 2px var(--focus-ring);
     }
 
     &[data-disabled]:not([data-loading]) {
-      --button-fg: var(--text-disabled);
-      --button-bg: var(--button-disabled-bg);
-      --button-border: transparent;
-
-      cursor: not-allowed;
+      opacity: 0.4;
+      cursor: default;
     }
-
-    & svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-  }
-
-  .ui-button[data-size="small"] {
-    --button-height: var(--control-sm);
-    --button-gutter: 12px;
-
-    gap: 4px;
-    font-weight: var(--font-weight-medium);
 
     & svg {
       width: 16px;
       height: 16px;
+      flex-shrink: 0;
     }
   }
 
+  .ui-button[data-size="compact"] {
+    --button-height: var(--control-2xs);
+    --button-gutter: 8px;
+
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+  }
+
+  .ui-button:is([data-size="toolbar"], [data-size="small"]) {
+    --button-height: var(--control-sm);
+    --button-gutter: 8px;
+
+    font-size: var(--font-size-small);
+  }
+
   .ui-button[data-size="medium"] {
-    --button-height: var(--control-lg);
-    --button-gutter: 14px;
+    --button-height: var(--control-md);
+    --button-gutter: 16px;
   }
 
   .ui-button[data-size="large"] {
-    --button-height: var(--control-2xl);
-    --button-gutter: 16px;
+    --button-height: var(--control-lg);
+    --button-gutter: 20px;
+
+    border-radius: var(--radius-rounded);
+    corner-shape: round;
   }
 
   .ui-button[data-icon-only] {
@@ -103,40 +103,41 @@
     --button-bg: var(--accent);
     --button-bg-hover: var(--accent-hover);
     --button-bg-active: var(--accent-hover);
+    --button-border: var(--border-secondary);
   }
 
   .ui-button:is(:not([data-variant]), [data-variant="secondary"]) {
     --button-bg: var(--button-secondary-bg);
     --button-bg-hover: var(--button-secondary-bg-hover);
-    --button-bg-active: var(--bg-tertiary);
-    --button-border: var(--button-ring);
-    --button-border-hover: var(--button-ring-hover);
+    --button-bg-active: var(--button-secondary-bg-hover);
   }
 
-  .ui-button[data-variant="soft"] {
-    --button-bg: var(--button-soft-bg);
-    --button-bg-hover: var(--button-soft-bg-hover);
-    --button-bg-active: var(--button-soft-bg-hover);
+  .ui-button[data-variant="outline"] {
+    --button-bg: var(--chip-bg);
+    --button-bg-hover: var(--chip-bg-hover);
+    --button-bg-active: var(--ghost-bg-active);
+    --button-border: var(--border-secondary);
   }
 
   .ui-button[data-variant="ghost"] {
+    --button-fg: var(--text-tertiary);
+    --button-bg: transparent;
     --button-bg-hover: var(--ghost-bg-hover);
-    --button-bg-active: var(--alpha-10);
+    --button-bg-active: var(--ghost-bg-active);
+  }
 
-    &[data-disabled]:not([data-loading]) {
-      --button-bg: transparent;
-    }
+  .ui-button[data-variant="accent"] {
+    --button-fg: var(--brand-text);
+    --button-bg: var(--brand-bg);
+    --button-bg-hover: var(--brand-bg-hover);
+    --button-bg-active: var(--brand-bg-active);
   }
 
   .ui-button[data-variant="danger"] {
-    --button-fg: #ffffff;
-    --button-bg: var(--danger);
-    --button-bg-hover: var(--danger-hover);
-    --button-bg-active: var(--danger-hover);
-
-    &:focus-visible {
-      outline-color: var(--red-200);
-    }
+    --button-fg: var(--danger-text);
+    --button-bg: var(--danger-bg);
+    --button-bg-hover: var(--danger-bg-hover);
+    --button-bg-active: var(--danger-bg-hover);
   }
 
   .ui-button[data-loading] {
@@ -153,19 +154,13 @@
     top: 50%;
     left: 50%;
     box-sizing: border-box;
-    width: 16px;
-    height: 16px;
-    margin: -8px 0 0 -8px;
-    border: 2px solid var(--button-fg);
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border: 1.5px solid var(--button-fg);
     border-radius: var(--radius-rounded);
     mask-image: conic-gradient(transparent 15%, #000);
-    animation: codex-spinner-spin 0.8s linear infinite;
-  }
-
-  .ui-button[data-size="large"] .ui-button-spinner {
-    width: 20px;
-    height: 20px;
-    margin: -10px 0 0 -10px;
+    animation: codex-spinner-spin var(--indicator-rotate-duration) linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {

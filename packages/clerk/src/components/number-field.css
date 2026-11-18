@@ -34,7 +34,7 @@
     box-shadow: var(--clerk-shadow-input);
     transition-property: background-color, box-shadow;
     transition-timing-function: ease;
-    transition-duration: var(--clerk-duration-slow);
+    transition-duration: var(--duration-focus-ring);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
@@ -94,7 +94,7 @@
     user-select: none;
     outline: 0;
     transition-property: background-color, color, box-shadow;
-    transition-duration: var(--clerk-duration-controls);
+    transition-duration: var(--duration-controls);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {

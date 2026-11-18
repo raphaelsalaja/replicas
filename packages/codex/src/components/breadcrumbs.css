@@ -3,7 +3,7 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
-    line-height: 20px;
+    line-height: 18px;
   }
 
   .ui-breadcrumbs-list {
@@ -33,8 +33,8 @@
     color: var(--text-secondary);
     text-decoration: none;
     transition:
-      background-color var(--speed-quick) ease,
-      color var(--speed-quick) ease;
+      background-color var(--transition-duration-basic) var(--ease-basic),
+      color var(--transition-duration-basic) var(--ease-basic);
 
     @media (hover: hover) {
       &:hover {

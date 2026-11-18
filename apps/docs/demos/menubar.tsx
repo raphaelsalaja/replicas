@@ -6,9 +6,18 @@ export default function MenubarDemo() {
   return (
     <Menubar.Root>
       <Menubar.Menu>
-        <Menubar.Trigger>Issue</Menubar.Trigger>
+        <Menubar.Trigger>File</Menubar.Trigger>
         <Menubar.Popup>
-          <Menubar.Item shortcut={<Menubar.Shortcut>C</Menubar.Shortcut>}>New issue</Menubar.Item>
+          <Menubar.Item
+            shortcut={
+              <>
+                <Menubar.Shortcut>⌘</Menubar.Shortcut>
+                <Menubar.Shortcut>N</Menubar.Shortcut>
+              </>
+            }
+          >
+            New file
+          </Menubar.Item>
           <Menubar.Item
             shortcut={
               <>
@@ -26,10 +35,10 @@ export default function MenubarDemo() {
       <Menubar.Menu>
         <Menubar.Trigger>View</Menubar.Trigger>
         <Menubar.Popup>
-          <Menubar.Item>Board</Menubar.Item>
+          <Menubar.Item>Grid</Menubar.Item>
           <Menubar.Item>List</Menubar.Item>
           <Menubar.Separator />
-          <Menubar.Item>Show sub-issues</Menubar.Item>
+          <Menubar.Item>Show hidden files</Menubar.Item>
         </Menubar.Popup>
       </Menubar.Menu>
       <Menubar.Menu>
@@ -38,29 +47,29 @@ export default function MenubarDemo() {
           <Menubar.Item
             shortcut={
               <>
-                <Menubar.Shortcut>G</Menubar.Shortcut>then<Menubar.Shortcut>I</Menubar.Shortcut>
+                <Menubar.Shortcut>G</Menubar.Shortcut>then<Menubar.Shortcut>H</Menubar.Shortcut>
               </>
             }
           >
-            Inbox
+            Home
           </Menubar.Item>
           <Menubar.Item
             shortcut={
               <>
-                <Menubar.Shortcut>G</Menubar.Shortcut>then<Menubar.Shortcut>M</Menubar.Shortcut>
+                <Menubar.Shortcut>G</Menubar.Shortcut>then<Menubar.Shortcut>R</Menubar.Shortcut>
               </>
             }
           >
-            My issues
+            Recent
           </Menubar.Item>
           <Menubar.Item
             shortcut={
               <>
-                <Menubar.Shortcut>G</Menubar.Shortcut>then<Menubar.Shortcut>P</Menubar.Shortcut>
+                <Menubar.Shortcut>G</Menubar.Shortcut>then<Menubar.Shortcut>S</Menubar.Shortcut>
               </>
             }
           >
-            Projects
+            Shared with me
           </Menubar.Item>
         </Menubar.Popup>
       </Menubar.Menu>

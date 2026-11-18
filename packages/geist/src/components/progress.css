@@ -4,7 +4,7 @@
   }
 
   to {
-    transform: translateX(250%);
+    transform: translateX(300%);
   }
 }
 
@@ -43,11 +43,11 @@
   .ui-progress-indicator {
     border-radius: inherit;
     background-color: var(--ds-gray-1000);
-    transition: width 0.1s var(--ds-ease-in);
+    transition: width var(--default-transition-duration) var(--ease-in-out);
 
     &[data-indeterminate] {
-      width: 40%;
-      animation: geist-progress-indeterminate 1.2s var(--ds-ease-in-out) infinite;
+      width: 25%;
+      animation: geist-progress-indeterminate var(--duration-progress-loading) var(--ease-in-out-quad) infinite;
     }
   }
 

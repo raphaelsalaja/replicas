@@ -14,6 +14,7 @@ export { Collapsible } from "./collapsible";
 export { Combobox } from "./combobox";
 export { CommandPalette } from "./command-palette";
 export { ContextMenu } from "./context-menu";
+export { DataTable, type DataTableColumn, type DataTableProps } from "./data-table";
 export { Dialog } from "./dialog";
 export { Drawer } from "./drawer";
 export { Empty } from "./empty";

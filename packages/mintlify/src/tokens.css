@@ -210,15 +210,34 @@
   --radius-kbd: 4px;
   --radius-rounded: 9999px;
 
-  --speed-quick: 0.1s;
-  --speed-highlight-fade-out: 0.15s;
-  --speed-regular: 0.25s;
-  --speed-slow: 0.4s;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-dialog: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-pulse: cubic-bezier(0.4, 0, 0.6, 1);
 
-  --ease-out-quad: cubic-bezier(0, 0, 0.2, 1);
-  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out-quad: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-chevron-open: 75ms;
+  --duration-menu: 0.1s;
+  --duration-short: 0.15s;
+  --duration-accordion: 0.2s;
+  --duration-long: 0.25s;
+  --duration-drawer-exit: 0.4s;
+  --duration-toast: 0.4s;
+  --duration-drawer: 0.45s;
+  --duration-spinner: 1.2s;
+  --duration-pulse: 2s;
+  --duration-spinner-reduced: 3s;
+
+  --speed-quick: var(--duration-menu);
+  --speed-highlight-fade-out: var(--duration-short);
+  --speed-regular: var(--duration-long);
+  --speed-slow: var(--duration-toast);
+
+  --ease-out-quad: var(--ease-out);
+  --ease-out-cubic: var(--ease-drawer);
+  --ease-out-quint: var(--ease-dialog);
+  --ease-in-out-quad: var(--ease-in-out);
 }
 
 [data-style="mintlify"][data-theme="dark"] {

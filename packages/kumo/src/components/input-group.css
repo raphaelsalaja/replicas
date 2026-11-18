@@ -1,0 +1,125 @@
+[data-style="kumo"] {
+  .ui-input-group {
+    --input-group-pad: 12px;
+    --input-group-addon-pad: 8px;
+    --input-group-icon: 18px;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--color-kumo-control);
+    box-shadow: 0 0 0 1px var(--color-kumo-line);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: text;
+
+    &:focus-within {
+      box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--color-kumo-focus) 50%, transparent);
+    }
+
+    &:has(input[aria-invalid="true"]) {
+      box-shadow: 0 0 0 1px var(--color-kumo-danger);
+
+      &:focus-within {
+        box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--color-kumo-danger) 50%, transparent);
+      }
+    }
+
+    &:has(.ui-input-group-input[data-disabled]) {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+  }
+
+  .ui-input-group[data-size="xs"] {
+    --input-group-pad: 6px;
+    --input-group-addon-pad: 6px;
+    --input-group-icon: 10px;
+    height: 20px;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .ui-input-group:is([data-size="sm"], [data-size="small"]) {
+    --input-group-pad: 8px;
+    --input-group-addon-pad: 6px;
+    --input-group-icon: 13px;
+    height: 26px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .ui-input-group:is([data-size="lg"], [data-size="large"]) {
+    --input-group-pad: 16px;
+    --input-group-addon-pad: 10px;
+    --input-group-icon: 20px;
+    height: 40px;
+  }
+
+  .ui-input-group-addon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-color-kumo-subtle);
+    pointer-events: none;
+
+    & > * {
+      pointer-events: auto;
+    }
+
+    & svg {
+      width: var(--input-group-icon);
+      height: var(--input-group-icon);
+      flex-shrink: 0;
+    }
+
+    &:first-child {
+      padding-left: var(--input-group-addon-pad);
+    }
+
+    &:last-child {
+      padding-right: var(--input-group-addon-pad);
+    }
+  }
+
+  .ui-input-group-input {
+    box-sizing: border-box;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 var(--input-group-pad);
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    outline: none;
+
+    &::placeholder {
+      color: var(--text-color-kumo-placeholder);
+    }
+
+    .ui-input-group-addon + & {
+      padding-left: var(--input-group-addon-pad);
+    }
+
+    &:has(+ .ui-input-group-addon) {
+      padding-right: var(--input-group-addon-pad);
+    }
+  }
+}

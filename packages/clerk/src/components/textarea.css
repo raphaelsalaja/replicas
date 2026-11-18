@@ -22,7 +22,7 @@
     outline-offset: 2px;
     transition-property: background-color, color, opacity, box-shadow;
     transition-timing-function: ease;
-    transition-duration: var(--clerk-duration-slow);
+    transition-duration: var(--duration-focus-ring);
 
     &::placeholder {
       color: var(--clerk-muted-foreground);

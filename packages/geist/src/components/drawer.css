@@ -4,7 +4,7 @@
     inset: 0;
     background-color: var(--overlay);
     opacity: calc(1 - var(--drawer-swipe-progress, 0));
-    transition: opacity var(--speed-slow) var(--ds-ease-in-out);
+    transition: opacity var(--default-transition-duration) ease;
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -43,17 +43,16 @@
     outline: none;
     transform: translateX(var(--drawer-swipe-movement-x, 0px));
     transition:
-      opacity var(--speed-regular) var(--ds-ease-in-out),
-      transform var(--speed-regular) var(--ds-ease-in-out);
+      opacity var(--duration-normal) var(--ease-in-out),
+      transform var(--duration-normal) var(--ease-in-out);
 
     &[data-starting-style] {
       opacity: 0;
-      transform: translateX(20px);
     }
 
     &[data-ending-style] {
       opacity: 0;
-      transform: translateX(calc(var(--drawer-swipe-movement-x, 0px) + 40px));
+      transform: translateX(calc(var(--drawer-swipe-movement-x, 0px) + 10%));
     }
 
     &[data-swiping] {

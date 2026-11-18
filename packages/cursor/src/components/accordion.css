@@ -32,8 +32,8 @@
     user-select: none;
     cursor: default;
     transition:
-      background-color var(--speed-quick) ease,
-      color var(--speed-quick) ease;
+      background-color var(--cursor-duration-fast) var(--ease),
+      color var(--cursor-duration-fast) var(--ease);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
@@ -70,8 +70,8 @@
     flex-shrink: 0;
     color: var(--cursor-icon-tertiary);
     transition:
-      transform var(--speed-regular) var(--ease-out-quad),
-      color var(--speed-quick) ease;
+      transform var(--cursor-duration-slow) var(--ease-sharp),
+      color var(--cursor-duration-fast) var(--ease);
 
     [data-panel-open] > &,
     .ui-accordion-trigger:hover > & {
@@ -87,7 +87,7 @@
     box-sizing: border-box;
     height: var(--accordion-panel-height);
     overflow: hidden;
-    transition: height var(--speed-regular) var(--ease-out-quad);
+    transition: height var(--cursor-duration-slow) var(--ease-sharp);
 
     &[data-starting-style],
     &[data-ending-style] {

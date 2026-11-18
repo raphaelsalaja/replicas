@@ -20,24 +20,24 @@ export default function ContextMenuDemo() {
           color: "var(--text-primary)",
         }}
       >
-        <span style={{ color: "var(--text-tertiary)" }}>ENG-1423</span>
-        Fix sync conflicts on reconnect
+        <span style={{ color: "var(--text-tertiary)" }}>PDF</span>
+        Quarterly report
       </ContextMenu.Trigger>
       <ContextMenu.Popup>
-        <ContextMenu.Item shortcut={<ContextMenu.Shortcut>S</ContextMenu.Shortcut>}>Status</ContextMenu.Item>
-        <ContextMenu.Item shortcut={<ContextMenu.Shortcut>A</ContextMenu.Shortcut>}>Assignee</ContextMenu.Item>
-        <ContextMenu.Item shortcut={<ContextMenu.Shortcut>P</ContextMenu.Shortcut>}>Priority</ContextMenu.Item>
-        <ContextMenu.Item shortcut={<ContextMenu.Shortcut>L</ContextMenu.Shortcut>}>Labels</ContextMenu.Item>
+        <ContextMenu.Item shortcut={<ContextMenu.Shortcut>O</ContextMenu.Shortcut>}>Open</ContextMenu.Item>
+        <ContextMenu.Item shortcut={<ContextMenu.Shortcut>R</ContextMenu.Shortcut>}>Rename</ContextMenu.Item>
+        <ContextMenu.Item shortcut={<ContextMenu.Shortcut>D</ContextMenu.Shortcut>}>Duplicate</ContextMenu.Item>
+        <ContextMenu.Item shortcut={<ContextMenu.Shortcut>S</ContextMenu.Shortcut>}>Share</ContextMenu.Item>
         <ContextMenu.Separator />
         <ContextMenu.Item
           shortcut={
             <>
               <ContextMenu.Shortcut>⌘</ContextMenu.Shortcut>
-              <ContextMenu.Shortcut>.</ContextMenu.Shortcut>
+              <ContextMenu.Shortcut>L</ContextMenu.Shortcut>
             </>
           }
         >
-          Copy issue ID
+          Copy link
         </ContextMenu.Item>
         <ContextMenu.Separator />
         <ContextMenu.Item

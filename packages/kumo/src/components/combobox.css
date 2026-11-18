@@ -1,0 +1,198 @@
+[data-style="kumo"] {
+  .ui-combobox-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    height: 36px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background-color: var(--color-kumo-control);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+
+    &::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      background-color: var(--text-color-kumo-subtle);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M181.66 170.34a8 8 0 0 1 0 11.32l-48 48a8 8 0 0 1-11.32 0l-48-48a8 8 0 0 1 11.32-11.32L128 212.69l42.34-42.35a8 8 0 0 1 11.32 0Zm-96-84.68L128 43.31l42.34 42.35a8 8 0 0 0 11.32-11.32l-48-48a8 8 0 0 0-11.32 0l-48 48a8 8 0 0 0 11.32 11.32Z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
+
+    &:focus {
+      box-shadow:
+        0 0 0 1px color-mix(in oklab, var(--color-kumo-focus) 50%, transparent),
+        var(--shadow-xs);
+    }
+
+    &:focus-visible {
+      box-shadow:
+        inset 0 0 0 2px var(--color-kumo-brand),
+        var(--shadow-xs);
+    }
+
+    &[data-placeholder] {
+      color: var(--text-color-kumo-placeholder);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .ui-combobox-positioner {
+    outline: none;
+  }
+
+  .ui-combobox-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: var(--anchor-width);
+    max-width: var(--available-width);
+    max-height: min(var(--available-height), 384px);
+    padding: 6px 0;
+    border-radius: 8px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-lg);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: var(--font-features);
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+  }
+
+  .ui-combobox-input {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 100%;
+    height: 36px;
+    margin: -6px 0 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px 8px 0 0;
+    background-color: var(--color-kumo-control);
+    box-shadow: 0 0 0 1px var(--color-kumo-line);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+
+    &:first-child {
+      margin-bottom: 8px;
+    }
+
+    &::placeholder {
+      color: var(--text-color-kumo-placeholder);
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--color-kumo-focus) 50%, transparent);
+    }
+  }
+
+  .ui-combobox-list {
+    box-sizing: border-box;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 8px;
+    outline: none;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .ui-combobox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 6px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+
+    &[data-highlighted] {
+      background-color: var(--color-kumo-tint);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      color: var(--text-color-kumo-subtle);
+      opacity: 0.6;
+
+      &[data-highlighted] {
+        background-color: transparent;
+      }
+    }
+  }
+
+  .ui-combobox-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-combobox-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-combobox-shortcut {
+    margin-left: auto;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+  }
+
+  .ui-combobox-empty:not(:empty) {
+    flex-shrink: 0;
+    margin: 0 6px;
+    padding: 8px 16px;
+    color: var(--text-color-kumo-subtle);
+    font-size: 14.8px;
+    line-height: 16px;
+  }
+
+  .ui-combobox-separator {
+    height: 1px;
+    margin: 4px 0;
+    background-color: var(--color-kumo-hairline);
+  }
+}

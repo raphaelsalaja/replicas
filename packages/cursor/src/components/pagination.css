@@ -26,8 +26,8 @@
     line-height: 16px;
     cursor: default;
     transition:
-      color var(--speed-quick) ease,
-      background-color var(--speed-quick) ease;
+      color var(--cursor-duration-fast) var(--ease),
+      background-color var(--cursor-duration-fast) var(--ease);
 
     & svg {
       width: 12px;

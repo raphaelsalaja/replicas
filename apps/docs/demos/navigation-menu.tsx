@@ -9,14 +9,14 @@ export default function NavigationMenuDemo() {
         <NavigationMenu.Item>
           <NavigationMenu.Trigger>Workspace</NavigationMenu.Trigger>
           <NavigationMenu.Content>
-            <NavigationMenu.Link href="#" description="Issues assigned to you">
-              My issues
+            <NavigationMenu.Link href="#" description="Recent activity across your teams">
+              Home
             </NavigationMenu.Link>
             <NavigationMenu.Link href="#" description="Notifications and mentions">
               Inbox
             </NavigationMenu.Link>
-            <NavigationMenu.Link href="#" description="Your saved issue filters">
-              Views
+            <NavigationMenu.Link href="#" description="Documents shared with you">
+              Files
             </NavigationMenu.Link>
           </NavigationMenu.Content>
         </NavigationMenu.Item>
@@ -27,7 +27,7 @@ export default function NavigationMenuDemo() {
               Mobile app launch
             </NavigationMenu.Link>
             <NavigationMenu.Link href="#" description="Planned · Q1">
-              Sync engine v2
+              Website redesign
             </NavigationMenu.Link>
           </NavigationMenu.Content>
         </NavigationMenu.Item>

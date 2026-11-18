@@ -14,7 +14,7 @@
     text-decoration: none;
     cursor: pointer;
     outline: none;
-    transition: color 0.15s;
+    transition: color var(--default-transition-duration) var(--default-transition-timing-function);
 
     @media (hover: hover) {
       &:hover {
@@ -60,9 +60,9 @@
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
-      opacity 0.1s,
-      scale 0.1s,
-      translate 0.1s;
+      opacity var(--duration-fast) var(--ease-popup),
+      scale var(--duration-fast) var(--ease-popup),
+      translate var(--duration-fast) var(--ease-popup);
 
     &[data-starting-style],
     &[data-ending-style] {

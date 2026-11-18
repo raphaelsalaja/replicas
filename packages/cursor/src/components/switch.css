@@ -8,7 +8,7 @@
     height: 20px;
     border-radius: var(--radius-rounded);
     background-color: var(--switch-bg);
-    transition: background-color var(--speed-quick) ease;
+    transition: background-color var(--cursor-duration-fast) var(--ease);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
@@ -61,7 +61,7 @@
     border-radius: var(--radius-rounded);
     background-color: var(--switch-thumb);
     box-shadow: var(--shadow-low);
-    transition: transform 50ms var(--ease-out-quad);
+    transition: transform var(--cursor-duration-instant) var(--ease-sharp);
 
     &[data-checked] {
       transform: translateX(var(--switch-travel));
@@ -73,6 +73,6 @@
   }
 
   .ui-switch:active:not([data-disabled]) .ui-switch-thumb {
-    transition-duration: var(--speed-quick);
+    transition-duration: var(--cursor-duration-fast);
   }
 }

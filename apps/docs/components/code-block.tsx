@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { highlight } from "sugar-high";
 
-export function CodeBlock({ code, className }: { code: string; className?: string }) {
+export function CodeBlock({ code, className, plain }: { code: string; className?: string; plain?: boolean }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -18,7 +18,7 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
         {copied ? "Copied" : "Copy"}
       </button>
       <pre className="code">
-        <code dangerouslySetInnerHTML={{ __html: highlight(code) }} />
+        {plain ? <code>{code}</code> : <code dangerouslySetInnerHTML={{ __html: highlight(code) }} />}
       </pre>
     </div>
   );

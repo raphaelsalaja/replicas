@@ -34,6 +34,6 @@
   .ui-meter-indicator {
     border-radius: inherit;
     background-color: var(--clerk-primary);
-    transition: width var(--clerk-duration-slow) ease-out;
+    transition: width var(--duration-slow) ease-out;
   }
 }

@@ -1,0 +1,8 @@
+{
+  "name": "Vercel",
+  "source": "https://vercel.com/geist/brands",
+  "colors": [
+    { "name": "Vercel Black", "hex": "#000000" },
+    { "name": "Vercel White", "hex": "#FFFFFF" }
+  ]
+}

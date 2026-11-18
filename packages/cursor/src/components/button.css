@@ -23,9 +23,9 @@
     user-select: none;
     cursor: default;
     transition:
-      color var(--speed-quick) ease,
-      background-color var(--speed-quick) ease,
-      border-color var(--speed-quick) ease;
+      color var(--cursor-duration-fast) var(--ease),
+      background-color var(--cursor-duration-fast) var(--ease),
+      transform var(--cursor-duration-instant) var(--ease-sharp);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
@@ -200,7 +200,7 @@
       radial-gradient(closest-side, transparent 57%, #000 58% 95%, transparent 96%),
       repeating-conic-gradient(from -6deg, #000 0 12deg, transparent 12deg 45deg);
     mask-composite: intersect;
-    animation: cursor-spinner-spin 1s steps(8) infinite;
+    animation: cursor-spinner-spin var(--cursor-duration-1s) var(--ease-linear) infinite;
   }
 
   .ui-button:is([data-size="lg"], [data-size="large"], [data-size="xl"]) .ui-button-spinner {
@@ -210,7 +210,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ui-button-spinner {
-      animation: cursor-spinner-pulse 2s ease-in-out infinite;
+      animation: cursor-spinner-pulse var(--cursor-duration-2s) var(--ease) infinite;
     }
   }
 }

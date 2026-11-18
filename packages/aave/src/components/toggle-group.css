@@ -33,6 +33,10 @@
       padding: var(--toggle-group-item-padding);
       border-radius: var(--toggle-group-item-radius);
       font-size: var(--toggle-group-item-size);
+      transition:
+        opacity var(--duration-quick) var(--ease-toggle),
+        font-weight var(--duration-quick) var(--ease-toggle),
+        font-variation-settings var(--duration-quick) var(--ease-toggle);
 
       &[data-pressed] {
         background-color: var(--toggle-group-highlight);

@@ -43,18 +43,18 @@
   .ui-progress-indicator {
     border-radius: inherit;
     background-color: var(--accent);
-    transition: width 0.15s var(--ease-out-quad);
+    transition: width var(--default-transition-duration) var(--ease-out);
 
     &[data-indeterminate] {
       width: 33.333%;
-      animation: palermo-progress-indeterminate 1.4s ease-in-out infinite;
+      animation: palermo-progress-indeterminate var(--duration-progress) var(--ease-sweep) infinite;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ui-progress-indicator[data-indeterminate] {
       width: 100%;
-      animation: palermo-progress-pulse 2s ease-in-out infinite;
+      animation: palermo-progress-pulse var(--duration-pulse) var(--ease-sweep) infinite;
     }
   }
 }

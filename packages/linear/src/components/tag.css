@@ -62,8 +62,8 @@
     color: var(--text-tertiary);
     cursor: default;
     transition:
-      background-color 0.15s,
-      color 0.15s;
+      background-color var(--speed-highlight-fade-out),
+      color var(--speed-highlight-fade-out);
 
     & svg {
       width: 16px;

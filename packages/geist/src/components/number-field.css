@@ -32,7 +32,7 @@
     border-radius: var(--radius-control);
     background-color: var(--ds-background-100);
     box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
-    transition: box-shadow 0.15s var(--ds-ease-in-out);
+    transition: box-shadow var(--default-transition-duration) var(--ease-in-out);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
@@ -95,8 +95,8 @@
     cursor: pointer;
     user-select: none;
     transition:
-      background-color 0.15s var(--ds-ease-in-out),
-      color 0.15s var(--ds-ease-in-out);
+      background-color var(--default-transition-duration) var(--ease-in-out),
+      color var(--default-transition-duration) var(--ease-in-out);
 
     &:first-child {
       box-shadow: inset -1px 0 0 var(--ds-gray-alpha-400);

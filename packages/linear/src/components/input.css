@@ -11,9 +11,9 @@
     color: var(--input-text);
     outline: none;
     transition:
-      border 0.15s,
-      background-color 0.15s,
-      opacity 0.15s;
+      border var(--speed-highlight-fade-out),
+      background-color var(--speed-highlight-fade-out),
+      opacity var(--speed-highlight-fade-out);
 
     &::placeholder {
       color: var(--text-faint);
@@ -41,7 +41,7 @@
     @media (hover: hover) {
       &:hover:not([data-disabled], :focus-visible) {
         border-color: var(--input-border-hover);
-        transition-duration: 0s;
+        transition-duration: var(--speed-highlight-fade-in);
       }
     }
 
@@ -79,25 +79,12 @@
     }
   }
 
-  .ui-input[data-variant="title"],
-  .ui-input[data-variant="description"] {
+  .ui-input[data-variant="flat"] {
     padding: 0;
     background-color: transparent;
-  }
-
-  .ui-input[data-variant="title"] {
-    font-size: var(--font-size-title2);
-    font-weight: var(--font-weight-semibold);
-    line-height: 32px;
-    letter-spacing: -0.16px;
-    color: var(--text-primary);
-  }
-
-  .ui-input[data-variant="description"] {
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-normal);
     line-height: 24px;
     letter-spacing: -0.1px;
-    color: var(--text-secondary);
   }
 }

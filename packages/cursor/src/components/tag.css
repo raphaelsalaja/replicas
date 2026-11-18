@@ -98,7 +98,7 @@
     color: color-mix(in srgb, currentColor 52%, transparent);
     font: inherit;
     cursor: pointer;
-    transition: color var(--speed-quick) ease;
+    transition: color var(--cursor-duration-fast) var(--ease);
 
     & svg {
       width: 16px;

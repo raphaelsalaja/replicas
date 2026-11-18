@@ -54,7 +54,6 @@
     border-radius: var(--radius-rounded);
     background-color: var(--mint-surface-3);
     box-shadow: var(--mint-shadow-weak);
-    transition: box-shadow 0.15s var(--ease-out-quad);
 
     &:has(:focus-visible) {
       box-shadow: var(--mint-shadow-weak-focus);

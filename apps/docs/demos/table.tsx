@@ -3,9 +3,9 @@
 import { Badge, Table } from "@replicas/ui";
 
 const rows = [
-  { id: "ENG-142", title: "Fix sync on reconnect", status: "In Progress", variant: "warning" },
-  { id: "ENG-138", title: "Add billing export", status: "Done", variant: "success" },
-  { id: "ENG-131", title: "Crash on empty project", status: "Backlog", variant: "default" },
+  { id: "INV-1042", description: "Pro plan, monthly", status: "Paid", variant: "success" },
+  { id: "INV-1041", description: "Extra seats", status: "Pending", variant: "warning" },
+  { id: "INV-1040", description: "Pro plan, monthly", status: "Refunded", variant: "default" },
 ];
 
 export default function TableDemo() {
@@ -13,8 +13,8 @@ export default function TableDemo() {
     <Table.Root style={{ width: "100%" }}>
       <Table.Header>
         <Table.Row>
-          <Table.Head>ID</Table.Head>
-          <Table.Head>Title</Table.Head>
+          <Table.Head>Invoice</Table.Head>
+          <Table.Head>Description</Table.Head>
           <Table.Head>Status</Table.Head>
         </Table.Row>
       </Table.Header>
@@ -22,7 +22,7 @@ export default function TableDemo() {
         {rows.map((row) => (
           <Table.Row key={row.id}>
             <Table.Cell>{row.id}</Table.Cell>
-            <Table.Cell>{row.title}</Table.Cell>
+            <Table.Cell>{row.description}</Table.Cell>
             <Table.Cell>
               <Badge variant={row.variant}>{row.status}</Badge>
             </Table.Cell>

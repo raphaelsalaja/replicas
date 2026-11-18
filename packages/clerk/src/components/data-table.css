@@ -1,0 +1,102 @@
+[data-style="clerk"] {
+  .ui-data-table {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .ui-data-table-sort {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--clerk-radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: 0;
+    transition-property: color, box-shadow;
+    transition-duration: var(--duration-controls);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--clerk-foreground);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--clerk-ring);
+    }
+
+    &[data-sorted] {
+      color: var(--clerk-foreground);
+    }
+  }
+
+  .ui-data-table-sort-icon {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    color: var(--clerk-neutral-400);
+    transition: color var(--duration-controls);
+  }
+
+  .ui-data-table-sort:is(:hover, [data-sorted]) .ui-data-table-sort-icon {
+    color: currentColor;
+  }
+
+  .ui-data-table :is(.ui-table-head, .ui-table-cell)[data-align="end"] {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .ui-data-table .ui-data-table-select {
+    width: 14px;
+    padding-right: 0;
+
+    & > .ui-checkbox {
+      display: flex;
+    }
+  }
+
+  .ui-data-table .ui-table-body .ui-table-row[data-selected] > .ui-table-cell {
+    background-color: var(--clerk-neutral-100);
+  }
+
+  @media (hover: hover) {
+    .ui-data-table .ui-table-body .ui-table-row[data-selected]:hover > .ui-table-cell {
+      background-image: linear-gradient(var(--clerk-neutral-50), var(--clerk-neutral-50));
+    }
+
+    .ui-data-table .ui-table-body .ui-table-row:hover > .ui-data-table-empty {
+      background-color: transparent;
+    }
+  }
+
+  .ui-data-table .ui-table-cell.ui-data-table-empty {
+    height: 120px;
+    color: var(--clerk-muted-foreground);
+    text-align: center;
+  }
+
+  .ui-data-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-data-table-summary {
+    color: var(--clerk-muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+}

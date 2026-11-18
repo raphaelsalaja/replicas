@@ -1,6 +1,7 @@
 import * as badge from "./badge";
 import * as banner from "./banner";
 import * as button from "./button";
+import * as dataTable from "./data-table";
 import * as input from "./input";
 import * as inputGroup from "./input-group";
 import * as label from "./label";
@@ -15,6 +16,7 @@ export const examples: Record<string, ExampleModule> = {
   badge,
   banner,
   button,
+  "data-table": dataTable,
   input,
   "input-group": inputGroup,
   label,

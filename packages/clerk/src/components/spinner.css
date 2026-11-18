@@ -17,7 +17,7 @@
     border-bottom-color: transparent;
     border-left-color: transparent;
     border-radius: 99999px;
-    animation: clerk-spinner-spin 400ms linear infinite;
+    animation: clerk-spinner-spin var(--duration-spinner) linear infinite;
   }
 
   .ui-spinner[data-size="xs"] {
@@ -38,12 +38,5 @@
 
   .ui-spinner[data-size="xl"] {
     --spinner-size: 32px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ui-spinner,
-    .ui-button-spinner {
-      animation-duration: 1.6s;
-    }
   }
 }

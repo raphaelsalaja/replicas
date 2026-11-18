@@ -8,18 +8,18 @@ type Group = { value: string; items: Item[] };
 
 const groups: Group[] = [
   {
-    value: "Issues",
+    value: "Actions",
     items: [
-      { value: "create-issue", label: "Create issue", shortcut: "C" },
-      { value: "assign", label: "Assign to me", shortcut: "I" },
-      { value: "status", label: "Change status", shortcut: "S" },
+      { value: "new-file", label: "New file", shortcut: "N" },
+      { value: "upload", label: "Upload file", shortcut: "U" },
+      { value: "invite", label: "Invite members", shortcut: "I" },
     ],
   },
   {
     value: "Navigation",
     items: [
-      { value: "inbox", label: "Go to inbox", shortcut: "G I" },
-      { value: "projects", label: "Go to projects", shortcut: "G P" },
+      { value: "home", label: "Go to home", shortcut: "G H" },
+      { value: "recent", label: "Go to recent", shortcut: "G R" },
       { value: "settings", label: "Open settings", shortcut: "G S" },
     ],
   },

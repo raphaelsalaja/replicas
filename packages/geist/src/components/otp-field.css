@@ -27,7 +27,7 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
     outline: none;
-    transition: box-shadow 0.15s var(--ds-ease-in-out);
+    transition: box-shadow var(--default-transition-duration) var(--ease-in-out);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], :focus-visible) {

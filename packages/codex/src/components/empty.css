@@ -18,9 +18,10 @@
     width: 40px;
     height: 40px;
     margin-bottom: 12px;
-    border-radius: var(--radius-md);
-    background-color: var(--button-soft-bg);
-    color: var(--text-primary);
+    border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
+    background-color: var(--button-secondary-bg);
+    color: var(--icon-secondary);
 
     & svg {
       width: 20px;
@@ -33,15 +34,15 @@
     color: var(--text-primary);
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-semibold);
-    line-height: 24px;
+    line-height: 20px;
   }
 
   .ui-empty-description {
-    margin: 6px 0 0;
-    color: var(--text-secondary);
+    margin: 4px 0 0;
+    color: var(--text-tertiary);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
-    line-height: 1.45;
+    line-height: 18px;
   }
 
   .ui-empty-actions {

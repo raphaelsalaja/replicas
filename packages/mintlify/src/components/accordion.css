@@ -84,7 +84,7 @@
     margin: 2px;
     flex-shrink: 0;
     color: var(--mint-gray-600);
-    transition: transform 0.2s;
+    transition: transform var(--duration-accordion) var(--ease-in-out);
 
     [data-panel-open] > & {
       transform: rotate(90deg);
@@ -99,12 +99,6 @@
     box-sizing: border-box;
     height: var(--accordion-panel-height);
     overflow: hidden;
-    transition: height var(--speed-regular) var(--ease-out-quad);
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      height: 0;
-    }
   }
 
   .ui-accordion-content {

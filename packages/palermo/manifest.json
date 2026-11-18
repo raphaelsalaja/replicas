@@ -74,6 +74,9 @@
   "table": {
     "variant": ["default", "comfortable"]
   },
+  "data-table": {
+    "variant": ["default", "comfortable"]
+  },
   "spinner": {
     "size": ["16", "24", "32", "48"]
   },

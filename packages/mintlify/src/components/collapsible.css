@@ -17,9 +17,6 @@
     line-height: 20px;
     user-select: none;
     cursor: pointer;
-    transition:
-      background-color 0.15s,
-      color 0.15s;
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
@@ -56,10 +53,11 @@
     flex-shrink: 0;
     color: var(--mint-gray-400);
     transform: rotate(-90deg);
-    transition: transform 0.2s;
+    transition: transform var(--duration-short) var(--ease-in-out);
 
     [data-panel-open] > & {
       transform: none;
+      transition-duration: var(--duration-chevron-open);
     }
   }
 
@@ -67,11 +65,5 @@
     box-sizing: border-box;
     height: var(--collapsible-panel-height);
     overflow: hidden;
-    transition: height var(--speed-regular) var(--ease-out-quad);
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      height: 0;
-    }
   }
 }

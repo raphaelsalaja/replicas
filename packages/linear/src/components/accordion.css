@@ -30,8 +30,8 @@
     user-select: none;
     cursor: default;
     transition:
-      background-color 0.15s,
-      color 0.15s;
+      background-color var(--speed-highlight-fade-out),
+      color var(--speed-highlight-fade-out);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
@@ -62,7 +62,7 @@
     height: 14px;
     flex-shrink: 0;
     color: var(--text-tertiary);
-    transition: transform 0.15s;
+    transition: transform var(--speed-quick) ease-in-out;
 
     [data-panel-open] > & {
       transform: rotate(90deg);
@@ -73,7 +73,7 @@
     box-sizing: border-box;
     height: var(--accordion-panel-height);
     overflow: hidden;
-    transition: height 0.25s var(--ease-out-quad);
+    transition: height var(--duration-spring-collapse) var(--ease-spring-collapse);
 
     &[data-starting-style],
     &[data-ending-style] {

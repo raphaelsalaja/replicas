@@ -23,8 +23,8 @@
     user-select: none;
     cursor: pointer;
     transition:
-      background-color 0.18s,
-      box-shadow 0.18s;
+      background-color var(--duration-button),
+      box-shadow var(--duration-button);
 
     &::before {
       content: "";
@@ -78,8 +78,8 @@
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--speed-quick) ease,
-      transform var(--speed-quick) ease;
+      opacity var(--duration-quick) var(--ease-popup),
+      transform var(--duration-quick) var(--ease-popup);
 
     &[data-starting-style],
     &[data-ending-style] {

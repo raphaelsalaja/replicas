@@ -4,11 +4,11 @@
     inset: 0;
     background-color: var(--ds-background-100);
     opacity: 0.8;
-    transition: opacity 0.2s var(--ds-ease-out);
+    animation: geist-command-palette-fade-in var(--ds-motion-overlay-duration) var(--ds-motion-overlay-timing);
 
-    &[data-starting-style],
     &[data-ending-style] {
-      opacity: 0;
+      animation: geist-command-palette-fade-out var(--ds-motion-overlay-duration) var(--ds-motion-overlay-timing)
+        forwards;
     }
   }
 
@@ -40,14 +40,11 @@
     -webkit-font-smoothing: antialiased;
     outline: none;
     pointer-events: auto;
-    transition:
-      opacity 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1),
-      scale 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    animation: geist-command-palette-scale-in var(--ds-motion-overlay-duration) var(--ds-motion-overlay-timing);
 
-    &[data-starting-style],
     &[data-ending-style] {
-      opacity: 0;
-      scale: 0.96;
+      animation: geist-command-palette-scale-out var(--ds-motion-overlay-duration) var(--ds-motion-overlay-timing)
+        forwards;
     }
   }
 
@@ -178,13 +175,57 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-command-palette-backdrop,
     .ui-command-palette {
-      transition: opacity 0.15s linear;
+      animation: none;
 
-      &[data-starting-style],
       &[data-ending-style] {
-        scale: 1;
+        animation: none;
       }
     }
+  }
+}
+
+@keyframes geist-command-palette-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.8;
+  }
+}
+
+@keyframes geist-command-palette-fade-out {
+  from {
+    opacity: 0.8;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes geist-command-palette-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--ds-motion-overlay-scale));
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes geist-command-palette-scale-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(var(--ds-motion-overlay-scale));
   }
 }

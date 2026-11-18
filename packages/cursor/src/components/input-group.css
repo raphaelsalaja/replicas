@@ -11,9 +11,9 @@
     border-radius: var(--radius-control);
     background-color: var(--cursor-bg-input);
     transition:
-      color var(--speed-highlight-fade-out) ease,
-      background-color var(--speed-highlight-fade-out) ease,
-      border-color var(--speed-highlight-fade-out) ease;
+      color var(--cursor-duration-normal) var(--ease),
+      background-color var(--cursor-duration-normal) var(--ease),
+      border-color var(--cursor-duration-normal) var(--ease);
 
     &:focus-within {
       border-color: var(--cursor-stroke-primary);

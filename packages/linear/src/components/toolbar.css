@@ -52,9 +52,9 @@
     user-select: none;
     cursor: default;
     transition:
-      background-color 0.15s,
-      color 0.15s,
-      opacity 0.15s;
+      background-color var(--speed-highlight-fade-out),
+      color var(--speed-highlight-fade-out),
+      opacity var(--speed-highlight-fade-out);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
@@ -97,7 +97,7 @@
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-normal);
     outline: none;
-    transition: background-color 0.15s;
+    transition: background-color var(--speed-highlight-fade-out);
 
     &::placeholder {
       color: var(--text-quaternary);

@@ -40,7 +40,7 @@
     padding: 2px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.15s var(--ds-ease-in-out);
+    transition: opacity var(--default-transition-duration) var(--ease-in-out);
 
     &[data-orientation="vertical"] {
       width: 10px;
@@ -64,7 +64,7 @@
   .ui-scroll-area-thumb {
     border-radius: var(--radius-rounded);
     background-color: var(--ds-gray-alpha-500);
-    transition: background-color 0.15s var(--ds-ease-in-out);
+    transition: background-color var(--default-transition-duration) var(--ease-in-out);
 
     &[data-orientation="vertical"] {
       width: 100%;

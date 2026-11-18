@@ -14,7 +14,7 @@
     border-radius: var(--radius-rounded);
     background-color: var(--switch-bg);
     cursor: pointer;
-    transition: background-color var(--speed-regular) var(--ease-move);
+    transition: background-color var(--duration-switch-track) linear var(--duration-switch-track-delay);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-checked]) {
@@ -33,7 +33,7 @@
 
     &[data-disabled] {
       background-color: var(--switch-bg-disabled);
-      cursor: not-allowed;
+      cursor: default;
 
       &[data-checked] {
         background-color: var(--switch-bg-checked-disabled);
@@ -49,11 +49,11 @@
     height: var(--switch-thumb-size);
     border-radius: var(--radius-rounded);
     background-color: var(--switch-thumb);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
-    transition: translate var(--speed-regular) var(--ease-move);
+    box-shadow: var(--shadow-thumb);
+    transition: left var(--duration-switch-thumb) var(--cubic-move);
 
     &[data-checked] {
-      translate: calc(32px - var(--switch-thumb-size) - var(--switch-inset) * 2) 0;
+      left: calc(100% - var(--switch-thumb-size) - var(--switch-inset));
     }
   }
 }

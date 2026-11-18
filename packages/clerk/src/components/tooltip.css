@@ -14,8 +14,8 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     transition:
-      opacity var(--clerk-duration-slow),
-      transform var(--clerk-duration-slow);
+      opacity var(--duration-slow),
+      transform var(--duration-slow);
 
     &[data-side="top"] {
       translate: 0 2px;

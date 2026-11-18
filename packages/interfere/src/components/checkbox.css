@@ -16,7 +16,7 @@
     color: var(--color-white-fill);
     will-change: transform;
     transition-property: transform, scale, background-color, color;
-    transition-duration: var(--speed-regular);
+    transition-duration: var(--duration-popup);
     transition-timing-function: var(--ease-out-quint);
 
     &::after {

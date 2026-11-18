@@ -1,0 +1,10 @@
+{
+  "name": "Mintlify",
+  "source": "https://www.mintlify.com",
+  "colors": [
+    { "name": "Mintlify Green", "hex": "#18E299" },
+    { "name": "Mintlify Dark Green", "hex": "#0C8C5E" },
+    { "name": "Mintlify Black", "hex": "#08090A" },
+    { "name": "Mintlify White", "hex": "#FFFFFF" }
+  ]
+}

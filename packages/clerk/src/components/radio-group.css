@@ -26,7 +26,7 @@
     outline: 0;
     transition-property: background-color, box-shadow, opacity;
     transition-timing-function: ease;
-    transition-duration: var(--clerk-duration-slow);
+    transition-duration: var(--duration-focus-ring);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-checked]) {

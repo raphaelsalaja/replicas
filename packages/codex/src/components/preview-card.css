@@ -1,13 +1,13 @@
 [data-style="codex"] {
   .ui-preview-card-trigger {
-    border-radius: 4px;
-    color: var(--text-primary);
-    font-weight: var(--font-weight-medium);
+    border-radius: var(--radius-xs);
+    color: var(--link-text);
+    font-weight: var(--font-weight-normal);
     text-decoration: underline;
-    text-decoration-color: var(--border-tertiary);
+    text-decoration-color: transparent;
     text-underline-offset: 0.15em;
     outline: none;
-    transition: text-decoration-color var(--speed-quick) ease;
+    transition: text-decoration-color var(--transition-duration-basic) var(--ease-basic);
 
     @media (hover: hover) {
       &:hover {
@@ -32,30 +32,31 @@
     gap: 4px;
     width: 320px;
     max-width: var(--available-width);
-    padding: 16px;
-    border-radius: var(--radius-menu);
+    padding: 12px 14px;
+    border-radius: var(--radius-xl);
+    corner-shape: var(--corner-shape);
     background-color: var(--surface-bg);
-    box-shadow: var(--shadow-menu);
+    box-shadow: var(--shadow-popover);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: 18px;
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--speed-slow) var(--ease-enter),
-      scale var(--speed-slow) var(--ease-enter);
+      opacity var(--duration-popover-enter) var(--cubic-enter),
+      transform var(--duration-popover-enter) var(--cubic-enter);
 
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
-      scale: 0.95;
+      transform: scale(0.95);
     }
 
     &[data-ending-style] {
-      transition-duration: 0.2s;
-      transition-timing-function: var(--ease-exit);
+      transition-duration: var(--duration-popover-exit);
+      transition-timing-function: var(--cubic-exit);
     }
   }
 }

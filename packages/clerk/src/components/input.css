@@ -12,7 +12,7 @@
     outline-offset: 2px;
     transition-property: background-color, background, border-color, color, fill, stroke, opacity, box-shadow, transform;
     transition-timing-function: ease;
-    transition-duration: var(--clerk-duration-slow);
+    transition-duration: var(--duration-focus-ring);
 
     &::placeholder {
       color: var(--clerk-muted-foreground);
@@ -59,20 +59,10 @@
     }
   }
 
-  .ui-input[data-variant="title"],
-  .ui-input[data-variant="description"] {
+  .ui-input[data-variant="flat"] {
     padding: 0;
     background-color: transparent;
     color: var(--clerk-foreground);
-  }
-
-  .ui-input[data-variant="title"] {
-    font-size: var(--font-size-large);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-large);
-  }
-
-  .ui-input[data-variant="description"] {
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
     line-height: var(--line-height-small);

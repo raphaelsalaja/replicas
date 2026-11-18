@@ -30,10 +30,10 @@
     cursor: pointer;
     -webkit-font-smoothing: antialiased;
     transition:
-      box-shadow 0.18s,
-      background-color 0.18s,
+      box-shadow var(--duration-button),
+      background-color var(--duration-button),
       color 0.2s,
-      transform 0.18s;
+      transform var(--duration-button);
 
     &::before {
       content: "";

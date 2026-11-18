@@ -27,7 +27,7 @@
     color: var(--clerk-muted-foreground);
     text-decoration: none;
     outline: 0;
-    transition: color var(--clerk-duration-controls);
+    transition: color var(--duration-controls);
 
     @media (hover: hover) {
       &:hover {

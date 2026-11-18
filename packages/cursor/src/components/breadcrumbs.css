@@ -28,7 +28,7 @@
     color: var(--text-secondary);
     text-decoration: none;
     cursor: pointer;
-    transition: color var(--speed-highlight-fade-out) ease;
+    transition: color var(--cursor-duration-normal) var(--ease);
 
     @media (hover: hover) {
       &:hover {

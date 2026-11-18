@@ -1,0 +1,10 @@
+{
+  "name": "ChatGPT",
+  "source": "https://openai.com/brand",
+  "naming": "Write ChatGPT as one word, with capital C, G, P and T, and OpenAI with capital O, A and I. Don't use ChatGPT, GPT or model names in the name of your own app, product or company.",
+  "colors": [
+    { "name": "OpenAI Black", "hex": "#000000" },
+    { "name": "OpenAI White", "hex": "#FFFFFF" }
+  ],
+  "typeface": "OpenAI Sans"
+}

@@ -12,7 +12,7 @@
   .ui-toast {
     --gap: 8px;
     --peek: 8px;
-    --scale: calc(max(0, 1 - (var(--toast-index) * 0.05)));
+    --scale: calc(max(0, 1 - (var(--toast-index) * 0.075)));
     --shrink: calc(1 - var(--scale));
     --height: var(--toast-frontmost-height, var(--toast-height));
     --offset-y: calc(
@@ -43,9 +43,9 @@
       )
       scale(var(--scale));
     transition:
-      transform var(--duration-smooth) var(--ease-smooth),
-      opacity var(--duration-smooth) var(--ease-smooth),
-      height var(--duration-snappy) ease;
+      transform var(--duration-toast) var(--ease-toast),
+      opacity var(--duration-toast) var(--ease-toast),
+      height var(--duration-toast) var(--ease-toast);
 
     &::after {
       content: "";
@@ -63,7 +63,7 @@
 
     &[data-starting-style],
     &[data-ending-style] {
-      transform: translateY(calc(100% + 24px));
+      transform: translateY(150px);
     }
 
     &[data-limited] {
@@ -71,7 +71,7 @@
     }
 
     &[data-ending-style] {
-      opacity: 0;
+      transition-timing-function: var(--ease-toast-exit);
 
       &[data-swipe-direction="down"] {
         transform: translateY(calc(var(--toast-swipe-movement-y) + 100% + 24px));
@@ -94,7 +94,7 @@
     gap: 8px;
     padding: 0.75rem 0.75rem 0.75rem 0.75rem;
     overflow: hidden;
-    transition: opacity var(--duration-smooth) var(--ease-smooth);
+    transition: opacity var(--duration-toast) var(--ease-toast);
 
     &[data-behind] {
       opacity: 0;

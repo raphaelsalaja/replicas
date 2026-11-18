@@ -15,12 +15,12 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
-    line-height: 20px;
+    line-height: 18px;
     outline: none;
-    transition: box-shadow var(--speed-quick) ease;
+    transition: box-shadow var(--transition-duration-basic) var(--ease-basic);
 
     &::placeholder {
-      color: var(--text-faint);
+      color: var(--text-tertiary);
     }
 
     @media (hover: hover) {
@@ -47,38 +47,39 @@
     min-width: max(220px, var(--anchor-width));
     max-width: var(--available-width);
     border-radius: var(--radius-menu);
+    corner-shape: var(--corner-shape);
     background-color: var(--surface-bg);
     box-shadow: var(--shadow-menu);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: 18px;
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--speed-slow) var(--ease-enter),
-      scale var(--speed-slow) var(--ease-enter);
+      opacity var(--duration-menu-enter) var(--cubic-enter),
+      transform var(--duration-menu-enter) var(--cubic-enter);
 
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
-      scale: 0.95;
+      transform: scale(0.95);
     }
 
     &[data-ending-style] {
-      transition-duration: 0.2s;
-      transition-timing-function: var(--ease-exit);
+      transition-duration: var(--duration-menu-exit);
+      transition-timing-function: var(--cubic-exit);
     }
   }
 
   .ui-autocomplete-list {
     box-sizing: border-box;
     max-height: min(320px, var(--available-height));
-    padding: 6px 0;
+    padding: 4px 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scroll-padding-block: 6px;
+    scroll-padding-block: 4px;
     outline: none;
 
     &:empty {
@@ -91,10 +92,10 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    min-height: 36px;
-    margin: 0 6px;
-    padding: 6px 10px;
-    border-radius: var(--radius-control);
+    margin: 0 4px;
+    padding: 5px 8px;
+    border-radius: var(--radius-xl);
+    corner-shape: var(--corner-shape);
     color: var(--surface-text);
     cursor: pointer;
     user-select: none;
@@ -106,7 +107,7 @@
     }
 
     &[data-disabled] {
-      color: var(--text-disabled);
+      opacity: 0.5;
       cursor: not-allowed;
     }
   }
@@ -119,7 +120,7 @@
 
   .ui-autocomplete-shortcut {
     margin-left: 16px;
-    color: var(--surface-text-muted);
+    color: var(--text-tertiary);
     font-size: var(--font-size-small);
   }
 
@@ -129,12 +130,12 @@
     min-height: 36px;
     margin: 6px 0;
     padding: 0 16px;
-    color: var(--surface-text-muted);
+    color: var(--text-tertiary);
   }
 
   .ui-autocomplete-separator {
     height: 1px;
-    margin: 4px 16px;
+    margin: 4px 8px;
     background-color: var(--surface-divider);
   }
 }

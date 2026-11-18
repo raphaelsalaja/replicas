@@ -4,8 +4,8 @@ import { Tag } from "@replicas/ui";
 import { useState } from "react";
 
 const initial = [
-  { label: "Bug", color: "#eb5757" },
-  { label: "Feature", color: "#5e6ad2" },
+  { label: "Urgent", color: "#eb5757" },
+  { label: "Marketing", color: "#4ea7fc" },
   { label: "Design", color: "#bb87fc" },
 ];
 

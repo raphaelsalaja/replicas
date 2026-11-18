@@ -12,7 +12,7 @@
     min-width: 0;
     min-height: calc(var(--textarea-height) + 40px);
     margin: 0;
-    padding: calc((var(--textarea-height) - 20px) / 2) var(--textarea-gutter);
+    padding: calc((var(--textarea-height) - 18px) / 2) var(--textarea-gutter);
     border: none;
     border-radius: var(--textarea-radius);
     background-color: var(--input-bg);
@@ -21,16 +21,16 @@
     font-family: inherit;
     font-size: var(--textarea-font-size);
     font-weight: var(--font-weight-normal);
-    line-height: 20px;
+    line-height: 18px;
     resize: none;
     outline: none;
     transition:
-      box-shadow var(--speed-quick) ease,
-      background-color var(--speed-quick) ease,
-      opacity var(--speed-quick) ease;
+      box-shadow var(--transition-duration-basic) var(--transition-ease-basic),
+      background-color var(--transition-duration-basic) var(--transition-ease-basic),
+      color var(--transition-duration-basic) var(--transition-ease-basic);
 
     &::placeholder {
-      color: var(--text-faint);
+      color: var(--text-tertiary);
     }
 
     @media (hover: hover) {
@@ -115,19 +115,18 @@
     }
 
     &:focus-visible {
-      --input-ring: var(--alpha-20);
+      --input-ring: var(--input-soft-border-focus);
     }
   }
 
-  .ui-textarea[data-variant="description"] {
+  .ui-textarea[data-variant="flat"] {
     --input-ring: transparent;
 
     min-height: 76px;
     padding: 0;
     background-color: transparent;
-    color: var(--text-secondary);
     font-size: var(--font-size-regular);
-    line-height: 24px;
+    line-height: 20px;
 
     @media (hover: hover) {
       &:hover:not(:disabled, :focus-visible) {

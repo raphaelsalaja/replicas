@@ -3,4 +3,14 @@
     -webkit-touch-callout: none;
     user-select: none;
   }
+
+  .ui-menu-positioner[style*="position: fixed"] > .ui-menu-popup {
+    transition: none;
+
+    &[data-ending-style] {
+      transition-property: opacity, scale;
+      transition-duration: var(--duration-popup);
+      transition-timing-function: var(--ease-in-out);
+    }
+  }
 }

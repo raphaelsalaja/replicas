@@ -1,24 +1,21 @@
 "use client";
 
 import { Button, Toast } from "@replicas/ui";
-import { useRef } from "react";
 
-function CreateIssue() {
+function SaveChanges() {
   const toastManager = Toast.useToastManager();
-  const issue = useRef(12);
 
-  const create = () => {
+  const save = () => {
     toastManager.add({
-      title: `Issue PGD-${issue.current} created`,
-      description: "Fix sync on reconnect",
-      actionProps: { children: "View issue" },
+      title: "Changes saved",
+      description: "Your profile has been updated.",
+      actionProps: { children: "Undo" },
     });
-    issue.current += 1;
   };
 
   return (
-    <Button variant="primary" onClick={create}>
-      Create issue
+    <Button variant="primary" onClick={save}>
+      Save changes
     </Button>
   );
 }
@@ -26,7 +23,7 @@ function CreateIssue() {
 export default function ToastDemo() {
   return (
     <Toast.Provider>
-      <CreateIssue />
+      <SaveChanges />
     </Toast.Provider>
   );
 }

@@ -35,7 +35,7 @@
     border: 1px solid var(--cursor-stroke-secondary);
     border-radius: var(--radius-control);
     background-color: var(--cursor-bg-input);
-    transition: border-color var(--speed-highlight-fade-out) ease;
+    transition: border-color var(--cursor-duration-normal) var(--ease);
 
     &:has(.ui-number-field-input:focus) {
       border-color: var(--cursor-stroke-primary);
@@ -85,8 +85,8 @@
     cursor: default;
     user-select: none;
     transition:
-      background-color var(--speed-quick) ease,
-      color var(--speed-quick) ease;
+      background-color var(--cursor-duration-fast) var(--ease),
+      color var(--cursor-duration-fast) var(--ease);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {

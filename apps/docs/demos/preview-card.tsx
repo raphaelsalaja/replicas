@@ -5,16 +5,16 @@ import { PreviewCard } from "@replicas/ui";
 export default function PreviewCardDemo() {
   return (
     <div style={{ fontSize: "var(--font-size-small)", color: "var(--text-secondary)" }}>
-      Blocked by{" "}
+      Reviewed by{" "}
       <PreviewCard.Root>
-        <PreviewCard.Trigger href="#">ENG-1423</PreviewCard.Trigger>
+        <PreviewCard.Trigger href="#">Jordan Lee</PreviewCard.Trigger>
         <PreviewCard.Popup>
-          <span style={{ fontSize: "var(--font-size-mini)", color: "var(--surface-text-muted)" }}>ENG-1423</span>
+          <span style={{ fontSize: "var(--font-size-mini)", color: "var(--surface-text-muted)" }}>@jordan</span>
           <span style={{ fontWeight: "var(--font-weight-medium)", color: "var(--surface-text-strong)" }}>
-            Fix sync conflicts on reconnect
+            Jordan Lee
           </span>
           <span style={{ fontSize: "var(--font-size-mini)", color: "var(--surface-text-muted)" }}>
-            In Progress · High · Jordan Lee
+            Product Designer · London
           </span>
         </PreviewCard.Popup>
       </PreviewCard.Root>

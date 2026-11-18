@@ -21,7 +21,7 @@
     padding: 2px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--speed-quick) ease;
+    transition: opacity var(--transition-duration-basic) var(--ease-basic);
 
     &[data-orientation="vertical"] {
       width: 10px;
@@ -45,7 +45,7 @@
   .ui-scroll-area-thumb {
     border-radius: var(--radius-rounded);
     background-color: var(--alpha-16);
-    transition: background-color var(--speed-quick) ease;
+    transition: background-color var(--transition-duration-basic) var(--ease-basic);
 
     &[data-orientation="vertical"] {
       width: 100%;

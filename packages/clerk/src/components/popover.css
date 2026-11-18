@@ -1,9 +1,11 @@
-@keyframes clerk-popover-in {
+@keyframes clerk-popover-dropdown {
   from {
     opacity: 0;
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -29,7 +31,7 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    animation: clerk-popover-in var(--clerk-duration-fast);
+    animation: clerk-popover-dropdown var(--duration-fast) var(--ease-common);
 
     &[data-side="bottom"] {
       translate: 0 4px;

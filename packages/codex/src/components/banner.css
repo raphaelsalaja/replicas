@@ -11,11 +11,12 @@
     padding: 16px;
     border: 1px solid var(--banner-border);
     border-radius: var(--radius-xl);
+    corner-shape: var(--corner-shape);
     background-color: var(--banner-bg);
     color: var(--banner-text);
     font-family: inherit;
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: 18px;
   }
 
   .ui-banner[data-variant="primary"] {

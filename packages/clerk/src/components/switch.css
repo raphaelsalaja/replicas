@@ -15,7 +15,7 @@
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06) inset;
     cursor: pointer;
     outline: none;
-    transition: background-color 0.2s;
+    transition: background-color var(--duration-slow);
 
     &:focus-visible {
       box-shadow:
@@ -42,7 +42,7 @@
     background-color: var(--clerk-background);
     box-shadow: var(--clerk-shadow-switch);
     transform: translateX(0);
-    transition: transform 0.2s;
+    transition: transform var(--duration-slow);
 
     &[data-checked] {
       transform: translateX(8px);

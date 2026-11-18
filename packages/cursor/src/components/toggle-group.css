@@ -20,8 +20,8 @@
     & > .ui-toggle {
       border-radius: 4px;
       transition:
-        background-color var(--speed-regular) var(--ease-in-out-quad),
-        color var(--speed-regular) var(--ease-in-out-quad);
+        background-color var(--cursor-duration-slow) var(--ease-heavy),
+        color var(--cursor-duration-normal) var(--ease);
     }
 
     & > .ui-toggle[data-pressed] {

@@ -16,7 +16,7 @@
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
-    transition: color var(--speed-quick) ease;
+    transition: color var(--cursor-duration-fast) var(--ease);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
@@ -43,8 +43,8 @@
     color: var(--cursor-icon-tertiary);
     transform: rotate(-90deg);
     transition:
-      transform var(--speed-regular) var(--ease-out-quad),
-      color var(--speed-quick) ease;
+      transform var(--cursor-duration-slow) var(--ease-sharp),
+      color var(--cursor-duration-fast) var(--ease);
 
     [data-panel-open] > &,
     .ui-collapsible-trigger:hover > & {
@@ -60,7 +60,7 @@
     box-sizing: border-box;
     height: var(--collapsible-panel-height);
     overflow: hidden;
-    transition: height var(--speed-regular) var(--ease-out-quad);
+    transition: height var(--cursor-duration-slow) var(--ease-sharp);
 
     &[data-starting-style],
     &[data-ending-style] {

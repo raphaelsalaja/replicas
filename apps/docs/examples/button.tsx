@@ -14,15 +14,15 @@ export function WithIcon() {
   return (
     <Button variant="primary">
       {plus}
-      New issue
+      New file
     </Button>
   );
 }
 
 export function IconOnly() {
   return (
-    <Tooltip content="New issue">
-      <Button iconOnly aria-label="New issue">
+    <Tooltip content="New file">
+      <Button iconOnly aria-label="New file">
         {plus}
       </Button>
     </Tooltip>

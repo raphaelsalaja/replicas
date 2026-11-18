@@ -29,11 +29,6 @@
     user-select: none;
     cursor: pointer;
     outline: none;
-    transition:
-      background-color 0.15s var(--ease-out-quad),
-      box-shadow 0.15s var(--ease-out-quad),
-      color 0.15s var(--ease-out-quad),
-      opacity 0.15s var(--ease-out-quad);
 
     &::after {
       content: "";
@@ -142,12 +137,12 @@
     border: 1.5px solid color-mix(in srgb, currentColor 25%, transparent);
     border-top-color: currentColor;
     border-radius: var(--radius-rounded);
-    animation: mintlify-spinner-spin 1.2s linear infinite;
+    animation: mintlify-spinner-spin var(--duration-spinner) linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ui-button-spinner {
-      animation-duration: 3s;
+      animation-duration: var(--duration-spinner-reduced);
     }
   }
 }

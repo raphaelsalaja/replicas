@@ -11,7 +11,7 @@
     box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
     font-size: var(--font-size-small);
     line-height: 20px;
-    transition: box-shadow 0.15s var(--ds-ease-in-out);
+    transition: box-shadow var(--default-transition-duration) var(--ease-in-out);
 
     @media (hover: hover) {
       &:hover:not(:focus-within) {

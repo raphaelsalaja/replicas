@@ -33,7 +33,7 @@
     opacity: 0;
     pointer-events: none;
     user-select: none;
-    transition: opacity var(--speed-quick) var(--ease-default);
+    transition: opacity var(--default-transition-duration) var(--ease-in-out);
 
     &::before {
       content: "";

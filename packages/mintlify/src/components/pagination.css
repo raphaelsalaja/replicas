@@ -27,9 +27,6 @@
     line-height: 16px;
     letter-spacing: -0.2px;
     cursor: pointer;
-    transition:
-      background-color 0.15s,
-      color 0.15s;
 
     &::after {
       content: "";

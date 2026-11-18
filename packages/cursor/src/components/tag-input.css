@@ -11,8 +11,8 @@
     background-color: var(--cursor-bg-input);
     cursor: text;
     transition:
-      background-color var(--speed-highlight-fade-out) ease,
-      border-color var(--speed-highlight-fade-out) ease;
+      background-color var(--cursor-duration-normal) var(--ease),
+      border-color var(--cursor-duration-normal) var(--ease);
 
     &:focus-within {
       border-color: var(--cursor-stroke-primary);
@@ -98,7 +98,7 @@
     background-color: transparent;
     color: color-mix(in srgb, currentColor 52%, transparent);
     cursor: pointer;
-    transition: color var(--speed-quick) ease;
+    transition: color var(--cursor-duration-fast) var(--ease);
 
     & svg {
       width: 14px;

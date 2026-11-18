@@ -1,0 +1,10 @@
+{
+  "name": "Cursor",
+  "source": "https://cursor.com/brand",
+  "naming": "Write the name as Cursor. Don't call it Cursor AI or Cursor Code.",
+  "colors": [
+    { "name": "Cursor Dark", "hex": "#26251E" },
+    { "name": "Cursor Light", "hex": "#EDECEC" },
+    { "name": "Cursor Orange", "hex": "#F54E00" }
+  ]
+}

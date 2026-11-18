@@ -21,8 +21,8 @@
     outline: none;
     -webkit-font-smoothing: antialiased;
     transition:
-      box-shadow 0.2s,
-      background-color 0.2s;
+      box-shadow var(--duration-quick),
+      background-color var(--duration-quick);
 
     &::placeholder {
       color: var(--fg-4);
@@ -43,7 +43,7 @@
     &[aria-invalid="true"] {
       --input-ring: var(--danger);
 
-      animation: aave-input-shake var(--duration-snappy) ease-in-out;
+      animation: aave-input-shake var(--duration-snappy) var(--ease-shake) both;
     }
 
     &:disabled {
@@ -53,13 +53,12 @@
     }
   }
 
-  .ui-textarea[data-variant="description"] {
+  .ui-textarea[data-variant="flat"] {
     min-height: 0;
     padding: 0;
     border-radius: 0;
     background-color: transparent;
     box-shadow: none;
-    color: var(--fg-3);
     resize: none;
 
     @media (hover: hover) {

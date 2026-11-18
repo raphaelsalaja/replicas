@@ -26,8 +26,8 @@
     border-radius: var(--radius-rounded);
     background-color: transparent;
     box-shadow: 0 0 0 1.5px var(--color-border-strong) inset;
-    transition-property: color, background-color, box-shadow;
-    transition-duration: var(--speed-quick);
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--default-transition-duration);
     transition-timing-function: var(--ease-out);
 
     &:not([data-disabled]) {

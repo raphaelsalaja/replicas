@@ -9,7 +9,7 @@
     width: 240px;
     max-width: 100%;
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: 18px;
   }
 
   &[data-theme="dark"] .ui-meter {
@@ -38,6 +38,6 @@
   .ui-meter-indicator {
     border-radius: inherit;
     background-color: var(--accent);
-    transition: width var(--speed-regular) var(--ease-move);
+    transition: width var(--transition-duration-relaxed) var(--ease-out);
   }
 }

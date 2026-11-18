@@ -11,7 +11,7 @@ export default function InputGroupDemo() {
           <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       </InputGroup.Addon>
-      <InputGroup.Input placeholder="Search issues" aria-label="Search issues" />
+      <InputGroup.Input placeholder="Search files" aria-label="Search files" />
       <InputGroup.Addon>⌘F</InputGroup.Addon>
     </InputGroup.Root>
   );

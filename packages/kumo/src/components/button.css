@@ -1,0 +1,241 @@
+@keyframes kumo-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+[data-style="kumo"] {
+  .ui-button {
+    --button-ring-width: 1px;
+    --button-ring: var(--color-kumo-line);
+    --button-shadow: var(--shadow-xs);
+    --button-icon-pad: 10px;
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: max-content;
+    height: 36px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 var(--button-ring-width) var(--button-ring),
+      var(--button-shadow);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: normal;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+
+    & svg {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+    }
+
+    &:focus {
+      --button-ring: color-mix(in oklab, var(--color-kumo-focus) 50%, transparent);
+    }
+
+    &:focus-visible {
+      --button-ring-width: 2px;
+      --button-ring: var(--color-kumo-brand);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+
+    &[data-disabled]:not([data-loading]) {
+      opacity: 0.5;
+    }
+
+    &:not([data-icon-only]):has(> svg:first-child, > .ui-button-spinner:first-child) {
+      padding-left: var(--button-icon-pad);
+    }
+  }
+
+  .ui-button[data-size="xs"] {
+    --button-icon-pad: 4px;
+    gap: 4px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .ui-button:is([data-size="sm"], [data-size="small"]) {
+    --button-icon-pad: 6px;
+    gap: 4px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .ui-button:is([data-size="lg"], [data-size="large"]) {
+    --button-icon-pad: 14px;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-button[data-icon-only] {
+    width: auto;
+    aspect-ratio: 1;
+    padding: 0;
+  }
+
+  .ui-button:is([data-variant="secondary"], :not([data-variant])) {
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--color-kumo-tint);
+      }
+    }
+
+    &[data-disabled] {
+      background-color: color-mix(in oklab, var(--color-kumo-base) 50%, transparent);
+      color: color-mix(in oklab, var(--text-color-kumo-default) 70%, transparent);
+    }
+  }
+
+  .ui-button[data-variant="ghost"] {
+    --button-ring-width: 0px;
+    --button-shadow: 0 0 #0000;
+    background-color: transparent;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--color-kumo-tint);
+      }
+    }
+
+    &:focus-visible {
+      --button-ring-width: 2px;
+    }
+
+    &[data-disabled] {
+      color: var(--text-color-kumo-subtle);
+    }
+  }
+
+  .ui-button[data-variant="outline"] {
+    background-color: transparent;
+    transition-property: color, background-color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-default);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --button-ring: color-mix(in oklab, var(--color-kumo-focus) 25%, transparent);
+        color: var(--text-color-kumo-strong);
+      }
+    }
+
+    &[data-disabled] {
+      color: var(--text-color-kumo-subtle);
+    }
+  }
+
+  .ui-button[data-variant="secondary-destructive"] {
+    color: var(--color-kumo-danger);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --button-ring: color-mix(in oklab, var(--color-kumo-danger) 30%, transparent);
+      }
+    }
+  }
+
+  .ui-button:is([data-variant="primary"], [data-variant="destructive"]) {
+    --button-emphasis: var(--color-kumo-brand);
+    --button-emphasis-bg: color-mix(in oklch, var(--button-emphasis), white 30%);
+    --button-emphasis-ring: color-mix(in oklch, var(--button-emphasis), black 10%);
+    --button-emphasis-start: color-mix(in oklch, var(--button-emphasis), white 15%);
+    --button-ring: var(--button-emphasis-ring);
+    --button-shadow: var(--shadow-xs), inset 0 1px 0 0 var(--button-emphasis-bg);
+    background-color: var(--button-emphasis-bg);
+    background-image: linear-gradient(to bottom, var(--button-emphasis-start), var(--button-emphasis));
+    color: #fff;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-image: linear-gradient(to bottom, var(--button-emphasis-bg), var(--button-emphasis));
+      }
+    }
+
+    &:focus,
+    &:focus-visible {
+      --button-ring: var(--button-emphasis-ring);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-button[data-variant="destructive"] {
+    --button-emphasis: var(--color-kumo-danger);
+  }
+
+  .ui-button-spinner {
+    --button-spinner-size: 14px;
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--button-spinner-size);
+    height: var(--button-spinner-size);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
+
+    &::before {
+      opacity: 0.1;
+    }
+
+    &::after {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'%3E%3Canimate attributeName='stroke-dasharray' values='0 150;42 150;42 150' keyTimes='0;0.5;1' dur='1.5s' repeatCount='indefinite'/%3E%3Canimate attributeName='stroke-dashoffset' values='0;-16;-59' keyTimes='0;0.5;1' dur='1.5s' repeatCount='indefinite'/%3E%3C/circle%3E%3C/svg%3E");
+      animation: kumo-button-spin 2s linear infinite;
+    }
+
+    .ui-button:is([data-size="lg"], [data-size="large"]) & {
+      --button-spinner-size: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button {
+      transition: none;
+    }
+
+    .ui-button-spinner::after {
+      animation-duration: 4s;
+    }
+  }
+}

@@ -1,0 +1,104 @@
+[data-style="kumo"] {
+  .ui-switch {
+    --switch-height: 18px;
+    --switch-track: var(--color-neutral-200);
+    --switch-ring-width: 1px;
+    --switch-ring: var(--color-neutral-300);
+    --switch-knob: var(--color-kumo-base);
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: 36px;
+    height: var(--switch-height);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--switch-track);
+    box-shadow: 0 0 0 var(--switch-ring-width) var(--switch-ring);
+    cursor: pointer;
+    outline: none;
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-out);
+
+    @supports (corner-shape: squircle) {
+      border-radius: 10px;
+      corner-shape: squircle;
+    }
+
+    &:focus-visible {
+      --switch-ring-width: 2px;
+      --switch-ring: var(--color-kumo-brand);
+    }
+
+    &[data-checked] {
+      --switch-track: var(--color-blue-500);
+      --switch-ring: var(--color-blue-600);
+    }
+
+    &[data-checked]:focus-visible {
+      --switch-ring: var(--color-kumo-brand);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &:is([data-size="sm"], [data-size="small"]) {
+      --switch-height: 16px;
+      width: 32px;
+    }
+
+    &:is([data-size="lg"], [data-size="large"]) {
+      --switch-height: 20px;
+      width: 40px;
+    }
+  }
+
+  &[data-theme="dark"] .ui-switch {
+    --switch-track: var(--color-neutral-700);
+    --switch-ring: var(--color-neutral-600);
+
+    &[data-checked] {
+      --switch-track: var(--color-blue-600);
+      --switch-ring: var(--color-blue-500);
+      --switch-knob: var(--color-blue-300);
+    }
+
+    &:focus-visible {
+      --switch-ring: var(--color-kumo-brand);
+    }
+  }
+
+  .ui-switch-thumb {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--switch-height);
+    border-radius: 5px;
+    background-color: var(--switch-knob);
+    box-shadow: var(--shadow-thumb);
+    transition: all var(--duration-popup) var(--ease-out);
+
+    @supports (corner-shape: squircle) {
+      border-radius: 10px;
+      corner-shape: squircle;
+    }
+
+    &[data-checked] {
+      left: calc(100% - var(--switch-height));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-switch,
+    .ui-switch-thumb {
+      transition: none;
+    }
+  }
+}

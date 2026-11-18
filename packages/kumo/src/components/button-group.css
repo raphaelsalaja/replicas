@@ -1,0 +1,54 @@
+[data-style="kumo"] {
+  .ui-button-group {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: stretch;
+    width: max-content;
+
+    & > * {
+      position: relative;
+    }
+
+    & > :is(.ui-button, a) {
+      --button-shadow: 0 0 #0000;
+    }
+
+    & > :focus-visible,
+    & > :has(:focus-visible) {
+      z-index: 10;
+    }
+
+    &[data-orientation="horizontal"] > * {
+      &:not(:first-child) {
+        margin-left: -1px;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+
+      &:not(:last-child) {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+    }
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+
+      & > * {
+        width: auto;
+
+        &:not(:first-child) {
+          margin-top: -1px;
+          border-top-left-radius: 0;
+          border-top-right-radius: 0;
+        }
+
+        &:not(:last-child) {
+          border-bottom-left-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+    }
+  }
+}

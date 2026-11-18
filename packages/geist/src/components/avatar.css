@@ -14,7 +14,7 @@
     line-height: 1;
     user-select: none;
 
-    transition: background-color 0.2s var(--ds-ease-in-out);
+    transition: background-color var(--duration-normal) var(--ease-in-out);
 
     &::after {
       content: "";

@@ -12,7 +12,7 @@
     text-underline-offset: 2px;
     cursor: pointer;
     outline: none;
-    transition: text-decoration-color 0.15s;
+    transition: text-decoration-color var(--default-transition-duration) var(--default-transition-timing-function);
 
     @media (hover: hover) {
       &:hover {

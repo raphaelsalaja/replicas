@@ -1,0 +1,9 @@
+{
+  "name": "Kumo",
+  "source": "https://kumo-ui.com/",
+  "colors": [
+    { "name": "Kumo Black", "hex": "#000000" },
+    { "name": "Kumo White", "hex": "#FFFFFF" },
+    { "name": "Kumo Blue", "hex": "#056DFF" }
+  ]
+}

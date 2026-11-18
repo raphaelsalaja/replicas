@@ -42,10 +42,10 @@
       )
       scale(var(--scale));
     transition:
-      transform 0.4s ease,
-      opacity 0.4s ease,
-      height 0.4s ease,
-      box-shadow 0.2s ease;
+      transform var(--duration-toast) var(--ease-toast),
+      opacity var(--duration-toast) var(--ease-toast),
+      height var(--duration-toast) var(--ease-toast),
+      box-shadow var(--duration-popup) var(--ease-toast);
 
     &::after {
       content: "";
@@ -94,7 +94,7 @@
     gap: 6px;
     padding: 16px;
     overflow: hidden;
-    transition: opacity 0.4s ease;
+    transition: opacity var(--duration-toast) var(--ease-toast);
 
     &[data-behind] {
       opacity: 0;
@@ -151,7 +151,7 @@
     white-space: nowrap;
     cursor: default;
     transition-property: color, background-color, border-color, transform;
-    transition-duration: 0.15s, 0.15s, 0.15s, 0.2s;
+    transition-duration: var(--default-transition-duration), var(--default-transition-duration), var(--default-transition-duration), var(--duration-popup);
     transition-timing-function: var(--ease-out);
 
     @media (hover: hover) {
@@ -180,7 +180,7 @@
     background-color: transparent;
     color: var(--color-secondary-foreground);
     transition-property: color, background-color;
-    transition-duration: var(--speed-quick);
+    transition-duration: var(--default-transition-duration);
     transition-timing-function: var(--ease-out);
 
     & svg {

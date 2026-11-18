@@ -18,7 +18,7 @@
     color: var(--text-secondary);
     vertical-align: middle;
     mask-image: conic-gradient(transparent 15%, #000);
-    animation: codex-spinner-spin 0.8s linear infinite;
+    animation: codex-spinner-spin var(--indicator-rotate-duration) linear infinite;
   }
 
   .ui-spinner[data-size="small"] {

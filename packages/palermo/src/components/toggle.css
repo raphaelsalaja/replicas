@@ -16,9 +16,6 @@
     user-select: none;
     cursor: pointer;
     outline: none;
-    transition:
-      background-color 0.15s,
-      color 0.15s;
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);

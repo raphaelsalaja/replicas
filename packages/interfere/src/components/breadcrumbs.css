@@ -49,10 +49,10 @@
     color: var(--color-secondary-foreground);
     text-decoration: none;
     cursor: default;
-    transition: color var(--speed-quick) var(--ease-default), background-color var(--speed-quick) var(--ease-default);
+    transition: color var(--default-transition-duration) var(--ease-in-out), background-color var(--default-transition-duration) var(--ease-in-out);
 
     & svg {
-      transition: color var(--speed-quick) var(--ease-default);
+      transition: color var(--default-transition-duration) var(--ease-in-out);
     }
 
     @media (hover: hover) {

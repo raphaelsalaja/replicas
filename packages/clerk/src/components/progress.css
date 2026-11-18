@@ -44,11 +44,11 @@
   .ui-progress-indicator {
     border-radius: inherit;
     background-color: var(--clerk-primary);
-    transition: width var(--clerk-duration-slow) ease-out;
+    transition: width var(--duration-slow) ease-out;
 
     &[data-indeterminate] {
       width: 40%;
-      animation: clerk-progress-indeterminate 1.2s var(--clerk-ease-bezier) infinite;
+      animation: clerk-progress-indeterminate 1.2s var(--ease-bezier) infinite;
     }
   }
 

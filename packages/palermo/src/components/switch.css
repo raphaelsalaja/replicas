@@ -14,7 +14,7 @@
     background-color: var(--switch-bg);
     cursor: pointer;
     outline: none;
-    transition: background-color 0.15s ease-out;
+    transition: background-color var(--default-transition-duration) var(--default-transition-timing-function);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-checked]) {
@@ -43,8 +43,8 @@
     border-radius: var(--radius-rounded);
     background-color: var(--switch-thumb);
     transition:
-      width 0.25s var(--ease-in-out-quad),
-      translate 0.25s var(--ease-in-out-quad);
+      width var(--duration-smooth) var(--ease-in-out),
+      translate var(--duration-smooth) var(--ease-in-out);
 
     &[data-checked] {
       translate: calc(20px - 100%) 0;

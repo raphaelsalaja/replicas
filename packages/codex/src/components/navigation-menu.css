@@ -16,43 +16,41 @@
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    height: var(--control-lg);
+    gap: 4px;
+    height: var(--control-sm);
     margin: 0;
-    padding: 0 12px;
-    border: 0;
-    border-radius: var(--radius-rounded);
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background-color: transparent;
-    color: var(--ghost-text);
+    color: var(--text-primary);
     font-family: inherit;
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
-    line-height: 20px;
-    letter-spacing: -0.08px;
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
-    transition: background-color var(--speed-quick) ease;
+    transition: background-color var(--transition-duration-basic) var(--ease-basic);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
         background-color: var(--ghost-bg-hover);
-        color: var(--ghost-text-hover);
       }
     }
 
     &[data-popup-open] {
       background-color: var(--ghost-bg-hover);
-      color: var(--ghost-text-hover);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
+      outline: none;
+      box-shadow: 0 0 0 2px var(--focus-ring);
     }
 
     &[data-disabled] {
-      color: var(--text-disabled);
+      opacity: 0.4;
     }
   }
 
@@ -63,8 +61,8 @@
     max-width: var(--available-width);
     outline: none;
     transition:
-      top var(--speed-slow) var(--ease-enter),
-      left var(--speed-slow) var(--ease-enter);
+      top var(--transition-duration-basic) var(--transition-ease-basic),
+      left var(--transition-duration-basic) var(--transition-ease-basic);
 
     &::before {
       content: "";
@@ -105,31 +103,32 @@
     position: relative;
     width: var(--popup-width);
     height: var(--popup-height);
-    border-radius: var(--radius-menu);
+    border-radius: var(--radius-3xl);
+    corner-shape: var(--corner-shape);
     background-color: var(--surface-bg);
     box-shadow: var(--shadow-menu);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: 18px;
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--speed-slow) var(--ease-enter),
-      scale var(--speed-slow) var(--ease-enter),
-      width var(--speed-slow) var(--ease-enter),
-      height var(--speed-slow) var(--ease-enter);
+      opacity var(--duration-menu-enter) var(--cubic-enter),
+      transform var(--duration-menu-enter) var(--cubic-enter),
+      width var(--duration-menu-enter) var(--cubic-enter),
+      height var(--duration-menu-enter) var(--cubic-enter);
 
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
-      scale: 0.95;
+      transform: scale(0.95);
     }
 
     &[data-ending-style] {
-      transition-duration: 0.2s;
-      transition-timing-function: var(--ease-exit);
+      transition-duration: var(--duration-menu-exit);
+      transition-timing-function: var(--cubic-exit);
     }
   }
 
@@ -147,7 +146,7 @@
     width: max-content;
     min-width: 240px;
     max-width: 340px;
-    padding: 6px 0;
+    padding: 6px;
   }
 
   .ui-navigation-menu-link {
@@ -155,10 +154,10 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 36px;
-    margin: 0 6px;
-    padding: 8px 10px;
-    border-radius: var(--radius-control);
+    min-height: 44px;
+    padding: 4px 8px;
+    border-radius: calc(var(--radius-3xl) - 6px);
+    corner-shape: var(--corner-shape);
     color: var(--surface-text);
     text-decoration: none;
     cursor: pointer;
@@ -183,14 +182,14 @@
   }
 
   .ui-navigation-menu-title {
-    font-weight: var(--font-weight-medium);
-    line-height: 20px;
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
   }
 
   .ui-navigation-menu-description {
-    margin-top: 2px;
-    font-size: var(--font-size-small);
-    line-height: 20px;
-    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    line-height: 18px;
+    color: var(--text-tertiary);
   }
 }

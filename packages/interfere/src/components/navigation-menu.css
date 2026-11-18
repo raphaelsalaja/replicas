@@ -36,7 +36,7 @@
     user-select: none;
     cursor: default;
     transition-property: color, background-color;
-    transition-duration: var(--speed-quick);
+    transition-duration: var(--default-transition-duration);
     transition-timing-function: var(--ease-out);
 
     @media (hover: hover) {
@@ -70,7 +70,7 @@
     max-width: var(--available-width);
     outline: none;
     transition-property: top, left, right, bottom;
-    transition-duration: var(--speed-regular);
+    transition-duration: var(--duration-popup);
     transition-timing-function: var(--ease-out);
 
     &[data-instant] {
@@ -125,8 +125,8 @@
     outline: none;
     transform-origin: var(--transform-origin);
     transition-property: opacity, scale, width, height;
-    transition-duration: var(--speed-regular);
-    transition-timing-function: var(--ease-default);
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-in-out);
 
     &[data-starting-style],
     &[data-ending-style] {

@@ -1,0 +1,9 @@
+{
+  "name": "Clerk",
+  "source": "https://clerk.com/brand-assets",
+  "colors": [
+    { "name": "Clerk Purple", "hex": "#6C47FF" },
+    { "name": "Clerk Light Purple", "hex": "#BAB1FF" },
+    { "name": "Clerk Black", "hex": "#131316" }
+  ]
+}

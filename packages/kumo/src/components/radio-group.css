@@ -1,0 +1,75 @@
+[data-style="kumo"] {
+  .ui-radio-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ui-radio-group-item {
+    --radio-ring-width: 1px;
+    --radio-ring: var(--color-kumo-line);
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background-color: var(--color-kumo-base);
+    box-shadow: 0 0 0 var(--radio-ring-width) var(--radio-ring);
+    cursor: pointer;
+    outline: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -8px -12px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --radio-ring: var(--color-kumo-hairline);
+      }
+    }
+
+    &:focus {
+      --radio-ring-width: 2px;
+      --radio-ring: var(--color-kumo-focus);
+    }
+
+    &:focus-visible {
+      --radio-ring-width: 2px;
+      --radio-ring: var(--color-kumo-brand);
+    }
+
+    &[data-checked] {
+      background-color: var(--color-kumo-contrast);
+    }
+
+    &[aria-invalid="true"] {
+      --radio-ring: var(--color-kumo-danger);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .ui-radio-group-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--color-kumo-base);
+
+    &[data-unchecked] {
+      display: none;
+    }
+  }
+}

@@ -32,8 +32,8 @@
     user-select: none;
     cursor: default;
     transition:
-      background-color var(--speed-quick) ease,
-      color var(--speed-quick) ease;
+      background-color var(--cursor-duration-fast) var(--ease),
+      color var(--cursor-duration-fast) var(--ease);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
@@ -115,17 +115,35 @@
     letter-spacing: -0.08px;
     -webkit-font-smoothing: antialiased;
     outline: none;
+    --ui-floating-anchor-offset-x: 0px;
+    --ui-floating-anchor-offset-y: 0px;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--speed-quick) var(--ease-out-quad),
-      scale var(--speed-quick) var(--ease-out-quad),
-      width var(--speed-regular) var(--ease-out-quad),
-      height var(--speed-regular) var(--ease-out-quad);
+      opacity var(--cursor-duration-fast) var(--ease-sharp),
+      transform var(--cursor-duration-fast) var(--ease-sharp),
+      width var(--cursor-duration-slow) var(--ease-sharp),
+      height var(--cursor-duration-slow) var(--ease-sharp);
+
+    &[data-side="top"] {
+      --ui-floating-anchor-offset-y: 2px;
+    }
+
+    &[data-side="bottom"] {
+      --ui-floating-anchor-offset-y: -2px;
+    }
+
+    &[data-side="left"] {
+      --ui-floating-anchor-offset-x: 2px;
+    }
+
+    &[data-side="right"] {
+      --ui-floating-anchor-offset-x: -2px;
+    }
 
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
-      scale: 0.98;
+      transform: translate3d(var(--ui-floating-anchor-offset-x), var(--ui-floating-anchor-offset-y), 0) scale(0.98);
     }
   }
 

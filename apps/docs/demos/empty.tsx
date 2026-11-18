@@ -11,10 +11,10 @@ export default function EmptyDemo() {
           <path d="M4 10h16" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </Empty.Icon>
-      <Empty.Title>No issues</Empty.Title>
-      <Empty.Description>Issues assigned to you will show up here.</Empty.Description>
+      <Empty.Title>No files</Empty.Title>
+      <Empty.Description>Files you upload will show up here.</Empty.Description>
       <Empty.Actions>
-        <Button variant="primary">Create issue</Button>
+        <Button variant="primary">Upload file</Button>
       </Empty.Actions>
     </Empty.Root>
   );

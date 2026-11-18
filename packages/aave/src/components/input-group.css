@@ -15,8 +15,8 @@
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
     transition:
-      box-shadow 0.2s,
-      background-color 0.2s;
+      box-shadow var(--duration-quick),
+      background-color var(--duration-quick);
 
     @media (hover: hover) {
       &:hover:not(:focus-within) {

@@ -1,0 +1,43 @@
+{
+  "button": {
+    "variant": ["default", "outline", "secondary", "ghost", "destructive", "link"],
+    "size": ["default", "xs", "sm", "lg"],
+    "features": ["iconOnly", "loading"]
+  },
+  "select": {
+    "size": ["sm", "default"]
+  },
+  "tabs": {
+    "variant": ["default", "line"]
+  },
+  "toggle": {
+    "variant": ["default", "outline"],
+    "size": ["default", "sm", "lg"],
+    "features": ["iconOnly"]
+  },
+  "toggle-group": {
+    "variant": ["default", "outline"],
+    "size": ["default", "sm", "lg"]
+  },
+  "switch": {
+    "size": ["sm", "default"]
+  },
+  "avatar": {
+    "size": ["default", "sm", "lg"]
+  },
+  "badge": {
+    "variant": ["default", "secondary", "destructive", "outline", "ghost", "link"]
+  },
+  "tag": {
+    "features": ["remove"]
+  },
+  "text": {
+    "variant": ["h1", "h2", "h3", "h4", "p", "blockquote", "lead", "large", "small", "muted"]
+  },
+  "banner": {
+    "variant": ["default", "destructive"]
+  },
+  "card": {
+    "variant": ["default", "sm"]
+  }
+}

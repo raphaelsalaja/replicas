@@ -173,15 +173,31 @@
   --radius-kbd: 3px;
   --radius-rounded: 9999px;
 
-  --speed-quick: 0.1s;
-  --speed-highlight-fade-out: 0.15s;
-  --speed-regular: 0.2s;
-  --speed-slow: 0.3s;
+  --cursor-duration-instant: 50ms;
+  --cursor-duration-fast: 0.1s;
+  --cursor-duration-normal: 0.15s;
+  --cursor-duration-slow: 0.2s;
+  --cursor-duration-slower: 0.3s;
+  --cursor-duration-drawer: 0.5s;
+  --cursor-duration-1s: 1s;
+  --cursor-duration-2s: 2s;
 
-  --ease-out-quad: cubic-bezier(0.165, 0.84, 0.44, 1);
-  --ease-out-cubic: cubic-bezier(0.165, 0.84, 0.44, 1);
-  --ease-out-quint: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-in-out-quad: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease: ease;
+  --ease-linear: linear;
+  --ease-sharp: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-heavy: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --mg-ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+  --speed-quick: var(--cursor-duration-fast);
+  --speed-highlight-fade-out: var(--cursor-duration-normal);
+  --speed-regular: var(--cursor-duration-slow);
+  --speed-slow: var(--cursor-duration-slower);
+
+  --ease-out-quad: var(--ease-sharp);
+  --ease-out-cubic: var(--mg-ease-out-cubic);
+  --ease-out-quint: var(--ease-drawer);
+  --ease-in-out-quad: var(--ease-heavy);
 }
 
 [data-style="cursor"][data-theme="dark"] {

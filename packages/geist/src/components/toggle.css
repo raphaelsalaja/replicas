@@ -18,9 +18,9 @@
     user-select: none;
     cursor: pointer;
     transition:
-      background-color 0.15s var(--ds-ease-in-out),
-      color 0.15s var(--ds-ease-in-out),
-      box-shadow 0.15s var(--ds-ease-in-out);
+      background-color var(--default-transition-duration) var(--ease-in-out),
+      color var(--default-transition-duration) var(--ease-in-out),
+      box-shadow var(--default-transition-duration) var(--ease-in-out);
 
     &:focus-visible {
       outline: none;

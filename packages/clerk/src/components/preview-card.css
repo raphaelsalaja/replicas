@@ -5,7 +5,7 @@
     font-weight: var(--font-weight-medium);
     text-decoration: none;
     outline: none;
-    transition: color var(--clerk-duration-controls);
+    transition: color var(--duration-controls);
 
     @media (hover: hover) {
       &:hover {
@@ -41,13 +41,6 @@
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform-origin: var(--transform-origin);
-    transition:
-      opacity var(--clerk-duration-fast),
-      transform var(--clerk-duration-fast);
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-    }
+    animation: clerk-popover-dropdown var(--duration-fast) var(--ease-common);
   }
 }

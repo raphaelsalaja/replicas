@@ -1,0 +1,103 @@
+[data-style="kumo"] {
+  .ui-banner {
+    --banner-accent: var(--color-kumo-info);
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: var(--color-kumo-info-tint);
+    color: var(--text-color-kumo-info);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ui-banner:is([data-variant="alert"], [data-variant="warning"]) {
+    --banner-accent: var(--color-kumo-warning);
+    background-color: var(--color-kumo-warning-tint);
+    color: var(--text-color-kumo-warning);
+  }
+
+  .ui-banner:is([data-variant="error"], [data-variant="danger"]) {
+    --banner-accent: var(--color-kumo-danger);
+    background-color: var(--color-kumo-danger-tint);
+    color: var(--text-color-kumo-danger);
+  }
+
+  .ui-banner[data-variant="success"] {
+    --banner-accent: var(--color-kumo-success);
+    background-color: var(--color-kumo-success-tint);
+    color: var(--text-color-kumo-success);
+  }
+
+  .ui-banner[data-variant="secondary"] {
+    --banner-accent: var(--color-kumo-interact);
+    background-color: color-mix(in oklab, var(--color-kumo-contrast) 5%, transparent);
+    color: color-mix(in oklab, var(--text-color-kumo-default) 70%, transparent);
+  }
+
+  .ui-banner[data-size="sm"] {
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .ui-banner-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 1.375em;
+    color: var(--banner-accent);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-banner-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-banner-title {
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.375;
+  }
+
+  .ui-banner-description {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.375;
+  }
+
+  .ui-banner-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    align-self: center;
+
+    & .ui-button:is([data-variant="secondary"], [data-variant="outline"]) {
+      --button-ring: color-mix(in oklab, var(--banner-accent) 50%, transparent);
+      --button-shadow: 0 0 #0000;
+      background-color: transparent;
+      color: inherit;
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: color-mix(in oklab, var(--banner-accent) 10%, transparent);
+        }
+      }
+    }
+  }
+}

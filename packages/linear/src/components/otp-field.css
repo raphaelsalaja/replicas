@@ -28,7 +28,7 @@
     font-weight: var(--font-weight-medium);
     font-variant-numeric: tabular-nums;
     text-align: center;
-    transition: box-shadow 0.15s;
+    transition: box-shadow var(--speed-highlight-fade-out);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {

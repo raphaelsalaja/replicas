@@ -61,10 +61,10 @@
     height: 16px;
     flex-shrink: 0;
     color: var(--ds-gray-1000);
-    transition: transform 0.2s var(--ds-ease-in-out);
+    transition: rotate var(--duration-normal) var(--ease-in-out);
 
     [data-panel-open] > & {
-      transform: rotate(90deg);
+      rotate: 90deg;
     }
   }
 
@@ -72,7 +72,7 @@
     box-sizing: border-box;
     height: var(--accordion-panel-height);
     overflow: hidden;
-    transition: height 0.2s var(--ds-ease-in-out);
+    transition: height var(--duration-normal) var(--ease-in-out);
 
     &[data-starting-style],
     &[data-ending-style] {

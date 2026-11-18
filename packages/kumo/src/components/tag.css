@@ -1,0 +1,86 @@
+[data-style="kumo"] {
+  .ui-tag {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 4px;
+    background-color: var(--color-kumo-overlay);
+    box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+
+    &[data-removable] {
+      gap: 10px;
+      padding-right: 3px;
+    }
+
+    &:is([data-size="sm"], [data-size="small"]) {
+      height: 20px;
+      padding: 0 6px;
+      font-size: 12px;
+
+      &[data-removable] {
+        gap: 6px;
+        padding-right: 1px;
+      }
+    }
+  }
+
+  .ui-tag-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background-color: var(--tag-color);
+  }
+
+  .ui-tag-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-tag-remove {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    & path {
+      stroke-width: 1;
+    }
+
+    &:hover {
+      background-color: var(--color-kumo-fill-hover);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+  }
+}

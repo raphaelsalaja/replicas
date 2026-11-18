@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageActions, SkillInstall } from "@/components/agent-actions";
 import { styles } from "@/lib/styles";
 
 export const metadata = { title: "Quick Start" };
@@ -8,37 +9,44 @@ export default function QuickStart() {
     <>
       <main className="content">
         <h1>Quick Start</h1>
-        <p className="subtitle">Base UI components rebuilt in the style of real apps.</p>
+        <p className="subtitle">Interface styles rebuilt from real apps, written for agents.</p>
+        <PageActions page="/overview/quick-start" task="Read Replicas and pick a style for this project." />
 
-        <h2 id="styles">Styles</h2>
+        <h2 id="how-it-works">How It Works</h2>
         <p>
-          Every style shares one set of Base UI components from <code>@replicas/ui</code>. Each app ships only its
-          tokens and a stylesheet, measured from the running app. Pick one with the switcher in the sidebar and every
-          demo restyles in place.
+          Each style is measured from the running app: tokens, type, radius, shadows and the CSS of every component.
+          There's nothing to install. Pick a style in the sidebar, then hand your agent the parts it needs.
         </p>
         <ul>
-          {Object.entries(styles).map(([id, { name }]) => (
+          {Object.entries(styles).map(([id, { name, url }]) => (
             <li key={id}>
-              <code>@replicas/{id}</code> {name}
+              {name}, from <a href={url}>{url.replace(/^https:\/\//, "")}</a>
             </li>
           ))}
         </ul>
 
-        <h2 id="usage">Usage</h2>
-        <p>Import a stylesheet once, set the style on the root element, then use the components.</p>
-        <pre className="code">{`import "@replicas/linear/styles.css";
-import { Button, Menu } from "@replicas/ui";
-
-<html data-style="linear" data-theme="light">`}</pre>
-
+        <h2 id="prompts">Prompts</h2>
         <p>
-          Start with <Link href="/components/button">Button</Link> or pick any component from the sidebar.
+          Every component page has a prompt with that component's tokens, CSS and structure in the chosen style. Copy
+          it, or open it straight in Cursor. Start with <Link href="/components/button">Button</Link>.
+        </p>
+
+        <h2 id="skills">Skills</h2>
+        <SkillInstall />
+
+        <h2 id="markdown">Markdown</h2>
+        <p>
+          Every page is also Markdown at the same path with <code>.md</code>, plus a <code>style</code> parameter, such
+          as <a href="/components/menu.md?style=linear">/components/menu.md?style=linear</a>. Point your agent at{" "}
+          <a href="/llms.txt">/llms.txt</a> for the full index.
         </p>
       </main>
       <aside className="toc" aria-label="On this page">
         <a href="#">(Top)</a>
-        <a href="#styles">Styles</a>
-        <a href="#usage">Usage</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#skills">Skills</a>
+        <a href="#markdown">Markdown</a>
       </aside>
     </>
   );

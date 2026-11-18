@@ -364,18 +364,45 @@
   --radius-kbd: var(--radius-sm);
   --radius-rounded: 9999px;
 
-  --speed-quick: 0.15s;
-  --speed-highlight-fade-out: 0.15s;
-  --speed-regular: 0.2s;
-  --speed-slow: 0.3s;
-
-  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-quad: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-switch: ease;
+  --ease-toast: ease;
+  --ease-toast-scale: ease-out;
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-otp: cubic-bezier(0.2, 0.4, 0, 1);
+  --ease-pulse: cubic-bezier(0.4, 0, 0.6, 1);
+  --default-transition-timing-function: var(--ease-in-out);
+
+  --duration-trigger: 75ms;
+  --duration-label: 100ms;
+  --default-transition-duration: 150ms;
+  --duration-popup: 200ms;
+  --duration-toast: 400ms;
+  --duration-drawer: 500ms;
+  --duration-spinner: 1.2s;
+  --duration-pulse: 2s;
+
+  --ease-spring-button: linear(0, 0.0575, 0.1803, 0.3208, 0.4551, 0.5729, 0.6711, 0.7501, 0.8122, 0.8601, 0.8966, 0.924, 0.9445, 0.9596, 0.9708, 0.9789, 0.9848, 0.9891, 0.9922, 0.9944, 0.996, 0.9972, 0.998, 0.9986, 1);
+  --duration-spring-button: 400ms;
+  --ease-spring-collapsible: linear(0, 0.0575, 0.1803, 0.3208, 0.4551, 0.5729, 0.6711, 0.7501, 0.8122, 0.8601, 0.8966, 0.924, 0.9445, 0.9596, 0.9708, 0.9789, 0.9848, 0.9891, 0.9922, 0.9944, 0.996, 0.9972, 0.998, 0.9986, 1);
+  --duration-spring-collapsible: 350ms;
+  --ease-spring-collapsible-fade: linear(0, 0.0575, 0.1803, 0.3208, 0.4551, 0.5729, 0.6711, 0.7501, 0.8122, 0.8601, 0.8966, 0.924, 0.9445, 0.9596, 0.9708, 0.9789, 0.9848, 0.9891, 0.9922, 0.9944, 0.996, 0.9972, 0.998, 0.9986, 1);
+  --duration-spring-collapsible-fade: 300ms;
+  --delay-spring-collapsible-fade: 50ms;
+  --ease-spring-field-error: linear(0, 0.0082, 0.0302, 0.0628, 0.1033, 0.1494, 0.1991, 0.251, 0.3038, 0.3564, 0.4081, 0.4582, 0.5063, 0.552, 0.5952, 0.6357, 0.6733, 0.7082, 0.7404, 0.7699, 0.7968, 0.8212, 0.8433, 0.8633, 0.8812, 0.8972, 0.9114, 0.9241, 0.9353, 0.9451, 0.9538, 0.9613, 0.9679, 0.9736, 0.9785, 0.9827, 0.9864, 0.9894, 0.992, 0.9942, 1);
+  --duration-spring-field-error: 460ms;
+
+  --speed-quick: var(--default-transition-duration);
+  --speed-highlight-fade-out: 0s;
+  --speed-regular: var(--duration-popup);
+  --speed-slow: var(--duration-toast);
+
+  --ease-in-out-quad: var(--ease-in-out);
 }
 
 [data-style="interfere"][data-theme="dark"] {

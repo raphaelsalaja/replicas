@@ -1,0 +1,88 @@
+[data-style="shadcn"] {
+  .ui-toggle {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 32px;
+    min-width: 32px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    background-color: transparent;
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--text-sm--line-height);
+    white-space: nowrap;
+    user-select: none;
+    outline: none;
+    cursor: default;
+    transition: all var(--duration-transition) var(--ease-in-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--muted);
+        color: var(--foreground);
+      }
+    }
+
+    &[data-pressed] {
+      background-color: var(--muted);
+    }
+
+    &:focus-visible {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px var(--ring-focus);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--destructive);
+      box-shadow: 0 0 0 3px var(--ring-destructive);
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+  }
+
+  .ui-toggle[data-variant="outline"],
+  .ui-toggle-group-group[data-variant="outline"] > .ui-toggle {
+    border-color: var(--input);
+  }
+
+  .ui-toggle:is([data-size="sm"], [data-size="small"]),
+  .ui-toggle-group-group:is([data-size="sm"], [data-size="small"]) > .ui-toggle {
+    height: 28px;
+    min-width: 28px;
+    border-radius: min(var(--radius-md), 12px);
+    font-size: 0.8rem;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-toggle:is([data-size="lg"], [data-size="large"]),
+  .ui-toggle-group-group:is([data-size="lg"], [data-size="large"]) > .ui-toggle {
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .ui-toggle[data-icon-only] {
+    padding: 0;
+    aspect-ratio: 1;
+  }
+}

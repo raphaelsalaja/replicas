@@ -31,12 +31,12 @@
     border-radius: var(--radius-control);
     color: var(--text-secondary);
     text-decoration: none;
-    transition: background-color 0.15s;
+    transition: background-color var(--speed-highlight-fade-out);
 
     @media (hover: hover) {
       &:hover {
         background-color: var(--bg-hover);
-        transition-duration: 0s;
+        transition-duration: var(--speed-highlight-fade-in);
       }
     }
 

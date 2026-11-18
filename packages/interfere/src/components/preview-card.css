@@ -46,8 +46,8 @@
     outline: none;
     transform-origin: var(--transform-origin);
     transition-property: opacity, transform, translate, scale;
-    transition-duration: var(--speed-regular);
-    transition-timing-function: var(--ease-default);
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-in-out);
 
     &[data-side="bottom"] {
       margin-top: -2px;

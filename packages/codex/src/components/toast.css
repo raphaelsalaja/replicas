@@ -26,12 +26,13 @@
     width: 100%;
     height: var(--height);
     border-radius: var(--radius-menu);
+    corner-shape: var(--corner-shape);
     background-color: var(--surface-bg);
     box-shadow: var(--shadow-menu);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: 18px;
     -webkit-font-smoothing: antialiased;
     cursor: default;
     user-select: none;
@@ -42,9 +43,10 @@
       )
       scale(var(--scale));
     transition:
-      transform var(--speed-slow) var(--ease-enter),
-      opacity var(--speed-slow) var(--ease-enter),
-      height var(--speed-quick) ease;
+      transform var(--transition-duration-relaxed) ease,
+      opacity var(--transition-duration-relaxed) ease,
+      height var(--transition-duration-relaxed) ease,
+      box-shadow var(--transition-duration-relaxed) ease;
 
     &::after {
       content: "";
@@ -69,9 +71,12 @@
       opacity: 0;
     }
 
+    &[data-swiping] {
+      transition: none;
+    }
+
     &[data-ending-style] {
       opacity: 0;
-      transition-timing-function: var(--ease-exit);
 
       &[data-swipe-direction="down"] {
         transform: translateY(calc(var(--toast-swipe-movement-y) + 100% + 16px));
@@ -95,7 +100,7 @@
     gap: 8px;
     padding: 12px 10px 12px 16px;
     overflow: hidden;
-    transition: opacity var(--speed-regular) var(--ease-enter);
+    transition: opacity var(--transition-duration-relaxed) ease;
 
     &[data-behind] {
       opacity: 0;
@@ -118,7 +123,7 @@
     margin: 0;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-semibold);
-    line-height: 20px;
+    line-height: 18px;
     color: var(--surface-text-strong);
   }
 
@@ -126,32 +131,31 @@
     margin: 0;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
-    line-height: 20px;
+    line-height: 18px;
     color: var(--text-secondary);
   }
 
   .ui-toast-action {
     flex-shrink: 0;
     height: var(--control-sm);
-    padding: 0 12px;
-    border: 1px solid var(--button-ring);
-    border-radius: var(--radius-rounded);
-    background-color: var(--button-secondary-bg);
+    padding: 0 8px;
+    border: 1px solid var(--border-secondary);
+    border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
+    background-color: var(--chip-bg);
     color: var(--text-primary);
     font-family: inherit;
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: -0.08px;
+    font-weight: var(--font-weight-normal);
     white-space: nowrap;
     cursor: pointer;
     transition:
-      background-color var(--speed-quick) ease,
-      border-color var(--speed-quick) ease;
+      background-color var(--transition-duration-basic) var(--ease-basic),
+      border-color var(--transition-duration-basic) var(--ease-basic);
 
     @media (hover: hover) {
       &:hover {
-        border-color: var(--button-ring-hover);
-        background-color: var(--button-secondary-bg-hover);
+        background-color: var(--chip-bg-hover);
       }
     }
 
@@ -170,13 +174,14 @@
     height: var(--control-sm);
     padding: 0;
     border: none;
-    border-radius: var(--radius-rounded);
+    border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background-color: transparent;
-    color: var(--text-secondary);
+    color: var(--text-tertiary);
     cursor: pointer;
     transition:
-      background-color var(--speed-quick) ease,
-      color var(--speed-quick) ease;
+      background-color var(--transition-duration-basic) var(--ease-basic),
+      color var(--transition-duration-basic) var(--ease-basic);
 
     & svg {
       width: 16px;

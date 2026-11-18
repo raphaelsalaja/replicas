@@ -1,0 +1,9 @@
+{
+  "name": "Linear",
+  "source": "https://linear.app/brand",
+  "naming": "Write Linear as one word with a capital L. It names both the company and the app, so don't write \"Linear app\". Capitalise dedicated releases as proper nouns, such as Linear Method.",
+  "colors": [
+    { "name": "Mercury White", "hex": "#F4F5F8" },
+    { "name": "Nordic Gray", "hex": "#222326" }
+  ]
+}

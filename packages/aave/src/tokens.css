@@ -97,10 +97,38 @@
   --focus-color: #007aff80;
   --card-radius: 0.625rem;
 
-  --duration-snappy: 0.22s;
+  --ease-swift: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --duration-swift: 0.8s;
   --ease-snappy: cubic-bezier(0.175, 0.885, 0.32, 1.1);
-  --duration-smooth: 0.3s;
+  --duration-snappy: 0.22s;
   --ease-smooth: cubic-bezier(0.19, 1, 0.22, 1);
+  --duration-smooth: 0.3s;
+  --ease-in-out-base: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --settle-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-hover-card: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-range: cubic-bezier(0.175, 0.885, 0.32, 1);
+  --ease-popup: ease;
+  --ease-toggle: ease-in-out;
+  --ease-pulse: ease-in-out;
+  --ease-toast: var(--ease-in-out-base);
+  --ease-toast-exit: ease-in;
+  --ease-fade-out: ease-out;
+  --ease-shake: ease-out;
+  --row-hover-duration: 30ms;
+  --duration-input: 70ms;
+  --duration-fade-out: 75ms;
+  --duration-quick: 0.1s;
+  --duration-button: 0.18s;
+  --duration-dialog: 0.2s;
+  --duration-hover-card: 0.25s;
+  --sidebar-duration: 0.3s;
+  --duration-toast: 0.4s;
+  --pulse-duration: 1.25s;
+  --duration-range: 1.4s;
+  --ease-spring-default: linear(0, 0.036, 0.128, 0.2546, 0.3978, 0.5432, 0.6804, 0.8022, 0.9044, 0.9854, 1.0454, 1.086, 1.1098, 1.1196, 1.1185, 1.1097, 1.0957, 1.079, 1.0615, 1.0445, 1.0291, 1.0158, 1.0051, 0.997, 0.9912, 0.9877, 0.9859, 0.9856, 0.9863, 0.9878, 0.9897, 0.9918, 0.9939, 0.9958, 0.9975, 0.9989, 1, 1.0008, 1.0013, 1.0016, 1.0017, 1.0017, 1.0015, 1.0013, 1.0011, 1);
+  --duration-spring-default: 0.57s;
+  --ease-spring-firm: linear(0, 0.0273, 0.0939, 0.1816, 0.2781, 0.3753, 0.4679, 0.553, 0.6291, 0.6956, 0.7528, 0.8012, 0.8416, 0.875, 0.9023, 0.9244, 0.942, 0.9561, 0.9671, 0.9757, 0.9823, 0.9873, 0.9912, 0.994, 0.9961, 0.9976, 0.9986, 1);
+  --duration-spring-firm: 0.35s;
 
   --bg-primary: var(--bg-1);
   --bg-secondary: var(--bg-2);
@@ -210,15 +238,15 @@
   --radius-kbd: 4px;
   --radius-rounded: 9999px;
 
-  --speed-quick: 0.1s;
-  --speed-highlight-fade-out: 0.2s;
-  --speed-regular: 0.22s;
-  --speed-slow: 0.3s;
+  --speed-quick: var(--duration-quick);
+  --speed-highlight-fade-out: var(--duration-quick);
+  --speed-regular: var(--duration-dialog);
+  --speed-slow: var(--duration-smooth);
 
-  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-out-quad: var(--ease-fade-out);
+  --ease-out-cubic: var(--ease-hover-card);
   --ease-out-quint: var(--ease-smooth);
-  --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  --ease-in-out-quad: var(--settle-ease);
 }
 
 @supports (color: color(display-p3 1 1 1)) {

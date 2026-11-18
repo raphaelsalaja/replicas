@@ -4,7 +4,7 @@
     inset: 0;
     background-color: var(--overlay);
     backdrop-filter: blur(4px);
-    transition: opacity 0.2s var(--ease-out-quad);
+    transition: opacity var(--duration-fade) var(--ease-fade);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -31,10 +31,10 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    animation: palermo-dialog-in 0.15s var(--ease-smooth);
+    animation: palermo-dialog-in var(--default-transition-duration) var(--ease-popup) forwards;
 
     &[data-ending-style] {
-      animation: palermo-dialog-out 0.2s var(--ease-smooth) forwards;
+      animation: palermo-dialog-out var(--duration-fade) var(--ease-fade) forwards;
     }
 
     &[data-size="lg"] {

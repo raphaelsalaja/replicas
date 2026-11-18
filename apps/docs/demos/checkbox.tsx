@@ -9,15 +9,15 @@ export default function CheckboxDemo() {
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <label style={label}>
         <Checkbox defaultChecked />
-        Show sub-issues
+        Show hidden files
       </label>
       <label style={label}>
         <Checkbox />
-        Show empty groups
+        Show file extensions
       </label>
       <label style={label}>
         <Checkbox disabled />
-        Show triage issues
+        Show system files
       </label>
     </div>
   );

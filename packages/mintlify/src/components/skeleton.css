@@ -2,7 +2,7 @@
   .ui-skeleton {
     display: block;
     background-color: var(--mint-gray-100);
-    animation: mintlify-skeleton-pulse 2s var(--ease-in-out-quad) infinite;
+    animation: mintlify-skeleton-pulse var(--duration-pulse) var(--ease-pulse) infinite;
   }
 
   &[data-theme="dark"] .ui-skeleton {
