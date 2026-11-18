@@ -7,6 +7,7 @@ import type { Motion, Token, TokenGroup, Typography } from "@/lib/foundations";
 import { styles, type StyleId, type Theme } from "@/lib/styles";
 import { PageActions } from "./agent-actions";
 import { CodeBlock } from "./code-block";
+import { PageHeader } from "./page-header";
 import { useStyle } from "./style-provider";
 import { Toc } from "./toc";
 
@@ -21,7 +22,7 @@ export type Slice = {
   identity?: Brand;
 };
 
-type Section = { id: string; title: string; body: ReactNode };
+type Section = { id: string; title: string; body: ReactNode; children?: { id: string; title: string }[] };
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog";
 const label = (name: string) => name.replace(/^--/, "");
@@ -336,12 +337,23 @@ function sections(slug: FoundationSlug, data: Slice, style: StyleId, theme: Them
   switch (slug) {
     case "brand":
       return brandSections(data, style, theme);
-    case "colors":
-      return (data.colors ?? []).map((group) => ({
-        id: `colors-${group.id}`,
-        title: group.id[0].toUpperCase() + group.id.slice(1).replace(/-/g, " "),
-        body: <Swatches tokens={group.tokens} theme={theme} />,
-      }));
+    case "colors": {
+      const groups = data.colors ?? [];
+      return [...new Set(groups.map((group) => group.section))].map((section) => {
+        const members = groups.filter((group) => group.section === section);
+        return {
+          id: section.toLowerCase(),
+          title: section,
+          children: members.map(({ id, title }) => ({ id, title })),
+          body: members.map(({ id, title, tokens }) => (
+            <div key={id} className="foundation-group">
+              <h3 id={id}>{title}</h3>
+              <Swatches tokens={tokens} theme={theme} />
+            </div>
+          )),
+        };
+      });
+    }
     case "typography": {
       const typography = data.typography;
       if (!typography) return [];
@@ -421,14 +433,14 @@ export function FoundationView({
   return (
     <>
       <main className="content foundation">
-        <h1>{title}</h1>
-        <p className="subtitle">{subtitle}</p>
-        <PageActions
-          page={`/foundations/${slug}`}
-          task={`Use {app}'s ${title.toLowerCase()} in this project.`}
-          text={markdown}
-          origin={origin}
-        />
+        <PageHeader title={title} subtitle={subtitle}>
+          <PageActions
+            page={`/foundations/${slug}`}
+            task={`Use {app}'s ${title.toLowerCase()} in this project.`}
+            text={markdown}
+            origin={origin}
+          />
+        </PageHeader>
         {list.length === 0 && <p className="foundation-empty">{styles[style].name} doesn't define any of these tokens.</p>}
         {list.map(({ id, title: heading, body }) => (
           <section key={id} className="foundation-section">
@@ -437,7 +449,7 @@ export function FoundationView({
           </section>
         ))}
       </main>
-      <Toc before={list.map(({ id, title: heading }) => ({ id, title: heading }))} />
+      <Toc before={list.map(({ id, title: heading, children }) => ({ id, title: heading, children }))} />
     </>
   );
 }

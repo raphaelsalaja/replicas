@@ -14,4 +14,30 @@ async function inline(file: string): Promise<string> {
   return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n");
 }
 
-export const stylesheet = (style: StyleId) => inline(path.join(packages, style, "src", "styles.css"));
+function blocks(css: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let index = 0; index < css.length; index++) {
+    if (css[index] === "{") depth++;
+    if (css[index] === "}" && --depth === 0) {
+      out.push(css.slice(start, index + 1).trim());
+      start = index + 1;
+    }
+  }
+  return out;
+}
+
+// The docs nest one style inside another (home cards, compare), so each style stops at the next [data-style] below it.
+function scope(style: StyleId, css: string): string {
+  const root = `[data-style="${style}"]`;
+  const isGlobal = (block: string) => /^@(keyframes|font-face)/.test(block);
+  const global = blocks(css).filter(isGlobal);
+  const scoped = blocks(css)
+    .filter((block) => !isGlobal(block))
+    .map((block) => block.replaceAll(root, ":scope"));
+  return `${global.join("\n")}\n@scope (${root}) to ([data-style]) {\n${scoped.join("\n")}\n}\n`;
+}
+
+export const stylesheet = async (style: StyleId) =>
+  scope(style, await inline(path.join(packages, style, "src", "styles.css")));

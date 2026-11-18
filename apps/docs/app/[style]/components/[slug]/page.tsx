@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Prompt } from "@/components/agent-actions";
+import { PageActions } from "@/components/agent-actions";
+import { CodeBlock } from "@/components/code-block";
 import { Demo } from "@/components/demo";
 import { Examples } from "@/components/examples";
 import { LazyDemo, LazyExample } from "@/components/lazy-demo";
+import { PageHeader } from "@/components/page-header";
 import { Toc } from "@/components/toc";
 import { getComponent, getComponents, getDemoCode, getExamples } from "@/lib/docs";
 import { describeFidelity, getFidelity } from "@/lib/fidelity";
 import { anchor, hasFeature } from "@/lib/manifests";
 import { componentMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
-import type { StyleId } from "@/lib/styles";
+import { type StyleId, styles } from "@/lib/styles";
 
 export const dynamicParams = false;
 
@@ -33,49 +35,50 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
     componentMarkdown(style, slug, siteUrl),
     getFidelity(style, slug),
   ]);
+  const { name } = styles[style];
   const statics = examples
     .filter(({ feature }) => !feature || hasFeature(style, slug, feature))
-    .map(({ name, title: heading, code }) => ({
+    .map(({ name: example, title: heading, code }) => ({
       id: anchor(heading),
       title: heading,
       code,
-      node: <LazyExample slug={slug} name={name} />,
+      node: <LazyExample slug={slug} name={example} />,
     }));
 
   return (
     <>
       <main className="content">
-        <h1>{title}</h1>
-        <p className="subtitle">{subtitle}</p>
-        <div className="page-links">
-          {source === "base-ui" ? (
-            <a className="source" href={`https://base-ui.com/react/components/${slug}`}>
-              View on Base UI
-            </a>
-          ) : (
-            <span className="source">Built on Base UI primitives</span>
-          )}
-          <Link className="source" href={`/compare/${slug}`}>
-            Compare Styles
-          </Link>
-        </div>
-        {fidelity && (
-          <p className="fidelity" data-source={fidelity.source}>
-            {describeFidelity(fidelity)}
-          </p>
-        )}
+        <PageHeader title={title} subtitle={subtitle} note={fidelity && describeFidelity(fidelity)}>
+          <PageActions
+            page={`/components/${slug}`}
+            task={`Build a ${title} in this project that looks and behaves like {app}'s.`}
+            text={prompt}
+            origin={siteUrl}
+            copyLabel="Copy Prompt"
+          />
+          <Link href={`/compare/${slug}`}>Compare Styles</Link>
+          {source === "base-ui" && <a href={`https://base-ui.com/react/components/${slug}`}>Base UI Docs</a>}
+        </PageHeader>
 
         <Demo code={demoCode}>{demoCode ? <LazyDemo slug={slug} /> : undefined}</Demo>
 
-        <h2 id="prompt">Prompt</h2>
-        <Prompt slug={slug} title={title} text={prompt} origin={siteUrl} />
-
         <Examples slug={slug} statics={statics} />
+
+        <h2 id="prompt">Prompt</h2>
+        <p>
+          Copy Prompt hands your agent everything it needs to build the {title} in the {name} style: the measured
+          tokens, the CSS and the structure.
+        </p>
+        <details className="prompt-preview">
+          <summary>Show Prompt</summary>
+          <CodeBlock code={prompt} className="prompt-block" plain />
+        </details>
       </main>
       <Toc
         slug={slug}
         examples={statics.map(({ id: entry, title: heading }) => ({ id: entry, title: heading }))}
-        before={[{ id: "prompt", title: "Prompt" }]}
+        before={[]}
+        after={[{ id: "prompt", title: "Prompt" }]}
       />
     </>
   );

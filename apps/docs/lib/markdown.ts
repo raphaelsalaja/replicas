@@ -93,7 +93,10 @@ export async function foundationMarkdown(style: StyleId, slug: FoundationSlug) {
       break;
     }
     case "colors":
-      body = foundation.colors.map((group) => `## ${group.id[0].toUpperCase()}${group.id.slice(1).replace(/-/g, " ")}\n\n${table(group.tokens)}`);
+      body = foundation.colors.map(
+        (group, index) =>
+          `${foundation.colors[index - 1]?.section === group.section ? "" : `## ${group.section}\n\n`}### ${group.title}\n\n${table(group.tokens)}`,
+      );
       break;
     case "typography": {
       const { families, sizes, weights, lineHeights, tracking } = foundation.typography;

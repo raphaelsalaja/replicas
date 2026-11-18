@@ -10,7 +10,6 @@ const config: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
-  redirects: async () => [{ source: "/", destination: "/overview/quick-start", permanent: false }],
   rewrites: async () => [
     { source: page, has: [{ type: "query", key: "style", value: style }], destination: "/md/:style/:section/:slug" },
     { source: page, has: [{ type: "cookie", key: "style", value: style }], destination: "/md/:style/:section/:slug" },

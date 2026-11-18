@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageActions, SkillInstall } from "@/components/agent-actions";
+import { PageHeader } from "@/components/page-header";
 import { quickStartMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
 import { styles } from "@/lib/styles";
@@ -10,14 +11,14 @@ export default async function QuickStart() {
   return (
     <>
       <main className="content">
-        <h1>Quick Start</h1>
-        <p className="subtitle">Interface styles rebuilt from real apps, written for agents.</p>
-        <PageActions
-          page="/overview/quick-start"
-          task="Read Replicas and pick a style for this project."
-          text={await quickStartMarkdown(siteUrl)}
-          origin={siteUrl}
-        />
+        <PageHeader title="Quick Start" subtitle="Interface styles rebuilt from real apps, written for agents.">
+          <PageActions
+            page="/overview/quick-start"
+            task="Read Replicas and pick a style for this project."
+            text={await quickStartMarkdown(siteUrl)}
+            origin={siteUrl}
+          />
+        </PageHeader>
 
         <h2 id="how-it-works">How It Works</h2>
         <p>

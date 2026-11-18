@@ -9,11 +9,14 @@ const LIMIT = 9000;
 
 const cursorLink = (text: string) => `cursor://anysphere.cursor-deeplink/prompt?text=${encodeURIComponent(text)}`;
 
-type ActionsProps = { url: string; task: string; text: string; origin: string; copy?: boolean };
+type PageActionsProps = { page: string; task: string; text: string; origin: string; copyLabel?: string };
 
-function Actions({ url, task, text, origin, copy: copyable = true }: ActionsProps) {
+export function PageActions({ page, task, text, origin, copyLabel = "Copy Markdown" }: PageActionsProps) {
+  const { style } = useStyle();
   const [copied, setCopied] = useState(false);
-  const prompt = encodeURIComponent(text).length <= LIMIT ? text : `${task} Follow the spec at ${origin}${url}`;
+  const url = `${page}.md?style=${style}`;
+  const instruction = task.replace("{app}", styles[style].name);
+  const prompt = encodeURIComponent(text).length <= LIMIT ? text : `${instruction} Follow the spec at ${origin}${url}`;
 
   const copy = async () => {
     await navigator.clipboard.writeText(text);
@@ -22,45 +25,14 @@ function Actions({ url, task, text, origin, copy: copyable = true }: ActionsProp
   };
 
   return (
-    <div className="agent-actions">
-      {copyable && (
-        <button type="button" onClick={copy}>
-          {copied ? "Copied" : "Copy Markdown"}
-        </button>
-      )}
+    <>
+      <button type="button" onClick={copy}>
+        {copied ? "Copied" : copyLabel}
+      </button>
       <a href={cursorLink(prompt)}>Open in Cursor</a>
       <a href={url} target="_blank" rel="noreferrer">
         View as Markdown
       </a>
-    </div>
-  );
-}
-
-export function PageActions({ page, task, text, origin }: { page: string; task: string; text: string; origin: string }) {
-  const { style } = useStyle();
-  return (
-    <Actions url={`${page}.md?style=${style}`} task={task.replace("{app}", styles[style].name)} text={text} origin={origin} />
-  );
-}
-
-export function Prompt({ slug, title, text, origin }: { slug: string; title: string; text: string; origin: string }) {
-  const { style } = useStyle();
-  const { name } = styles[style];
-
-  return (
-    <>
-      <p>
-        Hand this to your agent to build the {title} in the {name} style. It carries the measured tokens, CSS and
-        structure.
-      </p>
-      <CodeBlock code={text} className="prompt-block" plain />
-      <Actions
-        url={`/components/${slug}.md?style=${style}`}
-        task={`Build a ${title} in this project that looks and behaves like ${name}'s.`}
-        text={text}
-        origin={origin}
-        copy={false}
-      />
     </>
   );
 }

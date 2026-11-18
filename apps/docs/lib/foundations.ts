@@ -4,7 +4,8 @@ import { getComponents } from "./docs";
 import type { StyleId } from "./styles";
 
 export type Token = { name: string; light: string; dark: string };
-export type TokenGroup = { id: string; tokens: Token[] };
+export type ColorSection = "Palette" | "Roles" | "Components";
+export type TokenGroup = { id: string; title: string; section: ColorSection; tokens: Token[] };
 export type Typography = { families: Token[]; sizes: Token[]; weights: Token[]; lineHeights: Token[]; tracking: Token[] };
 export type Keyframes = { name: string; slug: string; css: string; animation?: string };
 export type MotionUsage = { slug: string; title: string; declarations: string[] };
@@ -54,21 +55,93 @@ function resolve(value: string, tokens: Map<string, string>, seen = new Set<stri
 const isColor = (value: string) => COLOR.test(value) && !/\s-?[\d.]+(px|rem)\b/.test(value);
 const isLength = (value: string) => /^-?[\d.]+(px|rem|em|%)$|^0$|^calc\(/.test(value);
 
-function group(tokens: Token[]) {
-  const byPrefix = (depth: number, list: Token[]) => {
-    const groups = new Map<string, Token[]>();
-    for (const token of list) {
-      const id = token.name.slice(2).split("-").slice(0, depth).join("-");
-      groups.set(id, [...(groups.get(id) ?? []), token]);
-    }
-    return groups;
-  };
-  return [...byPrefix(1, tokens)].flatMap(([id, list]) => {
-    const split = byPrefix(2, list);
-    return list.length > 24 && split.size > 1 && list.length / split.size >= 3
-      ? [...split].map(([sub, items]) => ({ id: sub, tokens: items }))
-      : [{ id, tokens: list }];
-  });
+const VENDOR = /^(ds|color|cursor|clerk|mint|kumo)-/;
+const STEP = /^(.+?)-(a?)(\d+)$/;
+const ROLES: Record<string, string> = {
+  bg: "Background",
+  background: "Background",
+  base: "Background",
+  text: "Text",
+  fg: "Text",
+  foreground: "Text",
+  on: "Text",
+  border: "Border",
+  stroke: "Border",
+  surface: "Surface",
+  accent: "Accent",
+  primary: "Accent",
+  secondary: "Accent",
+  brand: "Accent",
+  link: "Accent",
+  muted: "Fill",
+  fill: "Fill",
+  control: "Fill",
+  neutral: "Fill",
+  soft: "Fill",
+  danger: "Status",
+  destructive: "Status",
+  error: "Status",
+  success: "Status",
+  warning: "Status",
+  info: "Status",
+  positive: "Status",
+  negative: "Status",
+  status: "Status",
+  warn: "Status",
+  icon: "Icon",
+  shadow: "Shadow",
+  hover: "States",
+  disabled: "States",
+  container: "Surface",
+  elevated: "Surface",
+  sunken: "Surface",
+  inverted: "Background",
+  transparent: "Fill",
+  component: "Fill",
+  overlay: "Overlay and Focus",
+  focus: "Overlay and Focus",
+  ring: "Overlay and Focus",
+  selection: "Overlay and Focus",
+  selected: "Overlay and Focus",
+};
+const HUES = new Set(
+  "red orange amber yellow lime green teal cyan sky blue indigo violet purple magenta pink rose tomato gray grey black white".split(" "),
+);
+const WORDS: Record<string, string> = { bg: "Background", fg: "Foreground", a: "Alpha", kbd: "Kbd" };
+const SECTIONS: ColorSection[] = ["Palette", "Roles", "Components"];
+
+const titleCase = (id: string) =>
+  id
+    .split("-")
+    .map((word) => WORDS[word] ?? word[0].toUpperCase() + word.slice(1))
+    .join(" ");
+
+function classify(name: string): { section: ColorSection; title: string } {
+  let bare = name.slice(2);
+  while (VENDOR.test(bare)) bare = bare.replace(VENDOR, "");
+  const step = bare.match(STEP);
+  if (step && /^[a-z]+(-alpha)?$/.test(step[1]) && !ROLES[step[1]]) return { section: "Palette", title: titleCase(step[2] ? `${step[1]}-a` : step[1]) };
+  const head = bare.split("-")[0];
+  if (HUES.has(head)) return { section: "Palette", title: titleCase(head) };
+  if (ROLES[head]) return { section: "Roles", title: ROLES[head] };
+  return { section: "Components", title: titleCase(head) };
+}
+
+function group(tokens: Token[]): TokenGroup[] {
+  const groups = new Map<string, TokenGroup>();
+  for (const token of tokens) {
+    const { section, title } = classify(token.name);
+    const id = `${section}-${title}`.toLowerCase().replace(/\W+/g, "-");
+    const entry = groups.get(id) ?? { id, title, section, tokens: [] };
+    entry.tokens.push(token);
+    groups.set(id, entry);
+  }
+  const list = [...groups.values()];
+  const loose = list.filter((entry) => entry.section === "Components" && entry.tokens.length === 1);
+  const merged = loose.length > 1 ? [{ id: "components-other", title: "Other", section: "Components" as const, tokens: loose.flatMap((entry) => entry.tokens) }] : loose;
+  return [...list.filter((entry) => !loose.includes(entry)), ...merged].sort(
+    (a, b) => SECTIONS.indexOf(a.section) - SECTIONS.indexOf(b.section),
+  );
 }
 
 export async function getTokens(style: StyleId) {

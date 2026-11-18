@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ComparePicker } from "@/components/compare-picker";
 import { LazyDemo } from "@/components/lazy-demo";
+import { PageHeader } from "@/components/page-header";
 import { StyleScope } from "@/components/style-scope";
 import { Toc } from "@/components/toc";
 import { getComponent, getComponents, getDemoCode } from "@/lib/docs";
@@ -20,8 +22,9 @@ export async function generateMetadata({ params }: PageProps<"/[style]/compare/[
 
 export default async function ComparePage({ params }: PageProps<"/[style]/compare/[slug]">) {
   const { slug } = await params;
-  const [{ title }, demoCode, fidelity] = await Promise.all([
+  const [{ title }, components, demoCode, fidelity] = await Promise.all([
     getComponent(slug),
+    getComponents(),
     getDemoCode(slug),
     Promise.all(styleIds.map((style) => getFidelity(style, slug))),
   ]);
@@ -32,23 +35,16 @@ export default async function ComparePage({ params }: PageProps<"/[style]/compar
         <link key={style} rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
       ))}
       <main className="content">
-        <h1>Compare {title}</h1>
-        <p className="subtitle">The same {title} in every style, side by side.</p>
-        <div className="page-links">
-          <Link className="source" href={`/components/${slug}`}>
-            Back to {title}
-          </Link>
-        </div>
+        <PageHeader title={`Compare ${title}`} subtitle={`The same ${title} in every style, side by side.`}>
+          <ComparePicker slug={slug} components={components.map(({ slug: value, title: label }) => ({ slug: value, title: label }))} />
+          <Link href={`/components/${slug}`}>{title} Docs</Link>
+        </PageHeader>
         {styleIds.map((style, index) => {
           const note = fidelity[index];
           return (
             <section key={style} className="compare-section">
               <h2 id={style}>{styles[style].name}</h2>
-              {note && (
-                <p className="fidelity" data-source={note.source}>
-                  {describeFidelity(note)}
-                </p>
-              )}
+              {note && <p className="compare-note">{describeFidelity(note)}</p>}
               <StyleScope style={style}>
                 {demoCode ? <LazyDemo slug={slug} /> : <p className="demo-empty">Not built yet</p>}
               </StyleScope>

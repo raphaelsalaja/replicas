@@ -42,7 +42,7 @@ export function Examples({ slug, statics }: { slug: string; statics: StaticExamp
             <div className="demo-stage" data-stack={stack || undefined}>
               {node}
             </div>
-            <CodeBlock code={code} className="example-code" />
+            <CodeBlock code={code} className="example-code" fold />
           </div>
         </section>
       ))}
