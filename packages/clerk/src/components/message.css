@@ -1,0 +1,101 @@
+[data-style="clerk"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--clerk-chat-prose);
+    font-family: inherit;
+    font-size: var(--clerk-font-size-chat);
+    line-height: 1.6;
+  }
+
+  .ui-message[data-from="user"] {
+    align-items: flex-end;
+  }
+
+  .ui-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    max-width: 95%;
+    overflow-wrap: anywhere;
+
+    & > p {
+      margin: 0;
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-content {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: var(--clerk-radius-lg) var(--clerk-radius-lg) 3px var(--clerk-radius-lg);
+    background-color: var(--clerk-chat-primary-bg);
+    color: var(--clerk-chat-primary-text);
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: -4px;
+  }
+
+  .ui-message[data-from="user"] .ui-message-actions {
+    margin-right: -4px;
+    margin-left: 0;
+  }
+
+  .ui-message-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--clerk-radius-lg);
+    background-color: transparent;
+    color: var(--clerk-chat-muted-text);
+    opacity: 0.72;
+    cursor: pointer;
+    outline: 0;
+    transition-property: color, background-color, opacity, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-common);
+
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:focus-visible {
+      opacity: 1;
+      box-shadow: var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        opacity: 1;
+      }
+    }
+
+    &[data-pressed] {
+      color: var(--clerk-chat-text);
+      opacity: 1;
+    }
+
+    &[data-disabled] {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+  }
+}

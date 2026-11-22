@@ -1,0 +1,98 @@
+[data-style="clerk"] {
+  .ui-chat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    color: var(--clerk-chat-text);
+    font-family: inherit;
+    font-size: var(--clerk-font-size-chat);
+  }
+
+  .ui-chat-viewport {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--clerk-neutral-300) transparent;
+    outline: none;
+  }
+
+  .ui-chat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 16px 12px;
+  }
+
+  .ui-chat-scroll-button {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--clerk-chat-border);
+    border-radius: var(--clerk-radius-lg);
+    background-color: var(--clerk-chat-bg);
+    box-shadow: var(--clerk-shadow-outline);
+    color: var(--clerk-chat-muted-text);
+    translate: -50% 0;
+    cursor: pointer;
+    outline: 0;
+    transition-property: color, background-color, border-color, opacity, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-common);
+
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--clerk-shadow-outline), var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--clerk-chat-muted-bg);
+        color: var(--clerk-chat-text);
+      }
+    }
+  }
+
+  .ui-chat-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 16px 16px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--clerk-chat-border);
+    border-radius: var(--clerk-radius-lg);
+    background-color: var(--clerk-chat-muted-bg);
+    text-align: start;
+  }
+
+  .ui-chat-empty-title {
+    margin: 0;
+    color: var(--clerk-chat-text);
+    font-size: var(--clerk-font-size-chat);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  .ui-chat-empty-description {
+    margin: 0;
+    color: var(--clerk-chat-muted-text);
+    font-size: var(--clerk-font-size-chat);
+    line-height: 1.5;
+  }
+}

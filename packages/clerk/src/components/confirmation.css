@@ -1,0 +1,98 @@
+[data-style="clerk"] {
+  .ui-confirmation {
+    --confirmation-accent: var(--clerk-warning);
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 14px 16px 14px 26px;
+    border-radius: var(--clerk-radius-lg);
+    background-color: var(--clerk-chat-bg);
+    box-shadow: inset 0 0 0 1px var(--clerk-chat-border);
+    color: var(--clerk-chat-prose);
+    font-family: inherit;
+    font-size: var(--clerk-font-size-chat);
+    line-height: 1.6;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 8px;
+      left: 8px;
+      width: 2px;
+      border-radius: 999px;
+      background-color: var(--confirmation-accent);
+    }
+  }
+
+  .ui-confirmation[data-state="approved"] {
+    --confirmation-accent: var(--clerk-success);
+  }
+
+  .ui-confirmation[data-state="denied"] {
+    --confirmation-accent: var(--clerk-chat-subtle-text);
+  }
+
+  .ui-confirmation:is([data-state="approved"], [data-state="denied"]) .ui-confirmation-actions {
+    display: none;
+  }
+
+  .ui-confirmation-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--confirmation-accent);
+
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .ui-confirmation-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-confirmation-title {
+    margin: 0;
+    color: var(--clerk-chat-text);
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  .ui-confirmation-description {
+    margin: 0;
+    color: var(--clerk-chat-prose);
+  }
+
+  .ui-confirmation-code {
+    margin: 8px 0 0;
+    padding: 8px 12px;
+    overflow: auto;
+    border: 1px solid var(--clerk-chat-border);
+    border-radius: var(--clerk-radius-lg);
+    background-color: var(--clerk-chat-muted-bg);
+    color: var(--clerk-chat-text);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 20px;
+    white-space: pre-wrap;
+  }
+
+  .ui-confirmation-actions {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 4px;
+  }
+}

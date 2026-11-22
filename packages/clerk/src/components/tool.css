@@ -1,0 +1,194 @@
+@keyframes clerk-tool-cursor {
+  from {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+
+  to {
+    opacity: 0.2;
+  }
+}
+
+[data-style="clerk"] {
+  .ui-tool {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--clerk-chat-muted-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-tool-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    max-width: 100%;
+    min-height: 26px;
+    margin: 0;
+    padding: 4px 8px 4px 4px;
+    border: 0;
+    border-radius: var(--clerk-radius-sm);
+    background-color: transparent;
+    color: var(--clerk-chat-muted-text);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    outline: 0;
+    transition-property: background-color, color, box-shadow;
+    transition-duration: var(--duration-controls);
+
+    &:focus-visible {
+      box-shadow: var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--clerk-neutral-50);
+        color: var(--clerk-chat-text);
+      }
+    }
+
+    &[data-panel-open] {
+      color: var(--clerk-chat-text);
+    }
+  }
+
+  .ui-tool-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--clerk-chat-subtle-text);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    & .ui-spinner[data-size] {
+      --spinner-size: 14px;
+    }
+  }
+
+  .ui-tool-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-tool-description {
+    flex-shrink: 0;
+    color: var(--clerk-chat-subtle-text);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-tool-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--clerk-neutral-400);
+    transition: transform var(--duration-fast) var(--ease-common);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-tool[data-status="running"] .ui-tool-title {
+    font-style: italic;
+    font-weight: var(--font-weight-normal);
+
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 14px;
+      margin-left: 3px;
+      border-radius: 999px;
+      background-color: var(--clerk-chat-subtle-text);
+      transform: translateY(2px);
+      animation: clerk-tool-cursor var(--duration-chat-cursor) steps(1, end) infinite;
+    }
+  }
+
+  .ui-tool[data-status="error"] :is(.ui-tool-title, .ui-tool-icon) {
+    color: var(--clerk-danger);
+  }
+
+  .ui-tool-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: var(--collapsible-panel-height);
+    margin-left: 11px;
+    padding: 4px 0 8px 14px;
+    overflow: hidden;
+    border-left: 1px solid var(--clerk-chat-border);
+    transition:
+      height var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out),
+      padding-block var(--duration-fast) var(--ease-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-tool-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-tool-label {
+    margin: 0;
+    color: var(--clerk-chat-subtle-text);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-micro);
+  }
+
+  .ui-tool-code {
+    box-sizing: border-box;
+    max-height: 256px;
+    margin: 0;
+    padding: 10px 12px;
+    overflow: auto;
+    border: 1px solid var(--clerk-chat-border);
+    border-radius: var(--clerk-radius-lg);
+    background-color: var(--clerk-chat-muted-bg);
+    color: var(--clerk-chat-text);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-tool-section[data-error] .ui-tool-code {
+    border-color: transparent;
+    background-color: var(--clerk-chat-danger-bg);
+    color: var(--clerk-chat-danger-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-tool[data-status="running"] .ui-tool-title::after {
+      animation: none;
+    }
+  }
+}

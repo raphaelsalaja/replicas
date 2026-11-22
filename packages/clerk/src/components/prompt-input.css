@@ -1,0 +1,175 @@
+[data-style="clerk"] {
+  .ui-prompt-input {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 8px;
+    border: 1px solid var(--clerk-chat-border);
+    border-radius: var(--clerk-radius-lg);
+    background-color: var(--clerk-chat-bg);
+    color: var(--clerk-chat-text);
+    font-family: inherit;
+    font-size: var(--clerk-font-size-chat);
+    transition-property: border-color, box-shadow;
+    transition-duration: var(--duration-focus-ring);
+    transition-timing-function: var(--ease-common);
+
+    @media (hover: hover) {
+      &:hover:not(:focus-within) {
+        border-color: var(--clerk-neutral-300);
+      }
+    }
+
+    &:focus-within {
+      border-color: var(--clerk-neutral-300);
+      box-shadow: var(--clerk-ring);
+    }
+  }
+
+  .ui-prompt-input-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px 0;
+  }
+
+  .ui-prompt-input-textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    max-height: 160px;
+    margin: 0;
+    padding: 10px 12px 0;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--clerk-font-size-chat);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+    field-sizing: content;
+    resize: none;
+    outline: none;
+
+    &::placeholder {
+      color: var(--clerk-chat-subtle-text);
+    }
+  }
+
+  .ui-prompt-input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .ui-prompt-input-tools {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-prompt-input-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--clerk-radius-md);
+    background-color: transparent;
+    color: var(--clerk-chat-subtle-text);
+    font: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+    cursor: pointer;
+    outline: 0;
+    transition-property: color, background-color, box-shadow;
+    transition-duration: var(--duration-chat-ghost);
+    transition-timing-function: var(--clerk-chat-ease);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--clerk-chat-ghost-hover);
+        color: var(--clerk-chat-text);
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-prompt-input-button[data-icon-only] {
+    justify-content: center;
+    width: 28px;
+    padding: 0;
+  }
+
+  .ui-prompt-input-submit {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--clerk-chat-action-bg);
+    border-radius: var(--clerk-radius-md);
+    background-color: var(--clerk-chat-action-bg);
+    box-shadow: var(--clerk-shadow-chat-action);
+    color: var(--clerk-chat-action-text);
+    cursor: pointer;
+    outline: 0;
+    transition-property: opacity, filter, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-common);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--clerk-shadow-chat-action), var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        filter: brightness(1.05);
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) {
+    border-color: var(--clerk-chat-primary-bg);
+    background-color: var(--clerk-chat-primary-bg);
+    color: var(--clerk-chat-primary-text);
+  }
+}

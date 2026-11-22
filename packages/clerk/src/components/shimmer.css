@@ -1,0 +1,43 @@
+@keyframes clerk-shimmer-cursor {
+  from {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+
+  to {
+    opacity: 0.2;
+  }
+}
+
+[data-style="clerk"] {
+  .ui-shimmer {
+    display: inline-block;
+    color: var(--clerk-chat-muted-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-style: italic;
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-small);
+
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 14px;
+      margin-left: 3px;
+      border-radius: 999px;
+      background-color: var(--clerk-chat-subtle-text);
+      transform: translateY(2px);
+      animation: clerk-shimmer-cursor var(--duration-chat-cursor) steps(1, end) infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shimmer::after {
+      animation: none;
+    }
+  }
+}
