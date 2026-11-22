@@ -1,0 +1,135 @@
+[data-style="linear"] {
+  .ui-file-tree {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+  }
+
+  .ui-file-tree-folder {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-file-tree-row {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    padding: 0 8px 0 4px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: default;
+    transition:
+      background-color var(--speed-highlight-fade-out),
+      color var(--speed-highlight-fade-out);
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--bg-hover);
+        color: var(--text-primary);
+        transition-duration: var(--speed-highlight-fade-in);
+      }
+    }
+  }
+
+  .ui-file-tree-file {
+    padding-left: 22px;
+  }
+
+  .ui-file-tree-file[data-selected] {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+
+  .ui-file-tree-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--text-quaternary);
+    transition: transform var(--speed-quick) ease-in-out;
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-file-tree-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-file-tree-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-file-tree-file[data-change="added"] .ui-file-tree-name {
+    color: var(--status-green);
+  }
+
+  .ui-file-tree-file[data-change="modified"] .ui-file-tree-name {
+    color: var(--status-amber);
+  }
+
+  .ui-file-tree-file[data-change="deleted"] .ui-file-tree-name {
+    color: var(--danger-text);
+    text-decoration: line-through;
+  }
+
+  .ui-file-tree-stats {
+    display: flex;
+    flex-shrink: 0;
+    gap: 6px;
+    font-size: var(--font-size-mini);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-file-tree-additions {
+    color: var(--status-green);
+  }
+
+  .ui-file-tree-deletions {
+    color: var(--status-red);
+  }
+
+  .ui-file-tree-children {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: var(--collapsible-panel-height);
+    padding-left: 12px;
+    overflow: hidden;
+    transition: height var(--duration-spring-collapse) var(--ease-spring-collapse);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+}

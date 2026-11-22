@@ -1,0 +1,23 @@
+"use client";
+
+import { CodeBlock } from "@replicas/ui";
+
+const code = `export async function POST(request: Request) {
+  const { messages } = await request.json();
+  const result = streamText({ model, messages });
+  return result.toUIMessageStreamResponse();
+}`;
+
+export default function CodeBlockDemo() {
+  return (
+    <CodeBlock.Root language="ts" style={{ width: "100%", maxWidth: 520 }}>
+      <CodeBlock.Header>
+        <CodeBlock.Title>app/api/chat/route.ts</CodeBlock.Title>
+        <CodeBlock.Actions>
+          <CodeBlock.Copy value={code} />
+        </CodeBlock.Actions>
+      </CodeBlock.Header>
+      <CodeBlock.Content lineNumbers>{code}</CodeBlock.Content>
+    </CodeBlock.Root>
+  );
+}

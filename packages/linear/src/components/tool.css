@@ -1,0 +1,168 @@
+@keyframes linear-tool-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+[data-style="linear"] {
+  .ui-tool {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--text-tertiary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+  }
+
+  .ui-tool-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    max-width: 100%;
+    height: 28px;
+    margin: 0;
+    padding: 0 6px 0 2px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--text-tertiary);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: default;
+    transition:
+      background-color var(--speed-highlight-fade-out),
+      color var(--speed-highlight-fade-out);
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ghost-bg-hover);
+        color: var(--text-secondary);
+        transition-duration: var(--speed-highlight-fade-in);
+      }
+    }
+  }
+
+  .ui-tool-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-quaternary);
+
+    & svg,
+    & .ui-spinner {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-tool-title {
+    overflow: hidden;
+    font-weight: var(--font-weight-normal);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-tool-description {
+    flex-shrink: 0;
+    color: var(--text-quaternary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-tool-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--text-quaternary);
+    transition: transform var(--duration-spring-collapse) var(--ease-spring-collapse);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-tool[data-status="running"] .ui-tool-title {
+    background: linear-gradient(90deg, var(--text-tertiary) 35%, var(--text-primary) 50%, var(--text-tertiary) 65%) 0 0 / 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: linear-tool-shimmer 2s linear infinite;
+  }
+
+  .ui-tool[data-status="error"] :is(.ui-tool-title, .ui-tool-icon) {
+    color: var(--danger-text);
+  }
+
+  .ui-tool-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: var(--collapsible-panel-height);
+    padding: 4px 0 8px 22px;
+    overflow: hidden;
+    transition:
+      height var(--duration-spring-collapse) var(--ease-spring-collapse),
+      padding-block var(--duration-spring-collapse) var(--ease-spring-collapse);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+    }
+  }
+
+  .ui-tool-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-tool-label {
+    margin: 0;
+    color: var(--text-quaternary);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-tool-code {
+    box-sizing: border-box;
+    max-height: 256px;
+    margin: 0;
+    padding: 8px 10px;
+    overflow: auto;
+    border-radius: var(--radius-control);
+    background-color: var(--bg-secondary);
+    box-shadow: 0 0 0 0.5px var(--border-secondary);
+    color: var(--text-secondary);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-tool-section[data-error] .ui-tool-code {
+    background-color: color-mix(in lch, var(--status-red) 7%, var(--bg-primary));
+    box-shadow: 0 0 0 0.5px color-mix(in lch, var(--status-red) 30%, transparent);
+    color: var(--danger-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-tool[data-status="running"] .ui-tool-title {
+      animation: none;
+      background: none;
+      color: var(--text-secondary);
+    }
+  }
+}
