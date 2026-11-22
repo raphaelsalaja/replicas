@@ -1,0 +1,97 @@
+[data-style="shopify"] {
+  .ui-radio-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--p-space-200);
+  }
+
+  .ui-radio-group-item {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin: 1px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    box-shadow: var(--p-shadow-input-strong);
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--p-color-input-bg-surface);
+      transform: scale(0.9375);
+      transition:
+        opacity var(--duration-choice) var(--ease-out),
+        transform var(--duration-choice) var(--ease-out);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-checked])::after {
+        background-color: var(--p-color-input-bg-surface-hover);
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-025);
+    }
+
+    &[data-checked] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      background-color: var(--p-color-choice-bg-checked);
+      box-shadow: var(--p-shadow-choice-checked);
+
+      &::after {
+        transform: scale(0.5);
+        animation: shopify-radio-group-fade-on-checked var(--duration-choice);
+      }
+    }
+
+    &[data-disabled] {
+      background-color: var(--p-color-radio-button-bg-surface-disabled);
+      box-shadow: none;
+      cursor: default;
+
+      &::after {
+        background-color: var(--p-color-radio-button-bg-surface-disabled);
+      }
+
+      &[data-checked]::after {
+        background-color: var(--p-color-radio-button-icon-disabled);
+      }
+    }
+  }
+
+  &[data-theme="dark"] .ui-radio-group-item:not([data-checked], [data-disabled]) {
+    box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-input-border);
+  }
+
+  .ui-radio-group-indicator {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-radio-group-item::after {
+      transition: none;
+      animation: none;
+    }
+  }
+}
+
+@keyframes shopify-radio-group-fade-on-checked {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}

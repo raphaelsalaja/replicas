@@ -1,0 +1,80 @@
+[data-style="shopify"] {
+  .ui-slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: var(--p-space-100);
+    width: 240px;
+    max-width: 100%;
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+
+    &[data-disabled] {
+      opacity: 0.8;
+    }
+  }
+
+  .ui-slider-label {
+    color: var(--p-color-text);
+    font-weight: var(--p-font-weight-medium);
+  }
+
+  .ui-slider-value {
+    color: var(--p-color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-slider-control {
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    padding-block: var(--p-space-300);
+    touch-action: none;
+    user-select: none;
+    cursor: pointer;
+  }
+
+  .ui-slider-track {
+    width: 100%;
+    height: var(--p-space-100);
+    border-radius: var(--p-space-100);
+    background-color: var(--p-color-bg-fill-tertiary);
+  }
+
+  .ui-slider-indicator {
+    border-radius: inherit;
+    background-color: var(--p-color-bg-fill-brand);
+  }
+
+  .ui-slider-thumb {
+    box-sizing: border-box;
+    width: var(--p-space-400);
+    height: var(--p-space-400);
+    border: var(--p-border-width-025) solid transparent;
+    border-radius: var(--p-border-radius-full);
+    background-color: var(--p-color-bg-fill-brand);
+    cursor: grab;
+    transition:
+      border-color var(--p-motion-duration-200) var(--p-motion-ease),
+      transform var(--p-motion-duration-200) var(--p-motion-ease);
+
+    &:has(:focus-visible) {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-025);
+    }
+
+    &:active,
+    &[data-dragging] {
+      cursor: grabbing;
+    }
+  }
+
+  .ui-slider[data-disabled] .ui-slider-control,
+  .ui-slider[data-disabled] .ui-slider-thumb {
+    cursor: not-allowed;
+  }
+}

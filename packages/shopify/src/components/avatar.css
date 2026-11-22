@@ -1,0 +1,58 @@
+[data-style="shopify"] {
+  .ui-avatar {
+    --avatar-size: var(--p-height-700);
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    overflow: hidden;
+    vertical-align: middle;
+    border-radius: var(--p-border-radius-avatar);
+    corner-shape: var(--p-border-radius-corner-shape);
+    background-color: var(--p-color-avatar-bg-fill);
+    color: var(--p-color-avatar-text-on-bg-fill);
+    font-family: var(--p-font-family-sans);
+    font-size: calc(var(--avatar-size) * 0.4);
+    font-weight: var(--p-font-weight-regular);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .ui-avatar[data-size="small-200"] {
+    --avatar-size: var(--p-height-500);
+  }
+
+  .ui-avatar[data-size="small"] {
+    --avatar-size: var(--p-height-600);
+  }
+
+  .ui-avatar:is([data-size="base"], [data-size="medium"]) {
+    --avatar-size: var(--p-height-700);
+  }
+
+  .ui-avatar[data-size="large"] {
+    --avatar-size: var(--p-height-800);
+  }
+
+  .ui-avatar[data-size="large-200"] {
+    --avatar-size: var(--p-height-1000);
+  }
+
+  .ui-avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ui-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-transform: uppercase;
+  }
+}

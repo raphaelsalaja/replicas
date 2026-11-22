@@ -1,0 +1,19 @@
+[data-style="shopify"] {
+  .ui-separator {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    border: 0 solid var(--p-color-border-secondary);
+
+    &[data-orientation="horizontal"] {
+      width: 100%;
+      height: var(--p-border-width-025);
+      border-bottom-width: var(--p-border-width-025);
+    }
+
+    &[data-orientation="vertical"] {
+      align-self: stretch;
+      width: var(--p-border-width-025);
+      border-left-width: var(--p-border-width-025);
+    }
+  }
+}

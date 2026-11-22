@@ -1,0 +1,58 @@
+[data-style="shopify"] {
+  .ui-badge {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-space-100);
+    padding: var(--p-space-025) var(--p-space-150);
+    border-radius: var(--p-border-radius-tag);
+    corner-shape: var(--p-border-radius-corner-shape);
+    background-color: var(--p-color-bg-fill-transparent);
+    color: var(--p-color-text-secondary);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-small);
+    font-weight: var(--p-font-weight-medium);
+    line-height: var(--p-font-line-height-body-small);
+    letter-spacing: var(--p-font-letter-spacing-denser);
+    white-space: nowrap;
+
+    &:has(.ui-badge-dot) {
+      padding-inline-start: var(--p-space-100);
+    }
+  }
+
+  .ui-badge:is([data-variant="info"]) {
+    background-color: var(--p-color-bg-fill-info-secondary);
+    color: var(--p-color-text-info-secondary);
+  }
+
+  .ui-badge:is([data-variant="success"]) {
+    background-color: var(--p-color-bg-fill-success-secondary);
+    color: var(--p-color-text-success-secondary);
+  }
+
+  .ui-badge:is([data-variant="caution"]) {
+    background-color: var(--p-color-badge-bg-fill-caution);
+    color: var(--p-color-badge-text-caution);
+  }
+
+  .ui-badge:is([data-variant="warning"]) {
+    background-color: var(--p-color-bg-fill-warning-secondary);
+    color: var(--p-color-text-warning-secondary);
+  }
+
+  .ui-badge:is([data-variant="critical"], [data-variant="error"]) {
+    background-color: var(--p-color-bg-fill-critical-secondary);
+    color: var(--p-color-text-critical-secondary);
+  }
+
+  .ui-badge-dot {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin: 4px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}

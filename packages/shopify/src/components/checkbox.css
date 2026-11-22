@@ -1,0 +1,88 @@
+[data-style="shopify"] {
+  .ui-checkbox {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin: 1px;
+    border-radius: var(--p-border-radius-checkbox);
+    background-color: var(--p-color-input-bg-surface);
+    box-shadow: var(--p-shadow-input-strong);
+    color: var(--p-color-choice-icon);
+    cursor: pointer;
+    transition:
+      border-width var(--duration-choice) var(--ease-out),
+      box-shadow var(--duration-choice) var(--ease-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
+        background-color: var(--p-color-input-bg-surface-hover);
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-025);
+    }
+
+    &[data-checked],
+    &[data-indeterminate] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      border-radius: var(--p-border-radius-checkbox-checked);
+      background-color: var(--p-color-choice-bg-checked);
+      box-shadow: var(--p-shadow-choice-checked);
+    }
+
+    &[data-disabled] {
+      background-color: var(--p-color-checkbox-bg-surface-disabled);
+      box-shadow: none;
+      color: var(--p-color-checkbox-icon-disabled);
+      cursor: default;
+    }
+  }
+
+  &[data-theme="dark"] .ui-checkbox:not([data-disabled]) {
+    box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-input-border);
+
+    &:is([data-checked], [data-indeterminate]) {
+      box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-choice-bg-checked);
+    }
+  }
+
+  .ui-checkbox-indicator {
+    display: flex;
+
+    & svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    & path {
+      stroke-dasharray: 11;
+      animation: shopify-checkbox-draw-check var(--duration-check) linear forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkbox-indicator path {
+      animation-duration: var(--duration-0);
+    }
+  }
+}
+
+@keyframes shopify-checkbox-draw-check {
+  from {
+    stroke-dashoffset: 11;
+    opacity: 0;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

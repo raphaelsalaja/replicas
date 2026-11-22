@@ -1,0 +1,90 @@
+[data-style="shopify"] {
+  .ui-banner {
+    --banner-bg: var(--p-color-bg-surface-info);
+    --banner-heading: var(--p-color-text-info);
+    --banner-text: var(--p-color-text-info-secondary);
+    --banner-icon: var(--p-color-icon-info-accent);
+    --banner-icon-inner: var(--p-color-choice-icon);
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--p-space-150);
+    padding: var(--p-space-400);
+    border-radius: var(--p-border-radius-container);
+    corner-shape: var(--p-border-radius-corner-shape);
+    background-color: var(--banner-bg);
+    color: var(--banner-heading);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+  }
+
+  .ui-banner[data-variant="success"] {
+    --banner-bg: var(--p-color-bg-surface-success);
+    --banner-heading: var(--p-color-text-success);
+    --banner-text: var(--p-color-text-success-secondary);
+    --banner-icon: var(--p-color-icon-success-accent);
+  }
+
+  .ui-banner[data-variant="warning"] {
+    --banner-bg: var(--p-color-bg-surface-caution);
+    --banner-heading: var(--p-color-text-caution);
+    --banner-text: var(--p-color-text-caution-secondary);
+    --banner-icon: var(--p-color-icon-caution-accent);
+    --banner-icon-inner: var(--p-color-text-caution);
+  }
+
+  .ui-banner:is([data-variant="critical"], [data-variant="error"], [data-variant="danger"]) {
+    --banner-bg: var(--p-color-bg-surface-critical);
+    --banner-heading: var(--p-color-text-critical);
+    --banner-text: var(--p-color-text-critical-secondary);
+    --banner-icon: var(--p-color-icon-critical-accent);
+  }
+
+  &[data-theme="dark"] .ui-banner[data-variant="warning"] {
+    --banner-icon-inner: var(--p-color-choice-icon);
+  }
+
+  .ui-banner-icon {
+    display: flex;
+    flex-shrink: 0;
+    border-radius: var(--p-border-radius-400);
+    corner-shape: var(--p-border-radius-corner-shape);
+    background-image: radial-gradient(circle, var(--banner-icon-inner) 0, var(--banner-icon-inner) 43.4%, transparent 43.4%);
+    color: var(--banner-icon);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      margin: var(--p-space-050);
+    }
+  }
+
+  .ui-banner-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-banner-title {
+    display: inline;
+    margin: 0 var(--p-space-150) 0 0;
+    color: var(--banner-heading);
+    font-weight: var(--p-font-weight-medium);
+  }
+
+  .ui-banner-description {
+    display: inline;
+    margin: 0;
+    color: var(--banner-text);
+  }
+
+  .ui-banner-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--p-space-200);
+    align-self: center;
+  }
+}

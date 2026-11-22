@@ -1,0 +1,23 @@
+[data-style="shopify"] {
+  .ui-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--p-space-100);
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-input-label);
+    font-weight: var(--p-font-weight-input-label);
+    line-height: var(--p-font-line-height-input-label);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+  }
+
+  .ui-label-required {
+    margin-left: calc(var(--p-space-100) * -1);
+    color: var(--p-color-text-critical-accent);
+  }
+
+  .ui-label-optional {
+    color: var(--p-color-text-secondary);
+    font-weight: var(--p-font-weight-regular);
+  }
+}
