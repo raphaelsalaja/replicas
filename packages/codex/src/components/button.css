@@ -3,6 +3,7 @@
     --button-height: var(--control-md);
     --button-gutter: 16px;
     --button-fg: var(--text-primary);
+    --button-fg-hover: var(--button-fg);
     --button-bg: var(--button-secondary-bg);
     --button-bg-hover: var(--button-secondary-bg-hover);
     --button-bg-active: var(--button-secondary-bg-hover);
@@ -19,14 +20,14 @@
     margin: 0;
     padding: 0 var(--button-gutter);
     border: 1px solid var(--button-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     corner-shape: var(--corner-shape);
     background-color: var(--button-bg);
     color: var(--button-fg);
     font-family: inherit;
     font-size: var(--font-size-regular);
-    font-weight: var(--font-weight-normal);
-    line-height: 18px;
+    font-weight: 400;
+    line-height: 1;
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
@@ -41,6 +42,7 @@
       &:hover:not([data-disabled], [data-loading]) {
         border-color: var(--button-border-hover);
         background-color: var(--button-bg-hover);
+        color: var(--button-fg-hover);
       }
     }
 
@@ -77,6 +79,7 @@
     --button-height: var(--control-sm);
     --button-gutter: 8px;
 
+    border-radius: var(--radius-sm);
     font-size: var(--font-size-small);
   }
 
@@ -120,10 +123,15 @@
   }
 
   .ui-button[data-variant="ghost"] {
-    --button-fg: var(--text-tertiary);
+    --button-fg: var(--text-secondary);
     --button-bg: transparent;
     --button-bg-hover: var(--ghost-bg-hover);
     --button-bg-active: var(--ghost-bg-active);
+  }
+
+  .ui-button[data-variant="ghost"][data-icon-only] {
+    --button-fg: var(--text-tertiary);
+    --button-fg-hover: var(--text-secondary);
   }
 
   .ui-button[data-variant="accent"] {
