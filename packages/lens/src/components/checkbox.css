@@ -1,0 +1,57 @@
+[data-style="lens"] {
+  .ui-checkbox {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--lens-hairline-checkbox);
+    border-radius: 4px;
+    outline: none;
+    background: var(--lens-background-secondary);
+    color: var(--lens-white);
+    cursor: pointer;
+    transition: all var(--duration-popup);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
+        border-color: var(--lens-hairline-hover);
+        background: var(--lens-background-tertiary);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--lens-focus-element);
+    }
+
+    &[data-checked],
+    &[data-indeterminate] {
+      border-color: var(--lens-green);
+      background: var(--lens-green);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-checkbox-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+
+    & svg {
+      width: 10px;
+      height: 10px;
+    }
+  }
+}

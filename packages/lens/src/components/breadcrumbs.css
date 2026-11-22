@@ -1,0 +1,64 @@
+[data-style="lens"] {
+  .ui-breadcrumbs {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-12);
+  }
+
+  .ui-breadcrumbs-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-breadcrumbs-item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .ui-breadcrumbs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 4px;
+    outline: none;
+    color: var(--lens-text-secondary);
+    text-decoration: none;
+    transition: all var(--duration-popup) ease-out;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--lens-text-primary);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--lens-focus-element);
+    }
+  }
+
+  .ui-breadcrumbs-page {
+    overflow: hidden;
+    color: var(--lens-text-primary);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-breadcrumbs-separator {
+    display: inline-flex;
+    color: var(--lens-text-tertiary);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

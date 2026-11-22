@@ -1,0 +1,49 @@
+@keyframes lens-spinner-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+[data-style="lens"] {
+  .ui-spinner {
+    --spinner-size: 16px;
+
+    box-sizing: border-box;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--spinner-size);
+    height: var(--spinner-size);
+    border: 2px solid var(--lens-spinner-track);
+    border-top-color: var(--lens-spinner);
+    border-radius: 50%;
+    vertical-align: middle;
+    animation: lens-spinner-spin var(--duration-spinner) linear infinite;
+  }
+
+  .ui-spinner[data-size="small"] {
+    --spinner-size: 12px;
+
+    border-width: 1.5px;
+  }
+
+  .ui-spinner[data-size="medium"] {
+    --spinner-size: 16px;
+  }
+
+  .ui-spinner[data-size="large"] {
+    --spinner-size: 24px;
+
+    animation-duration: var(--duration-spinner-large);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-spinner,
+    .ui-spinner[data-size="large"] {
+      animation-duration: 2s;
+    }
+  }
+}

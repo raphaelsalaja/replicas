@@ -1,0 +1,68 @@
+[data-style="lens"] {
+  .ui-badge {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: var(--lens-count-bg);
+    color: var(--lens-blackberry-black);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-badge[data-variant="testnet"] {
+    gap: 8px;
+    height: 24px;
+    padding: 4px 8px;
+    border-radius: 24px;
+    background: var(--lens-badge-testnet);
+    color: var(--lens-white);
+    letter-spacing: 0.000490775em;
+  }
+
+  .ui-badge[data-variant="success"] {
+    background: var(--lens-green-ghost-bg);
+    color: var(--lens-green-ghost);
+  }
+
+  .ui-badge[data-variant="warning"] {
+    background: color-mix(in srgb, var(--lens-badge-testnet) 12%, transparent);
+    color: var(--lens-badge-testnet);
+  }
+
+  .ui-badge[data-variant="error"] {
+    background: var(--lens-red-ghost-bg);
+    color: var(--lens-red-ghost);
+  }
+
+  .ui-badge[data-variant="info"] {
+    background: var(--lens-blue-a1);
+    color: var(--lens-blue);
+  }
+
+  .ui-badge[data-size="small"] {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .ui-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}

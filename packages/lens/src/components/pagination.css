@@ -1,0 +1,79 @@
+[data-style="lens"] {
+  .ui-pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+  }
+
+  .ui-pagination-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    min-width: 32px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    outline: none;
+    background: transparent;
+    color: var(--lens-text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: all var(--duration-short);
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-current="page"]) {
+        background: var(--lens-background-quaternary);
+        color: var(--lens-blackberry-black);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--lens-ring-control-focus);
+    }
+
+    &[aria-current="page"] {
+      background: var(--lens-white);
+      box-shadow: var(--lens-ring-control);
+      color: var(--lens-text-primary);
+    }
+
+    &[data-direction] {
+      padding: 0;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-pagination[data-size="small"] .ui-pagination-button {
+    height: 24px;
+    min-width: 24px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .ui-pagination-gap {
+    min-width: 20px;
+    color: var(--lens-text-tertiary);
+    font-size: 13px;
+    text-align: center;
+  }
+}
