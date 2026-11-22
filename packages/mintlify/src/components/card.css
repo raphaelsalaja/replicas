@@ -13,6 +13,7 @@
     font-family: inherit;
     font-size: var(--font-size-regular);
     line-height: 24px;
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
   }
 
   &[data-theme="dark"] .ui-card {

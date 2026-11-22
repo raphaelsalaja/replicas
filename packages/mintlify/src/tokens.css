@@ -10,8 +10,8 @@
   --mint-grey-7: #cecece;
   --mint-grey-8: #bbbbbb;
   --mint-grey-9: #8d8d8d;
-  --mint-grey-10: #838383;
-  --mint-grey-11: #646464;
+  --mint-grey-10: #707070;
+  --mint-grey-11: #4a4a4a;
   --mint-grey-12: #202020;
 
   --mint-gray-50: rgb(243 246 244);
@@ -209,10 +209,8 @@
   --badge-purple-text: #7e22ce;
   --badge-white-bg: rgb(255 255 255 / 0.95);
   --badge-white-text: rgb(11 12 14 / 0.6);
-  --badge-white-ring: rgb(11 12 14 / 0.08);
   --badge-surface-bg: var(--badge-white-bg);
   --badge-surface-text: #78787a;
-  --badge-surface-ring: var(--badge-white-ring);
   --badge-destructive-text: #e6483d;
 
   --shadow-low: var(--mint-shadow-weak);
@@ -226,6 +224,9 @@
   --font-regular:
     "Inter", "Inter Variable", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-dashboard:
+    "Mintlify Inter", ui-sans-serif, system-ui, -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
   --font-monospace:
     "Paper Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
     monospace;
@@ -329,7 +330,7 @@
 
   --mint-shadow-inset: inset 0 0 0 0.5px rgb(255 255 255 / 0.16);
   --mint-shadow-border: 0 0 0 0.5px rgb(0 0 0 / 0.16);
-  --mint-shadow-layer-1: 0 1px 2px 0.5px rgb(0 0 0 / 0.44);
+  --mint-shadow-layer-1: 0 1px 2px 0.5px rgb(0 0 0 / 0.4);
   --mint-shadow-layer-2: 0 4px 2px -1px rgb(0 0 0 / 0.24);
   --mint-shadow-layer-3: 0 8px 4px -2px rgb(0 0 0 / 0.05);
   --mint-shadow-layer-4: 0 16px 8px -4px rgb(0 0 0 / 0.05);
@@ -400,7 +401,7 @@
   --text-faint: var(--mint-gray-500);
 
   --button-secondary-bg: var(--mint-surface-2);
-  --button-secondary-bg-hover: color-mix(in srgb, #ffffff 4%, var(--mint-surface-2));
+  --button-secondary-bg-hover: color-mix(in srgb, #ffffff 2%, var(--mint-surface-2));
   --button-ring: rgb(255 255 255 / 0.1);
   --button-ring-hover: rgb(255 255 255 / 0.16);
   --button-ghost-border: rgb(255 255 255 / 0.1);
@@ -450,7 +451,6 @@
   --badge-purple-text: #d8b4fe;
   --badge-surface-bg: #262727;
   --badge-surface-text: #d7d7d7;
-  --badge-surface-ring: rgb(255 255 255 / 0.14);
 
   --shadow-low: var(--mint-shadow-weak);
   --shadow-menu: 0 0 0 0 transparent;
