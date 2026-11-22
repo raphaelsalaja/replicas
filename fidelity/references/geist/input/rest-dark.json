@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://vercel.com/geist/input",
-  "capturedAt": "2026-11-22T02:37:16.315Z",
+  "capturedAt": "2026-11-22T12:45:46.678Z",
   "parts": {
     "Input": {
       "box": {
-        "width": 194,
+        "width": 215,
         "height": 36
       },
       "styles": {
-        "width": "194px",
+        "width": "215px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -72,7 +72,7 @@
           "right": "auto",
           "bottom": "auto",
           "left": "auto",
-          "width": "170px",
+          "width": "191px",
           "height": "18px",
           "min-height": "auto",
           "padding-top": "0px",
@@ -135,11 +135,11 @@
     },
     "Frame": {
       "box": {
-        "width": 194,
+        "width": 215,
         "height": 36
       },
       "styles": {
-        "width": "194px",
+        "width": "215px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",

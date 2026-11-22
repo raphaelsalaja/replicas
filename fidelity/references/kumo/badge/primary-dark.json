@@ -4,15 +4,15 @@
   "state": "primary",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/badge",
-  "capturedAt": "2026-11-22T02:41:58.194Z",
+  "capturedAt": "2026-11-22T12:46:09.161Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 60.67,
+        "width": 62,
         "height": 20
       },
       "styles": {
-        "width": "60.6719px",
+        "width": "62px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "2px",

@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://design.interfere.com/tabs",
-  "capturedAt": "2026-11-22T02:42:30.155Z",
+  "capturedAt": "2026-11-22T12:45:47.085Z",
   "parts": {
     "List": {
       "box": {
-        "width": 217.22,
+        "width": 214,
         "height": 28
       },
       "styles": {
-        "width": "217.219px",
+        "width": "214px",
         "height": "28px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -136,11 +136,11 @@
     },
     "Tab": {
       "box": {
-        "width": 70.98,
+        "width": 70,
         "height": 28
       },
       "styles": {
-        "width": "70.9844px",
+        "width": "70px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",

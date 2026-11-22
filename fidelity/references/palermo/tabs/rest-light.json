@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/tabs",
-  "capturedAt": "2026-11-22T02:39:24.798Z",
+  "capturedAt": "2026-11-22T12:45:54.628Z",
   "parts": {
     "List": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Active": {
       "box": {
-        "width": 46.78,
+        "width": 48,
         "height": 48
       },
       "styles": {
-        "width": "46.7812px",
+        "width": "48px",
         "height": "48px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -139,7 +139,7 @@
           "right": "0px",
           "bottom": "-1px",
           "left": "0px",
-          "width": "46.7812px",
+          "width": "48px",
           "height": "2px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -202,11 +202,11 @@
     },
     "Tab": {
       "box": {
-        "width": 62.72,
+        "width": 63,
         "height": 48
       },
       "styles": {
-        "width": "62.7188px",
+        "width": "63px",
         "height": "48px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -266,7 +266,7 @@
           "right": "0px",
           "bottom": "-1px",
           "left": "0px",
-          "width": "62.7188px",
+          "width": "63px",
           "height": "2px",
           "min-height": "0px",
           "padding-top": "0px",

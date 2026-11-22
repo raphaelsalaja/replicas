@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://www.mintlify.com/docs/components/tabs",
-  "capturedAt": "2026-11-22T02:49:42.694Z",
+  "capturedAt": "2026-11-22T12:45:53.486Z",
   "parts": {
     "List": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Active": {
       "box": {
-        "width": 53.61,
+        "width": 55.2,
         "height": 47
       },
       "styles": {
-        "width": "53.6094px",
+        "width": "55.2031px",
         "height": "47px",
         "min-height": "0px",
         "padding-top": "12px",
@@ -142,11 +142,11 @@
     },
     "Tab": {
       "box": {
-        "width": 96.69,
+        "width": 98.02,
         "height": 47
       },
       "styles": {
-        "width": "96.6875px",
+        "width": "98.0156px",
         "height": "47px",
         "min-height": "0px",
         "padding-top": "12px",
