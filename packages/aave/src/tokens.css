@@ -251,6 +251,7 @@
 
 @supports (color: color(display-p3 1 1 1)) {
   [data-style="aave"] {
+    --purple-1: color(display-p3 0.443137 0.431373 0.952941);
     --data-yellow: color(display-p3 0.858824 0.643137 0);
     --data-blue: color(display-p3 0.219608 0.690196 0.960784);
     --data-purple: color(display-p3 0.513726 0.478431 1);
@@ -352,4 +353,10 @@
 
   --wght-regular: "wght" 400, "opsz" 14;
   --wght-medium: "wght" 500, "opsz" 16;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  [data-style="aave"][data-theme="dark"] {
+    --purple-1: color(display-p3 0.576471 0.568628 0.968627);
+  }
 }

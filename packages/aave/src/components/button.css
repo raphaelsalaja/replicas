@@ -32,7 +32,6 @@
     transition:
       box-shadow var(--duration-button),
       background-color var(--duration-button),
-      color 0.2s,
       transform var(--duration-button);
 
     &::before {
@@ -109,6 +108,11 @@
     padding-inline: 0;
     border-radius: 0;
     overflow: visible;
+    transition:
+      box-shadow var(--duration-button),
+      background-color var(--duration-button),
+      color 0.2s,
+      transform var(--duration-button);
 
     &::before {
       display: none;
@@ -144,7 +148,7 @@
 
   .ui-button[data-size="xl"] {
     height: 40px;
-    padding: 0 18px;
+    padding: 20px 18px;
   }
 
   .ui-button:is([data-variant="text"], [data-variant="ghost"]):not([data-icon-only]) {
