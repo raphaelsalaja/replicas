@@ -1,0 +1,130 @@
+[data-style="notion"] {
+  .ui-code-block {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-code);
+    background-color: var(--cd-codBloBac);
+    color: var(--c-texSec);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+  }
+
+  .ui-code-block-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 4px 6px 0 16px;
+  }
+
+  .ui-code-block-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-code-block-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .ui-code-block-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--c-icoSec);
+    cursor: pointer;
+    outline: none;
+    transition: background var(--duration-highlight) var(--ease-highlight);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ca-bacIntTra);
+      }
+    }
+
+    &:active {
+      background-color: var(--ca-bacIntPre);
+    }
+
+    &[data-copied] {
+      color: var(--c-greTexAccPri);
+    }
+  }
+
+  .ui-code-block-content {
+    box-sizing: border-box;
+    max-height: 360px;
+    margin: 0;
+    padding: 8px 16px 16px;
+    overflow: auto;
+    color: var(--c-texPri);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 20px;
+    tab-size: 2;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    & code {
+      font: inherit;
+    }
+  }
+
+  .ui-code-block-content[data-wrap] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-code-block-content[data-line-numbers] {
+    padding-left: 0;
+
+    & code {
+      counter-reset: line;
+    }
+  }
+
+  .ui-code-block-line {
+    counter-increment: line;
+
+    &::before {
+      content: counter(line);
+      display: inline-block;
+      width: 2.5em;
+      margin-right: 12px;
+      color: var(--c-texTer);
+      text-align: right;
+      user-select: none;
+    }
+  }
+}

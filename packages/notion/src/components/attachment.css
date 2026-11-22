@@ -1,0 +1,132 @@
+[data-style="notion"] {
+  .ui-attachment {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 240px;
+    height: 28px;
+    padding: 2px 4px;
+    border: 1px solid var(--c-borPri);
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--c-texAccPri);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-attachment-preview {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    color: var(--c-icoSec);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-attachment:has(.ui-attachment-info) {
+    gap: 10px;
+    min-width: 210px;
+    height: 64px;
+    padding: 12px 14px 12px 12px;
+    border: none;
+    border-radius: var(--radius-menu);
+    background-color: var(--c-bacEle);
+    box-shadow: var(--c-shaOutSm);
+
+    .ui-attachment-preview {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-control);
+      background-color: var(--ca-bacTerTra);
+
+      & svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .ui-attachment-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-attachment-name {
+    min-width: 0;
+    padding-inline-end: 6px;
+    overflow: hidden;
+    color: inherit;
+    font-weight: var(--font-weight-normal);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-attachment:has(.ui-attachment-info) .ui-attachment-name {
+    color: var(--c-texPri);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+  }
+
+  .ui-attachment-meta {
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-attachment-remove {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0 0 0 -2px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--c-texSec);
+    cursor: pointer;
+    outline: none;
+    transition: background var(--duration-hover) var(--ease-hover);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ca-palTraGra300);
+        color: var(--c-texPri);
+      }
+    }
+  }
+}

@@ -1,0 +1,195 @@
+[data-style="notion"] {
+  .ui-model-selector-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    margin: 0;
+    padding: 0 12px;
+    border: none;
+    border-radius: 50px;
+    background-color: transparent;
+    color: var(--c-texSec);
+    font-family: inherit;
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: background var(--duration-hover) var(--ease-hover);
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ca-butHovBac);
+      }
+    }
+
+    &:active {
+      background-color: var(--ca-butPreBac);
+    }
+
+    &[data-popup-open] {
+      background-color: var(--ca-butHovBac);
+    }
+  }
+
+  .ui-model-selector-chevron {
+    display: none;
+  }
+
+  .ui-model-selector-positioner {
+    outline: none;
+  }
+
+  .ui-model-selector-popup {
+    box-sizing: border-box;
+    width: 300px;
+    max-width: var(--available-width);
+    padding: 4px;
+    border-radius: var(--radius-menu);
+    background-color: var(--c-popBac);
+    box-shadow: var(--c-shaOutLg);
+    color: var(--c-texPri);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-tight);
+    outline: 1px solid transparent;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--duration-popup) var(--ease-popup),
+      transform var(--duration-popup) var(--ease-popup);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  .ui-model-selector-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .ui-model-selector-label {
+    padding: 10px 8px 8px;
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 14px;
+    user-select: none;
+  }
+
+  .ui-model-selector-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 4px 8px;
+    border-radius: var(--radius-control);
+    color: var(--c-texPri);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition: background var(--duration-highlight) var(--ease-highlight);
+
+    &[data-highlighted] {
+      background-color: var(--ca-bacIntTra);
+    }
+
+    &[data-disabled] {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    &:has(.ui-model-selector-description) {
+      align-items: flex-start;
+    }
+  }
+
+  .ui-model-selector-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: var(--c-icoPri);
+
+    & :is(svg, img) {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-model-selector-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-model-selector-name {
+    overflow: hidden;
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-model-selector-description {
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    line-height: 16.8px;
+  }
+
+  .ui-model-selector-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    align-self: center;
+    padding: 2px 4px;
+    border-radius: var(--radius-tag);
+    background-color: var(--c-betBac);
+    color: var(--c-betTex);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.3;
+  }
+
+  .ui-model-selector-item:has(.ui-model-selector-description) .ui-model-selector-badge {
+    align-self: flex-start;
+    margin-top: 1px;
+  }
+
+  .ui-model-selector-indicator {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 20px;
+    color: var(--c-texPri);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-model-selector-separator {
+    height: 1px;
+    margin: 4px 8px;
+    background-color: var(--ca-borSecTra);
+  }
+}

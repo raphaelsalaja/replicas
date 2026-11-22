@@ -1,0 +1,105 @@
+@keyframes notion-terminal-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+[data-style="notion"] {
+  .ui-terminal {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-code);
+    background-color: var(--cd-codBloBac);
+    color: var(--c-texSec);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 4px 6px 0 16px;
+  }
+
+  .ui-terminal-command {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--c-texPri);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-terminal-prompt {
+    color: var(--c-texTer);
+    user-select: none;
+  }
+
+  .ui-terminal-status {
+    flex-shrink: 0;
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-terminal[data-status="error"] .ui-terminal-status {
+    color: var(--c-redTexAccPri);
+  }
+
+  .ui-terminal[data-status="done"] .ui-terminal-status {
+    color: var(--c-greTexAccPri);
+  }
+
+  .ui-terminal-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .ui-terminal-output {
+    box-sizing: border-box;
+    max-height: 210px;
+    margin: 0;
+    padding: 4px 16px 16px;
+    overflow: auto;
+    color: var(--c-texSec);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+  }
+
+  .ui-terminal[data-status="running"] .ui-terminal-output::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 1px;
+    background-color: var(--c-texSec);
+    vertical-align: text-bottom;
+    animation: notion-terminal-cursor 1s steps(1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-terminal[data-status="running"] .ui-terminal-output::after {
+      animation: none;
+    }
+  }
+}

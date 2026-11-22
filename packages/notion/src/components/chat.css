@@ -1,0 +1,102 @@
+[data-style="notion"] {
+  .ui-chat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    color: var(--c-texPri);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-chat-viewport {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ca-borStrTra) transparent;
+    outline: none;
+  }
+
+  .ui-chat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .ui-chat-scroll-button {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 6px;
+    border: none;
+    border-radius: var(--radius-bubble);
+    background-color: var(--c-priBla);
+    box-shadow: var(--c-scrBotSha);
+    color: var(--c-whi);
+    translate: -50% 0;
+    cursor: pointer;
+    animation: notion-chat-scroll-button-in var(--duration-scroll-button) var(--ease-scroll-button);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      translate: 0 1px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow:
+        var(--c-scrBotSha),
+        var(--c-focSha);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  .ui-chat-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 16px 24px;
+    text-align: start;
+  }
+
+  .ui-chat-empty-title {
+    margin: 0;
+    color: var(--c-texPri);
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-semibold);
+    line-height: 22px;
+  }
+
+  .ui-chat-empty-description {
+    margin: 0;
+    color: var(--c-texSec);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+}
+
+@keyframes notion-chat-scroll-button-in {
+  from {
+    opacity: 0;
+    translate: -50% 8px;
+  }
+}

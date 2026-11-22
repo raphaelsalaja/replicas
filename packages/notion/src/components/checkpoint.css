@@ -1,0 +1,70 @@
+[data-style="notion"] {
+  .ui-checkpoint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--c-texTer);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      margin-left: 2px;
+      background-color: var(--ca-borSecTra);
+    }
+  }
+
+  .ui-checkpoint-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--c-icoTer);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-checkpoint-label {
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+  }
+
+  .ui-checkpoint-trigger {
+    order: 1;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 24px;
+    margin: 0;
+    padding: 0 6px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--c-texSec);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    outline: none;
+    transition: background var(--duration-highlight) var(--ease-highlight);
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ca-bacIntTra);
+      }
+    }
+
+    &:active {
+      background-color: var(--ca-bacIntPre);
+    }
+  }
+}

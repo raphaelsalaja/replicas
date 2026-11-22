@@ -1,0 +1,218 @@
+@keyframes notion-plan-shimmer {
+  0% {
+    mask-position: 100% 0;
+  }
+
+  57.1429%,
+  100% {
+    mask-position: 0 0;
+  }
+}
+
+[data-style="notion"] {
+  .ui-plan {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--c-borPri);
+    border-radius: var(--radius-dialog);
+    background-color: var(--c-bacEle);
+    color: var(--c-texPri);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-plan-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 40px;
+    margin: 0;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--c-texPri);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: background var(--duration-highlight) var(--ease-highlight);
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ca-staHov);
+      }
+    }
+  }
+
+  .ui-plan-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: var(--c-icoSec);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-plan-title {
+    flex: 1;
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-plan-progress {
+    flex-shrink: 0;
+    color: var(--c-texTer);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-plan-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--c-icoSec);
+    transition: transform var(--duration-chevron) var(--ease-chevron);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-plan-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: var(--collapsible-panel-height);
+    padding: 0 12px 12px;
+    overflow: hidden;
+    transition:
+      height var(--duration-expand) var(--ease-expand),
+      opacity var(--duration-expand) var(--ease-expand),
+      padding-block var(--duration-expand) var(--ease-expand);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-plan-description {
+    margin: 0;
+    color: var(--c-texSec);
+  }
+
+  .ui-plan-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-plan-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 1px 0;
+    color: var(--c-texPri);
+  }
+
+  .ui-plan-step-indicator {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin: 3px 2px 0;
+    border: 1.5px solid var(--c-borPri);
+    border-radius: 3px;
+    color: var(--c-bluTexInvPri);
+    transition: background var(--duration-highlight) var(--ease-highlight);
+
+    & svg {
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+    }
+  }
+
+  .ui-plan-step[data-status="running"] {
+    .ui-plan-step-indicator {
+      border-color: var(--c-bluBacAccPri);
+    }
+
+    .ui-plan-step-label {
+      mask-image: linear-gradient(90deg, #000 40%, #0003 50%, #000 60%);
+      mask-size: 300% 100%;
+      mask-repeat: no-repeat;
+      animation: notion-plan-shimmer var(--duration-shimmer-text) linear infinite;
+    }
+  }
+
+  .ui-plan-step[data-status="done"] {
+    .ui-plan-step-label {
+      opacity: 0.5;
+      text-decoration: line-through;
+    }
+
+    .ui-plan-step-indicator {
+      border-color: transparent;
+      background-color: var(--c-bluBacAccPri);
+
+      & svg {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ui-plan-step[data-status="error"] {
+    color: var(--c-redTexAccPri);
+
+    .ui-plan-step-indicator {
+      border-color: var(--c-redTexAccPri);
+    }
+  }
+
+  .ui-plan-step-label {
+    min-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-plan-step[data-status="running"] .ui-plan-step-label {
+      mask-image: none;
+      animation: none;
+    }
+
+    .ui-plan-content,
+    .ui-plan-chevron {
+      transition: none;
+    }
+  }
+}
