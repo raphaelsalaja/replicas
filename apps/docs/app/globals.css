@@ -206,6 +206,7 @@ body {
 
 .search-trigger {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 1ch;
   height: 30px;
