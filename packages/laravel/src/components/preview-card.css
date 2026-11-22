@@ -1,0 +1,55 @@
+[data-style="laravel"] {
+  .ui-preview-card-trigger {
+    border-radius: var(--radius-sm);
+    color: var(--text-color-brand);
+    font-weight: var(--font-weight-medium);
+    text-decoration-line: underline;
+    text-decoration-color: var(--border-color-brand-weak);
+    text-underline-offset: 40%;
+    outline: none;
+
+    &:hover {
+      text-decoration-color: var(--border-color-brand);
+    }
+
+    &:focus-visible {
+      text-decoration-color: transparent;
+      box-shadow: var(--shadow-xs-selected);
+    }
+  }
+
+  .ui-preview-card-positioner {
+    outline: none;
+  }
+
+  .ui-preview-card-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 288px;
+    max-width: var(--available-width);
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-dropdown);
+    color: var(--text-color-strong);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    outline: none;
+    transition-property: var(--default-transition-property);
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-out);
+
+    &[data-starting-style] {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+      transition: none;
+    }
+  }
+}

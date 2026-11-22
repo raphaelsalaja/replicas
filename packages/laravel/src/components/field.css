@@ -1,0 +1,60 @@
+[data-style="laravel"] {
+  .ui-field {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .ui-field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-color-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    user-select: none;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-field-item .ui-field-label {
+    font-weight: var(--font-weight-normal);
+
+    &:not([data-disabled]) {
+      color: var(--text-color-default);
+    }
+  }
+
+  .ui-field-label + .ui-field-description {
+    margin-top: -8px;
+  }
+
+  .ui-field-description {
+    margin: 0;
+    color: var(--text-color-weak);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-normal);
+    line-height: calc(var(--text-xs) * var(--text-xs--line-height));
+  }
+
+  .ui-field-error {
+    color: var(--text-color-danger);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-normal);
+    line-height: calc(var(--text-xs) * var(--text-xs--line-height));
+  }
+
+  .ui-field-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    & .ui-field-description {
+      padding-left: 34px;
+    }
+  }
+}

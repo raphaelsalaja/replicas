@@ -1,0 +1,58 @@
+{
+  "button": {
+    "variant": ["black", "dark", "white", "primary", "danger", "ghost", "danger-outline", "icon", "icon-outline"],
+    "size": ["xsmall", "small", "default", "large"],
+    "features": ["iconOnly", "loading"]
+  },
+  "input": {
+    "size": ["default", "large"]
+  },
+  "select": {
+    "size": ["default", "large"]
+  },
+  "tabs": {
+    "variant": ["default", "segmented-control"]
+  },
+  "toggle": {
+    "features": ["iconOnly"]
+  },
+  "avatar": {
+    "size": ["20", "24", "32", "80"],
+    "shape": ["circle", "square"]
+  },
+  "dialog": {
+    "size": ["md", "lg", "xl", "7xl"]
+  },
+  "badge": {
+    "variant": ["gray", "brand", "brand-strong", "brand-weaker", "danger", "danger-strong", "info", "warning", "warning-strong", "success"],
+    "size": ["default", "small"],
+    "features": ["dot"]
+  },
+  "tag": {
+    "variant": ["gray", "brand", "danger", "info", "warning", "success"],
+    "size": ["default", "small"],
+    "features": ["color", "remove"]
+  },
+  "label": {
+    "features": ["required", "optional"]
+  },
+  "link": {
+    "variant": ["brand", "info", "danger", "strong", "default", "weak", "warning", "white"]
+  },
+  "text": {
+    "variant": ["2xs", "xs", "sm", "base", "xl"],
+    "tone": ["strong", "default", "weak", "weaker"]
+  },
+  "banner": {
+    "variant": ["info", "warning", "danger"]
+  },
+  "card": {
+    "variant": ["default", "section"]
+  },
+  "table": {
+    "variant": ["default", "dense"]
+  },
+  "skeleton": {
+    "variant": ["text", "circle", "rect"]
+  }
+}

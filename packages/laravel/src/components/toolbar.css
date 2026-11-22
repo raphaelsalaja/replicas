@@ -1,0 +1,127 @@
+[data-style="laravel"] {
+  .ui-toolbar {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--radius-lg);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-dropdown);
+    color: var(--text-color-default);
+    font-size: var(--text-sm);
+    line-height: 20px;
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .ui-toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .ui-toolbar-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    min-width: 32px;
+    margin: 0;
+    padding: 0 8px;
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    outline: none;
+
+    &:hover:not([data-disabled]),
+    &[data-popup-open] {
+      background-color: var(--background-color-hovered);
+      color: var(--text-color-strong);
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--background-color-pressed);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--text-color-icon-alpha);
+    }
+  }
+
+  .ui-toolbar-input {
+    box-sizing: border-box;
+    height: 32px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 8px;
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-color-strong);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-normal);
+    outline: none;
+
+    &::placeholder {
+      color: var(--text-color-weak);
+    }
+
+    &:focus {
+      background-color: var(--background-color-hovered);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-toolbar-separator {
+    flex-shrink: 0;
+    border: 0 solid var(--border-color-weak);
+
+    &[data-orientation="vertical"] {
+      width: 0;
+      height: 20px;
+      margin: 0 4px;
+      border-left-width: 1px;
+    }
+
+    &[data-orientation="horizontal"] {
+      height: 0;
+      margin: 4px 0;
+      border-bottom-width: 1px;
+    }
+  }
+}

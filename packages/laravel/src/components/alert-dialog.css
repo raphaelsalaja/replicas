@@ -1,0 +1,66 @@
+[data-style="laravel"] {
+  .ui-alert-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--overlay);
+    transition: opacity var(--duration-dialog) var(--ease-dialog);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  .ui-alert-dialog-popup {
+    box-sizing: border-box;
+    position: fixed;
+    top: 25%;
+    left: 50%;
+    translate: -50% -25%;
+    width: calc(100vw - 32px);
+    max-width: 448px;
+    max-height: calc(100dvh - 12%);
+    padding: 8px;
+    border-radius: var(--radius-3xl);
+    background-color: color-mix(in srgb, var(--background-color-default) 60%, transparent);
+    box-shadow: var(--shadow-xs);
+    backdrop-filter: blur(1px);
+    color: var(--text-color-default);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    outline: none;
+    transition: all var(--duration-dialog) var(--ease-in-out);
+    animation: laravel-dialog-in var(--duration-dialog) var(--ease-dialog);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      z-index: -1;
+      border-radius: var(--radius-2xl);
+      background-color: var(--background-color-default);
+      box-shadow: var(--shadow-dialog-surface);
+      transition: all var(--duration-dialog) var(--ease-in-out);
+    }
+
+    &[data-ending-style] {
+      animation: laravel-dialog-out var(--duration-dialog) var(--ease-dialog) forwards;
+    }
+  }
+
+  .ui-alert-dialog-title {
+    margin: 0;
+    color: var(--text-color-strong);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 24px;
+  }
+
+  .ui-alert-dialog-description {
+    margin: 0;
+    color: var(--text-color-default);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+}

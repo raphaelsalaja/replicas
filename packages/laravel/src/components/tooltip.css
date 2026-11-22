@@ -1,0 +1,106 @@
+[data-style="laravel"] {
+  .ui-tooltip-popup {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 288px;
+    padding: 4px 12px;
+    border-radius: var(--radius-md);
+    background-color: var(--background-color-stronger);
+    box-shadow: var(--shadow-xs);
+    color: var(--text-color-white);
+    font-family: var(--font-sans);
+    font-size: var(--text-2xs);
+    line-height: 16px;
+    animation: laravel-tooltip-in-bottom var(--duration-tooltip-in) var(--ease-out) both;
+
+    &[data-side="top"] {
+      animation-name: laravel-tooltip-in-top;
+    }
+
+    &[data-side="left"] {
+      animation-name: laravel-tooltip-in-left;
+    }
+
+    &[data-side="right"] {
+      animation-name: laravel-tooltip-in-right;
+    }
+
+    &[data-ending-style] {
+      animation: laravel-tooltip-out var(--duration-tooltip-out) var(--ease-out) forwards;
+    }
+  }
+
+  &[data-theme="dark"] .ui-tooltip-popup {
+    color: var(--slate-dark-1);
+  }
+
+  .ui-tooltip-label {
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-tooltip-popup > kbd {
+    margin-right: -6px;
+  }
+}
+
+@keyframes laravel-tooltip-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes laravel-tooltip-in-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes laravel-tooltip-in-left {
+  from {
+    opacity: 0;
+    transform: translate(0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0);
+  }
+}
+
+@keyframes laravel-tooltip-in-right {
+  from {
+    opacity: 0;
+    transform: translate(-0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0);
+  }
+}
+
+@keyframes laravel-tooltip-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

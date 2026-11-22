@@ -1,0 +1,58 @@
+[data-style="laravel"] {
+  .ui-collapsible-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    user-select: none;
+    cursor: default;
+    outline: none;
+
+    &:hover:not([data-disabled]) {
+      color: var(--text-color-strong);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-collapsible-caret {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    color: currentColor;
+    transform: rotate(-90deg);
+    transition: transform var(--default-transition-duration) var(--ease-in-out);
+
+    [data-panel-open] > & {
+      transform: none;
+    }
+  }
+
+  .ui-collapsible-panel {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    transition: height var(--default-transition-duration) var(--ease-in-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+}

@@ -1,0 +1,278 @@
+[data-style="laravel"] {
+  .ui-button {
+    --btn-bg: transparent;
+    --btn-border: transparent;
+    --btn-hover-overlay: transparent;
+    --btn-highlight: inset 0 1px rgb(255 255 255 / 0.15);
+    --btn-icon: currentColor;
+
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-color-strong);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: calc(var(--text-sm) * var(--text-sm--line-height));
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--btn-icon);
+    }
+  }
+
+  .ui-button:is(
+      [data-variant="black"],
+      [data-variant="dark"],
+      [data-variant="white"],
+      [data-variant="primary"],
+      [data-variant="danger"],
+      [data-variant="secondary"],
+      [data-variant="dangerous"]
+    ) {
+    border-color: transparent;
+    background-color: var(--btn-border);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -10;
+      border-radius: calc(var(--radius-md) - 1px);
+      pointer-events: none;
+    }
+
+    &::before {
+      background-color: var(--btn-bg);
+      box-shadow: var(--shadow-xs);
+    }
+
+    &::after {
+      box-shadow: var(--btn-highlight);
+    }
+
+    &:hover:not([data-disabled])::after {
+      background-color: var(--btn-hover-overlay);
+    }
+
+    &[data-disabled]::before,
+    &[data-disabled]::after {
+      box-shadow: none;
+    }
+  }
+
+  .ui-button[data-variant="black"] {
+    --btn-bg: var(--background-color-stronger);
+    --btn-border: var(--border-color-stronger);
+    --btn-hover-overlay: rgb(255 255 255 / 0.1);
+    --btn-icon: var(--text-color-white);
+
+    color: var(--text-color-white);
+  }
+
+  .ui-button[data-variant="dark"] {
+    --btn-bg: #26292b;
+    --btn-border: #e5f2fe42;
+    --btn-hover-overlay: rgb(255 255 255 / 0.05);
+    --btn-highlight: none;
+    --btn-icon: #e1f1ff69;
+
+    color: #ecedee;
+  }
+
+  .ui-button:is([data-variant="white"], [data-variant="secondary"]) {
+    --btn-bg: var(--background-color-default);
+    --btn-border: var(--border-color-default);
+    --btn-hover-overlay: color-mix(in srgb, var(--background-color-stronger) 2.5%, transparent);
+    --btn-icon: var(--text-color-icon-alpha);
+
+    color: var(--text-color-strong);
+  }
+
+  .ui-button[data-variant="primary"] {
+    --btn-bg: var(--background-color-brand);
+    --btn-border: var(--border-color-brand);
+    --btn-hover-overlay: rgb(255 255 255 / 0.1);
+    --btn-icon: var(--text-color-white);
+
+    color: var(--text-color-white);
+  }
+
+  .ui-button:is([data-variant="danger"], [data-variant="dangerous"]) {
+    --btn-bg: var(--background-color-danger);
+    --btn-border: var(--border-color-danger);
+    --btn-hover-overlay: rgb(255 255 255 / 0.1);
+    --btn-icon: var(--text-color-white);
+
+    color: var(--text-color-white);
+  }
+
+  .ui-button:is([data-variant="ghost"], [data-variant="borderless"], [data-variant="muted"], [data-variant="link"]) {
+    color: var(--text-color-default);
+
+    &:hover:not([data-disabled]) {
+      background-color: var(--background-color-hovered);
+    }
+  }
+
+  .ui-button:is([data-variant="danger-outline"], [data-variant="dangerous-borderless"]) {
+    --btn-icon: var(--text-color-icon-danger);
+
+    border-color: var(--border-color-default);
+    background-color: var(--background-color-default);
+    color: var(--text-color-danger);
+
+    &:hover:not([data-disabled]) {
+      --btn-icon: var(--text-color-icon-danger-hovered);
+
+      border-color: var(--border-color-hovered);
+    }
+  }
+
+  &[data-theme="dark"] .ui-button[data-variant="black"] {
+    --btn-border: var(--slate-dark-12);
+    --btn-hover-overlay: rgb(0 0 0 / 0.08);
+    --btn-highlight: none;
+    --btn-icon: var(--slate-dark-1);
+
+    color: var(--slate-dark-1);
+  }
+
+  .ui-button:is([data-variant="icon"], [data-variant="circle"]) {
+    color: var(--text-color-icon-alpha);
+
+    &:hover:not([data-disabled]) {
+      background-color: var(--background-color-hovered);
+      box-shadow: var(--shadow-xs-hovered);
+      color: var(--text-color-icon-alpha-hovered);
+    }
+
+    &:focus-visible:not([data-disabled]) {
+      box-shadow: var(--shadow-xs-selected);
+      color: var(--text-color-icon-alpha-pressed);
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--background-color-default);
+      box-shadow: var(--shadow-xs-pressed);
+      color: var(--text-color-icon-alpha-pressed);
+    }
+
+    &:is([data-popup-open], [aria-expanded="true"]):not([data-disabled]) {
+      background-color: var(--background-color-default);
+      box-shadow: var(--shadow-xs-selected);
+    }
+  }
+
+  .ui-button[data-variant="icon-outline"] {
+    --btn-icon: var(--text-color-icon-alpha);
+
+    border-color: var(--border-color-default);
+    background-color: var(--background-color-default);
+    color: var(--text-color-strong);
+
+    &:hover:not([data-disabled]) {
+      border-color: var(--border-color-hovered);
+    }
+  }
+
+  .ui-button[data-size="xsmall"] {
+    min-height: 24px;
+    padding: 0 8px;
+  }
+
+  .ui-button[data-size="small"] {
+    min-height: 28px;
+    padding: 0 16px;
+  }
+
+  .ui-button:is([data-size="default"], [data-size="medium"], [data-size="normal"]) {
+    min-height: 32px;
+    padding: 0 16px;
+  }
+
+  .ui-button[data-size="large"] {
+    min-height: 40px;
+    padding: 0 20px;
+  }
+
+  .ui-button:is([data-icon-only], [data-variant="icon"], [data-variant="icon-outline"], [data-variant="circle"]) {
+    width: 32px;
+    height: 32px;
+    min-height: 0;
+    padding: 0;
+    border-radius: var(--radius-md);
+
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    &[data-size="xsmall"] {
+      width: 20px;
+      height: 20px;
+      border-radius: var(--radius-sm);
+
+      & svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    &[data-size="small"] {
+      width: 24px;
+      height: 24px;
+
+      & svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    &[data-size="large"] {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  .ui-button[data-loading] {
+    opacity: 1;
+    cursor: default;
+  }
+
+  .ui-button-spinner {
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--radius-rounded);
+    animation: laravel-spinner-spin var(--duration-spin) linear infinite;
+  }
+}

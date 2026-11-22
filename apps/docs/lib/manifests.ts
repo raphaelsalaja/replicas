@@ -5,6 +5,7 @@ import cursor from "@replicas/cursor/manifest.json";
 import geist from "@replicas/geist/manifest.json";
 import interfere from "@replicas/interfere/manifest.json";
 import kumo from "@replicas/kumo/manifest.json";
+import laravel from "@replicas/laravel/manifest.json";
 import linear from "@replicas/linear/manifest.json";
 import mintlify from "@replicas/mintlify/manifest.json";
 import family from "@replicas/family/manifest.json";
@@ -34,6 +35,7 @@ export const manifests: Record<StyleId, Manifest> = {
   family,
   shopify,
   stripe,
+  laravel,
 };
 
 export function axes(style: StyleId, slug: string) {

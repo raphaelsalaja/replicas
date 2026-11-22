@@ -1,0 +1,82 @@
+[data-style="laravel"] {
+  .ui-pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+  }
+
+  .ui-pagination-button {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: 20px;
+    cursor: default;
+    outline: none;
+
+    &:hover:not(:disabled, [aria-current="page"]) {
+      background-color: var(--background-color-hovered);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+
+    &[aria-current="page"] {
+      border-color: var(--border-color-default);
+      background-color: var(--background-color-default);
+      box-shadow: var(--shadow-xs);
+      color: var(--text-color-strong);
+    }
+
+    &[data-direction] {
+      padding: 0;
+      color: var(--text-color-icon-alpha);
+
+      &:hover:not(:disabled) {
+        color: var(--text-color-icon-alpha-hovered);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .ui-pagination[data-size="small"] .ui-pagination-button {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-pagination-gap {
+    min-width: 20px;
+    color: var(--text-color-weak);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+}

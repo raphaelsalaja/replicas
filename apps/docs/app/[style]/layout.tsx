@@ -3,6 +3,7 @@ import "@replicas/family/fonts.css";
 import "@replicas/geist/fonts.css";
 import "@replicas/interfere/fonts.css";
 import "@replicas/kumo/fonts.css";
+import "@replicas/laravel/fonts.css";
 import "@replicas/lens/fonts.css";
 import "@replicas/linear/fonts.css";
 import "@replicas/mintlify/fonts.css";

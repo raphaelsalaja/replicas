@@ -1,0 +1,23 @@
+[data-style="laravel"] {
+  .ui-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--text-color-strong);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+  }
+
+  .ui-label-required {
+    margin-left: -4px;
+    color: var(--text-color-danger);
+  }
+
+  .ui-label-optional {
+    color: var(--text-color-weak);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-normal);
+  }
+}

@@ -1,0 +1,110 @@
+[data-style="laravel"] {
+  .ui-badge {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 8px;
+    border: 1px solid var(--border-color-weak);
+    border-radius: var(--radius-sm);
+    background-color: var(--background-color-weak);
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-2xs);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+    white-space: nowrap;
+    cursor: default;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-left: -2px;
+      color: var(--text-color-icon-weak);
+    }
+  }
+
+  .ui-badge[data-size="small"] {
+    height: 16px;
+    padding: 4px;
+    line-height: 12px;
+  }
+
+  .ui-badge:is([data-variant="gray"], [data-variant="default"]) {
+    border-color: var(--border-color-weak);
+    background-color: var(--background-color-weak);
+    color: var(--text-color-default);
+  }
+
+  .ui-badge[data-variant="brand"] {
+    border-color: var(--border-color-brand-weak);
+    background-color: var(--background-color-brand-weak);
+    color: var(--text-color-brand);
+  }
+
+  .ui-badge[data-variant="brand-strong"] {
+    border-color: transparent;
+    background-color: var(--background-color-brand);
+    color: var(--text-color-white);
+  }
+
+  .ui-badge[data-variant="brand-weaker"] {
+    border-color: var(--border-color-brand-weak);
+    background-color: var(--background-color-brand-weaker);
+    color: var(--text-color-brand);
+
+    & svg {
+      color: var(--text-color-icon-brand);
+    }
+  }
+
+  .ui-badge:is([data-variant="danger"], [data-variant="error"]) {
+    border-color: var(--border-color-danger-weak);
+    background-color: var(--background-color-danger-weak);
+    color: var(--text-color-danger);
+  }
+
+  .ui-badge[data-variant="danger-strong"] {
+    border-color: transparent;
+    background-color: var(--background-color-danger);
+    color: var(--text-color-white);
+  }
+
+  .ui-badge[data-variant="info"] {
+    border-color: var(--border-color-info-weak);
+    background-color: var(--background-color-info-weaker);
+    color: var(--text-color-info);
+
+    & svg {
+      color: var(--text-color-icon-info);
+    }
+  }
+
+  .ui-badge[data-variant="warning"] {
+    border-color: var(--border-color-warning-weak);
+    background-color: var(--background-color-warning-weaker);
+    color: var(--text-color-warning);
+  }
+
+  .ui-badge[data-variant="warning-strong"] {
+    border-color: transparent;
+    background-color: var(--background-color-warning-strong);
+    color: var(--text-color-strong);
+  }
+
+  .ui-badge[data-variant="success"] {
+    border-color: var(--border-color-success-weak);
+    background-color: var(--background-color-success-weak);
+    color: var(--text-color-success);
+  }
+
+  .ui-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    margin-left: -2px;
+    border-radius: var(--radius-rounded);
+    background-color: currentColor;
+  }
+}

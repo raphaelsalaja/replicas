@@ -208,6 +208,9 @@ importers:
       '@replicas/kumo':
         specifier: workspace:*
         version: link:../../packages/kumo
+      '@replicas/laravel':
+        specifier: workspace:*
+        version: link:../../packages/laravel
       '@replicas/lens':
         specifier: workspace:*
         version: link:../../packages/lens
@@ -288,6 +291,8 @@ importers:
       '@fontsource-variable/inter':
         specifier: ^5.3.0
         version: 5.3.0
+
+  packages/laravel: {}
 
   packages/lens: {}
 
