@@ -37,6 +37,7 @@ Each run starts a separate instance of the app with remote debugging on, using i
 - Cursor starts signed out in that profile, so only the sign-in screen is captured until you sign in there once.
 - Codex reads its login from `~/.codex`, so it opens signed in.
 - Neither app follows an emulated colour scheme, so desktop targets are light only. Dark needs a theme switch inside the app.
+- The references are captured on macOS, and CI runs on Linux, which can't render the system font. So CI marks the rendered font of desktop targets as not verified and still compares every other value. `pnpm fidelity:check` on a Mac compares the font too.
 
 ## Working locally
 

@@ -26,7 +26,10 @@ for (const config of selected()) {
         const shot = path.join(matchDir, "fidelity/shots", config.style, target.slug, `${name}.png`);
         await applyTheme(page, config, theme, "replica");
         const rebuild = await captureSide(page, config, target, theme, "replica", shot);
-        const values = compare(target, reference, rebuild);
+        const foreign = config.platform === "desktop" && process.platform !== "darwin";
+        const values = compare(target, reference, rebuild).map((value) =>
+          foreign && value.property.endsWith(" Rendered Font") ? { ...value, status: "Not Verified" as const } : value,
+        );
         const result: Result = {
           ...base,
           status: values.some(({ status }) => status === "Differs") ? "differs" : "pass",
