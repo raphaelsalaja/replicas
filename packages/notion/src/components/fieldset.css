@@ -1,0 +1,26 @@
+[data-style="notion"] {
+  .ui-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .ui-fieldset-legend {
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--ca-borSecTra);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: 24px;
+    color: var(--c-texPri);
+
+    &[data-disabled] {
+      color: var(--c-texDis);
+    }
+  }
+}

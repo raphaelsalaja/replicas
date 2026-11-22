@@ -1,0 +1,92 @@
+[data-style="lens"] {
+  .ui-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--lens-background-overlay);
+    animation: lens-dialog-fade-in var(--duration-overlay) ease both;
+
+    &[data-ending-style] {
+      animation: lens-dialog-fade-out var(--duration-overlay) ease both;
+    }
+  }
+
+  .ui-dialog-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    box-sizing: border-box;
+    width: calc(100vw - 32px);
+    max-width: 528px;
+    overflow: hidden;
+    border-radius: 10px;
+    outline: none;
+    background: var(--lens-white);
+    box-shadow: var(--lens-box-shadow-light);
+    color: var(--lens-text-primary);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-12);
+    -webkit-font-smoothing: antialiased;
+    transform: translate(-50%, -50%);
+    transition: all var(--duration-dialog);
+    animation: lens-dialog-enter var(--duration-overlay) ease both;
+
+    &[data-ending-style] {
+      animation: lens-dialog-exit var(--duration-overlay) ease both;
+    }
+
+    & .ui-dialog-description {
+      color: var(--lens-text-secondary);
+    }
+  }
+
+  .ui-dialog-popup[data-size="large"] {
+    max-width: 592px;
+  }
+
+  .ui-dialog-title {
+    margin: 0;
+    color: var(--lens-text-primary);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: var(--lens-tracking-16);
+  }
+}
+
+@keyframes lens-dialog-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lens-dialog-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lens-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes lens-dialog-exit {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+}

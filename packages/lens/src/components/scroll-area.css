@@ -1,0 +1,66 @@
+[data-style="lens"] {
+  .ui-scroll-area {
+    --scroll-area-thumb: rgb(217 217 217);
+    --scroll-area-thumb-hover: rgb(190 190 190);
+
+    box-sizing: border-box;
+  }
+
+  &[data-theme="dark"] .ui-scroll-area {
+    --scroll-area-thumb: rgb(70 71 75);
+    --scroll-area-thumb-hover: rgb(96 97 102);
+  }
+
+  .ui-scroll-area-viewport {
+    box-sizing: border-box;
+    height: 100%;
+    border-radius: inherit;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: var(--lens-focus-element);
+    }
+  }
+
+  .ui-scroll-area-scrollbar {
+    box-sizing: border-box;
+    display: flex;
+    padding: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-short);
+
+    &[data-orientation="vertical"] {
+      width: 10px;
+    }
+
+    &[data-orientation="horizontal"] {
+      height: 10px;
+    }
+
+    &[data-hovering],
+    &[data-scrolling] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  .ui-scroll-area-thumb {
+    border-radius: 1rem;
+    background: var(--scroll-area-thumb);
+    transition: background-color var(--duration-short);
+
+    &[data-orientation="vertical"] {
+      width: 100%;
+    }
+
+    &[data-orientation="horizontal"] {
+      height: 100%;
+    }
+
+    &:hover,
+    &:active {
+      background: var(--scroll-area-thumb-hover);
+    }
+  }
+}

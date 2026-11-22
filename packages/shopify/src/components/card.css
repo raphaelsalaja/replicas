@@ -1,0 +1,49 @@
+[data-style="shopify"] {
+  .ui-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-300);
+    padding: var(--p-space-400);
+    border-radius: var(--p-border-radius-container);
+    corner-shape: var(--p-border-radius-corner-shape);
+    background-color: var(--p-color-bg-surface);
+    box-shadow: var(--p-shadow-section);
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+  }
+
+  .ui-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-050);
+  }
+
+  .ui-card-title {
+    margin: 0;
+    color: var(--p-color-text);
+    font-size: var(--p-font-size-heading-large);
+    font-weight: var(--p-font-weight-heading-large);
+    line-height: var(--p-font-line-height-heading-large);
+    letter-spacing: var(--p-font-letter-spacing-heading-large);
+  }
+
+  .ui-card-description {
+    margin: 0;
+    color: var(--p-color-text-secondary);
+  }
+
+  .ui-card-content {
+    color: var(--p-color-text);
+  }
+
+  .ui-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--p-space-200);
+  }
+}

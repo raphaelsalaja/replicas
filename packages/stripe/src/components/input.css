@@ -1,0 +1,83 @@
+[data-style="stripe"] {
+  .ui-input {
+    --keyline: var(--color-border-form);
+    --focus-shadow: 0 0 0 0 transparent;
+
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 8px;
+    border: none;
+    border-radius: var(--border-radius-small);
+    background-color: var(--color-background-form);
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 1px var(--keyline),
+      var(--focus-shadow),
+      0 0 0 0 transparent;
+    color: var(--color-text-form);
+    font-family: inherit;
+    font-size: var(--font-label-medium);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-medium);
+    appearance: none;
+    outline: none;
+    transition: box-shadow var(--duration-form);
+
+    &::before {
+      content: "\200b";
+    }
+
+    &::placeholder {
+      color: var(--color-text-form-placeholder);
+    }
+
+    &:focus {
+      --focus-shadow: var(--shadow-focus);
+    }
+
+    &:is([data-invalid], [aria-invalid="true"]) {
+      --keyline: var(--color-border-form-error);
+    }
+
+    &[data-disabled] {
+      background-color: var(--color-background-form-disabled);
+      color: var(--color-text-form-disabled);
+    }
+
+    &[data-size="small"] {
+      font-size: var(--font-label-small);
+      line-height: var(--line-height-small);
+    }
+
+    &[data-size="large"] {
+      padding: 8px 12px;
+      font-size: var(--font-label-large);
+      line-height: var(--line-height-large);
+    }
+  }
+
+  .ui-input:is([data-variant="title"], [data-variant="description"]) {
+    --keyline: transparent;
+
+    padding: 0;
+    background-color: transparent;
+
+    &:focus {
+      --focus-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  .ui-input[data-variant="title"] {
+    color: var(--color-text);
+    font-size: var(--font-heading-medium);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-xlarge);
+  }
+
+  .ui-input[data-variant="description"] {
+    color: var(--color-text-subdued);
+  }
+}

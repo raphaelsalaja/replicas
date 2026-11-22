@@ -3,7 +3,7 @@ import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { applyTheme, captureSide, fileOf, matchDir, referenceFile, resultsDir, themesOf } from "../lib/capture.ts";
 import { compare, pixels } from "../lib/diff.ts";
-import type { Capture, Result } from "../lib/types.ts";
+import type { Capture, Result, Value } from "../lib/types.ts";
 import { selected } from "../targets/index.ts";
 
 for (const config of selected()) {
@@ -26,9 +26,10 @@ for (const config of selected()) {
         const shot = path.join(matchDir, "fidelity/shots", config.style, target.slug, `${name}.png`);
         await applyTheme(page, config, theme, "replica");
         const rebuild = await captureSide(page, config, target, theme, "replica", shot);
-        const foreign = config.platform === "desktop" && process.platform !== "darwin";
+        const foreign = (value: Value) =>
+          process.platform !== "darwin" && (config.platform === "desktop" || /^(\.SF |SF |Menlo$)/.test(value.reference));
         const values = compare(target, reference, rebuild).map((value) =>
-          foreign && value.property.endsWith(" Rendered Font") ? { ...value, status: "Not Verified" as const } : value,
+          value.property.endsWith(" Rendered Font") && foreign(value) ? { ...value, status: "Not Verified" as const } : value,
         );
         const result: Result = {
           ...base,

@@ -1,0 +1,9 @@
+{
+  "name": "Lens",
+  "source": "https://developer.lens.xyz",
+  "colors": [
+    { "name": "Lens Blackberry Black", "hex": "#2C2D30" },
+    { "name": "Lens Green", "hex": "#00CAA0" },
+    { "name": "Lens White", "hex": "#FFFFFF" }
+  ]
+}

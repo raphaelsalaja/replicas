@@ -9,6 +9,11 @@ export const styles = {
   mintlify: { name: "Mintlify", url: "https://mintlify.com" },
   codex: { name: "Codex", url: "https://openai.com/codex" },
   kumo: { name: "Kumo", url: "https://kumo-ui.com" },
+  notion: { name: "Notion", url: "https://www.notion.com" },
+  lens: { name: "Lens", url: "https://developer.lens.xyz" },
+  family: { name: "Family", url: "https://app.family.co" },
+  shopify: { name: "Shopify", url: "https://admin.shopify.com" },
+  stripe: { name: "Stripe", url: "https://dashboard.stripe.com" },
 } satisfies Record<string, { name: string; url: string }>;
 
 export type StyleId = keyof typeof styles;

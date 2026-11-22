@@ -1,0 +1,61 @@
+[data-style="shopify"] {
+  .ui-scroll-area {
+    box-sizing: border-box;
+  }
+
+  .ui-scroll-area-viewport {
+    box-sizing: border-box;
+    height: 100%;
+    border-radius: inherit;
+    outline: none;
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-050);
+    }
+  }
+
+  .ui-scroll-area-scrollbar {
+    box-sizing: border-box;
+    display: flex;
+    padding: var(--p-space-050);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--p-motion-duration-200) var(--p-motion-ease-out);
+
+    &[data-orientation="vertical"] {
+      width: 12px;
+    }
+
+    &[data-orientation="horizontal"] {
+      height: 12px;
+    }
+
+    &[data-hovering],
+    &[data-scrolling] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  .ui-scroll-area-thumb {
+    border-radius: var(--p-border-radius-full);
+    background-color: var(--p-color-scrollbar-thumb-bg);
+
+    &[data-orientation="vertical"] {
+      width: 100%;
+    }
+
+    &[data-orientation="horizontal"] {
+      height: 100%;
+    }
+
+    &:hover {
+      background-color: var(--p-color-scrollbar-thumb-bg-hover);
+    }
+
+    &:active {
+      background-color: var(--p-color-scrollbar-thumb-active);
+    }
+  }
+}

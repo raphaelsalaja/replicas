@@ -1,0 +1,93 @@
+[data-style="stripe"] {
+  .ui-text {
+    margin: 0;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: var(--font-label-medium);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-text:is(
+      [data-variant="display-small"],
+      [data-variant="heading-xlarge"],
+      [data-variant="heading-large"],
+      [data-variant="heading-medium"],
+      [data-variant="heading-small"],
+      [data-variant="heading"]
+    ) {
+    color: var(--color-text-emphasized);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .ui-text[data-variant="display-small"] {
+    font-size: var(--font-display-small);
+    line-height: var(--line-height-display);
+  }
+
+  .ui-text[data-variant="heading-xlarge"] {
+    font-size: var(--font-heading-xlarge);
+    line-height: var(--line-height-display);
+  }
+
+  .ui-text[data-variant="heading-large"] {
+    font-size: var(--font-heading-large);
+    line-height: var(--line-height-xxlarge);
+  }
+
+  .ui-text[data-variant="heading-medium"] {
+    font-size: var(--font-heading-medium);
+    line-height: var(--line-height-xlarge);
+  }
+
+  .ui-text:is([data-variant="heading-small"], [data-variant="heading"]) {
+    font-size: var(--font-label-large);
+    line-height: var(--line-height-large);
+  }
+
+  .ui-text[data-variant="body-large"] {
+    font-size: var(--font-body-large);
+    line-height: var(--line-height-xlarge);
+  }
+
+  .ui-text[data-variant="body-medium"] {
+    font-size: var(--font-label-large);
+    line-height: var(--line-height-large);
+  }
+
+  .ui-text:is([data-variant="body-small"], [data-variant="body"]) {
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-text:is([data-variant="label-large"], [data-variant="label-medium"]) {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .ui-text[data-variant="label-large"] {
+    font-size: var(--font-label-large);
+    line-height: var(--line-height-large);
+  }
+
+  .ui-text[data-variant="label-medium"] {
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-text[data-variant="label-small"] {
+    font-size: var(--font-label-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-text[data-tone="default"] {
+    color: var(--color-text);
+  }
+
+  .ui-text:is([data-tone="subdued"], [data-tone="secondary"]) {
+    color: var(--color-text-subdued);
+  }
+
+  .ui-text:is([data-tone="disabled"], [data-tone="tertiary"]) {
+    color: var(--color-text-action-disabled);
+  }
+}

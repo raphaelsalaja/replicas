@@ -1,0 +1,17 @@
+[data-style="stripe"] {
+  .ui-separator {
+    flex-shrink: 0;
+    border: 0;
+    background-color: var(--color-border);
+
+    &[data-orientation="horizontal"] {
+      width: 100%;
+      height: 1px;
+    }
+
+    &[data-orientation="vertical"] {
+      align-self: stretch;
+      width: 1px;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+[data-style="lens"] {
+  .ui-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .ui-fieldset-legend {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--lens-stroke);
+    color: var(--lens-text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    letter-spacing: var(--lens-tracking-14);
+
+    &[data-disabled] {
+      color: var(--lens-text-tertiary);
+    }
+  }
+}

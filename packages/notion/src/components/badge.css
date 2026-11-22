@@ -1,0 +1,48 @@
+[data-style="notion"] {
+  .ui-badge {
+    --badge-bg: var(--c-betBac);
+    --badge-text: var(--c-betTex);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    border-radius: var(--radius-tag);
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    font-family: inherit;
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .ui-badge:is([data-variant="blue"], [data-variant="info"]) {
+    --badge-bg: var(--ca-bluBacSecTra);
+    --badge-text: var(--c-bluTexAccPri);
+  }
+
+  .ui-badge:is([data-variant="green"], [data-variant="success"]) {
+    --badge-bg: var(--ca-greBacSecTra);
+    --badge-text: var(--c-greTexSec);
+  }
+
+  .ui-badge:is([data-variant="yellow"], [data-variant="warning"]) {
+    --badge-bg: var(--ca-yelBacSecTra);
+    --badge-text: var(--c-yelTexSec);
+  }
+
+  .ui-badge:is([data-variant="red"], [data-variant="error"]) {
+    --badge-bg: var(--ca-redBacSecTra);
+    --badge-text: var(--c-redTexAccPri);
+  }
+
+  .ui-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 100%;
+    background-color: currentColor;
+  }
+}

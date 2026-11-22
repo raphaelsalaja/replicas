@@ -1,0 +1,51 @@
+[data-style="notion"] {
+  .ui-textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 64px;
+    margin: 0;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: var(--ca-bacSecTra);
+    box-shadow: 0 0 0 1px var(--ca-borPriTra);
+    color: var(--c-texPri);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    resize: none;
+    outline: none;
+
+    &::placeholder {
+      color: inherit;
+      opacity: 0.375;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--c-inpBluFocRin);
+    }
+
+    &[aria-invalid="true"] {
+      box-shadow: var(--c-inpRedFocRin);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+
+  .ui-textarea:is([data-variant="title"], [data-variant="description"]) {
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+    font-size: var(--font-size-regular);
+    line-height: 24px;
+
+    &:focus-visible {
+      box-shadow: none;
+    }
+  }
+}

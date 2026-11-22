@@ -1,0 +1,58 @@
+@keyframes notion-skeleton-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+[data-style="notion"] {
+  .ui-skeleton {
+    --skeleton-shine: #00000008;
+
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: var(--ca-bacTerTra);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(90deg, transparent 0%, var(--skeleton-shine) 50%, transparent 100%);
+      animation: notion-skeleton-shimmer var(--duration-shimmer) linear infinite;
+    }
+  }
+
+  &[data-theme="dark"] .ui-skeleton {
+    --skeleton-shine: #5656561a;
+  }
+
+  .ui-skeleton[data-variant="text"] {
+    width: 100%;
+    height: 11px;
+    margin-block: 6px;
+    border-radius: var(--radius-tag);
+  }
+
+  .ui-skeleton[data-variant="circle"] {
+    width: 24px;
+    height: 24px;
+    border-radius: 100%;
+  }
+
+  .ui-skeleton[data-variant="rect"] {
+    width: 100%;
+    height: 64px;
+    border-radius: var(--radius-callout);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-skeleton::before {
+      animation: none;
+      background-image: none;
+    }
+  }
+}

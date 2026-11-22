@@ -1,0 +1,29 @@
+[data-style="shopify"] {
+  .ui-skeleton {
+    display: block;
+    border-radius: var(--p-border-radius-100);
+    background-color: var(--p-color-bg-fill-tertiary);
+  }
+
+  .ui-skeleton[data-variant="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    height: 1lh;
+    padding-block: calc((1lh - var(--p-space-200)) / 2);
+    background-clip: content-box;
+  }
+
+  .ui-skeleton[data-variant="circle"] {
+    width: var(--p-height-700);
+    height: var(--p-height-700);
+    border-radius: var(--p-border-radius-avatar);
+    corner-shape: var(--p-border-radius-corner-shape);
+  }
+
+  .ui-skeleton[data-variant="rect"] {
+    width: 100%;
+    height: 64px;
+    border-radius: var(--p-border-radius-container);
+    corner-shape: var(--p-border-radius-corner-shape);
+  }
+}

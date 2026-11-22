@@ -1,0 +1,61 @@
+[data-style="notion"] {
+  .ui-collapsible-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    margin: 0;
+    padding: 0 8px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--c-texSec);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: background var(--duration-highlight) var(--ease-highlight);
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ca-bacIntTra);
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.4;
+    }
+  }
+
+  .ui-collapsible-caret {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    color: var(--c-icoTer);
+    transform: rotate(-90deg);
+    transition: transform var(--duration-popup) var(--ease-popup);
+
+    [data-panel-open] > & {
+      transform: none;
+    }
+  }
+
+  .ui-collapsible-panel {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+}

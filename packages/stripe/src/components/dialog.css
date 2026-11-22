@@ -1,0 +1,89 @@
+[data-style="stripe"] {
+  .ui-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--overlay);
+    transition: opacity var(--duration-short) var(--ease-default);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      transition-duration: var(--duration-long);
+    }
+  }
+
+  .ui-dialog-popup {
+    --dialog-width: 496px;
+
+    box-sizing: border-box;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    display: flex;
+    flex-direction: column;
+    width: var(--dialog-width);
+    max-width: 100vw;
+    max-height: 80dvh;
+    padding: 16px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-dialog);
+    border-radius: var(--border-radius-medium);
+    background-color: var(--dialog-bg);
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 1px transparent,
+      0 0 0 0 transparent,
+      var(--shadow-overlay);
+    color: var(--dialog-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+    outline: none;
+    transition:
+      opacity var(--duration-short) var(--ease-default),
+      transform var(--duration-short) var(--ease-default);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(var(--scale-enter));
+    }
+
+    &[data-ending-style] {
+      transition-duration: var(--duration-long);
+    }
+
+    &[data-size="small"] {
+      --dialog-width: 368px;
+    }
+
+    &[data-size="medium"] {
+      --dialog-width: 496px;
+    }
+
+    &[data-size="large"] {
+      --dialog-width: 648px;
+    }
+
+    &[data-size="xlarge"] {
+      --dialog-width: 944px;
+    }
+
+    & > p {
+      margin: 0 0 16px;
+      color: var(--color-text-subdued);
+    }
+  }
+
+  .ui-dialog-title {
+    margin: 0 0 4px;
+    color: var(--color-text);
+    font-size: var(--font-label-large);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-large);
+  }
+}

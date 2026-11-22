@@ -1,0 +1,63 @@
+@keyframes lens-skeleton-shimmer {
+  100% {
+    transform: translate(100%);
+  }
+}
+
+[data-style="lens"] {
+  .ui-skeleton {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    background-color: var(--lens-skeleton-base);
+    line-height: 1;
+    user-select: none;
+
+    &::after {
+      content: " ";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        90deg,
+        var(--lens-skeleton-base) 0%,
+        var(--lens-skeleton-highlight) 50%,
+        var(--lens-skeleton-base) 100%
+      );
+      background-repeat: no-repeat;
+      transform: translate(-100%);
+      animation: lens-skeleton-shimmer var(--duration-skeleton) ease-in-out infinite;
+    }
+  }
+
+  .ui-skeleton[data-variant="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    height: 1.2em;
+    height: 1lh;
+    padding-block: 0.25lh;
+    background-clip: content-box;
+
+    &::after {
+      inset: 0.25lh 0;
+    }
+  }
+
+  .ui-skeleton[data-variant="circle"] {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .ui-skeleton[data-variant="rect"] {
+    width: 100%;
+    height: 64px;
+    border-radius: 10px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-skeleton::after {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,79 @@
+[data-style="shopify"] {
+  .ui-switch {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: var(--p-space-800);
+    height: var(--p-space-400);
+    padding: 0 var(--p-space-050);
+    border: var(--p-border-width-0165) solid var(--p-color-switch-track-border, var(--p-color-input-border));
+    border-radius: var(--p-border-radius-full);
+    background-color: var(--p-color-switch-track, var(--p-color-input-bg-surface));
+    box-shadow: var(--p-shadow-switch-track, none);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-choice) var(--ease-in-out),
+      border-color var(--duration-choice) var(--ease-in-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-checked]) {
+        border-color: var(--p-color-switch-track-border-engaged, var(--p-color-input-border-hover));
+        background-color: var(--p-color-switch-track-engaged-hover, var(--p-color-input-bg-surface-hover));
+
+        & .ui-switch-thumb {
+          background-color: var(--p-color-switch-thumb-engaged, var(--p-color-icon-secondary-hover));
+        }
+      }
+
+      &[data-checked]:hover:not([data-disabled]) {
+        background-color: var(--p-color-switch-track-checked-engaged-hover, var(--p-color-choice-bg-checked-hover));
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-025);
+    }
+
+    &[data-checked] {
+      border-color: transparent;
+      background-color: var(--p-color-switch-track-checked, var(--p-color-choice-bg-checked));
+    }
+
+    &[data-disabled] {
+      border-color: transparent;
+      background-color: var(--p-color-switch-track-disabled, var(--p-color-bg-surface-disabled));
+      cursor: default;
+    }
+  }
+
+  .ui-switch-thumb {
+    display: block;
+    flex-shrink: 0;
+    width: var(--p-space-400);
+    height: var(--p-space-300);
+    border-radius: var(--p-border-radius-full);
+    background-color: var(--p-color-switch-thumb, var(--p-color-icon-secondary));
+    box-shadow: var(--p-shadow-switch-thumb);
+    transition:
+      transform var(--duration-switch) var(--ease-switch),
+      background-color var(--duration-150) var(--ease-in-out),
+      width var(--duration-150) var(--ease-in-out),
+      height var(--duration-150) var(--ease-in-out);
+
+    &[data-checked] {
+      background-color: var(--p-color-switch-thumb-checked);
+      transform: translateX(calc(var(--p-space-300) - var(--p-space-025)));
+    }
+
+    &[data-disabled] {
+      background-color: var(--p-color-switch-thumb-disabled, var(--p-color-bg-fill-disabled));
+
+      &[data-checked] {
+        background-color: var(--p-color-switch-thumb-checked);
+      }
+    }
+  }
+}

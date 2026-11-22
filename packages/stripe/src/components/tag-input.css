@@ -1,0 +1,123 @@
+[data-style="stripe"] {
+  .ui-tag-input {
+    --keyline: var(--color-border-form);
+    --focus-shadow: 0 0 0 0 transparent;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 28px;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: var(--border-radius-small);
+    background-color: var(--color-background-form);
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 1px var(--keyline),
+      var(--focus-shadow),
+      0 0 0 0 transparent;
+    color: var(--color-text-form);
+    font-family: inherit;
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+    cursor: text;
+    transition: box-shadow var(--duration-form);
+
+    &:focus-within {
+      --focus-shadow: var(--shadow-focus);
+    }
+  }
+
+  .ui-tag-input[data-size="small"] {
+    min-height: 24px;
+    padding: 2px;
+    font-size: var(--font-label-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-tag-input[data-size="large"] {
+    min-height: 40px;
+    padding: 6px 8px;
+    font-size: var(--font-label-large);
+    line-height: var(--line-height-large);
+  }
+
+  .ui-tag-input-chips {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-tag-input-chip {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 20px;
+    padding: 0 2px 0 6px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-rounded);
+    background-color: var(--color-background-surface);
+    color: var(--color-text-subdued);
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-small);
+    white-space: nowrap;
+    outline: none;
+
+    &:focus-visible,
+    &[data-highlighted] {
+      border-color: var(--color-border-form-accent);
+      color: var(--color-text);
+    }
+  }
+
+  .ui-tag-input-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--border-radius-rounded);
+    background-color: transparent;
+    color: var(--color-icon-subdued);
+    cursor: pointer;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-background-offset);
+        color: var(--color-text);
+      }
+    }
+  }
+
+  .ui-tag-input-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 60px;
+    margin: 0;
+    padding: 2px 4px;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--font-weight-normal);
+    outline: none;
+
+    &::placeholder {
+      color: var(--color-text-form-placeholder);
+    }
+  }
+}

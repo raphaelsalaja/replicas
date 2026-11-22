@@ -1,0 +1,58 @@
+[data-style="shopify"] {
+  .ui-preview-card-trigger {
+    border-radius: var(--p-border-radius-100);
+    color: var(--p-color-text-link);
+    text-decoration: none;
+    outline: none;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--p-color-text-link-hover);
+        text-decoration: underline;
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-025);
+    }
+  }
+
+  .ui-preview-card-positioner {
+    outline: none;
+  }
+
+  .ui-preview-card-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-100);
+    width: 320px;
+    max-width: var(--available-width);
+    padding: var(--p-space-300);
+    border-radius: var(--p-border-radius-popover);
+    corner-shape: var(--p-border-radius-corner-shape);
+    background-color: var(--p-color-bg-surface);
+    box-shadow: var(--p-shadow-popover);
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--duration-popover) var(--ease-out),
+      transform var(--duration-popover) var(--ease-out);
+
+    &[data-starting-style] {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "style": "notion",
+  "slug": "button",
+  "state": "secondary-hover",
+  "theme": "light",
+  "source": "Notion for Mac 7.35.1",
+  "capturedAt": "2026-11-22T13:49:15.628Z",
+  "parts": {
+    "Button": {
+      "box": {
+        "width": 109.86,
+        "height": 32
+      },
+      "styles": {
+        "width": "109.859px",
+        "height": "32px",
+        "min-height": "auto",
+        "padding-top": "0px",
+        "padding-right": "12px",
+        "padding-bottom": "0px",
+        "padding-left": "12px",
+        "row-gap": "8px",
+        "column-gap": "8px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(28, 19, 1, 0.11)",
+        "border-right-color": "rgba(28, 19, 1, 0.11)",
+        "border-bottom-color": "rgba(28, 19, 1, 0.11)",
+        "border-left-color": "rgba(28, 19, 1, 0.11)",
+        "border-top-left-radius": "6px",
+        "border-top-right-radius": "6px",
+        "border-bottom-right-radius": "6px",
+        "border-bottom-left-radius": "6px",
+        "corner-shape": "round",
+        "outline-width": "0px",
+        "outline-style": "none",
+        "outline-color": "rgba(44, 44, 43, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(33, 27, 23, 0.051)",
+        "background-image": "none",
+        "color": "rgba(44, 44, 43, 1)",
+        "font-size": "14px",
+        "font-weight": "500",
+        "font-style": "normal",
+        "line-height": "16.8px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "background",
+        "transition-duration": "0.02s",
+        "transition-timing-function": "ease-in",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 2,
+        "text": true
+      },
+      "fonts": [
+        ".SF NS"
+      ]
+    }
+  }
+}

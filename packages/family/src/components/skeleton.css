@@ -1,0 +1,49 @@
+[data-style="family"] {
+  .ui-skeleton {
+    display: block;
+    border-radius: 0.25rem;
+    background: var(--body-color);
+    color: transparent;
+    user-select: none;
+    animation: family-skeleton-loading var(--duration-skeleton) linear infinite both;
+  }
+
+  .ui-skeleton[data-variant="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    height: 1.2em;
+    height: 1lh;
+    padding-block: 0.25lh;
+    background-clip: content-box;
+  }
+
+  .ui-skeleton[data-variant="circle"] {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+  }
+
+  .ui-skeleton[data-variant="rect"] {
+    width: 100%;
+    height: 4rem;
+    border-radius: var(--radius-control);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-skeleton {
+      opacity: 0.05;
+      animation: none;
+    }
+  }
+}
+
+@keyframes family-skeleton-loading {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+
+  50% {
+    opacity: 0.01;
+  }
+}

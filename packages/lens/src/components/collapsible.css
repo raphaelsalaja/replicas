@@ -1,0 +1,65 @@
+[data-style="lens"] {
+  .ui-collapsible-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    margin: 0;
+    padding: 0 8px;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+    background: var(--lens-blackberry-black-a03);
+    color: var(--lens-text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+    user-select: none;
+    cursor: pointer;
+    transition: all var(--duration-short);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background: var(--lens-blackberry-black-a05);
+        color: var(--lens-text-primary);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--lens-focus-element);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-collapsible-caret {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    color: var(--lens-text-tertiary);
+    transform: rotate(-90deg);
+    transition: transform var(--duration-short) var(--ease-snappy);
+
+    [data-panel-open] > & {
+      transform: none;
+    }
+  }
+
+  .ui-collapsible-panel {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    transition: height var(--duration-short) var(--ease-snappy);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+}

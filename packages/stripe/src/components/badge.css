@@ -1,0 +1,77 @@
+[data-style="stripe"] {
+  .ui-badge {
+    --badge-color: var(--color-on-feedback-neutral);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: calc(2px - 1px) 6px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-xsmall);
+    background-color: var(--color-background-surface);
+    color: var(--badge-color);
+    font-family: inherit;
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-small);
+    white-space: nowrap;
+
+    &::before {
+      content: "\200b";
+      display: block;
+      height: var(--line-height-small);
+      margin-right: -4px;
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+  }
+
+  .ui-badge:is([data-variant="neutral"], [data-variant="default"]) {
+    --badge-color: var(--color-on-feedback-neutral);
+  }
+
+  .ui-badge[data-variant="info"] {
+    --badge-color: var(--color-on-feedback-info);
+  }
+
+  .ui-badge:is([data-variant="positive"], [data-variant="success"]) {
+    --badge-color: var(--color-on-feedback-success);
+  }
+
+  .ui-badge[data-variant="warning"] {
+    --badge-color: var(--color-on-feedback-attention);
+  }
+
+  .ui-badge:is([data-variant="negative"], [data-variant="error"]) {
+    --badge-color: var(--color-on-feedback-critical);
+  }
+
+  .ui-badge[data-variant="urgent"] {
+    --badge-color: var(--color-on-feedback-inverted);
+
+    border-color: var(--color-background-feedback-critical-emphasized);
+    background-color: var(--color-background-feedback-critical-emphasized);
+  }
+
+  .ui-badge[data-variant="new"] {
+    --badge-color: var(--color-primary-800);
+
+    border-color: var(--color-primary-100);
+    background-color: var(--color-primary-50);
+  }
+
+  .ui-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}

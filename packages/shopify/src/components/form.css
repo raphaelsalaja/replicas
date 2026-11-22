@@ -1,0 +1,7 @@
+[data-style="shopify"] {
+  .ui-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-400);
+  }
+}

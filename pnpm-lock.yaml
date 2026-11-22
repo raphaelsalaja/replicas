@@ -196,6 +196,9 @@ importers:
       '@replicas/cursor':
         specifier: workspace:*
         version: link:../../packages/cursor
+      '@replicas/family':
+        specifier: workspace:*
+        version: link:../../packages/family
       '@replicas/geist':
         specifier: workspace:*
         version: link:../../packages/geist
@@ -205,15 +208,27 @@ importers:
       '@replicas/kumo':
         specifier: workspace:*
         version: link:../../packages/kumo
+      '@replicas/lens':
+        specifier: workspace:*
+        version: link:../../packages/lens
       '@replicas/linear':
         specifier: workspace:*
         version: link:../../packages/linear
       '@replicas/mintlify':
         specifier: workspace:*
         version: link:../../packages/mintlify
+      '@replicas/notion':
+        specifier: workspace:*
+        version: link:../../packages/notion
       '@replicas/palermo':
         specifier: workspace:*
         version: link:../../packages/palermo
+      '@replicas/shopify':
+        specifier: workspace:*
+        version: link:../../packages/shopify
+      '@replicas/stripe':
+        specifier: workspace:*
+        version: link:../../packages/stripe
       '@replicas/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -255,6 +270,8 @@ importers:
 
   packages/cursor: {}
 
+  packages/family: {}
+
   packages/geist:
     dependencies:
       '@fontsource-variable/geist':
@@ -272,6 +289,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
 
+  packages/lens: {}
+
   packages/linear:
     dependencies:
       '@fontsource-variable/inter':
@@ -284,11 +303,17 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
 
+  packages/notion: {}
+
   packages/palermo:
     dependencies:
       '@fontsource-variable/geist-mono':
         specifier: ^5.3.0
         version: 5.3.0
+
+  packages/shopify: {}
+
+  packages/stripe: {}
 
   packages/ui:
     dependencies:

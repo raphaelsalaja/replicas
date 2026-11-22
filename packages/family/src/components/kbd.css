@@ -1,0 +1,18 @@
+[data-style="family"] {
+  .ui-kbd {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    padding: 0.15rem 0.375rem 0.2255rem;
+    border-radius: var(--radius-badge);
+    background: var(--body-bg-tertiary);
+    color: var(--body-color-muted);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.125rem;
+    letter-spacing: -0.008125rem;
+  }
+}

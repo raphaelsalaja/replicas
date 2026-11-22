@@ -1,0 +1,100 @@
+[data-style="lens"] {
+  .ui-input-group {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    overflow: hidden;
+    border: none;
+    border-radius: 8px;
+    background: var(--lens-white);
+    box-shadow: var(--lens-ring-field);
+    color: var(--lens-text-primary);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+    transition: all var(--duration-popup) ease-out;
+
+    @media (hover: hover) {
+      &:hover:not(:focus-within) {
+        box-shadow: var(--lens-ring-field-hover);
+      }
+    }
+
+    &:focus-within {
+      box-shadow: var(--lens-ring-field-focus);
+    }
+
+    &:has(.ui-input-group-input[aria-invalid="true"]) {
+      box-shadow: var(--lens-ring-field-error);
+    }
+
+    &:has(.ui-input-group-input[data-disabled]) {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-input-group[data-size="small"] {
+    height: 32px;
+  }
+
+  .ui-input-group-addon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    padding: 0 0 0 12px;
+    color: var(--lens-text-tertiary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: var(--lens-tracking-14);
+    white-space: nowrap;
+
+    &:last-child {
+      padding: 0 12px 0 0;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      color: var(--lens-text-secondary);
+    }
+  }
+
+  .ui-input-group-input {
+    position: relative;
+    top: 0.5px;
+    box-sizing: border-box;
+    flex: 1;
+    align-self: stretch;
+    min-width: 0;
+    margin: 0;
+    padding: 10px 12px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    caret-color: var(--lens-blackberry-black);
+    font: inherit;
+    font-weight: 450;
+
+    &::placeholder {
+      color: var(--lens-text-tertiary);
+    }
+
+    .ui-input-group-addon + & {
+      padding-left: 8px;
+    }
+
+    &:has(+ .ui-input-group-addon) {
+      padding-right: 8px;
+    }
+  }
+}

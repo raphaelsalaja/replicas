@@ -1,0 +1,89 @@
+[data-style="family"] {
+  .ui-banner {
+    --banner-background: var(--body-bg-secondary);
+    --banner-color: var(--body-color-muted);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    overflow: hidden;
+    border-radius: var(--radius-control);
+    background: var(--banner-background);
+    color: var(--banner-color);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.0625rem;
+    letter-spacing: var(--letter-spacing-regular);
+    text-overflow: ellipsis;
+  }
+
+  .ui-banner[data-variant="success"] {
+    --banner-background: var(--primary-100);
+    --banner-color: var(--primary);
+  }
+
+  .ui-banner[data-variant="warning"] {
+    --banner-background: var(--warning-100);
+    --banner-color: var(--warning);
+  }
+
+  .ui-banner:is([data-variant="danger"], [data-variant="error"]) {
+    --banner-background: var(--danger-100);
+    --banner-color: var(--danger);
+  }
+
+  &[data-theme="dark"] .ui-banner[data-variant="success"] {
+    --banner-background: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+
+  &[data-theme="dark"] .ui-banner[data-variant="warning"] {
+    --banner-background: color-mix(in srgb, var(--warning) 12%, transparent);
+  }
+
+  &[data-theme="dark"] .ui-banner:is([data-variant="danger"], [data-variant="error"]) {
+    --banner-background: color-mix(in srgb, var(--danger) 12%, transparent);
+  }
+
+  .ui-banner-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: currentColor;
+
+    & svg {
+      width: 1.0625rem;
+      height: 1.0625rem;
+    }
+  }
+
+  .ui-banner-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .ui-banner-title {
+    margin: 0;
+    color: inherit;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-banner-description {
+    margin: 0;
+    color: inherit;
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-banner-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-self: center;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}

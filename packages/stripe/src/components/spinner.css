@@ -1,0 +1,59 @@
+[data-style="stripe"] {
+  .ui-spinner {
+    box-sizing: border-box;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--border-radius-rounded);
+    color: var(--color-icon-subdued);
+    animation:
+      stripe-spinner-fade var(--duration-spinner-fade) ease,
+      stripe-spinner-spin var(--duration-spinner) linear infinite;
+  }
+
+  .ui-spinner[data-size="small"] {
+    width: 12px;
+    height: 12px;
+    border-width: 1.5px;
+  }
+
+  .ui-spinner[data-size="medium"] {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ui-spinner[data-size="large"] {
+    width: 24px;
+    height: 24px;
+    border-width: 2.5px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-spinner {
+      animation-duration: var(--duration-spinner-fade), 2s;
+    }
+  }
+}
+
+@keyframes stripe-spinner-spin {
+  from {
+    transform: rotateZ(0);
+  }
+
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes stripe-spinner-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

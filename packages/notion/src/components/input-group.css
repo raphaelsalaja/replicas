@@ -1,0 +1,65 @@
+[data-style="notion"] {
+  .ui-input-group {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: var(--radius-control);
+    background-color: var(--ca-bacSecTra);
+    box-shadow: inset 0 0 0 1px var(--ca-borPriTra);
+    color: var(--c-texPri);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+
+    &:focus-within {
+      box-shadow: var(--c-inpBluFocRin);
+    }
+
+    &:has(.ui-input-group-input[data-disabled]) {
+      opacity: 0.4;
+    }
+  }
+
+  .ui-input-group[data-size="large"] {
+    height: 32px;
+    padding: 2px 6px;
+  }
+
+  .ui-input-group-addon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    color: var(--c-icoSec);
+    white-space: nowrap;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-input-group-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+
+    &::placeholder {
+      color: inherit;
+      opacity: 0.375;
+    }
+  }
+}

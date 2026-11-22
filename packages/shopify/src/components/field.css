@@ -1,0 +1,59 @@
+[data-style="shopify"] {
+  .ui-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-150);
+    min-width: 0;
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+  }
+
+  .ui-field-label {
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-200);
+    color: var(--p-color-text);
+    font-size: var(--p-font-size-input-label);
+    font-weight: var(--p-font-weight-input-label);
+    line-height: var(--p-font-line-height-input-label);
+    user-select: none;
+
+    &[data-disabled] {
+      color: var(--p-color-text-disabled);
+    }
+  }
+
+  .ui-field-item .ui-field-label {
+    font-weight: var(--p-font-weight-regular);
+  }
+
+  .ui-field-description {
+    margin: 0;
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-details-text);
+    font-weight: var(--p-font-weight-details-text);
+    line-height: var(--p-font-line-height-body-small);
+    letter-spacing: var(--p-font-letter-spacing-body-small);
+  }
+
+  .ui-field-error {
+    color: var(--p-color-text-critical-accent);
+    font-size: var(--p-font-size-details-text);
+    font-weight: var(--p-font-weight-details-text);
+    line-height: var(--p-font-line-height-body-small);
+    letter-spacing: var(--p-font-letter-spacing-body-small);
+  }
+
+  .ui-field-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-050);
+
+    & .ui-field-description {
+      padding-left: var(--p-space-600);
+    }
+  }
+}

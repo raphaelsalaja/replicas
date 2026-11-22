@@ -1,0 +1,258 @@
+[data-style="family"] {
+  .ui-button {
+    --button-color: var(--accent-text);
+    --button-background: var(--accent);
+    --button-overlay: var(--button-primary-overlay);
+    --button-shadow-color: #fff;
+    --button-border-color: var(--accent);
+    --button-focus: var(--accent);
+
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0.891rem 1.25rem;
+    border: 0;
+    border-radius: var(--radius-control);
+    outline: 0;
+    background: var(--button-background);
+    box-shadow:
+      0 0 0 0 var(--button-border-color),
+      inset 0 0 0 0 var(--button-shadow-color);
+    color: var(--button-color);
+    font-family: inherit;
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-button);
+    line-height: normal;
+    letter-spacing: var(--letter-spacing-button);
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition:
+      box-shadow var(--duration-button),
+      background-color var(--duration-button),
+      transform var(--duration-button);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      transition: inherit;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background-color: var(--button-overlay);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0s,
+        background-color 0s;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled])::after {
+        opacity: 1;
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      transition-duration: var(--duration-press);
+      transform: scale(0.98);
+
+      &::before {
+        transform: scale(1.02);
+      }
+
+      &::after {
+        background-color: var(--button-press-overlay);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow:
+        0 0 0 2px #fff,
+        0 0 0 4px var(--button-focus);
+    }
+
+    &[data-disabled] {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex-shrink: 0;
+      color: inherit;
+    }
+  }
+
+  .ui-button:is([data-variant="secondary"], [data-variant="tab"], [data-variant="circle"]) {
+    --button-color: var(--body-color);
+    --button-background: var(--button-secondary-background);
+    --button-overlay: var(--button-secondary-overlay);
+
+    &:active:not([data-disabled])::after {
+      background-color: var(--button-overlay);
+      opacity: 0;
+    }
+  }
+
+  .ui-button[data-variant="tertiary"] {
+    --button-color: var(--body-color);
+    --button-background: var(--body-bg);
+    --button-border-color: var(--hr-color);
+    --button-shadow-color: var(--hr-color);
+
+    box-shadow:
+      0 0 0 1px var(--button-border-color),
+      var(--shadow-low);
+
+    &::after {
+      inset: 0.25rem;
+      background-color: var(--hr-color);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled])::after {
+        opacity: 0.4;
+      }
+    }
+
+    &:active:not([data-disabled])::after {
+      background-color: var(--hr-color);
+      opacity: 0;
+    }
+
+    &:focus-visible {
+      box-shadow:
+        inset 0 0 0 1px var(--button-border-color),
+        0 0 0 2px #fff,
+        0 0 0 4px var(--button-focus);
+    }
+  }
+
+  .ui-button:is([data-variant="text"], [data-variant="ghost"], [data-variant="link"], [data-variant="borderless"], [data-variant="muted"]) {
+    --button-color: var(--body-color);
+    --button-background: transparent;
+    --button-border-color: var(--hr-color);
+
+    box-shadow:
+      0 0 0 1px transparent,
+      0 2px 10px transparent;
+
+    &::after {
+      content: none;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        text-decoration: underline;
+      }
+    }
+
+    &:focus-visible {
+      box-shadow:
+        inset 0 0 0 1px var(--button-border-color),
+        0 0 0 2px #fff,
+        0 0 0 4px var(--button-focus);
+    }
+  }
+
+  .ui-button:is([data-variant="danger"], [data-variant="dangerous"]) {
+    --button-color: #fff;
+    --button-background: var(--danger);
+    --button-focus: var(--danger);
+  }
+
+  .ui-button:is([data-variant="danger-secondary"], [data-variant="dangerous-borderless"]) {
+    --button-color: var(--danger);
+    --button-background: var(--button-danger-secondary-background);
+    --button-overlay: var(--button-danger-secondary-overlay);
+    --button-focus: var(--danger);
+  }
+
+  .ui-button[data-size="xs"] {
+    gap: 0.25rem;
+    padding: 0.375rem 0.7665rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-small);
+
+    &:has(> svg:first-child, > svg:last-child) {
+      padding-left: 0.5625rem;
+    }
+
+    & svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  .ui-button:is([data-size="sm"], [data-size="small"]) {
+    padding: 0.6094rem 1rem 0.672rem;
+  }
+
+  .ui-button:is([data-size="lg"], [data-size="large"]) {
+    padding: 1rem 1.3125rem 0.9375rem;
+  }
+
+  .ui-button[data-icon-only] {
+    aspect-ratio: 1;
+    padding: 0.891rem;
+
+    &[data-size="xs"] {
+      padding: 0.375rem;
+    }
+
+    &:is([data-size="sm"], [data-size="small"]) {
+      padding: 0.6094rem;
+    }
+
+    &:is([data-size="lg"], [data-size="large"]) {
+      padding: 0.9688rem;
+    }
+  }
+
+  .ui-button[data-loading] {
+    opacity: 1;
+    pointer-events: none;
+    cursor: wait;
+  }
+
+  .ui-button-spinner {
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: family-button-spin var(--duration-spinner) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button-spinner {
+      animation-duration: 2s;
+    }
+
+    .ui-button:active:not([data-disabled]) {
+      transform: none;
+    }
+  }
+}
+
+@keyframes family-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,79 @@
+[data-style="shopify"] {
+  .ui-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--overlay);
+    transition: opacity var(--duration-backdrop);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      transition-duration: var(--duration-100);
+    }
+  }
+
+  .ui-dialog-popup {
+    box-sizing: border-box;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    display: flex;
+    flex-direction: column;
+    width: min(620px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: var(--p-space-400) var(--p-space-500);
+    overflow-y: auto;
+    border-radius: var(--p-border-radius-dialog);
+    corner-shape: var(--p-border-radius-corner-shape);
+    background-color: var(--p-color-bg-surface);
+    box-shadow: var(--p-shadow-dialog);
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+    outline: none;
+    will-change: opacity, transform;
+    transition:
+      box-shadow 2s var(--p-motion-ease),
+      transform var(--duration-modal) var(--ease-out);
+
+    &[data-starting-style] {
+      transform: scale(0.98);
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+    }
+
+    &[data-size="small"] {
+      width: min(380px, calc(100vw - 32px));
+    }
+
+    &[data-size="large"] {
+      width: min(980px, calc(100vw - 32px));
+    }
+  }
+
+  .ui-dialog-title {
+    margin: 0;
+    color: var(--p-color-text);
+    font-size: var(--p-font-size-heading-large);
+    font-weight: var(--p-font-weight-heading-large);
+    line-height: var(--p-font-line-height-heading-large);
+    letter-spacing: var(--p-font-letter-spacing-densest);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-dialog-popup {
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+      }
+    }
+  }
+}

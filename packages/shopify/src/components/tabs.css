@@ -1,0 +1,97 @@
+[data-style="shopify"] {
+  .ui-tabs-list {
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-050);
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .ui-tabs-tab {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--p-space-100);
+    height: var(--p-height-700);
+    margin: var(--p-space-025) 0 calc(var(--p-space-025) * -1);
+    padding: var(--p-space-100) var(--p-space-300);
+    border: 0;
+    border-radius: var(--p-border-radius-action);
+    background-color: transparent;
+    color: var(--p-color-text-secondary);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-small);
+    font-weight: var(--p-font-weight-medium);
+    line-height: var(--p-font-line-height-body-small);
+    letter-spacing: var(--p-font-letter-spacing-body-small);
+    font-feature-settings: normal;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: 1;
+      display: block;
+      border-radius: var(--p-border-radius-action);
+      box-shadow: 0 0 0 -0.0625rem var(--p-color-border-focus);
+      pointer-events: none;
+    }
+
+    &:focus-visible::after {
+      box-shadow: 0 0 0 0.125rem var(--p-color-border-focus);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--p-color-bg-fill-transparent-hover);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--p-color-bg-fill-transparent-selected);
+    }
+
+    &[data-active] {
+      background-color: var(--p-color-bg-fill-transparent-selected);
+      color: var(--p-color-text);
+    }
+
+    &[data-disabled] {
+      color: var(--p-color-text-disabled);
+      cursor: default;
+    }
+
+    &[data-active][data-disabled] {
+      background-color: var(--p-color-bg-surface-disabled);
+    }
+
+    & svg {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-tabs-panel {
+    border-radius: var(--p-border-radius-200);
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+    outline: none;
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+    }
+  }
+}

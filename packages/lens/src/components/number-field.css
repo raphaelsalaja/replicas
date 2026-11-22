@@ -1,0 +1,117 @@
+[data-style="lens"] {
+  .ui-number-field {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-number-field-scrubArea {
+    color: var(--lens-text-secondary);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+    cursor: ew-resize;
+    user-select: none;
+
+    & label {
+      cursor: inherit;
+    }
+  }
+
+  .ui-number-field-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 4px;
+    border-radius: 8px;
+    background: var(--lens-white);
+    box-shadow: var(--lens-ring-field);
+    transition: all var(--duration-popup) ease-out;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], :focus-within) {
+        box-shadow: var(--lens-ring-field-hover);
+      }
+    }
+
+    &:has(.ui-number-field-input:focus-visible) {
+      box-shadow: var(--lens-ring-field-focus);
+    }
+
+    &[data-invalid] {
+      box-shadow: var(--lens-ring-field-error);
+    }
+  }
+
+  .ui-number-field-input {
+    box-sizing: border-box;
+    width: 6ch;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--lens-text-primary);
+    caret-color: var(--lens-blackberry-black);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+
+    &::placeholder {
+      color: var(--lens-text-tertiary);
+    }
+  }
+
+  .ui-number-field-stepper {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    outline: none;
+    background: transparent;
+    color: var(--lens-text-secondary);
+    cursor: pointer;
+    user-select: none;
+    transition: all var(--duration-short);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background: var(--lens-blackberry-black-a03);
+        color: var(--lens-text-primary);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--lens-focus-element);
+    }
+
+    &[data-disabled] {
+      color: var(--lens-text-tertiary);
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

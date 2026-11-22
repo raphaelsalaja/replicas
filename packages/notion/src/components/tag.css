@@ -1,0 +1,114 @@
+[data-style="notion"] {
+  .ui-tag {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 3px;
+    background-color: var(--tag-bg-default);
+    color: var(--tag-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    white-space: nowrap;
+    user-select: none;
+
+    &[data-removable] {
+      padding-right: 2px;
+    }
+  }
+
+  .ui-tag[data-size="small"] {
+    height: 18px;
+    font-size: var(--font-size-mini);
+    line-height: 18px;
+  }
+
+  .ui-tag[data-variant="gray"] {
+    background-color: var(--tag-bg-gray);
+  }
+
+  .ui-tag[data-variant="brown"] {
+    background-color: var(--tag-bg-brown);
+  }
+
+  .ui-tag[data-variant="orange"] {
+    background-color: var(--tag-bg-orange);
+  }
+
+  .ui-tag[data-variant="yellow"] {
+    background-color: var(--tag-bg-yellow);
+  }
+
+  .ui-tag[data-variant="green"] {
+    background-color: var(--tag-bg-green);
+  }
+
+  .ui-tag[data-variant="blue"] {
+    background-color: var(--tag-bg-blue);
+  }
+
+  .ui-tag[data-variant="purple"] {
+    background-color: var(--tag-bg-purple);
+  }
+
+  .ui-tag[data-variant="pink"] {
+    background-color: var(--tag-bg-pink);
+  }
+
+  .ui-tag[data-variant="red"] {
+    background-color: var(--tag-bg-red);
+  }
+
+  .ui-tag-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 100%;
+    background-color: var(--tag-color);
+  }
+
+  .ui-tag-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-tag-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background-color: transparent;
+    color: inherit;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity var(--duration-highlight) var(--ease-highlight);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--c-focSha);
+    }
+  }
+}

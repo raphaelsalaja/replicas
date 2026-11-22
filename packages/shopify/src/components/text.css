@@ -1,0 +1,86 @@
+[data-style="shopify"] {
+  .ui-text {
+    margin: 0;
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    font-weight: var(--p-font-weight-regular);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+  }
+
+  .ui-text[data-variant="body-small"] {
+    font-size: var(--p-font-size-body-small);
+    line-height: var(--p-font-line-height-body-small);
+    letter-spacing: var(--p-font-letter-spacing-body-small);
+  }
+
+  .ui-text[data-variant="body-large"] {
+    font-size: var(--p-font-size-body-large);
+    line-height: var(--p-font-line-height-body-large);
+    letter-spacing: var(--p-font-letter-spacing-body-large);
+  }
+
+  .ui-text[data-variant="strong"] {
+    font-weight: var(--p-font-weight-medium);
+  }
+
+  .ui-text:is([data-variant="heading"], [data-variant="heading-medium"]) {
+    font-size: var(--p-font-size-heading-medium);
+    font-weight: var(--p-font-weight-heading-medium);
+    line-height: var(--p-font-line-height-heading-medium);
+    letter-spacing: var(--p-font-letter-spacing-heading-medium);
+  }
+
+  .ui-text[data-variant="heading-large"] {
+    font-size: var(--p-font-size-heading-large);
+    font-weight: var(--p-font-weight-heading-large);
+    line-height: var(--p-font-line-height-heading-large);
+    letter-spacing: var(--p-font-letter-spacing-heading-large);
+  }
+
+  .ui-text[data-variant="display-small"] {
+    font-size: var(--p-font-size-display-small);
+    font-weight: var(--p-font-weight-display-small);
+    line-height: var(--p-font-line-height-display-small);
+    letter-spacing: var(--p-font-letter-spacing-display-small);
+  }
+
+  .ui-text[data-variant="display-medium"] {
+    font-size: var(--p-font-size-display-medium);
+    font-weight: var(--p-font-weight-display-medium);
+    line-height: var(--p-font-line-height-display-medium);
+    letter-spacing: var(--p-font-letter-spacing-display-medium);
+  }
+
+  .ui-text[data-variant="display-large"] {
+    font-size: var(--p-font-size-display-large);
+    font-weight: var(--p-font-weight-display-large);
+    line-height: var(--p-font-line-height-display-large);
+    letter-spacing: var(--p-font-letter-spacing-display-large);
+  }
+
+  .ui-text:is([data-tone="subdued"], [data-tone="secondary"]) {
+    color: var(--p-color-text-secondary);
+  }
+
+  .ui-text[data-tone="tertiary"] {
+    color: var(--p-color-text-tertiary);
+  }
+
+  .ui-text[data-tone="success"] {
+    color: var(--p-color-text-success-accent);
+  }
+
+  .ui-text[data-tone="caution"] {
+    color: var(--p-color-text-caution-accent);
+  }
+
+  .ui-text[data-tone="warning"] {
+    color: var(--p-color-text-warning-accent);
+  }
+
+  .ui-text[data-tone="critical"] {
+    color: var(--p-color-text-critical-accent);
+  }
+}

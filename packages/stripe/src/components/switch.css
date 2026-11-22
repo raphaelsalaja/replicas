@@ -1,0 +1,97 @@
+[data-style="stripe"] {
+  .ui-switch {
+    --switch-size: 18px;
+    --switch-track: calc(var(--switch-size) * 2 - 2px);
+    --keyline: var(--color-border-form);
+    --top-shadow: var(--shadow-form);
+    --focus-shadow: 0 0 0 0 transparent;
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--switch-track);
+    height: var(--switch-size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--border-radius-rounded);
+    background-color: var(--switch-bg);
+    box-shadow:
+      var(--top-shadow),
+      0 0 0 1px var(--keyline),
+      var(--focus-shadow),
+      0 0 0 0 transparent;
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--duration-switch),
+      box-shadow var(--duration-switch);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], :active) {
+        --keyline: var(--color-border-form-hovered);
+      }
+    }
+
+    &:focus-visible {
+      --focus-shadow: var(--shadow-focus);
+    }
+
+    &[data-checked] {
+      --keyline: var(--color-border-form-accent);
+
+      background-color: var(--color-background-form-accent);
+    }
+
+    &[data-disabled] {
+      --keyline: var(--color-background-form-disabled);
+      --top-shadow: 0 0 0 0 transparent;
+
+      background-color: var(--color-background-form-disabled);
+      cursor: default;
+
+      &[data-checked] {
+        --keyline: var(--color-background-form-accent-disabled);
+
+        background-color: var(--color-background-form-accent-disabled);
+      }
+    }
+  }
+
+  .ui-switch-thumb {
+    --keyline: var(--color-border-form);
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: var(--switch-size);
+    height: var(--switch-size);
+    border-radius: var(--border-radius-rounded);
+    background-color: var(--switch-thumb);
+    box-shadow:
+      var(--shadow-form),
+      0 0 0 1px var(--keyline);
+    transition: all var(--duration-switch);
+
+    &[data-checked] {
+      --keyline: var(--color-border-form-accent);
+
+      margin-left: calc(var(--switch-track) - var(--switch-size));
+    }
+  }
+
+  .ui-switch:not([data-disabled], :active):hover .ui-switch-thumb:not([data-checked]) {
+    --keyline: var(--color-border-form-hovered);
+  }
+
+  .ui-switch[data-disabled] .ui-switch-thumb {
+    background-color: var(--color-background-form-disabled);
+    box-shadow: 0 0 0 1px var(--keyline);
+
+    &[data-checked] {
+      background-color: var(--color-background-offset);
+    }
+  }
+}

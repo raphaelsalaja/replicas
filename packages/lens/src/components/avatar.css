@@ -1,0 +1,70 @@
+[data-style="lens"] {
+  .ui-avatar {
+    --avatar-size: 40px;
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    overflow: hidden;
+    vertical-align: middle;
+    border-radius: 100%;
+    background: var(--lens-avatar-bg);
+    box-shadow: inset 0 0 0 1px var(--lens-hairline);
+    color: var(--lens-text-secondary);
+    font-size: calc(var(--avatar-size) * 0.35);
+    font-weight: 500;
+    line-height: 1;
+    user-select: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px var(--lens-hairline);
+      pointer-events: none;
+    }
+  }
+
+  .ui-avatar[data-size="small"] {
+    --avatar-size: 24px;
+  }
+
+  .ui-avatar:is([data-size="medium"], [data-size="40"]) {
+    --avatar-size: 40px;
+  }
+
+  .ui-avatar:is([data-size="large"], [data-size="48"]) {
+    --avatar-size: 48px;
+  }
+
+  .ui-avatar:is([data-shape="rounded"], [data-shape="square"]) {
+    border-radius: 10px;
+
+    &[data-size="small"] {
+      border-radius: 6px;
+    }
+  }
+
+  .ui-avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity var(--duration-short);
+  }
+
+  .ui-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-transform: uppercase;
+  }
+}

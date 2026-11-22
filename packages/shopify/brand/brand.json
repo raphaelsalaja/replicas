@@ -1,0 +1,10 @@
+{
+  "name": "Shopify",
+  "source": "https://www.shopify.com/brand-assets",
+  "colors": [
+    { "name": "Shopify Bag Green", "hex": "#95BF46" },
+    { "name": "Shopify Bag Shade", "hex": "#5F8E3E" },
+    { "name": "Shopify Black", "hex": "#000000" },
+    { "name": "Shopify Green", "hex": "#008060" }
+  ]
+}

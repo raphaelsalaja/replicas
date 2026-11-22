@@ -1,0 +1,71 @@
+[data-style="family"] {
+  .ui-tooltip-popup {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 420px;
+    margin: 0.25rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-control);
+    background: var(--tooltip-background);
+    box-shadow: var(--shadow-tooltip);
+    color: #fff;
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.15rem;
+    letter-spacing: var(--letter-spacing-small);
+    text-align: left;
+    white-space: pre-wrap;
+    transform-origin: var(--transform-origin);
+    animation: family-tooltip-enter-pop var(--duration-popover) var(--ease-popover) both;
+
+    &[data-ending-style] {
+      animation-name: family-tooltip-exit-pop;
+    }
+
+    &::selection {
+      background: #fff;
+      color: #000;
+    }
+  }
+
+  .ui-tooltip-label {
+    font-weight: inherit;
+  }
+
+  .ui-tooltip-popup > kbd {
+    margin-right: -0.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-tooltip-popup {
+      animation-duration: 0s;
+    }
+  }
+}
+
+@keyframes family-tooltip-enter-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes family-tooltip-exit-pop {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

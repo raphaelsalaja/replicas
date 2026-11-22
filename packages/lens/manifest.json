@@ -1,0 +1,44 @@
+{
+  "button": {
+    "variant": ["green", "black", "white", "ghost", "black-ghost", "light", "red", "red-outline", "red-ghost", "green-ghost"],
+    "features": ["iconOnly", "loading"]
+  },
+  "select": {
+    "variant": ["profile"]
+  },
+  "avatar": {
+    "size": ["40", "48"],
+    "shape": ["circle", "rounded"]
+  },
+  "dialog": {
+    "size": ["large"]
+  },
+  "badge": {
+    "variant": ["count", "testnet"]
+  },
+  "tag": {
+    "features": ["remove"]
+  },
+  "link": {
+    "variant": ["back"]
+  },
+  "text": {
+    "variant": ["title", "heading", "label", "small", "caption"],
+    "tone": ["secondary", "tertiary"]
+  },
+  "banner": {
+    "variant": ["warning", "confirmation"]
+  },
+  "card": {
+    "variant": ["box", "section", "panel"]
+  },
+  "table": {
+    "variant": ["root", "summary"]
+  },
+  "spinner": {
+    "size": ["medium", "large"]
+  },
+  "skeleton": {
+    "variant": ["text", "circle", "rect"]
+  }
+}

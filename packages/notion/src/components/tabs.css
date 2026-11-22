@@ -1,0 +1,135 @@
+[data-style="notion"] {
+  .ui-tabs-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid var(--ca-borSecTra);
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1px;
+      border-bottom: 0;
+    }
+  }
+
+  .ui-tabs-tab {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    margin: 6px 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--c-texTer);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: background var(--duration-hover) var(--ease-hover);
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -6px;
+      left: 0;
+      box-sizing: border-box;
+      height: 2px;
+      border-bottom: 2px solid transparent;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ca-bacIntTra);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    &[data-active] {
+      color: var(--c-texPri);
+
+      &::after {
+        border-bottom-color: currentColor;
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-tabs-list[data-orientation="vertical"] .ui-tabs-tab {
+    justify-content: flex-start;
+    margin: 0;
+    padding: 4px 6px;
+    color: var(--c-texAccPri);
+    line-height: 20px;
+
+    &::after {
+      content: none;
+    }
+
+    &[data-active] {
+      background-color: var(--ca-bacIntTra);
+      color: var(--c-texPri);
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .ui-tabs-list[data-variant="pill"] {
+    gap: 6px;
+    border-bottom: 0;
+
+    & .ui-tabs-tab {
+      margin: 0;
+      padding: 0 10px;
+      border-radius: var(--radius-rounded);
+      color: var(--c-texSec);
+      line-height: 18px;
+
+      &::after {
+        content: none;
+      }
+
+      &[data-active] {
+        background-color: var(--ca-bacIntTra);
+        color: var(--c-texPri);
+      }
+    }
+  }
+
+  .ui-tabs-panel {
+    color: var(--c-texPri);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+  }
+}

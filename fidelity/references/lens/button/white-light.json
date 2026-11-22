@@ -1,0 +1,77 @@
+{
+  "style": "lens",
+  "slug": "button",
+  "state": "white",
+  "theme": "light",
+  "source": "https://developer.lens.xyz/apps/$LENS_APP",
+  "capturedAt": "2026-11-22T13:45:30.556Z",
+  "parts": {
+    "Button": {
+      "box": {
+        "width": 110.8,
+        "height": 32
+      },
+      "styles": {
+        "width": "86.7969px",
+        "height": "32px",
+        "min-height": "auto",
+        "padding-top": "0px",
+        "padding-right": "12px",
+        "padding-bottom": "0px",
+        "padding-left": "12px",
+        "row-gap": "8px",
+        "column-gap": "8px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "none",
+        "border-right-style": "none",
+        "border-bottom-style": "none",
+        "border-left-style": "none",
+        "border-top-color": "rgba(44, 45, 48, 1)",
+        "border-right-color": "rgba(44, 45, 48, 1)",
+        "border-bottom-color": "rgba(44, 45, 48, 1)",
+        "border-left-color": "rgba(44, 45, 48, 1)",
+        "border-top-left-radius": "8px",
+        "border-top-right-radius": "8px",
+        "border-bottom-right-radius": "8px",
+        "border-bottom-left-radius": "8px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "solid",
+        "outline-color": "rgba(0, 0, 0, 0)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0.02) 0px 1px 2px 0px, rgba(44, 45, 48, 0.02) 0px 0px 0px 0px, rgba(0, 0, 0, 0.051) 0px 0px 0px 1px",
+        "background-color": "rgba(255, 255, 255, 1)",
+        "background-image": "none",
+        "color": "rgba(44, 45, 48, 1)",
+        "font-size": "13px",
+        "font-weight": "450",
+        "font-style": "normal",
+        "line-height": "20px",
+        "letter-spacing": "-0.0410613px",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0.2s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": true
+      },
+      "fonts": [
+        "Inter"
+      ]
+    }
+  }
+}

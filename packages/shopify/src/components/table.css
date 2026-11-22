@@ -1,0 +1,79 @@
+[data-style="shopify"] {
+  .ui-table-container {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .ui-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    font-weight: var(--p-font-weight-regular);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+  }
+
+  .ui-table-caption {
+    caption-side: bottom;
+    padding-top: var(--p-space-200);
+    color: var(--p-color-text-secondary);
+    text-align: left;
+  }
+
+  .ui-table-head {
+    padding: var(--p-space-150);
+    border-bottom: var(--p-border-width-025) solid transparent;
+    min-height: 30px;
+    corner-shape: var(--p-border-radius-corner-shape);
+    background-color: var(--p-color-bg-surface-secondary);
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-body-small);
+    font-weight: var(--p-font-weight-medium);
+    line-height: var(--p-font-line-height-body-small);
+    letter-spacing: var(--p-font-letter-spacing-body-small);
+    text-align: left;
+    white-space: nowrap;
+
+    &:first-child {
+      padding-inline-start: var(--p-space-200);
+      border-radius: var(--p-border-radius-element) 0 0 var(--p-border-radius-element);
+    }
+
+    &:last-child {
+      padding-inline-end: var(--p-space-200);
+      border-radius: 0 var(--p-border-radius-element) var(--p-border-radius-element) 0;
+    }
+  }
+
+  .ui-table-body .ui-table-row {
+    @media (hover: hover) {
+      &:hover > .ui-table-cell {
+        background-color: var(--p-color-bg-surface-hover);
+      }
+    }
+  }
+
+  .ui-table-cell {
+    min-height: var(--p-height-800);
+    padding: var(--p-space-150);
+    corner-shape: var(--p-border-radius-corner-shape);
+    background-color: var(--p-color-bg-surface);
+    border-top: var(--p-border-width-025) solid var(--p-color-border-secondary);
+    vertical-align: middle;
+
+    &:first-child {
+      padding-inline-start: var(--p-space-200);
+    }
+
+    &:last-child {
+      padding-inline-end: var(--p-space-200);
+    }
+  }
+
+  .ui-table-body .ui-table-row:first-child .ui-table-cell {
+    border-top-width: 0;
+  }
+}

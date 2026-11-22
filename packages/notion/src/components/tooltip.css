@@ -1,0 +1,38 @@
+[data-style="notion"] {
+  .ui-tooltip-popup {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 220px;
+    padding: 5px 8px;
+    border-radius: var(--radius-control);
+    background-color: var(--c-bacAccPri);
+    box-shadow: var(--c-shaTip);
+    color: var(--c-texInvPri);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.4;
+    outline: 1px solid transparent;
+    transition: opacity var(--duration-tooltip) var(--ease-tooltip);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  .ui-tooltip-label {
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-tooltip-popup > .ui-kbd {
+    padding: 0;
+    background: transparent;
+    color: var(--c-texInvSec);
+    font-size: inherit;
+    font-weight: var(--font-weight-normal);
+    line-height: inherit;
+  }
+}
