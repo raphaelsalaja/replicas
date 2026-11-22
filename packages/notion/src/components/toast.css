@@ -1,0 +1,190 @@
+[data-style="notion"] {
+  .ui-toast-viewport {
+    position: fixed;
+    z-index: 1;
+    bottom: 28px;
+    left: 50%;
+    width: 420px;
+    max-width: calc(100vw - 32px);
+    translate: -50% 0;
+  }
+
+  .ui-toast {
+    --gap: 8px;
+    --peek: 6px;
+    --scale: calc(max(0, 1 - (var(--toast-index) * 0.05)));
+    --shrink: calc(1 - var(--scale));
+    --height: var(--toast-frontmost-height, var(--toast-height));
+    --offset-y: calc(
+      var(--toast-offset-y) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-movement-y)
+    );
+    box-sizing: border-box;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: calc(1000 - var(--toast-index));
+    width: 100%;
+    height: var(--height);
+    border-radius: var(--radius-callout);
+    background-color: var(--c-toaBac);
+    box-shadow: var(--c-toaSha);
+    color: var(--c-texInvPri);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    cursor: default;
+    user-select: none;
+    transform-origin: bottom center;
+    transform: translateX(var(--toast-swipe-movement-x))
+      translateY(
+        calc(var(--toast-swipe-movement-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
+      )
+      scale(var(--scale));
+    transition:
+      transform var(--duration-toast) var(--ease-toast-enter),
+      opacity var(--duration-toast) var(--ease-toast-enter),
+      height var(--duration-toast) var(--ease-toast-exit);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: calc(var(--gap) + 1px);
+    }
+
+    &[data-expanded] {
+      height: var(--toast-height);
+      transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--offset-y));
+    }
+
+    &[data-starting-style] {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    &[data-limited] {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.95);
+      transition-timing-function: var(--ease-toast-exit);
+
+      &[data-swipe-direction="down"] {
+        transform: translateY(calc(var(--toast-swipe-movement-y) + 100% + 28px));
+      }
+
+      &[data-swipe-direction="right"] {
+        transform: translateX(calc(var(--toast-swipe-movement-x) + 100% + 16px)) translateY(var(--offset-y));
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--c-focSha);
+    }
+  }
+
+  .ui-toast-content {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px 11px 16px;
+    overflow: hidden;
+    transition: opacity var(--duration-toast) var(--ease-toast-exit);
+
+    &[data-behind] {
+      opacity: 0;
+    }
+
+    &[data-expanded] {
+      opacity: 1;
+    }
+  }
+
+  .ui-toast-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-toast-title {
+    margin: 0;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 21px;
+    color: var(--c-texInvPri);
+  }
+
+  .ui-toast-description {
+    margin: 0;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+    color: var(--c-texInvSec);
+  }
+
+  .ui-toast-action {
+    flex-shrink: 0;
+    height: 21px;
+    padding: 0 8px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--c-texInvPri);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--duration-hover) var(--ease-hover);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--c-toaHov);
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--c-focSha);
+    }
+  }
+
+  .ui-toast-close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--c-texInvSec);
+    cursor: pointer;
+    transition: background var(--duration-hover) var(--ease-hover);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--c-toaHov);
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--c-focSha);
+    }
+  }
+}

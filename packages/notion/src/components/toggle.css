@@ -1,0 +1,74 @@
+[data-style="notion"] {
+  .ui-toggle {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 28px;
+    min-width: 28px;
+    margin: 0;
+    padding: 0 8px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--c-texSec);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: background var(--duration-hover) var(--ease-hover);
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ca-bacIntTra);
+      }
+    }
+
+    &[data-pressed] {
+      background-color: var(--ca-bacIntTra);
+      color: var(--c-texPri);
+    }
+
+    &[data-disabled] {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-toggle[data-size="small"] {
+    height: 24px;
+    min-width: 24px;
+    padding: 0 6px;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-toggle[data-size="large"] {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 12px;
+  }
+
+  .ui-toggle[data-icon-only] {
+    aspect-ratio: 1;
+    padding: 0;
+  }
+}

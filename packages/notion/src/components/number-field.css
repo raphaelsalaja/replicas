@@ -1,0 +1,105 @@
+[data-style="notion"] {
+  .ui-number-field {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+
+    &[data-disabled] {
+      opacity: 0.4;
+    }
+  }
+
+  .ui-number-field-scrubArea {
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+    color: var(--c-texSec);
+    cursor: ew-resize;
+    user-select: none;
+
+    & label {
+      cursor: inherit;
+    }
+  }
+
+  .ui-number-field-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 2px;
+    border-radius: var(--radius-control);
+    background-color: var(--ca-bacSecTra);
+    box-shadow: 0 0 0 1px var(--ca-borPriTra);
+
+    &:has(.ui-number-field-input:focus-visible) {
+      box-shadow: var(--c-inpBluFocRin);
+    }
+
+    &[data-invalid] {
+      box-shadow: var(--c-inpRedFocRin);
+    }
+  }
+
+  .ui-number-field-input {
+    box-sizing: border-box;
+    width: 6ch;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 4px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--c-texPri);
+    outline: none;
+
+    &::placeholder {
+      color: inherit;
+      opacity: 0.375;
+    }
+  }
+
+  .ui-number-field-stepper {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-tag);
+    background-color: transparent;
+    color: var(--c-icoSec);
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--duration-highlight) var(--ease-highlight);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ca-bacIntTra);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+      outline: none;
+    }
+
+    &[data-disabled] {
+      color: var(--c-icoDis);
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}

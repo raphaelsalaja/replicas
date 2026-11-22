@@ -1,0 +1,151 @@
+[data-style="notion"] {
+  .ui-button {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 28px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--c-texPri);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: background var(--duration-hover) var(--ease-hover);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ca-bacIntTra);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--ca-bacIntPre);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    &[data-disabled] {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-button[data-size="small"] {
+    height: 24px;
+    padding: 0 6px;
+  }
+
+  .ui-button[data-size="large"] {
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px;
+  }
+
+  .ui-button[data-icon-only] {
+    aspect-ratio: 1;
+    padding: 0;
+
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .ui-button[data-size="small"][data-icon-only] svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ui-button[data-variant="primary"] {
+    background-color: var(--c-bluBacAccPri);
+    color: var(--c-bluTexInvPri);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--c-bluButHovBac);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--c-bluButPreBac);
+    }
+  }
+
+  .ui-button[data-variant="secondary"] {
+    border: 1px solid var(--ca-borPriTra);
+    transition: background var(--duration-highlight) var(--ease-highlight);
+  }
+
+  .ui-button[data-variant="ghost"] {
+    &:not([data-icon-only]) {
+      font-weight: var(--font-weight-normal);
+    }
+
+    &[data-size="large"]:not([data-icon-only]) {
+      padding: 0 8px;
+    }
+  }
+
+  .ui-button[data-variant="accent"] {
+    background-color: var(--ca-bluBacSecTra);
+    color: var(--c-bluTexAccPri);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ca-bluBacTerTra);
+      }
+    }
+  }
+
+  .ui-button[data-variant="danger"] {
+    background-color: var(--ca-redBacSecTra);
+    color: var(--c-redTexAccPri);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ca-redBacSecHov);
+      }
+    }
+  }
+
+  .ui-button[data-loading] {
+    opacity: 1;
+    cursor: wait;
+  }
+
+  .ui-button-spinner {
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--ca-borSecTra);
+    border-top-color: currentColor;
+    border-radius: var(--radius-rounded);
+    animation: notion-spinner-spin var(--duration-spin) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button-spinner {
+      animation-duration: calc(var(--duration-spin) * 3);
+    }
+  }
+}

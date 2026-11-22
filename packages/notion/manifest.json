@@ -1,0 +1,68 @@
+{
+  "button": {
+    "variant": ["primary", "secondary", "ghost", "accent", "danger"],
+    "size": ["small", "medium", "large"],
+    "features": ["iconOnly", "loading"]
+  },
+  "input": {
+    "variant": ["default", "title"],
+    "size": ["medium", "large"]
+  },
+  "input-group": {
+    "size": ["medium", "large"]
+  },
+  "select": {
+    "variant": ["default", "ghost"]
+  },
+  "tabs": {
+    "variant": ["underline", "pill"]
+  },
+  "toggle": {
+    "size": ["small", "medium", "large"],
+    "features": ["iconOnly"]
+  },
+  "avatar": {
+    "size": ["small", "medium", "large", "xlarge"],
+    "shape": ["circle", "square"]
+  },
+  "kbd": {
+    "variant": ["default", "plain"]
+  },
+  "dialog": {
+    "size": ["small", "large"]
+  },
+  "badge": {
+    "variant": ["default", "blue", "green", "yellow", "red"],
+    "features": ["dot"]
+  },
+  "tag": {
+    "variant": ["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"],
+    "size": ["small", "medium"],
+    "features": ["color", "remove"]
+  },
+  "label": {
+    "features": ["required", "optional"]
+  },
+  "link": {
+    "variant": ["default", "accent"]
+  },
+  "text": {
+    "variant": ["title", "heading-1", "heading-2", "heading-3", "text", "small", "caption"],
+    "tone": ["secondary", "tertiary"]
+  },
+  "banner": {
+    "variant": ["gray", "blue", "green", "yellow", "red"]
+  },
+  "card": {
+    "variant": ["default", "outline"]
+  },
+  "table": {
+    "variant": ["default", "simple"]
+  },
+  "skeleton": {
+    "variant": ["text", "circle", "rect"]
+  },
+  "spinner": {
+    "size": ["medium"]
+  }
+}

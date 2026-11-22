@@ -1,0 +1,111 @@
+[data-style="notion"] {
+  .ui-tag-input {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    padding: 4px 6px;
+    border-radius: var(--radius-control);
+    background-color: var(--ca-bacSecTra);
+    box-shadow: 0 0 0 1px var(--ca-borPriTra);
+    color: var(--c-texPri);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    cursor: text;
+
+    &:focus-within {
+      box-shadow: var(--c-inpBluFocRin);
+    }
+  }
+
+  .ui-tag-input[data-size="small"] {
+    min-height: 28px;
+    padding: 2px 4px;
+  }
+
+  .ui-tag-input-chips {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .ui-tag-input-chip {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 20px;
+    padding: 0 2px 0 6px;
+    border-radius: 3px;
+    background-color: var(--tag-bg-default);
+    color: var(--tag-text);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    white-space: nowrap;
+    outline: none;
+
+    &:focus-visible,
+    &[data-highlighted] {
+      box-shadow: var(--c-focSha);
+    }
+
+    .ui-tag-input[data-size="small"] & {
+      height: 18px;
+      font-size: var(--font-size-mini);
+      line-height: 18px;
+    }
+  }
+
+  .ui-tag-input-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background-color: transparent;
+    color: inherit;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity var(--duration-highlight) var(--ease-highlight);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ui-tag-input-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 60px;
+    height: 20px;
+    margin: 0;
+    padding: 0 2px;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 20px;
+    outline: none;
+
+    &::placeholder {
+      color: inherit;
+      opacity: 0.375;
+    }
+  }
+}

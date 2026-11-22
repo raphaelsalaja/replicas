@@ -1,0 +1,51 @@
+[data-style="notion"] {
+  .ui-switch {
+    position: relative;
+    box-sizing: content-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: 26px;
+    height: 14px;
+    margin: 0;
+    padding: 2px;
+    border: 0;
+    border-radius: 44px;
+    background: var(--ca-swiTra);
+    cursor: pointer;
+    outline: 1px solid transparent;
+    transition:
+      background var(--duration-switch) var(--ease-switch-track),
+      box-shadow var(--duration-switch) var(--ease-switch-track);
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    &[data-checked] {
+      background: var(--c-bluBacAccPri);
+    }
+
+    &[data-disabled] {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  .ui-switch-thumb {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 44px;
+    background: var(--c-swiThu);
+    outline: 1px solid transparent;
+    transform: translateX(0);
+    transition:
+      transform var(--duration-switch) var(--ease-switch-thumb),
+      background var(--duration-switch) var(--ease-switch-thumb);
+
+    &[data-checked] {
+      transform: translateX(12px);
+    }
+  }
+}

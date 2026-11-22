@@ -1,0 +1,23 @@
+[data-style="notion"] {
+  .ui-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    color: var(--c-texPri);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+  }
+
+  .ui-label-required {
+    color: var(--c-redTexAccPri);
+  }
+
+  .ui-label-optional {
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+  }
+}

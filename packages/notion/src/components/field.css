@@ -1,0 +1,57 @@
+[data-style="notion"] {
+  .ui-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+    color: var(--c-texSec);
+    user-select: none;
+
+    &[data-disabled] {
+      color: var(--c-texDis);
+    }
+  }
+
+  .ui-field-item .ui-field-label {
+    font-size: var(--font-size-small);
+    line-height: 20px;
+
+    &:not([data-disabled]) {
+      color: var(--c-texPri);
+    }
+  }
+
+  .ui-field-description {
+    margin: 0;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+    color: var(--c-texSec);
+  }
+
+  .ui-field-error {
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+    color: var(--c-redTexAccPri);
+  }
+
+  .ui-field-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    & .ui-field-description {
+      padding-left: 24px;
+    }
+  }
+}

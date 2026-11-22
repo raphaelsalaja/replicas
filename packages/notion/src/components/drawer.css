@@ -1,0 +1,51 @@
+[data-style="notion"] {
+  .ui-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: transparent;
+  }
+
+  .ui-drawer-viewport {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .ui-drawer-popup {
+    box-sizing: border-box;
+    width: 520px;
+    max-width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--c-bacPri);
+    box-shadow: var(--c-shaOutScr);
+    color: var(--c-texPri);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    outline: none;
+    transform: translateX(var(--drawer-swipe-movement-x, 0px));
+    transition: transform var(--duration-drawer) var(--ease-out-expo);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      transform: translateX(100%);
+    }
+
+    &[data-swiping] {
+      transition-duration: 0s;
+      user-select: none;
+    }
+  }
+
+  .ui-drawer-title {
+    margin: 0;
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-semibold);
+    line-height: 22px;
+    color: var(--c-texPri);
+  }
+}

@@ -1,0 +1,82 @@
+[data-style="notion"] {
+  .ui-banner {
+    --banner-bg: var(--c-bacTer);
+    --banner-text: var(--c-texSec);
+    --banner-icon: var(--c-icoSec);
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+    border-radius: var(--radius-callout);
+    background-color: var(--banner-bg);
+    color: var(--banner-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-banner:is([data-variant="blue"], [data-variant="info"]) {
+    --banner-bg: var(--c-bluBacSec);
+    --banner-text: var(--c-bluTexSec);
+    --banner-icon: var(--c-bluTexSec);
+  }
+
+  .ui-banner:is([data-variant="green"], [data-variant="success"]) {
+    --banner-bg: var(--c-greBacSec);
+    --banner-text: var(--c-greTexSec);
+    --banner-icon: var(--c-greTexSec);
+  }
+
+  .ui-banner:is([data-variant="yellow"], [data-variant="warning"]) {
+    --banner-bg: var(--c-yelBacSec);
+    --banner-text: var(--c-yelTexSec);
+    --banner-icon: var(--c-yelTexSec);
+  }
+
+  .ui-banner:is([data-variant="red"], [data-variant="error"], [data-variant="danger"]) {
+    --banner-bg: var(--c-redBacSec);
+    --banner-text: var(--c-redTexSec);
+    --banner-icon: var(--c-redTexSec);
+  }
+
+  .ui-banner-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--banner-icon);
+
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .ui-banner-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-banner-title {
+    margin: 0;
+    color: var(--banner-text);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-banner-description {
+    margin: 0;
+    color: var(--banner-text);
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-banner-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    align-self: center;
+  }
+}

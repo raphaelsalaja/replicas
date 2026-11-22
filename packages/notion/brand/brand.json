@@ -1,0 +1,9 @@
+{
+  "name": "Notion",
+  "source": "https://www.notion.com/",
+  "colors": [
+    { "name": "Notion Black", "hex": "#000000" },
+    { "name": "Notion White", "hex": "#FFFFFF" },
+    { "name": "Notion Blue", "hex": "#0075DE" }
+  ]
+}

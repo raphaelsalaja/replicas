@@ -1,0 +1,58 @@
+[data-style="notion"] {
+  .ui-text {
+    margin: 0;
+    color: var(--c-texPri);
+    font-family: inherit;
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: 24px;
+  }
+
+  .ui-text[data-variant="title"] {
+    font-size: var(--font-size-title1);
+    font-weight: var(--font-weight-bold);
+    line-height: 48px;
+  }
+
+  .ui-text[data-variant="heading-1"] {
+    font-size: 30px;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.3;
+  }
+
+  .ui-text[data-variant="heading-2"] {
+    font-size: 24px;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.3;
+  }
+
+  .ui-text:is([data-variant="heading-3"], [data-variant="heading"]) {
+    font-size: var(--font-size-title3);
+    font-weight: var(--font-weight-semibold);
+    line-height: 26px;
+  }
+
+  .ui-text:is([data-variant="text"], [data-variant="body"]) {
+    font-size: var(--font-size-regular);
+    line-height: 24px;
+  }
+
+  .ui-text[data-variant="small"] {
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-text[data-variant="caption"] {
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-text[data-tone="secondary"] {
+    color: var(--c-texSec);
+  }
+
+  .ui-text[data-tone="tertiary"] {
+    color: var(--c-texTer);
+  }
+}
