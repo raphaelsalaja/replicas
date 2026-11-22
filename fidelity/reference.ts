@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { applyTheme, captureSide, matchDir, referenceFile, themesOf } from "./lib/capture.ts";
@@ -12,7 +12,8 @@ if (!config || config.platform !== "web") {
 }
 
 const session = path.join(matchDir, "fidelity/auth", `${config.style}.json`);
-if (config.auth && !existsSync(session)) {
+const profile = path.join(matchDir, "fidelity/profiles", config.style);
+if (config.auth && !existsSync(session) && !existsSync(profile)) {
   console.error(`${config.style} needs a login session. Run pnpm fidelity:login ${config.style} first.`);
   process.exit(1);
 }
@@ -23,11 +24,11 @@ try {
   for (const target of config.targets) {
     if (only && target.slug !== only) continue;
     for (const theme of themesOf(target)) {
-      const context = await browser.newContext({
-        viewport: { width: 1280, height: 720 },
-        deviceScaleFactor: 2,
-        storageState: existsSync(session) ? session : undefined,
-      });
+      const options = { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 };
+      const context = existsSync(profile)
+        ? await chromium.launchPersistentContext(profile, options)
+        : await browser.newContext({ ...options, storageState: existsSync(session) ? session : undefined });
+      if (existsSync(profile) && existsSync(session)) await context.addCookies(JSON.parse(readFileSync(session, "utf8")).cookies);
       const page = await context.newPage();
       try {
         await applyTheme(page, config, theme, "reference");
