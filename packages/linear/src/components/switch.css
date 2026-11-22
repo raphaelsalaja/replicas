@@ -4,9 +4,11 @@
     --switch-thumb-size: 14px;
 
     position: relative;
+    box-sizing: border-box;
     flex-shrink: 0;
     width: 30px;
     height: 20px;
+    border: var(--switch-inset) solid transparent;
     border-radius: var(--radius-rounded);
     background-color: var(--switch-bg);
     transition:
@@ -36,12 +38,12 @@
   }
 
   .ui-switch-thumb {
-    --switch-travel: calc(100% - var(--switch-thumb-size) - var(--switch-inset));
+    --switch-travel: calc(100% - var(--switch-thumb-size));
 
     position: absolute;
-    top: var(--switch-inset);
-    bottom: var(--switch-inset);
-    left: var(--switch-inset);
+    top: 0;
+    bottom: 0;
+    left: 0;
     right: var(--switch-travel);
     border-radius: var(--radius-rounded);
     background-color: var(--switch-thumb);
@@ -51,7 +53,7 @@
 
     &[data-checked] {
       left: var(--switch-travel);
-      right: var(--switch-inset);
+      right: 0;
       transition:
         right var(--speed-quick) ease-out,
         left var(--speed-quick) ease-out var(--duration-switch-stagger);
@@ -63,7 +65,7 @@
 
     &[data-checked] {
       left: calc(var(--switch-travel) - 2px);
-      right: var(--switch-inset);
+      right: 0;
     }
   }
 }

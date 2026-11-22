@@ -45,7 +45,6 @@
     cursor: default;
     user-select: none;
     outline: none;
-    transition: color var(--speed-highlight-fade-out);
 
     &::before {
       content: "";

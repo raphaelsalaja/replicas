@@ -20,7 +20,7 @@
     font-family: inherit;
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
-    line-height: 1;
+    line-height: normal;
     white-space: nowrap;
     user-select: none;
     cursor: default;

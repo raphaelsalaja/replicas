@@ -1,0 +1,155 @@
+name: Fidelity
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      style:
+        description: Capture only this style (blank captures every web style)
+        required: false
+
+concurrency:
+  group: fidelity-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  styles:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: list
+        env:
+          ONLY: ${{ inputs.style }}
+        run: |
+          matrix=$(node --input-type=module -e "
+            const { styles } = await import('./fidelity/targets/index.ts');
+            const web = styles.filter((s) => s.platform === 'web').map((s) => s.style);
+            console.log(JSON.stringify(process.env.ONLY ? web.filter((s) => s === process.env.ONLY) : web));
+          ")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  capture:
+    needs: styles
+    if: needs.styles.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        style: ${{ fromJSON(needs.styles.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Write login session
+        env:
+          SESSION: ${{ secrets[format('STORAGE_STATE_{0}', matrix.style)] }}
+        run: |
+          if [ -n "$SESSION" ]; then
+            mkdir -p .match/fidelity/auth
+            printf '%s' "$SESSION" | base64 -d > ".match/fidelity/auth/${{ matrix.style }}.json"
+          fi
+      - name: Load target environment
+        env:
+          FIDELITY_ENV: ${{ secrets.FIDELITY_ENV }}
+        run: |
+          if [ -n "$FIDELITY_ENV" ]; then
+            printf '%s\n' "$FIDELITY_ENV" >> "$GITHUB_ENV"
+          fi
+      - run: pnpm fidelity:capture
+        env:
+          FIDELITY_STYLE: ${{ matrix.style }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: references-${{ matrix.style }}
+          path: fidelity/references/${{ matrix.style }}
+          if-no-files-found: ignore
+
+  references:
+    needs: capture
+    if: always() && needs.capture.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: references-*
+          path: .match/references
+      - name: Copy captures into the repo
+        run: |
+          for dir in .match/references/references-*; do
+            [ -d "$dir" ] || continue
+            style="${dir##*references-}"
+            mkdir -p "fidelity/references/$style"
+            cp -R "$dir"/. "fidelity/references/$style/"
+          done
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: fidelity/references
+          add-paths: fidelity/references
+          commit-message: Refresh fidelity references
+          title: Refresh fidelity references
+          body: Values and screenshots recaptured from the real apps by the scheduled fidelity job. Merging this makes the PR diff check compare against them.
+
+  diff:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - id: fidelity
+        run: pnpm fidelity
+        continue-on-error: true
+      - if: always()
+        run: pnpm fidelity:summary
+      - id: contract
+        if: always()
+        run: node scripts/check-contract.mjs --results .match/fidelity/results
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fidelity-report
+          path: |
+            .match/fidelity/
+            .match/*/*/index.html
+            .match/*/*/compare.js
+            .match/*/*/img/
+            .match/visual-report/
+          if-no-files-found: ignore
+      - uses: marocchino/sticky-pull-request-comment@v2
+        if: always() && github.event_name == 'pull_request'
+        with:
+          header: fidelity
+          path: .match/fidelity/summary.md
+      - if: steps.fidelity.outcome == 'failure' || steps.contract.outcome == 'failure'
+        run: |
+          echo "The replicas differ from the real apps, or fidelity.json claims a measurement the diff does not back. See the fidelity-report artifact."
+          exit 1

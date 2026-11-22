@@ -57,17 +57,79 @@
     }
   }
 
+  .ui-select-trigger[data-variant="secondary"] {
+    position: relative;
+    height: 30px;
+    padding: 1px 28px 1px 10px;
+    border: 0.5px solid transparent;
+    border-radius: var(--radius-control);
+    background-color: var(--select-secondary-bg, var(--button-secondary-bg));
+    box-shadow: none;
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+    line-height: normal;
+    transition:
+      background-color var(--speed-highlight-fade-out),
+      border var(--speed-highlight-fade-out),
+      color var(--speed-highlight-fade-out);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow:
+        0 0 0 0.5px var(--button-ring),
+        var(--shadow-low);
+      pointer-events: none;
+      transition: box-shadow var(--speed-highlight-fade-out);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--button-secondary-bg-hover);
+        box-shadow: none;
+
+        &::after {
+          box-shadow:
+            0 0 0 0.5px var(--button-ring-hover),
+            var(--shadow-low);
+        }
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--button-secondary-bg-hover);
+      box-shadow: none;
+    }
+  }
+
+  &[data-theme="dark"] .ui-select-trigger {
+    --select-secondary-bg: lch(13.773% 1.397 285.8);
+  }
+
   .ui-select-positioner {
     outline: none;
   }
 
   .ui-select-popup {
+    --select-popup-ring: lch(86.337% 0.019 352.3);
+  }
+
+  &[data-theme="dark"] .ui-select-popup {
+    --select-popup-bg: lch(16.543% 1.483 266.5);
+    --select-popup-ring: lch(38.134% 2.054 260.9);
+  }
+
+  .ui-select-popup {
     box-sizing: border-box;
     min-width: 224px;
-    border: 0.5px solid var(--surface-border);
+    border: 0;
     border-radius: var(--radius-menu);
-    background-color: var(--surface-bg);
-    box-shadow: var(--shadow-menu);
+    background-color: var(--select-popup-bg, var(--surface-bg));
+    box-shadow:
+      0 0 0 0.5px var(--select-popup-ring),
+      var(--shadow-menu);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
@@ -108,17 +170,16 @@
     display: flex;
     align-items: center;
     height: 32px;
-    padding: 0 18px 0 14px;
+    padding: 0 35px 0 12px;
     color: var(--surface-text);
     cursor: default;
     user-select: none;
     outline: none;
-    transition: color var(--speed-highlight-fade-out);
 
     &::before {
       content: "";
       position: absolute;
-      inset: 0 6px;
+      inset: 0 4px;
       z-index: -1;
       border-radius: var(--radius-control);
     }

@@ -1,0 +1,340 @@
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import pixelmatch from "pixelmatch";
+import { PNG } from "pngjs";
+import type { Animation, Capture, Fingerprint, Part, Result, Target, Value } from "./types.ts";
+
+export const title = (value: string) =>
+  value
+    .replace(/^-webkit-/, "")
+    .split(/[-\s]/)
+    .filter(Boolean)
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join(" ");
+
+type Token = { color: number[] } | { number: number; unit: string } | { text: string };
+
+const tokenRe = /rgba\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)|(-?\d*\.?\d+(?:e-?\d+)?)(px|ms|s|deg|%|em|rem)?|([^\d\s.,()-]+|[(),.-])/g;
+
+function tokens(value: string): Token[] {
+  const out: Token[] = [];
+  for (const match of value.matchAll(tokenRe)) {
+    if (match[1] !== undefined) out.push({ color: match.slice(1, 5).map(Number) });
+    else if (match[5] !== undefined) {
+      const unit = match[6] ?? "";
+      const number = Number(match[5]);
+      out.push(unit === "s" ? { number: number * 1000, unit: "ms" } : { number, unit });
+    } else out.push({ text: match[7] });
+  }
+  return out;
+}
+
+const equivalent: Record<string, string> = {
+  normal: "0px",
+  "matrix(1, 0, 0, 1, 0, 0)": "none",
+  "0px none rgba(0, 0, 0, 0)": "none",
+  round: "superellipse(1)",
+};
+
+const tolerance = (unit: string) => (unit === "px" || unit === "%" || unit === "deg" ? 0.5 : unit === "ms" ? 0 : 0.001);
+
+export function same(property: string, reference: string, rebuild: string, slack = 0) {
+  if (reference === rebuild) return true;
+  const a = equivalent[reference] ?? reference;
+  const b = equivalent[rebuild] ?? rebuild;
+  if (a === b) return true;
+  if (property === "letter-spacing" && [a, b].every((v) => v === "0px" || v === "normal")) return true;
+  const ta = tokens(a);
+  const tb = tokens(b);
+  if (ta.length !== tb.length) return false;
+  return ta.every((x, i) => {
+    const y = tb[i];
+    if ("color" in x && "color" in y) {
+      const alpha = Math.max(x.color[3], y.color[3]);
+      if (alpha <= 0.01) return true;
+      const channel = Math.max(1, Math.min(16, Math.round(1.5 / Math.max(alpha, 0.01))));
+      return (
+        x.color.slice(0, 3).every((c, j) => Math.abs(c - y.color[j]) <= channel) && Math.abs(x.color[3] - y.color[3]) <= 0.01
+      );
+    }
+    if ("number" in x && "number" in y) return x.unit === y.unit && Math.abs(x.number - y.number) <= tolerance(x.unit) + slack;
+    if ("text" in x && "text" in y) return x.text === y.text;
+    return false;
+  });
+}
+
+const zero = (value = "") => value === "" || /^0(px|s)?(, 0(px|s)?)*$/.test(value);
+
+const TEXT = [
+  "color",
+  "font-size",
+  "font-weight",
+  "font-style",
+  "line-height",
+  "letter-spacing",
+  "text-transform",
+  "text-decoration-line",
+  "font-feature-settings",
+  "font-variation-settings",
+];
+const TRANSITION = ["transition-property", "transition-duration", "transition-timing-function", "transition-delay"];
+
+const hiddenBorder = (styles: Styles, side: string) =>
+  zero(styles[`border-${side}-width`]) || styles[`border-${side}-style`] === "none" || rgba(styles[`border-${side}-color`])[3] === 0;
+const hiddenOutline = (styles: Styles) => styles["outline-style"] === "none" || zero(styles["outline-width"]);
+
+function irrelevant(property: string, reference: Styles, rebuild: Styles) {
+  const side = property.match(/^border-(top|right|bottom|left)-(width|color|style)$/)?.[1];
+  if (side) return hiddenBorder(reference, side) && hiddenBorder(rebuild, side);
+  if (/^outline-(color|width|offset|style)$/.test(property)) return hiddenOutline(reference) && hiddenOutline(rebuild);
+  return false;
+}
+
+type Styles = Record<string, string>;
+
+const covers = (styles?: Styles) =>
+  !!styles &&
+  styles.content !== "none" &&
+  styles.position === "absolute" &&
+  ["top", "right", "bottom", "left"].every((side) => styles[side] === "0px");
+
+const rgba = (value = "") => value.match(/rgba\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)/)?.slice(1, 5).map(Number) ?? [0, 0, 0, 0];
+
+const layers = (value = "") => value.split(/,(?![^(]*\))/).map((layer) => layer.trim()).filter(Boolean);
+
+const shadowOf = (value = "") =>
+  layers(value)
+    .filter((layer) => layer !== "none" && rgba(layer)[3] > 0)
+    .join(", ") || "none";
+
+const paints = (styles: Styles) =>
+  Number(styles.opacity ?? 1) > 0 &&
+  (rgba(styles["background-color"])[3] > 0 ||
+    shadowOf(styles["box-shadow"]) !== "none" ||
+    (styles["background-image"] ?? "none") !== "none" ||
+    ["top", "right", "bottom", "left"].some(
+      (side) =>
+        !zero(styles[`border-${side}-width`]) &&
+        styles[`border-${side}-style`] !== "none" &&
+        rgba(styles[`border-${side}-color`])[3] > 0,
+    ) ||
+    (styles["outline-style"] ?? "none") !== "none" ||
+    !/^(""|none|normal)?$/.test(styles.content ?? ""));
+
+function transitions(styles: Styles, unseen: (property: string) => boolean = () => false) {
+  const list = (name: string) => layers(styles[name]);
+  const properties = list("transition-property");
+  const durations = list("transition-duration");
+  const easings = list("transition-timing-function");
+  const delays = list("transition-delay");
+  const at = (values: string[], i: number) => values[i % Math.max(values.length, 1)] ?? "";
+  return (
+    properties
+      .map((property, i) => ({ property, duration: at(durations, i), easing: at(easings, i), delay: at(delays, i) }))
+      .filter(({ property, duration }) => !zero(duration) && !unseen(property))
+      .sort((a, b) => a.property.localeCompare(b.property))
+      .map(({ property, duration, easing, delay }) => `${property} ${duration} ${easing} ${delay}`)
+      .join(", ") || "none"
+  );
+}
+
+function over(top: number[], bottom: number[]) {
+  const alpha = top[3] + bottom[3] * (1 - top[3]);
+  if (alpha === 0) return [0, 0, 0, 0];
+  const channel = (i: number) => Math.round((top[i] * top[3] + bottom[i] * bottom[3] * (1 - top[3])) / alpha);
+  return [channel(0), channel(1), channel(2), Math.round(alpha * 1000) / 1000];
+}
+
+function paint(fingerprint: Fingerprint) {
+  let fill = rgba(fingerprint.styles["background-color"]);
+  const shadows = [fingerprint.styles["box-shadow"]];
+  for (const layer of Object.values(fingerprint.pseudo).filter(covers)) {
+    const opacity = Number(layer.opacity ?? 1);
+    const [r, g, b, a] = rgba(layer["background-color"]);
+    fill = over([r, g, b, a * opacity], fill);
+    if (opacity > 0) shadows.push(layer["box-shadow"]);
+  }
+  return { fill: `rgba(${fill.join(", ")})`, shadow: shadowOf(shadows.join(", ")) };
+}
+
+const family = (font: string) => (/^(\.SF NS|SF Pro|SF Pro Text|SF Pro Display|System Font)$/.test(font) ? "San Francisco" : font);
+
+type Context = { folded?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: number };
+
+function compareStyles(label: string, part: Part, reference: Styles, rebuild: Styles, context: Context = {}) {
+  const values: Value[] = [];
+  const skip = new Set([...(part.ignore ?? []), ...(context.folded ?? []), ...TRANSITION]);
+  if (!part.compareWidth) skip.add("width");
+  if (context.text === false) for (const property of TEXT) skip.add(property);
+  if (context.children !== undefined && context.children <= 1) skip.add("row-gap").add("column-gap");
+  const row = (property: string, a: string, b: string, compare = property) =>
+    values.push({ property: `${label} ${property}`, reference: a, rebuild: b, status: same(compare, a, b) ? "Match" : "Differs" });
+  for (const property of Object.keys(reference)) {
+    if (skip.has(property) || irrelevant(property, reference, rebuild)) continue;
+    const a = reference[property] ?? "";
+    const b = rebuild[property] ?? "";
+    if (property === "box-shadow") row(title(property), shadowOf(a), shadowOf(b), property);
+    else if (/^min-(height|width)$/.test(property) && [a, b].every((v) => v === "auto" || v === "0px")) continue;
+    else if (/radius$/.test(property) && context.pill && [a, b].every((v) => parseFloat(v) >= context.pill!)) continue;
+    else row(title(property), a, b, property);
+  }
+  if (context.transitions !== false && !part.ignore?.includes("transition")) {
+    const borders = ["top", "right", "bottom", "left"].every((side) => hiddenBorder(reference, side) && hiddenBorder(rebuild, side));
+    const unseen = (property: string) =>
+      (borders && /^border(-color)?$/.test(property)) || (!!context.folded?.length && /^(background-color|box-shadow)$/.test(property));
+    row("Transition", transitions(reference, unseen), transitions(rebuild, unseen), "transition");
+  }
+  return values;
+}
+
+function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: Fingerprint | null, target: Target): Value[] {
+  if (!reference) return [{ property: `${part.name}`, reference: "not captured", rebuild: rebuild ? "found" : "not found", status: "Not Verified" }];
+  if (!rebuild) return [{ property: `${part.name}`, reference: "found", rebuild: `${part.replica} not found`, status: "Differs" }];
+
+  const known = [reference.layout, rebuild.layout].filter((layout) => layout !== undefined);
+  const text = known.length ? known.some((layout) => layout.text) : undefined;
+  const children = known.length ? Math.min(...known.map((layout) => layout.children)) : undefined;
+  const animated = target.motion?.part === part.name;
+
+  const pseudoPart = /::(before|after)$/.test(part.reference) || /::(before|after)$/.test(part.replica);
+  const pseudos = pseudoPart ? [] : [...new Set([...Object.keys(reference.pseudo), ...Object.keys(rebuild.pseudo)])];
+  const layered = pseudos.some((pseudo) => covers(reference.pseudo[pseudo]) || covers(rebuild.pseudo[pseudo]));
+  const folded = layered ? ["background-color", "box-shadow"] : [];
+  const pill = Math.min(reference.box.width, reference.box.height, rebuild.box.width, rebuild.box.height) / 2 || undefined;
+  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, text, children, transitions: !animated, pill });
+  if (layered) {
+    const a = paint(reference);
+    const b = paint(rebuild);
+    values.push(
+      { property: `${part.name} Fill`, reference: a.fill, rebuild: b.fill, status: same("background-color", a.fill, b.fill) ? "Match" : "Differs" },
+      { property: `${part.name} Shadow`, reference: a.shadow, rebuild: b.shadow, status: same("box-shadow", a.shadow, b.shadow) ? "Match" : "Differs" },
+    );
+  }
+  const elsewhere = (pseudo: string) => target.parts.some((other) => other !== part && [other.reference, other.replica].some((s) => s.endsWith(pseudo)));
+  for (const pseudo of pseudos) {
+    const label = `${part.name} ${pseudo}`;
+    const a = reference.pseudo[pseudo];
+    const b = rebuild.pseudo[pseudo];
+    if (!a || !b) {
+      const present = a ?? b;
+      if (pseudo === "::placeholder" || elsewhere(pseudo) || covers(present) || !paints(present)) continue;
+      values.push({ property: label, reference: a ? "present" : "absent", rebuild: b ? "present" : "absent", status: "Differs" });
+      continue;
+    }
+    if (pseudo !== "::placeholder" && !paints(a) && !paints(b)) continue;
+    const cover = covers(a) || covers(b);
+    values.push(
+      ...compareStyles(label, part, a, b, {
+        folded: cover ? [...folded, "opacity"] : [],
+        text: pseudo === "::placeholder" ? true : !/^(""|none|normal)?$/.test(a.content ?? b.content ?? ""),
+        children: 0,
+        transitions: !animated,
+      }),
+    );
+  }
+  const fontA = reference.fonts[0];
+  const fontB = rebuild.fonts[0] ?? "none";
+  if (fontA || rebuild.fonts.length)
+    values.push({
+      property: `${part.name} Rendered Font`,
+      reference: fontA ?? "not captured",
+      rebuild: fontB,
+      status: !fontA ? "Not Verified" : family(fontA) === family(fontB) ? "Match" : "Differs",
+    });
+  return values;
+}
+
+function compareMotion(reference: Animation[] = [], rebuild: Animation[] = []): Value[] {
+  const values: Value[] = [];
+  if (reference.length === 0)
+    return [{ property: "Motion", reference: "not captured", rebuild: rebuild.length ? `${rebuild.length} animated` : "not animated", status: "Not Verified" }];
+  const sampledOnly = reference.every((animation) => animation.easing === "sampled");
+  const comparable = sampledOnly ? rebuild.filter((animation) => animation.easing === "sampled") : rebuild;
+  const byProperty = new Map(comparable.map((animation) => [animation.property, animation]));
+  for (const a of reference) {
+    const b = byProperty.get(a.property);
+    byProperty.delete(a.property);
+    const label = `Motion ${title(a.property)}`;
+    if (!b) {
+      values.push({ property: label, reference: `${a.duration}ms ${a.easing}`, rebuild: "not animated", status: "Differs" });
+      continue;
+    }
+    const sampled = a.easing === "sampled";
+    const slack = sampled ? 34 : 0;
+    values.push({
+      property: `${label} Duration`,
+      reference: `${a.duration}ms`,
+      rebuild: `${b.duration}ms`,
+      status: same("duration", `${a.duration}ms`, `${b.duration}ms`, slack) ? "Match" : "Differs",
+    });
+    if (!sampled) {
+      values.push({ property: `${label} Delay`, reference: `${a.delay}ms`, rebuild: `${b.delay}ms`, status: a.delay === b.delay ? "Match" : "Differs" });
+      values.push({ property: `${label} Easing`, reference: a.easing, rebuild: b.easing, status: same("easing", a.easing, b.easing) ? "Match" : "Differs" });
+    }
+    values.push({ property: `${label} From`, reference: a.from, rebuild: b.from, status: same(a.property, a.from, b.from) ? "Match" : "Differs" });
+    values.push({ property: `${label} To`, reference: a.to, rebuild: b.to, status: same(a.property, a.to, b.to) ? "Match" : "Differs" });
+  }
+  for (const b of byProperty.values())
+    values.push({ property: `Motion ${title(b.property)}`, reference: "not animated", rebuild: `${b.duration}ms ${b.easing}`, status: "Differs" });
+  return values;
+}
+
+export function compare(target: Target, reference: Capture, rebuild: Capture): Value[] {
+  const values = target.parts.flatMap((part) => compareFingerprint(part, reference.parts[part.name] ?? null, rebuild.parts[part.name] ?? null, target));
+  if (target.motion) values.push(...compareMotion(reference.motion, rebuild.motion));
+  return values;
+}
+
+export function pixels(referencePng: string, rebuildPng: string) {
+  if (!existsSync(referencePng) || !existsSync(rebuildPng)) return undefined;
+  const a = PNG.sync.read(readFileSync(referencePng));
+  const b = PNG.sync.read(readFileSync(rebuildPng));
+  const width = Math.min(a.width, b.width);
+  const height = Math.min(a.height, b.height);
+  const crop = (png: PNG) => {
+    const out = new PNG({ width, height });
+    PNG.bitblt(png, out, 0, 0, width, height, 0, 0);
+    return out.data;
+  };
+  const changed = pixelmatch(crop(a), crop(b), null, width, height, { threshold: 0.1 });
+  return { ratio: Math.round((changed / (width * height)) * 10000) / 10000, size: `${a.width}x${a.height} vs ${b.width}x${b.height}` };
+}
+
+const comparePage = path.resolve(import.meta.dirname, "../compare.html");
+
+export type CompareState = { name: string; reference: string; rebuild: string };
+
+export function writeCompare(
+  dir: string,
+  meta: { title: string; source: string; platform: string; file: string },
+  states: CompareState[],
+  results: Result[],
+) {
+  mkdirSync(path.join(dir, "img"), { recursive: true });
+  copyFileSync(comparePage, path.join(dir, "index.html"));
+  const images = states.map((state) => {
+    const copy = (file: string, suffix: string) => {
+      if (!existsSync(file)) return "";
+      const name = `img/${title(state.name).replace(/\s+/g, "-").toLowerCase()}-${suffix}.png`;
+      copyFileSync(file, path.join(dir, name));
+      return name;
+    };
+    return { name: state.name, reference: copy(state.reference, "reference"), rebuild: copy(state.rebuild, "rebuild") };
+  });
+  const values = results.flatMap((result) =>
+    result.values.map((value) => ({ ...value, property: `${title(result.state)} ${title(result.theme)} ${value.property}` })),
+  );
+  const differences = values
+    .filter((value) => value.status === "Differs")
+    .map((value) => `${value.property} is ${value.rebuild}, the reference reads ${value.reference}.`);
+  const data = {
+    title: meta.title,
+    reference: { label: meta.source, source: meta.source, platform: meta.platform },
+    rebuild: { label: "Replica", file: meta.file },
+    scale: 2,
+    states: images,
+    values,
+    differences,
+  };
+  writeFileSync(path.join(dir, "compare.js"), `window.compare = ${JSON.stringify(data, null, 2)};\n`);
+}

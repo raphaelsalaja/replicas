@@ -1,0 +1,66 @@
+# Fidelity
+
+Checks each replica against the real app it copies, value by value.
+
+- `targets/<style>.ts` lists the states to compare: where the real element lives, how to reach the state, and the matching replica element. A part selector can end in `::before` or `::after` when one side draws that part with a pseudo-element.
+- `references/<style>/<slug>/<state>-<theme>.json` holds the computed values read from the real app, with a cropped `.png` when the capture job took one.
+- The `Fidelity` workflow diffs every replica against those references on each pull request, comments a summary and uploads side-by-side compare pages in the `fidelity-report` artifact. A nightly run recaptures the references and opens a pull request when the real apps change.
+
+## Login sessions
+
+Styles whose targets sit behind a login need a saved session before the capture job can reach them.
+
+```sh
+pnpm fidelity:login linear
+base64 < .match/fidelity/auth/linear.json | gh secret set STORAGE_STATE_LINEAR
+```
+
+`FIDELITY_ENV` holds the variables the target URLs read, such as `LINEAR_WORKSPACE` and `LINEAR_ISSUE`, one `NAME=value` per line for every style:
+
+```sh
+printf 'LINEAR_WORKSPACE=epoch-engineering\nLINEAR_ISSUE=PGD-30\n' | gh secret set FIDELITY_ENV
+```
+
+Sessions expire. When a capture run reports the login page instead of the app, run the two commands again.
+
+## Desktop apps
+
+Cursor and Codex can't run in CI. Capture them on a Mac with the app installed, then commit the references:
+
+```sh
+pnpm fidelity:desktop cursor
+pnpm fidelity:desktop codex
+```
+
+Each run starts a separate instance of the app with remote debugging on, using its own profile in `.match/fidelity/desktop/<style>`, so your normal window is untouched.
+
+- Cursor starts signed out in that profile, so only the sign-in screen is captured until you sign in there once.
+- Codex reads its login from `~/.codex`, so it opens signed in.
+- Neither app follows an emulated colour scheme, so desktop targets are light only. Dark needs a theme switch inside the app.
+
+## Working locally
+
+With the docs running on port 3000:
+
+```sh
+pnpm fidelity:reference geist   # capture references from the real web app
+pnpm fidelity:check geist       # capture the replica and list every value that differs
+```
+
+Both use the same headless Chromium. Capture references and the replica in the same browser: Chromium versions round 0.5px borders differently, which shifts heights by a pixel.
+
+## How values are compared
+
+- Lengths match within 0.5px, colours within a few channels, and durations exactly.
+- A fill or ring drawn on a `::before` or `::after` that covers the whole element is folded into the element's Fill and Shadow. That way a replica that paints the same thing on the element itself still matches.
+- A pseudo-element that paints nothing is ignored.
+- Transitions are compared as one list of property, duration, easing and delay.
+- Text properties are skipped on elements with no text of their own.
+- Gaps are skipped on elements with one child.
+- A radius of at least half the box counts as a pill on both sides.
+- A part that a target animates leaves its transitions to the Motion rows.
+- Motion the reference never recorded is Not Verified, not a failure.
+
+## Status in fidelity.json
+
+`measured` means a reference exists for the component and the latest diff passes. `scripts/check-contract.mjs --results .match/fidelity/results` enforces that for every style with a file in `fidelity/targets`. For a style without one, the same problems are warnings until its targets are written. Anything not yet backed by a reference stays `partial` or `derived`. The check lists those as not verified, and warns when a component passes but hasn't been marked `measured` yet.
