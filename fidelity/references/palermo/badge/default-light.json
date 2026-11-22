@@ -4,15 +4,15 @@
   "state": "default",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/badge",
-  "capturedAt": "2026-11-22T02:39:28.978Z",
+  "capturedAt": "2026-11-22T12:45:57.893Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 54.14,
+        "width": 56,
         "height": 22
       },
       "styles": {
-        "width": "54.1406px",
+        "width": "56px",
         "height": "22px",
         "min-height": "auto",
         "padding-top": "2px",
@@ -75,11 +75,11 @@
     },
     "Label": {
       "box": {
-        "width": 40.14,
+        "width": 42,
         "height": 16
       },
       "styles": {
-        "width": "40.1406px",
+        "width": "42px",
         "height": "16px",
         "min-height": "auto",
         "padding-top": "0px",

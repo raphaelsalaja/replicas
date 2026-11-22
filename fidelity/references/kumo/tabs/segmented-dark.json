@@ -4,15 +4,15 @@
   "state": "segmented",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/tabs",
-  "capturedAt": "2026-11-22T02:41:54.786Z",
+  "capturedAt": "2026-11-22T12:46:05.564Z",
   "parts": {
     "List": {
       "box": {
-        "width": 172.59,
+        "width": 175,
         "height": 36
       },
       "styles": {
-        "width": "172.594px",
+        "width": "175px",
         "height": "36px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -75,11 +75,11 @@
     },
     "Ring": {
       "box": {
-        "width": 172.59,
+        "width": 175,
         "height": 36
       },
       "styles": {
-        "width": "172.594px",
+        "width": "175px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -142,11 +142,11 @@
     },
     "Tab": {
       "box": {
-        "width": 57.09,
+        "width": 58,
         "height": 32
       },
       "styles": {
-        "width": "57.0938px",
+        "width": "58px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -209,11 +209,11 @@
     },
     "Active": {
       "box": {
-        "width": 54.27,
+        "width": 55,
         "height": 32
       },
       "styles": {
-        "width": "54.2656px",
+        "width": "55px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -276,11 +276,11 @@
     },
     "Indicator": {
       "box": {
-        "width": 54.25,
+        "width": 55,
         "height": 32
       },
       "styles": {
-        "width": "54.25px",
+        "width": "55px",
         "height": "32px",
         "min-height": "0px",
         "padding-top": "0px",

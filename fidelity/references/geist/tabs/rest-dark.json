@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://vercel.com/geist/tabs",
-  "capturedAt": "2026-11-22T02:37:36.784Z",
+  "capturedAt": "2026-11-22T12:45:57.640Z",
   "parts": {
     "Active": {
       "box": {
-        "width": 41.03,
+        "width": 41,
         "height": 50
       },
       "styles": {
-        "width": "41.0312px",
+        "width": "41px",
         "height": "50px",
         "min-height": "auto",
         "padding-top": "14px",
@@ -75,11 +75,11 @@
     },
     "Tab": {
       "box": {
-        "width": 50.75,
+        "width": 50,
         "height": 50
       },
       "styles": {
-        "width": "50.75px",
+        "width": "50px",
         "height": "50px",
         "min-height": "auto",
         "padding-top": "14px",

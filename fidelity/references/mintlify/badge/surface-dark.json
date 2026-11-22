@@ -4,15 +4,15 @@
   "state": "surface",
   "theme": "dark",
   "source": "https://www.mintlify.com/docs/components/badge",
-  "capturedAt": "2026-11-22T02:49:54.454Z",
+  "capturedAt": "2026-11-22T12:46:15.895Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 58.2,
+        "width": 58.52,
         "height": 24
       },
       "styles": {
-        "width": "58.2031px",
+        "width": "58.5156px",
         "height": "24px",
         "min-height": "0px",
         "padding-top": "2px",

@@ -4,15 +4,15 @@
   "state": "secondary-hover",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/button",
-  "capturedAt": "2026-11-22T02:40:01.716Z",
+  "capturedAt": "2026-11-22T12:45:37.643Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 83.34,
+        "width": 84,
         "height": 28
       },
       "styles": {
-        "width": "83.3438px",
+        "width": "84px",
         "height": "28px",
         "min-height": "28px",
         "padding-top": "0px",

@@ -4,15 +4,15 @@
   "state": "default",
   "theme": "dark",
   "source": "https://design.interfere.com/badge",
-  "capturedAt": "2026-11-22T02:38:08.707Z",
+  "capturedAt": "2026-11-22T12:45:37.491Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 52.77,
+        "width": 55,
         "height": 20
       },
       "styles": {
-        "width": "52.7656px",
+        "width": "55px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

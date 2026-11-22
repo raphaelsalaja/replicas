@@ -4,15 +4,15 @@
   "state": "primary",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/user-profile",
-  "capturedAt": "2026-11-22T02:50:11.521Z",
+  "capturedAt": "2026-11-22T12:45:57.844Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 53.47,
+        "width": 54.52,
         "height": 18
       },
       "styles": {
-        "width": "53.4688px",
+        "width": "54.5156px",
         "height": "18px",
         "min-height": "auto",
         "padding-top": "1px",
@@ -70,7 +70,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

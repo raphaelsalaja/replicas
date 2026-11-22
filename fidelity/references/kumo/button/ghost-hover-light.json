@@ -4,15 +4,15 @@
   "state": "ghost-hover",
   "theme": "light",
   "source": "https://kumo-ui.com/components/button",
-  "capturedAt": "2026-11-22T02:41:37.928Z",
+  "capturedAt": "2026-11-22T12:45:46.074Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 63.66,
+        "width": 63,
         "height": 36
       },
       "styles": {
-        "width": "63.6562px",
+        "width": "63px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
