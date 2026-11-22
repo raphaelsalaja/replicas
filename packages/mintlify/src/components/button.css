@@ -14,13 +14,13 @@
     gap: 2px;
     height: 32px;
     margin: 0;
-    padding: 6px 14px;
+    padding: 6px 10px;
     border: 0;
     border-radius: 6px;
     background-color: var(--button-bg);
     box-shadow: var(--button-shadow);
     color: var(--button-text);
-    font-family: inherit;
+    font-family: var(--font-dashboard);
     font-size: 14px;
     font-weight: var(--font-weight-medium);
     line-height: 20px;
@@ -68,7 +68,7 @@
 
   .ui-button:is([data-size="base"], [data-size="medium"], [data-size="large"]) {
     height: 32px;
-    padding: 6px 14px;
+    padding: 6px 10px;
   }
 
   .ui-button[data-icon-only] {
