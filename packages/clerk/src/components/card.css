@@ -5,16 +5,12 @@
     flex-direction: column;
     overflow: hidden;
     border-radius: var(--clerk-radius-xl);
-    background-color: var(--clerk-background);
+    background-color: transparent;
     box-shadow: var(--clerk-shadow-popover);
     color: var(--clerk-foreground);
     font-family: inherit;
     font-size: var(--font-size-small);
     line-height: var(--line-height-small);
-
-    &:has(> .ui-card-footer) {
-      background: var(--clerk-muted);
-    }
   }
 
   .ui-card-header,
@@ -77,6 +73,7 @@
     gap: 8px;
     margin-top: -8px;
     padding: 24px 32px 16px;
+    background: var(--clerk-muted);
     color: var(--clerk-muted-foreground);
   }
 

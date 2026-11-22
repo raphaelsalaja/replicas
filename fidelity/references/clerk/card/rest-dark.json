@@ -1,0 +1,77 @@
+{
+  "style": "clerk",
+  "slug": "card",
+  "state": "rest",
+  "theme": "dark",
+  "source": "https://previews.clerkstage.dev/sign-in",
+  "capturedAt": "2026-11-22T02:50:17.570Z",
+  "parts": {
+    "Card": {
+      "box": {
+        "width": 400,
+        "height": 459.89
+      },
+      "styles": {
+        "width": "400px",
+        "height": "459.891px",
+        "min-height": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(255, 255, 255, 0.11)",
+        "border-right-color": "rgba(255, 255, 255, 0.11)",
+        "border-bottom-color": "rgba(255, 255, 255, 0.11)",
+        "border-left-color": "rgba(255, 255, 255, 0.11)",
+        "border-top-left-radius": "12px",
+        "border-top-right-radius": "12px",
+        "border-bottom-right-radius": "12px",
+        "border-bottom-left-radius": "12px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(115, 115, 115, 0.5)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0.08) 0px 5px 15px 0px, rgba(0, 0, 0, 0.2) 0px 15px 35px -5px, rgba(255, 255, 255, 0.07) 0px 0px 0px 1px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "color": "rgba(255, 255, 255, 1)",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 2,
+        "text": false
+      },
+      "fonts": [
+        ".SF NS"
+      ]
+    }
+  }
+}
