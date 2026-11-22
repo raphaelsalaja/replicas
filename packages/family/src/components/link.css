@@ -1,0 +1,40 @@
+[data-style="family"] {
+  .ui-link {
+    display: inline;
+    border-radius: 0.125rem;
+    color: var(--hyperlink-color);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--duration-control);
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--focus-color);
+      outline-offset: 0.125rem;
+    }
+  }
+
+  .ui-link[data-variant="muted"] {
+    color: var(--body-color-muted);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--body-color);
+      }
+    }
+  }
+
+  .ui-link-external {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-left: 0.125rem;
+    vertical-align: -1px;
+  }
+}

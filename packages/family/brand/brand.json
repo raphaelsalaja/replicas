@@ -1,0 +1,8 @@
+{
+  "name": "Family",
+  "source": "https://family.co/family-press-kit.zip",
+  "colors": [
+    { "name": "Family Black", "hex": "#343433" },
+    { "name": "Family Purple", "hex": "#9896FF" }
+  ]
+}

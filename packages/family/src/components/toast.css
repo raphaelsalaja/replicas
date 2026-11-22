@@ -1,0 +1,206 @@
+[data-style="family"] {
+  .ui-toast-viewport {
+    position: fixed;
+    z-index: 2147483647;
+    bottom: 24px;
+    left: 50%;
+    width: 20rem;
+    max-width: calc(100vw - 2rem);
+    translate: -50% 0;
+  }
+
+  .ui-toast {
+    --gap: 0.5rem;
+    --peek: 0.5rem;
+    --scale: calc(max(0, 1 - (var(--toast-index) * 0.05)));
+    --shrink: calc(1 - var(--scale));
+    --height: var(--toast-frontmost-height, var(--toast-height));
+    --offset-y: calc(
+      var(--toast-offset-y) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-movement-y)
+    );
+
+    box-sizing: border-box;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: calc(1000 - var(--toast-index));
+    width: 100%;
+    height: var(--height);
+    overflow: hidden;
+    border-radius: 4rem;
+    background: var(--toast-background);
+    box-shadow: var(--shadow-toast);
+    color: #fff;
+    font-family: var(--font-regular);
+    cursor: default;
+    user-select: none;
+    transform-origin: bottom center;
+    transform: translateX(var(--toast-swipe-movement-x))
+      translateY(
+        calc(var(--toast-swipe-movement-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
+      )
+      scale(var(--scale));
+    transition:
+      transform var(--duration-spring-snappy) var(--ease-spring-snappy),
+      opacity var(--duration-spring-snappy) var(--ease-spring-snappy),
+      height var(--duration-spring-snappy) var(--ease-spring-snappy);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: calc(var(--gap) + 1px);
+    }
+
+    &[data-expanded] {
+      height: var(--toast-height);
+      transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--offset-y));
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+
+    &[data-limited] {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      &[data-swipe-direction] {
+        transition-duration: var(--duration-popover);
+        transition-timing-function: ease-out;
+      }
+
+      &[data-swipe-direction="down"] {
+        transform: translateY(calc(var(--toast-swipe-movement-y) + 100% + 24px));
+      }
+
+      &[data-swipe-direction="right"] {
+        transform: translateX(calc(var(--toast-swipe-movement-x) + 100% + 24px)) translateY(var(--offset-y));
+      }
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--focus-color);
+    }
+  }
+
+  .ui-toast-content {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6875rem 1.0625rem 0.6875rem 0.75rem;
+    overflow: hidden;
+    transition: opacity var(--duration-control) ease;
+
+    &[data-behind] {
+      opacity: 0;
+    }
+
+    &[data-expanded] {
+      opacity: 1;
+    }
+
+    &:has(.ui-toast-action) {
+      padding-right: 0;
+    }
+  }
+
+  .ui-toast-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding-left: 0.3125rem;
+  }
+
+  .ui-toast-title {
+    margin: 0;
+    color: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.125rem;
+    letter-spacing: var(--letter-spacing-small);
+    word-break: break-word;
+    text-wrap: balance;
+  }
+
+  .ui-toast-description {
+    margin: 0;
+    color: var(--toast-icon);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.125rem;
+    letter-spacing: var(--letter-spacing-small);
+  }
+
+  .ui-toast-action {
+    flex-shrink: 0;
+    align-self: stretch;
+    margin: -0.6875rem 0;
+    padding: 0 1rem;
+    border: 0;
+    border-left: 1px solid #f2f2f2;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--duration-control);
+
+    @media (hover: hover) {
+      &:hover {
+        background: #0000001a;
+      }
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--focus-color);
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .ui-toast-close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    order: -1;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--toast-icon);
+    cursor: pointer;
+    transition: color var(--duration-control);
+
+    & svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: #fff;
+      }
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--focus-color);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-toast {
+      transition-duration: 0s;
+    }
+  }
+}

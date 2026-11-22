@@ -1,0 +1,60 @@
+[data-style="family"] {
+  .ui-badge {
+    --badge-background: var(--body-bg-secondary);
+    --badge-color: var(--body-color-muted);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    padding: 0.15rem 0.516rem 0.2255rem;
+    border-radius: var(--radius-badge);
+    background: var(--badge-background);
+    color: var(--badge-color);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.125rem;
+    letter-spacing: -0.008125rem;
+    white-space: nowrap;
+  }
+
+  .ui-badge:is([data-variant="success"], [data-variant="primary"]) {
+    --badge-background: var(--primary-100);
+    --badge-color: var(--primary);
+  }
+
+  .ui-badge:is([data-variant="warning"]) {
+    --badge-background: var(--warning-100);
+    --badge-color: var(--warning);
+  }
+
+  .ui-badge:is([data-variant="error"], [data-variant="danger"]) {
+    --badge-background: var(--danger-100);
+    --badge-color: var(--danger);
+  }
+
+  .ui-badge[data-variant="info"] {
+    --badge-background: var(--body-bg-secondary);
+    --badge-color: var(--body-color-muted);
+  }
+
+  &[data-theme="dark"] .ui-badge:is([data-variant="success"], [data-variant="primary"]) {
+    --badge-background: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+
+  &[data-theme="dark"] .ui-badge[data-variant="warning"] {
+    --badge-background: color-mix(in srgb, var(--warning) 12%, transparent);
+  }
+
+  &[data-theme="dark"] .ui-badge:is([data-variant="error"], [data-variant="danger"]) {
+    --badge-background: color-mix(in srgb, var(--danger) 12%, transparent);
+  }
+
+  .ui-badge-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
