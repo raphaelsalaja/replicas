@@ -1,0 +1,176 @@
+[data-style="interfere"] {
+  .ui-context-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    margin: 0;
+    padding: 0 8px 0 6px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--color-secondary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+    cursor: default;
+    transition-property: color, background-color;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-out);
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 0;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-transparent-hover);
+        color: var(--color-primary-foreground);
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--color-transparent-hover);
+      color: var(--color-primary-foreground);
+    }
+  }
+
+  .ui-context-ring {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+
+  .ui-context-ring-track {
+    stroke: var(--color-component-hover);
+  }
+
+  .ui-context-ring-value {
+    stroke: var(--color-secondary-foreground);
+    stroke-linecap: round;
+  }
+
+  .ui-context-positioner {
+    z-index: 50;
+    outline: none;
+  }
+
+  .ui-context-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 256px;
+    max-width: var(--available-width);
+    padding: 12px;
+    border-radius: var(--radius-menu);
+    background:
+      linear-gradient(var(--color-component-on-container-subtle), var(--color-component-on-container-subtle))
+      var(--color-container);
+    box-shadow: var(--s-default);
+    color: var(--color-primary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, transform, translate, scale;
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-in-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.95;
+    }
+
+    &[data-side="top"][data-starting-style] {
+      translate: 0 -4px;
+    }
+
+    &[data-side="bottom"][data-starting-style] {
+      translate: 0 4px;
+    }
+
+    &[data-instant] {
+      transition: none;
+    }
+  }
+
+  .ui-context-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ui-context-title {
+    color: var(--color-primary-foreground);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-context-value {
+    color: var(--color-tertiary-foreground);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-context-bar {
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-component);
+  }
+
+  .ui-context-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--color-brand-solid);
+  }
+
+  .ui-context-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .ui-context-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-context-row-label {
+    color: var(--color-secondary-foreground);
+  }
+
+  .ui-context-row-value {
+    margin: 0;
+    color: var(--color-primary-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-context-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 -12px -12px;
+    padding: 8px 12px;
+    border-top: 0.5px solid var(--color-border-default);
+    color: var(--color-tertiary-foreground);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+}

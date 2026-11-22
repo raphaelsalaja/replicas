@@ -1,0 +1,35 @@
+@keyframes interfere-shimmer-sweep {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+[data-style="interfere"] {
+  .ui-shimmer {
+    display: inline-block;
+    width: fit-content;
+    background-image: var(--shimmer-gradient);
+    background-size: 200% 100%;
+    background-clip: text;
+    color: transparent;
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    user-select: none;
+    animation: interfere-shimmer-sweep var(--duration-shimmer) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shimmer {
+      animation: none;
+      background: none;
+      color: var(--color-secondary-foreground);
+    }
+  }
+}

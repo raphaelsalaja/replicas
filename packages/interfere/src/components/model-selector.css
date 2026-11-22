@@ -1,0 +1,187 @@
+[data-style="interfere"] {
+  .ui-model-selector-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    margin: 0;
+    padding: 0 6px 0 10px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--color-secondary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    transition-property: color, background-color;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-out);
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 0;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-transparent-hover);
+        color: var(--color-primary-foreground);
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--color-transparent-hover);
+      color: var(--color-primary-foreground);
+    }
+  }
+
+  .ui-model-selector-chevron {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    color: var(--color-tertiary-foreground);
+  }
+
+  .ui-model-selector-positioner {
+    z-index: 50;
+    outline: none;
+  }
+
+  .ui-model-selector-popup {
+    box-sizing: border-box;
+    min-width: 240px;
+    max-height: var(--available-height);
+    padding: 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: var(--radius-menu);
+    background-color: var(--surface-bg);
+    box-shadow: var(--shadow-menu);
+    color: var(--surface-text);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, transform, translate, scale;
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-in-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  .ui-model-selector-label {
+    padding: 6px 8px 2px;
+    color: var(--color-tertiary-foreground);
+    font-size: var(--font-scale-01);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .ui-model-selector-item {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 4px 6px 4px 8px;
+    border-radius: var(--radius-md);
+    color: var(--color-primary-foreground);
+    font-weight: var(--font-weight-semimedium);
+    cursor: default;
+    user-select: none;
+    outline: none;
+
+    &[data-highlighted] {
+      background-color: var(--color-transparent-hover);
+    }
+
+    &[data-disabled] {
+      color: var(--color-disabled-foreground);
+      pointer-events: none;
+    }
+  }
+
+  .ui-model-selector-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--color-secondary-foreground);
+
+    & :is(svg, img) {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-model-selector-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-model-selector-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-model-selector-description {
+    color: var(--color-secondary-foreground);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+  }
+
+  .ui-model-selector-badge {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 16px;
+    padding: 0 6px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-brand-subtle);
+    color: var(--color-on-brand-subtle-foreground);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+  }
+
+  .ui-model-selector-indicator {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--color-primary-foreground);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-model-selector-item[data-checked] .ui-model-selector-name {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-model-selector-separator {
+    height: 0.5px;
+    margin: 4px -4px;
+    border: 0;
+    background-color: var(--color-border-default);
+  }
+}

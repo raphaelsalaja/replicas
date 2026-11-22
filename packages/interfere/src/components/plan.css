@@ -1,0 +1,194 @@
+[data-style="interfere"] {
+  .ui-plan {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background-color: var(--color-component-on-container-subtle);
+    box-shadow: var(--s-default);
+    color: var(--color-secondary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-plan-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 8px 0 10px;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--color-primary-foreground);
+    font: inherit;
+    font-feature-settings: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: default;
+    transition: background-color var(--default-transition-duration) var(--ease-out);
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+      border-radius: var(--radius-xl);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-transparent-hover);
+      }
+    }
+  }
+
+  .ui-plan-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--color-tertiary-foreground);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-plan-title {
+    flex: 1;
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-plan-progress {
+    flex-shrink: 0;
+    color: var(--color-tertiary-foreground);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-plan-chevron {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    color: var(--color-tertiary-foreground);
+    transform: rotate(90deg);
+    transition: transform var(--duration-popup) var(--ease-out);
+
+    [data-panel-open] > & {
+      transform: rotate(-90deg);
+    }
+  }
+
+  .ui-plan-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: var(--collapsible-panel-height);
+    padding: 0 12px 10px;
+    overflow: hidden;
+    transition:
+      height var(--duration-spring-collapsible) var(--ease-spring-collapsible),
+      padding-block var(--duration-spring-collapsible) var(--ease-spring-collapsible),
+      opacity var(--duration-spring-collapsible-fade) var(--ease-spring-collapsible-fade) var(--delay-spring-collapsible-fade);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      transition-delay: 0s;
+    }
+  }
+
+  .ui-plan-description {
+    margin: 0;
+    color: var(--color-secondary-foreground);
+  }
+
+  .ui-plan-steps {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-plan-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4px 0;
+    color: var(--color-primary-foreground);
+  }
+
+  .ui-plan-step-indicator {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin-top: 3px;
+    border: 1.5px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--color-on-brand-solid-foreground);
+    transition-property: background-color, border-color;
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-out-quint);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+    }
+  }
+
+  .ui-plan-step[data-status="running"] .ui-plan-step-indicator {
+    border-color: var(--color-brand-solid);
+    background: radial-gradient(circle, var(--color-brand-solid) 0 2.5px, transparent 3px);
+  }
+
+  .ui-plan-step[data-status="done"] {
+    color: var(--color-tertiary-foreground);
+
+    .ui-plan-step-label {
+      text-decoration: line-through;
+      text-decoration-color: var(--color-border-strong);
+    }
+
+    .ui-plan-step-indicator {
+      border-color: transparent;
+      background-color: var(--color-brand-solid);
+
+      & svg {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ui-plan-step[data-status="error"] {
+    color: var(--color-danger-foreground);
+
+    .ui-plan-step-indicator {
+      border-color: var(--color-danger-solid);
+    }
+  }
+
+  .ui-plan-step-label {
+    min-width: 0;
+  }
+}

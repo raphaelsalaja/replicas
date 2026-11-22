@@ -386,6 +386,11 @@
   --duration-drawer: 500ms;
   --duration-spinner: 1.2s;
   --duration-pulse: 2s;
+  --duration-shimmer: 3s;
+
+  --code-size-xs: var(--font-scale-03);
+  --code-size-sm: var(--font-scale-04);
+  --shimmer-gradient: linear-gradient(90deg, var(--color-tertiary-foreground) 0%, var(--color-tertiary-foreground) 40%, var(--color-primary-foreground) 50%, var(--color-tertiary-foreground) 60%, var(--color-tertiary-foreground) 100%);
 
   --ease-spring-button: linear(0, 0.0575, 0.1803, 0.3208, 0.4551, 0.5729, 0.6711, 0.7501, 0.8122, 0.8601, 0.8966, 0.924, 0.9445, 0.9596, 0.9708, 0.9789, 0.9848, 0.9891, 0.9922, 0.9944, 0.996, 0.9972, 0.998, 0.9986, 1);
   --duration-spring-button: 400ms;
