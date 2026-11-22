@@ -1,0 +1,107 @@
+@keyframes palermo-terminal-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+[data-style="palermo"] {
+  .ui-terminal {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-6);
+    background-color: var(--color-bg-tertiary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-terminal-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 4px 6px 4px 16px;
+    border-bottom: 1px solid var(--color-fill-quaternary);
+  }
+
+  .ui-terminal-command {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-family: var(--font-code);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-terminal-prompt {
+    color: var(--text-tertiary);
+    user-select: none;
+  }
+
+  .ui-terminal-status {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-terminal[data-status="error"] .ui-terminal-status {
+    color: var(--color-text-red);
+  }
+
+  .ui-terminal[data-status="done"] .ui-terminal-status {
+    color: var(--color-text-green);
+  }
+
+  .ui-terminal-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ui-terminal-output {
+    box-sizing: border-box;
+    max-height: 240px;
+    margin: 0;
+    padding: 12px 16px;
+    overflow: auto;
+    color: var(--text-primary);
+    font-family: var(--font-code);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-code);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-fill-blue);
+    }
+  }
+
+  .ui-terminal[data-status="running"] .ui-terminal-output::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 1px;
+    background-color: var(--text-secondary);
+    vertical-align: text-bottom;
+    animation: palermo-terminal-cursor 1s steps(1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-terminal[data-status="running"] .ui-terminal-output::after {
+      animation: none;
+    }
+  }
+}

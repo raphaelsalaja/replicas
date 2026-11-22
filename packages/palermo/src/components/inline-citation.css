@@ -1,0 +1,168 @@
+[data-style="palermo"] {
+  .ui-inline-citation-text {
+    text-decoration: underline;
+    text-decoration-color: var(--color-fill-tertiary);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .ui-inline-citation-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 18px;
+    margin-inline-start: 2px;
+    padding: 0 6px;
+    border-radius: var(--radius-6);
+    background-color: var(--color-fill-quinary);
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-mini);
+    text-decoration: none;
+    vertical-align: 1px;
+    cursor: pointer;
+    outline: none;
+    transition: color var(--default-transition-duration) var(--default-transition-timing-function);
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text-primary);
+      }
+    }
+
+    &[data-popup-open] {
+      color: var(--text-primary);
+    }
+  }
+
+  .ui-inline-citation-positioner {
+    outline: none;
+  }
+
+  .ui-inline-citation-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 320px;
+    max-width: var(--available-width);
+    padding: 16px;
+    border-radius: var(--radius-menu);
+    background-color: var(--surface-bg);
+    box-shadow: var(--shadow-medium);
+    color: var(--surface-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--duration-fast) var(--ease-popup),
+      scale var(--duration-fast) var(--ease-popup),
+      translate var(--duration-fast) var(--ease-popup);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.95;
+    }
+
+    &[data-side="bottom"][data-starting-style] {
+      translate: 0 -8px;
+    }
+
+    &[data-side="top"][data-starting-style] {
+      translate: 0 8px;
+    }
+
+    &[data-side="left"][data-starting-style] {
+      translate: 8px 0;
+    }
+
+    &[data-side="right"][data-starting-style] {
+      translate: -8px 0;
+    }
+  }
+
+  .ui-inline-citation-source {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ui-inline-citation-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    max-width: 100%;
+    border-radius: var(--radius-4);
+    color: var(--surface-text-muted);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+    text-decoration: none;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--surface-text-strong);
+      }
+    }
+  }
+
+  .ui-inline-citation-icon {
+    display: flex;
+    flex-shrink: 0;
+
+    & :is(svg, img) {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-4);
+    }
+  }
+
+  .ui-inline-citation-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ui-inline-citation-title {
+    margin: 0;
+    color: var(--surface-text-strong);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-inline-citation-description {
+    margin: 0;
+    color: var(--surface-text-muted);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+  }
+
+  .ui-inline-citation-quote {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: var(--radius-8);
+    background-color: var(--color-bg-secondary);
+    color: var(--surface-text-muted);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+  }
+}

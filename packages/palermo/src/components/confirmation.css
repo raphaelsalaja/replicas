@@ -1,0 +1,109 @@
+[data-style="palermo"] {
+  .ui-confirmation {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 16px 0;
+    overflow: hidden;
+    border-radius: var(--radius-composer);
+    background-color: var(--color-bg-primary);
+    box-shadow: var(--shadow-medium);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-confirmation:is([data-state="approved"], [data-state="denied"]) {
+    padding: 12px 14px;
+    border-radius: var(--radius-10);
+    background-color: var(--color-bg-primary);
+    box-shadow: inset 0 0 0 1px var(--color-fill-quaternary);
+    color: var(--text-tertiary);
+
+    .ui-confirmation-actions {
+      display: none;
+    }
+
+    .ui-confirmation-title {
+      color: var(--text-tertiary);
+      font-weight: var(--font-weight-normal);
+    }
+  }
+
+  .ui-confirmation-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--color-amber-base);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-confirmation[data-state="approved"] .ui-confirmation-icon {
+    color: var(--color-green-base);
+  }
+
+  .ui-confirmation[data-state="denied"] .ui-confirmation-icon {
+    color: var(--text-tertiary);
+  }
+
+  .ui-confirmation-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-confirmation-title {
+    margin: 0;
+    overflow-wrap: break-word;
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-confirmation-description {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+  }
+
+  .ui-confirmation-code {
+    margin: 8px 0 0;
+    padding: 12px 16px;
+    overflow: auto;
+    border-radius: var(--radius-6);
+    background-color: var(--color-bg-tertiary);
+    color: var(--text-primary);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-code);
+    white-space: pre-wrap;
+  }
+
+  .ui-confirmation-actions {
+    display: flex;
+    flex-basis: calc(100% + 32px);
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 4px -16px 0;
+    padding: 12px;
+    background-color: var(--color-bg-primary);
+
+    & .ui-button {
+      min-height: 28px;
+      padding: 0 12px;
+      border-radius: var(--radius-rounded);
+      font-size: var(--font-size-small);
+      line-height: var(--line-height-small);
+    }
+  }
+}
