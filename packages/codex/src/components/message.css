@@ -1,0 +1,103 @@
+[data-style="codex"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 1.625;
+  }
+
+  .ui-message[data-from="user"] {
+    align-items: flex-end;
+  }
+
+  .ui-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    & > p {
+      margin: 0;
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-content {
+    max-width: 70%;
+    padding: 10px 16px;
+    border-radius: var(--radius-composer);
+    background-color: var(--message-user-bg);
+    color: var(--text-primary);
+    corner-shape: var(--corner-shape);
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: -5px;
+    transition: opacity var(--transition-duration-basic) var(--ease-basic);
+
+    @media (hover: hover) {
+      opacity: 0;
+
+      .ui-message:hover &,
+      .ui-message:focus-within & {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-actions {
+    margin-right: -5px;
+    margin-left: 0;
+  }
+
+  .ui-message-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-tertiary);
+    cursor: default;
+    transition:
+      background-color var(--transition-duration-basic) var(--ease-basic),
+      color var(--transition-duration-basic) var(--ease-basic);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--focus-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ghost-bg-hover);
+        color: var(--text-primary);
+      }
+    }
+
+    &[data-pressed] {
+      color: var(--text-primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.4;
+    }
+  }
+}

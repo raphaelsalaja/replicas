@@ -212,6 +212,15 @@
   --surface-primary-border: rgb(13 13 13 / 0.087);
   --surface-primary-text: #0d0d0d;
 
+  --codex-description: rgb(26 28 31 / 0.7);
+  --border-strong: rgb(13 13 13 / 0.118);
+  --shimmer-base: rgb(26 28 31 / 0.385);
+  --shimmer-sweep: rgb(255 255 255 / 0.75);
+  --message-user-bg: #e3f1ff;
+  --menu-bg-translucent: rgb(255 255 255 / 0.9);
+  --diff-added: #00a240;
+  --diff-deleted: #ba2623;
+
   --tooltip-bg: #0d0d0d;
   --tooltip-text: #ffffff;
   --tooltip-border: rgb(255 255 255 / 0.05);
@@ -318,6 +327,10 @@
   --duration-placeholder-pulse: 3s;
   --indicator-rotate-duration: 0.8s;
   --animation-duration-streaming-text: 0.7s;
+  --duration-collapse: var(--transition-duration-relaxed);
+  --ease-collapse: var(--cubic-enter);
+  --duration-plan-expand: 0.45s;
+  --duration-shimmer: 2s;
 
   --speed-quick: var(--transition-duration-basic);
   --speed-highlight-fade-out: var(--transition-duration-basic);
@@ -510,6 +523,15 @@
   --surface-primary-bg: #181818;
   --surface-primary-border: rgb(255 255 255 / 0.084);
   --surface-primary-text: #ffffff;
+
+  --codex-description: rgb(255 255 255 / 0.7);
+  --border-strong: rgb(255 255 255 / 0.157);
+  --shimmer-base: rgb(255 255 255 / 0.315);
+  --shimmer-sweep: rgb(0 0 0 / 0.6);
+  --message-user-bg: rgb(255 255 255 / 0.05);
+  --menu-bg-translucent: rgb(45 45 45 / 0.9);
+  --diff-added: #00a240;
+  --diff-deleted: #e02e2a;
 
   --tooltip-bg: #2d2d2d;
   --tooltip-text: #ffffff;

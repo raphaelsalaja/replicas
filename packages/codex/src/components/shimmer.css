@@ -1,0 +1,35 @@
+@keyframes codex-shimmer-sweep {
+  from {
+    background-position: -100% 0;
+  }
+
+  to {
+    background-position: 250% 0;
+  }
+}
+
+[data-style="codex"] {
+  .ui-shimmer {
+    display: inline-block;
+    background: var(--shimmer-base)
+      linear-gradient(to right, transparent 0%, var(--shimmer-sweep) 40%, var(--shimmer-sweep) 60%, transparent 100%);
+    background-size: 50% 200%;
+    background-repeat: no-repeat;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    animation: codex-shimmer-sweep var(--duration-shimmer) steps(48, end) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shimmer {
+      animation: none;
+      background: none;
+      color: var(--codex-description);
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+}

@@ -1,0 +1,121 @@
+[data-style="codex"] {
+  .ui-attachment {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 240px;
+    min-height: 32px;
+    padding: 4px 6px 4px 4px;
+    border-radius: var(--radius-2xl);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--border-secondary);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    corner-shape: var(--corner-shape);
+    transition:
+      background-color var(--transition-duration-basic) var(--ease-basic),
+      box-shadow var(--transition-duration-basic) var(--ease-basic);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--alpha-05);
+        box-shadow: inset 0 0 0 1px var(--border-strong);
+      }
+    }
+  }
+
+  .ui-attachment-preview {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background-color: var(--ghost-bg-hover);
+    color: var(--text-tertiary);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-attachment:has(.ui-attachment-info) {
+    padding: 6px 8px 6px 6px;
+  }
+
+  .ui-attachment:has(.ui-attachment-info) .ui-attachment-preview {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ui-attachment-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-attachment-name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-attachment-meta {
+    color: var(--text-tertiary);
+  }
+
+  .ui-attachment-remove {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--text-tertiary);
+    cursor: default;
+    transition:
+      background-color var(--transition-duration-basic) var(--ease-basic),
+      color var(--transition-duration-basic) var(--ease-basic);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--focus-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ghost-bg-hover);
+        color: var(--text-primary);
+      }
+    }
+  }
+}
