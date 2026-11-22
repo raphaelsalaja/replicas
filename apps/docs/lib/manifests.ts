@@ -7,7 +7,12 @@ import interfere from "@replicas/interfere/manifest.json";
 import kumo from "@replicas/kumo/manifest.json";
 import linear from "@replicas/linear/manifest.json";
 import mintlify from "@replicas/mintlify/manifest.json";
+import family from "@replicas/family/manifest.json";
+import lens from "@replicas/lens/manifest.json";
+import notion from "@replicas/notion/manifest.json";
 import palermo from "@replicas/palermo/manifest.json";
+import shopify from "@replicas/shopify/manifest.json";
+import stripe from "@replicas/stripe/manifest.json";
 import type { StyleId } from "./styles";
 
 export type ComponentManifest = { features?: string[] } & Record<string, string[] | undefined>;
@@ -24,6 +29,11 @@ export const manifests: Record<StyleId, Manifest> = {
   mintlify,
   codex,
   kumo,
+  notion,
+  lens,
+  family,
+  shopify,
+  stripe,
 };
 
 export function axes(style: StyleId, slug: string) {
