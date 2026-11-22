@@ -280,6 +280,60 @@
   --ease-out-cubic: var(--ease-drawer);
   --ease-out-quint: var(--ease-dialog);
   --ease-in-out-quad: var(--ease-in-out);
+
+  --assistant-text-strong: var(--mint-gray-950);
+  --assistant-text: var(--mint-gray-800);
+  --assistant-input-text: var(--mint-gray-900);
+  --assistant-prose: var(--mint-gray-700);
+  --assistant-text-subtle: var(--mint-gray-600);
+  --assistant-text-muted: var(--mint-gray-500);
+  --assistant-text-muted-hover: var(--mint-gray-600);
+  --assistant-icon-hover: var(--mint-gray-700);
+  --assistant-label: var(--mint-gray-700);
+  --assistant-faint: var(--mint-gray-400);
+  --assistant-placeholder: var(--mint-gray-600);
+  --assistant-bubble: var(--mint-gray-100);
+  --assistant-hover: var(--mint-gray-100);
+  --assistant-option-hover: rgb(0 0 0 / 0.03);
+  --assistant-border: var(--mint-gray-200);
+  --assistant-border-hover: var(--mint-gray-300);
+  --assistant-border-weak: var(--mint-gray-100);
+  --assistant-chip-bg: #ffffff;
+  --assistant-tag-bg: var(--mint-gray-100);
+  --assistant-tag-text: var(--mint-gray-600);
+  --assistant-accent: var(--mint-primary);
+  --assistant-accent-hover: brightness(0.75);
+  --assistant-send: var(--mint-primary);
+  --assistant-send-disabled: rgb(22 110 63 / 0.3);
+  --assistant-pressed-text: #ffffff;
+  --assistant-shimmer: linear-gradient(90deg, rgb(156 163 175) 0%, rgb(209 213 219) 50%, rgb(156 163 175) 100%);
+  --assistant-popup-bg: #ffffff;
+  --assistant-popup-border: var(--mint-gray-200);
+  --assistant-popup-text: var(--mint-gray-600);
+  --assistant-error-bg: rgb(254 242 242 / 0.9);
+  --assistant-error-border: #fecaca;
+  --assistant-error-text: #b91c1c;
+
+  --codegroup-bg: var(--mint-gray-50);
+  --codegroup-border: rgb(10 13 12 / 0.1);
+  --codegroup-tab: var(--mint-gray-500);
+  --codegroup-title: var(--mint-gray-700);
+  --codegroup-hover: rgb(223 225 224 / 0.5);
+  --codegroup-icon: var(--mint-gray-400);
+  --codegroup-icon-hover: var(--mint-gray-500);
+  --code-text: #1f2328;
+
+  --tree-text: var(--mint-gray-700);
+  --tree-guide: #e5e5e5;
+  --tree-highlight: #2563eb;
+  --tree-highlight-bg: color-mix(in oklab, var(--tree-highlight) 15%, white);
+  --tree-highlight-bg-hover: color-mix(in oklab, var(--tree-highlight) 25%, white);
+  --tree-highlight-text: color-mix(in oklab, var(--tree-highlight) 65%, black);
+  --tree-highlight-accent: var(--tree-highlight);
+
+  --step-bg: var(--mint-gray-50);
+  --step-text: var(--mint-gray-900);
+  --step-line: rgb(223 225 224 / 0.7);
 }
 
 [data-style="mintlify"][data-theme="dark"] {
@@ -459,4 +513,58 @@
     0 6px 14px 0 rgb(0 0 0 / 0.02);
 
   --focus-ring: var(--mint-primary-light);
+
+  --assistant-text-strong: #ffffff;
+  --assistant-text: var(--mint-gray-200);
+  --assistant-input-text: var(--mint-gray-100);
+  --assistant-prose: var(--mint-gray-400);
+  --assistant-text-subtle: var(--mint-gray-400);
+  --assistant-text-muted: var(--mint-gray-400);
+  --assistant-text-muted-hover: var(--mint-gray-300);
+  --assistant-icon-hover: var(--mint-gray-300);
+  --assistant-label: var(--mint-gray-200);
+  --assistant-faint: var(--mint-gray-600);
+  --assistant-placeholder: var(--mint-gray-300);
+  --assistant-bubble: rgb(255 255 255 / 0.05);
+  --assistant-hover: rgb(255 255 255 / 0.1);
+  --assistant-option-hover: rgb(255 255 255 / 0.05);
+  --assistant-border: rgb(255 255 255 / 0.1);
+  --assistant-border-hover: var(--mint-gray-700);
+  --assistant-border-weak: rgb(255 255 255 / 0.07);
+  --assistant-chip-bg: rgb(255 255 255 / 0.05);
+  --assistant-tag-bg: rgb(255 255 255 / 0.1);
+  --assistant-tag-text: var(--mint-gray-300);
+  --assistant-accent: var(--mint-primary-light);
+  --assistant-accent-hover: brightness(1.35);
+  --assistant-send: var(--mint-primary-dark);
+  --assistant-send-disabled: rgb(22 110 63 / 0.3);
+  --assistant-pressed-text: var(--mint-gray-950);
+  --assistant-shimmer: linear-gradient(90deg, rgb(156 163 175) 0%, rgb(209 213 219) 50%, rgb(156 163 175) 100%);
+  --assistant-popup-bg: var(--mint-gray-950);
+  --assistant-popup-border: var(--mint-gray-900);
+  --assistant-popup-text: var(--mint-gray-400);
+  --assistant-error-bg: rgb(69 10 10 / 0.9);
+  --assistant-error-border: rgb(153 27 27 / 0.5);
+  --assistant-error-text: #f87171;
+
+  --codegroup-bg: rgb(255 255 255 / 0.05);
+  --codegroup-border: rgb(255 255 255 / 0.1);
+  --codegroup-tab: var(--mint-gray-400);
+  --codegroup-title: var(--mint-gray-300);
+  --codegroup-hover: rgb(255 255 255 / 0.05);
+  --codegroup-icon: rgb(255 255 255 / 0.4);
+  --codegroup-icon-hover: rgb(255 255 255 / 0.6);
+  --code-text: #d4d4d4;
+
+  --tree-text: var(--mint-gray-400);
+  --tree-guide: #262626;
+  --tree-highlight: #2563eb;
+  --tree-highlight-bg: color-mix(in oklab, var(--tree-highlight) 45%, black);
+  --tree-highlight-bg-hover: color-mix(in oklab, var(--tree-highlight) 70%, black);
+  --tree-highlight-text: color-mix(in oklab, var(--tree-highlight) 25%, white);
+  --tree-highlight-accent: color-mix(in oklab, var(--tree-highlight) 65%, white);
+
+  --step-bg: rgb(255 255 255 / 0.1);
+  --step-text: var(--mint-gray-50);
+  --step-line: rgb(255 255 255 / 0.1);
 }

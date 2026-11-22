@@ -1,0 +1,94 @@
+[data-style="mintlify"] {
+  .ui-confirmation {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--assistant-border-weak);
+    border-radius: 16px;
+    background-color: var(--bg-primary);
+    color: var(--assistant-text-subtle);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-confirmation:is([data-state="approved"], [data-state="denied"]) {
+    .ui-confirmation-actions {
+      display: none;
+    }
+  }
+
+  .ui-confirmation-icon {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--assistant-tag-bg);
+    color: var(--assistant-text-muted);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-confirmation[data-state="approved"] .ui-confirmation-icon {
+    background-color: var(--mint-primary);
+    color: var(--assistant-pressed-text);
+  }
+
+  .ui-confirmation[data-state="denied"] :is(.ui-confirmation-icon, .ui-confirmation-content) {
+    opacity: 0.4;
+  }
+
+  .ui-confirmation-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding-top: 6px;
+  }
+
+  .ui-confirmation-title {
+    margin: 0;
+    color: var(--assistant-text-strong);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.1px;
+  }
+
+  .ui-confirmation-description {
+    margin: 0;
+    color: var(--assistant-text-subtle);
+  }
+
+  .ui-confirmation-code {
+    margin: 8px 0 0;
+    padding: 8px 12px;
+    overflow: auto;
+    border: 1px solid var(--codegroup-border);
+    border-radius: 12px;
+    background-color: var(--codegroup-bg);
+    color: var(--code-text);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 20px;
+    white-space: pre-wrap;
+  }
+
+  .ui-confirmation-actions {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 4px;
+  }
+}

@@ -1,0 +1,164 @@
+[data-style="mintlify"] {
+  .ui-file-tree {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--tree-text);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    letter-spacing: -0.1px;
+  }
+
+  .ui-file-tree-folder {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-file-tree-row {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    padding: 4px 6px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--tree-text);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-short) var(--ease-in-out),
+      color var(--duration-short) var(--ease-in-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ghost-bg-hover);
+        color: var(--assistant-input-text);
+      }
+    }
+  }
+
+  .ui-file-tree-file {
+    padding-left: 24px;
+  }
+
+  .ui-file-tree-file[data-selected] {
+    border-radius: 0 var(--radius-control) var(--radius-control) 0;
+    background-color: var(--tree-highlight-bg);
+    box-shadow: inset 1px 0 0 var(--tree-highlight-accent);
+    color: var(--tree-highlight-text);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--tree-highlight-bg-hover);
+        color: var(--tree-highlight-text);
+      }
+    }
+  }
+
+  .ui-file-tree-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--assistant-faint);
+    transition: transform var(--duration-accordion) var(--ease-in-out);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-file-tree-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: inherit;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-file-tree-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-file-tree-file[data-change="added"] .ui-file-tree-name {
+    color: var(--status-green);
+  }
+
+  .ui-file-tree-file[data-change="modified"] .ui-file-tree-name {
+    color: var(--status-amber);
+  }
+
+  .ui-file-tree-file[data-change="deleted"] .ui-file-tree-name {
+    color: var(--status-red);
+    text-decoration: line-through;
+  }
+
+  .ui-file-tree-file[data-selected] .ui-file-tree-name {
+    color: inherit;
+  }
+
+  .ui-file-tree-stats {
+    display: flex;
+    flex-shrink: 0;
+    gap: 6px;
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: normal;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-file-tree-additions {
+    color: var(--status-green);
+  }
+
+  .ui-file-tree-deletions {
+    color: var(--status-red);
+  }
+
+  .ui-file-tree-children {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: var(--collapsible-panel-height);
+    padding-left: 22px;
+    overflow: hidden;
+    transition: height var(--duration-accordion) var(--ease-in-out);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 11.5px;
+      width: 1px;
+      background-color: var(--tree-guide);
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+}
