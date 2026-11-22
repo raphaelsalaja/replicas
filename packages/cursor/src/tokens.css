@@ -93,6 +93,14 @@
   --cursor-shadow-secondary: color-mix(in srgb, var(--cursor-shadow) 60%, transparent);
   --cursor-shadow-tertiary: color-mix(in srgb, var(--cursor-shadow) 30%, transparent);
 
+  --cursor-added: oklch(0.5415 0.1347 154.68);
+  --cursor-modified: oklch(0.5675 0.1287 63.66);
+  --cursor-removed: oklch(0.5527 0.199 23.57);
+  --cursor-icon-primary: var(--cursor-base);
+  --cursor-icon-quaternary: color-mix(in srgb, var(--cursor-base) 28%, transparent);
+  --cursor-bg-editor: var(--cursor-pane);
+  --cursor-box-shadow-sm: 0 2px 8px 0 var(--cursor-shadow-secondary);
+
   --bg-primary: var(--cursor-pane);
   --bg-secondary: var(--cursor-chrome);
   --bg-tertiary: color-mix(in srgb, var(--cursor-base) 8%, var(--cursor-pane));
@@ -146,6 +154,12 @@
     0 16px 24px 0 var(--cursor-shadow-tertiary);
 
   --focus-ring: var(--cursor-accent);
+
+  --cursor-font-size-transcript: 0.9375rem;
+  --cursor-line-height-sm: 16px;
+  --cursor-line-height-base: 18px;
+  --cursor-line-height-lg: 22px;
+  --cursor-line-height-transcript: 24px;
 
   --font-regular: "SF Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-monospace:
@@ -255,6 +269,14 @@
   --cursor-shadow-secondary: color-mix(in srgb, var(--cursor-shadow) 60%, transparent);
   --cursor-shadow-tertiary: color-mix(in srgb, var(--cursor-shadow) 30%, transparent);
 
+  --cursor-added: oklch(0.713 0.094 155.438);
+  --cursor-modified: oklch(0.811 0.118 71.255);
+  --cursor-removed: oklch(0.712 0.177 12.651);
+  --cursor-icon-primary: var(--cursor-base);
+  --cursor-icon-quaternary: color-mix(in srgb, var(--cursor-base) 28%, transparent);
+  --cursor-bg-editor: var(--cursor-pane);
+  --cursor-box-shadow-sm: 0 2px 8px 0 var(--cursor-shadow-secondary);
+
   --bg-primary: var(--cursor-pane);
   --bg-secondary: var(--cursor-chrome);
   --bg-tertiary: color-mix(in srgb, var(--cursor-base) 8%, var(--cursor-pane));
@@ -308,4 +330,10 @@
     0 16px 24px 0 var(--cursor-shadow-tertiary);
 
   --focus-ring: var(--cursor-accent);
+
+  --cursor-font-size-transcript: 0.9375rem;
+  --cursor-line-height-sm: 16px;
+  --cursor-line-height-base: 18px;
+  --cursor-line-height-lg: 22px;
+  --cursor-line-height-transcript: 24px;
 }

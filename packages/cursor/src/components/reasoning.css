@@ -1,0 +1,169 @@
+@keyframes cursor-reasoning-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+[data-style="cursor"] {
+  .ui-reasoning {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--text-tertiary);
+    font-family: inherit;
+    font-size: var(--font-size-regular);
+    line-height: var(--cursor-line-height-lg);
+  }
+
+  .ui-reasoning-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 4px;
+    max-width: 100%;
+    min-height: var(--cursor-line-height-lg);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--text-tertiary);
+    font: inherit;
+    text-align: start;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .ui-reasoning-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--cursor-icon-tertiary);
+
+    & svg,
+    & .ui-spinner {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-reasoning-title {
+    overflow: hidden;
+    color: var(--text-tertiary);
+    font-weight: var(--font-weight-normal);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color var(--cursor-duration-fast) var(--ease);
+  }
+
+  .ui-reasoning-description {
+    flex-shrink: 0;
+    color: var(--text-quaternary);
+    font-variant-numeric: tabular-nums;
+    transition: color var(--cursor-duration-fast) var(--ease);
+  }
+
+  .ui-reasoning-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--cursor-icon-tertiary);
+    opacity: 0;
+    transition:
+      transform var(--cursor-duration-slow) var(--ease-sharp),
+      opacity var(--cursor-duration-fast) var(--ease);
+
+    [data-panel-open] > &,
+    .ui-reasoning-trigger:focus-visible > & {
+      opacity: 1;
+    }
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+
+    @media not all and (hover: hover) and (pointer: fine) {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ui-reasoning-trigger:hover {
+      .ui-reasoning-title {
+        color: var(--text-secondary);
+      }
+
+      .ui-reasoning-description {
+        color: var(--text-tertiary);
+      }
+
+      .ui-reasoning-chevron {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ui-reasoning[data-status="running"] .ui-reasoning-title {
+    --ui-text-shimmer-base: color-mix(in srgb, var(--text-tertiary) 60%, transparent);
+    --ui-text-shimmer-highlight: var(--text-secondary);
+
+    background-image: linear-gradient(
+      90deg,
+      var(--ui-text-shimmer-base) 0%,
+      var(--ui-text-shimmer-base) 25%,
+      var(--ui-text-shimmer-highlight) 60%,
+      var(--ui-text-shimmer-base) 75%,
+      var(--ui-text-shimmer-base) 100%
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: cursor-reasoning-shimmer var(--cursor-duration-1s) var(--ease-linear) infinite;
+  }
+
+  .ui-reasoning-content {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    padding: 4px 0 2px;
+    overflow: hidden;
+    color: var(--text-tertiary);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text;
+    transition:
+      height var(--cursor-duration-slow) var(--ease-sharp),
+      padding-block var(--cursor-duration-slow) var(--ease-sharp);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-reasoning[data-status="running"] .ui-reasoning-title {
+      animation: none;
+      background-image: none;
+      -webkit-text-fill-color: currentColor;
+    }
+
+    .ui-reasoning-chevron,
+    .ui-reasoning-content {
+      transition-duration: 0s;
+    }
+  }
+}

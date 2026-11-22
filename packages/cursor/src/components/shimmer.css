@@ -1,0 +1,44 @@
+@keyframes cursor-shimmer-sweep {
+  0% {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+[data-style="cursor"] {
+  .ui-shimmer {
+    --ui-text-shimmer-base: color-mix(in srgb, var(--text-secondary) 60%, transparent);
+    --ui-text-shimmer-highlight: var(--text-primary);
+
+    display: inline-block;
+    background-image: linear-gradient(
+      90deg,
+      var(--ui-text-shimmer-base) 0%,
+      var(--ui-text-shimmer-base) 25%,
+      var(--ui-text-shimmer-highlight) 60%,
+      var(--ui-text-shimmer-base) 75%,
+      var(--ui-text-shimmer-base) 100%
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: var(--text-secondary);
+    -webkit-text-fill-color: transparent;
+    font-family: inherit;
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--cursor-line-height-lg);
+    animation: cursor-shimmer-sweep var(--cursor-duration-1s) var(--ease-linear) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shimmer {
+      animation: none;
+      background-image: none;
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+}

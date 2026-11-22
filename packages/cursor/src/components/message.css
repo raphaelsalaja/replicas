@@ -1,0 +1,113 @@
+[data-style="cursor"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--cursor-font-size-transcript);
+    line-height: var(--cursor-line-height-transcript);
+  }
+
+  .ui-message[data-from="user"] {
+    align-items: flex-end;
+  }
+
+  .ui-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    user-select: text;
+
+    & > p {
+      margin: 0;
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-content {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    padding: 8px 12px;
+    border-radius: 20px;
+    background-color: var(--cursor-bg-quaternary);
+    color: var(--text-primary);
+    white-space: break-spaces;
+    transition: background-color var(--cursor-duration-fast) var(--ease);
+
+    &:focus-within {
+      background-color: var(--cursor-bg-tertiary);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: var(--cursor-bg-tertiary);
+      }
+    }
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: -2px;
+  }
+
+  .ui-message[data-from="user"] .ui-message-actions {
+    margin-right: -2px;
+    margin-left: 0;
+  }
+
+  .ui-message-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--cursor-icon-tertiary);
+    cursor: pointer;
+    transition:
+      background-color var(--cursor-duration-fast) var(--ease),
+      color var(--cursor-duration-fast) var(--ease);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--cursor-bg-tertiary);
+        color: var(--cursor-icon-primary);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--cursor-bg-quaternary);
+    }
+
+    &[data-pressed] {
+      color: var(--cursor-icon-primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+}

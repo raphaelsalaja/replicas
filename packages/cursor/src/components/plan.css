@@ -1,0 +1,201 @@
+@keyframes cursor-plan-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+
+[data-style="cursor"] {
+  .ui-plan {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--cursor-stroke-quaternary);
+    border-radius: var(--radius-control);
+    background-color: var(--cursor-bg-quaternary);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-regular);
+    line-height: var(--cursor-line-height-lg);
+  }
+
+  .ui-plan-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 28px;
+    margin: 0;
+    padding: 3px 12px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover .ui-plan-chevron {
+        color: var(--cursor-icon-secondary);
+      }
+    }
+  }
+
+  .ui-plan-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--cursor-icon-tertiary);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-plan-title {
+    flex: 1;
+    overflow: hidden;
+    font-weight: var(--font-weight-normal);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-plan-progress {
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-plan-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--cursor-icon-tertiary);
+    transition:
+      transform var(--cursor-duration-slow) var(--ease-sharp),
+      color var(--cursor-duration-fast) var(--ease);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-plan-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: var(--collapsible-panel-height);
+    padding: 8px 16px;
+    overflow: hidden;
+    transition:
+      height var(--cursor-duration-slow) var(--ease-sharp),
+      padding-block var(--cursor-duration-slow) var(--ease-sharp);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+    }
+  }
+
+  .ui-plan-description {
+    margin: 0;
+    color: var(--text-tertiary);
+  }
+
+  .ui-plan-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-plan-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    color: var(--text-secondary);
+    animation: cursor-plan-step-in var(--cursor-duration-slow) var(--ease-sharp) both;
+  }
+
+  .ui-plan-step-indicator {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    margin: 5px 3px 0 0;
+    border: 1.5px solid var(--cursor-icon-quaternary);
+    border-radius: 50%;
+    color: var(--cursor-icon-quaternary);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+    }
+  }
+
+  .ui-plan-step[data-status="running"] {
+    color: var(--text-primary);
+
+    .ui-plan-step-indicator {
+      border-color: var(--cursor-icon-secondary);
+      background: radial-gradient(circle, var(--cursor-icon-secondary) 0 2px, transparent 2.5px);
+    }
+  }
+
+  .ui-plan-step[data-status="done"] {
+    color: var(--text-quaternary);
+
+    .ui-plan-step-label {
+      text-decoration: line-through;
+    }
+
+    .ui-plan-step-indicator {
+      border-color: transparent;
+
+      & svg {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ui-plan-step[data-status="error"] {
+    color: var(--cursor-text-danger);
+
+    .ui-plan-step-indicator {
+      border-color: var(--cursor-icon-red);
+    }
+  }
+
+  .ui-plan-step-label {
+    min-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-plan-step {
+      animation: none;
+    }
+
+    .ui-plan-chevron,
+    .ui-plan-content {
+      transition-duration: 0s;
+    }
+  }
+}
