@@ -1,0 +1,52 @@
+[data-style="laravel"] {
+  .ui-popover-positioner {
+    outline: none;
+  }
+
+  .ui-popover-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: max-content;
+    max-width: min(288px, var(--available-width));
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-dropdown);
+    color: var(--text-color-strong);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    outline: none;
+    transition-property: var(--default-transition-property);
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-out);
+
+    &[data-starting-style] {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+      transition: none;
+    }
+  }
+
+  .ui-popover-title {
+    margin: 0;
+    color: var(--text-color-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+  }
+
+  .ui-popover-description {
+    margin: 0;
+    color: var(--text-color-default);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-normal);
+    line-height: calc(var(--text-xs) * var(--text-xs--line-height));
+  }
+}

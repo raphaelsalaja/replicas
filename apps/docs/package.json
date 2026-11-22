@@ -17,6 +17,7 @@
     "@replicas/grok": "workspace:*",
     "@replicas/interfere": "workspace:*",
     "@replicas/kumo": "workspace:*",
+    "@replicas/laravel": "workspace:*",
     "@replicas/lens": "workspace:*",
     "@replicas/linear": "workspace:*",
     "@replicas/mintlify": "workspace:*",

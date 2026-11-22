@@ -6,6 +6,7 @@ import geist from "@replicas/geist/manifest.json";
 import grok from "@replicas/grok/manifest.json";
 import interfere from "@replicas/interfere/manifest.json";
 import kumo from "@replicas/kumo/manifest.json";
+import laravel from "@replicas/laravel/manifest.json";
 import linear from "@replicas/linear/manifest.json";
 import mintlify from "@replicas/mintlify/manifest.json";
 import family from "@replicas/family/manifest.json";
@@ -38,6 +39,7 @@ export const manifests: Record<StyleId, Manifest> = {
   stripe,
   visitors,
   grok,
+  laravel,
 };
 
 export function axes(style: StyleId, slug: string) {

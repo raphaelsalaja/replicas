@@ -1,0 +1,9 @@
+{
+  "name": "Laravel Cloud",
+  "source": "https://cloud.laravel.com",
+  "colors": [
+    { "name": "Laravel Cloud Ink", "hex": "#00080C" },
+    { "name": "Laravel Cloud Gray", "hex": "#A6ACB0" },
+    { "name": "Laravel Cloud Blue", "hex": "#006AFF" }
+  ]
+}

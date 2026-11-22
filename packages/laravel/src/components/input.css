@@ -1,0 +1,76 @@
+[data-style="laravel"] {
+  .ui-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border: none;
+    color: var(--text-color-strong);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-normal);
+    outline: none;
+
+    &::placeholder {
+      color: var(--text-color-weak);
+    }
+  }
+
+  .ui-input[data-variant="default"] {
+    height: 32px;
+    padding: 8px 11px;
+    border: 1px solid var(--border-color-default);
+    border-radius: var(--radius-md);
+    background-color: var(--background-color-default);
+    line-height: 24px;
+
+    &:hover:not([data-disabled]) {
+      border-color: var(--border-color-hovered);
+    }
+
+    &:is(:focus, :active):not([data-disabled]) {
+      border-color: var(--border-color-brand);
+      background-color: var(--background-color-brand-weaker);
+      box-shadow: 0 0 0 3px var(--border-color-brand-weak);
+    }
+
+    &:is([data-invalid], [aria-invalid="true"]) {
+      border-color: var(--border-color-danger);
+
+      &:focus {
+        border-color: var(--border-color-danger);
+        box-shadow: 0 0 0 3px var(--border-color-danger-weak);
+      }
+    }
+
+    &[data-disabled] {
+      border-color: var(--border-color-hovered);
+      background-color: var(--background-color-weak);
+      color: var(--text-color-weak);
+    }
+
+    &[data-size="large"] {
+      height: 40px;
+    }
+  }
+
+  .ui-input:is([data-variant="title"], [data-variant="description"]) {
+    padding: 0;
+    background-color: transparent;
+
+    &[data-disabled] {
+      color: var(--text-color-weak);
+    }
+  }
+
+  .ui-input[data-variant="title"] {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 28px;
+  }
+
+  .ui-input[data-variant="description"] {
+    color: var(--text-color-default);
+    line-height: 20px;
+  }
+}

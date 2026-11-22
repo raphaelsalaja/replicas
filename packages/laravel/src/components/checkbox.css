@@ -1,0 +1,62 @@
+[data-style="laravel"] {
+  .ui-checkbox {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0 1px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-color-white);
+    outline: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -10;
+      border-radius: calc(var(--radius-md) - 2px);
+      background-color: var(--background-color-default);
+      box-shadow: var(--shadow-xs-with-border);
+    }
+
+    &:hover:not([data-disabled]) {
+      box-shadow: var(--shadow-xs-hovered);
+    }
+
+    &:focus-visible::before {
+      box-shadow: var(--shadow-xs-selected);
+    }
+
+    &:is([data-checked], [data-indeterminate]) {
+      background-color: var(--background-color-brand);
+
+      &::before {
+        background-color: var(--background-color-brand);
+        box-shadow: var(--shadow-xs-pressed);
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-checkbox-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}

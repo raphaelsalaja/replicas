@@ -1,0 +1,83 @@
+[data-style="laravel"] {
+  .ui-slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 4px;
+    width: 240px;
+    max-width: 100%;
+    font-size: var(--text-sm);
+    line-height: 20px;
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-slider-label {
+    color: var(--text-color-strong);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-slider-value {
+    color: var(--text-color-default);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-slider-control {
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    padding-block: 6px;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .ui-slider-track {
+    width: 100%;
+    height: 8px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--background-color-weak);
+    box-shadow: 0 0 0 1px var(--border-color-weak);
+  }
+
+  .ui-slider-indicator {
+    border-radius: inherit;
+    background-color: var(--background-color-brand);
+    box-shadow: var(--shadow-switch-primary);
+  }
+
+  .ui-slider-thumb {
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-rounded);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-xs-with-border);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-rounded);
+      translate: -50% -50%;
+    }
+
+    &:hover::after {
+      border-color: var(--border-color-brand-weak);
+      background-color: var(--background-color-brand-weak);
+    }
+
+    &:has(:focus-visible) {
+      box-shadow: var(--shadow-xs-selected);
+    }
+  }
+}

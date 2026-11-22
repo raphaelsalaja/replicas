@@ -1,0 +1,58 @@
+[data-style="laravel"] {
+  .ui-toggle {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    min-width: 32px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    outline: none;
+    transition-property: var(--default-transition-property);
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
+
+    &:hover:not([data-disabled], [data-pressed]) {
+      color: var(--text-color-strong);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+
+    &[data-pressed] {
+      border-color: var(--border-color-default);
+      background-color: var(--background-color-default);
+      box-shadow: var(--shadow-xs);
+      color: var(--text-color-strong);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-toggle[data-icon-only] {
+    aspect-ratio: 1;
+    padding: 0;
+  }
+}

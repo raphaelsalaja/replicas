@@ -1,0 +1,91 @@
+[data-style="laravel"] {
+  .ui-switch {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: 32px;
+    height: 8px;
+    margin: 6px 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-rounded);
+    background-color: var(--background-color-weak);
+    box-shadow: 0 0 0 1px var(--border-color-weak);
+    cursor: default;
+    outline: none;
+
+    &[data-checked] {
+      background-color: var(--background-color-brand);
+      box-shadow:
+        0 0 0 1px var(--border-color-brand),
+        var(--shadow-switch-primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-switch-thumb {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-rounded);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-xs-with-border);
+    translate: -1px -0.5px;
+    transition-property: var(--default-transition-property);
+    transition-duration: var(--duration-switch);
+    transition-timing-function: var(--ease-in-out);
+
+    &::after {
+      content: "";
+      box-sizing: border-box;
+      display: block;
+      width: 8px;
+      height: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-rounded);
+    }
+
+    &[data-checked] {
+      translate: 14px -0.5px;
+    }
+  }
+
+  .ui-switch:not([data-disabled]) {
+    &:hover:not(:focus-visible) .ui-switch-thumb::after {
+      border-color: var(--border-color-weaker);
+      background-color: var(--background-color-weak);
+    }
+
+    &[data-checked]:hover:not(:focus-visible) .ui-switch-thumb::after {
+      border-color: var(--border-color-brand-weak);
+      background-color: var(--background-color-brand-weak);
+    }
+
+    &:active .ui-switch-thumb::after {
+      border-color: var(--border-color-default);
+    }
+
+    &[data-checked]:active .ui-switch-thumb::after {
+      border-color: color-mix(in srgb, var(--background-color-brand) 30%, transparent);
+    }
+
+    &:focus-visible .ui-switch-thumb::after {
+      box-shadow: var(--shadow-xs-selected);
+    }
+  }
+
+  .ui-switch[data-disabled] .ui-switch-thumb::after {
+    display: none;
+  }
+}

@@ -16,6 +16,7 @@ export const styles = {
   stripe: { name: "Stripe", url: "https://dashboard.stripe.com" },
   visitors: { name: "Visitors", url: "https://visitors.now" },
   grok: { name: "Grok", url: "https://grok.com" },
+  laravel: { name: "Laravel Cloud", url: "https://cloud.laravel.com" },
 } satisfies Record<string, { name: string; url: string }>;
 
 export type StyleId = keyof typeof styles;
