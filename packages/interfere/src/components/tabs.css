@@ -44,10 +44,15 @@
     white-space: nowrap;
     user-select: none;
     cursor: default;
-    transition: color var(--duration-popup) var(--ease-in-out);
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from,
+      --tw-gradient-via, --tw-gradient-to;
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-in-out);
 
     &::after {
       content: "";
+      box-sizing: border-box;
       position: absolute;
       inset: 0;
       z-index: -1;
