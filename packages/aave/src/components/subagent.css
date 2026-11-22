@@ -1,0 +1,179 @@
+@keyframes aave-subagent-shimmer {
+  from {
+    mask-position: 200% 0;
+  }
+
+  to {
+    mask-position: -200% 0;
+  }
+}
+
+[data-style="aave"] {
+  .ui-subagent {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--card-radius);
+    background-color: var(--elevated-0);
+    box-shadow: var(--shadow-card);
+    color: var(--fg-3);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 135%;
+  }
+
+  .ui-subagent-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    border: none;
+    border-radius: var(--card-radius);
+    background-color: transparent;
+    color: var(--fg-1);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-color);
+      outline-offset: 2px;
+    }
+  }
+
+  .ui-subagent-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--fg-3);
+
+    & svg,
+    & .ui-spinner {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-subagent-title {
+    flex: 1;
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-subagent-description {
+    flex-shrink: 0;
+    color: var(--fg-3);
+    font-size: var(--font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-subagent-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--fg-4);
+    transform: rotate(90deg);
+    transform-origin: 50%;
+    transition: transform var(--duration-chevron);
+
+    [data-panel-open] > & {
+      transform: rotate(-90deg);
+    }
+  }
+
+  .ui-subagent[data-status="running"] .ui-subagent-title {
+    mask-image: var(--shimmer-mask);
+    mask-size: 200% 100%;
+    animation: aave-subagent-shimmer var(--duration-shimmer) linear infinite;
+  }
+
+  .ui-subagent[data-status="error"] .ui-subagent-title {
+    color: var(--data-red);
+  }
+
+  .ui-subagent-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: var(--collapsible-panel-height);
+    padding: 0 16px 16px 40px;
+    overflow: hidden;
+    transition:
+      height var(--duration-collapse) var(--ease-collapse),
+      padding-block var(--duration-collapse) var(--ease-collapse);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+    }
+  }
+
+  .ui-subagent-prompt {
+    margin: 0;
+    color: var(--fg-3);
+  }
+
+  .ui-subagent-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ui-subagent-steps {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-subagent-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 28px;
+    color: var(--fg-2);
+  }
+
+  .ui-subagent-step[data-status="error"] {
+    color: var(--data-red);
+  }
+
+  .ui-subagent-step-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--fg-4);
+
+    & svg,
+    & .ui-spinner {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-subagent-step-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-subagent-result {
+    padding-top: 12px;
+    border-top: 1px solid var(--border-1);
+    color: var(--fg-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-subagent[data-status="running"] .ui-subagent-title {
+      animation: none;
+      mask-image: none;
+    }
+  }
+}

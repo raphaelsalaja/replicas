@@ -1,0 +1,132 @@
+[data-style="aave"] {
+  .ui-code-block {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--card-radius);
+    background-color: var(--elevated-0);
+    box-shadow: var(--shadow-card);
+    color: var(--fg-3);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+  }
+
+  .ui-code-block-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 8px 0 16px;
+    box-shadow: 0 1px 0 0 var(--border-1);
+  }
+
+  .ui-code-block-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--fg-3);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-code-block-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .ui-code-block-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--fg-3);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-quick),
+      color var(--duration-quick);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fg-3);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--selected);
+        color: var(--fg-1);
+      }
+    }
+
+    &[data-copied] {
+      color: var(--valid);
+    }
+  }
+
+  .ui-code-block-content {
+    box-sizing: border-box;
+    max-height: 360px;
+    margin: 0;
+    padding: 16px;
+    overflow: auto;
+    color: var(--fg-1);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 1.6;
+    tab-size: 2;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--focus-color);
+    }
+
+    & code {
+      font: inherit;
+    }
+  }
+
+  .ui-code-block-content[data-wrap] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-code-block-content[data-line-numbers] {
+    padding-left: 0;
+
+    & code {
+      counter-reset: line;
+    }
+  }
+
+  .ui-code-block-line {
+    counter-increment: line;
+
+    &::before {
+      content: counter(line);
+      display: inline-block;
+      width: 2.5em;
+      margin-right: 16px;
+      color: var(--fg-4);
+      text-align: right;
+      user-select: none;
+    }
+  }
+}

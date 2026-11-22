@@ -1,0 +1,67 @@
+[data-style="aave"] {
+  .ui-checkpoint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--fg-4);
+    font-family: inherit;
+    font-size: var(--font-size-micro);
+    line-height: 1.2;
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 0;
+      margin-left: 6px;
+      border-top: 1px solid var(--border-1);
+    }
+  }
+
+  .ui-checkpoint-icon {
+    display: flex;
+    flex-shrink: 0;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-checkpoint-label {
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ui-checkpoint-trigger {
+    order: 1;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 22px;
+    margin: 0 0 0 6px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--fg-2);
+    font: inherit;
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color var(--duration-quick);
+
+    &:focus-visible {
+      border-radius: 4px;
+      outline: 2px solid var(--focus-color);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--fg-1);
+      }
+    }
+  }
+}

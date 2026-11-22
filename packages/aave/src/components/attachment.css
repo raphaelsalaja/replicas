@@ -1,0 +1,111 @@
+[data-style="aave"] {
+  .ui-attachment {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 240px;
+    min-height: 32px;
+    padding: 4px 6px 4px 4px;
+    border-radius: var(--radius-control);
+    background-color: var(--button-bg-2);
+    box-shadow:
+      0 2px 4px 0 var(--shadow-secondary-btn),
+      0 0 0 1px var(--border-secondary-btn);
+    color: var(--fg-3);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    line-height: 135%;
+  }
+
+  .ui-attachment-preview {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: var(--bg-4);
+    color: var(--fg-3);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-attachment:has(.ui-attachment-info) .ui-attachment-preview {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .ui-attachment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-attachment-name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--fg-1);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-attachment-meta {
+    color: var(--fg-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-attachment-remove {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--fg-4);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-quick),
+      color var(--duration-quick);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-color);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--selected);
+        color: var(--fg-1);
+      }
+    }
+  }
+}
