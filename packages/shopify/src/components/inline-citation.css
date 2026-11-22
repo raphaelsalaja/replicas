@@ -1,0 +1,159 @@
+[data-style="shopify"] {
+  .ui-inline-citation-text {
+    text-decoration: underline;
+    text-decoration-color: var(--p-color-border-tertiary);
+    text-underline-offset: 3px;
+  }
+
+  .ui-inline-citation-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: var(--p-height-500);
+    padding: 0 var(--p-space-150);
+    border-radius: var(--p-border-radius-150);
+    background-color: var(--p-color-bg-fill-secondary);
+    color: var(--p-color-text);
+    font-size: var(--p-font-size-275);
+    font-weight: var(--p-font-weight-regular);
+    line-height: var(--p-font-line-height-400);
+    text-decoration: none;
+    vertical-align: 1px;
+    outline: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-025);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--p-color-bg-fill-secondary-hover);
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--p-color-bg-fill-secondary-hover);
+    }
+  }
+
+  .ui-inline-citation-positioner {
+    outline: none;
+  }
+
+  .ui-inline-citation-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-200);
+    width: 280px;
+    max-width: var(--available-width);
+    padding: var(--p-space-300);
+    border-radius: var(--p-border-radius-popover);
+    corner-shape: var(--p-border-radius-corner-shape);
+    background-color: var(--p-color-bg-surface);
+    box-shadow: var(--p-shadow-popover);
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--duration-popover) var(--ease-out),
+      transform var(--duration-popover) var(--ease-out);
+
+    &[data-starting-style] {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+      transition: none;
+    }
+  }
+
+  .ui-inline-citation-source {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-050);
+  }
+
+  .ui-inline-citation-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-space-150);
+    align-self: flex-start;
+    border-radius: var(--p-border-radius-100);
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-body-small);
+    line-height: var(--p-font-line-height-body-small);
+    text-decoration: none;
+    outline: none;
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-025);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--p-color-text-link-hover);
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .ui-inline-citation-icon {
+    display: flex;
+
+    & :is(svg, img) {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--p-border-radius-100);
+    }
+  }
+
+  .ui-inline-citation-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ui-inline-citation-title {
+    margin: 0;
+    color: var(--p-color-text);
+    font-size: var(--p-font-size-heading-medium);
+    font-weight: var(--p-font-weight-heading-medium);
+    line-height: var(--p-font-line-height-heading-medium);
+    letter-spacing: var(--p-font-letter-spacing-heading-medium);
+  }
+
+  .ui-inline-citation-description {
+    margin: 0;
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-body-small);
+    line-height: var(--p-font-line-height-body-small);
+  }
+
+  .ui-inline-citation-quote {
+    margin: 0;
+    padding-inline-start: var(--p-space-300);
+    border-inline-start: var(--p-border-width-050) solid var(--p-color-border);
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-body-small);
+    line-height: var(--p-font-line-height-body-small);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-inline-citation-popup {
+      transition: none;
+    }
+  }
+}

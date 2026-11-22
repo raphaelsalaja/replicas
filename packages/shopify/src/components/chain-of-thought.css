@@ -1,0 +1,222 @@
+@keyframes shopify-chain-of-thought-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  75%,
+  to {
+    background-position: -200% 0;
+  }
+}
+
+[data-style="shopify"] {
+  .ui-chain-of-thought {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--p-color-text-secondary);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-325);
+    line-height: var(--p-font-line-height-500);
+  }
+
+  .ui-chain-of-thought-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--p-space-150);
+    max-width: 100%;
+    margin: 0 0 0 calc(var(--p-space-200) * -1);
+    padding: var(--sidekick-disclosure-padding) var(--p-space-200);
+    border: none;
+    border-radius: var(--p-border-radius-200);
+    background-color: transparent;
+    color: var(--p-color-text-secondary);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-050);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--sidekick-header-hover-bg);
+      }
+    }
+  }
+
+  .ui-chain-of-thought-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--p-color-icon-secondary);
+
+    & svg,
+    & .ui-spinner {
+      width: var(--sidekick-disclosure-glyph);
+      height: var(--sidekick-disclosure-glyph);
+    }
+  }
+
+  .ui-chain-of-thought-title {
+    overflow: hidden;
+    font-weight: var(--p-font-weight-regular);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chain-of-thought-description {
+    flex-shrink: 0;
+    color: var(--p-color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-chain-of-thought-chevron {
+    flex-shrink: 0;
+    width: var(--sidekick-disclosure-glyph);
+    height: var(--sidekick-disclosure-glyph);
+    color: var(--p-color-icon-secondary);
+    transition: transform var(--duration-sidekick-chevron) var(--p-motion-ease);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+    background: linear-gradient(135deg, currentcolor 0%, var(--sidekick-shimmer-highlight) 48%, var(--sidekick-shimmer-highlight) 52%, currentcolor 100%) no-repeat;
+    background-color: currentcolor;
+    background-position: 200% 0;
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shopify-chain-of-thought-shimmer var(--duration-sidekick-shimmer) var(--p-motion-linear) infinite;
+  }
+
+  .ui-chain-of-thought-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: var(--collapsible-panel-height);
+    padding: var(--p-space-100) 0 var(--p-space-050);
+    overflow: hidden;
+    transition:
+      height var(--duration-sidekick-disclosure) var(--p-motion-ease),
+      padding-block var(--duration-sidekick-disclosure) var(--p-motion-ease),
+      opacity var(--duration-sidekick-chevron) var(--p-motion-ease);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-chain-of-thought-step {
+    position: relative;
+    display: flex;
+    gap: var(--p-space-200);
+    padding-bottom: var(--p-space-200);
+
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--p-space-100) + var(--sidekick-disclosure-glyph) + var(--p-space-100));
+      bottom: var(--p-space-050);
+      left: calc(var(--sidekick-disclosure-glyph) / 2 - var(--p-border-width-025));
+      width: var(--p-border-width-025);
+      background-color: var(--p-color-border-secondary);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .ui-chain-of-thought-step-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-top: var(--p-space-100);
+    color: var(--p-color-icon-secondary);
+
+    & svg,
+    & .ui-spinner {
+      width: var(--sidekick-disclosure-glyph);
+      height: var(--sidekick-disclosure-glyph);
+    }
+  }
+
+  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-icon {
+    color: var(--p-color-icon-ai);
+  }
+
+  .ui-chain-of-thought-step[data-status="done"] .ui-chain-of-thought-step-icon {
+    color: var(--p-color-icon-secondary);
+  }
+
+  .ui-chain-of-thought-step[data-status="error"] .ui-chain-of-thought-step-icon {
+    color: var(--p-color-icon-critical-accent);
+  }
+
+  .ui-chain-of-thought-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-100);
+    min-width: 0;
+  }
+
+  .ui-chain-of-thought-step-label {
+    margin: 0;
+    color: var(--p-color-text-secondary);
+  }
+
+  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-label {
+    color: var(--p-color-text);
+  }
+
+  .ui-chain-of-thought-step[data-status="error"] .ui-chain-of-thought-step-label {
+    color: var(--p-color-text-critical-accent);
+  }
+
+  .ui-chain-of-thought-step-description {
+    margin: 0;
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-body-small);
+    line-height: var(--p-font-line-height-body-small);
+  }
+
+  .ui-chain-of-thought-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--p-space-100);
+  }
+
+  .ui-chain-of-thought-result {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--p-space-050) var(--p-space-150);
+    border-radius: var(--p-border-radius-200);
+    background-color: var(--p-color-bg-fill-secondary);
+    color: var(--p-color-text);
+    font-size: var(--p-font-size-275);
+    line-height: var(--p-font-line-height-400);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+      background: none;
+      -webkit-text-fill-color: currentcolor;
+      animation: none;
+    }
+
+    .ui-chain-of-thought-chevron,
+    .ui-chain-of-thought-content {
+      transition: none;
+    }
+  }
+}

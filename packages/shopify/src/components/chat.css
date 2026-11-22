@@ -1,0 +1,98 @@
+[data-style="shopify"] {
+  .ui-chat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-325);
+    line-height: var(--p-font-line-height-500);
+  }
+
+  .ui-chat-viewport {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--p-color-border-secondary) transparent;
+    outline: none;
+  }
+
+  .ui-chat-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-300);
+    padding: var(--p-space-300) var(--p-space-400);
+  }
+
+  .ui-chat-scroll-button {
+    position: absolute;
+    bottom: var(--p-space-300);
+    left: 50%;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--p-height-700);
+    height: var(--p-height-700);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--p-border-radius-full);
+    background-color: var(--p-color-bg-surface);
+    box-shadow: var(--sidekick-floating-shadow);
+    color: var(--p-color-icon);
+    translate: -50% 0;
+    cursor: pointer;
+    transition:
+      background-color var(--p-motion-duration-200) var(--p-motion-ease),
+      color var(--p-motion-duration-200) var(--p-motion-ease);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-050);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--p-color-bg-surface-hover);
+        color: var(--p-color-icon-hover);
+      }
+    }
+  }
+
+  .ui-chat-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--p-space-300);
+    padding: var(--p-space-400);
+    text-align: center;
+  }
+
+  .ui-chat-empty-title {
+    margin: 0;
+    color: var(--p-color-text);
+    font-size: var(--p-font-size-display-small);
+    font-weight: var(--p-font-weight-display-small);
+    line-height: var(--p-font-line-height-display-small);
+    letter-spacing: var(--p-font-letter-spacing-display-small);
+  }
+
+  .ui-chat-empty-description {
+    margin: 0;
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-325);
+    line-height: var(--p-font-line-height-500);
+  }
+}

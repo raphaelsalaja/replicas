@@ -1,0 +1,70 @@
+[data-style="shopify"] {
+  .ui-checkpoint {
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-150);
+    min-width: 0;
+    color: var(--p-color-text-secondary);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-small);
+    line-height: var(--p-font-line-height-body-small);
+    letter-spacing: var(--p-font-letter-spacing-body-small);
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 0;
+      margin-left: var(--p-space-100);
+      border-top: var(--p-border-width-025) solid var(--p-color-border);
+    }
+  }
+
+  .ui-checkpoint-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--p-color-icon-secondary);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-checkpoint-label {
+    font-weight: var(--p-font-weight-medium);
+    white-space: nowrap;
+  }
+
+  .ui-checkpoint-trigger {
+    order: 1;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--p-space-100);
+    height: var(--p-height-600);
+    margin: 0;
+    padding-inline: var(--p-space-200);
+    border: none;
+    border-radius: var(--p-border-radius-full);
+    background-color: transparent;
+    color: var(--p-color-text);
+    font: inherit;
+    font-weight: var(--p-font-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--p-motion-duration-200) var(--p-motion-ease);
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-050);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--p-color-bg-fill-transparent-hover);
+      }
+    }
+  }
+}
