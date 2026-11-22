@@ -1,1 +1,9 @@
 @import "@fontsource-variable/geist-mono";
+
+@font-face {
+  font-family: "Profound Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("https://static.tryprofound.com/fonts/InterVariable.woff2") format("woff2");
+}

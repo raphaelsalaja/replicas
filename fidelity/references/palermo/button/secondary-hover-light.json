@@ -1,0 +1,77 @@
+{
+  "style": "palermo",
+  "slug": "button",
+  "state": "secondary-hover",
+  "theme": "light",
+  "source": "https://palermo.tryprofound.com/docs/button",
+  "capturedAt": "2026-11-22T02:39:59.638Z",
+  "parts": {
+    "Button": {
+      "box": {
+        "width": 83.34,
+        "height": 28
+      },
+      "styles": {
+        "width": "83.3438px",
+        "height": "28px",
+        "min-height": "28px",
+        "padding-top": "0px",
+        "padding-right": "6px",
+        "padding-bottom": "0px",
+        "padding-left": "6px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(24, 24, 26, 1)",
+        "border-right-color": "rgba(24, 24, 26, 1)",
+        "border-bottom-color": "rgba(24, 24, 26, 1)",
+        "border-left-color": "rgba(24, 24, 26, 1)",
+        "border-top-left-radius": "8px",
+        "border-top-right-radius": "8px",
+        "border-bottom-right-radius": "8px",
+        "border-bottom-left-radius": "8px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(24, 24, 26, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.02) 0px 1px 2px 0px, rgba(0, 0, 0, 0.02) 0px 2px 4px 0px, rgba(0, 0, 0, 0.051) 0px 0px 0px 1px",
+        "background-color": "rgba(245, 245, 245, 1)",
+        "background-image": "none",
+        "color": "rgba(24, 24, 26, 1)",
+        "font-size": "13px",
+        "font-weight": "500",
+        "font-style": "normal",
+        "line-height": "18px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "scale",
+        "transition-duration": "0.3s",
+        "transition-timing-function": "cubic-bezier(0, 0, 0.2, 1)",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ]
+    }
+  }
+}
