@@ -62,7 +62,7 @@
   .ui-button:is([data-size="medium"], [data-size="sm"]) {
     height: 32px;
     min-width: 32px;
-    padding: 0 12px;
+    padding: 7px 12px;
     font-size: var(--font-size-small);
     line-height: var(--line-height-small);
   }
@@ -95,7 +95,7 @@
       border-radius: inherit;
       background: linear-gradient(180deg, rgb(255 255 255 / 0.11) 0%, transparent 100%);
       opacity: 1;
-      transition-property: opacity;
+      transition-property: background-color, background, border-color, color, fill, stroke, opacity, box-shadow, transform;
       transition-duration: var(--duration-controls);
     }
 

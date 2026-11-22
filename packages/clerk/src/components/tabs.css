@@ -36,12 +36,12 @@
     user-select: none;
     cursor: pointer;
     outline: 0;
-    transition-property: background-color, color, box-shadow, opacity;
+    transition-property: background-color, background, border-color, color, fill, stroke, opacity, box-shadow, transform;
     transition-duration: var(--duration-controls);
 
-    &[data-orientation="horizontal"] {
+    &[data-orientation="horizontal"][data-active] {
       margin-bottom: -1px;
-      border-bottom: 1px solid transparent;
+      border-bottom: 1px solid;
     }
 
     &[data-orientation="vertical"] {

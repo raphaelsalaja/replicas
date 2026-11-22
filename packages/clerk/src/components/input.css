@@ -26,7 +26,7 @@
 
   .ui-input[data-variant="default"] {
     height: 32px;
-    padding: 0 12px;
+    padding: 7px 12px;
     border-radius: var(--clerk-radius-md);
     background-color: var(--clerk-input);
     box-shadow: var(--clerk-shadow-input);
