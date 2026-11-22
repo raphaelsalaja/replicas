@@ -205,10 +205,10 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
   if (layered) {
     const a = paint(reference);
     const b = paint(rebuild);
-    values.push(
-      { property: `${part.name} Fill`, reference: a.fill, rebuild: b.fill, status: same("background-color", a.fill, b.fill) ? "Match" : "Differs" },
-      { property: `${part.name} Shadow`, reference: a.shadow, rebuild: b.shadow, status: same("box-shadow", a.shadow, b.shadow) ? "Match" : "Differs" },
-    );
+    if (!part.ignore?.includes("background-color"))
+      values.push({ property: `${part.name} Fill`, reference: a.fill, rebuild: b.fill, status: same("background-color", a.fill, b.fill) ? "Match" : "Differs" });
+    if (!part.ignore?.includes("box-shadow"))
+      values.push({ property: `${part.name} Shadow`, reference: a.shadow, rebuild: b.shadow, status: same("box-shadow", a.shadow, b.shadow) ? "Match" : "Differs" });
   }
   const elsewhere = (pseudo: string) => target.parts.some((other) => other !== part && [other.reference, other.replica].some((s) => s.endsWith(pseudo)));
   for (const pseudo of pseudos) {
