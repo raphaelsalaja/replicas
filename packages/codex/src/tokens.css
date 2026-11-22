@@ -85,9 +85,9 @@
   --border-secondary: rgb(13 13 13 / 0.087);
   --border-tertiary: rgb(13 13 13 / 0.13);
 
-  --text-primary: #0d0d0d;
-  --text-secondary: rgb(13 13 13 / 0.65);
-  --text-tertiary: rgb(13 13 13 / 0.517);
+  --text-primary: rgb(26 28 31);
+  --text-secondary: rgb(21 28 42 / 0.8);
+  --text-tertiary: rgb(21 28 42 / 0.494);
   --text-quaternary: rgb(13 13 13 / 0.35);
   --text-disabled: rgb(13 13 13 / 0.517);
   --text-inverse: #ffffff;
@@ -124,9 +124,9 @@
   --chip-ring: rgb(13 13 13 / 0.087);
   --chip-ring-hover: rgb(13 13 13 / 0.087);
 
-  --ghost-text: rgb(13 13 13 / 0.517);
+  --ghost-text: rgb(21 28 42 / 0.494);
   --ghost-text-hover: #0d0d0d;
-  --ghost-bg-hover: rgb(13 13 13 / 0.06);
+  --ghost-bg-hover: rgb(26 28 31 / 0.055);
   --ghost-bg-active: rgb(13 13 13 / 0.12);
 
   --switch-bg: rgb(13 13 13 / 0.1);
@@ -332,13 +332,6 @@
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-@supports (corner-shape: superellipse(1.5)) {
-  [data-style="codex"] {
-    --radius-scale: 1.25;
-    --corner-shape: superellipse(1.5);
-  }
 }
 
 [data-style="codex"][data-theme="dark"] {
