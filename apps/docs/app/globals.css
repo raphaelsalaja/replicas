@@ -403,7 +403,7 @@ html:has(.nav-sheet[open]) {
   padding: 40px 0 120px;
   text-wrap: pretty;
 
-  & :is(h1, h2, h3) {
+  & :is(h1, h2, h3):not(.demo-stage *) {
     margin: 20px 0 1ch;
     font-size: inherit;
     line-height: inherit;
@@ -417,7 +417,7 @@ html:has(.nav-sheet[open]) {
     }
   }
 
-  & h1 {
+  & h1:not(.demo-stage *) {
     margin-top: 0;
 
     &::before {
@@ -425,7 +425,7 @@ html:has(.nav-sheet[open]) {
     }
   }
 
-  & h2 {
+  & h2:not(.demo-stage *) {
     margin-top: 40px;
 
     &::before {
@@ -433,11 +433,11 @@ html:has(.nav-sheet[open]) {
     }
   }
 
-  & h3::before {
+  & h3:not(.demo-stage *)::before {
     content: "### ";
   }
 
-  & a {
+  & a:not(.demo-stage *) {
     color: inherit;
   }
 
