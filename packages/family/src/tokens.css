@@ -95,6 +95,7 @@
   --textarea-focus-background: #fff;
   --textarea-placeholder: #1717174d;
   --input-prefix: #17171766;
+  --code-background: var(--input-background);
   --menu-danger: #ff5858;
   --menu-danger-icon: #ff6969;
 
@@ -332,4 +333,5 @@
 
   --button-secondary-background: #333;
   --button-secondary-overlay: #ffffff1a;
+  --code-background: var(--body-bg-secondary);
 }

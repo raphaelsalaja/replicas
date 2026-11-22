@@ -1,0 +1,114 @@
+[data-style="family"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    color: var(--body-color);
+    font-family: inherit;
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.40625rem;
+    letter-spacing: var(--letter-spacing-input);
+  }
+
+  .ui-message[data-from="user"] {
+    align-items: flex-end;
+  }
+
+  .ui-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    & > p {
+      margin: 0;
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-content {
+    max-width: 80%;
+    padding: 0.6875rem 1rem;
+    border-radius: var(--radius-dialog);
+    background: var(--button-secondary-background);
+    color: var(--body-color);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: -0.25rem;
+  }
+
+  .ui-message[data-from="user"] .ui-message-actions {
+    margin-right: -0.25rem;
+    margin-left: 0;
+  }
+
+  .ui-message-action {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.625rem;
+    height: 1.625rem;
+    margin: 0;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: var(--radius-badge);
+    outline: none;
+    background: none;
+    color: var(--icon-color);
+    cursor: pointer;
+    transition: color var(--duration-icon);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--body-bg-tertiary);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: inherit;
+      transition-property: opacity, transform;
+    }
+
+    & svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        color: var(--icon-color-hover);
+
+        &::before {
+          opacity: 1;
+          transform: none;
+          transition-duration: var(--duration-control);
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--focus-color);
+    }
+
+    &[data-pressed] {
+      color: var(--primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+}
