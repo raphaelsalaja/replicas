@@ -105,8 +105,8 @@ jobs:
         with:
           branch: fidelity/references
           add-paths: fidelity/references
-          commit-message: Refresh fidelity references
-          title: Refresh fidelity references
+          commit-message: "chore(fidelity): refresh references"
+          title: "chore(fidelity): refresh references"
           body: Values and screenshots recaptured from the real apps by the scheduled fidelity job. Merging this makes the PR diff check compare against them.
 
   diff:

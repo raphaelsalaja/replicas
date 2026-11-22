@@ -4,6 +4,7 @@ import {
   type ColumnDef,
   createPaginatedRowModel,
   createSortedRowModel,
+  type RowData,
   rowPaginationFeature,
   rowSelectionFeature,
   rowSortingFeature,
@@ -64,7 +65,7 @@ const sortIcons = {
   desc: icon("M8 3.5v9M4.5 9 8 12.5 11.5 9"),
 };
 
-export function DataTable<T>({
+export function DataTable<T extends RowData>({
   columns,
   data,
   getRowId,
