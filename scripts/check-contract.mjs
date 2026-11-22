@@ -129,6 +129,24 @@ function allCss(id) {
   return files.join("\n");
 }
 
+const references = path.join(root, "fidelity/references");
+const resultsFlag = process.argv.indexOf("--results");
+const resultsRoot = resultsFlag === -1 ? null : path.resolve(process.argv[resultsFlag + 1]);
+
+function readResults(dir) {
+  const out = {};
+  if (!dir || !existsSync(dir)) return out;
+  for (const style of readdirSync(dir))
+    for (const slug of existsSync(path.join(dir, style)) ? readdirSync(path.join(dir, style)) : [])
+      for (const file of list(path.join(dir, style, slug), ".json")) {
+        out[style] ??= {};
+        (out[style][slug] ??= []).push(JSON.parse(read(path.join(dir, style, slug, file))));
+      }
+  return out;
+}
+
+const results = readResults(resultsRoot);
+
 const classesIn = (css) => new Set(matches(css, /\.(ui-[\w-]+)/g));
 const required = docsTokens();
 const referenceClasses = classesIn(Object.values(componentCss(reference)).join("\n"));
@@ -190,6 +208,25 @@ for (const id of styles) {
         warn(`manifest ${slug}.${prop} has no rules for ${unruled.map((value) => `"${value}"`).join(", ")}; only the default can rely on the base rule`);
     }
   }
+
+  const fidelityFile = path.join(packages, id, "fidelity.json");
+  const fidelity = existsSync(fidelityFile) ? JSON.parse(read(fidelityFile)) : {};
+  const enrolled = existsSync(path.join(root, "fidelity/targets", `${id}.ts`));
+  const unverified = [];
+  for (const [slug, entry] of Object.entries(fidelity)) {
+    const captured = list(path.join(references, id, slug), ".json");
+    const outcomes = (results[id]?.[slug] ?? []).map((result) => result.status);
+    const passes = outcomes.length > 0 && outcomes.every((status) => status === "pass");
+    if (entry.source !== "measured") {
+      unverified.push(slug);
+      if (captured.length && passes) warn(`${slug} has references and passes its diff but is marked ${entry.source}`);
+      continue;
+    }
+    const claim = enrolled ? error : warn;
+    if (!captured.length) claim(`${slug} is marked measured but has no reference in fidelity/references/${id}/${slug}`);
+    else if (outcomes.includes("differs")) claim(`${slug} is marked measured but its diff differs from the reference`);
+  }
+  if (unverified.length) warn(`not verified against the real app: ${unverified.join(", ")}`);
 
   errors += problems.length;
   warnings += notes.length;

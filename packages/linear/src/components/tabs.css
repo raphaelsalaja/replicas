@@ -26,13 +26,15 @@
     font-family: inherit;
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
-    line-height: 1;
+    line-height: normal;
     white-space: nowrap;
     user-select: none;
     cursor: default;
     transition:
+      border var(--speed-highlight-fade-out),
       background-color var(--speed-highlight-fade-out),
-      color var(--speed-highlight-fade-out);
+      color var(--speed-highlight-fade-out),
+      opacity var(--speed-highlight-fade-out);
 
     &::after {
       content: "";
@@ -43,6 +45,7 @@
         0 0 0 0.5px var(--button-ring),
         var(--shadow-low);
       pointer-events: none;
+      transition: box-shadow var(--speed-highlight-fade-out);
     }
 
     &:focus-visible {

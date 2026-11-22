@@ -207,7 +207,7 @@
   --ghost-text-hover: lch(100% 0 272);
   --ghost-bg-hover: lch(10.149% 0.689 272);
 
-  --switch-bg: lch(48.296% 1.13 271.996);
+  --switch-bg: lch(47.575% 0.736 251.7);
   --switch-thumb: lch(100% 5 288.421);
 
   --bg-hover: lch(14.006% 0.593 272);
@@ -227,12 +227,12 @@
   --danger-bg-hover: lch(11.767% 15.869 22.59);
 
   --input-bg: lch(9.345% 0.85 272);
-  --input-border: lch(22% 1.5 272);
+  --input-border: lch(31.01% 1.952 272.5);
   --input-border-hover: lch(30% 1.5 272);
   --input-text: lch(100% 0 272);
 
   --card-bg: lch(9.345% 0.85 272);
-  --card-ring: lch(100% 0 0 / 0.1);
+  --card-ring: lch(100% 0 0 / 0.083);
 
   --status-blue: lch(68% 45 287);
   --status-green: lch(70% 45 152);

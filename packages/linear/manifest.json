@@ -8,6 +8,7 @@
     "size": ["small", "medium", "normal", "large", "xlarge"]
   },
   "select": {
+    "variant": ["chip", "secondary"],
     "size": ["small", "normal"]
   },
   "tabs": {

@@ -10,13 +10,10 @@
     font-family: inherit;
     color: var(--input-text);
     outline: none;
-    transition:
-      border var(--speed-highlight-fade-out),
-      background-color var(--speed-highlight-fade-out),
-      opacity var(--speed-highlight-fade-out);
+    transition: border var(--speed-highlight-fade-out);
 
     &::placeholder {
-      color: var(--text-faint);
+      color: var(--input-placeholder, var(--text-faint));
     }
 
     &[data-disabled] {
@@ -26,11 +23,12 @@
 
   &[data-theme="dark"] .ui-input {
     --input-ring-invalid: lch(62% 58 30);
+    --input-placeholder: lch(39.447% 1.3 266.5);
   }
 
   .ui-input[data-variant="default"] {
     height: 32px;
-    padding: 0 12px;
+    padding: 6px 12px;
     border: 0.5px solid var(--input-border);
     border-radius: var(--radius-control);
     background-color: var(--input-bg);
