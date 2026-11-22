@@ -14,8 +14,9 @@
     background-color: var(--switch-bg);
     cursor: pointer;
     transition:
-      background-color 0.1s,
-      opacity 0.2s;
+      transform 0.1s,
+      background 0.1s,
+      border-color 0.1s;
 
     &:focus-visible {
       outline: 2px solid var(--focus-color);
@@ -49,7 +50,7 @@
     border-radius: var(--radius-rounded);
     background-color: var(--switch-thumb);
     box-shadow: 0 2px 2px #00000026, 0 1px 4px #0000000a;
-    transition: transform var(--duration-snappy) var(--ease-snappy);
+    transition: transform 0.1s;
 
     &[data-checked] {
       transform: translateX(var(--switch-travel, 85%));
