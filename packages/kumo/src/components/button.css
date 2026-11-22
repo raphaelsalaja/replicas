@@ -29,6 +29,7 @@
       var(--button-shadow);
     color: var(--text-color-kumo-default);
     font-family: inherit;
+    font-feature-settings: inherit;
     font-size: 14px;
     font-weight: 500;
     line-height: 20px;
@@ -119,7 +120,7 @@
   }
 
   .ui-button[data-variant="ghost"] {
-    --button-ring-width: 0px;
+    --button-ring: transparent;
     --button-shadow: 0 0 #0000;
     background-color: transparent;
 
@@ -131,6 +132,7 @@
 
     &:focus-visible {
       --button-ring-width: 2px;
+      --button-ring: var(--color-kumo-brand);
     }
 
     &[data-disabled] {

@@ -20,7 +20,9 @@
     box-shadow: 0 0 0 var(--switch-ring-width) var(--switch-ring);
     cursor: pointer;
     outline: none;
-    transition-property: color, background-color, border-color, box-shadow;
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from,
+      --tw-gradient-via, --tw-gradient-to;
     transition-duration: var(--duration-popup);
     transition-timing-function: var(--ease-out);
 
