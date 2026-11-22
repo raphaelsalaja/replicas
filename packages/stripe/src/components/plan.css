@@ -1,0 +1,196 @@
+[data-style="stripe"] {
+  .ui-plan {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-medium);
+    background-color: var(--card-bg);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-plan-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    border: none;
+    border-radius: calc(var(--border-radius-medium) - 1px);
+    background-color: transparent;
+    color: var(--color-text);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--duration-medium) var(--ease-action);
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-background-offset);
+      }
+    }
+
+    &[data-panel-open] {
+      border-radius: calc(var(--border-radius-medium) - 1px) calc(var(--border-radius-medium) - 1px) 0 0;
+    }
+  }
+
+  .ui-plan-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--color-icon);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-plan-title {
+    flex: 1;
+    overflow: hidden;
+    font-weight: var(--font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-plan-progress {
+    flex-shrink: 0;
+    color: var(--color-text-subdued);
+    font-size: var(--font-label-small);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-small);
+  }
+
+  .ui-plan-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--color-icon);
+    transform: rotate(90deg);
+    transition: transform var(--duration-medium) var(--ease-default);
+
+    [data-panel-open] > & {
+      transform: rotate(-90deg);
+    }
+  }
+
+  .ui-plan-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: var(--collapsible-panel-height);
+    padding: 0 16px 16px;
+    overflow: hidden;
+    transition:
+      height var(--duration-long) var(--ease-default),
+      padding-block var(--duration-long) var(--ease-default);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+    }
+  }
+
+  .ui-plan-description {
+    margin: 0;
+    color: var(--color-text-subdued);
+  }
+
+  .ui-plan-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-plan-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--color-text);
+  }
+
+  .ui-plan-step-indicator {
+    --keyline: var(--color-border-form);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin-top: 3px;
+    border-radius: var(--border-radius-rounded);
+    background-color: var(--color-background-form);
+    box-shadow:
+      0 0 0 1px var(--keyline),
+      var(--shadow-small);
+    color: var(--color-background-surface);
+    transition:
+      background-color var(--duration-form),
+      box-shadow var(--duration-form);
+
+    & svg {
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+    }
+  }
+
+  .ui-plan-step[data-status="running"] .ui-plan-step-indicator {
+    --keyline: var(--color-border-form-accent);
+
+    background: radial-gradient(circle, var(--color-background-form-accent) 0 3px, var(--color-background-form) 3.5px);
+  }
+
+  .ui-plan-step[data-status="done"] {
+    color: var(--color-text-subdued);
+
+    .ui-plan-step-indicator {
+      --keyline: var(--color-border-form-accent);
+
+      background-color: var(--color-background-form-accent);
+
+      & svg {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ui-plan-step[data-status="error"] {
+    color: var(--color-on-feedback-critical);
+
+    .ui-plan-step-indicator {
+      --keyline: var(--color-border-form-error);
+    }
+  }
+
+  .ui-plan-step-label {
+    min-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-plan-content,
+    .ui-plan-chevron {
+      transition: none;
+    }
+  }
+}

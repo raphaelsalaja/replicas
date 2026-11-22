@@ -1,0 +1,97 @@
+[data-style="stripe"] {
+  .ui-chat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-chat-viewport {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    outline: none;
+  }
+
+  .ui-chat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .ui-chat-scroll-button {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--border-radius-rounded);
+    background-color: var(--color-background-surface);
+    box-shadow:
+      0 0 0 1px var(--color-border),
+      var(--shadow-medium);
+    color: var(--color-icon);
+    translate: -50% 0;
+    cursor: pointer;
+    outline: none;
+    transition: color var(--duration-medium) var(--ease-default);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:focus-visible {
+      box-shadow:
+        0 0 0 1px var(--color-border),
+        var(--shadow-focus);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-text-action-primary);
+      }
+    }
+  }
+
+  .ui-chat-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 32px 16px;
+    text-align: center;
+  }
+
+  .ui-chat-empty-title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-label-large);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-large);
+  }
+
+  .ui-chat-empty-description {
+    margin: 0;
+    color: var(--color-text-subdued);
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+  }
+}

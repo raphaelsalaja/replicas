@@ -184,6 +184,29 @@
   --scale-enter: 0.95;
   --translate-popover: 12px;
 
+  --color-assistant-gradient-end: #55ddff;
+  --gradient-assistant: linear-gradient(to right, var(--color-primary-500) 0%, var(--color-assistant-gradient-end) 105%);
+  --gradient-assistant-shimmer: linear-gradient(90deg, var(--color-neutral-200), var(--color-neutral-400), var(--color-text-subdued), var(--color-text), var(--color-neutral-200));
+  --color-background-chat-bubble: var(--color-neutral-50);
+  --color-text-chat-bubble: var(--color-neutral-800);
+  --color-text-disclaimer: var(--color-neutral-500);
+  --color-icon-composer: var(--color-neutral-400);
+  --color-background-send: var(--color-primary-500);
+  --color-background-send-disabled: var(--color-neutral-50);
+  --color-border-composer-focus: var(--color-primary-500);
+  --color-border-quote: #5469d4;
+  --color-code-string: var(--color-text-action-primary);
+  --shadow-composer: 0 0 15px 0 rgba(0, 0, 0, 0.12), 0 0 35px 0 rgba(48, 49, 61, 0.08);
+  --shadow-feedback-hover: 0 4px 12px 0 rgba(0, 0, 0, 0.06), 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  --border-radius-chat-bubble: 20px;
+  --font-code: 13px;
+  --line-height-code: 19px;
+  --duration-chat-bubble: 200ms;
+  --duration-chat-chip: 400ms;
+  --duration-composer: 500ms;
+  --duration-cursor-blink: 1s;
+  --duration-assistant-shimmer: 4s;
+
   --bg-primary: var(--color-background-surface);
   --bg-secondary: var(--color-background-offset);
   --bg-tertiary: var(--color-neutral-50);
@@ -433,6 +456,10 @@
   --shadow-form-pressed: 0 -1px 1px 0 rgba(0, 0, 0, 0.32);
   --shadow-form-accent: 0 1px 1px 0 rgba(0, 0, 0, 0.32);
   --shadow-focus: 0 0 0 4px rgba(43, 157, 246, 0.36);
+
+  --color-border-quote: var(--color-primary-500);
+  --shadow-composer: 0 0 15px 0 rgba(0, 0, 0, 0.12), 0 0 35px 0 rgba(14, 14, 17, 0.4);
+  --shadow-feedback-hover: 0 4px 12px 0 rgba(0, 0, 0, 0.24), 0 2px 4px 0 rgba(0, 0, 0, 0.32);
 
   --surface-bg: var(--color-elevation-40);
   --dialog-bg: var(--color-elevation-20);
