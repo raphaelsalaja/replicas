@@ -25,7 +25,7 @@
   }
 
   .ui-badge[data-variant="secondary"] {
-    background-color: var(--color-kumo-fill);
+    background-color: var(--color-kumo-badge-secondary);
     color: var(--text-color-kumo-badge-neutral-subtle);
   }
 
