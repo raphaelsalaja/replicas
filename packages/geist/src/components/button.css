@@ -11,15 +11,12 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
+    font-feature-settings: inherit;
     line-height: 21px;
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
-    transition:
-      background-color var(--default-transition-duration) var(--ease-in-out),
-      color var(--default-transition-duration) var(--ease-in-out),
-      box-shadow var(--default-transition-duration) var(--ease-in-out),
-      transform var(--default-transition-duration) var(--ease-in-out);
+    transition: all var(--default-transition-duration) var(--ease-in-out);
 
     &:focus-visible {
       outline: none;
