@@ -10,7 +10,9 @@
     border-radius: 14px;
     background-color: var(--switch-bg);
     cursor: pointer;
-    transition: background-color var(--default-transition-duration) var(--ease-out);
+    transition:
+      background var(--default-transition-duration) var(--ease-out),
+      border-color var(--default-transition-duration) var(--ease-out);
 
     &:focus-visible {
       outline: none;
@@ -42,10 +44,14 @@
     background-color: var(--switch-thumb);
     background-clip: padding-box;
     box-shadow: var(--ds-switch-thumb-shadow);
-    transition: transform var(--default-transition-duration) var(--ease-in-out);
+    transition:
+      transform var(--default-transition-duration) var(--ease-in-out),
+      translate var(--default-transition-duration) var(--ease-in-out),
+      scale var(--default-transition-duration) var(--ease-in-out),
+      rotate var(--default-transition-duration) var(--ease-in-out);
 
     &[data-checked] {
-      transform: translateX(14px);
+      translate: 14px 0;
     }
 
     &[data-disabled] {
@@ -67,7 +73,7 @@
       height: 17px;
 
       &[data-checked] {
-        transform: translateX(16px);
+        translate: 16px 0;
       }
     }
   }
@@ -81,7 +87,7 @@
       height: 21px;
 
       &[data-checked] {
-        transform: translateX(16px);
+        translate: 16px 0;
       }
     }
   }
