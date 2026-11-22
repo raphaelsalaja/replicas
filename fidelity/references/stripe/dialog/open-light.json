@@ -1,0 +1,135 @@
+{
+  "style": "stripe",
+  "slug": "dialog",
+  "state": "open",
+  "theme": "light",
+  "source": "https://dashboard.stripe.com/$STRIPE_ACCOUNT/test/customers",
+  "capturedAt": "2026-11-22T13:46:50.615Z",
+  "parts": {
+    "Popup": {
+      "box": {
+        "width": 496,
+        "height": 576
+      },
+      "styles": {
+        "width": "496px",
+        "height": "576px",
+        "min-height": "auto",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "none",
+        "border-right-style": "none",
+        "border-bottom-style": "none",
+        "border-left-style": "none",
+        "border-top-color": "rgba(26, 44, 68, 1)",
+        "border-right-color": "rgba(26, 44, 68, 1)",
+        "border-bottom-color": "rgba(26, 44, 68, 1)",
+        "border-left-color": "rgba(26, 44, 68, 1)",
+        "border-top-left-radius": "8px",
+        "border-top-right-radius": "8px",
+        "border-bottom-right-radius": "8px",
+        "border-bottom-left-radius": "8px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(26, 44, 68, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.122) 0px 5px 15px 0px, rgba(48, 49, 61, 0.078) 0px 15px 35px 0px",
+        "background-color": "rgba(255, 255, 255, 1)",
+        "background-image": "none",
+        "color": "rgba(26, 44, 68, 1)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 3,
+        "text": false
+      },
+      "fonts": [
+        ".SF NS"
+      ]
+    }
+  },
+  "motion": [
+    {
+      "property": "box-shadow",
+      "duration": 240,
+      "delay": 0,
+      "easing": "ease",
+      "from": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(64, 68, 82, 0.16) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "to": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(1, 150, 237, 0.36) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(64, 68, 82, 0.16) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    {
+      "property": "opacity",
+      "duration": 250,
+      "delay": 0,
+      "easing": "ease",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "property": "opacity",
+      "duration": 100,
+      "delay": 0,
+      "easing": "cubic-bezier(0, 0.09, 0.4, 1)",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "property": "opacity (sampled)",
+      "duration": 984,
+      "delay": 42,
+      "easing": "sampled",
+      "from": "1",
+      "to": "1"
+    },
+    {
+      "property": "scale (sampled)",
+      "duration": 984,
+      "delay": 42,
+      "easing": "sampled",
+      "from": "1",
+      "to": "1"
+    },
+    {
+      "property": "transform",
+      "duration": 700,
+      "delay": 0,
+      "easing": "linear",
+      "from": "rotateZ(0deg)",
+      "to": "rotateZ(360deg)"
+    },
+    {
+      "property": "transform",
+      "duration": 100,
+      "delay": 0,
+      "easing": "cubic-bezier(0, 0.09, 0.4, 1)",
+      "from": "scale(0.95, 0.95)",
+      "to": "none"
+    }
+  ]
+}

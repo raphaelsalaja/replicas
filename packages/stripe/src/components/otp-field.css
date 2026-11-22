@@ -1,0 +1,55 @@
+[data-style="stripe"] {
+  .ui-otp-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ui-otp-field-input {
+    --keyline: var(--color-border-form);
+    --focus-shadow: 0 0 0 0 transparent;
+
+    box-sizing: border-box;
+    width: 40px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--border-radius-small);
+    background-color: var(--color-background-form);
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 1px var(--keyline),
+      var(--focus-shadow),
+      0 0 0 0 transparent;
+    color: var(--color-text-form);
+    caret-color: var(--color-text-action-primary);
+    font-family: inherit;
+    font-size: var(--font-heading-medium);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-xlarge);
+    text-align: center;
+    outline: none;
+    transition: box-shadow var(--duration-form);
+
+    &:focus {
+      --focus-shadow: var(--shadow-focus);
+    }
+
+    &[aria-invalid="true"] {
+      --keyline: var(--color-border-form-error);
+    }
+
+    &[data-disabled] {
+      background-color: var(--color-background-form-disabled);
+      color: var(--color-text-form-disabled);
+    }
+  }
+
+  .ui-otp-field-separator {
+    width: 8px;
+    height: 1px;
+    background-color: var(--color-border);
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Stripe",
+  "source": "https://stripe.com/newsroom/brand-assets",
+  "colors": [
+    { "name": "Slate", "hex": "#061B31" },
+    { "name": "Blurple", "hex": "#533AFD" },
+    { "name": "White", "hex": "#FFFFFF" }
+  ]
+}

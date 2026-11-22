@@ -1,0 +1,45 @@
+[data-style="stripe"] {
+  .ui-tooltip-popup {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    max-width: 200px;
+    padding: 4px 8px;
+    border-radius: var(--border-radius-small);
+    background-color: var(--color-background-tooltip);
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 1px transparent,
+      0 0 0 0 transparent,
+      var(--shadow-small);
+    color: var(--color-on-feedback-inverted);
+    font-family: var(--font-regular);
+    font-size: var(--font-label-medium);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-medium);
+    transition: opacity var(--duration-short) var(--ease-default);
+
+    &::before {
+      content: "\200b";
+      display: block;
+      height: var(--line-height-medium);
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  &[data-theme="dark"] .ui-tooltip-popup {
+    color: var(--color-text-emphasized);
+  }
+
+  .ui-tooltip-label {
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-tooltip-popup > kbd {
+    margin-right: -4px;
+  }
+}

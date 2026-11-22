@@ -1,0 +1,98 @@
+[data-style="stripe"] {
+  .ui-input-group {
+    --keyline: var(--color-border-form);
+    --focus-shadow: 0 0 0 0 transparent;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 28px;
+    border: 0;
+    border-radius: var(--border-radius-small);
+    background-color: var(--color-background-form);
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 1px var(--keyline),
+      var(--focus-shadow),
+      0 0 0 0 transparent;
+    color: var(--color-text-form);
+    font-family: inherit;
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+    transition: box-shadow var(--duration-form);
+
+    &:focus-within {
+      --focus-shadow: var(--shadow-focus);
+    }
+
+    &:has([aria-invalid="true"]) {
+      --keyline: var(--color-border-form-error);
+    }
+
+    &:has(.ui-input-group-input[data-disabled]) {
+      background-color: var(--color-background-form-disabled);
+      color: var(--color-text-form-disabled);
+    }
+  }
+
+  .ui-input-group[data-size="small"] {
+    min-height: 24px;
+    font-size: var(--font-label-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-input-group[data-size="large"] {
+    min-height: 40px;
+    font-size: var(--font-label-large);
+    line-height: var(--line-height-large);
+  }
+
+  .ui-input-group-addon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    padding: 0 0 0 8px;
+    color: var(--color-text-subdued);
+    white-space: nowrap;
+
+    &:last-child {
+      padding: 0 8px 0 0;
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      fill: var(--color-icon-subdued);
+    }
+  }
+
+  .ui-input-group-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    align-self: stretch;
+    margin: 0;
+    padding: 4px 8px;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--font-weight-normal);
+    outline: none;
+
+    &::placeholder {
+      color: var(--color-text-form-placeholder);
+    }
+
+    .ui-input-group-addon + & {
+      padding-left: 6px;
+    }
+  }
+
+  .ui-input-group[data-size="large"] .ui-input-group-input {
+    padding: 8px 12px;
+  }
+}

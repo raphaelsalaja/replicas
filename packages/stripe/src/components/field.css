@@ -1,0 +1,60 @@
+[data-style="stripe"] {
+  .ui-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text);
+    font-size: var(--font-label-medium);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-medium);
+    user-select: none;
+
+    &[data-disabled] {
+      color: var(--color-text-form-disabled);
+    }
+  }
+
+  .ui-field-item .ui-field-label {
+    font-weight: var(--font-weight-normal);
+
+    &:not([data-disabled]) {
+      color: var(--color-text-subdued);
+    }
+  }
+
+  .ui-field-description {
+    margin: 0;
+    color: var(--color-text-subdued);
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-small);
+
+    &[data-disabled] {
+      color: var(--color-text-form-disabled);
+    }
+  }
+
+  .ui-field-error {
+    color: var(--color-on-feedback-critical);
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-field-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    & .ui-field-description {
+      padding-left: 22px;
+    }
+  }
+}

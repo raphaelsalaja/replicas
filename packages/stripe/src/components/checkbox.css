@@ -1,0 +1,68 @@
+[data-style="stripe"] {
+  .ui-checkbox {
+    --keyline: var(--color-border-form);
+    --focus-shadow: 0 0 0 0 transparent;
+
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--border-radius-xsmall);
+    background-color: var(--color-background-form);
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 1px var(--keyline),
+      var(--focus-shadow),
+      var(--shadow-small);
+    color: var(--color-on-feedback-inverted);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--duration-form),
+      box-shadow var(--duration-form);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
+        --keyline: var(--color-border-form-hovered);
+      }
+    }
+
+    &:focus-visible {
+      --focus-shadow: var(--shadow-focus);
+    }
+
+    &[data-checked],
+    &[data-indeterminate] {
+      --keyline: var(--color-border-form-accent);
+
+      background-color: var(--color-background-form-accent);
+    }
+
+    &[data-disabled] {
+      background-color: var(--color-background-form-disabled);
+      cursor: default;
+
+      &:is([data-checked], [data-indeterminate]) {
+        --keyline: var(--color-background-form-accent-disabled);
+
+        background-color: var(--color-background-form-accent-disabled);
+      }
+    }
+  }
+
+  .ui-checkbox-indicator {
+    display: flex;
+    color: var(--color-background-surface);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}
