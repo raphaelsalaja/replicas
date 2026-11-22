@@ -1,0 +1,112 @@
+[data-style="lens"] {
+  .ui-attachment {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 240px;
+    min-height: 32px;
+    padding: 4px 6px 4px 4px;
+    border-radius: 8px;
+    background: var(--lens-white);
+    box-shadow: var(--lens-ring-option);
+    color: var(--lens-text-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 450;
+    line-height: 18px;
+    letter-spacing: var(--lens-tracking-12);
+  }
+
+  .ui-attachment-preview {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--lens-avatar-bg);
+    color: var(--lens-text-secondary);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-attachment:has(.ui-attachment-info) {
+    padding: 6px 8px 6px 6px;
+
+    .ui-attachment-preview {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+    }
+  }
+
+  .ui-attachment-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-attachment-name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--lens-text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-attachment-meta {
+    color: var(--lens-text-tertiary);
+  }
+
+  .ui-attachment-remove {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    outline: none;
+    background: transparent;
+    color: var(--lens-text-secondary);
+    cursor: pointer;
+    transition: all var(--duration-short);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--lens-blackberry-black);
+      }
+    }
+
+    &:focus-visible {
+      color: var(--lens-blackberry-black);
+      box-shadow: var(--lens-focus-element);
+    }
+  }
+}

@@ -1,0 +1,207 @@
+@keyframes lens-subagent-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+[data-style="lens"] {
+  .ui-subagent {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--lens-stroke);
+    border-radius: 10px;
+    background: var(--lens-white);
+    color: var(--lens-text-secondary);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: var(--lens-tracking-14);
+  }
+
+  .ui-subagent-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 16px;
+    border: none;
+    outline: none;
+    background: var(--lens-white);
+    color: var(--lens-blackberry-black);
+    font: inherit;
+    font-weight: 500;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    transition: all var(--duration-short) var(--ease-snappy);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--lens-background-secondary);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 1px var(--lens-blackberry-black-a2);
+    }
+  }
+
+  .ui-subagent-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--lens-text-secondary);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-subagent-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-subagent-description {
+    flex-shrink: 0;
+    color: var(--lens-text-tertiary);
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-subagent-chevron {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--lens-text-secondary);
+    transition: transform var(--duration-short) var(--ease-snappy);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-subagent[data-status="running"] .ui-subagent-title {
+    background: linear-gradient(
+        90deg,
+        var(--lens-text-secondary) 35%,
+        var(--lens-text-primary) 50%,
+        var(--lens-text-secondary) 65%
+      )
+      0 0 / 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: lens-subagent-shimmer var(--duration-skeleton) ease-in-out infinite;
+  }
+
+  .ui-subagent[data-status="error"] .ui-subagent-title {
+    color: var(--lens-text-menu-destructive);
+  }
+
+  .ui-subagent-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: var(--collapsible-panel-height);
+    padding: 0 16px 16px 40px;
+    overflow: hidden;
+    transition:
+      height var(--duration-short) var(--ease-snappy),
+      padding-block var(--duration-short) var(--ease-snappy);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+    }
+  }
+
+  .ui-subagent-prompt {
+    margin: 0;
+    color: var(--lens-text-secondary);
+  }
+
+  .ui-subagent-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .ui-subagent-steps {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-subagent-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 30px;
+    color: var(--lens-text-secondary);
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+  }
+
+  .ui-subagent-step[data-status="error"] {
+    color: var(--lens-text-menu-destructive);
+  }
+
+  .ui-subagent-step-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--lens-text-tertiary);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-subagent-step-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-subagent-result {
+    margin: 0 -16px 0 -40px;
+    padding: 12px 16px 0 40px;
+    border-top: 1px solid var(--lens-stroke);
+    color: var(--lens-text-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-subagent[data-status="running"] .ui-subagent-title {
+      animation: none;
+      background: none;
+      color: var(--lens-text-primary);
+    }
+  }
+}

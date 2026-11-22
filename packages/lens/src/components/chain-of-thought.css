@@ -1,0 +1,225 @@
+@keyframes lens-chain-of-thought-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+[data-style="lens"] {
+  .ui-chain-of-thought {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--lens-text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+  }
+
+  .ui-chain-of-thought-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    max-width: 100%;
+    height: 30px;
+    margin: 0;
+    padding: 0 8px 0 6px;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+    background: transparent;
+    color: var(--lens-text-secondary);
+    font: inherit;
+    font-weight: 450;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    transition: all var(--duration-short);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--lens-blackberry-black-a03);
+        color: var(--lens-text-primary);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--lens-focus-element);
+    }
+  }
+
+  .ui-chain-of-thought-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--lens-text-tertiary);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-chain-of-thought-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chain-of-thought-description {
+    flex-shrink: 0;
+    color: var(--lens-text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-chain-of-thought-chevron {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--lens-text-tertiary);
+    transition: transform var(--duration-short) var(--ease-snappy);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+    background: linear-gradient(
+        90deg,
+        var(--lens-text-tertiary) 35%,
+        var(--lens-text-primary) 50%,
+        var(--lens-text-tertiary) 65%
+      )
+      0 0 / 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: lens-chain-of-thought-shimmer var(--duration-skeleton) ease-in-out infinite;
+  }
+
+  .ui-chain-of-thought-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: var(--collapsible-panel-height);
+    padding: 6px 0 4px 6px;
+    overflow: hidden;
+    transition:
+      height var(--duration-short) var(--ease-snappy),
+      padding-block var(--duration-short) var(--ease-snappy);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+    }
+  }
+
+  .ui-chain-of-thought-step {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding-bottom: 16px;
+
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 24px;
+      bottom: 4px;
+      left: 7.5px;
+      width: 1px;
+      background: var(--lens-stroke);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .ui-chain-of-thought-step-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    color: var(--lens-text-tertiary);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-icon {
+    color: var(--lens-text-primary);
+  }
+
+  .ui-chain-of-thought-step[data-status="done"] .ui-chain-of-thought-step-icon {
+    color: var(--lens-green);
+  }
+
+  .ui-chain-of-thought-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-chain-of-thought-step-label {
+    margin: 0;
+    color: var(--lens-text-primary);
+    font-weight: 450;
+  }
+
+  .ui-chain-of-thought-step[data-status="error"] .ui-chain-of-thought-step-label {
+    color: var(--lens-text-menu-destructive);
+  }
+
+  .ui-chain-of-thought-step-description {
+    margin: 0;
+    color: var(--lens-text-secondary);
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: var(--lens-tracking-12);
+  }
+
+  .ui-chain-of-thought-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .ui-chain-of-thought-result {
+    display: inline-flex;
+    align-items: center;
+    height: auto;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--lens-blackberry-black-a03);
+    color: var(--lens-text-secondary);
+    font-size: 12px;
+    font-weight: 450;
+    line-height: 18px;
+    letter-spacing: var(--lens-tracking-12);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+      animation: none;
+      background: none;
+      color: var(--lens-text-secondary);
+    }
+  }
+}

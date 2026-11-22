@@ -1,0 +1,97 @@
+[data-style="lens"] {
+  .ui-chat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    color: var(--lens-text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: var(--lens-tracking-14);
+  }
+
+  .ui-chat-viewport {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lens-blackberry-black-a1) transparent;
+    outline: none;
+  }
+
+  .ui-chat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 4px;
+  }
+
+  .ui-chat-scroll-button {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    background: var(--lens-white);
+    box-shadow: var(--lens-ring-control), var(--lens-box-shadow-menu);
+    color: var(--lens-text-primary);
+    translate: -50% 0;
+    cursor: pointer;
+    transition: all var(--duration-short);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--lens-white-hover);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--lens-ring-control-focus);
+    }
+  }
+
+  .ui-chat-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 40px 16px;
+    text-align: center;
+  }
+
+  .ui-chat-empty-title {
+    margin: 0;
+    color: var(--lens-text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    letter-spacing: var(--lens-tracking-14);
+  }
+
+  .ui-chat-empty-description {
+    margin: 0;
+    color: var(--lens-text-secondary);
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+  }
+}
