@@ -1,0 +1,111 @@
+[data-style="geist"] {
+  .ui-attachment {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 240px;
+    min-height: 32px;
+    padding: 3px 4px 3px 3px;
+    border-radius: var(--radius-control);
+    background-color: var(--ds-background-100);
+    box-shadow: var(--ds-shadow-border);
+    color: var(--ds-gray-1000);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-attachment-preview {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    overflow: hidden;
+    border-radius: var(--radius-kbd);
+    background-color: var(--ds-gray-100);
+    color: var(--ds-gray-900);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-attachment:has(.ui-attachment-info) {
+    padding: 4px 8px 4px 4px;
+  }
+
+  .ui-attachment:has(.ui-attachment-info) .ui-attachment-preview {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-control);
+  }
+
+  .ui-attachment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-attachment-name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--ds-gray-1000);
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-attachment-meta {
+    color: var(--ds-gray-900);
+    font-size: var(--font-size-micro);
+  }
+
+  .ui-attachment-remove {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--ds-gray-700);
+    cursor: pointer;
+    transition:
+      background-color var(--default-transition-duration) var(--ease-in-out),
+      color var(--default-transition-duration) var(--ease-in-out);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--ds-focus-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ds-gray-alpha-200);
+        color: var(--ds-gray-1000);
+      }
+    }
+  }
+}

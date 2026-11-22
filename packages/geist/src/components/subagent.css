@@ -1,0 +1,192 @@
+@keyframes geist-subagent-shimmer {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+
+  to {
+    background-position: 0% 0, 0 0;
+  }
+}
+
+[data-style="geist"] {
+  .ui-subagent {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--ds-gray-alpha-400);
+    border-radius: var(--radius-menu);
+    background-color: var(--ds-background-100);
+    color: var(--ds-gray-1000);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-subagent-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 11px;
+    background-color: transparent;
+    color: var(--ds-gray-1000);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--ds-focus-ring);
+    }
+  }
+
+  .ui-subagent-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--ds-gray-900);
+
+    & svg,
+    & .ui-spinner {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-subagent-title {
+    flex: 1;
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-subagent-description {
+    flex-shrink: 0;
+    color: var(--ds-gray-900);
+    font-size: var(--font-size-mini);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-subagent-chevron {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--ds-gray-900);
+    rotate: 90deg;
+    transition: rotate var(--duration-normal) var(--ease-in-out);
+
+    [data-panel-open] > & {
+      rotate: -90deg;
+    }
+  }
+
+  .ui-subagent[data-status="running"] .ui-subagent-title {
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent calc(50% - var(--ds-shimmer-spread)),
+        var(--ds-background-100),
+        transparent calc(50% + var(--ds-shimmer-spread))
+      ),
+      linear-gradient(var(--ds-gray-1000), var(--ds-gray-1000));
+    background-size: 250% 100%, auto;
+    background-repeat: no-repeat, repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: geist-subagent-shimmer var(--duration-shimmer) linear infinite;
+  }
+
+  .ui-subagent[data-status="error"] .ui-subagent-title {
+    color: var(--ds-red-900);
+  }
+
+  .ui-subagent-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: var(--collapsible-panel-height);
+    padding: 0 16px 16px 40px;
+    overflow: hidden;
+    transition:
+      height var(--duration-normal) var(--ease-in-out),
+      padding-block var(--duration-normal) var(--ease-in-out),
+      opacity var(--duration-normal) var(--ease-in-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-subagent-prompt {
+    margin: 0;
+    color: var(--ds-gray-900);
+  }
+
+  .ui-subagent-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ui-subagent-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ui-subagent-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 20px;
+    color: var(--ds-gray-900);
+  }
+
+  .ui-subagent-step[data-status="error"] {
+    color: var(--ds-red-900);
+  }
+
+  .ui-subagent-step-icon {
+    display: flex;
+    flex-shrink: 0;
+
+    & svg,
+    & .ui-spinner {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-subagent-step-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-subagent-result {
+    padding-top: 12px;
+    border-top: 1px solid var(--ds-gray-alpha-400);
+    color: var(--ds-gray-1000);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-subagent[data-status="running"] .ui-subagent-title {
+      animation: none;
+      background: none;
+      color: var(--ds-gray-1000);
+    }
+  }
+}

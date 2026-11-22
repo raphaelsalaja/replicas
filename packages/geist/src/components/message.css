@@ -1,0 +1,95 @@
+[data-style="geist"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    color: var(--ds-gray-1000);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-message[data-from="user"] {
+    align-items: flex-end;
+  }
+
+  .ui-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    & > p {
+      margin: 0;
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-content {
+    box-sizing: border-box;
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: var(--radius-menu);
+    background-color: var(--ds-gray-100);
+    color: var(--ds-gray-1000);
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: -6px;
+  }
+
+  .ui-message[data-from="user"] .ui-message-actions {
+    margin-right: -6px;
+    margin-left: 0;
+  }
+
+  .ui-message-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--ds-gray-900);
+    cursor: pointer;
+    transition:
+      background-color var(--default-transition-duration) var(--ease-in-out),
+      color var(--default-transition-duration) var(--ease-in-out);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      outline: none;
+      background-color: var(--ds-gray-alpha-400);
+      box-shadow: var(--ds-focus-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ds-gray-alpha-400);
+        color: var(--ds-gray-1000);
+      }
+    }
+
+    &[data-pressed] {
+      color: var(--ds-gray-1000);
+    }
+
+    &[data-disabled] {
+      color: var(--ds-gray-700);
+      cursor: not-allowed;
+    }
+  }
+}
