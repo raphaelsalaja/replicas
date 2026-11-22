@@ -39,8 +39,8 @@ export const aiExtras: Record<string, Extra> = {
   <Attachment.Remove />
 </Attachment.Root>`,
     parts: [
-      { name: "Root", description: "Renders a <div> element.", props: [{ name: "type", type: "'file' | 'image'", default: "'file'", description: "What is attached. Exposed as data-type." }, className] },
-      { name: "Preview", description: "Renders a <span> holding a thumbnail, or a file icon when there is no src.", props: [{ name: "src", type: "string", description: "Image thumbnail." }, { name: "alt", type: "string", description: "Alternative text for the thumbnail." }, children, className] },
+      { name: "Root", description: "Renders a <div> element.", props: [{ name: "type", type: "'file' | 'image'", default: "'file'", description: "What is attached. Exposed as data-type." }, { name: "kind", type: "string", description: "The file's kind, such as 'pdf', 'code' or 'sheet'. Exposed as data-kind." }, className] },
+      { name: "Preview", description: "Renders a <span> holding a thumbnail, or a file icon when there is no src.", props: [{ name: "src", type: "string", description: "Image thumbnail." }, { name: "alt", type: "string", description: "Alternative text for the thumbnail." }, { name: "extension", type: "string", description: "A short label shown with the file icon, such as 'PDF'." }, children, className] },
       plain("Info", "<span>"),
       plain("Name", "<span>"),
       plain("Meta", "<span>"),

@@ -2,27 +2,32 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import type { ComponentProps } from "react";
 import { join } from "./utils";
 
-function Root({ className, type = "file", ...props }: ComponentProps<"div"> & { type?: "file" | "image" }) {
-  return <div className={join("ui-attachment", className)} data-type={type} {...props} />;
+type RootProps = ComponentProps<"div"> & { type?: "file" | "image"; kind?: string };
+
+function Root({ className, type = "file", kind, ...props }: RootProps) {
+  return <div className={join("ui-attachment", className)} data-type={type} data-kind={kind} {...props} />;
 }
 
-type PreviewProps = ComponentProps<"span"> & { src?: string; alt?: string };
+type PreviewProps = ComponentProps<"span"> & { src?: string; alt?: string; extension?: string };
 
-function Preview({ className, src, alt = "", children, ...props }: PreviewProps) {
+function Preview({ className, src, alt = "", extension, children, ...props }: PreviewProps) {
   return (
     <span className={join("ui-attachment-preview", className)} {...props}>
       {src ? (
         <img src={src} alt={alt} />
       ) : (
         (children ?? (
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden>
-            <path
-              d="M4 2.5h5l3 3v8a.5.5 0 0 1-.5.5h-7.5a.5.5 0 0 1-.5-.5v-10.5a.5.5 0 0 1 .5-.5zM9 2.5v3h3"
-              stroke="currentColor"
-              strokeWidth="1.25"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden>
+              <path
+                d="M4 2.5h5l3 3v8a.5.5 0 0 1-.5.5h-7.5a.5.5 0 0 1-.5-.5v-10.5a.5.5 0 0 1 .5-.5zM9 2.5v3h3"
+                stroke="currentColor"
+                strokeWidth="1.25"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {extension ? <span className="ui-attachment-extension">{extension}</span> : null}
+          </>
         ))
       )}
     </span>
