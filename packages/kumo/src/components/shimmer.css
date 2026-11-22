@@ -1,0 +1,31 @@
+@keyframes kumo-shimmer-sweep {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+[data-style="kumo"] {
+  .ui-shimmer {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--shimmer-base) 35%, var(--shimmer-shine) 50%, var(--shimmer-base) 65%) 0 0 / 300% 100%;
+    background-clip: text;
+    color: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    animation: kumo-shimmer-sweep var(--duration-shimmer) ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shimmer {
+      animation: none;
+      background: none;
+      color: var(--text-color-kumo-subtle);
+    }
+  }
+}

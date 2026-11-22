@@ -161,6 +161,9 @@
 
   --focus-ring: var(--color-kumo-brand);
 
+  --shimmer-base: var(--text-color-kumo-subtle);
+  --shimmer-shine: var(--text-color-kumo-strong);
+
   --font-regular:
     "Inter", "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji";
@@ -279,4 +282,7 @@
   --text-color-kumo-badge-orange-subtle: oklch(90.1% 0.076 70.697);
 
   --switch-bg: var(--color-neutral-700);
+
+  --shimmer-base: var(--text-color-kumo-subtle);
+  --shimmer-shine: var(--text-color-kumo-strong);
 }

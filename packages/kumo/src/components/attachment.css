@@ -1,0 +1,124 @@
+[data-style="kumo"] {
+  .ui-attachment {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 240px;
+    min-height: 26px;
+    padding: 2px 3px;
+    border-radius: 6px;
+    background-color: var(--color-kumo-overlay);
+    box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: calc(1 / 0.85);
+  }
+
+  .ui-attachment:not(:has(.ui-attachment-info)) {
+    padding-right: 6px;
+  }
+
+  .ui-attachment:has(.ui-attachment-remove) {
+    padding-right: 3px;
+  }
+
+  .ui-attachment-preview {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: var(--color-kumo-tint);
+    color: var(--text-color-kumo-subtle);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-attachment:has(.ui-attachment-info) {
+    gap: 8px;
+    padding: 4px;
+    border-radius: 8px;
+
+    .ui-attachment-preview {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+
+      & svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  .ui-attachment-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-right: 4px;
+  }
+
+  .ui-attachment-name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-color-kumo-default);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-attachment-meta {
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .ui-attachment-remove {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-kumo-fill-hover);
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+@keyframes kumo-tool-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+[data-style="kumo"] {
+  .ui-tool {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--text-color-kumo-subtle);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ui-tool-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--text-color-kumo-subtle);
+    font: inherit;
+    font-weight: 500;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: color var(--duration-fast) var(--ease-default);
+
+    &:focus-visible {
+      border-radius: 4px;
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text-color-kumo-default);
+      }
+    }
+
+    &[data-panel-open] {
+      color: var(--text-color-kumo-default);
+    }
+  }
+
+  .ui-tool-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-color-kumo-subtle);
+
+    & svg,
+    & .ui-spinner {
+      --spinner-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-tool-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-tool-description {
+    flex-shrink: 0;
+    color: var(--text-color-kumo-subtle);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-tool-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    transform-origin: center;
+    transform: rotate(90deg);
+    transition: transform var(--duration-fast) var(--ease-out);
+
+    [data-panel-open] > & {
+      transform: rotate(-90deg);
+    }
+  }
+
+  .ui-tool[data-status="running"] .ui-tool-title {
+    background: linear-gradient(90deg, var(--shimmer-base) 35%, var(--shimmer-shine) 50%, var(--shimmer-base) 65%) 0 0 / 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: kumo-tool-shimmer var(--duration-shimmer) ease-in-out infinite;
+  }
+
+  .ui-tool[data-status="error"] .ui-tool-trigger,
+  .ui-tool[data-status="error"] .ui-tool-icon {
+    color: var(--text-color-kumo-danger);
+  }
+
+  .ui-tool-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: var(--collapsible-panel-height);
+    margin: 8px 0 8px 7px;
+    padding: 4px 4px 4px 16px;
+    overflow: hidden;
+    border-left: 2px solid var(--color-kumo-fill);
+    transition:
+      height var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out),
+      margin-block var(--duration-fast) var(--ease-out),
+      padding-block var(--duration-fast) var(--ease-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      margin-block: 0;
+      padding-block: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-tool-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .ui-tool-label {
+    margin: 0;
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  .ui-tool-code {
+    box-sizing: border-box;
+    max-height: 256px;
+    margin: 0;
+    padding: 10px;
+    overflow: auto;
+    border: 1px solid var(--color-kumo-fill);
+    border-radius: 6px;
+    background-color: var(--color-kumo-base);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-monospace);
+    font-size: 13px;
+    line-height: 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-tool-section[data-error] .ui-tool-code {
+    border-color: color-mix(in oklab, var(--color-kumo-danger) 30%, transparent);
+    background-color: var(--color-kumo-danger-tint);
+    color: var(--text-color-kumo-danger);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-tool-trigger,
+    .ui-tool-chevron,
+    .ui-tool-content {
+      transition: none;
+    }
+
+    .ui-tool[data-status="running"] .ui-tool-title {
+      animation: none;
+      background: none;
+      color: var(--text-color-kumo-subtle);
+    }
+  }
+}

@@ -1,0 +1,164 @@
+[data-style="kumo"] {
+  .ui-inline-citation-text {
+    --inline-citation-decoration-mix: 35%;
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklch, currentColor var(--inline-citation-decoration-mix), transparent);
+    text-decoration-thickness: 0.0625em;
+    text-underline-offset: 0.15em;
+  }
+
+  &[data-theme="dark"] .ui-inline-citation-text {
+    --inline-citation-decoration-mix: 65%;
+  }
+
+  .ui-inline-citation-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 6px;
+    border-radius: 9999px;
+    background-color: var(--color-kumo-fill);
+    color: var(--text-color-kumo-badge-neutral-subtle);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    text-decoration: none;
+    vertical-align: 1px;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: 0 0 0 1px currentColor;
+      }
+    }
+
+    &[data-popup-open] {
+      box-shadow: 0 0 0 1px currentColor;
+    }
+  }
+
+  .ui-inline-citation-positioner {
+    outline: none;
+  }
+
+  .ui-inline-citation-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 320px;
+    max-width: var(--available-width);
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: var(--color-kumo-base);
+    box-shadow: var(--shadow-md);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: var(--font-features);
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    outline: 1px solid var(--color-kumo-line);
+    transform-origin: var(--transform-origin);
+    transition-property: transform, scale, opacity;
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-default);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.9;
+    }
+
+    &[data-instant] {
+      transition-duration: 0s;
+    }
+  }
+
+  &[data-theme="dark"] .ui-inline-citation-popup {
+    outline-offset: -1px;
+  }
+
+  .ui-inline-citation-source {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ui-inline-citation-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    border-radius: 2px;
+    color: var(--text-color-kumo-subtle);
+    font-size: 13px;
+    line-height: 1.375;
+    text-decoration: none;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text-color-kumo-link);
+      }
+    }
+  }
+
+  .ui-inline-citation-icon {
+    display: flex;
+
+    & :is(svg, img) {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+    }
+  }
+
+  .ui-inline-citation-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ui-inline-citation-title {
+    margin: 0;
+    color: var(--text-color-kumo-default);
+    font-weight: 500;
+  }
+
+  .ui-inline-citation-description {
+    margin: 0;
+    color: var(--text-color-kumo-subtle);
+    font-size: 13px;
+    line-height: 1.375;
+  }
+
+  .ui-inline-citation-quote {
+    margin: 0;
+    padding: 2px 0 2px 12px;
+    border-left: 2px solid var(--color-kumo-fill);
+    color: var(--text-color-kumo-subtle);
+    font-size: 13px;
+    line-height: 1.375;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-inline-citation-popup {
+      transition: none;
+    }
+  }
+}

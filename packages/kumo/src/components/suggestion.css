@@ -1,0 +1,55 @@
+[data-style="kumo"] {
+  .ui-suggestion-list {
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+    padding: 2px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+
+  .ui-suggestion {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    height: 26px;
+    margin: 0;
+    padding: 0 8px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow:
+        0 0 0 2px var(--color-kumo-brand),
+        var(--shadow-xs);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--color-kumo-tint);
+      }
+    }
+
+    &[data-disabled] {
+      background-color: color-mix(in oklab, var(--color-kumo-base) 50%, transparent);
+      color: color-mix(in oklab, var(--text-color-kumo-default) 70%, transparent);
+      cursor: not-allowed;
+    }
+  }
+}

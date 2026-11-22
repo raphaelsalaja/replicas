@@ -1,0 +1,170 @@
+[data-style="kumo"] {
+  .ui-queue {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 6px;
+    border-radius: 8px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ui-queue-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-queue-section-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--text-color-kumo-subtle);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-kumo-tint);
+        color: var(--text-color-kumo-default);
+      }
+    }
+  }
+
+  .ui-queue-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    transform-origin: center;
+    transition: transform var(--duration-fast) var(--ease-out);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-queue-section-label {
+    flex: 1;
+  }
+
+  .ui-queue-section-count {
+    color: var(--text-color-kumo-subtle);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-queue-section-content {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    transition:
+      height var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-queue-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0 0 4px;
+    list-style: none;
+  }
+
+  .ui-queue-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 8px 6px 28px;
+    border-radius: 6px;
+    color: var(--text-color-kumo-default);
+  }
+
+  .ui-queue-item-indicator {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-top: 2.5px;
+    border-radius: 4px;
+    background-color: var(--color-kumo-base);
+    box-shadow: 0 0 0 1px var(--color-kumo-line);
+    color: var(--text-color-kumo-inverse);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+    }
+  }
+
+  .ui-queue-item[data-done] {
+    color: var(--text-color-kumo-subtle);
+
+    .ui-queue-item-label {
+      text-decoration: line-through;
+      text-decoration-color: var(--text-color-kumo-placeholder);
+    }
+
+    .ui-queue-item-indicator {
+      background-color: var(--color-kumo-contrast);
+      box-shadow: 0 0 0 1px var(--color-kumo-contrast);
+
+      & svg {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ui-queue-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-queue-item-description {
+    color: var(--text-color-kumo-subtle);
+    font-size: 13px;
+    line-height: 1.375;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-queue-chevron,
+    .ui-queue-section-content {
+      transition: none;
+    }
+  }
+}

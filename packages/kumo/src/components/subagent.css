@@ -1,0 +1,201 @@
+@keyframes kumo-subagent-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+[data-style="kumo"] {
+  .ui-subagent {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: 8px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ui-subagent-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--text-color-kumo-default);
+    font: inherit;
+    font-weight: 500;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+  }
+
+  .ui-subagent-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-color-kumo-subtle);
+
+    & svg,
+    & .ui-spinner {
+      --spinner-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-subagent-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-subagent-description {
+    flex-shrink: 0;
+    color: var(--text-color-kumo-subtle);
+    font-size: 13px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-subagent-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    transform: rotate(90deg);
+    transform-origin: center;
+    transition: transform var(--duration-fast) var(--ease-out);
+
+    [data-panel-open] > & {
+      transform: rotate(-90deg);
+    }
+  }
+
+  .ui-subagent[data-status="running"] .ui-subagent-title {
+    background: linear-gradient(90deg, var(--shimmer-base) 35%, var(--shimmer-shine) 50%, var(--shimmer-base) 65%) 0 0 / 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: kumo-subagent-shimmer var(--duration-shimmer) ease-in-out infinite;
+  }
+
+  .ui-subagent[data-status="error"] .ui-subagent-title {
+    color: var(--text-color-kumo-danger);
+  }
+
+  .ui-subagent-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: var(--collapsible-panel-height);
+    padding: 0 16px 16px 40px;
+    overflow: hidden;
+    transition:
+      height var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out),
+      padding-bottom var(--duration-fast) var(--ease-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-bottom: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-subagent-prompt {
+    margin: 0;
+    color: var(--text-color-kumo-subtle);
+  }
+
+  .ui-subagent-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .ui-subagent-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ui-subagent-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--text-color-kumo-subtle);
+  }
+
+  .ui-subagent-step[data-status="error"] {
+    color: var(--text-color-kumo-danger);
+  }
+
+  .ui-subagent-step-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-color-kumo-subtle);
+
+    & svg,
+    & .ui-spinner {
+      --spinner-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-subagent-step[data-status="done"] .ui-subagent-step-icon {
+    color: var(--color-kumo-success);
+  }
+
+  .ui-subagent-step[data-status="running"] {
+    color: var(--text-color-kumo-default);
+  }
+
+  .ui-subagent-step-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-subagent-result {
+    margin: 0 -16px 0 -40px;
+    padding: 12px 16px 0 40px;
+    border-top: 1px solid var(--color-kumo-hairline);
+    color: var(--text-color-kumo-default);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-subagent-chevron,
+    .ui-subagent-content {
+      transition: none;
+    }
+
+    .ui-subagent[data-status="running"] .ui-subagent-title {
+      animation: none;
+      background: none;
+      color: var(--text-color-kumo-default);
+    }
+  }
+}

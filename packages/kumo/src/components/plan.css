@@ -1,0 +1,186 @@
+[data-style="kumo"] {
+  .ui-plan {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: 8px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ui-plan-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--text-color-kumo-default);
+    font: inherit;
+    font-weight: 500;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+  }
+
+  .ui-plan-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-color-kumo-subtle);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-plan-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-plan-progress {
+    flex-shrink: 0;
+    color: var(--text-color-kumo-subtle);
+    font-size: 13px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-plan-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    transform: rotate(90deg);
+    transform-origin: center;
+    transition: transform var(--duration-fast) var(--ease-out);
+
+    [data-panel-open] > & {
+      transform: rotate(-90deg);
+    }
+  }
+
+  .ui-plan-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: var(--collapsible-panel-height);
+    padding: 0 16px 16px;
+    overflow: hidden;
+    transition:
+      height var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out),
+      padding-bottom var(--duration-fast) var(--ease-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-bottom: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-plan-description {
+    margin: 0;
+    color: var(--text-color-kumo-subtle);
+  }
+
+  .ui-plan-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-plan-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--text-color-kumo-default);
+  }
+
+  .ui-plan-step-indicator {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-top: 2.5px;
+    border-radius: 4px;
+    background-color: var(--color-kumo-base);
+    box-shadow: 0 0 0 1px var(--color-kumo-line);
+    color: var(--text-color-kumo-inverse);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+    }
+  }
+
+  .ui-plan-step[data-status="running"] .ui-plan-step-indicator {
+    background: radial-gradient(circle, var(--color-kumo-brand) 0 3px, transparent 3.5px), var(--color-kumo-base);
+    box-shadow: 0 0 0 1px var(--color-kumo-brand);
+  }
+
+  .ui-plan-step[data-status="done"] {
+    color: var(--text-color-kumo-subtle);
+
+    .ui-plan-step-label {
+      text-decoration: line-through;
+      text-decoration-color: var(--text-color-kumo-placeholder);
+    }
+
+    .ui-plan-step-indicator {
+      background-color: var(--color-kumo-contrast);
+      box-shadow: 0 0 0 1px var(--color-kumo-contrast);
+
+      & svg {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ui-plan-step[data-status="error"] {
+    color: var(--text-color-kumo-danger);
+
+    .ui-plan-step-indicator {
+      box-shadow: 0 0 0 1px var(--color-kumo-danger);
+    }
+  }
+
+  .ui-plan-step-label {
+    min-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-plan-chevron,
+    .ui-plan-content {
+      transition: none;
+    }
+  }
+}

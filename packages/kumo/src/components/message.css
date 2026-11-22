@@ -1,0 +1,91 @@
+[data-style="kumo"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ui-message[data-from="user"] {
+    align-items: flex-end;
+  }
+
+  .ui-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    & > p {
+      margin: 0;
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-content {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background-color: var(--color-kumo-tint);
+    color: var(--text-color-kumo-default);
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: -5px;
+  }
+
+  .ui-message[data-from="user"] .ui-message-actions {
+    margin-right: -5px;
+    margin-left: 0;
+  }
+
+  .ui-message-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--text-color-kumo-subtle);
+    cursor: pointer;
+    outline: none;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--color-kumo-tint);
+        color: var(--text-color-kumo-default);
+      }
+    }
+
+    &[data-pressed] {
+      color: var(--text-color-kumo-default);
+    }
+
+    &[data-disabled] {
+      color: var(--text-color-kumo-subtle);
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+}
