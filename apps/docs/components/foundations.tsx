@@ -290,7 +290,7 @@ function brandSections(data: Slice, style: StyleId, theme: Theme): Section[] {
   const slug = (identity?.name ?? name).toLowerCase().replace(/\s+/g, "-");
   const source = identity?.source ?? url;
   const list: (Section | false | undefined)[] = [
-    identity?.naming && { id: "naming", title: "Naming", body: <p>{identity.naming}</p> },
+    !!identity?.naming && { id: "naming", title: "Naming", body: <p>{identity.naming}</p> },
     {
       id: "wordmark",
       title: "Wordmark",
