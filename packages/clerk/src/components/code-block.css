@@ -113,7 +113,7 @@
   }
 
   .ui-code-block-header + .ui-code-block-content {
-    padding-top: 6px;
+    padding-top: 0;
   }
 
   .ui-code-block-content[data-wrap] {
@@ -121,26 +121,4 @@
     overflow-wrap: anywhere;
   }
 
-  .ui-code-block-content[data-line-numbers] {
-    padding-left: 0;
-
-    & code {
-      counter-reset: line;
-    }
-  }
-
-  .ui-code-block-line {
-    counter-increment: line;
-
-    &::before {
-      content: counter(line);
-      display: inline-block;
-      box-sizing: border-box;
-      width: 40px;
-      padding-right: 16px;
-      color: var(--clerk-chat-code-scrollbar);
-      text-align: right;
-      user-select: none;
-    }
-  }
 }

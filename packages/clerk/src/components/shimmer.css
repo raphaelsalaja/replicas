@@ -14,7 +14,10 @@
 
 [data-style="clerk"] {
   .ui-shimmer {
-    display: inline-block;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
     padding: 4px 0;
     color: var(--clerk-chat-muted-text);
     font-family: inherit;
@@ -23,21 +26,18 @@
     font-weight: var(--font-weight-normal);
     line-height: var(--line-height-small);
 
-    &::after {
+    &::before {
       content: "";
-      display: inline-block;
       width: 6px;
       height: 14px;
-      margin-left: 4px;
       border-radius: 999px;
       background-color: var(--clerk-chat-subtle-text);
-      vertical-align: -2px;
       animation: clerk-shimmer-cursor var(--duration-chat-cursor) steps(1, end) infinite;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-shimmer::after {
+    .ui-shimmer::before {
       animation: none;
       opacity: 0.6;
     }

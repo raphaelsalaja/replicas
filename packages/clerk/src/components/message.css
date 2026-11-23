@@ -164,4 +164,8 @@
       cursor: not-allowed;
     }
   }
+
+  .ui-message-action:not(:first-child) {
+    display: none;
+  }
 }

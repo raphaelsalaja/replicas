@@ -1,4 +1,15 @@
 [data-style="clerk"] {
+  .ui-prompt-input-frame {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-prompt-input-bar {
+    display: none;
+  }
+
   .ui-prompt-input {
     box-sizing: border-box;
     display: grid;
@@ -68,12 +79,17 @@
   .ui-prompt-input-tools {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
     min-width: 0;
 
     &:empty {
       display: none;
     }
+  }
+
+  .ui-prompt-input-actions,
+  .ui-prompt-input .ui-model-selector-trigger {
+    display: none;
   }
 
   .ui-prompt-input-button {
@@ -95,7 +111,7 @@
     line-height: var(--line-height-small);
     cursor: pointer;
     outline: 0;
-    transition-property: color, background-color, box-shadow;
+    transition-property: color, background-color, box-shadow, opacity;
     transition-duration: var(--duration-chat-ghost);
     transition-timing-function: var(--clerk-chat-ease);
 
@@ -124,6 +140,25 @@
   .ui-prompt-input-button[data-icon-only] {
     width: 28px;
     padding: 0;
+  }
+
+  .ui-prompt-input-tools .ui-prompt-input-button[data-icon-only] {
+    border: 1px solid var(--clerk-chat-action-bg);
+    background-color: var(--clerk-chat-action-bg);
+    box-shadow: var(--clerk-shadow-chat-action);
+    color: var(--clerk-chat-action-text);
+
+    &:focus-visible {
+      box-shadow: var(--clerk-shadow-chat-action), var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--clerk-chat-action-bg);
+        color: var(--clerk-chat-action-text);
+        opacity: 0.9;
+      }
+    }
   }
 
   .ui-prompt-input-submit {
@@ -156,10 +191,6 @@
       height: 16px;
     }
 
-    &:has(> svg:only-child) {
-      padding: 0;
-    }
-
     &:focus-visible {
       box-shadow: var(--clerk-shadow-chat-action), var(--clerk-ring);
     }
@@ -176,9 +207,7 @@
     }
   }
 
-  .ui-prompt-input-submit:is([data-status="ready"], [data-status="error"]):has(> svg:only-child) {
-    padding: 3px 12px;
-
+  .ui-prompt-input-submit:is([data-status="ready"], [data-status="error"]):has(> .ui-prompt-input-submit-send) {
     & > svg {
       display: none;
     }
@@ -189,11 +218,17 @@
   }
 
   .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) {
-    width: 28px;
+    &,
+    &:hover:not([data-disabled]) {
+      opacity: 0.5;
+    }
 
-    & svg {
-      width: 14px;
-      height: 14px;
+    & > svg {
+      display: none;
+    }
+
+    &::before {
+      content: "...";
     }
   }
 }
