@@ -10,9 +10,9 @@ const config = {
 } satisfies ChartConfig;
 
 const data = [
-  { resource: "builds", used: 38, fill: Chart.color("builds") },
-  { resource: "bandwidth", used: 64, fill: Chart.color("bandwidth") },
-  { resource: "requests", used: 82, fill: Chart.color("requests") },
+  { name: "builds", used: 38, fill: Chart.color("builds") },
+  { name: "bandwidth", used: 64, fill: Chart.color("bandwidth") },
+  { name: "requests", used: 82, fill: Chart.color("requests") },
 ];
 
 export default function RadialChartDemo() {
@@ -27,7 +27,7 @@ export default function RadialChartDemo() {
           <RadialBarChart data={data} innerRadius="36%" outerRadius="96%" startAngle={90} endAngle={-270} barSize={12}>
             <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
             <Chart.Tooltip hideLabel format={(value) => `${value}%`} />
-            <RadialBar dataKey="used" nameKey="resource" background cornerRadius={6} />
+            <RadialBar dataKey="used" background cornerRadius={6} />
             <Chart.Legend />
           </RadialBarChart>
         </Chart.Root>
