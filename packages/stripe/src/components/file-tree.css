@@ -26,13 +26,13 @@
     border: none;
     border-radius: var(--border-radius-small);
     background-color: transparent;
-    color: var(--color-text);
+    color: var(--color-text-markdown);
     font: inherit;
     text-align: start;
     user-select: none;
     cursor: pointer;
     outline: none;
-    transition: background-color var(--duration-medium) var(--ease-action);
+    transition: background-color var(--duration-medium) var(--ease-default);
 
     &:focus-visible {
       box-shadow: var(--shadow-focus);
@@ -45,36 +45,40 @@
     }
   }
 
+  .ui-file-tree-folder-trigger {
+    color: var(--color-text-subdued);
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-semibold);
+  }
+
   .ui-file-tree-file {
-    padding-left: 28px;
+    padding-left: 24px;
   }
 
   .ui-file-tree-file[data-selected] {
-    background-color: var(--color-background-offset);
-    color: var(--color-text-action-primary);
-    font-weight: var(--font-weight-semibold);
-
-    .ui-file-tree-icon {
-      color: var(--color-text-action-primary);
-    }
+    background-color: var(--color-background-chat-bubble);
+    color: var(--color-text);
   }
 
   .ui-file-tree-chevron {
-    width: 12px;
-    height: 12px;
     flex-shrink: 0;
-    color: var(--color-icon-subdued);
-    transition: transform var(--duration-medium) var(--ease-default);
+    width: 8px;
+    height: 8px;
+    transition: rotate var(--duration-medium) var(--ease-default);
 
-    [data-panel-open] > & {
-      transform: rotate(90deg);
+    & path {
+      stroke-width: 2.5;
     }
+  }
+
+  .ui-file-tree-folder-trigger[data-panel-open] .ui-file-tree-chevron {
+    rotate: 90deg;
   }
 
   .ui-file-tree-icon {
     display: flex;
     flex-shrink: 0;
-    color: var(--color-icon);
+    color: var(--color-text-action-primary);
 
     & svg {
       width: 12px;
@@ -88,6 +92,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .ui-file-tree-file .ui-file-tree-name {
+    font-family: var(--font-family-markdown-code);
+    font-size: var(--font-code);
   }
 
   .ui-file-tree-file[data-change="added"] .ui-file-tree-name {
@@ -108,7 +117,7 @@
     flex-shrink: 0;
     gap: 8px;
     font-size: var(--font-label-small);
-    font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
     line-height: var(--line-height-small);
   }
@@ -128,7 +137,7 @@
     height: var(--collapsible-panel-height);
     padding-left: 16px;
     overflow: hidden;
-    transition: height var(--duration-long) var(--ease-default);
+    transition: height 200ms ease-in-out;
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -137,6 +146,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-file-tree-row,
     .ui-file-tree-children,
     .ui-file-tree-chevron {
       transition: none;

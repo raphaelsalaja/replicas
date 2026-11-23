@@ -4,11 +4,11 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 28px;
+    height: 24px;
     margin: 0;
     padding: 0 8px;
     border: none;
-    border-radius: var(--border-radius-small);
+    border-radius: var(--border-radius-rounded);
     background-color: transparent;
     color: var(--color-text-subdued);
     font-family: inherit;
@@ -50,7 +50,7 @@
   }
 
   .ui-context-ring-value {
-    stroke: var(--color-background-form-accent);
+    stroke: var(--color-background-send);
     stroke-linecap: round;
   }
 
@@ -172,5 +172,20 @@
     font-size: var(--font-label-small);
     font-variant-numeric: tabular-nums;
     line-height: var(--line-height-small);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-context-trigger {
+      transition: none;
+    }
+
+    .ui-context-popup {
+      transition: opacity var(--duration-medium) var(--ease-default);
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+      }
+    }
   }
 }

@@ -1,10 +1,10 @@
 @keyframes stripe-tool-shimmer {
   from {
-    background-position: 200% center;
+    background-position: 200% 0;
   }
 
   to {
-    background-position: -200% center;
+    background-position: -200% 0;
   }
 }
 
@@ -13,28 +13,28 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--color-text-subdued);
+    color: var(--color-text);
     font-family: inherit;
-    font-size: var(--font-label-medium);
-    line-height: var(--line-height-medium);
   }
 
   .ui-tool-trigger {
     box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    align-self: flex-start;
     gap: 8px;
-    max-width: 100%;
+    width: 100%;
+    min-height: 20px;
     margin: 0;
-    padding: 2px 0;
+    padding: 0;
     border: none;
     border-radius: var(--border-radius-xsmall);
-    background-color: transparent;
+    background: none;
     color: var(--color-text-subdued);
     font: inherit;
-    text-align: start;
-    user-select: none;
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-small);
+    text-align: left;
     cursor: pointer;
     outline: none;
     transition: color var(--duration-medium) var(--ease-default);
@@ -50,10 +50,30 @@
     }
   }
 
-  .ui-tool-icon {
-    display: flex;
+  .ui-tool-chevron {
     flex-shrink: 0;
-    color: var(--color-icon-subdued);
+    order: -1;
+    width: 8px;
+    height: 8px;
+    transition: rotate var(--duration-medium) var(--ease-default);
+
+    & path {
+      stroke-width: 2.5;
+    }
+  }
+
+  .ui-tool-trigger[data-panel-open] .ui-tool-chevron {
+    rotate: 90deg;
+  }
+
+  .ui-tool-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    color: var(--color-text-action-primary);
 
     & svg {
       width: 12px;
@@ -63,45 +83,43 @@
     & .ui-spinner {
       width: 12px;
       height: 12px;
-      border-width: 1.5px;
     }
   }
 
   .ui-tool-title {
+    min-width: 0;
     overflow: hidden;
-    font-weight: var(--font-weight-normal);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-tool-description {
     flex-shrink: 0;
-    color: var(--color-text-disclaimer);
-    font-size: var(--font-label-small);
-    font-variant-numeric: tabular-nums;
-    line-height: var(--line-height-small);
+    color: var(--color-text-subdued);
+    font-weight: var(--font-weight-normal);
   }
 
-  .ui-tool-chevron {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-    color: var(--color-icon-subdued);
-    transition: transform var(--duration-medium) var(--ease-default);
+  .ui-tool[data-status="running"] .ui-tool-trigger {
+    font-size: var(--font-label-medium);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-medium);
+  }
 
-    [data-panel-open] > & {
-      transform: rotate(90deg);
-    }
+  .ui-tool[data-status="running"] .ui-tool-chevron {
+    display: none;
   }
 
   .ui-tool[data-status="running"] .ui-tool-title {
-    background: var(--gradient-assistant-shimmer) 0 0 / 200% auto;
+    background-image: var(--gradient-assistant-shimmer);
+    background-size: 200% auto;
     background-clip: text;
     color: transparent;
+    -webkit-text-fill-color: transparent;
     animation: stripe-tool-shimmer var(--duration-assistant-shimmer) linear infinite;
   }
 
-  .ui-tool[data-status="error"] :is(.ui-tool-title, .ui-tool-icon) {
+  .ui-tool[data-status="error"] .ui-tool-title,
+  .ui-tool[data-status="error"] .ui-tool-icon {
     color: var(--color-on-feedback-critical);
   }
 
@@ -111,16 +129,22 @@
     flex-direction: column;
     gap: 12px;
     height: var(--collapsible-panel-height);
-    padding: 8px 0 8px 20px;
+    padding: 12px 0 4px 16px;
     overflow: hidden;
     transition:
-      height var(--duration-long) var(--ease-default),
-      padding-block var(--duration-long) var(--ease-default);
+      height 200ms ease-in-out,
+      padding-block 200ms ease-in-out,
+      opacity 200ms ease-in-out;
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
       padding-block: 0;
+      opacity: 0;
+    }
+
+    &[hidden] {
+      display: none;
     }
   }
 
@@ -141,19 +165,21 @@
 
   .ui-tool-code {
     box-sizing: border-box;
-    max-height: 256px;
     margin: 0;
     padding: 8px 12px;
-    overflow: auto;
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-small);
-    background-color: var(--color-background-offset);
+    overflow-x: auto;
+    border: 1px solid var(--color-border-markdown);
+    background-color: var(--color-background-surface);
     color: var(--color-text);
-    font-family: var(--font-monospace);
+    font-family: var(--font-family-markdown-code);
     font-size: var(--font-code);
-    line-height: var(--line-height-code);
+    line-height: var(--line-height-medium);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  .ui-tool-section[data-error] .ui-tool-label {
+    color: var(--color-on-feedback-critical);
   }
 
   .ui-tool-section[data-error] .ui-tool-code {
@@ -163,15 +189,16 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-tool[data-status="running"] .ui-tool-title {
-      animation: none;
-      background: none;
-      color: var(--color-text-subdued);
+    .ui-tool-chevron,
+    .ui-tool-content {
+      transition: none;
     }
 
-    .ui-tool-content,
-    .ui-tool-chevron {
-      transition: none;
+    .ui-tool[data-status="running"] .ui-tool-title {
+      background-image: none;
+      color: var(--color-text-subdued);
+      -webkit-text-fill-color: currentColor;
+      animation: none;
     }
   }
 }

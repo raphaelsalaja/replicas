@@ -1,31 +1,32 @@
 @keyframes stripe-shimmer-sweep {
   from {
-    background-position: 200% center;
+    background-position: 200% 0;
   }
 
   to {
-    background-position: -200% center;
+    background-position: -200% 0;
   }
 }
 
 [data-style="stripe"] {
   .ui-shimmer {
     display: inline-block;
-    background: var(--gradient-assistant-shimmer) 0 0 / 200% auto;
+    background-image: var(--gradient-assistant-shimmer);
+    background-size: 200% auto;
     background-clip: text;
     color: transparent;
-    font-family: inherit;
     font-size: var(--font-label-medium);
-    font-weight: var(--font-weight-normal);
     line-height: var(--line-height-medium);
+    -webkit-text-fill-color: transparent;
     animation: stripe-shimmer-sweep var(--duration-assistant-shimmer) linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ui-shimmer {
-      animation: none;
-      background: none;
+      background-image: none;
       color: var(--color-text-subdued);
+      -webkit-text-fill-color: currentColor;
+      animation: none;
     }
   }
 }

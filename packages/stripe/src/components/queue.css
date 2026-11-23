@@ -1,13 +1,9 @@
 [data-style="stripe"] {
   .ui-queue {
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    gap: 16px;
     min-width: 0;
-    padding: 4px 0;
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-medium);
-    background-color: var(--card-bg);
     color: var(--color-text);
     font-family: inherit;
     font-size: var(--font-label-medium);
@@ -17,12 +13,6 @@
   .ui-queue-section {
     display: flex;
     flex-direction: column;
-
-    & + & {
-      margin-top: 4px;
-      padding-top: 4px;
-      border-top: 1px solid var(--color-border);
-    }
   }
 
   .ui-queue-section-trigger {
@@ -32,22 +22,23 @@
     gap: 8px;
     width: 100%;
     margin: 0;
-    padding: 8px 16px;
+    padding: 0;
     border: none;
-    background-color: transparent;
+    border-radius: var(--border-radius-xsmall);
+    background: none;
     color: var(--color-text-subdued);
     font: inherit;
     font-size: var(--font-label-small);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-small);
-    text-align: start;
+    text-align: left;
     user-select: none;
     cursor: pointer;
     outline: none;
     transition: color var(--duration-medium) var(--ease-default);
 
     &:focus-visible {
-      box-shadow: inset var(--shadow-focus);
+      box-shadow: var(--shadow-focus);
     }
 
     @media (hover: hover) {
@@ -58,23 +49,30 @@
   }
 
   .ui-queue-chevron {
-    width: 10px;
-    height: 10px;
     flex-shrink: 0;
-    color: inherit;
-    transition: transform var(--duration-medium) var(--ease-default);
+    width: 8px;
+    height: 8px;
+    transition: rotate var(--duration-medium) var(--ease-default);
 
-    [data-panel-open] > & {
-      transform: rotate(90deg);
+    & path {
+      stroke-width: 2.5;
     }
   }
 
+  .ui-queue-section-trigger[data-panel-open] .ui-queue-chevron {
+    rotate: 90deg;
+  }
+
   .ui-queue-section-label {
-    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-queue-section-count {
-    color: var(--color-text-disclaimer);
+    flex-shrink: 0;
+    color: var(--color-text-subdued);
     font-weight: var(--font-weight-normal);
     font-variant-numeric: tabular-nums;
   }
@@ -82,86 +80,77 @@
   .ui-queue-section-content {
     box-sizing: border-box;
     height: var(--collapsible-panel-height);
+    padding-top: 16px;
     overflow: hidden;
-    transition: height var(--duration-long) var(--ease-default);
+    transition:
+      height 200ms ease-in-out,
+      padding-top 200ms ease-in-out,
+      opacity 200ms ease-in-out;
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
+      padding-top: 0;
+      opacity: 0;
+    }
+
+    &[hidden] {
+      display: none;
     }
   }
 
   .ui-queue-list {
-    display: flex;
-    flex-direction: column;
     margin: 0;
-    padding: 0 0 4px;
-    list-style: none;
+    padding: 0 0 0 16px;
+    list-style: disc;
   }
 
   .ui-queue-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 6px 16px 6px 34px;
-    color: var(--color-text);
+    margin-bottom: 12px;
+    color: var(--color-text-markdown);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 
   .ui-queue-item-indicator {
-    --keyline: var(--color-border-form);
-
-    box-sizing: border-box;
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 14px;
-    height: 14px;
-    margin-top: 3px;
-    border-radius: var(--border-radius-xsmall);
-    background-color: var(--color-background-form);
-    box-shadow:
-      0 0 0 1px var(--keyline),
-      var(--shadow-small);
-    color: var(--color-background-surface);
+    display: inline;
+    margin-right: 0.25em;
 
     & svg {
-      width: 10px;
-      height: 10px;
-      opacity: 0;
+      display: none;
+    }
+
+    &::before {
+      content: "[ ]";
     }
   }
 
-  .ui-queue-item[data-done] {
-    color: var(--color-text-subdued);
-
-    .ui-queue-item-indicator {
-      --keyline: var(--color-border-form-accent);
-
-      background-color: var(--color-background-form-accent);
-
-      & svg {
-        opacity: 1;
-      }
-    }
+  .ui-queue-item[data-done] .ui-queue-item-indicator::before {
+    content: "[x]";
   }
 
   .ui-queue-item-body {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
+    display: inline;
+  }
+
+  .ui-queue-item[data-done] .ui-queue-item-label {
+    color: var(--color-text-subdued);
   }
 
   .ui-queue-item-description {
+    display: block;
+    margin-top: 2px;
     color: var(--color-text-subdued);
     font-size: var(--font-label-small);
     line-height: var(--line-height-small);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-queue-section-content,
-    .ui-queue-chevron {
+    .ui-queue-section-trigger,
+    .ui-queue-chevron,
+    .ui-queue-section-content {
       transition: none;
     }
   }

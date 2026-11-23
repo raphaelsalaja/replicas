@@ -3,7 +3,7 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--color-text-subdued);
+    color: var(--color-text);
     font-family: inherit;
     font-size: var(--font-label-medium);
     line-height: var(--line-height-medium);
@@ -11,19 +11,21 @@
 
   .ui-stack-trace-trigger {
     box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    align-self: flex-start;
     gap: 8px;
-    max-width: 100%;
+    width: 100%;
     margin: 0;
-    padding: 2px 0;
+    padding: 0;
     border: none;
     border-radius: var(--border-radius-xsmall);
-    background-color: transparent;
+    background: none;
     color: var(--color-on-feedback-critical);
     font: inherit;
-    text-align: start;
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-small);
+    text-align: left;
     user-select: none;
     cursor: pointer;
     outline: none;
@@ -52,49 +54,58 @@
   }
 
   .ui-stack-trace-title {
+    min-width: 0;
     overflow: hidden;
-    font-weight: var(--font-weight-semibold);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-stack-trace-chevron {
-    width: 12px;
-    height: 12px;
     flex-shrink: 0;
-    color: var(--color-icon-subdued);
-    transition: transform var(--duration-medium) var(--ease-default);
+    order: -1;
+    width: 8px;
+    height: 8px;
+    transition: rotate var(--duration-medium) var(--ease-default);
 
-    [data-panel-open] > & {
-      transform: rotate(90deg);
+    & path {
+      stroke-width: 2.5;
     }
+  }
+
+  .ui-stack-trace-trigger[data-panel-open] .ui-stack-trace-chevron {
+    rotate: 90deg;
   }
 
   .ui-stack-trace-content {
     box-sizing: border-box;
     height: var(--collapsible-panel-height);
-    padding: 8px 0 8px 20px;
+    padding: 16px 0 0;
     overflow: hidden;
     transition:
-      height var(--duration-long) var(--ease-default),
-      padding-block var(--duration-long) var(--ease-default);
+      height 200ms ease-in-out,
+      padding-top 200ms ease-in-out,
+      opacity 200ms ease-in-out;
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
+      padding-top: 0;
+      opacity: 0;
+    }
+
+    &[hidden] {
+      display: none;
     }
   }
 
   .ui-stack-trace-error {
     margin: 0;
-    padding: 8px 12px;
-    border: 1px solid var(--color-border);
+    padding: 0;
+    border: 1px solid var(--color-border-markdown);
     border-bottom: none;
-    border-radius: var(--border-radius-small) var(--border-radius-small) 0 0;
-    background-color: var(--color-background-offset);
+    background-color: var(--color-background-surface);
     color: var(--color-on-feedback-critical);
-    font-family: var(--font-monospace);
+    font-family: var(--font-family-markdown-code);
     font-size: var(--font-code);
     line-height: var(--line-height-code);
     overflow-wrap: anywhere;
@@ -106,12 +117,11 @@
 
   .ui-stack-trace-frames {
     margin: 0;
-    padding: 0 12px 8px;
-    border: 1px solid var(--color-border);
+    padding: 0 0 0 2ch;
+    border: 1px solid var(--color-border-markdown);
     border-top: none;
-    border-radius: 0 0 var(--border-radius-small) var(--border-radius-small);
-    background-color: var(--color-background-offset);
-    font-family: var(--font-monospace);
+    background-color: var(--color-background-surface);
+    font-family: var(--font-family-markdown-code);
     font-size: var(--font-code);
     line-height: var(--line-height-code);
     list-style: none;
@@ -125,22 +135,28 @@
   }
 
   .ui-stack-trace-frame[data-internal] {
-    color: var(--color-text-disclaimer);
+    color: var(--color-text-subdued);
   }
 
   .ui-stack-trace-at {
-    color: var(--color-text-disclaimer);
+    color: var(--color-text-subdued);
+  }
+
+  .ui-stack-trace-function {
+    font-weight: var(--font-weight-semibold);
   }
 
   .ui-stack-trace-location {
     color: var(--color-code-string);
   }
 
-  .ui-stack-trace-frame[data-internal] .ui-stack-trace-location {
+  .ui-stack-trace-frame[data-internal] :is(.ui-stack-trace-function, .ui-stack-trace-location) {
     color: inherit;
+    font-weight: inherit;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-stack-trace-trigger,
     .ui-stack-trace-content,
     .ui-stack-trace-chevron {
       transition: none;

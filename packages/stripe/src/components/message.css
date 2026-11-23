@@ -7,9 +7,11 @@
 
 [data-style="stripe"] {
   .ui-message {
+    position: relative;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 16px;
     min-width: 0;
     color: var(--color-text);
     font-family: inherit;
@@ -18,9 +20,22 @@
     line-height: var(--line-height-medium);
   }
 
+  .ui-message[data-from="assistant"] {
+    margin: 0 -8px;
+    padding: 8px 8px 12px;
+    border-radius: var(--border-radius-medium);
+    transition: background-color 200ms ease-in-out;
+
+    @media (hover: hover) {
+      &:has(.ui-message-actions):hover {
+        background-color: var(--color-background-offset);
+      }
+    }
+  }
+
   .ui-message[data-from="user"] {
     align-items: flex-end;
-    padding-left: 24px;
+    margin-left: 24px;
   }
 
   .ui-message-content {
@@ -32,25 +47,54 @@
 
     & > p {
       margin: 0;
+      line-height: 1.6;
+    }
+
+    & :is(ul, ol) {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    & li {
+      margin-bottom: 12px;
+      color: var(--color-text-markdown);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    & :is(strong, b) {
+      font-weight: var(--font-weight-medium);
     }
 
     & a {
       color: var(--color-text-action-secondary);
+      font-weight: var(--font-weight-medium);
       text-decoration: underline;
       text-decoration-thickness: 0.07em;
       text-underline-offset: 2px;
+    }
+
+    & :not(pre) > code {
+      font-family: var(--font-family-markdown-code);
+      font-size: var(--font-code);
     }
   }
 
   .ui-message[data-from="user"] .ui-message-content {
     gap: 8px;
     padding: 8px 12px;
-    border-radius: var(--border-radius-chat-bubble);
+    border-radius: var(--border-radius-chat-bubble) var(--border-radius-chat-bubble) var(--border-radius-xsmall);
     background-color: var(--color-background-chat-bubble);
     color: var(--color-text-chat-bubble);
     transform-origin: bottom right;
     animation: stripe-message-enter var(--duration-chat-bubble) ease-out;
-    transition: border-radius var(--duration-switch);
+    transition: border-radius var(--duration-chat-bubble);
+
+    & > p {
+      line-height: var(--line-height-medium);
+    }
 
     & a {
       color: inherit;
@@ -58,9 +102,34 @@
   }
 
   .ui-message-actions {
+    position: absolute;
+    right: 8px;
+    bottom: -14px;
+    z-index: 1;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 4px;
+    padding: 2px;
+    border-radius: var(--border-radius-rounded);
+    background-color: var(--color-background-surface);
+    box-shadow: var(--shadow-medium);
+    opacity: 0;
+    transition: opacity 200ms ease-in-out;
+  }
+
+  .ui-message:is(:hover, :focus-within) .ui-message-actions {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .ui-message-actions {
+      opacity: 1;
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-actions {
+    right: 0;
   }
 
   .ui-message-action {
@@ -68,23 +137,22 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     margin: 0;
-    padding: 0;
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-medium);
-    background-color: var(--color-background-surface);
-    color: var(--color-icon-subdued);
+    padding: 0 4px;
+    border: none;
+    border-radius: var(--border-radius-rounded);
+    background-color: transparent;
+    color: var(--color-icon);
     cursor: pointer;
     outline: none;
     transition:
       background-color var(--duration-medium) var(--ease-default),
-      border-color var(--duration-medium) var(--ease-default),
-      box-shadow var(--duration-medium) var(--ease-default),
       color var(--duration-medium) var(--ease-default);
 
     & svg {
+      flex-shrink: 0;
       width: 12px;
       height: 12px;
     }
@@ -94,17 +162,14 @@
     }
 
     @media (hover: hover) {
-      &:hover:not([data-pressed], [data-disabled]) {
-        border-color: var(--color-border-action-secondary-hovered);
-        box-shadow: var(--shadow-feedback-hover);
-        color: var(--color-text-action-primary);
+      &:hover:not([data-disabled]) {
+        background-color: var(--color-background-offset);
+        color: var(--color-text);
       }
     }
 
     &[data-pressed] {
-      border-color: var(--color-background-form-accent);
-      background-color: var(--color-background-form-accent);
-      color: var(--color-text-on-action-primary);
+      color: var(--color-background-form-accent);
     }
 
     &[data-disabled] {
@@ -116,6 +181,11 @@
   @media (prefers-reduced-motion: reduce) {
     .ui-message[data-from="user"] .ui-message-content {
       animation: none;
+    }
+
+    .ui-message[data-from="assistant"],
+    .ui-message-actions {
+      transition: none;
     }
   }
 }

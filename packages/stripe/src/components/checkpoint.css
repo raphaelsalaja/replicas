@@ -61,4 +61,10 @@
       }
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkpoint-trigger {
+      transition: none;
+    }
+  }
 }

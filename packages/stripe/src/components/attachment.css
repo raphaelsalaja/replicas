@@ -3,80 +3,90 @@
     position: relative;
     box-sizing: border-box;
     display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 240px;
-    min-height: 32px;
-    padding: 4px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-small);
-    background-color: var(--color-background-surface);
-    color: var(--color-text);
-    font-family: inherit;
-    font-size: var(--font-label-small);
-    line-height: var(--line-height-small);
-  }
-
-  .ui-attachment-preview {
-    box-sizing: border-box;
-    display: flex;
+    flex-direction: column;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 22px;
-    height: 22px;
-    overflow: hidden;
-    border-radius: var(--border-radius-xsmall);
-    background-color: var(--color-background-offset);
+    gap: 4px;
+    width: 64px;
+    height: 64px;
+    padding: 6px 4px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-small);
+    background-color: var(--color-background-surface);
+    color: var(--color-icon);
+    font-family: inherit;
+    font-size: var(--font-label-small);
+    line-height: var(--line-height-small);
+    vertical-align: middle;
+  }
+
+  .ui-attachment-preview {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
     color: var(--color-icon);
 
     & svg {
-      width: 12px;
-      height: 12px;
+      width: 16px;
+      height: 16px;
     }
 
     & img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
   }
 
-  .ui-attachment:has(.ui-attachment-info) .ui-attachment-preview {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--border-radius-xsmall);
+  .ui-attachment-extension {
+    color: var(--color-text-subdued);
+    font-size: 9px;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.02em;
+    line-height: 12px;
+  }
 
-    & svg {
-      width: 16px;
-      height: 16px;
-    }
+  .ui-attachment:has(.ui-attachment-name) .ui-attachment-extension {
+    display: none;
   }
 
   .ui-attachment-info {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    width: 100%;
     min-width: 0;
-    padding-right: 4px;
   }
 
   .ui-attachment-name {
-    min-width: 0;
+    max-width: 100%;
     overflow: hidden;
-    color: var(--color-text);
-    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-subdued);
+    font-size: 11px;
+    line-height: 14px;
+    text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-attachment-meta {
-    color: var(--color-text-subdued);
+    display: none;
   }
 
   .ui-attachment-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 1;
     box-sizing: border-box;
     display: inline-flex;
-    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: 18px;
@@ -87,13 +97,10 @@
     border-radius: var(--border-radius-rounded);
     background-color: var(--color-background-surface);
     box-shadow: var(--shadow-overlay);
-    color: var(--color-icon);
+    color: var(--color-icon-action-destructive);
     cursor: pointer;
     opacity: 0;
     outline: none;
-    transition:
-      opacity var(--duration-medium) var(--ease-default),
-      color var(--duration-medium) var(--ease-default);
 
     & svg {
       width: 12px;
@@ -102,12 +109,6 @@
 
     &:focus-visible {
       box-shadow: var(--shadow-focus);
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--color-on-feedback-critical);
-      }
     }
   }
 
@@ -118,6 +119,17 @@
   @media (hover: none) {
     .ui-attachment-remove {
       opacity: 1;
+    }
+  }
+
+  .ui-attachment[data-type="image"] {
+    padding: 0;
+
+    & .ui-attachment-preview {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 5px;
     }
   }
 }

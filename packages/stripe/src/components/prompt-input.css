@@ -2,13 +2,13 @@
   .ui-prompt-input {
     --composer-ring: var(--color-border);
 
+    position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 4px;
     min-width: 0;
     margin: 0;
-    padding: 8px 8px 8px 16px;
+    padding: 0;
     border: none;
     border-radius: var(--border-radius-large);
     background-color: var(--color-background-form);
@@ -32,56 +32,62 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    padding-top: 4px;
+    padding: 8px 16px 0;
   }
 
   .ui-prompt-input-textarea {
     box-sizing: border-box;
     display: block;
     width: 100%;
-    min-height: 40px;
-    max-height: 200px;
+    min-height: 52px;
+    max-height: 240px;
     margin: 0;
-    padding: 0;
+    padding: 8px 16px 0;
     border: none;
     background-color: transparent;
-    color: inherit;
+    color: var(--color-text);
     font: inherit;
     font-size: var(--font-label-medium);
     font-weight: var(--font-weight-normal);
     line-height: var(--line-height-large);
+    caret-color: var(--color-text);
     field-sizing: content;
     resize: none;
     outline: none;
 
     &::placeholder {
       color: var(--color-text-form-placeholder);
+      opacity: 1;
     }
   }
 
   .ui-prompt-input-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 8px;
+    min-height: 28px;
+    padding: 0 8px 8px 12px;
   }
 
   .ui-prompt-input-tools {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-width: 0;
-    margin-left: -8px;
+    display: contents;
+  }
+
+  .ui-prompt-input-tools > .ui-model-selector-trigger {
+    order: -1;
+    margin-right: auto;
   }
 
   .ui-prompt-input-button {
     box-sizing: border-box;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 4px;
-    height: 28px;
+    height: 24px;
     margin: 0;
-    padding: 0 8px;
+    padding: 0 6px;
     border: none;
     border-radius: var(--border-radius-small);
     background-color: transparent;
@@ -92,9 +98,7 @@
     line-height: var(--line-height-small);
     cursor: pointer;
     outline: none;
-    transition:
-      background-color var(--duration-medium) var(--ease-default),
-      color var(--duration-medium) var(--ease-default);
+    transition: color var(--duration-medium) var(--ease-default);
 
     & svg {
       width: 16px;
@@ -107,7 +111,6 @@
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--color-background-offset);
         color: var(--color-text);
       }
     }
@@ -120,14 +123,13 @@
 
   .ui-prompt-input-button[data-icon-only] {
     justify-content: center;
-    width: 28px;
+    width: 24px;
     padding: 0;
     border-radius: var(--border-radius-rounded);
     color: var(--color-icon-composer);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: transparent;
         color: var(--color-icon);
       }
     }
@@ -154,9 +156,9 @@
       box-shadow var(--duration-medium) var(--ease-default);
 
     & svg {
+      flex-shrink: 0;
       width: 12px;
       height: 12px;
-      flex-shrink: 0;
     }
 
     &:focus-visible {
@@ -177,7 +179,12 @@
   }
 
   .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) {
-    background-color: var(--color-background-action-primary);
+    background-color: var(--color-background-send);
+    color: var(--color-text-on-action-primary);
+  }
+
+  .ui-prompt-input-submit[data-status="error"] {
+    background-color: var(--color-background-action-destructive);
     color: var(--color-text-on-action-primary);
   }
 }

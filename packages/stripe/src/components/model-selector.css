@@ -4,11 +4,11 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    height: 28px;
+    height: 24px;
     margin: 0;
     padding: 0 8px;
     border: none;
-    border-radius: var(--border-radius-small);
+    border-radius: var(--border-radius-rounded);
     background-color: transparent;
     color: var(--color-text-subdued);
     font-family: inherit;
@@ -179,5 +179,20 @@
     height: 1px;
     margin: 4px 0;
     background-color: var(--color-border);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-model-selector-trigger {
+      transition: none;
+    }
+
+    .ui-model-selector-popup {
+      transition: opacity var(--duration-medium) var(--ease-default);
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+      }
+    }
   }
 }

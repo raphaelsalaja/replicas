@@ -5,6 +5,7 @@
     flex-direction: column;
     min-width: 0;
     min-height: 0;
+    background-color: var(--color-background-surface);
     color: var(--color-text);
     font-family: inherit;
     font-size: var(--font-label-medium);
@@ -17,6 +18,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+    scrollbar-color: var(--color-neutral-200) transparent;
     outline: none;
   }
 
@@ -29,7 +31,7 @@
 
   .ui-chat-scroll-button {
     position: absolute;
-    bottom: 16px;
+    bottom: 12px;
     left: 50%;
     box-sizing: border-box;
     display: inline-flex;
@@ -73,24 +75,24 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    gap: 4px;
+    gap: 16px;
     padding: 32px 16px;
-    text-align: center;
+    text-align: left;
   }
 
   .ui-chat-empty-title {
     margin: 0;
     color: var(--color-text);
-    font-size: var(--font-label-large);
+    font-size: var(--font-label-medium);
     font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-large);
+    line-height: var(--line-height-medium);
   }
 
   .ui-chat-empty-description {
-    margin: 0;
-    color: var(--color-text-subdued);
+    margin: -12px 0 0;
+    color: var(--color-text);
     font-size: var(--font-label-medium);
     line-height: var(--line-height-medium);
   }
