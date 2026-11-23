@@ -18,7 +18,7 @@ base64 < .match/fidelity/auth/linear.json | gh secret set STORAGE_STATE_LINEAR
 `FIDELITY_ENV` holds the variables the target URLs read, such as `LINEAR_WORKSPACE` and `LINEAR_ISSUE`, one `NAME=value` per line for every style:
 
 ```sh
-printf 'LINEAR_WORKSPACE=epoch-engineering\nLINEAR_ISSUE=PGD-30\n' | gh secret set FIDELITY_ENV
+printf 'LINEAR_WORKSPACE=acme\nLINEAR_ISSUE=ENG-1\n' | gh secret set FIDELITY_ENV
 ```
 
 Sessions expire. When a capture run reports the login page instead of the app, run the two commands again.
