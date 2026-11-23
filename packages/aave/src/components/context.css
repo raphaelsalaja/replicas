@@ -13,7 +13,7 @@
     color: var(--fg-1);
     font-family: var(--font-regular);
     font-size: 14px;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 14px;
     -webkit-font-smoothing: antialiased;
     cursor: pointer;
@@ -96,7 +96,7 @@
     justify-content: space-between;
     gap: 12px;
     padding: 10px 5px 10px 8px;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
   }
 
@@ -156,7 +156,7 @@
   .ui-context-row-value {
     margin: 0;
     color: var(--fg-1);
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     font-variant-numeric: tabular-nums;
   }
 
@@ -172,7 +172,7 @@
 
     & > :last-child:not(:first-child) {
       color: var(--fg-1);
-      font-weight: var(--wght-medium);
+      font-variation-settings: var(--wght-medium);
     }
   }
 

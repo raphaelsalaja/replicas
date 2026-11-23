@@ -44,6 +44,10 @@
     padding: 6px 8px 6px 14px;
   }
 
+  .ui-terminal-title {
+    display: none;
+  }
+
   .ui-terminal-command {
     flex: 1;
     min-width: 0;
@@ -89,6 +93,45 @@
     }
   }
 
+  .ui-terminal-copy {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--fg-3);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-button) ease-out,
+      color var(--duration-button) ease-out;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--selected);
+        color: var(--fg-1);
+      }
+    }
+
+    &[data-copied] {
+      color: var(--valid);
+    }
+  }
+
   .ui-terminal-output {
     margin: 0;
     max-height: 260px;
@@ -126,6 +169,10 @@
   @media (prefers-reduced-motion: reduce) {
     .ui-terminal[data-status="running"] .ui-terminal-output::after {
       animation: none;
+    }
+
+    .ui-terminal-copy {
+      transition: none;
     }
   }
 }

@@ -108,7 +108,7 @@
     height: 44px;
     padding: 0 14px 0 12px;
     color: var(--fg-1);
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
     text-decoration: none;
     transition: background-color var(--duration-quick) ease;
@@ -168,7 +168,7 @@
   .ui-sources-source-description {
     flex-shrink: 0;
     color: var(--fg-3);
-    font-weight: var(--wght-regular);
+    font-variation-settings: var(--wght-regular);
     white-space: nowrap;
   }
 

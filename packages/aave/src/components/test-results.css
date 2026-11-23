@@ -43,7 +43,7 @@
     align-items: center;
     gap: 8px;
     color: var(--fg-1);
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
     font-variant-numeric: tabular-nums;
 
@@ -123,7 +123,7 @@
     background: transparent;
     color: var(--fg-1);
     font: inherit;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
     text-align: start;
     cursor: pointer;
@@ -166,7 +166,7 @@
     flex-shrink: 0;
     color: var(--fg-3);
     font-size: 12px;
-    font-weight: var(--wght-regular);
+    font-variation-settings: var(--wght-regular);
     font-variant-numeric: tabular-nums;
   }
 

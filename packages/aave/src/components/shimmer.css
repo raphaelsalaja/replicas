@@ -14,7 +14,7 @@
     color: var(--fg-1);
     font-family: var(--font-regular);
     font-size: 14px;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
     -webkit-font-smoothing: antialiased;
     mask-image: var(--shimmer-mask);

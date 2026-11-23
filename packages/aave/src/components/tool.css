@@ -67,7 +67,7 @@
     background: transparent;
     color: var(--fg-1);
     font: inherit;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
     text-align: start;
     cursor: pointer;
@@ -134,7 +134,7 @@
     min-width: 0;
     overflow: hidden;
     color: var(--fg-3);
-    font-weight: var(--wght-regular);
+    font-variation-settings: var(--wght-regular);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -188,7 +188,7 @@
     margin: 0;
     color: var(--fg-3);
     font-size: 11px;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 11px;
     text-transform: uppercase;
   }

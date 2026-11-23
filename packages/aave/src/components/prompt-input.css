@@ -58,7 +58,7 @@
     color: var(--fg-1);
     font-family: inherit;
     font-size: 14px;
-    font-weight: var(--wght-regular);
+    font-variation-settings: var(--wght-regular);
     line-height: 20px;
     resize: none;
     field-sizing: content;
@@ -120,7 +120,7 @@
     color: var(--fg-1);
     font-family: inherit;
     font-size: 14px;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 14px;
     cursor: pointer;
     transition:

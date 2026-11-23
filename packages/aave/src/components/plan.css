@@ -37,7 +37,7 @@
     background: transparent;
     color: var(--fg-1);
     font: inherit;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
     text-align: start;
     cursor: pointer;
@@ -78,7 +78,7 @@
   .ui-plan-progress {
     flex-shrink: 0;
     color: var(--fg-3);
-    font-weight: var(--wght-regular);
+    font-variation-settings: var(--wght-regular);
     font-variant-numeric: tabular-nums;
   }
 
@@ -191,7 +191,7 @@
 
   .ui-plan-step[data-status="running"] {
     color: var(--fg-1);
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
 
     & .ui-plan-step-indicator {
       box-shadow: inset 0 0 0 1.5px var(--primary);

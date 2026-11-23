@@ -92,7 +92,7 @@
 
   .ui-attachment-name {
     overflow: hidden;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -100,7 +100,7 @@
   .ui-attachment-meta {
     flex-shrink: 0;
     color: var(--fg-3);
-    font-weight: var(--wght-regular);
+    font-variation-settings: var(--wght-regular);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }

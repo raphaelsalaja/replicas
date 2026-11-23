@@ -1,0 +1,130 @@
+[data-style="aave"] {
+  .ui-files-changed {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--card-radius);
+    background-color: var(--elevated-0);
+    box-shadow: var(--shadow-card);
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-files-changed-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 8px 8px 16px;
+    box-shadow: inset 0 -1px 0 var(--border-0);
+  }
+
+  .ui-files-changed-title {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-additions,
+  .ui-files-changed-deletions {
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-additions {
+    color: var(--valid);
+  }
+
+  .ui-files-changed-deletions {
+    color: var(--danger);
+  }
+
+  .ui-files-changed-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .ui-files-changed-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+  }
+
+  .ui-files-changed-file {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 16px;
+    transition: background-color var(--row-hover-duration) ease;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--table-item-hover-1);
+      }
+    }
+
+    &[data-change="deleted"] .ui-files-changed-name {
+      color: var(--fg-3);
+      text-decoration: line-through;
+      text-decoration-color: var(--fg-4);
+    }
+  }
+
+  .ui-files-changed-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--fg-4);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-files-changed-path {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-directory {
+    color: var(--fg-3);
+  }
+
+  .ui-files-changed-name {
+    color: var(--fg-1);
+  }
+
+  .ui-files-changed-stats {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-files-changed-file {
+      transition: none;
+    }
+  }
+}

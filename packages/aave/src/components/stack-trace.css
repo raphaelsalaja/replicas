@@ -33,7 +33,7 @@
     background: transparent;
     color: var(--danger-text);
     font: inherit;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
     text-align: start;
     cursor: pointer;

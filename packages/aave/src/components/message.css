@@ -31,7 +31,7 @@
     }
 
     & strong {
-      font-weight: var(--wght-medium);
+      font-variation-settings: var(--wght-medium);
     }
 
     & code {
@@ -110,6 +110,15 @@
     &[data-pressed] {
       color: var(--primary);
     }
+  }
+
+  .ui-message-timestamp {
+    margin-left: 6px;
+    color: var(--fg-4);
+    font-size: 12px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -29,7 +29,7 @@
     min-width: 0;
     overflow: hidden;
     color: var(--fg-1);
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -109,6 +109,25 @@
     &[data-line-numbers] code {
       counter-reset: aave-code-line;
     }
+  }
+
+  .ui-code-block-token {
+    &:is([data-token="keyword"], [data-token="function"], [data-token="type"]) {
+      color: var(--fg-1);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    &:is([data-token="string"], [data-token="number"]) {
+      color: var(--fg-2);
+    }
+
+    &[data-token="comment"] {
+      color: var(--fg-4);
+    }
+  }
+
+  .ui-code-block-content:has(.ui-code-block-token) {
+    color: var(--fg-3);
   }
 
   .ui-code-block-line {

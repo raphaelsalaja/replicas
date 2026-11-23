@@ -11,6 +11,7 @@
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
+    gap: 4px;
     height: 18px;
     padding: 0 6px;
     border-radius: 160px;
@@ -18,7 +19,7 @@
     color: var(--fg-2);
     font-family: var(--font-regular);
     font-size: 11px;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
     text-decoration: none;
     white-space: nowrap;
@@ -44,6 +45,22 @@
     &[data-popup-open] {
       background-color: var(--bg-6);
       color: var(--fg-1);
+    }
+  }
+
+  .ui-inline-citation-trigger:has(.ui-inline-citation-trigger-icon) {
+    padding-left: 4px;
+  }
+
+  .ui-inline-citation-trigger-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--fg-3);
+
+    & svg,
+    & img {
+      width: 12px;
+      height: 12px;
     }
   }
 
@@ -99,7 +116,7 @@
     gap: 6px;
     margin-bottom: 4px;
     font-size: 12px;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 16px;
     text-decoration: none;
 
@@ -161,7 +178,7 @@
   .ui-inline-citation-title {
     margin: 0;
     color: var(--fg-1);
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 18px;
   }
 

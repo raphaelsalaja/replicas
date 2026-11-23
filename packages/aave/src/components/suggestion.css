@@ -9,6 +9,7 @@
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     max-width: 100%;
     height: 36px;
     padding: 0 14px;
@@ -21,7 +22,7 @@
     color: var(--fg-1);
     font-family: var(--font-regular);
     font-size: 14px;
-    font-weight: var(--wght-medium);
+    font-variation-settings: var(--wght-medium);
     line-height: 14px;
     white-space: nowrap;
     -webkit-font-smoothing: antialiased;
@@ -51,6 +52,21 @@
     &:disabled {
       opacity: 0.3;
       pointer-events: none;
+    }
+
+    &:has(.ui-suggestion-icon) {
+      padding-left: 12px;
+    }
+  }
+
+  .ui-suggestion-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--fg-3);
+
+    & svg {
+      width: 16px;
+      height: 16px;
     }
   }
 
