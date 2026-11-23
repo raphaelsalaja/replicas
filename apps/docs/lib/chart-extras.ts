@@ -27,7 +27,7 @@ const chartParts = (type: string, extra: Part[] = []): Part[] => [
   },
   { name: "Legend", description: "A Recharts legend that renders a <ul> of series with their swatches.", props: [] },
   ...extra,
-  { name: "color", description: "Returns var(--color-<key>) for a series, to pass as a fill or stroke.", props: [{ name: "key", type: "string", description: "A key from the config." }] },
+  { name: "color", description: "Returns the colour variable for a series key, to pass as a fill or stroke.", props: [{ name: "key", type: "string", description: "A key from the config." }] },
 ];
 
 const gradient: Part = {

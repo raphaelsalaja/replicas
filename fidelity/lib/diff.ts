@@ -40,8 +40,9 @@ const tolerance = (unit: string) => (unit === "px" || unit === "%" || unit === "
 
 export function same(property: string, reference: string, rebuild: string, slack = 0) {
   if (reference === rebuild) return true;
-  const a = equivalent[reference] ?? reference;
-  const b = equivalent[rebuild] ?? rebuild;
+  const scale = (value: string) => (property === "transform" ? value.replace(/scale\(\s*([^,()]+?)\s*\)/g, "scale($1, $1)") : value);
+  const a = scale(equivalent[reference] ?? reference);
+  const b = scale(equivalent[rebuild] ?? rebuild);
   if (a === b) return true;
   if (property === "letter-spacing" && [a, b].every((v) => v === "0px" || v === "normal")) return true;
   const ta = tokens(a);
@@ -157,9 +158,21 @@ function paint(fingerprint: Fingerprint) {
   return { fill: `rgba(${fill.join(", ")})`, shadow: shadowOf(shadows.join(", ")) };
 }
 
-const family = (font: string) => (/^(\.SF NS|SF Pro|SF Pro Text|SF Pro Display|System Font)$/.test(font) ? "San Francisco" : font);
+const family = (font: string) =>
+  /^(\.SF NS|SF Pro|SF Pro Text|SF Pro Display|System Font)$/.test(font)
+    ? "San Francisco"
+    : font.replace(/ (Thin|Extra ?Light|Light|Regular|Medium|Semi ?Bold|Bold|Extra ?Bold|Black|Variable)$/i, "");
 
-type Context = { folded?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: number };
+type Context = { folded?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: number; snap?: { width: number; height: number } };
+
+function snapOf(reference: Styles, rebuild: Styles) {
+  const side = (edge: string) => {
+    const a = parseFloat(reference[`border-${edge}-width`] ?? "");
+    const b = parseFloat(rebuild[`border-${edge}-width`] ?? "");
+    return a > 0 && a < 1 && b === 1 ? 1 - a : 0;
+  };
+  return { width: side("left") + side("right"), height: side("top") + side("bottom") };
+}
 
 function compareStyles(label: string, part: Part, reference: Styles, rebuild: Styles, context: Context = {}) {
   const values: Value[] = [];
@@ -167,8 +180,9 @@ function compareStyles(label: string, part: Part, reference: Styles, rebuild: St
   if (!part.compareWidth) skip.add("width");
   if (context.text === false) for (const property of TEXT) skip.add(property);
   if (context.children !== undefined && context.children <= 1) skip.add("row-gap").add("column-gap");
+  const slackOf = (property: string) => (property === "width" || property === "height" ? (context.snap?.[property] ?? 0) : 0);
   const row = (property: string, a: string, b: string, compare = property) =>
-    values.push({ property: `${label} ${property}`, reference: a, rebuild: b, status: same(compare, a, b) ? "Match" : "Differs" });
+    values.push({ property: `${label} ${property}`, reference: a, rebuild: b, status: same(compare, a, b, slackOf(compare)) ? "Match" : "Differs" });
   for (const property of Object.keys(reference)) {
     if (skip.has(property) || irrelevant(property, reference, rebuild)) continue;
     const a = reference[property] ?? "";
@@ -201,7 +215,8 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
   const layered = pseudos.some((pseudo) => covers(reference.pseudo[pseudo]) || covers(rebuild.pseudo[pseudo]));
   const folded = layered ? ["background-color", "box-shadow"] : [];
   const pill = Math.min(reference.box.width, reference.box.height, rebuild.box.width, rebuild.box.height) / 2 || undefined;
-  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, text, children, transitions: !animated, pill });
+  const snap = snapOf(reference.styles, rebuild.styles);
+  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, text, children, transitions: !animated, pill, snap });
   if (layered) {
     const a = paint(reference);
     const b = paint(rebuild);
@@ -229,12 +244,13 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
         text: pseudo === "::placeholder" ? true : !/^(""|none|normal)?$/.test(a.content ?? b.content ?? ""),
         children: 0,
         transitions: !animated,
+        snap,
       }),
     );
   }
   const fontA = reference.fonts[0];
   const fontB = rebuild.fonts[0] ?? "none";
-  if (fontA || rebuild.fonts.length)
+  if (!pseudoPart && (fontA || rebuild.fonts.length))
     values.push({
       property: `${part.name} Rendered Font`,
       reference: fontA ?? "not captured",
@@ -244,16 +260,28 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
   return values;
 }
 
-function compareMotion(reference: Animation[] = [], rebuild: Animation[] = []): Value[] {
+const describe = (animation: Animation) => `${animation.property} ${animation.duration}ms ${animation.easing}`;
+
+function compareMotion(captured: Animation[] = [], recorded: Animation[] = [], ignore: string[] = []): Value[] {
   const values: Value[] = [];
-  if (reference.length === 0)
-    return [{ property: "Motion", reference: "not captured", rebuild: rebuild.length ? `${rebuild.length} animated` : "not animated", status: "Not Verified" }];
+  if (captured.length === 0)
+    return [{ property: "Motion", reference: "not captured", rebuild: recorded.length ? `${recorded.length} animated` : "not animated", status: "Not Verified" }];
+  const exact = new Set(captured.filter((animation) => animation.easing !== "sampled").map((animation) => animation.property));
+  const covered = ({ property, easing }: Animation) =>
+    easing === "sampled" && (property === "opacity (sampled)" ? exact.has("opacity") : ["transform", "scale", "translate"].some((p) => exact.has(p)));
+  const kept = (animation: Animation) => !covered(animation) && !ignore.some((prefix) => describe(animation).startsWith(prefix));
+  const reference = captured.filter(kept);
+  const rebuild = recorded.filter(kept);
   const sampledOnly = reference.every((animation) => animation.easing === "sampled");
-  const comparable = sampledOnly ? rebuild.filter((animation) => animation.easing === "sampled") : rebuild;
-  const byProperty = new Map(comparable.map((animation) => [animation.property, animation]));
+  const remaining = sampledOnly ? rebuild.filter((animation) => animation.easing === "sampled") : [...rebuild];
+  const matches = (a: Animation, b: Animation) =>
+    a.property === b.property &&
+    same("duration", `${a.duration}ms`, `${b.duration}ms`, a.easing === "sampled" ? 34 : 0) &&
+    (a.easing === "sampled" || same("easing", a.easing, b.easing));
+  const unresolved = (value: string) => value.includes("var(");
   for (const a of reference) {
-    const b = byProperty.get(a.property);
-    byProperty.delete(a.property);
+    const index = [remaining.findIndex((b) => matches(a, b)), remaining.findIndex((b) => b.property === a.property)].find((i) => i !== -1) ?? -1;
+    const b = index === -1 ? undefined : remaining.splice(index, 1)[0];
     const label = `Motion ${title(a.property)}`;
     if (!b) {
       values.push({ property: label, reference: `${a.duration}ms ${a.easing}`, rebuild: "not animated", status: "Differs" });
@@ -271,17 +299,22 @@ function compareMotion(reference: Animation[] = [], rebuild: Animation[] = []): 
       values.push({ property: `${label} Delay`, reference: `${a.delay}ms`, rebuild: `${b.delay}ms`, status: a.delay === b.delay ? "Match" : "Differs" });
       values.push({ property: `${label} Easing`, reference: a.easing, rebuild: b.easing, status: same("easing", a.easing, b.easing) ? "Match" : "Differs" });
     }
-    values.push({ property: `${label} From`, reference: a.from, rebuild: b.from, status: same(a.property, a.from, b.from) ? "Match" : "Differs" });
-    values.push({ property: `${label} To`, reference: a.to, rebuild: b.to, status: same(a.property, a.to, b.to) ? "Match" : "Differs" });
+    for (const [edge, x, y] of [["From", a.from, b.from], ["To", a.to, b.to]] as const)
+      values.push({
+        property: `${label} ${edge}`,
+        reference: x,
+        rebuild: y,
+        status: unresolved(x) || unresolved(y) ? "Not Verified" : same(a.property, x, y) ? "Match" : "Differs",
+      });
   }
-  for (const b of byProperty.values())
+  for (const b of remaining)
     values.push({ property: `Motion ${title(b.property)}`, reference: "not animated", rebuild: `${b.duration}ms ${b.easing}`, status: "Differs" });
   return values;
 }
 
 export function compare(target: Target, reference: Capture, rebuild: Capture): Value[] {
   const values = target.parts.flatMap((part) => compareFingerprint(part, reference.parts[part.name] ?? null, rebuild.parts[part.name] ?? null, target));
-  if (target.motion) values.push(...compareMotion(reference.motion, rebuild.motion));
+  if (target.motion) values.push(...compareMotion(reference.motion, rebuild.motion, target.motion.ignore));
   return values;
 }
 

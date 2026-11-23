@@ -325,7 +325,10 @@ export default {
       themes,
       reference: runtime,
       replica: { url: "/fixture/spinner" },
-      parts: [{ name: "Spinner", reference: "#spinner span.spinner", replica: ".ui-spinner", compareWidth: true }],
+      parts: [
+        { name: "Spinner", reference: "#spinner span.spinner", replica: ".ui-spinner", compareWidth: true },
+        { name: "Ring", reference: "#spinner span.spinner > svg", replica: ".ui-spinner::before" },
+      ],
     },
     {
       slug: "link",

@@ -107,7 +107,10 @@ export default {
       state: "rest",
       reference: { url: home, setup: settings },
       replica: { url: "/fixture/select" },
-      parts: [{ name: "Trigger", reference: language, replica: ".ui-select-trigger" }],
+      parts: [
+        { name: "Trigger", reference: language, replica: ".ui-select-trigger" },
+        { name: "Chevron", reference: `${language} svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
+      ],
     },
     {
       slug: "select",

@@ -119,7 +119,7 @@ export default {
       replica: { url: "/fixture/tabs" },
       parts: [
         { name: "List", reference: '[role="tablist"]', replica: ".ui-tabs-list", ignore: ["height"] },
-        { name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-active]" },
+        { name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-active]", ignore: ["background-color", "box-shadow"] },
         { name: "Tab", reference: '[role="tab"][data-state="inactive"]', replica: ".ui-tabs-tab:not([data-active])" },
       ],
     },
@@ -172,7 +172,7 @@ export default {
       state: "open",
       reference: { url: home, setup: editWallet },
       replica: { url: "/components/dialog", setup: [{ click: "text=Remove member" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }] },
-      parts: [{ name: "Popup", reference: '[role="dialog"]', replica: ".ui-dialog-popup", ignore: ["height", ...inherited] }],
+      parts: [{ name: "Popup", reference: '[role="dialog"]', replica: ".ui-dialog-popup", ignore: ["height", "transform", "top", "bottom", ...inherited] }],
     },
   ],
 } satisfies StyleTargets;

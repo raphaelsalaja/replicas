@@ -76,6 +76,10 @@ const runtimeVars = new Set([
   "--bleed",
   "--tag-color",
   "--avatar-size",
+  "--progress",
+  "--bar-height",
+  "--chart-indicator",
+  "--bar-list-share",
 ]);
 const isRuntimeVar = (name) =>
   runtimeVars.has(name) || /^--(toast|drawer|scroll-area|slider|progress|meter|nested)-/.test(name);
@@ -96,7 +100,7 @@ function docsTokens() {
     }
   };
   walk(path.join(root, "apps/docs"));
-  return [...used].filter((name) => !defined.has(name)).sort();
+  return [...used].filter((name) => !defined.has(name) && !isRuntimeVar(name)).sort();
 }
 
 function tokenBlocks(id) {

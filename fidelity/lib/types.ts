@@ -30,6 +30,7 @@ export type Motion = {
   part: string;
   reference: Step[];
   replica: Step[];
+  ignore?: string[];
 };
 
 export type Target = {
