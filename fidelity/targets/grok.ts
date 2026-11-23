@@ -28,6 +28,7 @@ export default {
   platform: "web",
   auth: true,
   login: "https://grok.com",
+  proprietaryFonts: ["X VF"],
   theme: { mode: "media" },
   targets: [
     {

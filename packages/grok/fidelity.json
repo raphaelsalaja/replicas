@@ -64,7 +64,7 @@
   "radio-group": { "source": "derived", "from": "Grok's model menu check and checklist box" },
   "reasoning": { "source": "partial", "from": "Grok's Thought for 26s disclosure, collapsed and expanded", "note": "The live shimmer is measured from the streaming reply. No fidelity reference has been saved yet." },
   "scroll-area": { "source": "derived", "from": "Grok's chat column and tertiary border colour" },
-  "select": { "source": "measured", "from": "Grok's settings language select", "note": "The chevron is a pseudo-element because the trigger markup has no icon slot, so it still differs." },
+  "select": { "source": "partial", "from": "Grok's settings language select", "note": "The chevron is a pseudo-element because the trigger markup has no icon slot, so it still differs." },
   "separator": { "source": "partial", "from": "Grok's Thought divider hairline" },
   "shimmer": { "source": "partial", "from": "Grok's streaming tool row", "note": "Mask gradient, 200% size and 1s linear sweep are measured. No fidelity reference has been saved yet." },
   "shipment": { "source": "measured", "from": "Grok's shipment card, light and dark", "note": "Merchant row, status, arrival, 10px track with green fill, start and current nodes and the 48px full-width track button are measured. Grok shows only the start and current nodes, so the other steps and the step labels are hidden. X-VF isn't shipped, so text renders heavier than Grok." },

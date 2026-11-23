@@ -27,7 +27,8 @@ for (const config of selected()) {
         await applyTheme(page, config, theme, "replica");
         const rebuild = await captureSide(page, config, target, theme, "replica", shot);
         const foreign = (value: Value) =>
-          process.platform !== "darwin" && (config.platform === "desktop" || /^(\.SF |SF |Menlo$)/.test(value.reference));
+          !!config.proprietaryFonts?.includes(value.reference) ||
+          (process.platform !== "darwin" && (config.platform === "desktop" || /^(\.SF |SF |Menlo$|Geeza Pro$)/.test(value.reference)));
         const values = compare(target, reference, rebuild).map((value) =>
           value.property.endsWith(" Rendered Font") && foreign(value) ? { ...value, status: "Not Verified" as const } : value,
         );
