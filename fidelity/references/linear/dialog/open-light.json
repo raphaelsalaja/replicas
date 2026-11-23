@@ -3,7 +3,7 @@
   "slug": "dialog",
   "state": "open",
   "theme": "light",
-  "source": "https://linear.app/epoch-engineering/my-issues/assigned",
+  "source": "https://linear.app/$LINEAR_WORKSPACE/my-issues/assigned",
   "capturedAt": "2026-11-22T01:55:00.000Z",
   "parts": {
     "Popup": {
