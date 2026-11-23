@@ -75,11 +75,60 @@
     color: var(--color-on-feedback-success);
   }
 
+  .ui-terminal-title {
+    flex-shrink: 0;
+    color: var(--color-text-subdued);
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-small);
+    white-space: nowrap;
+  }
+
   .ui-terminal-actions {
     display: flex;
     flex-shrink: 0;
     align-items: center;
     gap: 4px;
+  }
+
+  .ui-terminal-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--border-radius-small);
+    background-color: transparent;
+    color: var(--color-icon);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--duration-medium) var(--ease-default),
+      color var(--duration-medium) var(--ease-default);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-background-offset);
+        color: var(--color-text);
+      }
+    }
+
+    &[data-copied] {
+      color: var(--color-on-feedback-success);
+    }
   }
 
   .ui-terminal-output {
@@ -115,6 +164,10 @@
   @media (prefers-reduced-motion: reduce) {
     .ui-terminal[data-status="running"] .ui-terminal-output::after {
       animation: none;
+    }
+
+    .ui-terminal-copy {
+      transition: none;
     }
   }
 }

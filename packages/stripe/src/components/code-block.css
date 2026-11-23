@@ -113,24 +113,6 @@
     overflow-wrap: anywhere;
   }
 
-  .ui-code-block-content[data-line-numbers] code {
-    counter-reset: line;
-  }
-
-  .ui-code-block-line {
-    counter-increment: line;
-
-    &::before {
-      content: counter(line);
-      display: inline-block;
-      width: 3ch;
-      margin-right: 24px;
-      color: var(--color-text-subdued);
-      text-align: right;
-      user-select: none;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .ui-code-block-copy {
       transition: none;

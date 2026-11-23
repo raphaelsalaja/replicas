@@ -132,6 +132,11 @@
     right: 0;
   }
 
+  .ui-message-actions:has(> [aria-pressed]) > .ui-message-action:not([aria-pressed]),
+  .ui-message-timestamp {
+    display: none;
+  }
+
   .ui-message-action {
     box-sizing: border-box;
     display: inline-flex;

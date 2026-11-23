@@ -97,5 +97,9 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+
+    & > [data-variant="primary"] {
+      order: -1;
+    }
   }
 }

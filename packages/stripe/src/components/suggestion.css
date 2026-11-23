@@ -45,6 +45,10 @@
     }
   }
 
+  .ui-suggestion-icon {
+    display: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-suggestion {
       transition: none;
