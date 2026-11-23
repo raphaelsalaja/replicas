@@ -1,57 +1,59 @@
 [data-style="kumo"] {
   .ui-prompt-input {
-    --prompt-input-ring-width: 1px;
-    --prompt-input-ring: var(--color-kumo-line);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    min-width: 0;
+    align-items: stretch;
+    width: 100%;
     margin: 0;
-    padding: 8px;
-    border: 0;
-    border-radius: 8px;
-    background-color: var(--color-kumo-control);
-    box-shadow: 0 0 0 var(--prompt-input-ring-width) var(--prompt-input-ring);
+    border: 1px solid var(--color-kumo-line);
+    border-radius: var(--radius-composer);
+    background-color: var(--color-kumo-base);
+    box-shadow: var(--shadow-composer);
     color: var(--text-color-kumo-default);
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 21px;
+    letter-spacing: var(--letter-spacing);
+    transition: box-shadow var(--duration-popup) var(--ease-default);
 
     &:focus-within {
-      --prompt-input-ring-width: 1.5px;
-      --prompt-input-ring: color-mix(in oklab, var(--color-kumo-focus) 50%, transparent);
+      box-shadow: var(--shadow-composer-focus);
     }
   }
 
   .ui-prompt-input-attachments {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
+    padding: 16px 16px 0;
   }
 
   .ui-prompt-input-textarea {
     box-sizing: border-box;
     display: block;
     width: 100%;
-    min-height: 42px;
-    max-height: 200px;
+    min-height: 53px;
+    max-height: 240px;
     margin: 0;
-    padding: 0 4px;
-    border: none;
-    background-color: transparent;
-    color: inherit;
+    padding: 16px;
+    border: 0;
+    background: transparent;
+    color: var(--text-color-kumo-default);
     font: inherit;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.5;
     letter-spacing: inherit;
     field-sizing: content;
     resize: none;
     outline: none;
 
     &::placeholder {
-      color: var(--text-color-kumo-placeholder);
+      color: var(--text-color-kumo-subtle);
+      opacity: 0.7;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      color: var(--text-color-kumo-inactive);
     }
   }
 
@@ -60,106 +62,71 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    padding: 0 16px 16px;
   }
 
   .ui-prompt-input-tools {
     display: flex;
+    flex: 1;
     align-items: center;
     gap: 4px;
     min-width: 0;
+    margin-left: -6px;
+
+    &:empty {
+      margin: 0;
+    }
   }
 
   .ui-prompt-input-button {
     box-sizing: border-box;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: 4px;
-    height: 26px;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
     margin: 0;
-    padding: 0 8px;
-    border: none;
-    border-radius: 6px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
     background-color: transparent;
-    color: var(--text-color-kumo-default);
+    color: var(--text-color-kumo-subtle);
     font: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
-    line-height: 16px;
-    white-space: nowrap;
     cursor: pointer;
     outline: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-default),
+      color var(--duration-fast) var(--ease-default);
 
     & svg {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
 
-    &:not([data-icon-only]):has(> svg:first-child) {
-      padding-left: 6px;
-    }
-
-    &:focus-visible {
-      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    &[data-icon-only] {
+      width: 32px;
+      padding: 0;
     }
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
         background-color: var(--color-kumo-tint);
+        color: var(--text-color-kumo-default);
       }
     }
 
-    &[data-disabled] {
-      color: var(--text-color-kumo-subtle);
-      cursor: not-allowed;
-    }
-  }
-
-  .ui-prompt-input-button[data-icon-only] {
-    justify-content: center;
-    width: 26px;
-    padding: 0;
-  }
-
-  .ui-prompt-input-submit {
-    --prompt-submit: var(--color-kumo-brand);
-    --prompt-submit-bg: color-mix(in oklch, var(--prompt-submit), white 30%);
-    position: relative;
-    box-sizing: border-box;
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    margin: 0;
-    padding: 0;
-    border: none;
-    border-radius: 9999px;
-    background-color: var(--prompt-submit-bg);
-    background-image: linear-gradient(to bottom, color-mix(in oklch, var(--prompt-submit), white 15%), var(--prompt-submit));
-    box-shadow:
-      0 0 0 1px color-mix(in oklch, var(--prompt-submit), black 10%),
-      var(--shadow-xs),
-      inset 0 1px 0 0 var(--prompt-submit-bg);
-    color: #fff;
-    cursor: pointer;
-    outline: none;
-
-    & svg {
-      width: 14px;
-      height: 14px;
+    &[data-popup-open],
+    &[aria-pressed="true"] {
+      background-color: var(--color-kumo-tint);
+      color: var(--text-color-kumo-default);
     }
 
     &:focus-visible {
-      box-shadow:
-        0 0 0 2px var(--color-kumo-base),
-        0 0 0 4px var(--color-kumo-brand);
-    }
-
-    @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        background-image: linear-gradient(to bottom, var(--prompt-submit-bg), var(--prompt-submit));
-      }
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
     }
 
     &[data-disabled] {
@@ -168,22 +135,78 @@
     }
   }
 
-  .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) {
-    background-color: var(--color-kumo-contrast);
-    background-image: none;
-    box-shadow:
-      0 0 0 1px var(--color-kumo-contrast),
-      var(--shadow-xs);
-    color: var(--text-color-kumo-inverse);
+  .ui-prompt-input .ui-model-selector-trigger {
+    height: 32px;
+    padding: 0 8px 0 10px;
+    color: var(--text-color-kumo-subtle);
 
     @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        background-image: none;
+      &:hover {
+        color: var(--text-color-kumo-default);
       }
     }
   }
 
-  .ui-prompt-input-submit[data-status="error"] {
-    --prompt-submit: var(--color-kumo-danger);
+  .ui-prompt-input-submit {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--duration-fast) var(--ease-default);
+
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--color-kumo-tint);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow:
+        0 0 0 2px var(--color-kumo-brand),
+        var(--shadow-xs);
+    }
+
+    &[data-disabled] {
+      background-color: color-mix(in oklab, var(--color-kumo-base) 50%, transparent);
+      color: color-mix(in oklab, var(--text-color-kumo-default) 70%, transparent);
+      cursor: default;
+      opacity: 0.5;
+    }
+
+    &:is([data-status="streaming"], [data-status="submitted"]) svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &[data-status="error"] {
+      color: var(--text-color-kumo-danger);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-prompt-input,
+    .ui-prompt-input-button,
+    .ui-prompt-input-submit {
+      transition: none;
+    }
   }
 }

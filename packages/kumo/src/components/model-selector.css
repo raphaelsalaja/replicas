@@ -2,27 +2,25 @@
   .ui-model-selector-trigger {
     box-sizing: border-box;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 4px;
-    height: 26px;
+    height: 32px;
     margin: 0;
-    padding: 0 6px 0 8px;
-    border: none;
-    border-radius: 6px;
+    padding: 0 8px 0 10px;
+    border: 0;
+    border-radius: 8px;
     background-color: transparent;
     color: var(--text-color-kumo-default);
-    font-family: inherit;
-    font-size: 12px;
+    font-family: var(--font-regular);
+    font-size: 13px;
     font-weight: 500;
     line-height: 16px;
+    letter-spacing: var(--letter-spacing-chat);
     white-space: nowrap;
-    user-select: none;
     cursor: pointer;
     outline: none;
-
-    &:focus-visible {
-      box-shadow: 0 0 0 2px var(--color-kumo-brand);
-    }
+    transition: background-color var(--duration-fast) var(--ease-default);
 
     @media (hover: hover) {
       &:hover {
@@ -33,6 +31,15 @@
     &[data-popup-open] {
       background-color: var(--color-kumo-tint);
     }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
   }
 
   .ui-model-selector-chevron {
@@ -40,33 +47,40 @@
     height: 14px;
     flex-shrink: 0;
     color: var(--text-color-kumo-subtle);
+    transition: transform var(--duration-popup) var(--ease-default);
+
+    [data-popup-open] > & {
+      transform: rotate(180deg);
+    }
   }
 
   .ui-model-selector-positioner {
+    z-index: 50;
     outline: none;
   }
 
   .ui-model-selector-popup {
     box-sizing: border-box;
-    min-width: 240px;
-    max-height: var(--available-height);
-    padding: 6px;
+    min-width: max(var(--anchor-width), 224px);
+    max-width: var(--available-width);
+    max-height: min(var(--available-height), 24rem);
+    padding: 6px 0;
     overflow-y: auto;
     border-radius: 8px;
-    background-color: var(--color-kumo-control);
+    background-color: var(--color-kumo-base);
     box-shadow:
       0 0 0 1px var(--color-kumo-line),
       var(--shadow-lg);
     color: var(--text-color-kumo-default);
     font-family: var(--font-regular);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 21px;
     font-feature-settings: var(--font-features);
     letter-spacing: var(--letter-spacing);
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform-origin: var(--transform-origin);
-    transition-property: transform, scale, opacity;
+    transition-property: scale, opacity;
     transition-duration: var(--duration-popup);
     transition-timing-function: var(--ease-default);
 
@@ -81,8 +95,13 @@
     }
   }
 
+  .ui-model-selector-group {
+    display: flex;
+    flex-direction: column;
+  }
+
   .ui-model-selector-label {
-    padding: 6px 8px;
+    padding: 6px 14px 4px;
     color: var(--text-color-kumo-subtle);
     font-size: 12px;
     font-weight: 500;
@@ -94,28 +113,29 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 8px;
-    border-radius: 6px;
-    color: var(--text-color-kumo-default);
-    cursor: default;
+    margin: 0 6px;
+    padding: 6px 32px 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
     user-select: none;
     outline: none;
-
-    &:focus-visible {
-      box-shadow: 0 0 0 2px var(--color-kumo-brand);
-    }
 
     &[data-highlighted] {
       background-color: var(--color-kumo-tint);
     }
 
-    &[data-checked] .ui-model-selector-name {
-      font-weight: 500;
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
     }
 
     &[data-disabled] {
-      pointer-events: none;
-      opacity: 0.5;
+      cursor: not-allowed;
+      color: var(--text-color-kumo-subtle);
+      opacity: 0.6;
+
+      &[data-highlighted] {
+        background-color: transparent;
+      }
     }
   }
 
@@ -123,9 +143,10 @@
     display: flex;
     flex-shrink: 0;
     align-self: flex-start;
-    margin-top: 2.5px;
+    margin-top: 2px;
+    color: var(--text-color-kumo-subtle);
 
-    & :is(svg, img) {
+    & svg {
       width: 16px;
       height: 16px;
     }
@@ -139,7 +160,9 @@
   }
 
   .ui-model-selector-name {
-    font-weight: 400;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-model-selector-description {
@@ -152,20 +175,23 @@
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    padding: 2px 8px;
+    padding: 1px 7px;
+    border: 1px dashed var(--color-kumo-brand);
     border-radius: 9999px;
-    background-color: var(--color-kumo-info-tint);
-    color: var(--text-color-kumo-info);
+    color: var(--text-color-kumo-link);
     font-size: 12px;
     font-weight: 500;
     line-height: 16px;
-    white-space: nowrap;
   }
 
   .ui-model-selector-indicator {
+    position: absolute;
+    top: 50%;
+    right: 8px;
     display: flex;
-    flex-shrink: 0;
-    color: var(--text-color-kumo-default);
+    width: 16px;
+    height: 16px;
+    translate: 0 -50%;
 
     & svg {
       width: 16px;
@@ -175,11 +201,13 @@
 
   .ui-model-selector-separator {
     height: 1px;
-    margin: 4px -4px;
+    margin: 6px 0;
     background-color: var(--color-kumo-hairline);
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-model-selector-trigger,
+    .ui-model-selector-chevron,
     .ui-model-selector-popup {
       transition: none;
     }

@@ -1,13 +1,19 @@
 [data-style="kumo"] {
   .ui-file-tree {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 1px;
     min-width: 0;
+    padding: 6px;
+    border: 1px solid var(--color-kumo-line);
+    border-radius: var(--radius-chat-card);
+    background-color: var(--color-kumo-base);
     color: var(--text-color-kumo-default);
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: 13px;
-    line-height: calc(1 / 0.85);
+    line-height: 16px;
+    letter-spacing: var(--letter-spacing-chat);
   }
 
   .ui-file-tree-folder {
@@ -21,13 +27,12 @@
     align-items: center;
     gap: 8px;
     width: 100%;
-    min-height: 30px;
+    height: 30px;
     margin: 0;
     padding: 0 8px;
-    border: none;
-    border-radius: 8px;
-    background-color: transparent;
-    box-shadow: none;
+    border: 0;
+    border-radius: 6px;
+    background: none;
     color: var(--text-color-kumo-default);
     font: inherit;
     font-weight: 500;
@@ -35,35 +40,30 @@
     user-select: none;
     cursor: pointer;
     outline: none;
-
-    &:focus-visible {
-      box-shadow: inset 0 0 0 1px var(--color-kumo-line);
-    }
+    transition: background-color var(--duration-fast) var(--ease-default);
 
     @media (hover: hover) {
       &:hover {
         background-color: var(--color-kumo-tint);
       }
     }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+    }
   }
 
   .ui-file-tree-file {
     padding-left: 28px;
-    font-weight: 400;
-  }
-
-  .ui-file-tree-file[data-selected] {
-    background-color: var(--color-kumo-tint);
-    font-weight: 500;
   }
 
   .ui-file-tree-chevron {
     width: 12px;
     height: 12px;
     flex-shrink: 0;
+    color: var(--text-color-kumo-default);
     opacity: 0.4;
-    transform-origin: center;
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: transform var(--duration-popup) var(--ease-default);
 
     [data-panel-open] > & {
       transform: rotate(90deg);
@@ -82,11 +82,52 @@
   }
 
   .ui-file-tree-name {
-    flex: 1;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .ui-file-tree-children {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    height: var(--collapsible-panel-height);
+    margin-left: 14px;
+    padding-left: 6px;
+    overflow: hidden;
+    border-left: 1px solid var(--color-kumo-hairline);
+    transition:
+      height var(--duration-popup) var(--ease-out),
+      opacity var(--duration-popup) var(--ease-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      opacity: 0;
+    }
+
+    &[hidden]:not([hidden="until-found"]) {
+      display: none;
+    }
+
+    & .ui-file-tree-file {
+      padding-left: 24px;
+    }
+
+    & .ui-file-tree-folder-trigger {
+      padding-left: 4px;
+    }
+  }
+
+  .ui-file-tree-file[data-selected] {
+    background-color: var(--color-kumo-tint);
+    color: var(--text-color-kumo-strong);
+
+    .ui-file-tree-icon {
+      color: var(--text-color-kumo-strong);
+    }
   }
 
   .ui-file-tree-file[data-change="added"] .ui-file-tree-name {
@@ -102,13 +143,19 @@
     text-decoration: line-through;
   }
 
+  .ui-file-tree-file[data-change="renamed"] .ui-file-tree-name {
+    color: var(--text-color-kumo-info);
+  }
+
   .ui-file-tree-stats {
-    display: flex;
+    display: inline-flex;
     flex-shrink: 0;
     gap: 6px;
+    margin-left: auto;
     font-family: var(--font-monospace);
     font-size: 12px;
     font-weight: 400;
+    letter-spacing: normal;
     font-variant-numeric: tabular-nums;
   }
 
@@ -120,26 +167,8 @@
     color: var(--text-color-kumo-danger);
   }
 
-  .ui-file-tree-children {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    height: var(--collapsible-panel-height);
-    padding-left: 16px;
-    overflow: hidden;
-    transition:
-      height var(--duration-fast) var(--ease-out),
-      opacity var(--duration-fast) var(--ease-out);
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      height: 0;
-      opacity: 0;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    .ui-file-tree-row,
     .ui-file-tree-chevron,
     .ui-file-tree-children {
       transition: none;

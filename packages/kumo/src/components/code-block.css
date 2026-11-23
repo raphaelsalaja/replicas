@@ -1,5 +1,6 @@
 [data-style="kumo"] {
   .ui-code-block {
+    position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -9,8 +10,7 @@
     border-radius: 6px;
     background-color: var(--color-kumo-base);
     color: var(--text-color-kumo-default);
-    font-family: inherit;
-    font-size: 14px;
+    font-family: var(--font-regular);
   }
 
   .ui-code-block-header {
@@ -18,9 +18,8 @@
     align-items: center;
     gap: 8px;
     min-height: 40px;
-    padding: 0 7px 0 16px;
+    padding: 0 6px 0 16px;
     border-bottom: 1px solid var(--color-kumo-fill);
-    background-color: var(--color-kumo-elevated);
   }
 
   .ui-code-block-title {
@@ -28,8 +27,9 @@
     min-width: 0;
     overflow: hidden;
     color: var(--text-color-kumo-subtle);
-    font-size: 13px;
-    font-weight: 500;
+    font-family: var(--font-monospace);
+    font-size: 12px;
+    line-height: 16px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -44,85 +44,97 @@
   .ui-code-block-copy {
     box-sizing: border-box;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: 26px;
     height: 26px;
     margin: 0;
     padding: 0;
-    border: none;
+    border: 0;
     border-radius: 6px;
     background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
     color: var(--text-color-kumo-subtle);
     cursor: pointer;
     outline: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-default),
+      color var(--duration-fast) var(--ease-default);
 
     & svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    &:focus-visible {
-      box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+      width: 14px;
+      height: 14px;
     }
 
     @media (hover: hover) {
       &:hover {
         background-color: var(--color-kumo-tint);
+        color: var(--text-color-kumo-default);
       }
     }
 
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
     &[data-copied] {
-      color: var(--text-color-kumo-success);
+      color: var(--color-green-600);
     }
   }
 
   .ui-code-block-content {
     box-sizing: border-box;
-    max-height: 360px;
     margin: 0;
-    padding: 14px 16px;
-    overflow: auto;
+    padding: 16px;
+    overflow-x: auto;
     color: var(--text-color-kumo-default);
     font-family: var(--font-monospace);
     font-size: 13px;
     line-height: 1.625;
     tab-size: 2;
+    white-space: pre;
     outline: none;
+    counter-reset: kumo-code-line;
 
     &:focus-visible {
       box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
     }
 
+    &[data-wrap] {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
     & code {
       font: inherit;
     }
-  }
 
-  .ui-code-block-content[data-wrap] {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .ui-code-block-content[data-line-numbers] {
-    padding-left: 0;
-
-    & code {
-      counter-reset: line;
+    &[data-line-numbers] {
+      padding-left: 12px;
     }
   }
 
   .ui-code-block-line {
-    counter-increment: line;
+    counter-increment: kumo-code-line;
 
     &::before {
-      content: counter(line);
+      content: counter(kumo-code-line);
       display: inline-block;
-      width: 2.5em;
+      width: 2ch;
       margin-right: 16px;
-      color: var(--text-color-kumo-placeholder);
+      color: var(--text-color-kumo-default);
       text-align: right;
+      opacity: 0.4;
       user-select: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-code-block-copy {
+      transition: none;
     }
   }
 }

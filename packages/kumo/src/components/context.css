@@ -2,26 +2,27 @@
   .ui-context-trigger {
     box-sizing: border-box;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: 4px;
-    height: 26px;
+    gap: 6px;
+    height: 32px;
     margin: 0;
-    padding: 0 8px 0 6px;
-    border: none;
-    border-radius: 6px;
+    padding: 0 10px 0 8px;
+    border: 0;
+    border-radius: 8px;
     background-color: transparent;
     color: var(--text-color-kumo-subtle);
-    font-family: inherit;
-    font-size: 12px;
+    font-family: var(--font-regular);
+    font-size: 13px;
     font-weight: 500;
     line-height: 16px;
     font-variant-numeric: tabular-nums;
+    letter-spacing: var(--letter-spacing-chat);
     cursor: pointer;
     outline: none;
-
-    &:focus-visible {
-      box-shadow: 0 0 0 2px var(--color-kumo-brand);
-    }
+    transition:
+      background-color var(--duration-fast) var(--ease-default),
+      color var(--duration-fast) var(--ease-default);
 
     @media (hover: hover) {
       &:hover {
@@ -33,6 +34,10 @@
     &[data-popup-open] {
       background-color: var(--color-kumo-tint);
       color: var(--text-color-kumo-default);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
     }
   }
 
@@ -49,9 +54,11 @@
   .ui-context-ring-value {
     stroke: var(--color-kumo-brand);
     stroke-linecap: round;
+    transition: stroke-dasharray var(--duration-meter) var(--ease-out);
   }
 
   .ui-context-positioner {
+    z-index: 50;
     outline: none;
   }
 
@@ -59,8 +66,8 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    width: 280px;
+    gap: 10px;
+    width: 248px;
     max-width: var(--available-width);
     padding: 12px 16px;
     border-radius: 8px;
@@ -68,14 +75,14 @@
     box-shadow: var(--shadow-md);
     color: var(--text-color-kumo-default);
     font-family: var(--font-regular);
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 18px;
     font-feature-settings: var(--font-features);
-    letter-spacing: var(--letter-spacing);
+    letter-spacing: var(--letter-spacing-chat);
     -webkit-font-smoothing: antialiased;
     outline: 1px solid var(--color-kumo-line);
     transform-origin: var(--transform-origin);
-    transition-property: transform, scale, opacity;
+    transition-property: scale, opacity;
     transition-duration: var(--duration-popup);
     transition-timing-function: var(--ease-default);
 
@@ -98,22 +105,22 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
   }
 
   .ui-context-title {
     color: var(--text-color-kumo-default);
+    font-size: 14px;
     font-weight: 500;
   }
 
   .ui-context-value {
-    color: var(--text-color-kumo-default);
-    font-size: 13px;
-    font-weight: 500;
+    color: var(--text-color-kumo-subtle);
     font-variant-numeric: tabular-nums;
   }
 
   .ui-context-bar {
+    position: relative;
     height: 8px;
     overflow: hidden;
     border-radius: 9999px;
@@ -132,15 +139,14 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    margin: 0;
+    margin: 2px 0 0;
   }
 
   .ui-context-row {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    font-size: 13px;
-    line-height: 1.375;
+    gap: 12px;
   }
 
   .ui-context-row-label {
@@ -155,18 +161,20 @@
 
   .ui-context-footer {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    margin: 0 -16px -12px;
-    padding: 8px 16px;
+    gap: 12px;
+    margin: 2px -16px -12px;
+    padding: 10px 16px;
     border-top: 1px solid var(--color-kumo-hairline);
-    color: var(--text-color-kumo-subtle);
-    font-size: 12px;
-    line-height: 16px;
+    color: var(--text-color-kumo-default);
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-context-trigger,
+    .ui-context-ring-value,
     .ui-context-popup,
     .ui-context-bar-fill {
       transition: none;
