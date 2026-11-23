@@ -107,7 +107,7 @@ export default function PromptInputDemo() {
               </svg>
             </PromptInput.Button>
           </PromptInput.Actions>
-          <PromptInput.Submit empty={!text.trim()} disabled={!text.trim()} />
+          <PromptInput.Submit empty={!text.trim() && !files.length} disabled={!text.trim() && !files.length} />
         </PromptInput.Footer>
       </PromptInput.Root>
       {connect ? (
