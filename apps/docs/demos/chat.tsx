@@ -69,8 +69,14 @@ export default function ChatDemo() {
           onChange={(event) => setText(event.target.value)}
         />
         <PromptInput.Footer>
-          <PromptInput.Tools />
-          <PromptInput.Submit disabled={!text.trim()} />
+          <PromptInput.Tools>
+            <PromptInput.Button iconOnly aria-label="Add files">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden>
+                <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </PromptInput.Button>
+          </PromptInput.Tools>
+          <PromptInput.Submit empty={!text.trim()} disabled={!text.trim()} />
         </PromptInput.Footer>
       </PromptInput.Root>
     </div>
