@@ -1,3 +1,9 @@
+@keyframes aave-terminal-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
 [data-style="aave"] {
   .ui-terminal {
     --terminal-tone: var(--fg-3);
@@ -102,6 +108,24 @@
       box-shadow:
         inset 0 1px 0 var(--code-ring),
         inset 0 0 0 2px var(--focus-ring);
+    }
+  }
+
+  .ui-terminal[data-status="running"] .ui-terminal-output::after {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 14px;
+    margin-left: 2px;
+    vertical-align: -2px;
+    border-radius: 1px;
+    background-color: var(--fg-2);
+    animation: aave-terminal-cursor 1s steps(1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-terminal[data-status="running"] .ui-terminal-output::after {
+      animation: none;
     }
   }
 }
