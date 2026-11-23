@@ -38,6 +38,22 @@
     }
   }
 
+  .ui-model-selector-trigger-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--p-color-icon);
+
+    & :is(svg, img) {
+      width: var(--p-space-500);
+      height: var(--p-space-500);
+    }
+  }
+
+  .ui-model-selector-detail {
+    color: var(--p-color-text-secondary);
+    font-weight: var(--p-font-weight-regular);
+  }
+
   .ui-model-selector-chevron {
     flex-shrink: 0;
     width: var(--p-space-300);
