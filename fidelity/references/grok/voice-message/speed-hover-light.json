@@ -1,0 +1,34 @@
+{
+  "style": "grok",
+  "slug": "voice-message",
+  "theme": "light",
+  "source": "https://grok.com/",
+  "capturedAt": "2026-11-23T11:51:53.969Z",
+  "state": "speed-hover",
+  "force": [
+    "hover"
+  ],
+  "selector": "[aria-label='Playback speed 1x']",
+  "parts": {
+    "Hovered": {
+      "box": {
+        "width": 0,
+        "height": 0
+      },
+      "styles": {
+        "background-color": "rgba(5, 5, 5, 0.04)",
+        "color": "oklab(0.114918 0.00000522286 0.00000230223 / 0.6)",
+        "box-shadow": "none",
+        "opacity": "1",
+        "transform": "none",
+        "transition": "all 0s ease"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 0,
+        "text": false
+      },
+      "fonts": []
+    }
+  }
+}

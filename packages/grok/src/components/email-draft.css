@@ -1,0 +1,150 @@
+[data-style="grok"] {
+  .ui-email-draft {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--grok-card-radius);
+    background-color: var(--grok-bg-elevated);
+    box-shadow:
+      0 0 0 var(--grok-border-width-hairline) var(--grok-border-tertiary-translucent),
+      var(--grok-elevation-raised);
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-body);
+    letter-spacing: var(--grok-letter-spacing-body);
+  }
+
+  .ui-email-draft-header {
+    display: flex;
+    align-items: center;
+    gap: var(--grok-space-2);
+    padding: var(--grok-space-3-5) var(--grok-space-3-5) var(--grok-space-1) var(--grok-space-4);
+    font-size: var(--grok-font-size-chrome);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+  }
+
+  .ui-email-draft-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    & svg {
+      width: var(--grok-icon-size-xl);
+      height: var(--grok-icon-size-xl);
+    }
+  }
+
+  .ui-email-draft-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-email-draft-subject {
+    margin: 0;
+    padding: var(--grok-space-3-5) var(--grok-space-4) var(--grok-space-1);
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: var(--grok-line-height-title-small);
+  }
+
+  .ui-email-draft-fields {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0 var(--grok-space-4);
+  }
+
+  .ui-email-draft-field {
+    display: flex;
+    align-items: flex-start;
+    padding: var(--grok-space-3-5) 0;
+
+    & + & {
+      border-top: 1px solid var(--grok-border-tertiary-translucent);
+    }
+  }
+
+  .ui-email-draft-field-label {
+    flex-shrink: 0;
+    width: 64px;
+    margin-right: 20px;
+    padding-top: var(--grok-space-0-5);
+    color: var(--grok-text-tertiary);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+  }
+
+  .ui-email-draft-field-value {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--grok-space-1) var(--grok-space-1-5);
+    min-width: 0;
+    margin: 0;
+  }
+
+  .ui-email-draft-recipient {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--grok-space-1-5);
+    max-width: 100%;
+    height: var(--grok-control-height-sm);
+    padding: 0 var(--grok-space-2-5) 0 var(--grok-space-0-75);
+    border-radius: var(--grok-radius-full);
+    background-color: var(--grok-bg-tertiary);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+  }
+
+  .ui-email-draft-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--grok-radius-full);
+    background-color: var(--grok-card-avatar-bg);
+    color: var(--grok-card-avatar);
+    font-size: 10px;
+    font-weight: var(--grok-font-weight-semibold);
+    line-height: 10px;
+  }
+
+  .ui-email-draft-address {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-email-draft-body {
+    margin: 0 var(--grok-space-4);
+    padding: var(--grok-space-3-5) 0;
+    border-top: 1px solid var(--grok-border-tertiary-translucent);
+    white-space: pre-wrap;
+  }
+
+  .ui-email-draft-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--grok-space-1-5);
+    padding: var(--grok-space-2-5) var(--grok-space-4) var(--grok-space-4) var(--grok-space-1);
+
+    & .ui-button {
+      height: var(--grok-control-height-lg);
+      padding: 1px var(--grok-space-3);
+      border-radius: var(--grok-radius-full);
+    }
+  }
+}

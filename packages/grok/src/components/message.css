@@ -114,6 +114,16 @@
     }
   }
 
+  .ui-message-timestamp {
+    margin-left: var(--grok-space-1-5);
+    color: var(--grok-text-tertiary);
+    font-size: var(--grok-font-size-hint);
+    line-height: var(--grok-line-height-hint);
+    letter-spacing: var(--grok-letter-spacing-hint);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-message[data-from="user"] .ui-message-actions,
     .ui-message-action {

@@ -103,6 +103,42 @@
   --grok-elevation-outline-diffuse:
     0 0 0 1px lab(11.7509% 5.21329 17.5102 / 0.071), 0 12px 32px lab(18.5992% 14.5443 28.198 / 0.03);
 
+  --grok-card-bg: rgb(255 255 255);
+  --grok-card-ring: rgb(15 13 10 / 0.08);
+  --grok-card-shadow: 0 0 0 var(--grok-border-width-hairline) var(--grok-card-ring), 0 2px 8px rgb(0 0 0 / 0.04);
+  --grok-card-shadow-raised:
+    0 0 0 var(--grok-border-width-hairline) var(--grok-card-ring), 0 1px 4px rgb(0 0 0 / 0.07), 0 6px 12px rgb(0 0 0 / 0.035);
+  --grok-card-text: rgb(5 5 5);
+  --grok-card-text-muted: rgb(99 99 99);
+  --grok-card-text-hint: rgb(133 133 133);
+  --grok-card-text-dim: rgb(158 158 158);
+  --grok-card-divider: rgb(5 5 5 / 0.06);
+  --grok-card-chip: rgb(5 5 5 / 0.06);
+  --grok-card-chip-hover: rgb(5 5 5 / 0.06);
+  --grok-card-chip-border: rgb(5 5 5 / 0.08);
+  --grok-card-fill: rgb(5 5 5 / 0.04);
+  --grok-card-fill-hover: rgb(5 5 5 / 0.06);
+  --grok-card-soft: rgb(5 5 5 / 0.028);
+  --grok-card-soft-hover: rgb(5 5 5 / 0.04);
+  --grok-card-press: rgb(5 5 5 / 0.14);
+  --grok-card-tile: rgb(234 232 230);
+  --grok-card-node: rgb(249 248 247);
+  --grok-card-success: rgb(0 148 39);
+  --grok-card-warn: rgb(148 111 0);
+  --grok-card-strong: rgb(5 5 5);
+  --grok-card-strong-hover: rgb(41 41 41);
+  --grok-card-on-strong: rgb(252 252 252);
+  --grok-card-scrim: lab(0% 0 0 / 0.32);
+  --grok-card-avatar: oklab(0.6366 0.0546 0.1133);
+  --grok-card-avatar-bg: oklab(0.7703 0.076 0.1566 / 0.16);
+  --grok-card-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --grok-card-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --grok-card-ease-swap: cubic-bezier(0.4, 0, 0.2, 1);
+  --grok-card-radius: 24px;
+  --grok-card-radius-option: 16px;
+  --grok-font-weight-card-title: 550;
+  --grok-font-weight-card-label: 500;
+
   --grok-font-sans: "X-VF", system-ui, -apple-system, "Segoe UI", sans-serif;
   --grok-font-display: "X-VF Display", "X-VF", system-ui, -apple-system, "Segoe UI", sans-serif;
   --grok-font-mono: "X Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -367,6 +403,29 @@
   --grok-elevation-overlay: 0 4px 16px lab(0% 0 0 / 0.4), 0 1px 3px lab(0% 0 0 / 0.3);
   --grok-elevation-modal: 0 12px 40px lab(0% 0 0 / 0.55), 0 2px 8px lab(0% 0 0 / 0.35);
   --grok-elevation-outline-diffuse: 0 0 0 1px lab(100% 0 0 / 0.086), 0 12px 32px lab(0% 0 0 / 0.25);
+
+  --grok-card-bg: rgb(35 33 31);
+  --grok-card-ring: rgb(252 252 252 / 0.1);
+  --grok-card-text: rgb(252 252 252);
+  --grok-card-text-muted: rgb(158 158 158);
+  --grok-card-text-dim: rgb(99 99 99);
+  --grok-card-divider: rgb(252 252 252 / 0.06);
+  --grok-card-chip: rgb(252 252 252 / 0.04);
+  --grok-card-chip-hover: rgb(252 252 252 / 0.06);
+  --grok-card-chip-border: rgb(252 252 252 / 0.06);
+  --grok-card-fill: rgb(252 252 252 / 0.08);
+  --grok-card-fill-hover: rgb(252 252 252 / 0.1);
+  --grok-card-soft: rgb(252 252 252 / 0.056);
+  --grok-card-soft-hover: rgb(252 252 252 / 0.08);
+  --grok-card-press: rgb(252 252 252 / 0.14);
+  --grok-card-tile: rgb(32 31 29);
+  --grok-card-node: rgb(19 18 17);
+  --grok-card-success: rgb(140 227 143);
+  --grok-card-warn: rgb(253 215 63);
+  --grok-card-strong: rgb(252 252 252);
+  --grok-card-strong-hover: rgb(222 222 222);
+  --grok-card-on-strong: rgb(5 5 5);
+  --grok-card-avatar: oklab(0.8128 0.0548 0.1136);
 
   --accent-text: var(--grok-white);
 }

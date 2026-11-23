@@ -1,0 +1,103 @@
+[data-style="grok"] {
+  .ui-image-gallery {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--grok-space-1-5);
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .ui-image-gallery-item {
+    position: relative;
+    box-sizing: border-box;
+    display: block;
+    flex: 1 1 0;
+    min-width: 96px;
+    max-width: 144px;
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: var(--grok-radius-lg);
+    background-color: var(--grok-card-tile);
+    color: var(--grok-white);
+    font-family: var(--grok-font-sans);
+    cursor: pointer;
+    transition: filter 0.16s ease;
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        filter: brightness(0.94);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--grok-border-focus-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  .ui-image-gallery-source {
+    position: absolute;
+    bottom: var(--grok-space-2);
+    left: var(--grok-space-2);
+    max-width: calc(100% - var(--grok-space-4));
+    height: 22px;
+    padding: 0 var(--grok-space-2);
+    overflow: hidden;
+    border-radius: var(--grok-radius-full);
+    background-color: var(--grok-card-scrim);
+    font-size: var(--grok-font-size-hint);
+    font-weight: var(--grok-font-weight-card-title);
+    line-height: 22px;
+    letter-spacing: var(--grok-letter-spacing-hint);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .ui-image-gallery-item[data-more] .ui-image-gallery-source {
+    display: none;
+  }
+
+  .ui-image-gallery-more {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--grok-card-scrim);
+    font-size: var(--grok-font-size-title-small);
+    font-weight: var(--grok-font-weight-card-title);
+    line-height: var(--grok-line-height-title-small);
+  }
+
+  .ui-image-gallery-caption {
+    margin: var(--grok-space-2) 0 0;
+    color: var(--grok-card-text-hint);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-section-headline);
+    line-height: 18px;
+    letter-spacing: var(--grok-letter-spacing-body);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-image-gallery-item {
+      transition-duration: 0s;
+    }
+  }
+}

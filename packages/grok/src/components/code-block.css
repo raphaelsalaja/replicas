@@ -132,6 +132,28 @@
     padding-top: var(--grok-space-3);
   }
 
+  .ui-code-block-token {
+    &[data-token="keyword"] {
+      color: var(--grok-purple);
+    }
+
+    &[data-token="string"] {
+      color: var(--grok-green);
+    }
+
+    &[data-token="comment"] {
+      color: var(--grok-text-tertiary);
+    }
+
+    &[data-token="number"] {
+      color: var(--grok-magenta);
+    }
+
+    &:is([data-token="function"], [data-token="type"]) {
+      color: var(--grok-blue);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-code-block-copy {
       transition-duration: 0s;
