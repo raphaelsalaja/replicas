@@ -150,6 +150,26 @@
     }
   }
 
+  .ui-code-block-token[data-token="keyword"] {
+    color: var(--c-codKey);
+  }
+
+  .ui-code-block-token[data-token="string"] {
+    color: var(--c-codStr);
+  }
+
+  .ui-code-block-token[data-token="comment"] {
+    color: var(--c-codCom);
+  }
+
+  .ui-code-block-token[data-token="number"] {
+    color: var(--c-codNum);
+  }
+
+  .ui-code-block-token:is([data-token="function"], [data-token="type"]) {
+    color: var(--c-codFun);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-code-block-actions,
     .ui-code-block-copy {

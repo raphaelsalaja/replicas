@@ -5,6 +5,18 @@
   }
 }
 
+@keyframes notion-chat-typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
 [data-style="notion"] {
   .ui-chat {
     position: relative;
@@ -16,6 +28,80 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     line-height: 20px;
+  }
+
+  .ui-chat:has(.ui-chat-header, .ui-chat-footer) {
+    overflow: hidden;
+    border-radius: var(--radius-dialog);
+    background-color: var(--c-bacPri);
+    box-shadow: var(--c-shaOutLg);
+  }
+
+  .ui-chat-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 8px 12px;
+
+    & .ui-button {
+      width: 28px;
+      height: 28px;
+      color: var(--c-icoPri);
+
+      & svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .ui-chat-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0 6px;
+    overflow: hidden;
+    color: var(--c-texPri);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chat-footer {
+    flex-shrink: 0;
+    padding: 8px 16px 16px;
+  }
+
+  .ui-chat-disclaimer {
+    display: none;
+  }
+
+  .ui-chat-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+  }
+
+  .ui-chat-typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--c-texTer);
+    animation: notion-chat-typing var(--duration-shimmer-text) ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.16s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.32s;
+    }
   }
 
   .ui-chat-viewport {
@@ -100,8 +186,22 @@
     line-height: 20px;
   }
 
+  .ui-chat:has(.ui-chat-footer) .ui-chat-scroll-button {
+    position: relative;
+    bottom: auto;
+    z-index: 1;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin: -48px 0 16px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-chat-scroll-button {
+      animation: none;
+    }
+
+    .ui-chat-typing-dot {
+      opacity: 0.6;
       animation: none;
     }
   }

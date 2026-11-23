@@ -133,6 +133,7 @@
     min-width: 0;
 
     & .ui-context-trigger,
+    & .ui-model-selector-trigger-icon,
     & .ui-model-selector-detail,
     & > .ui-prompt-input-button {
       display: none;

@@ -39,6 +39,10 @@
     white-space: nowrap;
   }
 
+  .ui-terminal-title {
+    display: none;
+  }
+
   .ui-terminal-prompt {
     color: var(--c-texTer);
     user-select: none;
@@ -65,6 +69,65 @@
     flex-shrink: 0;
     align-items: center;
     gap: 4px;
+  }
+
+  .ui-terminal-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: var(--c-bacEle);
+    box-shadow: var(--c-shaOutMd);
+    color: var(--c-icoSec);
+    cursor: pointer;
+    outline: none;
+    opacity: 0;
+    transition:
+      opacity var(--duration-hover) var(--ease-hover),
+      background var(--duration-highlight) var(--ease-highlight);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      box-shadow:
+        var(--c-shaOutMd),
+        var(--c-focSha);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-image: linear-gradient(var(--ca-bacIntTra), var(--ca-bacIntTra));
+      }
+    }
+
+    &:active {
+      background-image: linear-gradient(var(--ca-bacIntPre), var(--ca-bacIntPre));
+    }
+
+    &[data-copied] {
+      color: var(--c-greTexAccPri);
+      opacity: 1;
+    }
+  }
+
+  .ui-terminal:is(:hover, :focus-within) .ui-terminal-copy {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .ui-terminal-copy {
+      opacity: 1;
+    }
   }
 
   .ui-terminal-output {
@@ -101,6 +164,10 @@
   @media (prefers-reduced-motion: reduce) {
     .ui-terminal[data-status="running"] .ui-terminal-output::after {
       animation: none;
+    }
+
+    .ui-terminal-copy {
+      transition: none;
     }
   }
 }

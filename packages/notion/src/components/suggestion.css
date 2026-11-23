@@ -36,6 +36,15 @@
       color: var(--c-icoPri);
     }
 
+    & .ui-suggestion-icon {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+    }
+
     &:focus-visible {
       box-shadow: var(--c-focSha);
     }

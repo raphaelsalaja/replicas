@@ -96,6 +96,27 @@
     opacity: 1;
   }
 
+  .ui-message-timestamp {
+    margin-inline-start: 6px;
+    color: var(--c-texTer);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity var(--duration-hover) ease;
+  }
+
+  .ui-message:is(:hover, :focus-within) .ui-message-timestamp {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .ui-message-timestamp {
+      opacity: 1;
+    }
+  }
+
   .ui-message-action {
     box-sizing: border-box;
     display: inline-flex;
@@ -145,6 +166,7 @@
   @media (prefers-reduced-motion: reduce) {
     .ui-message[data-from="user"] .ui-message-actions,
     .ui-message[data-from="user"] .ui-message-content,
+    .ui-message-timestamp,
     .ui-message-action {
       transition: none;
     }

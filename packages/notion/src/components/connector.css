@@ -1,0 +1,99 @@
+[data-style="notion"] {
+  .ui-connector-list {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-menu);
+    background-color: var(--c-bacEle);
+    box-shadow: var(--c-shaOutSm);
+    color: var(--c-texPri);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-connector {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 10px 12px;
+
+    & + & {
+      border-top: 1px solid var(--ca-borSecTra);
+    }
+  }
+
+  .ui-connector-icon {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-callout);
+    background-color: var(--ca-avaBac);
+    box-shadow: inset 0 0 0 1px var(--ca-borSecTra);
+    color: var(--c-texSec);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: 20px;
+
+    & :is(svg, img) {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .ui-connector-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-connector-title {
+    overflow: hidden;
+    color: var(--c-texPri);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-connector-description {
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-connector-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-rounded);
+      background-color: var(--c-greTexAccPri);
+    }
+  }
+
+  .ui-connector-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+  }
+}

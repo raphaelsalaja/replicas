@@ -106,6 +106,12 @@
   --c-scrBotSha: 0px 0px 0px 0.5px var(--c-borPri), 0px 1px 2px 0px #00000005, 0px 4px 16px -2px #0000001a;
   --c-comBarBac: #f9f8f7;
   --c-comBarSha: 0px 12px 32px 0px #00000008, 0px 0px 0px 1px #0000000d;
+  --c-codKey: #0077aa;
+  --c-codStr: #669900;
+  --c-codCom: #708090;
+  --c-codNum: #990055;
+  --c-codFun: #dd4a68;
+  --c-scrTex: #fff;
 
   --bg-primary: var(--c-bacPri);
   --bg-secondary: var(--c-bacSec);
@@ -355,4 +361,10 @@
   --c-scrBotSha: 0px 0px 0px 0.5px var(--c-borPri), 0px 1px 2px 0px #0000001f, 0px 4px 16px -2px #00000099;
   --c-comBarBac: #ffffff05;
   --c-comBarSha: none;
+  --c-codKey: #66a2cc;
+  --c-codStr: #bde052;
+  --c-codCom: #998066;
+  --c-codNum: #d1949e;
+  --c-codFun: #ecec93;
+  --c-scrTex: #fff;
 }

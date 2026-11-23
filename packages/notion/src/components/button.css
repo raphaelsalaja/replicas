@@ -90,7 +90,7 @@
     }
   }
 
-  .ui-button[data-variant="secondary"] {
+  .ui-button:is([data-variant="secondary"], [data-variant="default"]) {
     border: 1px solid var(--ca-borPriTra);
     transition: background var(--duration-highlight) var(--ease-highlight);
   }
