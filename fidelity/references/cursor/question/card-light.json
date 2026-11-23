@@ -1,0 +1,111 @@
+{
+  "style": "cursor",
+  "slug": "question",
+  "state": "card",
+  "theme": "light",
+  "source": "Cursor for Mac",
+  "capturedAt": "2026-11-22T23:28:45Z",
+  "method": "Measured by hand from card-light.png, a 2x screenshot of the questionnaire tray above the agent composer. Spacing and type cross-checked against the tray styles in the app bundle.",
+  "parts": {
+    "Root": {
+      "box": { "width": 764, "height": 272 },
+      "styles": {
+        "padding-left": "12px",
+        "padding-right": "12px",
+        "border-top-width": "1px",
+        "border-top-style": "solid",
+        "border-top-color": "rgba(28, 28, 28, 0.12)",
+        "border-top-left-radius": "12px",
+        "background-color": "rgb(255, 255, 255)"
+      }
+    },
+    "Label": {
+      "text": "Questions",
+      "styles": {
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgba(28, 28, 28, 0.74)"
+      }
+    },
+    "Title": {
+      "styles": {
+        "font-size": "15px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "color": "rgb(28, 28, 28)"
+      }
+    },
+    "Option": {
+      "box": { "height": 32 },
+      "styles": {
+        "padding-top": "6px",
+        "padding-right": "6px",
+        "padding-bottom": "6px",
+        "padding-left": "6px",
+        "column-gap": "8px",
+        "border-top-left-radius": "6px",
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgba(28, 28, 28, 0.74)"
+      },
+      "states": {
+        "highlighted": { "background-color": "rgba(28, 28, 28, 0.04)" }
+      }
+    },
+    "Options": {
+      "styles": { "row-gap": "2px" }
+    },
+    "Shortcut": {
+      "box": { "width": 20, "height": 20 },
+      "styles": {
+        "border-top-left-radius": "4px",
+        "background-color": "rgba(28, 28, 28, 0.08)",
+        "color": "rgba(28, 28, 28, 0.6)"
+      }
+    },
+    "Other": {
+      "styles": { "color": "rgba(28, 28, 28, 0.6)" }
+    },
+    "Step": {
+      "text": "1 of 2",
+      "styles": {
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgba(28, 28, 28, 0.6)"
+      },
+      "chevrons": {
+        "previous": "rgba(28, 28, 28, 0.36)",
+        "next": "rgba(28, 28, 28, 0.66)"
+      }
+    },
+    "Footer": {
+      "box": { "height": 48 },
+      "styles": {
+        "padding-top": "12px",
+        "padding-bottom": "12px",
+        "column-gap": "6px"
+      }
+    },
+    "Skip": {
+      "box": { "height": 24 },
+      "styles": {
+        "padding-left": "12px",
+        "padding-right": "12px",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "color": "rgba(28, 28, 28, 0.74)",
+        "font-size": "13px"
+      }
+    },
+    "Next": {
+      "box": { "width": 50.5, "height": 24 },
+      "styles": {
+        "padding-left": "12px",
+        "padding-right": "12px",
+        "border-top-left-radius": "9999px",
+        "background-color": "rgb(206, 135, 51)",
+        "color": "rgb(255, 255, 255)",
+        "font-size": "13px"
+      }
+    }
+  }
+}

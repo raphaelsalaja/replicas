@@ -119,6 +119,33 @@
     }
   }
 
+  .ui-code-block-token {
+    &[data-token="keyword"] {
+      color: var(--cursor-syntax-keyword);
+    }
+
+    &[data-token="string"] {
+      color: var(--cursor-syntax-string);
+    }
+
+    &[data-token="comment"] {
+      color: var(--cursor-syntax-comment);
+      font-style: italic;
+    }
+
+    &[data-token="number"] {
+      color: var(--cursor-syntax-number);
+    }
+
+    &[data-token="function"] {
+      color: var(--cursor-syntax-function);
+    }
+
+    &[data-token="type"] {
+      color: var(--cursor-syntax-type);
+    }
+  }
+
   .ui-code-block-line {
     counter-increment: cursor-code-line;
 

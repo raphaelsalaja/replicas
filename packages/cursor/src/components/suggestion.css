@@ -41,6 +41,10 @@
         border-color: var(--cursor-stroke-secondary);
         background-color: var(--cursor-bg-quaternary);
         color: var(--text-primary);
+
+        & svg {
+          color: var(--cursor-icon-secondary);
+        }
       }
     }
 
@@ -56,5 +60,11 @@
       color: var(--text-quaternary);
       cursor: not-allowed;
     }
+  }
+
+  .ui-suggestion-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-left: -2px;
   }
 }

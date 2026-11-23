@@ -11,6 +11,7 @@
   .ui-inline-citation-trigger {
     display: inline-flex;
     align-items: center;
+    gap: 3px;
     height: 18px;
     padding: 0 5px;
     border-radius: 4px;
@@ -42,6 +43,18 @@
 
     &:focus-visible {
       box-shadow: 0 0 0 1px var(--focus-ring);
+    }
+  }
+
+  .ui-inline-citation-trigger-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-left: -1px;
+    color: var(--cursor-icon-tertiary);
+
+    & :is(svg, img) {
+      width: 11px;
+      height: 11px;
     }
   }
 

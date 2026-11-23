@@ -1,0 +1,167 @@
+[data-style="cursor"] {
+  .ui-product-card-list {
+    display: grid;
+    grid-auto-columns: minmax(160px, 1fr);
+    grid-auto-flow: column;
+    gap: 8px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-family: var(--font-regular);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-product-card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--cursor-stroke-secondary);
+    border-radius: var(--radius-dialog);
+    background-color: var(--cursor-elevated);
+    color: var(--text-secondary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--cursor-line-height-base);
+    text-decoration: none;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transition: border-color var(--cursor-duration-fast) var(--ease);
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--cursor-stroke-primary);
+      }
+    }
+
+    &:focus-visible {
+      border-color: var(--focus-ring);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .ui-product-card-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-bottom: 1px solid var(--cursor-stroke-tertiary);
+    background-color: var(--cursor-bg-quaternary);
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-product-card-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    max-width: calc(100% - 12px);
+    box-sizing: border-box;
+    padding: 0 6px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    background-color: var(--cursor-bg-media);
+    color: var(--cursor-text-media);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .ui-product-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px 10px;
+  }
+
+  .ui-product-card-title {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--text-primary);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .ui-product-card-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    line-height: var(--cursor-line-height-sm);
+    font-variant-numeric: tabular-nums;
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      color: var(--cursor-icon-yellow);
+    }
+  }
+
+  .ui-product-card-rating-count {
+    color: var(--text-tertiary);
+  }
+
+  .ui-product-card-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-product-card-original-price {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--cursor-line-height-sm);
+  }
+
+  .ui-product-card-seller {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    margin-top: auto;
+    padding-top: 4px;
+    overflow: hidden;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: var(--cursor-line-height-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-product-card-seller-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: var(--cursor-bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.5rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+  }
+}

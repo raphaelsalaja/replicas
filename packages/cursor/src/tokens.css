@@ -109,6 +109,12 @@
   --cursor-on-question: oklch(1 0 0);
   --cursor-shimmer-base: color-mix(in srgb, var(--cursor-base) 60%, transparent);
   --cursor-shimmer-highlight: var(--cursor-base);
+  --cursor-syntax-keyword: #8e1921;
+  --cursor-syntax-string: #7547d0;
+  --cursor-syntax-comment: #1c1c1c99;
+  --cursor-syntax-number: #881551;
+  --cursor-syntax-function: #c14c00;
+  --cursor-syntax-type: #054991;
   --cursor-height-sm: 20px;
   --cursor-height-md: 24px;
   --cursor-height-lg: 28px;
@@ -298,6 +304,12 @@
   --cursor-on-question: oklch(0.209 0 0);
   --cursor-shimmer-base: color-mix(in srgb, var(--cursor-base) 60%, transparent);
   --cursor-shimmer-highlight: var(--cursor-base);
+  --cursor-syntax-keyword: #ff9690;
+  --cursor-syntax-string: #ad90ff;
+  --cursor-syntax-comment: #f5f5f599;
+  --cursor-syntax-number: #ffaccb;
+  --cursor-syntax-function: #ff8750;
+  --cursor-syntax-type: #accfff;
   --cursor-height-sm: 20px;
   --cursor-height-md: 24px;
   --cursor-height-lg: 28px;

@@ -1,0 +1,105 @@
+[data-style="cursor"] {
+  .ui-connector-list {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 4px 12px;
+    border: 1px solid var(--cursor-stroke-secondary);
+    border-radius: var(--radius-dialog);
+    background-color: var(--cursor-elevated);
+    font-family: var(--font-regular);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-connector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 48px;
+    color: var(--text-secondary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--cursor-line-height-base);
+  }
+
+  .ui-connector + .ui-connector {
+    border-top: 1px solid var(--cursor-stroke-tertiary);
+  }
+
+  .ui-connector-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--cursor-stroke-tertiary);
+    border-radius: 6px;
+    box-sizing: border-box;
+    background-color: var(--cursor-bg-quaternary);
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-connector-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-connector-title {
+    overflow: hidden;
+    color: var(--text-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-connector-description {
+    overflow: hidden;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: var(--cursor-line-height-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-connector-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ui-connector-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: var(--cursor-line-height-sm);
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--cursor-icon-green);
+    }
+  }
+
+  .ui-connector .ui-connector-actions .ui-button {
+    height: var(--cursor-height-md);
+    padding: 0 12px;
+    border-radius: var(--radius-rounded);
+    font-size: var(--font-size-small);
+    line-height: var(--cursor-line-height-base);
+  }
+}

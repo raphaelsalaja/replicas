@@ -103,4 +103,13 @@
       cursor: not-allowed;
     }
   }
+
+  .ui-message-timestamp {
+    margin-left: 4px;
+    color: var(--text-tertiary);
+    font-family: var(--font-regular);
+    font-size: var(--cursor-font-size-transcript);
+    line-height: var(--cursor-line-height-transcript);
+    white-space: nowrap;
+  }
 }
