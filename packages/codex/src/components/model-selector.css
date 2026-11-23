@@ -34,6 +34,26 @@
     }
   }
 
+  .ui-model-selector-trigger-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--text-primary);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-model-selector-detail {
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+  }
+
   .ui-model-selector-chevron {
     display: none;
   }

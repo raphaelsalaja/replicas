@@ -9,6 +9,7 @@
     height: 28px;
     margin: 0;
     padding: 0 7px;
+    flex-shrink: 0;
     border: 1px solid transparent;
     border-radius: var(--radius-rounded);
     background: none;
@@ -31,8 +32,8 @@
   }
 
   .ui-context-ring {
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
     flex-shrink: 0;
   }
 

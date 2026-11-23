@@ -85,6 +85,15 @@
     white-space: nowrap;
   }
 
+  .ui-terminal:is([data-status="done"], [data-status="success"]) .ui-terminal-status::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.25 4.75 8.5 9.5 3.5'/%3E%3C/svg%3E")
+      center / 12px 12px no-repeat;
+  }
+
   .ui-terminal[data-status="running"] .ui-terminal-status {
     background: var(--shimmer-base)
       linear-gradient(to right, transparent 0%, var(--shimmer-sweep) 40%, var(--shimmer-sweep) 60%, transparent 100%);

@@ -117,6 +117,8 @@
   --brand-soft-bg-hover: #e0f0ff;
   --link-text: #339cff;
   --link-text-hover: #0285ff;
+  --citation-text: #7849d1;
+  --citation-text-hover: #643cae;
 
   --chip-bg: rgb(255 255 255 / 0.96);
   --chip-bg-hover: rgb(13 13 13 / 0.06);
@@ -216,7 +218,7 @@
   --border-strong: rgb(13 13 13 / 0.118);
   --shimmer-base: rgb(26 28 31 / 0.385);
   --shimmer-sweep: rgb(255 255 255 / 0.75);
-  --message-user-bg: #e3f1ff;
+  --message-user-bg: #ede5fc;
   --menu-bg-translucent: rgb(255 255 255 / 0.9);
   --diff-added: #00a240;
   --diff-deleted: #ba2623;
@@ -227,6 +229,10 @@
   --ink-surface: #1a1c1f;
   --ink-text: #ffffff;
   --composer-bg: rgb(255 255 255 / 0.95);
+  --composer-tray-bg: #f6f6f6;
+  --composer-submit-bg: #8952ee;
+  --composer-submit-bg-hover: #7849d1;
+  --composer-submit-text: #ffffff;
   --attachment-remove-bg: #1a1c1f;
 
   --tooltip-bg: #0d0d0d;
@@ -437,6 +443,8 @@
   --brand-soft-bg-hover: #0e2a45;
   --link-text: #83c3ff;
   --link-text-hover: #cce6ff;
+  --citation-text: #a6cbed;
+  --citation-text-hover: #c0daf2;
 
   --chip-bg: rgb(255 255 255 / 0.032);
   --chip-bg-hover: rgb(255 255 255 / 0.078);
@@ -546,7 +554,11 @@
   --menu-item-highlight: rgb(255 255 255 / 0.08);
   --ink-surface: #2d2d2d;
   --ink-text: #ffffff;
-  --composer-bg: rgb(255 255 255 / 0.055);
+  --composer-bg: #2d2d2d;
+  --composer-tray-bg: #212121;
+  --composer-submit-bg: #fcfcfc;
+  --composer-submit-bg-hover: #ededed;
+  --composer-submit-text: #262626;
   --attachment-remove-bg: #1a1c1f;
 
   --tooltip-bg: #2d2d2d;

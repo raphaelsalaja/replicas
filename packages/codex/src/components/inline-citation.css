@@ -9,7 +9,7 @@
   }
 
   .ui-inline-citation-trigger {
-    color: var(--link-text);
+    color: var(--citation-text);
     font-weight: var(--font-weight-medium);
     text-decoration: none;
     white-space: nowrap;
@@ -18,7 +18,7 @@
 
     &:hover,
     &[data-popup-open] {
-      color: var(--link-text-hover);
+      color: var(--citation-text-hover);
     }
 
     &:focus-visible {
