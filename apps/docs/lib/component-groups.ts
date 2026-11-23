@@ -44,4 +44,22 @@ export const componentGroups = [
       "tool",
     ],
   },
+  {
+    title: "AI Cards",
+    slugs: [
+      "calendar-event",
+      "connector",
+      "email-draft",
+      "files-changed",
+      "flight",
+      "image-gallery",
+      "link-preview",
+      "place",
+      "product-card",
+      "question",
+      "stock",
+      "voice-message",
+      "weather",
+    ],
+  },
 ];

@@ -595,4 +595,408 @@ export const aiExtras: Record<string, Extra> = {
   </Tool.Content>
 </Tool.Root>`,
   ),
+  "calendar-event": {
+    title: "Calendar Event",
+    subtitle: "An event the agent found or drafted, with a date tile and a button to add it.",
+    anatomy: `<CalendarEvent.Root>
+  <CalendarEvent.Date month="Mar" day="14" />
+  <CalendarEvent.Content>
+    <CalendarEvent.Title />
+    <CalendarEvent.Time />
+    <CalendarEvent.Location />
+    <CalendarEvent.Attendees />
+  </CalendarEvent.Content>
+  <CalendarEvent.Actions />
+</CalendarEvent.Root>`,
+    parts: [
+      plain("Root", "<article>"),
+      {
+        name: "Date",
+        description: "Renders a <span> tile with the month, the day and an optional weekday.",
+        props: [
+          { name: "month", type: "ReactNode", description: "Short month name." },
+          { name: "day", type: "ReactNode", description: "Day of the month." },
+          { name: "weekday", type: "ReactNode", description: "Short weekday name." },
+          className,
+        ],
+      },
+      plain("Content", "<div>"),
+      plain("Title", "<p>"),
+      { name: "Time", description: "Renders a <span> with a clock icon.", props: [children, className] },
+      { name: "Location", description: "Renders a <span> with a pin icon.", props: [children, className] },
+      { name: "Attendees", description: "Renders a <span> with a people icon.", props: [children, className] },
+      plain("Actions", "<div>"),
+    ],
+  },
+  connector: {
+    title: "Connector",
+    subtitle: "An app or MCP server the agent can connect to, with its status.",
+    anatomy: `<Connector.List>
+  <Connector.Root connected>
+    <Connector.Icon />
+    <Connector.Content>
+      <Connector.Title />
+      <Connector.Description />
+    </Connector.Content>
+    <Connector.Actions>
+      <Connector.Status />
+    </Connector.Actions>
+  </Connector.Root>
+</Connector.List>`,
+    parts: [
+      plain("List", "<div>"),
+      { name: "Root", description: "Renders a <div> for one app.", props: [{ name: "connected", type: "boolean", default: "false", description: "Whether the app is connected. Exposed as data-connected." }, className], attributes: [{ name: "data-connected", type: "-", description: "Present while connected." }] },
+      plain("Icon", "<span>"),
+      plain("Content", "<span>"),
+      plain("Title", "<span>"),
+      plain("Description", "<span>"),
+      plain("Status", "<span>"),
+      plain("Actions", "<div>"),
+    ],
+  },
+  "email-draft": {
+    title: "Email Draft",
+    subtitle: "An email the agent wrote, with its recipients, waiting for the person to send it.",
+    anatomy: `<EmailDraft.Root>
+  <EmailDraft.Header>New email</EmailDraft.Header>
+  <EmailDraft.Subject />
+  <EmailDraft.Fields>
+    <EmailDraft.Field label="To">
+      <EmailDraft.Recipient />
+    </EmailDraft.Field>
+  </EmailDraft.Fields>
+  <EmailDraft.Body />
+  <EmailDraft.Actions />
+</EmailDraft.Root>`,
+    parts: [
+      plain("Root", "<article>"),
+      { name: "Header", description: "Renders a <div> with a mail icon and a label.", props: [{ name: "icon", type: "ReactNode", description: "Replaces the mail icon." }, children, className] },
+      plain("Subject", "<p>"),
+      plain("Fields", "<dl>"),
+      { name: "Field", description: "One labelled row, such as From or To.", props: [{ name: "label", type: "ReactNode", description: "The field name." }, children, className] },
+      { name: "Recipient", description: "Renders a <span> chip with an initial and an address.", props: [{ name: "initial", type: "ReactNode", description: "Avatar content. Defaults to the first letter of the address." }, children, className] },
+      plain("Body", "<div>"),
+      { name: "Actions", description: "Renders a <div> for buttons such as Discard and Send.", props: [className] },
+    ],
+  },
+  "files-changed": {
+    title: "Files Changed",
+    subtitle: "The files an agent edited, with line counts and buttons to review or undo.",
+    anatomy: `<FilesChanged.Root>
+  <FilesChanged.Header>
+    <FilesChanged.Title />
+    <FilesChanged.Additions />
+    <FilesChanged.Deletions />
+    <FilesChanged.Actions />
+  </FilesChanged.Header>
+  <FilesChanged.List>
+    <FilesChanged.File path="…" additions={12} deletions={3} />
+  </FilesChanged.List>
+</FilesChanged.Root>`,
+    parts: [
+      plain("Root", "<div>"),
+      plain("Header", "<div>"),
+      plain("Title", "<span>"),
+      { name: "Additions", description: "Renders a <span> with a + before the count.", props: [children, className] },
+      { name: "Deletions", description: "Renders a <span> with a − before the count.", props: [children, className] },
+      plain("Actions", "<div>"),
+      plain("List", "<ul>"),
+      {
+        name: "File",
+        description: "Renders an <li> with a file icon, the path with its directory muted, and line counts.",
+        props: [
+          { name: "path", type: "string", description: "Path of the file." },
+          { name: "change", type: "'added' | 'modified' | 'deleted' | 'renamed'", default: "'modified'", description: "What happened to the file. Exposed as data-change." },
+          { name: "additions", type: "number", description: "Lines added." },
+          { name: "deletions", type: "number", description: "Lines removed." },
+          { name: "icon", type: "ReactNode", description: "Replaces the file icon." },
+          className,
+        ],
+      },
+    ],
+  },
+  flight: {
+    title: "Flight",
+    subtitle: "A flight with its route, times, status and price.",
+    anatomy: `<Flight.Root status="on-time">
+  <Flight.Header>
+    <Flight.Airline />
+    <Flight.Number />
+    <Flight.Status />
+  </Flight.Header>
+  <Flight.Route>
+    <Flight.Endpoint time="08:15" code="SFO" />
+    <Flight.Path duration="5h 20m" />
+    <Flight.Endpoint time="16:35" code="JFK" />
+  </Flight.Route>
+  <Flight.Footer>
+    <Flight.Detail />
+    <Flight.Price />
+  </Flight.Footer>
+</Flight.Root>`,
+    parts: [
+      { name: "Root", description: "Renders an <article> element.", props: [{ name: "status", type: "'scheduled' | 'on-time' | 'delayed' | 'cancelled' | 'landed'", description: "Exposed as data-status." }, className] },
+      plain("Header", "<div>"),
+      plain("Airline", "<span>"),
+      plain("Number", "<span>"),
+      plain("Status", "<span>"),
+      plain("Route", "<div>"),
+      {
+        name: "Endpoint",
+        description: "Renders a <div> with the time, the airport code and the city.",
+        props: [
+          { name: "time", type: "ReactNode", description: "Departure or arrival time." },
+          { name: "code", type: "ReactNode", description: "Airport code." },
+          { name: "city", type: "ReactNode", description: "City name." },
+          className,
+        ],
+      },
+      { name: "Path", description: "Renders a <div> with the duration, a line with a plane, and the stops.", props: [{ name: "duration", type: "ReactNode", description: "Flight time." }, { name: "stops", type: "ReactNode", description: "Such as Nonstop or 1 stop." }, className] },
+      plain("Footer", "<div>"),
+      plain("Detail", "<span>"),
+      plain("Price", "<span>"),
+    ],
+  },
+  "image-gallery": {
+    title: "Image Gallery",
+    subtitle: "Images the agent found, in a grid, with a count of the rest.",
+    anatomy: `<ImageGallery.Root>
+  <ImageGallery.Item src="…" alt="…" source="unsplash.com" />
+  <ImageGallery.Item src="…" alt="…" more={8} />
+</ImageGallery.Root>
+<ImageGallery.Caption />`,
+    parts: [
+      plain("Root", "<div>"),
+      {
+        name: "Item",
+        description: "A Base UI button holding one image.",
+        props: [
+          { name: "src", type: "string", description: "Image address." },
+          { name: "alt", type: "string", description: "Alternative text." },
+          { name: "source", type: "ReactNode", description: "Where the image came from." },
+          { name: "more", type: "number", description: "How many images are hidden behind this one. Exposed as data-more." },
+          className,
+        ],
+      },
+      plain("Caption", "<p>"),
+    ],
+  },
+  "link-preview": {
+    title: "Link Preview",
+    subtitle: "A link unfurled into its cover image, site, title and description.",
+    anatomy: `<LinkPreview.Root href="…">
+  <LinkPreview.Media src="…" />
+  <LinkPreview.Content>
+    <LinkPreview.Site />
+    <LinkPreview.Title />
+    <LinkPreview.Description />
+  </LinkPreview.Content>
+</LinkPreview.Root>`,
+    parts: [
+      { name: "Root", description: "Renders an <a> that opens in a new tab.", props: [{ name: "href", type: "string", description: "The link." }, className] },
+      { name: "Media", description: "Renders a <span> with the cover image.", props: [{ name: "src", type: "string", description: "Cover image." }, { name: "alt", type: "string", default: "''", description: "Alternative text." }, className] },
+      plain("Content", "<span>"),
+      { name: "Site", description: "Renders a <span> with the favicon and the domain.", props: [{ name: "icon", type: "ReactNode", description: "Favicon." }, children, className] },
+      plain("Title", "<span>"),
+      plain("Description", "<span>"),
+    ],
+  },
+  place: {
+    title: "Place",
+    subtitle: "A place with a map, rating, hours and actions.",
+    anatomy: `<Place.Root>
+  <Place.Media src="…">
+    <Place.Pin />
+  </Place.Media>
+  <Place.Content>
+    <Place.Title />
+    <Place.Rating value={4.6} />
+    <Place.Meta />
+    <Place.Address />
+    <Place.Hours open />
+  </Place.Content>
+  <Place.Actions />
+</Place.Root>`,
+    parts: [
+      plain("Root", "<article>"),
+      { name: "Media", description: "Renders a <span> with the map image.", props: [{ name: "src", type: "string", description: "Map image." }, { name: "alt", type: "string", default: "''", description: "Alternative text." }, children, className] },
+      plain("Pin", "<span>"),
+      plain("Content", "<div>"),
+      plain("Title", "<span>"),
+      { name: "Rating", description: "Renders a <span> with the score, a star and the review count.", props: [{ name: "value", type: "number", description: "Score out of 5." }, { name: "count", type: "number", description: "Number of reviews." }, className] },
+      plain("Meta", "<span>"),
+      plain("Address", "<span>"),
+      { name: "Hours", description: "Renders a <span> with the opening status.", props: [{ name: "open", type: "boolean", default: "true", description: "Whether it's open now. Exposed as data-open." }, children, className] },
+      plain("Actions", "<div>"),
+    ],
+  },
+  "product-card": {
+    title: "Product Card",
+    subtitle: "Products the agent found, with image, rating, price and seller, in a row that scrolls.",
+    anatomy: `<ProductCard.List>
+  <ProductCard.Root href="…">
+    <ProductCard.Media src="…">
+      <ProductCard.Badge />
+    </ProductCard.Media>
+    <ProductCard.Body>
+      <ProductCard.Title />
+      <ProductCard.Rating value={4.6} count={128} />
+      <ProductCard.Price>
+        <ProductCard.OriginalPrice />
+      </ProductCard.Price>
+      <ProductCard.Seller />
+    </ProductCard.Body>
+  </ProductCard.Root>
+</ProductCard.List>`,
+    parts: [
+      { name: "List", description: "Renders a <div> that scrolls sideways when the cards don't fit.", props: [className] },
+      { name: "Root", description: "Renders an <a> for one product.", props: [{ name: "href", type: "string", description: "The product page." }, className] },
+      { name: "Media", description: "Renders a <span> with the product image.", props: [{ name: "src", type: "string", description: "Product image." }, { name: "alt", type: "string", default: "''", description: "Alternative text." }, children, className] },
+      plain("Badge", "<span>"),
+      plain("Body", "<span>"),
+      plain("Title", "<span>"),
+      { name: "Rating", description: "Renders a <span> with a star, the score and the review count.", props: [{ name: "value", type: "number", description: "Score out of 5." }, { name: "count", type: "number", description: "Number of reviews." }, className] },
+      plain("Price", "<span>"),
+      plain("OriginalPrice", "<s>"),
+      { name: "Seller", description: "Renders a <span> with the seller's icon and name.", props: [{ name: "icon", type: "ReactNode", description: "Seller logo." }, children, className] },
+    ],
+  },
+  question: {
+    title: "Question",
+    subtitle: "A question the agent asks before it goes on, with options and room for another answer.",
+    anatomy: `<Question.Root>
+  <Question.Header>
+    <Question.Title />
+    <Question.Step />
+  </Question.Header>
+  <Question.Description />
+  <Question.Options>
+    <Question.Option value="…" shortcut={1} />
+  </Question.Options>
+  <Question.Other />
+  <Question.Actions />
+</Question.Root>`,
+    parts: [
+      { name: "Root", description: "Renders a <div> with role group.", props: [className] },
+      plain("Header", "<div>"),
+      plain("Title", "<p>"),
+      { name: "Step", description: "Renders a <span> for the position, such as 1 of 2.", props: [className] },
+      plain("Description", "<p>"),
+      { name: "Options", description: "A Base UI radio group.", props: [{ name: "value", type: "string", description: "Selected option." }, { name: "onValueChange", type: "(value: string) => void", description: "Called with the new option." }, className] },
+      {
+        name: "Option",
+        description: "A label holding a Base UI radio, the option and its description.",
+        props: [
+          { name: "value", type: "string", description: "The option's value." },
+          description,
+          { name: "shortcut", type: "ReactNode", description: "A key that picks the option, shown as a key cap." },
+          children,
+          className,
+        ],
+        attributes: [{ name: "data-checked", type: "-", description: "Present on the radio while selected." }],
+      },
+      { name: "Other", description: "Renders a text <input> for an answer that isn't listed.", props: [className] },
+      plain("Actions", "<div>"),
+    ],
+  },
+  stock: {
+    title: "Stock",
+    subtitle: "A quote with its change, a chart, ranges and key figures.",
+    anatomy: `<Stock.Root direction="up">
+  <Stock.Header>
+    <Stock.Symbol />
+    <Stock.Name />
+  </Stock.Header>
+  <Stock.Quote>
+    <Stock.Price />
+    <Stock.Change />
+  </Stock.Quote>
+  <Stock.Chart points={[…]} />
+  <Stock.Ranges />
+  <Stock.Stats>
+    <Stock.Stat label="Open" value="…" />
+  </Stock.Stats>
+</Stock.Root>`,
+    parts: [
+      { name: "Root", description: "Renders a <div> element.", props: [{ name: "direction", type: "'up' | 'down' | 'flat'", default: "'up'", description: "Which way the price moved. Exposed as data-direction." }, className] },
+      plain("Header", "<div>"),
+      plain("Symbol", "<span>"),
+      plain("Name", "<span>"),
+      plain("Quote", "<div>"),
+      plain("Price", "<span>"),
+      plain("Change", "<span>"),
+      { name: "Chart", description: "Renders an <svg> with an area, a line and an optional baseline.", props: [{ name: "points", type: "number[]", description: "Prices, oldest first." }, { name: "baseline", type: "number", description: "A reference price, such as the previous close." }, className] },
+      { name: "Ranges", description: "Renders a <div> for the range toggles.", props: [className] },
+      plain("Stats", "<dl>"),
+      { name: "Stat", description: "One figure.", props: [{ name: "label", type: "ReactNode", description: "Name of the figure." }, { name: "value", type: "ReactNode", description: "The figure." }, className] },
+    ],
+  },
+  "voice-message": {
+    title: "Voice Message",
+    subtitle: "A recorded reply with a waveform, playback speed and time left.",
+    anatomy: `<VoiceMessage.Root>
+  <VoiceMessage.Play />
+  <VoiceMessage.Waveform bars={[…]} progress={0.4} />
+  <VoiceMessage.Speed />
+  <VoiceMessage.Duration />
+</VoiceMessage.Root>`,
+    parts: [
+      plain("Root", "<div>"),
+      { name: "Play", description: "A Base UI button that shows play or pause.", props: [{ name: "playing", type: "boolean", default: "false", description: "Whether it's playing. Exposed as data-playing." }, className] },
+      {
+        name: "Waveform",
+        description: "Renders a <div> of bars. Each bar's height is set as --bar-height, from 0 to 1.",
+        props: [
+          { name: "bars", type: "number[]", description: "Bar heights from 0 to 1." },
+          { name: "progress", type: "number", default: "0", description: "How much has played, from 0 to 1. Played bars get data-played." },
+          className,
+        ],
+      },
+      { name: "Speed", description: "A Base UI button for the playback speed.", props: [children, className] },
+      plain("Duration", "<span>"),
+    ],
+  },
+  weather: {
+    title: "Weather",
+    subtitle: "Current conditions and a short forecast.",
+    anatomy: `<Weather.Root condition="clear">
+  <Weather.Header>
+    <Weather.Location />
+    <Weather.Summary />
+  </Weather.Header>
+  <Weather.Current>
+    <Weather.Icon condition="clear" />
+    <Weather.Temperature />
+    <Weather.Details>
+      <Weather.Detail />
+    </Weather.Details>
+  </Weather.Current>
+  <Weather.Forecast>
+    <Weather.Day label="Fri" condition="rain" high="16°" low="11°" />
+  </Weather.Forecast>
+</Weather.Root>`,
+    parts: [
+      { name: "Root", description: "Renders a <div> element.", props: [{ name: "condition", type: "'clear' | 'partly-cloudy' | 'cloudy' | 'rain' | 'storm' | 'snow'", description: "Current conditions. Exposed as data-condition." }, className] },
+      plain("Header", "<div>"),
+      plain("Location", "<span>"),
+      plain("Summary", "<span>"),
+      plain("Current", "<div>"),
+      { name: "Icon", description: "Renders an <svg> for the conditions.", props: [{ name: "condition", type: "'clear' | 'partly-cloudy' | 'cloudy' | 'rain' | 'storm' | 'snow'", description: "Which icon. Exposed as data-condition." }, className] },
+      plain("Temperature", "<span>"),
+      plain("Details", "<div>"),
+      plain("Detail", "<span>"),
+      plain("Forecast", "<ol>"),
+      {
+        name: "Day",
+        description: "Renders an <li> with the day, an icon, the high and the low.",
+        props: [
+          { name: "label", type: "ReactNode", description: "Day name." },
+          { name: "condition", type: "string", description: "Conditions for the icon." },
+          { name: "high", type: "ReactNode", description: "High temperature." },
+          { name: "low", type: "ReactNode", description: "Low temperature." },
+          className,
+        ],
+      },
+    ],
+  },
 };
