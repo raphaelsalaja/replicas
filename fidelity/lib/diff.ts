@@ -280,7 +280,12 @@ function compareMotion(captured: Animation[] = [], recorded: Animation[] = [], i
     (a.easing === "sampled" || same("easing", a.easing, b.easing));
   const unresolved = (value: string) => value.includes("var(");
   for (const a of reference) {
-    const index = [remaining.findIndex((b) => matches(a, b)), remaining.findIndex((b) => b.property === a.property)].find((i) => i !== -1) ?? -1;
+    const index =
+      [
+        remaining.findIndex((b) => matches(a, b) && same(a.property, a.from, b.from) && same(a.property, a.to, b.to)),
+        remaining.findIndex((b) => matches(a, b)),
+        remaining.findIndex((b) => b.property === a.property),
+      ].find((i) => i !== -1) ?? -1;
     const b = index === -1 ? undefined : remaining.splice(index, 1)[0];
     const label = `Motion ${title(a.property)}`;
     if (!b) {
