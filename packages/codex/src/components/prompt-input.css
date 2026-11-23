@@ -150,6 +150,10 @@
     & .ui-model-selector-trigger {
       padding: 0 8px;
     }
+
+    & .ui-model-selector-trigger-icon {
+      display: none;
+    }
   }
 
   .ui-prompt-input-button {

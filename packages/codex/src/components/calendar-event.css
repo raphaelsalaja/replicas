@@ -1,0 +1,98 @@
+[data-style="codex"] {
+  .ui-calendar-event {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    background-color: color-mix(in srgb, var(--surface-bg) 50%, transparent);
+    box-shadow: 0 0 0 0.5px var(--border-strong);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+  }
+
+  .ui-calendar-event-date {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    min-height: 48px;
+    padding: 5px 0;
+    border-radius: var(--radius-lg);
+    background-color: var(--card-tile-bg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-calendar-event-month {
+    color: var(--card-accent);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-semibold);
+    line-height: 12px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .ui-calendar-event-day {
+    font-size: var(--font-size-title3);
+    font-weight: var(--font-weight-semibold);
+    line-height: 22px;
+  }
+
+  .ui-calendar-event-weekday {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-micro);
+    line-height: 12px;
+  }
+
+  .ui-calendar-event-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-calendar-event-title {
+    margin: 0 0 2px;
+    overflow: hidden;
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: 21px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-calendar-event-time,
+  .ui-calendar-event-location,
+  .ui-calendar-event-attendees {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--codex-description);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--text-tertiary);
+    }
+  }
+
+  .ui-calendar-event-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    & .ui-button {
+      border-radius: var(--radius-lg);
+    }
+  }
+}

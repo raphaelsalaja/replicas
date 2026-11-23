@@ -28,6 +28,19 @@
     }
   }
 
+  .ui-inline-citation-trigger-icon {
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    margin-inline-end: 3px;
+    vertical-align: -3px;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
   .ui-inline-citation-positioner {
     z-index: 50;
     outline: none;

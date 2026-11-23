@@ -64,6 +64,20 @@
     opacity: 1;
   }
 
+  .ui-message-timestamp {
+    flex-shrink: 0;
+    padding-inline: 4px;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-message[data-from="user"] .ui-message-timestamp {
+    order: -1;
+  }
+
   .ui-message-action {
     box-sizing: border-box;
     display: flex;

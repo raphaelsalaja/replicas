@@ -1,0 +1,125 @@
+[data-style="codex"] {
+  .ui-stock {
+    --stock-color: var(--diff-added);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    background-color: color-mix(in srgb, var(--surface-bg) 50%, transparent);
+    box-shadow: 0 0 0 0.5px var(--border-strong);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+
+    &[data-direction="down"] {
+      --stock-color: var(--diff-deleted);
+    }
+
+    &[data-direction="flat"] {
+      --stock-color: var(--text-tertiary);
+    }
+  }
+
+  .ui-stock-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ui-stock-symbol {
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-semibold);
+    line-height: 21px;
+  }
+
+  .ui-stock-name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-tertiary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-stock-quote {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-stock-price {
+    font-size: var(--font-size-title2);
+    font-weight: var(--font-weight-semibold);
+    line-height: 30px;
+  }
+
+  .ui-stock-change {
+    color: var(--stock-color);
+    letter-spacing: -0.325px;
+  }
+
+  .ui-stock-chart {
+    display: block;
+    width: 100%;
+    height: 96px;
+    margin: 12px 0 8px;
+    overflow: visible;
+  }
+
+  .ui-stock-area {
+    fill: color-mix(in srgb, var(--stock-color) 10%, transparent);
+    stroke: none;
+  }
+
+  .ui-stock-baseline {
+    stroke: var(--border-strong);
+    stroke-dasharray: 2 3;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ui-stock-line {
+    stroke: var(--stock-color);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ui-stock-ranges {
+    display: flex;
+    margin-bottom: 8px;
+  }
+
+  .ui-stock-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--alpha-08);
+  }
+
+  .ui-stock-stat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    & dt {
+      color: var(--text-tertiary);
+      font-size: var(--font-size-mini);
+      line-height: 16px;
+    }
+
+    & dd {
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}

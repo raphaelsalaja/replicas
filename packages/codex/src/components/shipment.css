@@ -1,0 +1,204 @@
+[data-style="codex"] {
+  .ui-shipment {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    background-color: color-mix(in srgb, var(--surface-bg) 50%, transparent);
+    box-shadow: 0 0 0 0.5px var(--border-strong);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+  }
+
+  .ui-shipment-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin-bottom: 12px;
+  }
+
+  .ui-shipment-logo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background-color: var(--card-tile-bg);
+    color: var(--codex-description);
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-semibold);
+
+    & svg,
+    & img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .ui-shipment-merchant {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-shipment-name {
+    overflow: hidden;
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: 21px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-shipment-meta {
+    overflow: hidden;
+    color: var(--text-tertiary);
+    line-height: 19.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-shipment-status {
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-semibold);
+    line-height: 22px;
+  }
+
+  .ui-shipment[data-status="delivered"] .ui-shipment-status {
+    color: var(--diff-added);
+  }
+
+  .ui-shipment[data-status="delayed"] .ui-shipment-status {
+    color: var(--surface-warning-text);
+  }
+
+  .ui-shipment-arrival {
+    color: var(--codex-description);
+  }
+
+  .ui-shipment-item {
+    color: var(--text-tertiary);
+  }
+
+  .ui-shipment-progress {
+    --steps: 4;
+
+    position: relative;
+    margin-top: 14px;
+  }
+
+  .ui-shipment-progress:has(.ui-shipment-step:nth-child(2):last-child) {
+    --steps: 2;
+  }
+
+  .ui-shipment-progress:has(.ui-shipment-step:nth-child(3):last-child) {
+    --steps: 3;
+  }
+
+  .ui-shipment-progress:has(.ui-shipment-step:nth-child(5):last-child) {
+    --steps: 5;
+  }
+
+  .ui-shipment-progress:has(.ui-shipment-step:nth-child(6):last-child) {
+    --steps: 6;
+  }
+
+  .ui-shipment-track {
+    position: absolute;
+    top: 4px;
+    right: calc(100% / var(--steps) / 2);
+    left: calc(100% / var(--steps) / 2);
+    height: 2px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    background-color: var(--alpha-10);
+  }
+
+  .ui-shipment-fill {
+    display: block;
+    width: calc(var(--progress, 0) * 100%);
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--text-primary);
+    transition: width var(--duration-collapse) var(--ease-collapse);
+  }
+
+  .ui-shipment-steps {
+    position: relative;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-shipment-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .ui-shipment-node {
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--bg-primary);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+
+  .ui-shipment-step[data-state="complete"] .ui-shipment-node {
+    background-color: var(--text-primary);
+    box-shadow: none;
+  }
+
+  .ui-shipment-step[data-state="current"] .ui-shipment-node {
+    box-shadow: inset 0 0 0 2.5px var(--text-primary);
+  }
+
+  .ui-shipment-step-label {
+    max-width: 100%;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-shipment-step[data-state="complete"] .ui-shipment-step-label {
+    color: var(--codex-description);
+  }
+
+  .ui-shipment-step[data-state="current"] .ui-shipment-step-label {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-shipment-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+
+    & .ui-button {
+      border-radius: var(--radius-lg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shipment-fill {
+      transition: none;
+    }
+  }
+}

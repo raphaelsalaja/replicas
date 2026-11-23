@@ -18,9 +18,23 @@
     display: contents;
   }
 
-  .ui-terminal-command {
+  .ui-terminal-title {
     grid-row: 1;
     grid-column: 1;
+    align-self: center;
+    min-width: 0;
+    padding: 4px 8px;
+    overflow: hidden;
+    color: var(--codex-description);
+    font-size: var(--font-size-small);
+    line-height: 18.57px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-terminal-command {
+    grid-row: 2;
+    grid-column: 1 / -1;
     align-self: center;
     min-width: 0;
     padding: 8px 8px 0;
@@ -43,11 +57,60 @@
     display: flex;
     align-items: center;
     gap: 2px;
-    padding: 4px 4px 0 0;
+    padding: 2px 4px 0 0;
+  }
+
+  .ui-terminal-copy {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--text-tertiary);
+    opacity: 0;
+    cursor: default;
+    transition:
+      opacity 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      background-color var(--duration-basic) var(--ease-basic);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ghost-bg-hover);
+        color: var(--text-secondary);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+    }
+  }
+
+  .ui-terminal:hover .ui-terminal-copy,
+  .ui-terminal-copy:focus-visible,
+  .ui-terminal-copy[data-copied] {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .ui-terminal-copy {
+      opacity: 1;
+    }
   }
 
   .ui-terminal-output {
-    grid-row: 2;
+    grid-row: 3;
     grid-column: 1 / -1;
     box-sizing: border-box;
     max-height: 144px;
@@ -72,7 +135,7 @@
   }
 
   .ui-terminal-status {
-    grid-row: 3;
+    grid-row: 4;
     grid-column: 1 / -1;
     display: flex;
     align-items: center;
@@ -106,6 +169,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-terminal-copy {
+      transition: none;
+    }
+
     .ui-terminal[data-status="running"] .ui-terminal-status {
       background: none;
       color: var(--text-tertiary);

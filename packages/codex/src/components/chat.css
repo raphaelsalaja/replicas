@@ -5,6 +5,20 @@
   }
 }
 
+@keyframes codex-chat-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+
+  30% {
+    opacity: 1;
+    translate: 0 -2px;
+  }
+}
+
 [data-style="codex"] {
   .ui-chat {
     box-sizing: border-box;
@@ -14,10 +28,42 @@
     min-width: 0;
     min-height: 0;
     overflow: hidden;
+    border-radius: var(--radius-xl);
+    background-color: var(--bg-primary);
+    box-shadow: 0 0 0 0.5px var(--border-strong);
     color: var(--text-primary);
     font-family: inherit;
     font-size: var(--font-size-small);
     line-height: 1.625;
+  }
+
+  .ui-chat-header {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+    height: 46px;
+    padding: 0 8px 0 16px;
+    border-bottom: 1px solid var(--alpha-05);
+
+    & .ui-button {
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+  }
+
+  .ui-chat-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 18.57px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-chat-viewport {
@@ -38,7 +84,54 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
-    padding: 16px 0 24px;
+    padding: 16px 16px 24px;
+  }
+
+  .ui-chat-typing {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 4px;
+    height: 20px;
+  }
+
+  .ui-chat-typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--text-tertiary);
+    animation: codex-chat-typing 1.2s var(--ease-basic) infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+  }
+
+  .ui-chat-footer {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 12px 8px;
+    anchor-name: --codex-chat-footer;
+  }
+
+  .ui-chat:has(.ui-chat-footer) .ui-chat-scroll-button {
+    bottom: calc(anchor(--codex-chat-footer top, 0px) + 12px);
+  }
+
+  .ui-chat-disclaimer {
+    margin: 0;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    text-align: center;
+    text-wrap: balance;
   }
 
   .ui-chat-scroll-button {
@@ -115,6 +208,11 @@
     .ui-chat-scroll-button {
       animation: none;
       transition: none;
+    }
+
+    .ui-chat-typing-dot {
+      animation: none;
+      opacity: 0.6;
     }
   }
 }

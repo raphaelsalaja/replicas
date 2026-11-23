@@ -110,6 +110,18 @@
     user-select: none;
   }
 
+  .ui-model-selector-popup:has(.ui-model-selector-description) {
+    & .ui-model-selector-label {
+      padding: 5px 8px;
+      color: var(--codex-description);
+      line-height: 16px;
+    }
+
+    & .ui-model-selector-item {
+      gap: 6px;
+    }
+  }
+
   .ui-model-selector-item {
     box-sizing: border-box;
     display: flex;
