@@ -49,6 +49,22 @@
     &:focus-visible {
       outline: 0.125rem solid var(--focus-color);
     }
+
+    &:has(.ui-inline-citation-trigger-icon) {
+      gap: 0.25rem;
+      padding-left: 0.3125rem;
+    }
+  }
+
+  .ui-inline-citation-trigger-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+
+    & svg {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
   }
 
   .ui-inline-citation-positioner {

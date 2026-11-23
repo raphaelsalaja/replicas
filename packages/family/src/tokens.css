@@ -84,6 +84,8 @@
   --card-teal-02: #59d9d9;
   --card-yellow-01: #f2ae00;
   --card-yellow-02: #fac126;
+  --map-pin-background: #121212;
+  --map-pin-color: #fff;
 
   --button-secondary-background: #f0f2f4;
   --button-secondary-overlay: #ebedef;
@@ -100,6 +102,12 @@
   --textarea-placeholder: #1717174d;
   --input-prefix: #17171766;
   --code-background: var(--input-background);
+  --code-keyword: var(--primary-700);
+  --code-string: var(--valid-700);
+  --code-comment: var(--body-color-muted);
+  --code-number: var(--warning-700);
+  --code-function: #2b7ac2;
+  --code-type: var(--danger-700);
   --menu-danger: #ff5858;
   --menu-danger-icon: #ff6969;
 
@@ -342,8 +350,16 @@
   --button-secondary-background: #333;
   --button-secondary-overlay: #ffffff1a;
   --code-background: var(--body-bg-secondary);
+  --code-keyword: var(--primary-300);
+  --code-string: var(--valid-300);
+  --code-comment: var(--body-color-muted);
+  --code-number: var(--warning-300);
+  --code-function: #8fcbff;
+  --code-type: var(--danger-300);
   --card-teal-01: #0fcccc;
   --card-teal-02: #59d9d9;
   --card-yellow-01: #f2ae00;
   --card-yellow-02: #fac126;
+  --map-pin-background: #121212;
+  --map-pin-color: #fff;
 }
