@@ -40,6 +40,22 @@
     }
   }
 
+  .ui-model-selector-trigger-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    color: var(--c-icoSec);
+
+    & :is(svg, img) {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-model-selector-detail {
+    color: var(--c-texTer);
+  }
+
   .ui-model-selector-chevron {
     display: none;
   }

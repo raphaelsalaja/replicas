@@ -1,5 +1,57 @@
 [data-style="notion"] {
+  .ui-prompt-input-frame {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-prompt-input-bar {
+    display: none;
+  }
+
+  .ui-prompt-input-bar[data-side="bottom"] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 70px;
+    margin-top: -30px;
+    padding: 38px 9px 8px 16px;
+    border-radius: 0 0 12px 12px;
+    background-color: var(--c-comBarBac);
+    box-shadow: var(--c-comBarSha);
+
+    & .ui-prompt-input-button {
+      width: 24px;
+      height: 24px;
+      margin-inline-start: auto;
+      padding: 0;
+      justify-content: center;
+      border-radius: var(--radius-control);
+
+      & svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  .ui-prompt-input-bar-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .ui-prompt-input {
+    position: relative;
+    z-index: 1;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -58,8 +110,7 @@
   .ui-prompt-input-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 6px;
+    gap: 4px;
     padding: 4px 8px 8px;
   }
 
@@ -70,8 +121,21 @@
     gap: 4px;
     min-width: 0;
 
-    & > .ui-model-selector-trigger {
-      margin-inline-start: auto;
+    & .ui-model-selector-trigger-icon {
+      display: none;
+    }
+  }
+
+  .ui-prompt-input-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+
+    & .ui-context-trigger,
+    & .ui-model-selector-detail,
+    & > .ui-prompt-input-button {
+      display: none;
     }
   }
 
@@ -142,7 +206,7 @@
     justify-content: center;
     width: 28px;
     height: 28px;
-    margin: 0 0 0 auto;
+    margin: 0;
     padding: 0;
     border: none;
     border-radius: 30px;
@@ -155,6 +219,10 @@
     & svg {
       width: 16px;
       height: 16px;
+    }
+
+    & .ui-prompt-input-submit-voice {
+      display: none;
     }
 
     &:focus-visible {

@@ -104,6 +104,8 @@
   --ca-palTraGra300: #0000001c;
   --c-graBacTer: #e6e5e3;
   --c-scrBotSha: 0px 0px 0px 0.5px var(--c-borPri), 0px 1px 2px 0px #00000005, 0px 4px 16px -2px #0000001a;
+  --c-comBarBac: #f9f8f7;
+  --c-comBarSha: 0px 12px 32px 0px #00000008, 0px 0px 0px 1px #0000000d;
 
   --bg-primary: var(--c-bacPri);
   --bg-secondary: var(--c-bacSec);
@@ -351,4 +353,6 @@
   --ca-palTraGra300: #ffffff18;
   --c-graBacTer: #5f5e59;
   --c-scrBotSha: 0px 0px 0px 0.5px var(--c-borPri), 0px 1px 2px 0px #0000001f, 0px 4px 16px -2px #00000099;
+  --c-comBarBac: #ffffff05;
+  --c-comBarSha: none;
 }
