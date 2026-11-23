@@ -67,6 +67,7 @@ export { ScrollArea } from "./scroll-area";
 export { Select } from "./select";
 export { Separator } from "./separator";
 export { Shimmer, type ShimmerProps } from "./shimmer";
+export { Shipment } from "./shipment";
 export { Skeleton, type SkeletonProps } from "./skeleton";
 export { Slider } from "./slider";
 export { Sources } from "./sources";

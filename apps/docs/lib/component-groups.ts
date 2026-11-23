@@ -57,6 +57,7 @@ export const componentGroups = [
       "place",
       "product-card",
       "question",
+      "shipment",
       "stock",
       "voice-message",
       "weather",

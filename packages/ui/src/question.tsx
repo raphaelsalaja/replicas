@@ -52,6 +52,26 @@ function Other({ className, ...props }: ComponentProps<"input">) {
   return <input type="text" className={join("ui-question-other", className)} {...props} />;
 }
 
+function Footer({ className, ...props }: ComponentProps<"div">) {
+  return <div className={join("ui-question-footer", className)} {...props} />;
+}
+
+type ProgressProps = Omit<ComponentProps<"span">, "children"> & { value: number; total: number };
+
+function Progress({ className, value, total, ...props }: ProgressProps) {
+  return (
+    <span role="img" aria-label={`Step ${value + 1} of ${total}`} className={join("ui-question-progress", className)} {...props}>
+      {Array.from({ length: total }, (_, index) => (
+        <span
+          key={`dot-${index}`}
+          className="ui-question-dot"
+          data-state={index < value ? "complete" : index === value ? "current" : "upcoming"}
+        />
+      ))}
+    </span>
+  );
+}
+
 function Actions({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-question-actions", className)} {...props} />;
 }
@@ -65,5 +85,7 @@ export const Question = {
   Options,
   Option,
   Other,
+  Footer,
+  Progress,
   Actions,
 };

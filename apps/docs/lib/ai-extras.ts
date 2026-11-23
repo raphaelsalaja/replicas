@@ -871,10 +871,13 @@ export const aiExtras: Record<string, Extra> = {
   </Question.Header>
   <Question.Description />
   <Question.Options>
-    <Question.Option value="…" shortcut={1} />
+    <Question.Option value="…" shortcut="A" />
   </Question.Options>
   <Question.Other />
-  <Question.Actions />
+  <Question.Footer>
+    <Question.Progress value={0} total={2} />
+    <Question.Actions />
+  </Question.Footer>
 </Question.Root>`,
     parts: [
       { name: "Root", description: "Renders a <div> with role group.", props: [className] },
@@ -896,6 +899,57 @@ export const aiExtras: Record<string, Extra> = {
         attributes: [{ name: "data-checked", type: "-", description: "Present on the radio while selected." }],
       },
       { name: "Other", description: "Renders a text <input> for an answer that isn't listed.", props: [className] },
+      plain("Footer", "<div>"),
+      {
+        name: "Progress",
+        description: "Renders a <span> of dots, one per step.",
+        props: [
+          { name: "value", type: "number", description: "Index of the current step." },
+          { name: "total", type: "number", description: "Number of steps." },
+          className,
+        ],
+        attributes: [{ name: "data-state", type: "'complete' | 'current' | 'upcoming'", description: "On each dot." }],
+      },
+      plain("Actions", "<div>"),
+    ],
+  },
+  shipment: {
+    title: "Shipment",
+    subtitle: "An order on its way, with the store, arrival, item and tracking progress.",
+    anatomy: `<Shipment.Root status="shipped">
+  <Shipment.Header>
+    <Shipment.Logo />
+    <Shipment.Merchant>
+      <Shipment.Name />
+      <Shipment.Meta />
+    </Shipment.Merchant>
+  </Shipment.Header>
+  <Shipment.Status />
+  <Shipment.Arrival />
+  <Shipment.Item />
+  <Shipment.Progress steps={["Ordered", "Shipped", "Delivered"]} current={1} />
+  <Shipment.Actions />
+</Shipment.Root>`,
+    parts: [
+      { name: "Root", description: "Renders an <article> element.", props: [{ name: "status", type: "'ordered' | 'shipped' | 'out-for-delivery' | 'delivered' | 'delayed'", description: "Exposed as data-status." }, className] },
+      plain("Header", "<div>"),
+      plain("Logo", "<span>"),
+      plain("Merchant", "<div>"),
+      plain("Name", "<span>"),
+      plain("Meta", "<span>"),
+      plain("Status", "<span>"),
+      plain("Arrival", "<span>"),
+      plain("Item", "<span>"),
+      {
+        name: "Progress",
+        description: "Renders a track with a fill and a list of steps.",
+        props: [
+          { name: "steps", type: "ReactNode[]", description: "Step labels in order." },
+          { name: "current", type: "number", description: "Index of the current step. Sets --progress from 0 to 1." },
+          className,
+        ],
+        attributes: [{ name: "data-state", type: "'complete' | 'current' | 'upcoming'", description: "On each step." }],
+      },
       plain("Actions", "<div>"),
     ],
   },
