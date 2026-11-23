@@ -46,4 +46,8 @@
       transition: none;
     }
   }
+
+  .ui-suggestion-icon {
+    display: none;
+  }
 }

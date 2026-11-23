@@ -28,6 +28,10 @@
     }
   }
 
+  .ui-inline-citation-trigger-icon {
+    display: none;
+  }
+
   .ui-inline-citation-positioner {
     z-index: 50;
     outline: none;

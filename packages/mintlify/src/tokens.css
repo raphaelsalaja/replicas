@@ -169,6 +169,8 @@
 
   --card-bg: #ffffff;
   --card-ring: rgb(10 13 12 / 0.1);
+  --card-title: var(--mint-gray-800);
+  --card-text: var(--mint-gray-600);
 
   --status-blue: #2563eb;
   --status-green: #16a34a;
@@ -339,6 +341,12 @@
   --codegroup-icon: var(--mint-gray-400);
   --codegroup-icon-hover: var(--mint-gray-500);
   --code-text: #1f2328;
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-comment: #59636e;
+  --code-number: #0550ae;
+  --code-function: #8250df;
+  --code-type: #953800;
 
   --tree-text: var(--mint-gray-700);
   --tree-guide: #e5e5e5;
@@ -354,6 +362,7 @@
 
   --assistant-surface: #ffffff;
   --assistant-skipped: var(--mint-gray-300);
+  --assistant-typing: #a1a1aa;
 }
 
 [data-style="mintlify"][data-theme="dark"] {
@@ -494,6 +503,8 @@
 
   --card-bg: rgb(10 13 13);
   --card-ring: rgb(255 255 255 / 0.1);
+  --card-title: #ffffff;
+  --card-text: var(--mint-gray-400);
 
   --status-blue: #60a5fa;
   --status-green: #4ade80;
@@ -592,6 +603,12 @@
   --codegroup-icon: rgb(255 255 255 / 0.4);
   --codegroup-icon-hover: rgb(255 255 255 / 0.6);
   --code-text: #d4d4d4;
+  --code-keyword: #569cd6;
+  --code-string: #ce9178;
+  --code-comment: #6a9955;
+  --code-number: #b5cea8;
+  --code-function: #dcdcaa;
+  --code-type: #4ec9b0;
 
   --tree-text: var(--mint-gray-400);
   --tree-guide: #262626;
@@ -607,4 +624,5 @@
 
   --assistant-surface: rgb(10 13 13);
   --assistant-skipped: var(--mint-gray-700);
+  --assistant-typing: #71717a;
 }

@@ -1,0 +1,90 @@
+[data-style="mintlify"] {
+  .ui-calendar-event {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 16px;
+    padding: 20px 24px;
+    border: 1px solid var(--card-ring);
+    border-radius: 16px;
+    background-color: var(--card-bg);
+    color: var(--card-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-calendar-event-date {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: start;
+    width: 56px;
+    padding: 6px 0 8px;
+    border: 1px solid var(--codegroup-border);
+    border-radius: 12px;
+    background-color: var(--codegroup-bg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-calendar-event-month {
+    color: var(--assistant-accent);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-semibold);
+    line-height: 16px;
+    text-transform: uppercase;
+  }
+
+  .ui-calendar-event-day {
+    color: var(--assistant-text-strong);
+    font-size: var(--font-size-title2);
+    font-weight: var(--font-weight-semibold);
+    line-height: 28px;
+    letter-spacing: -0.02em;
+  }
+
+  .ui-calendar-event-weekday {
+    color: var(--assistant-text-muted);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-calendar-event-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-calendar-event-title {
+    margin: 0 0 4px;
+    color: var(--card-title);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-semibold);
+    line-height: 24px;
+  }
+
+  :is(.ui-calendar-event-time, .ui-calendar-event-location, .ui-calendar-event-attendees) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+
+    & svg {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      color: var(--assistant-faint);
+    }
+  }
+
+  .ui-calendar-event-actions {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

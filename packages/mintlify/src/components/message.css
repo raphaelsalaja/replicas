@@ -112,4 +112,8 @@
       transition: none;
     }
   }
+
+  .ui-message-timestamp {
+    display: none;
+  }
 }
