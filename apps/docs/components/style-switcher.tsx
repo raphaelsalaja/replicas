@@ -1,30 +1,63 @@
 "use client";
 
-import { styles, type StyleId } from "@/lib/styles";
+import { Menu } from "@base-ui/react/menu";
+import { styleIds, styles } from "@/lib/styles";
+import type { ThemeChoice } from "@/lib/theme";
+import { CheckIcon, ChevronDownIcon } from "./icons";
+import { useDocsPath } from "./nav-link";
 import { useStyle } from "./style-provider";
 
-export function StyleSwitcher() {
-  const { style, theme, setStyle, setTheme } = useStyle();
+const host = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
+
+export function StylePicker() {
+  const { style } = useStyle();
+  const path = useDocsPath();
 
   return (
-    <div className="switcher">
-      <label className="switcher-field">
-        <span className="switcher-label">Style</span>
-        <select value={style} onChange={(event) => setStyle(event.target.value as StyleId)}>
-          {Object.entries(styles).map(([id, { name }]) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <div className="switcher-theme" role="group" aria-label="Theme">
-        {(["light", "dark"] as const).map((value) => (
-          <button key={value} type="button" aria-pressed={theme === value} onClick={() => setTheme(value)}>
-            {value === "light" ? "Light" : "Dark"}
-          </button>
-        ))}
-      </div>
+    <Menu.Root>
+      <Menu.Trigger className="style-picker">
+        <span className="style-picker-label">Style</span>
+        <span className="style-picker-value">{styles[style].name}</span>
+        <ChevronDownIcon />
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner className="menu-positioner" sideOffset={6} align="start" collisionPadding={8}>
+          <Menu.Popup className="menu style-menu">
+            {styleIds.map((id) => (
+              <Menu.LinkItem
+                key={id}
+                href={`/${id}${path}`}
+                className="menu-item"
+                aria-current={id === style ? "true" : undefined}
+              >
+                <span className="menu-item-label">{styles[id].name}</span>
+                <span className="menu-item-hint">{host(styles[id].url)}</span>
+                {id === style && <CheckIcon />}
+              </Menu.LinkItem>
+            ))}
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
+
+const choices: { value: ThemeChoice; label: string }[] = [
+  { value: "system", label: "System" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
+
+export function ThemeSwitch() {
+  const { themeChoice, setThemeChoice } = useStyle();
+
+  return (
+    <div className="theme-switch" role="group" aria-label="Theme">
+      {choices.map(({ value, label }) => (
+        <button key={value} type="button" aria-pressed={themeChoice === value} onClick={() => setThemeChoice(value)}>
+          {label}
+        </button>
+      ))}
     </div>
   );
 }

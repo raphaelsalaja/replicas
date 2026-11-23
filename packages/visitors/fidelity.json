@@ -9,6 +9,11 @@
     "from": "Visitors' dialog",
     "note": "Visitors has no separate alert dialog. It reuses the dialog surface, title and description; the actions row is derived."
   },
+  "area-chart": {
+    "source": "partial",
+    "from": "The demo dashboard's main area chart and its hover tooltip at visitors.now/s/godly.website",
+    "note": "Measured: purple and grey series, 2.5px lines, fills fading from 20% to 0, the 2px fg-3 hover line, 12px axis text and the always-dark tooltip. The real chart draws dots instead of grid lines and a gradient stroke; the faint grid lines here are derived from its hairline colour."
+  },
   "attachment": {
     "source": "concept",
     "from": "Visitors' referrer badges, the avatar ring and the grey chevron buttons"
@@ -32,6 +37,16 @@
     "source": "derived",
     "from": "Visitors' badge colours and card radius",
     "note": "Visitors has no banner. Each tone uses the badge's alpha fill and colour on a 12px radius."
+  },
+  "bar-chart": {
+    "source": "partial",
+    "from": "The demo dashboard's realtime bars and its chart tooltip",
+    "note": "The fully rounded bars and the tooltip are measured. The realtime chart has one series; the grey second series, the hover band and the grid are derived from the main chart."
+  },
+  "bar-list": {
+    "source": "partial",
+    "from": "The demo dashboard's referrer and country rows",
+    "note": "Row height, spacing, padding, the bg-a2 and bg-a3 fill, the 8px radius and the text are measured. The column header is derived from the card tabs, and the letter icons stand in for favicons."
   },
   "breadcrumbs": {
     "source": "derived",
@@ -198,6 +213,11 @@
     "from": "Visitors' shipped component classes for the label",
     "note": "Type and colour are from the label component; required and optional markers are derived."
   },
+  "line-chart": {
+    "source": "partial",
+    "from": "The demo dashboard's main chart lines, hover line and tooltip",
+    "note": "Line width, colours, hover line and tooltip are measured from the area chart. Visitors has no multi-line chart, so the third series and the dashed style are derived."
+  },
   "link": {
     "source": "derived",
     "from": "Visitors' nav links and bar list labels",
@@ -249,6 +269,11 @@
     "source": "derived",
     "from": "Visitors' ghost and surface buttons"
   },
+  "pie-chart": {
+    "source": "concept",
+    "from": "Visitors' chart palette, tooltip and stat type",
+    "note": "Visitors has no donut. The palette extends the measured purple and grey with its sky, green and amber tokens; the centre figure uses the stat value type."
+  },
   "place": {
     "source": "concept",
     "from": "Visitors' country rows, the purple live dot and ping, and the card footer",
@@ -290,6 +315,11 @@
   "queue": {
     "source": "concept",
     "from": "Visitors' dashboard card, the dashed add-filter outline and the ghost badge"
+  },
+  "radial-chart": {
+    "source": "concept",
+    "from": "The Experience Score ring's bg-3 track, plus the chart palette and tooltip",
+    "note": "Only the track colour comes from the score ring. The rings, colours and rounding are derived."
   },
   "radio-group": {
     "source": "derived",
@@ -335,6 +365,11 @@
   "sources": {
     "source": "concept",
     "from": "Visitors' realtime list: rows raised on a tinted well, with the bar list's hover underline"
+  },
+  "sparkline": {
+    "source": "derived",
+    "from": "The dashboard header stats and the main area chart",
+    "note": "The label, change badge and fading line and fill follow the stats row and stock card. Visitors shows stats above one big chart, not as separate sparkline cards, so the card itself is derived."
   },
   "spinner": {
     "source": "partial",

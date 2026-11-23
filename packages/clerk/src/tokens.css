@@ -39,6 +39,15 @@
   --clerk-warning-100: rgb(243 107 22 / 0.07);
   --clerk-warning-300: rgb(243 107 22 / 0.28);
 
+  --clerk-chart-purple: #6c47ff;
+  --clerk-chart-blue: #6694f8;
+  --clerk-chart-green: #1eb43c;
+  --clerk-chart-orange: #fd7224;
+  --clerk-chart-gray: #adadb7;
+  --clerk-chart-grid: #ececee;
+  --clerk-chart-tick: #90909d;
+  --clerk-chart-cursor: #c7c7cf;
+
   --clerk-muted: linear-gradient(var(--clerk-neutral-50), var(--clerk-neutral-50)),
     linear-gradient(var(--clerk-background), var(--clerk-background));
 
@@ -269,6 +278,13 @@
   --clerk-neutral-500: rgb(255 255 255 / 0.53);
   --clerk-neutral-600: rgb(255 255 255 / 0.62);
   --clerk-neutral-700: rgb(255 255 255 / 0.73);
+
+  --clerk-chart-purple: #846bff;
+  --clerk-chart-green: #31c854;
+  --clerk-chart-orange: #fd9357;
+  --clerk-chart-gray: #767684;
+  --clerk-chart-grid: #33333e;
+  --clerk-chart-cursor: #4c4c5c;
 
   --clerk-chat-bg: #212126;
   --clerk-chat-text: #ffffff;

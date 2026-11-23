@@ -1,0 +1,213 @@
+[data-style="palermo"] {
+  .ui-chart {
+    --chart-1: var(--color-blue-base);
+    --chart-2: var(--color-purple-base);
+    --chart-3: var(--color-green-base);
+    --chart-4: var(--color-orange-base);
+    --chart-5: var(--color-chart-other);
+    --chart-grid: var(--color-border-gray);
+    --chart-axis: var(--text-tertiary);
+    --chart-track: var(--color-fill-quaternary);
+
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 240px;
+    color: var(--text-tertiary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+
+    &[data-chart="pie"],
+    &[data-chart="radial"] {
+      height: 280px;
+    }
+  }
+
+  &[data-theme="dark"] .ui-chart {
+    --chart-grid: var(--color-fill-quaternary);
+    --chart-track: var(--color-bg-tertiary);
+  }
+
+  .ui-chart .recharts-surface {
+    overflow: visible;
+  }
+
+  .ui-chart .recharts-surface:focus,
+  .ui-chart .recharts-wrapper:focus {
+    outline: none;
+  }
+
+  .ui-chart .recharts-cartesian-grid line {
+    stroke: var(--chart-grid);
+    stroke-width: 1px;
+  }
+
+  .ui-chart .recharts-cartesian-axis-tick-value {
+    fill: var(--chart-axis);
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-chart .recharts-cartesian-axis-line,
+  .ui-chart .recharts-cartesian-axis-tick-line {
+    stroke: var(--chart-grid);
+  }
+
+  .ui-chart .recharts-area-curve,
+  .ui-chart .recharts-line-curve {
+    stroke-width: 1.5px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ui-chart .recharts-area-area {
+    fill-opacity: 1;
+  }
+
+  .ui-chart .ui-chart-gradient-start {
+    stop-opacity: 0.12;
+  }
+
+  .ui-chart .ui-chart-gradient-end {
+    stop-opacity: 0;
+  }
+
+  .ui-chart .recharts-active-dot circle {
+    stroke: var(--color-bg-primary);
+    stroke-width: 2px;
+    r: 4px;
+  }
+
+  .ui-chart .recharts-tooltip-cursor {
+    stroke: var(--color-fill-tertiary);
+    stroke-width: 1px;
+    stroke-dasharray: 2 3;
+  }
+
+  .ui-chart .recharts-rectangle.recharts-tooltip-cursor {
+    fill: var(--color-control-hover-opacity);
+    stroke: none;
+  }
+
+  .ui-chart[data-chart="radial"] .recharts-tooltip-cursor {
+    stroke: none;
+  }
+
+  .ui-chart-bar {
+    rx: 4px;
+  }
+
+  .ui-chart .recharts-pie-sector .recharts-sector {
+    stroke: var(--color-bg-primary);
+    stroke-width: 2px;
+  }
+
+  .ui-chart .recharts-radial-bar-background-sector {
+    fill: var(--chart-track);
+  }
+
+  .ui-chart-center-value {
+    fill: var(--text-primary);
+    font-size: var(--font-size-title2);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-title);
+  }
+
+  .ui-chart-center-label {
+    fill: var(--text-secondary);
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-chart-tooltip {
+    box-sizing: border-box;
+    display: grid;
+    gap: 6px;
+    min-width: 136px;
+    padding: 8px 10px;
+    border-radius: var(--radius-control);
+    background-color: var(--color-bg-tooltip);
+    box-shadow: var(--shadow-medium);
+    backdrop-filter: blur(4px);
+    color: var(--color-text-tooltip);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-mini);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-chart-tooltip-label {
+    color: var(--color-text-tooltip);
+  }
+
+  .ui-chart-tooltip-items {
+    display: grid;
+    gap: 4px;
+  }
+
+  .ui-chart-tooltip-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ui-chart-tooltip-indicator {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--chart-indicator);
+  }
+
+  .ui-chart-tooltip[data-indicator="line"] .ui-chart-tooltip-indicator {
+    width: 3px;
+    height: 12px;
+  }
+
+  .ui-chart-tooltip[data-indicator="dashed"] .ui-chart-tooltip-indicator {
+    width: 0;
+    height: 12px;
+    border-left: 1.5px dashed var(--chart-indicator);
+    border-radius: 0;
+    background: none;
+  }
+
+  .ui-chart-tooltip-name {
+    color: var(--color-text-tooltip-secondary);
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-chart-tooltip-value {
+    margin-left: auto;
+    padding-left: 12px;
+    color: var(--color-text-tooltip);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    margin: 0;
+    padding: 12px 0 0;
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+  }
+
+  .ui-chart-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ui-chart-legend-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--chart-indicator);
+  }
+}

@@ -89,6 +89,17 @@
   --data-green: #00bd68;
   --data-blue: #38b0f5;
   --data-purple: #837aff;
+  --data-teal: #05b4c7;
+  --data-azure: #4797ff;
+  --data-pink: #eb47cf;
+
+  --data-deposits: var(--data-purple);
+  --data-borrows: var(--data-orange);
+  --data-balance: var(--data-azure);
+  --data-liquidity: var(--data-teal);
+  --data-utilization: var(--data-pink);
+  --data-positive: var(--data-green);
+  --data-negative: var(--data-red);
 
   --primary: var(--purple-1);
   --valid: #66c399;
@@ -223,6 +234,7 @@
   --shadow-dialog: 0 0 0 1px var(--shadow-stroke-2), 0 6px 32px 0 var(--shadow-color-high);
   --shadow-card: 0 2px 4px 0 var(--shadow-color-low), 0 0 0 1px var(--shadow-stroke-1);
   --shadow-tooltip: 0 1px 12px 0 var(--shadow-color-medium), inset 0 0 0 1px var(--border-0);
+  --shadow-chart-tooltip: 0 8px 24px 0 var(--shadow-color-high), 0 0 0 1px var(--shadow-stroke-2);
 
   --focus-ring: var(--focus-color);
 
@@ -270,6 +282,9 @@
     --data-yellow: color(display-p3 0.858824 0.643137 0);
     --data-blue: color(display-p3 0.219608 0.690196 0.960784);
     --data-purple: color(display-p3 0.513726 0.478431 1);
+    --data-teal: color(display-p3 0.0196078 0.705882 0.780392);
+    --data-azure: color(display-p3 0.278431 0.592157 1);
+    --data-pink: color(display-p3 0.921569 0.278431 0.811765);
   }
 }
 
@@ -362,6 +377,9 @@
   --data-green: #66c399;
   --data-blue: #88d5ed;
   --data-purple: #a5a3ff;
+  --data-teal: #8de3cc;
+  --data-azure: #5bc4ff;
+  --data-pink: #e1a4d9;
 
   --button-secondary-bg-hover: #292828;
   --danger-bg-hover: #ff51471a;

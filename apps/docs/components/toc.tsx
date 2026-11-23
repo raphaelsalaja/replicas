@@ -25,8 +25,10 @@ export function Toc({
   ];
 
   return (
-    <aside className="toc" aria-label="On this page">
-      <a href="#">(Top)</a>
+    <aside className="toc" aria-label="On This Page">
+      <p className="toc-label" aria-hidden>
+        On This Page
+      </p>
       {entries.map(({ id, title, children }) => (
         <div key={id} className="toc-group">
           <a href={`#${id}`}>{title}</a>

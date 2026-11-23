@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageActions } from "@/components/agent-actions";
 import { CodeBlock } from "@/components/code-block";
 import { Demo } from "@/components/demo";
 import { Examples } from "@/components/examples";
 import { LazyDemo, LazyExample } from "@/components/lazy-demo";
-import { PageHeader } from "@/components/page-header";
+import { ComponentTabs, PageHeader } from "@/components/page-header";
+import { Pager } from "@/components/pager";
 import { Toc } from "@/components/toc";
 import { getComponent, getComponents, getDemoCode, getExamples } from "@/lib/docs";
 import { describeFidelity, getFidelity } from "@/lib/fidelity";
@@ -55,10 +55,12 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
             text={prompt}
             origin={siteUrl}
             copyLabel="Copy Prompt"
+            links={
+              source === "base-ui" ? [{ href: `https://base-ui.com/react/components/${slug}`, label: "Base UI Docs" }] : []
+            }
           />
-          <Link href={`/compare/${slug}`}>Compare Styles</Link>
-          {source === "base-ui" && <a href={`https://base-ui.com/react/components/${slug}`}>Base UI Docs</a>}
         </PageHeader>
+        <ComponentTabs slug={slug} current="overview" />
 
         <Demo code={demoCode}>{demoCode ? <LazyDemo slug={slug} /> : undefined}</Demo>
 
@@ -73,6 +75,8 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
           <summary>Show Prompt</summary>
           <CodeBlock code={prompt} className="prompt-block" plain />
         </details>
+
+        <Pager href={`/components/${slug}`} />
       </main>
       <Toc
         slug={slug}

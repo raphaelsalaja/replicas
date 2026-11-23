@@ -62,6 +62,10 @@ Both use the same headless Chromium. Capture references and the replica in the s
 - A radius of at least half the box counts as a pill on both sides.
 - A part that a target animates leaves its transitions to the Motion rows.
 - Motion the reference never recorded is Not Verified, not a failure.
+- Animations pair with their closest match on the other side, so the same property animating more than once is compared one to one. A target's `motion.ignore` drops animations whose `property duration easing` starts with a listed prefix, for motion that belongs to content only one side has.
+- A sampled duration is skipped when the reference also recorded that property exactly. A keyframe value that still holds a `var()` is Not Verified.
+- When the reference has a sub-pixel border that the current Chromium draws as 1px, the element's height and width, and its pseudo-elements', allow that difference.
+- Off macOS, a `::placeholder` height measured in a macOS system font is Not Verified, like the rendered font.
 
 ## Status in fidelity.json
 

@@ -103,6 +103,7 @@ export default {
         part: "Popup",
         reference: [...settled, { click: 'text="Add customer"' }],
         replica: [...settled, { click: "text=Remove member" }],
+        ignore: ["box-shadow", "opacity 250ms", "transform 700ms"],
       },
     },
     {

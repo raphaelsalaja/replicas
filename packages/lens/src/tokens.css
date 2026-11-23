@@ -34,6 +34,7 @@
   --lens-orange-a2: #ffc00033;
   --lens-blue: rgb(0 144 255);
   --lens-blue-a1: rgb(0 144 255 / 10%);
+  --lens-purple: #6f42c1;
 
   --lens-text-primary: var(--lens-blackberry-black);
   --lens-text-secondary: var(--lens-blackberry-black-a6);
@@ -329,6 +330,7 @@
   --lens-green-a2: #00caa038;
   --lens-orange-a1: #ffc0001a;
   --lens-orange-a2: #ffc00038;
+  --lens-purple: #b392f0;
 
   --lens-text-strong: #f4f4f5;
 
