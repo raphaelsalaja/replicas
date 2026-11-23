@@ -101,6 +101,19 @@
   --cursor-bg-editor: var(--cursor-pane);
   --cursor-box-shadow-sm: 0 2px 8px 0 var(--cursor-shadow-secondary);
 
+  --cursor-composer-bg: var(--cursor-elevated);
+  --cursor-bubble-bg: var(--cursor-bg-quaternary);
+  --cursor-bubble-bg-hover: var(--cursor-bg-tertiary);
+  --cursor-question-fill: oklch(0.6878 0.1521 64.33);
+  --cursor-question-fill-hover: color-mix(in srgb, var(--cursor-base) 10%, var(--cursor-question-fill));
+  --cursor-on-question: oklch(1 0 0);
+  --cursor-shimmer-base: color-mix(in srgb, var(--cursor-base) 60%, transparent);
+  --cursor-shimmer-highlight: var(--cursor-base);
+  --cursor-height-sm: 20px;
+  --cursor-height-md: 24px;
+  --cursor-height-lg: 28px;
+  --cursor-height-xl: 32px;
+
   --bg-primary: var(--cursor-pane);
   --bg-secondary: var(--cursor-chrome);
   --bg-tertiary: color-mix(in srgb, var(--cursor-base) 8%, var(--cursor-pane));
@@ -276,6 +289,19 @@
   --cursor-icon-quaternary: color-mix(in srgb, var(--cursor-base) 28%, transparent);
   --cursor-bg-editor: var(--cursor-pane);
   --cursor-box-shadow-sm: 0 2px 8px 0 var(--cursor-shadow-secondary);
+
+  --cursor-composer-bg: var(--cursor-elevated);
+  --cursor-bubble-bg: var(--cursor-bg-quaternary);
+  --cursor-bubble-bg-hover: var(--cursor-bg-tertiary);
+  --cursor-question-fill: oklch(0.811 0.118 71.255);
+  --cursor-question-fill-hover: color-mix(in srgb, var(--cursor-base) 10%, var(--cursor-question-fill));
+  --cursor-on-question: oklch(0.209 0 0);
+  --cursor-shimmer-base: color-mix(in srgb, var(--cursor-base) 60%, transparent);
+  --cursor-shimmer-highlight: var(--cursor-base);
+  --cursor-height-sm: 20px;
+  --cursor-height-md: 24px;
+  --cursor-height-lg: 28px;
+  --cursor-height-xl: 32px;
 
   --bg-primary: var(--cursor-pane);
   --bg-secondary: var(--cursor-chrome);

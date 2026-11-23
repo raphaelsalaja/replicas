@@ -1,25 +1,19 @@
 [data-style="cursor"] {
   .ui-prompt-input {
     box-sizing: border-box;
-    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 6px;
     min-width: 0;
     margin: 0;
-    padding: 0;
     border: 1px solid var(--cursor-stroke-tertiary);
     border-radius: 20px;
-    background-color: var(--cursor-bg-quaternary);
-    box-shadow: none;
+    background-color: var(--cursor-composer-bg);
     color: var(--text-primary);
-    font-family: inherit;
-    font-size: var(--font-size-regular);
-    line-height: var(--cursor-line-height-lg);
-    cursor: text;
+    font-family: var(--font-regular);
+    -webkit-font-smoothing: antialiased;
     transition: border-color var(--cursor-duration-fast) var(--ease);
 
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) {
       &:hover {
         border-color: var(--cursor-stroke-secondary);
       }
@@ -33,8 +27,9 @@
   .ui-prompt-input-attachments {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    padding: 8px 12px 0;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px 12px 0;
   }
 
   .ui-prompt-input-textarea {
@@ -44,68 +39,62 @@
     min-height: 36px;
     max-height: 200px;
     margin: 0;
-    padding: 8px 12px 0;
-    border: none;
-    background-color: transparent;
+    padding: 10px 14px 4px;
+    border: 0;
+    background: none;
     color: var(--text-primary);
     font: inherit;
     font-size: var(--font-size-regular);
-    font-weight: var(--font-weight-normal);
     line-height: var(--cursor-line-height-lg);
-    overflow-wrap: anywhere;
     field-sizing: content;
     resize: none;
     outline: none;
 
     &::placeholder {
       color: var(--text-tertiary);
-      opacity: 1;
     }
-  }
-
-  .ui-prompt-input-attachments + .ui-prompt-input-textarea {
-    padding-top: 0;
   }
 
   .ui-prompt-input-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
-    padding: 8px;
+    padding: 4px 8px 8px;
   }
 
   .ui-prompt-input-tools {
     display: flex;
-    flex: 1 1 0;
     align-items: center;
     gap: 4px;
+    flex: 1;
     min-width: 0;
+
+    & .ui-model-selector-trigger {
+      margin-left: auto;
+    }
   }
 
   .ui-prompt-input-button {
-    box-sizing: border-box;
     display: inline-flex;
-    flex-shrink: 0;
     align-items: center;
+    justify-content: center;
     gap: 4px;
-    height: 24px;
-    min-width: 0;
-    margin: 0;
-    padding: 4px 6px 4px 4px;
-    border: none;
-    border-radius: var(--radius-rounded);
-    background-color: transparent;
+    flex-shrink: 0;
+    height: var(--cursor-height-md);
+    padding: 0 8px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
     color: var(--text-secondary);
     font: inherit;
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-normal);
     line-height: var(--cursor-line-height-base);
     white-space: nowrap;
     cursor: pointer;
+    outline: none;
     transition:
-      background-color var(--cursor-duration-fast) var(--ease),
-      color var(--cursor-duration-fast) var(--ease);
+      color var(--cursor-duration-fast) var(--ease),
+      background-color var(--cursor-duration-fast) var(--ease);
 
     & svg {
       width: 14px;
@@ -113,12 +102,7 @@
       flex-shrink: 0;
     }
 
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-      outline-offset: -1px;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) {
       &:hover:not([data-disabled]) {
         background-color: var(--cursor-bg-tertiary);
         color: var(--text-primary);
@@ -126,82 +110,117 @@
     }
 
     &:active:not([data-disabled]) {
-      background-color: var(--cursor-bg-quaternary);
+      transform: scale(0.96);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 1px var(--focus-ring);
     }
 
     &[data-disabled] {
-      opacity: 0.5;
-      cursor: default;
+      color: var(--text-quaternary);
+      cursor: not-allowed;
     }
-  }
 
-  .ui-prompt-input-button[data-icon-only] {
-    justify-content: center;
-    width: 24px;
-    padding: 0;
-    color: var(--text-tertiary);
+    &[data-icon-only] {
+      width: var(--cursor-height-md);
+      padding: 0;
+      background-color: var(--cursor-bg-tertiary);
+      color: var(--cursor-icon-secondary);
 
-    @media (hover: hover) and (pointer: fine) {
-      &:hover:not([data-disabled]) {
-        color: var(--text-secondary);
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: var(--cursor-bg-secondary);
+          color: var(--cursor-icon-primary);
+        }
       }
     }
   }
 
   .ui-prompt-input-submit {
-    box-sizing: border-box;
-    display: inline-flex;
+    display: inline-grid;
+    place-items: center;
     flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    margin: 0;
+    width: var(--cursor-height-md);
+    height: var(--cursor-height-md);
+    margin-left: auto;
     padding: 0;
-    border: none;
-    border-radius: var(--radius-rounded);
+    border: 0;
+    border-radius: 999px;
     background-color: var(--text-primary);
     color: var(--cursor-bg-editor);
-    opacity: 1;
     cursor: pointer;
+    outline: none;
     transition:
-      background-color var(--cursor-duration-fast) var(--ease),
       color var(--cursor-duration-fast) var(--ease),
-      opacity var(--cursor-duration-fast) var(--ease);
+      background-color var(--cursor-duration-fast) var(--ease);
 
     & svg {
       width: 14px;
       height: 14px;
     }
 
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        opacity: 0.9;
+        background-color: var(--text-secondary);
       }
     }
 
+    &:active:not([data-disabled]) {
+      transform: scale(0.94);
+    }
+
+    &:focus-visible {
+      box-shadow:
+        0 0 0 1px var(--cursor-composer-bg),
+        0 0 0 2px var(--focus-ring);
+    }
+
+    &:is([data-status="streaming"], [data-status="submitted"]) {
+      background-color: var(--cursor-bg-secondary);
+      color: var(--cursor-icon-primary);
+
+      & svg {
+        width: 10px;
+        height: 10px;
+      }
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: var(--cursor-bg-primary);
+        }
+      }
+    }
+
+    &[data-status="error"] {
+      background-color: var(--cursor-icon-red);
+      color: var(--cursor-bg-editor);
+    }
+
     &[data-disabled] {
-      background-color: var(--cursor-bg-quaternary);
-      color: var(--text-quaternary);
+      background-color: var(--cursor-bg-tertiary);
+      color: var(--cursor-icon-quaternary);
       cursor: not-allowed;
     }
   }
 
-  .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) {
-    background-color: var(--cursor-bg-tertiary);
-    color: var(--cursor-icon-primary);
+  .ui-prompt-input:not(:has(.ui-prompt-input-attachments)):has(.ui-prompt-input-tools:empty) {
+    flex-direction: row;
+    align-items: flex-end;
 
-    @media (hover: hover) and (pointer: fine) {
-      &:hover:not([data-disabled]) {
-        background-color: var(--cursor-bg-secondary);
-        color: var(--cursor-icon-secondary);
-        opacity: 1;
-      }
+    & .ui-prompt-input-textarea {
+      flex: 1;
+      min-height: 40px;
+      padding: 9px 4px 9px 16px;
+    }
+
+    & .ui-prompt-input-footer {
+      flex-shrink: 0;
+      padding: 8px 8px 8px 0;
+    }
+
+    & .ui-prompt-input-tools {
+      display: none;
     }
   }
 }

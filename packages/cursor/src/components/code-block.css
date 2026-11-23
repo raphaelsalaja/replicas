@@ -1,6 +1,5 @@
 [data-style="cursor"] {
   .ui-code-block {
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -8,18 +7,16 @@
     border: 1px solid var(--cursor-stroke-secondary);
     border-radius: var(--radius-control);
     background-color: var(--cursor-bg-editor);
-    color: var(--text-secondary);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: var(--cursor-line-height-base);
+    font-family: var(--font-regular);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-code-block-header {
     display: flex;
     align-items: center;
-    gap: 6px;
-    min-height: 30px;
-    padding: 0 6px 0 10px;
+    gap: 8px;
+    min-height: var(--cursor-height-lg);
+    padding: 0 4px 0 10px;
     border-bottom: 1px solid var(--cursor-stroke-tertiary);
   }
 
@@ -29,7 +26,7 @@
     overflow: hidden;
     color: var(--text-secondary);
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-normal);
+    line-height: var(--cursor-line-height-base);
     letter-spacing: -0.08px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -37,54 +34,45 @@
 
   .ui-code-block-actions {
     display: flex;
-    flex-shrink: 0;
     align-items: center;
     gap: 2px;
-    opacity: 0;
-    transition: opacity var(--cursor-duration-normal) var(--ease);
-
-    .ui-code-block:is(:hover, :focus-within) & {
-      opacity: 1;
-    }
-
-    @media not all and (hover: hover) and (pointer: fine) {
-      opacity: 1;
-    }
+    flex-shrink: 0;
   }
 
   .ui-code-block-copy {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    margin: 0;
+    display: inline-grid;
+    place-items: center;
+    width: var(--cursor-height-sm);
+    height: var(--cursor-height-sm);
     padding: 0;
-    border: none;
+    border: 0;
     border-radius: 4px;
-    background-color: transparent;
+    background: none;
     color: var(--cursor-icon-tertiary);
     cursor: pointer;
+    outline: none;
     transition:
-      background-color var(--cursor-duration-fast) var(--ease),
-      color var(--cursor-duration-fast) var(--ease);
+      color var(--cursor-duration-fast) var(--ease),
+      background-color var(--cursor-duration-fast) var(--ease);
 
     & svg {
       width: 14px;
       height: 14px;
     }
 
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-      outline-offset: -1px;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) {
       &:hover {
         background-color: var(--cursor-bg-tertiary);
         color: var(--cursor-icon-primary);
       }
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 1px var(--focus-ring);
     }
 
     &[data-copied] {
@@ -93,49 +81,51 @@
   }
 
   .ui-code-block-content {
-    box-sizing: border-box;
-    max-height: min(480px, 60vh);
     margin: 0;
-    padding: 10px 12px;
+    padding: 6px 0;
     overflow: auto;
     color: var(--text-primary);
     font-family: var(--font-monospace);
     font-size: var(--font-size-mini);
+    font-weight: 400;
     line-height: var(--cursor-line-height-base);
-    tab-size: 2;
-    scrollbar-width: thin;
-    scrollbar-color: var(--cursor-stroke-tertiary) transparent;
+    tab-size: 4;
     outline: none;
+
+    & code {
+      display: block;
+      min-width: fit-content;
+      padding-inline: 10px;
+      font: inherit;
+      white-space: pre;
+    }
+
+    &[data-wrap] code {
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
 
     &:focus-visible {
       box-shadow: inset 0 0 0 1px var(--focus-ring);
     }
 
-    & code {
-      font: inherit;
-    }
-  }
+    &[data-line-numbers] {
+      counter-reset: cursor-code-line;
 
-  .ui-code-block-content[data-wrap] {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .ui-code-block-content[data-line-numbers] {
-    padding-left: 0;
-
-    & code {
-      counter-reset: line;
+      & code {
+        padding-inline-start: 0;
+      }
     }
   }
 
   .ui-code-block-line {
-    counter-increment: line;
+    counter-increment: cursor-code-line;
 
     &::before {
-      content: counter(line);
-      box-sizing: border-box;
+      content: counter(cursor-code-line);
       display: inline-block;
+      box-sizing: border-box;
       min-width: 28px;
       padding-inline-end: 12px;
       color: var(--text-tertiary);

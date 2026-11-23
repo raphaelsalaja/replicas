@@ -2,26 +2,30 @@
   .ui-checkpoint {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     min-width: 0;
+    min-height: var(--cursor-height-md);
     color: var(--text-tertiary);
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: var(--font-size-mini);
     line-height: var(--cursor-line-height-sm);
+    -webkit-font-smoothing: antialiased;
 
     &::after {
       content: "";
+      order: 2;
       flex: 1;
-      height: 0;
-      margin-left: 4px;
-      border-top: 1px solid var(--cursor-stroke-tertiary);
+      min-width: 16px;
+      height: 1px;
+      background-color: var(--cursor-stroke-tertiary);
     }
   }
 
   .ui-checkpoint-icon {
-    display: flex;
+    display: inline-flex;
+    order: 0;
     flex-shrink: 0;
-    color: var(--cursor-icon-tertiary);
+    color: var(--cursor-icon-quaternary);
 
     & svg {
       width: 12px;
@@ -30,44 +34,49 @@
   }
 
   .ui-checkpoint-label {
-    font-weight: var(--font-weight-normal);
+    order: 1;
+    flex-shrink: 0;
     white-space: nowrap;
   }
 
   .ui-checkpoint-trigger {
-    order: 1;
-    box-sizing: border-box;
     display: inline-flex;
-    flex-shrink: 0;
     align-items: center;
-    height: 20px;
-    margin: 0 0 0 4px;
+    gap: 4px;
+    order: 3;
+    flex-shrink: 0;
+    height: var(--cursor-height-sm);
     padding: 0 6px;
-    border: none;
+    border: 0;
     border-radius: 4px;
-    background-color: transparent;
-    color: var(--cursor-icon-tertiary);
+    background: none;
+    color: var(--text-tertiary);
     font: inherit;
-    font-weight: var(--font-weight-normal);
+    white-space: nowrap;
     cursor: pointer;
+    outline: none;
     transition:
-      background-color var(--cursor-duration-fast) var(--ease),
-      color var(--cursor-duration-fast) var(--ease);
+      color var(--cursor-duration-fast) var(--ease),
+      background-color var(--cursor-duration-fast) var(--ease);
 
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-      outline-offset: -1px;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
         background-color: var(--cursor-bg-tertiary);
-        color: var(--cursor-icon-primary);
+        color: var(--text-primary);
       }
     }
 
-    &:active {
-      background-color: var(--cursor-bg-quaternary);
+    &:active:not([data-disabled]) {
+      transform: scale(0.97);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 1px var(--focus-ring);
+    }
+
+    &[data-disabled] {
+      color: var(--text-quaternary);
+      cursor: not-allowed;
     }
   }
 }

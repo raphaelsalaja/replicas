@@ -1,40 +1,47 @@
 [data-style="cursor"] {
   .ui-inline-citation-text {
-    text-decoration: underline;
-    text-decoration-color: var(--cursor-stroke-primary);
-    text-underline-offset: 2px;
+    border-radius: 3px;
+    transition: background-color var(--cursor-duration-fast) var(--ease);
+
+    &:has(+ .ui-inline-citation-trigger:is(:hover, [data-popup-open])) {
+      background-color: var(--cursor-bg-tertiary);
+    }
   }
 
   .ui-inline-citation-trigger {
-    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    margin-left: 0.15em;
-    padding: 0 2px;
+    height: 18px;
+    padding: 0 5px;
     border-radius: 4px;
-    background-color: transparent;
-    color: var(--cursor-text-link);
-    font-size: 0.85em;
-    font-style: normal;
-    font-weight: var(--font-weight-normal);
-    font-variant-numeric: tabular-nums;
+    background-color: var(--cursor-bg-tertiary);
+    color: var(--text-secondary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--cursor-line-height-sm);
     text-decoration: none;
+    vertical-align: 1px;
+    white-space: nowrap;
     outline: none;
-    cursor: pointer;
-    transition: background-color var(--cursor-duration-fast) var(--ease);
+    transition:
+      color var(--cursor-duration-fast) var(--ease),
+      background-color var(--cursor-duration-fast) var(--ease);
 
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) {
       &:hover {
-        background-color: var(--cursor-bg-accent-tertiary);
+        background-color: var(--cursor-bg-secondary);
+        color: var(--text-primary);
       }
     }
 
     &[data-popup-open] {
-      background-color: var(--cursor-bg-accent-tertiary);
+      background-color: var(--cursor-bg-secondary);
+      color: var(--text-primary);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 1px var(--focus-ring);
     }
   }
 
@@ -50,45 +57,35 @@
     width: 280px;
     max-width: var(--available-width);
     padding: 10px;
-    border-radius: 12px;
+    border-radius: var(--radius-dialog);
     background-color: var(--surface-bg);
     box-shadow:
       inset 0 0 0 1px var(--surface-border),
       var(--shadow-menu);
-    color: var(--surface-text);
+    color: var(--text-secondary);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
     line-height: var(--cursor-line-height-base);
-    letter-spacing: -0.08px;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    --ui-floating-anchor-offset-x: 0px;
-    --ui-floating-anchor-offset-y: 0px;
     transform-origin: var(--transform-origin);
     transition:
       opacity var(--cursor-duration-fast) var(--ease-sharp),
       transform var(--cursor-duration-fast) var(--ease-sharp);
 
-    &[data-side="top"] {
-      --ui-floating-anchor-offset-y: 2px;
-    }
-
-    &[data-side="bottom"] {
-      --ui-floating-anchor-offset-y: -2px;
-    }
-
-    &[data-side="left"] {
-      --ui-floating-anchor-offset-x: 2px;
-    }
-
-    &[data-side="right"] {
-      --ui-floating-anchor-offset-x: -2px;
-    }
-
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
-      transform: translate3d(var(--ui-floating-anchor-offset-x), var(--ui-floating-anchor-offset-y), 0) scale(0.98);
+      transform: scale(0.98);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity var(--cursor-duration-fast) var(--ease);
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+      }
     }
   }
 
@@ -96,6 +93,7 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
+    min-width: 0;
   }
 
   .ui-inline-citation-link {
@@ -105,35 +103,41 @@
     align-self: flex-start;
     max-width: 100%;
     border-radius: 4px;
-    color: var(--surface-text-muted);
+    color: var(--text-tertiary);
     font-size: var(--font-size-mini);
     line-height: var(--cursor-line-height-sm);
     text-decoration: none;
-    word-break: break-all;
     outline: none;
-    transition: color var(--cursor-duration-fast) var(--ease);
 
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text-secondary);
+      }
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        color: var(--surface-text-strong);
-      }
+    &:focus-visible {
+      box-shadow: 0 0 0 1px var(--focus-ring);
     }
   }
 
   .ui-inline-citation-icon {
-    display: flex;
+    display: inline-flex;
     flex-shrink: 0;
     color: var(--cursor-icon-tertiary);
 
-    & :is(svg, img) {
+    & svg,
+    & img {
       width: 14px;
       height: 14px;
       border-radius: 3px;
     }
+  }
+
+  .ui-inline-citation-host {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-inline-citation-hint {
@@ -147,26 +151,19 @@
 
   .ui-inline-citation-title {
     margin: 0;
-    color: var(--surface-text-strong);
-    font-weight: var(--font-weight-normal);
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
   }
 
   .ui-inline-citation-description {
-    display: -webkit-box;
     margin: 0;
-    overflow: hidden;
-    color: var(--text-secondary);
-    font-size: var(--font-size-small);
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
+    color: var(--text-tertiary);
   }
 
   .ui-inline-citation-quote {
-    margin: 0;
-    padding-left: 10px;
+    margin: 2px 0 0;
+    padding-left: 8px;
     border-left: 2px solid var(--cursor-stroke-secondary);
-    color: var(--text-secondary);
-    font-size: var(--font-size-mini);
-    line-height: var(--cursor-line-height-sm);
+    color: var(--text-tertiary);
   }
 }

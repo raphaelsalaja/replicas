@@ -1,56 +1,60 @@
 [data-style="cursor"] {
   .ui-suggestion-list {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
-    min-width: 0;
-    padding: 1px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
   }
 
   .ui-suggestion {
-    box-sizing: border-box;
     display: inline-flex;
-    flex-shrink: 0;
     align-items: center;
-    justify-content: center;
-    min-height: 22px;
-    margin: 0;
-    padding: 4px 8px;
-    border: none;
-    border-radius: 20px;
-    background-color: var(--cursor-bg-tertiary);
-    color: var(--text-primary);
-    font-family: inherit;
-    font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-medium);
-    line-height: 1;
+    gap: 4px;
+    box-sizing: border-box;
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid var(--cursor-stroke-tertiary);
+    border-radius: 999px;
+    background-color: var(--cursor-elevated);
+    color: var(--text-secondary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--cursor-line-height-base);
+    letter-spacing: -0.08px;
     white-space: nowrap;
+    -webkit-font-smoothing: antialiased;
     cursor: pointer;
+    outline: none;
     transition:
-      background-color var(--cursor-duration-normal) var(--ease),
-      transform var(--cursor-duration-instant) var(--ease-sharp);
+      color var(--cursor-duration-fast) var(--ease),
+      background-color var(--cursor-duration-fast) var(--ease),
+      border-color var(--cursor-duration-fast) var(--ease);
 
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-      outline-offset: 1px;
+    & svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--cursor-icon-tertiary);
     }
 
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--cursor-bg-secondary);
+        border-color: var(--cursor-stroke-secondary);
+        background-color: var(--cursor-bg-quaternary);
+        color: var(--text-primary);
       }
     }
 
     &:active:not([data-disabled]) {
-      transform: scale(0.98);
+      transform: scale(0.97);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 1px var(--focus-ring);
     }
 
     &[data-disabled] {
-      opacity: 0.5;
-      cursor: default;
+      color: var(--text-quaternary);
+      cursor: not-allowed;
     }
   }
 }

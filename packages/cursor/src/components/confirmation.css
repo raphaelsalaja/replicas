@@ -1,94 +1,111 @@
 [data-style="cursor"] {
   .ui-confirmation {
-    box-sizing: border-box;
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 8px 6px;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
     min-width: 0;
-    padding: 12px;
-    border: 1px solid var(--cursor-stroke-secondary);
-    border-radius: 12px;
-    background-color: var(--cursor-bg-editor);
-    color: var(--text-secondary);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: var(--cursor-line-height-base);
-    transition:
-      border-color var(--cursor-duration-normal) var(--ease),
-      background-color var(--cursor-duration-normal) var(--ease);
-  }
-
-  .ui-confirmation[data-state="pending"] {
-    border-color: var(--cursor-stroke-primary);
-  }
-
-  .ui-confirmation:is([data-state="approved"], [data-state="denied"]) {
-    border-color: var(--cursor-stroke-tertiary);
-    background-color: transparent;
-
-    .ui-confirmation-actions {
-      display: none;
-    }
+    padding: 10px 12px;
+    border: 1px solid var(--cursor-stroke-tertiary);
+    border-radius: var(--radius-dialog);
+    background-color: var(--cursor-elevated);
+    font-family: var(--font-regular);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-confirmation-icon {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    height: var(--cursor-line-height-base);
-    color: var(--cursor-icon-yellow);
-
-    & svg {
-      width: 14px;
-      height: 14px;
-    }
-  }
-
-  .ui-confirmation[data-state="approved"] .ui-confirmation-icon {
-    color: var(--cursor-icon-green);
-  }
-
-  .ui-confirmation[data-state="denied"] .ui-confirmation-icon {
-    color: var(--cursor-icon-quaternary);
+    display: none;
   }
 
   .ui-confirmation-content {
     display: flex;
-    flex: 1;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
     min-width: 0;
   }
 
   .ui-confirmation-title {
     margin: 0;
-    color: var(--text-secondary);
-    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--cursor-line-height-lg);
   }
 
   .ui-confirmation-description {
     margin: 0;
     color: var(--text-tertiary);
+    font-size: var(--font-size-small);
+    line-height: var(--cursor-line-height-base);
   }
 
   .ui-confirmation-code {
-    margin: 6px 0 0;
-    padding: 6px 10px;
-    overflow: auto;
+    margin: 4px 0 0;
+    padding: 6px 8px;
+    overflow-x: auto;
     border-radius: 6px;
     background-color: var(--cursor-bg-quaternary);
     color: var(--text-secondary);
     font-family: var(--font-monospace);
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-mini);
     line-height: var(--cursor-line-height-base);
-    white-space: pre-wrap;
+    white-space: pre;
   }
 
   .ui-confirmation-actions {
     display: flex;
-    flex-basis: 100%;
+    align-items: center;
     justify-content: flex-end;
     gap: 6px;
+  }
+
+  .ui-confirmation .ui-confirmation-actions .ui-button {
+    height: var(--cursor-height-md);
+    padding: 0 10px;
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+    line-height: var(--cursor-line-height-base);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--cursor-bg-tertiary);
+        color: var(--text-primary);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      transform: scale(0.97);
+    }
+  }
+
+  .ui-confirmation .ui-confirmation-actions .ui-button[data-variant="primary"] {
+    background-color: var(--cursor-question-fill);
+    color: var(--cursor-on-question);
+    font-weight: var(--font-weight-medium);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--cursor-question-fill-hover);
+        color: var(--cursor-on-question);
+      }
+    }
+  }
+
+  .ui-confirmation:is([data-state="approved"], [data-state="denied"]) {
+    gap: 6px;
+    background-color: transparent;
+
+    & .ui-confirmation-title {
+      color: var(--text-tertiary);
+      font-size: var(--font-size-small);
+      line-height: var(--cursor-line-height-base);
+    }
+  }
+
+  .ui-confirmation[data-state="denied"] .ui-confirmation-code {
+    color: var(--text-quaternary);
+    text-decoration-line: line-through;
   }
 }

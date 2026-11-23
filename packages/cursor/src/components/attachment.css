@@ -1,60 +1,63 @@
 [data-style="cursor"] {
   .ui-attachment {
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    max-width: 240px;
-    height: 24px;
-    padding: 0 4px;
-    border: 1px solid var(--cursor-stroke-secondary);
-    border-radius: var(--radius-rounded);
-    background-color: transparent;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+    width: 96px;
+    height: 60px;
+    padding: 6px 8px;
+    border: 1px solid color-mix(in srgb, var(--cursor-stroke-tertiary) 72%, transparent);
+    border-radius: var(--radius-control);
+    background-color: color-mix(in srgb, var(--cursor-elevated) 60%, transparent);
     color: var(--text-secondary);
     font-family: var(--font-regular);
-    font-size: var(--font-size-mini);
-    line-height: var(--cursor-line-height-sm);
-    white-space: nowrap;
-  }
+    -webkit-font-smoothing: antialiased;
 
-  .ui-attachment:has(.ui-attachment-info) {
-    gap: 8px;
-    height: auto;
-    padding: 4px 6px 4px 4px;
-    border-color: color-mix(in srgb, var(--cursor-stroke-tertiary) 72%, transparent);
-    border-radius: var(--radius-control);
-    background-color: var(--cursor-bg-editor);
+    &[data-type="image"] {
+      width: 64px;
+      height: 64px;
+      padding: 0;
+      background-color: var(--cursor-bg-quaternary);
+    }
   }
 
   .ui-attachment-preview {
-    box-sizing: border-box;
-    display: flex;
-    flex-shrink: 0;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
-    overflow: hidden;
-    border-radius: 4px;
+    gap: 4px;
+    min-width: 0;
     color: var(--cursor-icon-tertiary);
 
-    & svg {
-      width: 14px;
-      height: 14px;
+    & > svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
     }
 
     & img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
   }
 
-  .ui-attachment:has(.ui-attachment-info) .ui-attachment-preview {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
-    background-color: var(--cursor-bg-tertiary);
+  .ui-attachment[data-type="image"] .ui-attachment-preview {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(var(--radius-control) - 1px);
+  }
+
+  .ui-attachment-extension {
+    color: var(--text-tertiary);
+    font-size: 10px;
+    font-weight: var(--font-weight-medium);
+    line-height: 12px;
+    letter-spacing: 0.02em;
   }
 
   .ui-attachment-info {
@@ -64,56 +67,53 @@
   }
 
   .ui-attachment-name {
+    display: block;
     min-width: 0;
     overflow: hidden;
-    color: var(--text-primary);
-    font-weight: var(--font-weight-normal);
+    color: var(--text-secondary);
+    font-size: var(--font-size-micro);
+    line-height: var(--cursor-line-height-sm);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .ui-attachment:has(.ui-attachment-info) .ui-attachment-name {
-    font-size: var(--font-size-small);
-    line-height: var(--cursor-line-height-base);
-  }
-
   .ui-attachment-meta {
-    color: var(--text-tertiary);
+    display: none;
   }
 
   .ui-attachment-remove {
-    box-sizing: border-box;
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
     width: 16px;
     height: 16px;
-    margin: 0;
     padding: 0;
-    border: none;
-    border-radius: var(--radius-rounded);
-    background-color: transparent;
-    color: var(--cursor-icon-tertiary);
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--cursor-bg-media);
+    box-shadow: 0 0 0 1px var(--cursor-stroke-media);
+    color: var(--cursor-text-media);
     cursor: pointer;
-    transition:
-      background-color var(--cursor-duration-fast) var(--ease),
-      color var(--cursor-duration-fast) var(--ease);
+    transform: translate(25%, -25%);
+    outline: none;
+    transition: background-color var(--cursor-duration-fast) var(--ease);
 
     & svg {
       width: 10px;
       height: 10px;
     }
 
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--cursor-bg-media-hover);
+      }
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        background-color: var(--cursor-bg-tertiary);
-        color: var(--cursor-icon-primary);
-      }
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--focus-ring);
     }
   }
 }
