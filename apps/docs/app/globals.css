@@ -505,8 +505,7 @@ html:has(.nav-sheet[open]) {
   border-radius: 0;
 }
 
-.style-scope-portal {
-  position: relative;
+.style-scope-portal [data-base-ui-portal] > * {
   z-index: 1;
 }
 
