@@ -41,10 +41,6 @@
         color: var(--grok-text-primary);
       }
     }
-
-    &[data-panel-open] {
-      color: var(--grok-text-primary);
-    }
   }
 
   .ui-sources-icon {

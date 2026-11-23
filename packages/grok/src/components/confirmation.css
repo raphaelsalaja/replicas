@@ -5,10 +5,13 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--grok-space-3);
     min-width: 0;
-    padding: var(--grok-space-3) var(--grok-space-4) var(--grok-space-3) var(--grok-space-3);
-    border: 1px solid var(--grok-border-secondary);
-    border-radius: var(--grok-radius-panel);
+    padding: var(--grok-space-3-5) var(--grok-space-4) var(--grok-space-4) var(--grok-space-3);
+    border: none;
+    border-radius: var(--grok-radius-xl);
     background-color: var(--grok-bg-elevated);
+    box-shadow:
+      0 0 0 var(--grok-border-width-hairline) var(--grok-border-tertiary-translucent),
+      var(--grok-elevation-raised);
     color: var(--grok-text-primary);
     font-family: var(--grok-font-sans);
     font-size: var(--grok-font-size-chrome);
@@ -92,12 +95,12 @@
     display: flex;
     grid-column: 1 / -1;
     justify-content: flex-end;
-    gap: var(--grok-space-2);
+    gap: var(--grok-space-1-5);
   }
 
   .ui-confirmation:is([data-state="approved"], [data-state="denied"]) {
-    border-color: var(--grok-border-tertiary);
     background-color: transparent;
+    box-shadow: 0 0 0 var(--grok-border-width-hairline) var(--grok-border-tertiary-translucent);
 
     & .ui-confirmation-actions {
       display: none;

@@ -126,28 +126,10 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
-
-    &[data-line-numbers] code {
-      counter-reset: grok-code-line;
-    }
   }
 
   .ui-code-block:not(:has(.ui-code-block-header)) .ui-code-block-content {
     padding-top: var(--grok-space-3);
-  }
-
-  .ui-code-block-line {
-    counter-increment: grok-code-line;
-
-    &::before {
-      content: counter(grok-code-line);
-      display: inline-block;
-      width: 2ch;
-      margin-right: var(--grok-space-4);
-      color: var(--grok-text-quaternary);
-      text-align: right;
-      user-select: none;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

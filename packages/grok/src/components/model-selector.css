@@ -39,6 +39,11 @@
     }
   }
 
+  .ui-model-selector-trigger-icon,
+  .ui-model-selector-detail {
+    display: none;
+  }
+
   .ui-model-selector-chevron {
     flex-shrink: 0;
     align-self: center;
