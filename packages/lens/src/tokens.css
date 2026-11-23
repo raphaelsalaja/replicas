@@ -91,6 +91,32 @@
   --lens-code-inline: #474645;
   --lens-ring-code: 0 0 0 1px var(--lens-code-stroke);
   --lens-tracking-code-tab: -0.15px;
+  --lens-code-title: #878787;
+  --lens-code-highlight: #ddefff;
+  --lens-code-pill-bg: #fafafa;
+  --lens-code-pill-ring: inset 0 0 0 1px #e8e8e8;
+  --lens-syntax-keyword: #d73a49;
+  --lens-syntax-string: #005cc5;
+  --lens-syntax-function: #6f42c1;
+
+  --lens-docs-heading: #1a1a1a;
+  --lens-docs-body: #5f5f5f;
+  --lens-docs-muted: #848281;
+  --lens-docs-step: rgb(55 55 55 / 80%);
+  --lens-tracking-palette: -0.09px;
+
+  --lens-callout-success-bg: rgb(12 172 55 / 7%);
+  --lens-callout-success-stroke: rgb(4 169 51 / 11%);
+  --lens-callout-success-text: rgb(58 121 83);
+  --lens-callout-warning-bg: rgb(255 190 10 / 9%);
+  --lens-callout-warning-stroke: rgb(255 192 0 / 20%);
+  --lens-callout-warning-icon: rgb(246 195 15);
+  --lens-callout-danger-bg: rgb(255 25 49 / 4%);
+  --lens-callout-danger-stroke: rgb(240 0 32 / 12%);
+  --lens-callout-danger-text: rgb(196 30 48);
+
+  --lens-ring-card: inset 0 0 0 1px rgb(0 0 0 / 10%), 0 1px 2px rgb(0 0 0 / 2%);
+  --lens-shadow-palette: 0 2px 8px rgb(0 0 0 / 4%), 0 0 0 1px var(--lens-hairline);
 
   --lens-box-shadow-menu: 0 1px 5px 0 #0000000d;
   --lens-box-shadow-button: 0 1px 2px 0 #00000005;
@@ -339,6 +365,31 @@
   --lens-code-muted: #6e7681;
   --lens-code-icon: #9a9998;
   --lens-code-inline: #c8c7c6;
+  --lens-code-title: #8d8c8b;
+  --lens-code-highlight: rgb(56 139 253 / 15%);
+  --lens-code-pill-bg: #242527;
+  --lens-code-pill-ring: inset 0 0 0 1px #ffffff17;
+  --lens-syntax-keyword: #f97583;
+  --lens-syntax-string: #79b8ff;
+  --lens-syntax-function: #b392f0;
+
+  --lens-docs-heading: #f4f4f5;
+  --lens-docs-body: #a3a3a6;
+  --lens-docs-muted: #8d8c8b;
+  --lens-docs-step: #ececedcc;
+
+  --lens-callout-success-bg: rgb(44 194 86 / 9%);
+  --lens-callout-success-stroke: rgb(44 194 86 / 18%);
+  --lens-callout-success-text: rgb(118 204 146);
+  --lens-callout-warning-bg: rgb(255 190 10 / 9%);
+  --lens-callout-warning-stroke: rgb(255 192 0 / 20%);
+  --lens-callout-warning-icon: rgb(246 195 15);
+  --lens-callout-danger-bg: rgb(255 59 79 / 8%);
+  --lens-callout-danger-stroke: rgb(255 59 79 / 20%);
+  --lens-callout-danger-text: rgb(255 122 135);
+
+  --lens-ring-card: inset 0 0 0 1px #ffffff1a, 0 1px 2px #00000026;
+  --lens-shadow-palette: 0 8px 24px #00000052, 0 0 0 1px var(--lens-hairline);
 
   --lens-box-shadow-menu: 0 1px 5px 0 #00000040;
   --lens-box-shadow-button: 0 1px 2px 0 #00000026;

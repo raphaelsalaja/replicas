@@ -14,26 +14,65 @@
   }
 
   .ui-code-block-header {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 8px;
     height: 42px;
     padding: 0 9px 0 16px;
     background: var(--lens-code-header);
-    box-shadow: 0 -1px 0 0 var(--lens-code-stroke) inset;
+    box-shadow: inset 0 -1px 0 0 var(--lens-code-stroke);
   }
 
   .ui-code-block-title {
+    display: flex;
     flex: 1;
+    align-items: center;
+    gap: 8px;
     min-width: 0;
     overflow: hidden;
-    color: var(--lens-text-strong);
+    color: var(--lens-code-title);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 17px;
     letter-spacing: var(--lens-tracking-code-tab);
     text-overflow: ellipsis;
     white-space: nowrap;
+
+    &::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round' d='M3 1.6h5.2L11 4.4v7.6a.4.4 0 0 1-.4.4H3a.4.4 0 0 1-.4-.4V2a.4.4 0 0 1 .4-.4zM8 1.6v3h3'/%3E%3C/svg%3E") center / 14px no-repeat;
+    }
+  }
+
+  .ui-code-block:is([data-language="ts"], [data-language="tsx"], [data-language="js"], [data-language="jsx"])
+    .ui-code-block-title::before {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0 1px 0.5px 0;
+    border-radius: 1.5px;
+    mask: none;
+    color: var(--lens-code-header);
+    font-family: var(--font-regular);
+    font-size: 6.5px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.1px;
+    background: var(--lens-code-title);
+  }
+
+  .ui-code-block:is([data-language="ts"], [data-language="tsx"]) .ui-code-block-title::before {
+    content: "TS";
+  }
+
+  .ui-code-block:is([data-language="js"], [data-language="jsx"]) .ui-code-block-title::before {
+    content: "JS";
   }
 
   .ui-code-block-actions {
@@ -67,7 +106,7 @@
 
     @media (hover: hover) {
       &:hover {
-        color: var(--lens-text-primary);
+        color: var(--lens-docs-heading);
       }
     }
 
@@ -76,7 +115,7 @@
     }
 
     &[data-copied] {
-      color: var(--lens-green);
+      color: var(--lens-callout-success-text);
     }
   }
 
@@ -108,12 +147,18 @@
   }
 
   .ui-code-block-content[data-line-numbers] {
+    padding-inline: 0;
+
     & code {
+      display: block;
       counter-reset: line;
     }
   }
 
   .ui-code-block-line {
+    display: block;
+    min-height: 22px;
+    padding: 0 32px 0 16px;
     counter-increment: line;
 
     &::before {

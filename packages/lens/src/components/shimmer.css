@@ -13,18 +13,18 @@
     display: inline-block;
     background: linear-gradient(
         90deg,
-        var(--lens-text-tertiary) 35%,
-        var(--lens-text-primary) 50%,
-        var(--lens-text-tertiary) 65%
+        var(--lens-docs-muted) 35%,
+        var(--lens-docs-heading) 50%,
+        var(--lens-docs-muted) 65%
       )
       0 0 / 300% 100%;
     background-clip: text;
     color: transparent;
     font-family: inherit;
-    font-size: 13px;
-    font-weight: 450;
+    font-size: 14px;
+    font-weight: 500;
     line-height: 20px;
-    letter-spacing: var(--lens-tracking-13);
+    letter-spacing: var(--lens-tracking-palette);
     animation: lens-shimmer-sweep var(--duration-skeleton) ease-in-out infinite;
   }
 
@@ -32,7 +32,7 @@
     .ui-shimmer {
       animation: none;
       background: none;
-      color: var(--lens-text-secondary);
+      color: var(--lens-docs-muted);
     }
   }
 }

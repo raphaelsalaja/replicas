@@ -4,24 +4,31 @@
     align-items: center;
     gap: 8px;
     min-width: 0;
-    color: var(--lens-text-tertiary);
+    color: var(--lens-docs-muted);
     font-family: inherit;
     font-size: 12px;
     line-height: 18px;
-    letter-spacing: var(--lens-tracking-12);
+
+    &::before {
+      content: "";
+      flex: 0 0 12px;
+      height: 1px;
+      background: var(--lens-code-stroke);
+    }
 
     &::after {
       content: "";
       flex: 1;
       height: 1px;
-      margin-left: 4px;
-      background: var(--lens-stroke);
+      background: var(--lens-code-stroke);
+      order: 1;
     }
   }
 
   .ui-checkpoint-icon {
     display: flex;
     flex-shrink: 0;
+    color: var(--lens-docs-muted);
 
     & svg {
       width: 14px;
@@ -30,40 +37,61 @@
   }
 
   .ui-checkpoint-label {
-    font-weight: 450;
-    white-space: nowrap;
+    flex-shrink: 0;
+    color: var(--lens-docs-muted);
+    font-weight: 600;
   }
 
   .ui-checkpoint-trigger {
-    order: 1;
     box-sizing: border-box;
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    height: auto;
+    gap: 6px;
+    height: 24px;
     margin: 0;
-    padding: 4px 8px;
+    padding: 0 8px;
     border: none;
     border-radius: 6px;
     outline: 3px solid transparent;
-    outline-offset: 0;
     background: var(--lens-blackberry-black-a03);
     color: var(--lens-text-secondary);
-    font: inherit;
+    font-family: inherit;
+    font-size: 12px;
     font-weight: 450;
+    line-height: 18px;
+    letter-spacing: var(--lens-tracking-12);
+    white-space: nowrap;
     cursor: pointer;
+    order: 2;
     transition: all var(--duration-short);
 
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
     @media (hover: hover) {
-      &:hover {
-        background: var(--lens-blackberry-black-a05);
-        color: var(--lens-text-primary);
+      &:hover:not(:disabled, [data-disabled]) {
+        background: var(--lens-white-hover);
+        color: var(--lens-docs-heading);
       }
     }
 
     &:focus-visible {
       outline-color: var(--lens-blackberry-black-a3);
       outline-offset: 2px;
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkpoint-trigger {
+      transition: none;
     }
   }
 }

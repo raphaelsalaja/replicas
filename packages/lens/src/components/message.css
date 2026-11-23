@@ -2,14 +2,10 @@
   .ui-message {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    align-items: flex-start;
+    gap: 6px;
     min-width: 0;
-    color: var(--lens-text-primary);
     font-family: inherit;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
-    letter-spacing: var(--lens-tracking-14);
   }
 
   .ui-message[data-from="user"] {
@@ -17,35 +13,52 @@
   }
 
   .ui-message-content {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    box-sizing: border-box;
     min-width: 0;
+    max-width: 100%;
+    color: var(--lens-docs-body);
+    font-size: 14px;
+    line-height: 22px;
     overflow-wrap: anywhere;
 
-    & > p {
+    & p {
       margin: 0;
+    }
+
+    & p + p {
+      margin-top: 12px;
+    }
+
+    & .ui-reasoning {
+      margin-bottom: 4px;
+    }
+
+    & code {
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: var(--lens-code-pill-bg);
+      box-shadow: var(--lens-code-pill-ring);
+      color: var(--lens-code-inline);
+      font-family: var(--font-monospace);
+      font-size: 13px;
     }
   }
 
   .ui-message[data-from="user"] .ui-message-content {
     max-width: 80%;
-    padding: 10px 14px;
+    padding: 8px 12px;
     border-radius: 12px;
     background: var(--lens-background-quaternary);
-    color: var(--lens-text-primary);
+    color: var(--lens-docs-heading);
+    font-size: 14px;
+    line-height: 21px;
   }
 
   .ui-message-actions {
     display: flex;
     align-items: center;
     gap: 2px;
-    margin-left: -4px;
-  }
-
-  .ui-message[data-from="user"] .ui-message-actions {
-    margin-right: -4px;
-    margin-left: 0;
+    margin-left: -6px;
   }
 
   .ui-message-action {
@@ -53,17 +66,19 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     margin: 0;
     padding: 0;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     outline: none;
     background: transparent;
-    color: var(--lens-text-secondary);
+    color: var(--lens-docs-muted);
     cursor: pointer;
-    transition: all var(--duration-short);
+    transition:
+      background-color var(--duration-short),
+      color var(--duration-short);
 
     & svg {
       width: 16px;
@@ -71,23 +86,26 @@
     }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        color: var(--lens-blackberry-black);
+      &:hover {
+        background: var(--lens-background-tertiary);
+        color: var(--lens-docs-heading);
       }
     }
 
     &:focus-visible {
-      color: var(--lens-blackberry-black);
       box-shadow: var(--lens-focus-element);
+      color: var(--lens-docs-heading);
     }
 
     &[data-pressed] {
-      color: var(--lens-blackberry-black);
+      background: var(--lens-background-quaternary);
+      color: var(--lens-docs-heading);
     }
+  }
 
-    &[data-disabled] {
-      opacity: 0.5;
-      cursor: not-allowed;
+  @media (prefers-reduced-motion: reduce) {
+    .ui-message-action {
+      transition: none;
     }
   }
 }

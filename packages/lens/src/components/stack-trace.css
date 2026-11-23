@@ -1,45 +1,45 @@
 [data-style="lens"] {
   .ui-stack-trace {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--lens-text-secondary);
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--lens-code-header);
+    box-shadow: var(--lens-ring-code);
+    color: var(--lens-docs-body);
     font-family: inherit;
-    font-size: 13px;
-    line-height: 20px;
-    letter-spacing: var(--lens-tracking-13);
+    font-size: 14px;
   }
 
   .ui-stack-trace-trigger {
     box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    align-self: flex-start;
     gap: 8px;
-    max-width: 100%;
-    height: 30px;
+    width: 100%;
+    height: 42px;
     margin: 0;
-    padding: 0 8px 0 6px;
+    padding: 0 12px 0 16px;
     border: none;
-    border-radius: 6px;
     outline: none;
-    background: transparent;
-    color: var(--lens-text-menu-destructive);
+    background: var(--lens-code-header);
+    color: var(--lens-docs-heading);
     font: inherit;
-    font-weight: 450;
+    line-height: 17px;
+    letter-spacing: var(--lens-tracking-code-tab);
     text-align: start;
     user-select: none;
     cursor: pointer;
-    transition: all var(--duration-short);
+    transition: box-shadow var(--duration-short) var(--ease-snappy);
 
-    @media (hover: hover) {
-      &:hover {
-        background: var(--lens-red-tint);
-      }
+    &[data-panel-open] {
+      box-shadow: inset 0 -1px 0 0 var(--lens-code-stroke);
     }
 
     &:focus-visible {
-      box-shadow: var(--lens-focus-element);
+      box-shadow: inset 0 0 0 1px var(--lens-blackberry-black-a2);
     }
   }
 
@@ -55,7 +55,10 @@
   }
 
   .ui-stack-trace-title {
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
+    font-weight: 500;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -64,7 +67,7 @@
     width: 16px;
     height: 16px;
     flex-shrink: 0;
-    color: var(--lens-text-tertiary);
+    color: var(--lens-code-icon);
     transition: transform var(--duration-short) var(--ease-snappy);
 
     [data-panel-open] > & {
@@ -75,33 +78,25 @@
   .ui-stack-trace-content {
     box-sizing: border-box;
     height: var(--collapsible-panel-height);
-    padding: 4px 0 8px 30px;
     overflow: hidden;
-    transition:
-      height var(--duration-short) var(--ease-snappy),
-      padding-block var(--duration-short) var(--ease-snappy);
+    background: var(--lens-code-bg);
+    transition: height var(--duration-short) var(--ease-snappy);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
     }
   }
 
   .ui-stack-trace-error {
     margin: 0;
-    padding: 12px 16px 4px;
-    border-radius: 8px 8px 0 0;
-    background: var(--lens-code-bg);
-    box-shadow:
-      1px 0 0 var(--lens-code-stroke) inset,
-      -1px 0 0 var(--lens-code-stroke) inset,
-      0 1px 0 var(--lens-code-stroke) inset;
-    color: var(--lens-text-menu-destructive);
+    padding: 12px 16px;
+    background: var(--lens-callout-danger-bg);
+    box-shadow: inset 0 -1px 0 0 var(--lens-callout-danger-stroke);
+    color: var(--lens-callout-danger-text);
     font-family: var(--font-monospace);
     font-size: 13px;
     line-height: 20px;
-    letter-spacing: normal;
     overflow-wrap: anywhere;
   }
 
@@ -111,40 +106,44 @@
 
   .ui-stack-trace-frames {
     margin: 0;
-    padding: 0 16px 12px;
-    border-radius: 0 0 8px 8px;
-    background: var(--lens-code-bg);
-    box-shadow:
-      1px 0 0 var(--lens-code-stroke) inset,
-      -1px 0 0 var(--lens-code-stroke) inset,
-      0 -1px 0 var(--lens-code-stroke) inset;
+    padding: 10px 0;
+    list-style: none;
     font-family: var(--font-monospace);
     font-size: 13px;
-    line-height: 20px;
-    letter-spacing: normal;
-    list-style: none;
+    line-height: 22px;
   }
 
   .ui-stack-trace-frame {
+    padding: 0 16px 0 32px;
     overflow: hidden;
     color: var(--lens-code-text);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .ui-stack-trace-frame[data-internal] {
-    color: var(--lens-code-muted);
+    text-indent: -16px;
+    overflow-wrap: anywhere;
   }
 
   .ui-stack-trace-at {
     color: var(--lens-code-muted);
   }
 
-  .ui-stack-trace-location {
-    color: var(--lens-code-inline);
+  .ui-stack-trace-function {
+    color: var(--lens-syntax-function);
   }
 
-  .ui-stack-trace-frame[data-internal] .ui-stack-trace-location {
-    color: inherit;
+  .ui-stack-trace-location {
+    color: var(--lens-syntax-string);
+  }
+
+  .ui-stack-trace-frame[data-internal] {
+    & .ui-stack-trace-function,
+    & .ui-stack-trace-location {
+      color: var(--lens-code-muted);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-stack-trace-content,
+    .ui-stack-trace-chevron {
+      transition: none;
+    }
   }
 }

@@ -1,15 +1,22 @@
+@keyframes lens-chat-scroll-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
+}
+
 [data-style="lens"] {
   .ui-chat {
     position: relative;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    min-width: 0;
     min-height: 0;
-    color: var(--lens-text-primary);
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--lens-white);
+    box-shadow: var(--lens-ring-card);
     font-family: inherit;
-    font-size: 14px;
-    line-height: 21px;
-    letter-spacing: var(--lens-tracking-14);
   }
 
   .ui-chat-viewport {
@@ -18,15 +25,15 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    scrollbar-color: var(--lens-blackberry-black-a1) transparent;
-    outline: none;
+    scrollbar-color: var(--lens-blackberry-black-a2) transparent;
   }
 
   .ui-chat-content {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    padding: 20px 4px;
+    gap: 20px;
+    padding: 20px 20px 24px;
   }
 
   .ui-chat-scroll-button {
@@ -42,14 +49,19 @@
     margin: 0;
     padding: 0;
     border: none;
-    border-radius: 8px;
+    border-radius: 50%;
     outline: none;
     background: var(--lens-white);
-    box-shadow: var(--lens-ring-control), var(--lens-box-shadow-menu);
-    color: var(--lens-text-primary);
-    translate: -50% 0;
+    box-shadow:
+      var(--lens-ring-card),
+      0 4px 12px rgb(0 0 0 / 8%);
+    color: var(--lens-docs-heading);
     cursor: pointer;
-    transition: all var(--duration-short);
+    transform: translateX(-50%);
+    transition:
+      background-color var(--duration-short),
+      color var(--duration-short);
+    animation: lens-chat-scroll-in var(--duration-popup) var(--ease-swift-out);
 
     & svg {
       width: 16px;
@@ -58,12 +70,14 @@
 
     @media (hover: hover) {
       &:hover {
-        background: var(--lens-white-hover);
+        background: var(--lens-background-tertiary);
+        color: var(--lens-docs-heading);
       }
     }
 
     &:focus-visible {
       box-shadow: var(--lens-ring-control-focus);
+      color: var(--lens-docs-heading);
     }
   }
 
@@ -73,25 +87,32 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    padding: 40px 16px;
+    gap: 6px;
+    padding: 40px 24px;
     text-align: center;
   }
 
   .ui-chat-empty-title {
     margin: 0;
-    color: var(--lens-text-primary);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 21px;
-    letter-spacing: var(--lens-tracking-14);
+    color: var(--lens-docs-heading);
+    font-size: 18px;
+    font-weight: 550;
+    line-height: 26px;
+    letter-spacing: -0.3px;
   }
 
   .ui-chat-empty-description {
+    max-width: 320px;
     margin: 0;
-    color: var(--lens-text-secondary);
-    font-size: 13px;
-    line-height: 20px;
-    letter-spacing: var(--lens-tracking-13);
+    color: var(--lens-docs-body);
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chat-scroll-button {
+      animation: none;
+      transition: none;
+    }
   }
 }
