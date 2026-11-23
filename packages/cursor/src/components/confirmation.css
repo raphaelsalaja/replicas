@@ -27,9 +27,9 @@
   .ui-confirmation-title {
     margin: 0;
     color: var(--text-primary);
-    font-size: var(--font-size-regular);
+    font-size: var(--cursor-font-size-transcript);
     font-weight: var(--font-weight-normal);
-    line-height: var(--cursor-line-height-lg);
+    line-height: var(--cursor-line-height-transcript);
   }
 
   .ui-confirmation-description {

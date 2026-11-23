@@ -46,7 +46,7 @@
   .ui-message-actions {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
     margin-inline: -5px;
   }
 
@@ -88,6 +88,10 @@
 
     &:focus-visible {
       box-shadow: 0 0 0 1px var(--focus-ring);
+    }
+
+    &[aria-pressed] {
+      order: -1;
     }
 
     &[data-pressed] {
