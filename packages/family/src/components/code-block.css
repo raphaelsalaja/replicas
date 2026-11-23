@@ -5,10 +5,10 @@
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
-    border-radius: 1rem;
+    border-radius: var(--radius-control);
     background: var(--code-background);
     color: var(--body-color);
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
   }
 
@@ -16,8 +16,8 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 2.625rem;
-    padding: 0.5rem 0.625rem 0.5rem 1rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
     box-shadow: inset 0 -1px 0 var(--input-background-secondary);
   }
 
@@ -29,7 +29,7 @@
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
     line-height: 1.125rem;
-    letter-spacing: -0.008125rem;
+    letter-spacing: var(--letter-spacing-regular);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -38,7 +38,7 @@
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.125rem;
   }
 
   .ui-code-block-copy {
@@ -48,41 +48,66 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.625rem;
-    height: 1.625rem;
+    width: 1.75rem;
+    height: 1.75rem;
     margin: 0;
-    padding: 0.25rem;
+    padding: 0;
     border: 0;
     border-radius: var(--radius-badge);
     outline: none;
     background: none;
     color: var(--icon-color);
     cursor: pointer;
-    transition: all 0.4s var(--ease-swift-out);
+    transition:
+      color var(--duration-icon),
+      transform var(--duration-spring-snappy) var(--ease-spring-snappy);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--input-background-secondary);
+      opacity: 0;
+      transform: scale(0.5);
+      transition:
+        opacity var(--duration-icon),
+        transform var(--duration-icon);
+    }
 
     & svg {
       width: 1rem;
       height: 1rem;
-      transition: inherit;
     }
 
     @media (hover: hover) {
       &:hover {
         color: var(--icon-color-hover);
+
+        &::before {
+          opacity: 1;
+          transform: none;
+          transition-duration: var(--duration-control);
+        }
       }
     }
 
+    &:active {
+      transform: scale(0.88);
+      transition-duration: var(--duration-press);
+    }
+
     &:focus-visible {
-      outline: 0.125rem solid var(--focus-color);
-      outline-offset: 0.125rem;
+      box-shadow: 0 0 0 2px var(--focus-color);
     }
 
     &[data-copied] {
-      color: var(--icon-color-hover);
+      color: var(--valid);
       pointer-events: none;
 
       & svg {
-        animation: family-code-block-copied 0.4s var(--ease-swift-out) both;
+        animation: family-code-block-copied var(--duration-spring-snappy) var(--ease-spring-snappy) both;
       }
     }
   }
@@ -91,7 +116,7 @@
     box-sizing: border-box;
     max-height: 22.5rem;
     margin: 0;
-    padding: 1rem;
+    padding: 0.875rem 1rem 1rem;
     overflow: auto;
     outline: none;
     color: var(--body-color);
@@ -99,6 +124,7 @@
     font-size: var(--font-size-mini);
     line-height: 1.375rem;
     tab-size: 2;
+    scrollbar-width: thin;
 
     &:focus-visible {
       box-shadow: inset 0 0 0 2px var(--primary);
@@ -136,7 +162,20 @@
     }
   }
 
+  &[data-theme="dark"] .ui-code-block-copy::before {
+    background: var(--body-bg-tertiary);
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .ui-code-block-copy,
+    .ui-code-block-copy::before {
+      transition: color var(--duration-icon);
+    }
+
+    .ui-code-block-copy:active {
+      transform: none;
+    }
+
     .ui-code-block-copy[data-copied] svg {
       animation: none;
     }
@@ -146,7 +185,7 @@
 @keyframes family-code-block-copied {
   from {
     opacity: 0;
-    transform: rotate(-90deg) scale(0.2);
+    transform: scale(0.4) rotate(-45deg);
   }
 
   to {

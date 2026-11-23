@@ -14,11 +14,12 @@
     background-repeat: repeat-x;
     background-clip: text;
     color: transparent;
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
+    line-height: 1.125rem;
     letter-spacing: var(--letter-spacing-small);
-    animation: family-shimmer-loading 0.8s linear infinite forwards;
+    animation: family-shimmer-loading 0.8s linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {

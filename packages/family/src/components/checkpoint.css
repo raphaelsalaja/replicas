@@ -3,24 +3,29 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    min-width: 0;
     color: var(--body-color-muted);
-    font-family: inherit;
-    font-size: var(--font-size-mini);
-    line-height: 1.125rem;
-    letter-spacing: -0.008125rem;
+    font-family: var(--font-regular);
 
+    &::before,
     &::after {
       content: "";
       flex: 1;
       height: 1px;
-      margin-left: 0.25rem;
       background: var(--hr-color);
+    }
+
+    &::before {
+      margin-right: 0.25rem;
+    }
+
+    &::after {
+      order: 10;
+      margin-left: 0.25rem;
     }
   }
 
   .ui-checkpoint-icon {
-    display: flex;
+    display: inline-flex;
     flex-shrink: 0;
     color: var(--icon-color);
 
@@ -31,42 +36,75 @@
   }
 
   .ui-checkpoint-label {
+    flex-shrink: 0;
+    font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
-    white-space: nowrap;
+    line-height: 1rem;
+    letter-spacing: var(--letter-spacing-regular);
   }
 
   .ui-checkpoint-trigger {
-    order: 1;
+    position: relative;
+    isolation: isolate;
     box-sizing: border-box;
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    margin: 0;
-    padding: 0.25rem 0.75rem;
+    justify-content: center;
+    height: 1.75rem;
+    margin: 0 0 0 0.25rem;
+    padding: 0 0.75rem;
     border: 0;
-    border-radius: 2rem;
+    border-radius: var(--radius-pill);
     outline: none;
-    background: var(--body-bg-secondary);
-    color: var(--icon-color);
-    font: inherit;
-    font-weight: var(--font-weight-medium);
+    background: var(--button-secondary-background);
+    color: var(--body-color);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-button);
+    letter-spacing: var(--letter-spacing-regular);
     cursor: pointer;
-    transition: all 0.4s var(--ease-swift-out);
+    transition: transform var(--duration-button);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--button-secondary-overlay);
+      opacity: 0;
+      transition: opacity var(--duration-button);
+      pointer-events: none;
+    }
 
     @media (hover: hover) {
-      &:hover {
-        color: var(--icon-color-hover);
+      &:hover::after {
+        opacity: 1;
       }
     }
 
     &:active {
-      transform: scale(0.98);
+      transform: scale(0.96);
       transition-duration: var(--duration-press);
     }
 
     &:focus-visible {
-      outline: 0.125rem solid var(--focus-color);
-      outline-offset: 0.125rem;
+      box-shadow:
+        0 0 0 2px var(--body-bg),
+        0 0 0 4px var(--primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkpoint-trigger,
+    .ui-checkpoint-trigger:active {
+      transform: none;
+      transition: none;
     }
   }
 }

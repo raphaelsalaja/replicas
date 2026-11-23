@@ -80,6 +80,10 @@
   --valid-800: #1a642d;
   --verified: #4dafff;
   --wallet-offYellow: #eab308;
+  --card-teal-01: #0fcccc;
+  --card-teal-02: #59d9d9;
+  --card-yellow-01: #f2ae00;
+  --card-yellow-02: #fac126;
 
   --button-secondary-background: #f0f2f4;
   --button-secondary-overlay: #ebedef;
@@ -303,6 +307,10 @@
     --valid-800: color(display-p3 0.101961 0.392157 0.176471);
     --verified: color(display-p3 0.301961 0.686275 1);
     --wallet-offYellow: color(display-p3 0.917647 0.701961 0.0313725);
+    --card-teal-01: color(display-p3 0.0588235 0.8 0.8);
+    --card-teal-02: color(display-p3 0.34902 0.85098 0.85098);
+    --card-yellow-01: color(display-p3 0.94902 0.682353 0);
+    --card-yellow-02: color(display-p3 0.980392 0.756863 0.14902);
   }
 }
 
@@ -334,4 +342,8 @@
   --button-secondary-background: #333;
   --button-secondary-overlay: #ffffff1a;
   --code-background: var(--body-bg-secondary);
+  --card-teal-01: #0fcccc;
+  --card-teal-02: #59d9d9;
+  --card-yellow-01: #f2ae00;
+  --card-yellow-02: #fac126;
 }

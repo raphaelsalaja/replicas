@@ -1,26 +1,31 @@
 [data-style="family"] {
   .ui-model-selector-trigger {
+    --model-selector-hover: var(--body-bg-tertiary);
+
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.25rem;
+    height: 2rem;
     margin: 0;
-    padding: 0.375rem 0.5rem;
+    padding: 0 0.5rem 0 0.75rem;
     border: 0;
-    border-radius: var(--radius-badge);
+    border-radius: var(--radius-pill);
     outline: none;
     background: none;
     color: var(--body-color);
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-button);
     line-height: 1.125rem;
-    letter-spacing: var(--letter-spacing-input);
+    letter-spacing: var(--letter-spacing-small);
     white-space: nowrap;
-    user-select: none;
     cursor: pointer;
+    user-select: none;
+    transition: transform var(--duration-button);
 
     &::before {
       content: "";
@@ -28,23 +33,19 @@
       inset: 0;
       z-index: -1;
       border-radius: inherit;
-      background: var(--body-bg-tertiary);
+      background: var(--model-selector-hover);
       opacity: 0;
       transform: scale(0.5);
-      transition: all var(--duration-icon);
+      transition:
+        opacity var(--duration-button),
+        transform var(--duration-button);
     }
 
     @media (hover: hover) {
-      &:hover {
-        &::before {
-          opacity: 1;
-          transform: none;
-          transition-duration: var(--duration-control);
-        }
-
-        .ui-model-selector-chevron {
-          transform: translateY(1px);
-        }
+      &:hover::before {
+        opacity: 1;
+        transform: none;
+        transition-duration: var(--duration-control);
       }
     }
 
@@ -53,17 +54,31 @@
       transform: none;
     }
 
+    &:active {
+      transform: scale(0.96);
+      transition-duration: var(--duration-press);
+    }
+
     &:focus-visible {
-      outline: 0.125rem solid var(--focus-color);
+      box-shadow: 0 0 0 2px var(--focus-color);
+    }
+
+    &[data-disabled] {
+      opacity: 0.3;
+      cursor: not-allowed;
     }
   }
 
   .ui-model-selector-chevron {
-    width: 0.75rem;
-    height: 0.75rem;
+    width: 1rem;
+    height: 1rem;
     flex-shrink: 0;
     color: var(--icon-color);
-    transition: transform var(--duration-icon);
+    transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
+  }
+
+  .ui-model-selector-trigger[data-popup-open] .ui-model-selector-chevron {
+    transform: rotate(180deg);
   }
 
   .ui-model-selector-positioner {
@@ -72,24 +87,23 @@
   }
 
   .ui-model-selector-popup {
+    position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    min-width: 15rem;
+    min-width: 13.125rem;
+    max-width: 18rem;
     margin: 0.1875rem;
     padding: 0.375rem;
     overflow: hidden;
     border-radius: var(--radius-menu);
     outline: none;
     background: var(--overlay-background);
-    box-shadow: var(--overlay-shadow);
+    box-shadow: var(--shadow-menu);
     backdrop-filter: var(--overlay-filter);
     color: var(--overlay-color);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.125rem;
-    letter-spacing: var(--letter-spacing-small);
     transform-origin: var(--transform-origin);
     animation: family-model-selector-enter-pop var(--duration-popover) var(--ease-popover) both;
 
@@ -108,7 +122,10 @@
     color: var(--overlay-selection-color-muted);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
-    letter-spacing: -0.008125rem;
+    line-height: 1rem;
+    letter-spacing: var(--letter-spacing-small);
+    cursor: default;
+    user-select: none;
   }
 
   .ui-model-selector-item {
@@ -116,11 +133,12 @@
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: 0.5625rem;
     width: 100%;
     padding: 0.5rem 0.5625rem;
     border-radius: var(--radius-item);
     outline: none;
+    background: var(--overlay-background);
     color: inherit;
     cursor: default;
     user-select: none;
@@ -140,11 +158,11 @@
   }
 
   .ui-model-selector-icon {
-    display: flex;
+    display: inline-flex;
     flex-shrink: 0;
     color: var(--icon-color);
 
-    & :is(svg, img) {
+    & svg {
       width: 1.125rem;
       height: 1.125rem;
     }
@@ -159,32 +177,37 @@
   }
 
   .ui-model-selector-name {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.125rem;
+    letter-spacing: var(--letter-spacing-small);
     white-space: nowrap;
   }
 
   .ui-model-selector-description {
+    overflow: hidden;
     color: var(--overlay-selection-color-muted);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-normal);
     line-height: 1rem;
-    letter-spacing: -0.008125rem;
+    letter-spacing: var(--letter-spacing-regular);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-model-selector-badge {
-    display: inline-flex;
     flex-shrink: 0;
-    align-items: center;
     padding: 0.0625rem 0.375rem 0.125rem;
     border-radius: var(--radius-badge);
-    background: color-mix(in srgb, var(--primary) 20%, transparent);
-    color: var(--primary-300);
+    background: var(--primary);
+    color: #fff;
     font-size: var(--font-size-micro);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
     line-height: 1rem;
   }
 
   .ui-model-selector-indicator {
-    display: flex;
+    display: inline-flex;
     flex-shrink: 0;
     margin-left: auto;
     color: var(--overlay-color);
@@ -192,6 +215,7 @@
     & svg {
       width: 1rem;
       height: 1rem;
+      animation: family-model-selector-check var(--duration-spring-snappy) var(--ease-spring-snappy) both;
     }
   }
 
@@ -203,12 +227,19 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-model-selector-popup {
+    .ui-model-selector-popup,
+    .ui-model-selector-indicator svg {
       animation-duration: 0s;
     }
 
-    .ui-model-selector-chevron {
+    .ui-model-selector-chevron,
+    .ui-model-selector-trigger,
+    .ui-model-selector-trigger::before {
       transition: none;
+    }
+
+    .ui-model-selector-trigger:active {
+      transform: none;
     }
   }
 }
@@ -234,5 +265,17 @@
   100% {
     opacity: 0;
     transform: scale(0.96);
+  }
+}
+
+@keyframes family-model-selector-check {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

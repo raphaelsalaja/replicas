@@ -2,12 +2,8 @@
   .ui-chain-of-thought {
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    color: var(--body-color-muted);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 1.125rem;
-    letter-spacing: var(--letter-spacing-small);
+    align-items: flex-start;
+    font-family: var(--font-regular);
   }
 
   .ui-chain-of-thought-trigger {
@@ -16,20 +12,21 @@
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    align-self: flex-start;
     gap: 0.5rem;
     max-width: 100%;
-    margin: 0;
-    padding: 0.375rem 0.5rem;
+    margin: 0 0 0 -0.625rem;
+    padding: 0.4375rem 0.5rem 0.4375rem 0.625rem;
     border: 0;
-    border-radius: var(--radius-badge);
+    border-radius: 0.75rem;
     outline: none;
     background: none;
     color: var(--body-color-muted);
-    font: inherit;
+    font-family: inherit;
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    text-align: start;
-    user-select: none;
+    line-height: 1.125rem;
+    letter-spacing: var(--letter-spacing-small);
+    text-align: left;
     cursor: pointer;
     transition: color var(--duration-control);
 
@@ -39,10 +36,12 @@
       inset: 0;
       z-index: -1;
       border-radius: inherit;
-      background: var(--body-bg-tertiary);
+      background: var(--body-bg-secondary);
       opacity: 0;
-      transform: scale(0.5);
-      transition: all var(--duration-icon);
+      transform: scale(0.75);
+      transition:
+        opacity var(--duration-icon),
+        transform var(--duration-icon);
     }
 
     @media (hover: hover) {
@@ -57,26 +56,32 @@
       }
     }
 
+    &:active::before {
+      transform: scale(0.97);
+    }
+
+    &[data-panel-open] {
+      color: var(--body-color);
+    }
+
     &:focus-visible {
-      outline: 0.125rem solid var(--focus-color);
+      box-shadow: 0 0 0 2px var(--focus-color);
     }
   }
 
   .ui-chain-of-thought-icon {
-    display: flex;
+    display: inline-flex;
     flex-shrink: 0;
     color: var(--icon-color);
 
-    & svg,
-    & .ui-spinner {
-      --spinner-size: 1rem;
-
+    & svg {
       width: 1rem;
       height: 1rem;
     }
   }
 
   .ui-chain-of-thought-title {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -84,17 +89,23 @@
 
   .ui-chain-of-thought-description {
     flex-shrink: 0;
+    padding: 0.0625rem 0.375rem 0.125rem;
+    border-radius: var(--radius-badge);
+    background: var(--button-secondary-background);
     color: var(--body-color-muted);
-    font-weight: var(--font-weight-normal);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1rem;
     font-variant-numeric: tabular-nums;
   }
 
   .ui-chain-of-thought-chevron {
-    width: 0.75rem;
-    height: 0.75rem;
+    width: 1rem;
+    height: 1rem;
     flex-shrink: 0;
+    margin-left: -0.125rem;
     color: var(--icon-color);
-    transition: transform var(--duration-icon);
+    transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
 
     [data-panel-open] > & {
       transform: rotate(90deg);
@@ -104,149 +115,218 @@
   .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
     background-image: linear-gradient(
       90deg,
-      var(--body-color-muted) 0,
-      var(--body-color-muted) 2.5%,
-      var(--body-color) 47.5%,
-      var(--body-color) 52.5%,
-      var(--body-color-muted) 97.5%,
-      var(--body-color-muted) 100%
+      var(--input-placeholder) 0,
+      var(--input-placeholder) 2.5%,
+      var(--input-color) 47.5%,
+      var(--input-color) 52.5%,
+      var(--input-placeholder) 97.5%,
+      var(--input-placeholder) 100%
     );
     background-size: 200% 100%;
-    background-repeat: repeat-x;
     background-clip: text;
     color: transparent;
-    animation: family-chain-of-thought-loading 0.8s linear infinite forwards;
+    animation: family-chain-of-thought-shimmer 0.8s linear infinite;
   }
 
   .ui-chain-of-thought-content {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    width: 100%;
     height: var(--collapsible-panel-height);
-    padding: 0.5rem 0.5rem 0.25rem;
+    padding-top: 0.75rem;
     overflow: hidden;
     transition:
       height var(--duration-height) var(--ease-snappy-out),
-      padding-block var(--duration-height) var(--ease-snappy-out);
+      padding-top var(--duration-height) var(--ease-snappy-out),
+      opacity var(--duration-icon);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
+      padding-top: 0;
+      opacity: 0;
     }
   }
 
   .ui-chain-of-thought-step {
-    position: relative;
-    display: flex;
-    gap: 0.75rem;
-    padding-bottom: 1rem;
+    --chain-of-thought-step-fill: var(--button-secondary-background);
+    --chain-of-thought-step-color: var(--icon-color-hover);
 
-    &:not(:last-child)::before {
-      content: "";
-      position: absolute;
-      top: 1.5rem;
-      bottom: 0.25rem;
-      left: 0.5rem;
-      width: 1px;
-      background: var(--input-background-secondary);
-    }
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    padding-bottom: 1rem;
 
     &:last-child {
       padding-bottom: 0;
     }
-  }
 
-  &[data-theme="dark"] .ui-chain-of-thought-step:not(:last-child)::before {
-    background: var(--body-bg-tertiary);
-  }
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 2.125rem;
+      bottom: 0.375rem;
+      left: calc(0.875rem - 0.75px);
+      width: 1.5px;
+      border-radius: 1px;
+      background: var(--input-background-secondary);
+    }
 
-  .ui-chain-of-thought-step-icon {
-    display: flex;
-    flex-shrink: 0;
-    margin-top: 0.0625rem;
-    color: var(--icon-color);
+    [data-panel-open] + .ui-chain-of-thought-content > & {
+      animation: family-chain-of-thought-step-enter var(--duration-spring-snappy) var(--ease-spring-snappy) both;
+    }
 
-    & svg,
-    & .ui-spinner {
-      --spinner-size: 1rem;
+    &:nth-child(2) {
+      animation-delay: 60ms;
+    }
 
-      width: 1rem;
-      height: 1rem;
+    &:nth-child(3) {
+      animation-delay: 120ms;
+    }
+
+    &:nth-child(n + 4) {
+      animation-delay: 180ms;
     }
   }
 
-  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-icon {
-    color: var(--primary);
+  .ui-chain-of-thought-step[data-status="running"],
+  .ui-chain-of-thought-step[data-status="active"] {
+    --chain-of-thought-step-fill: var(--primary-200);
+    --chain-of-thought-step-color: var(--primary-600);
+  }
+
+  .ui-chain-of-thought-step[data-status="error"] {
+    --chain-of-thought-step-fill: var(--danger-100);
+    --chain-of-thought-step-color: var(--danger);
+  }
+
+  .ui-chain-of-thought-step[data-status="pending"] {
+    opacity: 0.5;
+  }
+
+  .ui-chain-of-thought-step-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--chain-of-thought-step-fill);
+    color: var(--chain-of-thought-step-color);
+
+    & svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    & .ui-spinner {
+      color: inherit;
+    }
   }
 
   .ui-chain-of-thought-step-body {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.125rem;
     min-width: 0;
+    padding-top: 0.25rem;
   }
 
   .ui-chain-of-thought-step-label {
     margin: 0;
     color: var(--body-color);
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    line-height: 1.125rem;
-  }
-
-  .ui-chain-of-thought-step[data-status="error"] .ui-chain-of-thought-step-label {
-    color: var(--danger);
+    line-height: 1.25rem;
+    letter-spacing: var(--letter-spacing-small);
   }
 
   .ui-chain-of-thought-step-description {
     margin: 0;
     color: var(--body-color-muted);
-    font-weight: var(--font-weight-normal);
-    line-height: 1.1875rem;
+    font-size: var(--font-size-mini);
+    line-height: 1.125rem;
     letter-spacing: var(--letter-spacing-regular);
   }
 
   .ui-chain-of-thought-results {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.375rem;
-    padding-top: 0.125rem;
+    gap: 0.25rem;
+    margin-top: 0.375rem;
   }
 
   .ui-chain-of-thought-result {
     display: inline-flex;
     align-items: center;
-    padding: 0.15rem 0.516rem 0.2255rem;
+    padding: 0.125rem 0.5rem 0.1875rem;
     border-radius: var(--radius-badge);
     background: var(--body-bg-secondary);
     color: var(--body-color-muted);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
-    line-height: 1.125rem;
-    letter-spacing: -0.008125rem;
-    white-space: nowrap;
+    line-height: 1rem;
+  }
+
+  &[data-theme="dark"] .ui-chain-of-thought-step {
+    &:not(:last-child)::before {
+      background: var(--body-bg-tertiary);
+    }
+  }
+
+  &[data-theme="dark"] .ui-chain-of-thought-step[data-status="running"],
+  &[data-theme="dark"] .ui-chain-of-thought-step[data-status="active"] {
+    --chain-of-thought-step-fill: color-mix(in srgb, var(--primary) 18%, transparent);
+    --chain-of-thought-step-color: var(--primary);
+  }
+
+  &[data-theme="dark"] .ui-chain-of-thought-step[data-status="error"] {
+    --chain-of-thought-step-fill: color-mix(in srgb, var(--danger) 18%, transparent);
+  }
+
+  &[data-theme="dark"] .ui-chain-of-thought-result {
+    background: var(--body-bg-tertiary);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
-      background: none;
-      color: var(--body-color);
+    .ui-chain-of-thought-trigger::before,
+    .ui-chain-of-thought-chevron,
+    .ui-chain-of-thought-content {
+      transition: none;
+    }
+
+    [data-panel-open] + .ui-chain-of-thought-content > .ui-chain-of-thought-step {
       animation: none;
     }
 
-    .ui-chain-of-thought-content,
-    .ui-chain-of-thought-chevron {
-      transition: none;
+    .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+      background: none;
+      color: var(--body-color-muted);
+      animation: none;
     }
   }
 }
 
-@keyframes family-chain-of-thought-loading {
+@keyframes family-chain-of-thought-shimmer {
   from {
     background-position-x: 0%;
   }
 
   to {
     background-position-x: -200%;
+  }
+}
+
+@keyframes family-chain-of-thought-step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
