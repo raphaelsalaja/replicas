@@ -1,0 +1,58 @@
+[data-style="laravel"] {
+  .ui-radio-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .ui-radio-group-item {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border-color-default);
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    outline: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -10;
+      border-radius: var(--radius-rounded);
+      box-shadow: var(--shadow-xs);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+
+    &[data-checked] {
+      background-color: var(--background-color-brand);
+    }
+
+    &[aria-invalid="true"]:not([data-checked]) {
+      border-color: var(--border-color-danger);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-radio-group-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--white);
+  }
+}

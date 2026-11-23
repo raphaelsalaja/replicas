@@ -1,0 +1,170 @@
+[data-style="laravel"] {
+  .ui-file-tree {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    padding: 4px;
+    border-radius: var(--radius-lg);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-xs-with-border);
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-file-tree-folder {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .ui-file-tree-row {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 28px;
+    margin: 0;
+    padding: 4px 8px 4px 6px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--text-color-default);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: default;
+    outline: none;
+    transition-property: color, background-color, box-shadow;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-in-out);
+
+    &:hover {
+      background-color: var(--background-color-hovered);
+      color: var(--text-color-strong);
+    }
+
+    &:active {
+      background-color: var(--background-color-pressed);
+      box-shadow: var(--shadow-border-weak);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+  }
+
+  .ui-file-tree-file {
+    padding-left: 26px;
+  }
+
+  .ui-file-tree-chevron {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--text-color-icon-weak);
+    transition: transform var(--default-transition-duration) var(--ease-in-out);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-file-tree-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-color-icon-alpha);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-file-tree-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-file-tree-folder-trigger .ui-file-tree-name {
+    color: var(--text-color-strong);
+  }
+
+  .ui-file-tree-file[data-selected] {
+    background-color: var(--background-color-hovered);
+    color: var(--text-color-strong);
+
+    .ui-file-tree-icon {
+      color: var(--text-color-icon-strong);
+    }
+  }
+
+  .ui-file-tree-file[data-change="added"] .ui-file-tree-name {
+    color: var(--text-color-success);
+  }
+
+  .ui-file-tree-file[data-change="modified"] .ui-file-tree-name {
+    color: var(--text-color-warning);
+  }
+
+  .ui-file-tree-file[data-change="deleted"] .ui-file-tree-name {
+    color: var(--text-color-danger);
+    text-decoration-line: line-through;
+  }
+
+  .ui-file-tree-file[data-change="renamed"] .ui-file-tree-name {
+    color: var(--text-color-info);
+  }
+
+  .ui-file-tree-stats {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+    font-size: var(--text-2xs);
+  }
+
+  .ui-file-tree-additions {
+    color: var(--text-color-success);
+  }
+
+  .ui-file-tree-deletions {
+    color: var(--text-color-danger);
+  }
+
+  .ui-file-tree-children {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    height: var(--collapsible-panel-height);
+    margin-left: 12px;
+    padding-left: 6px;
+    overflow: hidden;
+    border-left: 1px solid var(--border-color-weak);
+    transition: height var(--default-transition-duration) var(--ease-in-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-file-tree-children,
+    .ui-file-tree-chevron {
+      transition: none;
+    }
+  }
+}

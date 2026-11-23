@@ -1,0 +1,59 @@
+[data-style="laravel"] {
+  .ui-breadcrumbs {
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+  }
+
+  .ui-breadcrumbs-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-breadcrumbs-item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .ui-breadcrumbs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: var(--radius-sm);
+    color: var(--text-color-default);
+    text-decoration: none;
+    outline: none;
+
+    &:hover {
+      color: var(--text-color-strong);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+  }
+
+  .ui-breadcrumbs-page {
+    overflow: hidden;
+    color: var(--text-color-strong);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-breadcrumbs-separator {
+    display: inline-flex;
+    color: var(--text-color-icon-weak);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

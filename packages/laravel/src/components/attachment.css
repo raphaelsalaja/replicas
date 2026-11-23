@@ -1,0 +1,187 @@
+[data-style="laravel"] {
+  .ui-attachment {
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 260px;
+    min-width: 0;
+    height: 40px;
+    padding: 4px 6px 4px 4px;
+    border-radius: var(--radius-md);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-xs-with-border);
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 20px;
+    vertical-align: middle;
+  }
+
+  .ui-attachment-preview {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background-color: var(--background-color-weak);
+    box-shadow: inset 0 0 0 1px var(--border-color-weak);
+    color: var(--text-color-icon-alpha);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:has(.ui-attachment-extension) svg {
+      display: none;
+    }
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-attachment-extension {
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+    font-size: 10px;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.02em;
+    line-height: 12px;
+    text-transform: uppercase;
+  }
+
+  .ui-attachment[data-kind="pdf"] .ui-attachment-preview {
+    background-color: var(--background-color-danger-weak);
+    box-shadow: inset 0 0 0 1px var(--border-color-danger-weak);
+    color: var(--text-color-danger);
+  }
+
+  .ui-attachment:is([data-kind="code"], [data-kind="text"]) .ui-attachment-preview {
+    background-color: var(--background-color-brand-weaker);
+    box-shadow: inset 0 0 0 1px var(--border-color-brand-weak);
+    color: var(--text-color-brand);
+  }
+
+  .ui-attachment:is([data-kind="sheet"], [data-kind="csv"], [data-kind="spreadsheet"]) .ui-attachment-preview {
+    background-color: var(--background-color-success-weak);
+    box-shadow: inset 0 0 0 1px var(--border-color-success-weak);
+    color: var(--text-color-success);
+  }
+
+  .ui-attachment-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-attachment-name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-color-strong);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-attachment-meta {
+    overflow: hidden;
+    color: var(--text-color-weak);
+    font-size: var(--text-2xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-attachment-remove {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--text-color-icon-alpha);
+    cursor: default;
+    outline: none;
+    transition-property: color, background-color, box-shadow;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-in-out);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &:hover {
+      background-color: var(--background-color-hovered);
+      box-shadow: var(--shadow-xs-hovered);
+      color: var(--text-color-icon-alpha-hovered);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+      color: var(--text-color-icon-alpha-pressed);
+    }
+  }
+
+  .ui-attachment[data-type="image"] {
+    width: 40px;
+    padding: 0;
+    gap: 0;
+
+    .ui-attachment-preview {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      box-shadow: none;
+    }
+
+    .ui-attachment-remove {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      border-radius: var(--radius-rounded);
+      background-color: var(--background-color-default);
+      box-shadow: var(--shadow-xs-with-border);
+
+      & svg {
+        width: 10px;
+        height: 10px;
+      }
+
+      &:hover {
+        background-color: var(--background-color-hovered);
+      }
+
+      &:focus-visible {
+        box-shadow: var(--shadow-xs-selected);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-attachment-remove {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,222 @@
+@keyframes laravel-chain-of-thought-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+[data-style="laravel"] {
+  .ui-chain-of-thought {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-chain-of-thought-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 28px;
+    margin: 0 0 0 -6px;
+    padding: 4px 6px;
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-color-default);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: default;
+    outline: none;
+    transition-property: color, background-color, box-shadow;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-in-out);
+
+    &:hover {
+      background-color: var(--background-color-hovered);
+      color: var(--text-color-strong);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+  }
+
+  .ui-chain-of-thought-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-color-icon-alpha);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-chain-of-thought-title {
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chain-of-thought-description {
+    flex-shrink: 0;
+    color: var(--text-color-weak);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-chain-of-thought-chevron {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--text-color-icon-weak);
+    transition: transform var(--default-transition-duration) var(--ease-in-out);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+    animation: laravel-chain-of-thought-pulse var(--duration-pulse) var(--ease-pulse) infinite;
+  }
+
+  .ui-chain-of-thought-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: var(--collapsible-panel-height);
+    padding: 8px 0 4px;
+    overflow: hidden;
+    transition:
+      height var(--default-transition-duration) var(--ease-in-out),
+      padding-block var(--default-transition-duration) var(--ease-in-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+    }
+  }
+
+  .ui-chain-of-thought-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    column-gap: 12px;
+    padding-bottom: 16px;
+
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 26px;
+      bottom: 4px;
+      left: 10.5px;
+      border-left: 1px solid var(--border-color-weak);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &[data-status="running"] .ui-chain-of-thought-step-label {
+      animation: laravel-chain-of-thought-pulse var(--duration-pulse) var(--ease-pulse) infinite;
+    }
+
+    &[data-status="error"] {
+      .ui-chain-of-thought-step-label {
+        color: var(--text-color-danger);
+      }
+
+      .ui-chain-of-thought-step-icon {
+        color: var(--text-color-icon-danger);
+      }
+    }
+  }
+
+  .ui-chain-of-thought-step-icon {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--deployment-disc);
+    box-shadow: 0 0 0 1px var(--deployment-disc-ring);
+    color: var(--text-color-icon-alpha);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    & .ui-spinner {
+      --spinner-size: 12px;
+    }
+  }
+
+  .ui-chain-of-thought-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding-top: 1px;
+  }
+
+  .ui-chain-of-thought-step-label {
+    margin: 0;
+    color: var(--text-color-strong);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-chain-of-thought-step-description {
+    margin: 0;
+    color: var(--text-color-default);
+    font-size: var(--text-xs);
+    line-height: calc(var(--text-xs) * var(--text-xs--line-height));
+  }
+
+  .ui-chain-of-thought-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .ui-chain-of-thought-result {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 8px;
+    border: 1px solid var(--border-color-weak);
+    border-radius: var(--radius-sm);
+    background-color: var(--background-color-weak);
+    color: var(--text-color-default);
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+    font-size: var(--text-2xs);
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title,
+    .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-label {
+      animation: none;
+    }
+
+    .ui-chain-of-thought-content,
+    .ui-chain-of-thought-chevron {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,61 @@
+[data-style="laravel"] {
+  .ui-scroll-area {
+    box-sizing: border-box;
+  }
+
+  .ui-scroll-area-viewport {
+    box-sizing: border-box;
+    height: 100%;
+    border-radius: inherit;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+  }
+
+  .ui-scroll-area-scrollbar {
+    box-sizing: border-box;
+    display: flex;
+    padding: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--default-transition-duration) var(--ease-in-out);
+
+    &[data-orientation="vertical"] {
+      width: 10px;
+    }
+
+    &[data-orientation="horizontal"] {
+      height: 10px;
+    }
+
+    &[data-hovering],
+    &[data-scrolling] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    &[data-scrolling] {
+      transition-duration: 0s;
+    }
+  }
+
+  .ui-scroll-area-thumb {
+    border-radius: var(--radius-rounded);
+    background-color: var(--border-color-hovered);
+
+    &[data-orientation="vertical"] {
+      width: 100%;
+    }
+
+    &[data-orientation="horizontal"] {
+      height: 100%;
+    }
+
+    &:hover,
+    &:active {
+      background-color: var(--text-color-icon-alpha);
+    }
+  }
+}

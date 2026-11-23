@@ -1,0 +1,55 @@
+[data-style="laravel"] {
+  .ui-text {
+    margin: 0;
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+  }
+
+  .ui-text[data-variant="2xs"] {
+    font-size: var(--text-2xs);
+    line-height: 16px;
+  }
+
+  .ui-text[data-variant="xs"] {
+    font-size: var(--text-xs);
+    line-height: calc(var(--text-xs) * var(--text-xs--line-height));
+  }
+
+  .ui-text:is([data-variant="sm"], [data-variant="body"]) {
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-text[data-variant="base"] {
+    color: var(--text-color-strong);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 28px;
+  }
+
+  .ui-text:is([data-variant="xl"], [data-variant="heading"]) {
+    color: var(--text-color-strong);
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 32px;
+  }
+
+  .ui-text[data-tone="strong"] {
+    color: var(--text-color-strong);
+  }
+
+  .ui-text[data-tone="default"] {
+    color: var(--text-color-default);
+  }
+
+  .ui-text:is([data-tone="weak"], [data-tone="secondary"]) {
+    color: var(--text-color-weak);
+  }
+
+  .ui-text:is([data-tone="weaker"], [data-tone="tertiary"]) {
+    color: var(--text-color-weaker);
+  }
+}

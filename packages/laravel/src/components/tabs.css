@@ -1,0 +1,168 @@
+[data-style="laravel"] {
+  .ui-tabs-list {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+  }
+
+  .ui-tabs-tab {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    margin: 0;
+    padding: 0 0 12px;
+    border: 0;
+    background-color: transparent;
+    color: var(--text-color-weak);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    outline: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -10px;
+      left: -10px;
+      z-index: -1;
+      height: 32px;
+      border-radius: var(--radius-lg);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      border-radius: var(--radius-md);
+      transition:
+        transform var(--duration-tabs) var(--ease-in-out),
+        width var(--duration-tabs) var(--ease-in-out);
+    }
+
+    &:hover:not([data-disabled], [data-active]) {
+      color: var(--text-color-default);
+
+      &::before {
+        background-color: var(--background-color-hovered);
+      }
+    }
+
+    &:focus-visible::before {
+      box-shadow: var(--shadow-xs-selected);
+    }
+
+    &[data-active] {
+      color: var(--text-color-strong);
+
+      &::after {
+        background-color: var(--background-color-stronger);
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-tabs-list[data-orientation="vertical"] .ui-tabs-tab {
+    height: 36px;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    color: var(--text-color-default);
+    font-weight: var(--font-weight-normal);
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    &:hover:not([data-disabled]) {
+      background-color: var(--background-color-hovered);
+      color: var(--text-color-default);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+
+    &[data-active] {
+      background-color: var(--background-color-hovered);
+      color: var(--text-color-strong);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+
+  .ui-tabs-list[data-variant="segmented-control"] {
+    gap: 0;
+    align-self: flex-start;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background-color: var(--background-color-hovered);
+    box-shadow: var(--shadow-inner);
+
+    .ui-tabs-tab {
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      color: var(--text-color-default);
+
+      &::before,
+      &::after {
+        display: none;
+      }
+
+      &:hover:not([data-disabled], [data-active]) {
+        color: var(--text-color-strong);
+      }
+
+      &:focus-visible {
+        box-shadow: var(--shadow-xs-selected);
+      }
+
+      &[data-active] {
+        border-color: var(--border-color-default);
+        background-color: var(--background-color-default);
+        box-shadow: var(--shadow-xs);
+        color: var(--text-color-strong);
+      }
+    }
+  }
+
+  .ui-tabs-panel {
+    color: var(--text-color-default);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    outline: none;
+
+    &:focus-visible {
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-xs-selected);
+    }
+  }
+}

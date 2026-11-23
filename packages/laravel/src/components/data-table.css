@@ -1,0 +1,107 @@
+[data-style="laravel"] {
+  .ui-data-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .ui-data-table-sort {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--text-color-default);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    text-align: inherit;
+    white-space: nowrap;
+    cursor: default;
+    outline: none;
+
+    &:hover,
+    &[data-sorted] {
+      color: var(--text-color-strong);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+  }
+
+  .ui-data-table-sort-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--border-color-weaker);
+  }
+
+  .ui-data-table-sort[data-sorted] .ui-data-table-sort-icon {
+    color: var(--border-color-brand-hovered);
+  }
+
+  .ui-data-table .ui-table-head[data-align="end"],
+  .ui-data-table .ui-table-cell[data-align="end"] {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .ui-data-table .ui-data-table-select {
+    width: 18px;
+    padding-right: 0;
+
+    & > .ui-checkbox {
+      display: flex;
+    }
+  }
+
+  .ui-data-table[data-selectable] .ui-table-cell:first-child {
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  .ui-data-table[data-selectable] .ui-table-cell:nth-child(2) {
+    color: var(--text-color-strong);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-data-table .ui-table-body .ui-table-row[data-selected] {
+    background-color: var(--background-color-brand-weaker);
+
+    &:hover {
+      background-color: var(--background-color-brand-weak);
+    }
+  }
+
+  .ui-data-table .ui-table-body .ui-table-row:has(.ui-data-table-empty) {
+    background-color: transparent;
+  }
+
+  .ui-data-table .ui-table-cell.ui-data-table-empty {
+    height: 120px;
+    color: var(--text-color-weak);
+    font-weight: var(--font-weight-normal);
+    text-align: center;
+  }
+
+  .ui-data-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 32px;
+    padding: 0 8px;
+  }
+
+  .ui-data-table-summary {
+    color: var(--text-color-default);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+}

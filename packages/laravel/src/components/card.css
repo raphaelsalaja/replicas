@@ -1,0 +1,93 @@
+[data-style="laravel"] {
+  .ui-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    background-color: var(--background-color-default);
+    box-shadow: 0 0 0 1px var(--border-color-default);
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-card[data-variant="section"] {
+    gap: 0;
+    padding: 4px;
+    border-radius: var(--radius-xl);
+    background-color: var(--background-color-weak);
+    box-shadow: var(--shadow-inner);
+
+    .ui-card-header {
+      padding: 16px 24px;
+    }
+
+    .ui-card-content,
+    .ui-card-footer {
+      margin: 0;
+      padding: 24px;
+      background-color: var(--background-color-default);
+      box-shadow: var(--shadow-xs-with-border);
+    }
+
+    .ui-card-content {
+      border-radius: var(--radius-lg);
+    }
+
+    .ui-card-content:has(+ .ui-card-footer) {
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .ui-card-content + .ui-card-footer {
+      border-top: 1px solid var(--border-color-default);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    .ui-card-footer:not(.ui-card-content + .ui-card-footer) {
+      border-radius: var(--radius-lg);
+    }
+  }
+
+  .ui-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ui-card-title {
+    margin: 0;
+    color: var(--text-color-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+  }
+
+  .ui-card-description {
+    margin: 0;
+    color: var(--text-color-default);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-normal);
+    line-height: calc(var(--text-xs) * var(--text-xs--line-height));
+  }
+
+  .ui-card-content {
+    color: var(--text-color-default);
+  }
+
+  .ui-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 0 -12px -12px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--border-color-weak);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background-color: var(--background-color-weak);
+    font-size: var(--text-xs);
+    line-height: 20px;
+  }
+}

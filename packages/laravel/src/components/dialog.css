@@ -1,0 +1,91 @@
+@keyframes laravel-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes laravel-dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+[data-style="laravel"] {
+  .ui-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--overlay);
+    transition: opacity var(--duration-dialog) var(--ease-dialog);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  .ui-dialog-popup {
+    --dialog-padding: 20px;
+
+    box-sizing: border-box;
+    position: fixed;
+    top: 25%;
+    left: 50%;
+    translate: -50% -25%;
+    width: calc(100vw - 32px);
+    max-width: 512px;
+    max-height: calc(100dvh - 12%);
+    padding: 8px;
+    border-radius: var(--radius-3xl);
+    background-color: color-mix(in srgb, var(--background-color-default) 60%, transparent);
+    box-shadow: var(--shadow-xs);
+    backdrop-filter: blur(1px);
+    color: var(--text-color-default);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    outline: none;
+    transition: all var(--duration-dialog) var(--ease-in-out);
+    animation: laravel-dialog-in var(--duration-dialog) var(--ease-dialog);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      z-index: -1;
+      border-radius: var(--radius-2xl);
+      background-color: var(--background-color-default);
+      box-shadow: var(--shadow-dialog-surface);
+      transition: all var(--duration-dialog) var(--ease-in-out);
+    }
+
+    &[data-ending-style] {
+      animation: laravel-dialog-out var(--duration-dialog) var(--ease-dialog) forwards;
+    }
+
+    &[data-size="md"] {
+      max-width: 448px;
+    }
+
+    &[data-size="lg"] {
+      max-width: 512px;
+    }
+
+    &[data-size="xl"] {
+      max-width: 576px;
+    }
+
+    &[data-size="7xl"] {
+      max-width: 1280px;
+    }
+  }
+
+  .ui-dialog-title {
+    margin: 0;
+    color: var(--text-color-strong);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 24px;
+  }
+}

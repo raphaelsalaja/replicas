@@ -1,0 +1,193 @@
+[data-style="laravel"] {
+  .ui-flight {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 4px;
+    border-radius: var(--radius-xl);
+    background-color: var(--background-color-weak);
+    box-shadow: var(--shadow-inner);
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-flight-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 8px 10px 12px;
+  }
+
+  .ui-flight-airline {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-color-strong);
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-flight-number {
+    flex-shrink: 0;
+    color: var(--text-color-weak);
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+    font-size: var(--text-xs);
+    line-height: 20px;
+  }
+
+  .ui-flight-status {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    padding: 1px 8px;
+    border: 1px solid var(--border-color-weak);
+    border-radius: var(--radius-sm);
+    background-color: var(--background-color-default);
+    color: var(--text-color-default);
+    font-size: var(--text-2xs);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      margin-left: -2px;
+      border-radius: var(--radius-rounded);
+      background-color: currentColor;
+    }
+  }
+
+  .ui-flight:is([data-status="on-time"], [data-status="landed"]) .ui-flight-status {
+    border-color: var(--border-color-success-weak);
+    background-color: var(--background-color-success-weak);
+    color: var(--text-color-success);
+  }
+
+  .ui-flight[data-status="delayed"] .ui-flight-status {
+    border-color: var(--border-color-warning-weak);
+    background-color: var(--background-color-warning-weaker);
+    color: var(--text-color-warning);
+  }
+
+  .ui-flight[data-status="cancelled"] .ui-flight-status {
+    border-color: var(--border-color-danger-weak);
+    background-color: var(--background-color-danger-weak);
+    color: var(--text-color-danger);
+  }
+
+  .ui-flight-route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(96px, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 20px 16px;
+    border-radius: var(--radius-lg);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-xs-with-border);
+  }
+
+  .ui-flight-endpoint {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    &:last-child {
+      align-items: flex-end;
+      text-align: end;
+    }
+  }
+
+  .ui-flight-time {
+    color: var(--text-color-strong);
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: 28px;
+  }
+
+  .ui-flight-code {
+    color: var(--text-color-default);
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+    font-size: var(--text-xs);
+    line-height: 20px;
+  }
+
+  .ui-flight-city {
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--text-color-weak);
+    font-size: var(--text-2xs);
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-flight-path {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    color: var(--text-color-weak);
+    font-size: var(--text-2xs);
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
+  .ui-flight-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    color: var(--text-color-icon-alpha);
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: 1px dashed var(--border-color-default);
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-flight-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 8px 8px 4px 12px;
+  }
+
+  .ui-flight-detail {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-color-default);
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-flight-price {
+    flex-shrink: 0;
+    color: var(--text-color-strong);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+}

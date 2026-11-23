@@ -1,0 +1,135 @@
+[data-style="laravel"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 24px;
+
+    &[data-from="user"] {
+      align-items: flex-end;
+    }
+
+    &[data-from="assistant"] {
+      align-items: stretch;
+    }
+  }
+
+  .ui-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    & p {
+      margin: 0;
+    }
+
+    & code {
+      padding: 1px 4px;
+      border: 1px solid var(--border-color-weak);
+      border-radius: var(--radius-sm);
+      background-color: var(--background-color-weak);
+      color: var(--text-color-strong);
+      font-family: var(--font-mono);
+      font-feature-settings: var(--font-mono--font-feature-settings);
+      font-size: var(--text-xs);
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-content {
+    box-sizing: border-box;
+    max-width: 80%;
+    padding: 6px 12px;
+    border-radius: var(--radius-lg);
+    background-color: var(--background-color-hovered);
+    color: var(--text-color-strong);
+  }
+
+  .ui-message[data-from="assistant"] .ui-message-content {
+    color: var(--text-color-strong);
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: -4px;
+  }
+
+  .ui-message[data-from="user"] .ui-message-actions {
+    margin-left: 0;
+    margin-right: -4px;
+  }
+
+  .ui-message-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-color-icon-alpha);
+    cursor: default;
+    outline: none;
+    transition-property: color, background-color, box-shadow;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-in-out);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover:not([data-disabled]) {
+      background-color: var(--background-color-hovered);
+      box-shadow: var(--shadow-xs-hovered);
+      color: var(--text-color-icon-alpha-hovered);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+      color: var(--text-color-icon-alpha-pressed);
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--background-color-default);
+      box-shadow: var(--shadow-xs-pressed);
+      color: var(--text-color-icon-alpha-pressed);
+    }
+
+    &[data-pressed] {
+      background-color: var(--background-color-brand-weak);
+      box-shadow: 0 0 0 1px var(--border-color-brand-weak);
+      color: var(--text-color-icon-brand);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-message-timestamp {
+    margin-left: 6px;
+    color: var(--text-color-weak);
+    font-size: var(--text-2xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-message-action {
+      transition: none;
+    }
+  }
+}
