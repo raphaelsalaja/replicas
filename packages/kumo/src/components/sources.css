@@ -64,7 +64,7 @@
     align-items: flex-start;
     gap: 4px;
     height: var(--collapsible-panel-height);
-    padding-top: 8px;
+    padding-top: 4px;
     overflow: hidden;
     transition:
       height var(--duration-popup) var(--ease-out),
@@ -146,14 +146,9 @@
     text-overflow: ellipsis;
   }
 
-  .ui-sources-source-description {
-    flex-shrink: 0;
-    color: var(--text-color-kumo-subtle);
-    font-weight: 400;
-
-    &::before {
-      content: "· ";
-    }
+  .ui-sources-source-description,
+  .ui-sources-source-arrow {
+    display: none;
   }
 
   .ui-sources-source-hint {
@@ -163,14 +158,6 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-
-  .ui-sources-source-arrow {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-    margin-right: -2px;
-    color: var(--text-color-kumo-subtle);
   }
 
   @media (prefers-reduced-motion: reduce) {

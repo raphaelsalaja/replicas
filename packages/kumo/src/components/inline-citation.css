@@ -9,44 +9,22 @@
   }
 
   .ui-inline-citation-trigger {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    height: 20px;
-    padding: 0 7px;
-    border-radius: 9999px;
-    box-shadow: 0 0 0 1px var(--color-kumo-hairline);
-    color: var(--text-color-kumo-default);
-    font-family: var(--font-regular);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
-    letter-spacing: normal;
+    border-radius: 2px;
+    color: var(--text-color-kumo-link);
     text-decoration: none;
     white-space: nowrap;
-    vertical-align: 1px;
     cursor: pointer;
     outline: none;
-    transition: box-shadow var(--duration-fast) var(--ease-default);
-
-    &::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      flex-shrink: 0;
-      border-radius: 9999px;
-      background-color: var(--color-kumo-info);
-    }
+    transition: color var(--duration-fast) var(--ease-default);
 
     @media (hover: hover) {
       &:hover {
-        box-shadow: 0 0 0 1px currentColor;
+        color: color-mix(in oklab, var(--text-color-kumo-link) 70%, transparent);
       }
     }
 
     &[data-popup-open] {
-      box-shadow: 0 0 0 1px currentColor;
+      color: color-mix(in oklab, var(--text-color-kumo-link) 70%, transparent);
     }
 
     &:focus-visible {

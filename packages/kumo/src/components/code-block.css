@@ -62,7 +62,8 @@
     outline: none;
     transition:
       background-color var(--duration-fast) var(--ease-default),
-      color var(--duration-fast) var(--ease-default);
+      color var(--duration-fast) var(--ease-default),
+      opacity var(--duration-fast) var(--ease-default);
 
     & svg {
       width: 14px;
@@ -83,6 +84,15 @@
     &[data-copied] {
       color: var(--color-green-600);
     }
+
+    @media (hover: hover) {
+      opacity: 0;
+
+      .ui-code-block:is(:hover, :focus-within) &,
+      &[data-copied] {
+        opacity: 1;
+      }
+    }
   }
 
   .ui-code-block-content {
@@ -90,7 +100,7 @@
     margin: 0;
     padding: 16px;
     overflow-x: auto;
-    color: var(--text-color-kumo-default);
+    color: var(--text-color-kumo-subtle);
     font-family: var(--font-monospace);
     font-size: 13px;
     line-height: 1.625;
@@ -125,7 +135,6 @@
       display: inline-block;
       width: 2ch;
       margin-right: 16px;
-      color: var(--text-color-kumo-default);
       text-align: right;
       opacity: 0.4;
       user-select: none;
