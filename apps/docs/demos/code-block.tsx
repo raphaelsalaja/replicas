@@ -1,6 +1,6 @@
 "use client";
 
-import { CodeBlock } from "@replicas/ui";
+import { CodeBlock, Tooltip } from "@replicas/ui";
 
 const code = `export async function POST(request: Request) {
   const { messages } = await request.json();
@@ -14,7 +14,9 @@ export default function CodeBlockDemo() {
       <CodeBlock.Header>
         <CodeBlock.Title>app/api/chat/route.ts</CodeBlock.Title>
         <CodeBlock.Actions>
-          <CodeBlock.Copy value={code} />
+          <Tooltip content="Copy" side="top">
+            <CodeBlock.Copy value={code} />
+          </Tooltip>
         </CodeBlock.Actions>
       </CodeBlock.Header>
       <CodeBlock.Content lineNumbers>{code}</CodeBlock.Content>
