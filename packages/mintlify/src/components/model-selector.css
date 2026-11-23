@@ -40,6 +40,22 @@
     }
   }
 
+  .ui-model-selector-trigger-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    & svg,
+    & img {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-model-selector-detail {
+    color: var(--assistant-faint);
+    font-weight: var(--font-weight-normal);
+  }
+
   .ui-model-selector-chevron {
     width: 14px;
     height: 14px;
