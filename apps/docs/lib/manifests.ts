@@ -13,6 +13,7 @@ import notion from "@replicas/notion/manifest.json";
 import palermo from "@replicas/palermo/manifest.json";
 import shopify from "@replicas/shopify/manifest.json";
 import stripe from "@replicas/stripe/manifest.json";
+import visitors from "@replicas/visitors/manifest.json";
 import type { StyleId } from "./styles";
 
 export type ComponentManifest = { features?: string[] } & Record<string, string[] | undefined>;
@@ -34,6 +35,7 @@ export const manifests: Record<StyleId, Manifest> = {
   family,
   shopify,
   stripe,
+  visitors,
 };
 
 export function axes(style: StyleId, slug: string) {

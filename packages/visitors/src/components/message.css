@@ -1,0 +1,127 @@
+[data-style="visitors"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    font-family: var(--font-regular);
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+
+    &[data-from="user"] {
+      align-items: flex-end;
+      padding-left: 48px;
+    }
+
+    &[data-from="assistant"] {
+      align-items: stretch;
+    }
+  }
+
+  .ui-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    color: var(--fg-4);
+    font-size: var(--font-size-regular);
+    line-height: 24px;
+    overflow-wrap: anywhere;
+
+    & p {
+      margin: 0;
+    }
+
+    & strong {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    & a {
+      color: var(--fg-4);
+      text-decoration-line: underline;
+      text-decoration-color: var(--fg-1);
+      text-underline-offset: 3px;
+    }
+
+    [data-from="user"] > & {
+      padding: 8px 16px;
+      border-radius: var(--radius-6);
+      corner-shape: superellipse(1.125);
+      background-color: var(--bg-2);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: -6px;
+
+    [data-from="user"] > & {
+      margin-left: 0;
+      margin-right: -6px;
+    }
+  }
+
+  .ui-message-timestamp {
+    margin-left: 6px;
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    letter-spacing: var(--letter-spacing);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-message-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-4);
+    background-color: transparent;
+    color: var(--fg-2);
+    outline: none;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-in-out);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--bg-a1);
+        color: var(--fg-4);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--purple-2);
+    }
+
+    &[data-pressed] {
+      color: var(--purple-4);
+    }
+
+    &[data-disabled] {
+      color: var(--fg-1);
+      cursor: not-allowed;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-message-action {
+      transition-duration: 0s;
+    }
+  }
+}

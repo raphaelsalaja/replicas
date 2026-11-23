@@ -1,0 +1,105 @@
+[data-style="visitors"] {
+  .ui-confirmation {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 12px;
+    min-width: 0;
+    padding: 16px 16px 0;
+    overflow: hidden;
+    border-radius: var(--radius-6);
+    corner-shape: superellipse(1.125);
+    background-color: var(--background);
+    box-shadow: var(--shadow-2);
+    font-family: var(--font-regular);
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+
+    &:not(:has(.ui-confirmation-actions)) {
+      padding-bottom: 16px;
+    }
+  }
+
+  .ui-confirmation-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--amber-a1);
+    color: var(--amber-4);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    [data-state="approved"] > & {
+      background-color: var(--green-a1);
+      color: var(--green-4);
+    }
+
+    [data-state="denied"] > & {
+      background-color: var(--red-a1);
+      color: var(--red-4);
+    }
+  }
+
+  .ui-confirmation-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding-top: 6px;
+  }
+
+  .ui-confirmation-title {
+    margin: 0;
+    color: var(--fg-4);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+  }
+
+  .ui-confirmation-description {
+    margin: 6px 0 0;
+    color: var(--fg-2);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    text-wrap: pretty;
+  }
+
+  .ui-confirmation-code {
+    box-sizing: border-box;
+    margin: 8px 0 0;
+    padding: 8px 12px;
+    overflow-x: auto;
+    border-radius: var(--radius-4);
+    background-color: var(--bg-a1);
+    color: var(--code-text);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 1.5;
+    letter-spacing: 0;
+    white-space: pre;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .ui-confirmation-actions {
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 48px;
+    margin: 16px -16px 0;
+    padding: 8px 16px;
+    border-top: 1px solid var(--bg-3);
+  }
+}

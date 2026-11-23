@@ -10,6 +10,7 @@ import "@replicas/notion/fonts.css";
 import "@replicas/palermo/fonts.css";
 import "@replicas/shopify/fonts.css";
 import "@replicas/stripe/fonts.css";
+import "@replicas/visitors/fonts.css";
 import "../globals.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";

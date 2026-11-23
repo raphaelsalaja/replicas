@@ -1,0 +1,60 @@
+[data-style="visitors"] {
+  .ui-meter {
+    --meter-color: var(--purple-4);
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 8px;
+    width: 240px;
+    max-width: 100%;
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    letter-spacing: var(--letter-spacing);
+  }
+
+  .ui-meter[data-variant="success"] {
+    --meter-color: var(--green-4);
+  }
+
+  .ui-meter[data-variant="warning"] {
+    --meter-color: var(--amber-4);
+  }
+
+  .ui-meter:is([data-variant="destructive"], [data-variant="error"]) {
+    --meter-color: var(--red-4);
+  }
+
+  .ui-meter-label {
+    color: var(--fg-4);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-meter-value {
+    color: var(--fg-2);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-meter-track {
+    grid-column: 1 / -1;
+    height: 8px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    background-color: var(--bg-3);
+  }
+
+  .ui-meter-indicator {
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--meter-color);
+    transition: all var(--duration-fast) var(--ease-in-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-meter-indicator {
+      transition-duration: 0s;
+    }
+  }
+}

@@ -1,0 +1,122 @@
+[data-style="visitors"] {
+  .ui-data-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .ui-data-table-sort {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-2);
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--duration-color) var(--ease-out);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--fg-4);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .ui-data-table .ui-table-head:has(.ui-data-table-sort) {
+    color: var(--fg-2);
+  }
+
+  .ui-data-table .ui-table-head:has([data-sorted]) {
+    color: var(--fg-4);
+  }
+
+  .ui-data-table-sort-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--fg-1);
+    transition: color var(--duration-color) var(--ease-out);
+  }
+
+  .ui-data-table-sort:is(:hover, [data-sorted]) .ui-data-table-sort-icon {
+    color: var(--purple-4);
+  }
+
+  .ui-data-table .ui-table-head[data-align="end"],
+  .ui-data-table .ui-table-cell[data-align="end"] {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .ui-data-table .ui-table-cell {
+    vertical-align: middle;
+  }
+
+  .ui-data-table .ui-table-cell:first-child {
+    color: var(--fg-4);
+  }
+
+  .ui-data-table .ui-data-table-select {
+    width: 16px;
+    padding-right: 8px;
+
+    & > .ui-checkbox {
+      display: flex;
+    }
+  }
+
+  .ui-data-table[data-selectable] .ui-table-cell:first-child {
+    color: inherit;
+  }
+
+  .ui-data-table[data-selectable] .ui-table-cell:nth-child(2) {
+    color: var(--fg-4);
+  }
+
+  .ui-data-table .ui-table-body .ui-table-row[data-selected] {
+    background-color: var(--purple-a1);
+  }
+
+  .ui-data-table .ui-table-cell.ui-data-table-empty {
+    height: 120px;
+    color: var(--fg-1);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .ui-data-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 32px;
+  }
+
+  .ui-data-table-summary {
+    color: var(--fg-2);
+    font-size: var(--font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-data-table-sort,
+    .ui-data-table-sort-icon {
+      transition-duration: 0s;
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "button": {
+    "variant": ["solid", "primary", "surface", "outline", "ghost", "transparent", "destructive"],
+    "size": ["xs", "sm", "default", "icon"],
+    "features": ["iconOnly", "loading"]
+  },
+  "input": {
+    "size": ["sm", "default"]
+  },
+  "select": {
+    "variant": ["surface", "ghost"],
+    "size": ["xs", "sm", "default"]
+  },
+  "tabs": {
+    "variant": ["slim", "lined", "segmented"]
+  },
+  "avatar": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "shape": ["circle", "square"]
+  },
+  "badge": {
+    "variant": ["default", "outline", "ghost", "muted", "success", "warning", "destructive", "admin"],
+    "size": ["sm", "md", "lg"]
+  },
+  "progress": {
+    "variant": ["default", "warning", "destructive"]
+  },
+  "meter": {
+    "variant": ["default", "warning", "destructive"]
+  },
+  "spinner": {
+    "size": ["xs", "sm", "md", "lg"]
+  }
+}

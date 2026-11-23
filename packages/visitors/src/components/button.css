@@ -1,0 +1,289 @@
+[data-style="visitors"] {
+  .ui-button {
+    --button-text: var(--fg-4);
+    --button-shadow: var(--shadow-surface);
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 32px;
+    margin: 0;
+    padding: 0 10px;
+    border: 0 solid transparent;
+    border-radius: var(--radius-rounded);
+    corner-shape: superellipse(1.125);
+    background-color: var(--surface-control);
+    box-shadow: var(--button-shadow);
+    color: var(--button-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    letter-spacing: var(--letter-spacing);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: all var(--duration-fast) var(--ease-in-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --button-shadow: var(--shadow-surface-hover);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--bg-1);
+      scale: 0.99;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow:
+        0 0 0 4px var(--background),
+        0 0 0 6px var(--purple-2),
+        var(--button-shadow);
+    }
+
+    &[data-disabled] {
+      --button-text: var(--fg-1);
+
+      cursor: not-allowed;
+
+      & svg {
+        opacity: 0.3;
+      }
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+  }
+
+  &[data-theme="dark"] .ui-button:active:not([data-disabled]) {
+    background-color: var(--bg-4);
+  }
+
+  .ui-button:is([data-size="xs"], [data-size="small"]) {
+    gap: 4px;
+    height: 24px;
+    padding: 0 8px;
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-button:is([data-size="sm"], [data-size="medium"]) {
+    height: 32px;
+    padding: 0 10px;
+  }
+
+  .ui-button:is([data-size="default"], [data-size="large"]) {
+    height: 44px;
+    padding: 0 20px;
+    font-size: var(--font-size-regular);
+    line-height: 24px;
+  }
+
+  .ui-button[data-size="icon"] {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+  }
+
+  .ui-button[data-icon-only] {
+    aspect-ratio: 1;
+    padding: 0;
+  }
+
+  .ui-button[data-variant="solid"] {
+    --button-text: var(--background);
+    --button-shadow: var(--shadow-1);
+
+    background-color: var(--fg-4);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --button-shadow: var(--shadow-1);
+
+        background-color: color-mix(in srgb, var(--fg-4) 80%, transparent);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--fg-4);
+    }
+  }
+
+  .ui-button[data-variant="primary"] {
+    --button-text: #fff;
+    --button-shadow: 0 0 #0000;
+
+    background-color: var(--purple-4);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --button-shadow: 0 0 #0000;
+
+        opacity: 0.9;
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--purple-4);
+    }
+
+    &[data-disabled] {
+      --button-text: #fff;
+
+      background-color: var(--purple-2);
+    }
+  }
+
+  &[data-theme="dark"] .ui-button[data-variant="primary"][data-disabled] {
+    background-color: var(--bg-3);
+  }
+
+  .ui-button[data-variant="outline"] {
+    --button-shadow: 0 0 #0000;
+
+    border-width: 1px;
+    border-color: var(--button-ghost-border);
+    background-color: transparent;
+    backdrop-filter: blur(16px);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --button-shadow: 0 0 #0000;
+
+        border-color: color-mix(in srgb, var(--fg-4) 24%, transparent);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--bg-2);
+    }
+  }
+
+  .ui-button[data-variant="ghost"] {
+    --button-text: var(--fg-3);
+    --button-shadow: 0 0 #0000;
+
+    background-color: var(--ghost-fill);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --button-shadow: 0 0 #0000;
+
+        background-color: var(--ghost-fill-hover);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--ghost-fill-hover);
+    }
+
+    &[data-disabled] {
+      --button-text: color-mix(in srgb, var(--fg-a1) 50%, transparent);
+
+      background-color: var(--bg-2);
+    }
+  }
+
+  &[data-theme="dark"] .ui-button[data-variant="ghost"][data-disabled] {
+    background-color: var(--ghost-fill);
+  }
+
+  .ui-button[data-variant="transparent"] {
+    --button-shadow: 0 0 #0000;
+
+    background-color: transparent;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --button-shadow: 0 0 #0000;
+
+        background-color: color-mix(in srgb, var(--bg-a2) 70%, transparent);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--bg-a2);
+    }
+  }
+
+  .ui-button[data-variant="destructive"] {
+    --button-text: #fff;
+    --button-shadow: var(--shadow-1);
+
+    background-color: var(--red-4);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --button-shadow: var(--shadow-1);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--red-2);
+    }
+  }
+
+  .ui-button[data-loading] {
+    color: transparent;
+    cursor: wait;
+  }
+
+  .ui-button-spinner {
+    position: absolute;
+    inset: 0;
+    width: 16px;
+    height: 16px;
+    margin: auto;
+    color: var(--button-text);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      border: 2px solid currentColor;
+      border-radius: var(--radius-rounded);
+    }
+
+    &::before {
+      opacity: 0.3;
+    }
+
+    &::after {
+      border-top-color: transparent;
+      animation: visitors-button-spin var(--duration-spin) linear infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button {
+      transition-duration: 0s;
+    }
+
+    .ui-button:active:not([data-disabled]) {
+      scale: 1;
+    }
+
+    .ui-button-spinner::after {
+      animation-duration: 3s;
+    }
+  }
+}
+
+@keyframes visitors-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

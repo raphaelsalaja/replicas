@@ -1,0 +1,32 @@
+[data-style="visitors"] {
+  .ui-kbd {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: var(--radius-2);
+    background-color: var(--bg-a2);
+    color: var(--fg-2);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    letter-spacing: normal;
+  }
+
+  .ui-kbd[data-variant="outline"] {
+    border: 1px solid var(--bg-4);
+    background-color: transparent;
+  }
+
+  .ui-kbd:is([data-size="sm"], [data-size="small"]) {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    font-size: var(--font-size-micro);
+    line-height: 14px;
+  }
+}
