@@ -2,18 +2,18 @@
   .ui-file-tree {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     min-width: 0;
     color: var(--fg-2);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 1;
+    font-family: var(--font-regular);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-file-tree-folder {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
   }
 
   .ui-file-tree-row {
@@ -23,23 +23,22 @@
     gap: 8px;
     width: 100%;
     height: 32px;
-    margin: 0;
-    padding: 0 10px 0 6px;
+    padding: 0 10px 0 8px;
     border: none;
     border-radius: 8px;
-    background-color: transparent;
+    background: transparent;
     color: var(--fg-2);
     font: inherit;
-    font-variation-settings: var(--wght-regular);
+    line-height: 18px;
     text-align: start;
-    user-select: none;
     cursor: pointer;
+    user-select: none;
     transition:
-      background-color 0.2s,
-      color 0.2s;
+      background-color var(--duration-chevron) ease,
+      color var(--duration-chevron) ease;
 
     &:focus-visible {
-      outline: 2px solid var(--focus-color);
+      outline: 2px solid var(--focus-ring);
       outline-offset: -2px;
     }
 
@@ -52,14 +51,22 @@
   }
 
   .ui-file-tree-file {
-    padding-left: 26px;
-  }
+    padding-left: 28px;
 
-  .ui-file-tree-file[data-selected] {
-    background-color: var(--selected);
-    color: var(--fg-1);
-    font-variation-settings: var(--wght-medium);
-    font-weight: var(--font-weight-medium);
+    &[data-selected] {
+      background-color: var(--selected-2);
+      color: var(--fg-1);
+      font-weight: var(--wght-medium);
+
+      & .ui-file-tree-icon {
+        color: var(--fg-1);
+      }
+    }
+
+    &[data-change="deleted"] .ui-file-tree-name {
+      color: var(--fg-4);
+      text-decoration: line-through;
+    }
   }
 
   .ui-file-tree-chevron {
@@ -67,8 +74,7 @@
     height: 12px;
     flex-shrink: 0;
     color: var(--fg-4);
-    transform-origin: 50%;
-    transition: transform var(--duration-chevron);
+    transition: transform var(--duration-chevron) ease;
 
     [data-panel-open] > & {
       transform: rotate(90deg);
@@ -90,30 +96,17 @@
     flex: 1;
     min-width: 0;
     overflow: hidden;
-    line-height: 1.125rem;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .ui-file-tree-file[data-change="added"] .ui-file-tree-name {
-    color: var(--data-green);
-  }
-
-  .ui-file-tree-file[data-change="modified"] .ui-file-tree-name {
-    color: var(--data-yellow);
-  }
-
-  .ui-file-tree-file[data-change="deleted"] .ui-file-tree-name {
-    color: var(--data-red);
-    text-decoration: line-through;
   }
 
   .ui-file-tree-stats {
     display: flex;
     flex-shrink: 0;
     gap: 6px;
-    font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: var(--wght-medium);
     font-variant-numeric: tabular-nums;
   }
 
@@ -122,22 +115,36 @@
   }
 
   .ui-file-tree-deletions {
-    color: var(--data-red);
+    color: var(--danger);
   }
 
   .ui-file-tree-children {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     height: var(--collapsible-panel-height);
-    padding-left: 14px;
+    margin-left: 13px;
+    padding-left: 6px;
     overflow: hidden;
+    box-shadow: inset 1px 0 0 var(--border-1);
     transition: height var(--duration-collapse) var(--ease-collapse);
+
+    &[hidden] {
+      display: none;
+    }
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-file-tree-row,
+    .ui-file-tree-chevron,
+    .ui-file-tree-children {
+      transition: none;
     }
   }
 }

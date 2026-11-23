@@ -1,3 +1,14 @@
+@keyframes aave-tool-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 0%, transparent);
+  }
+}
+
 @keyframes aave-tool-shimmer {
   from {
     mask-position: 200% 0;
@@ -10,55 +21,90 @@
 
 [data-style="aave"] {
   .ui-tool {
+    --tool-tone: var(--valid);
+
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--fg-3);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 135%;
+    border-radius: var(--card-radius);
+    background-color: var(--elevated-0);
+    box-shadow: var(--shadow-card);
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+
+    &[data-status="running"] {
+      --tool-tone: var(--primary);
+    }
+
+    &[data-status="error"] {
+      --tool-tone: var(--danger);
+
+      background-color: var(--elevated-0);
+      background-image: radial-gradient(
+        120% 100% at 0 0,
+        color-mix(in srgb, var(--danger) 6%, transparent),
+        transparent 70%
+      );
+      box-shadow:
+        0 2px 4px 0 var(--shadow-color-low),
+        0 0 0 1px color-mix(in srgb, var(--danger) 30%, transparent);
+    }
   }
 
   .ui-tool-trigger {
     box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    align-self: flex-start;
-    gap: 6px;
-    max-width: 100%;
-    height: 28px;
-    margin: 0;
-    padding: 0;
+    gap: 8px;
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
     border: none;
-    background-color: transparent;
-    color: var(--fg-3);
+    border-radius: var(--card-radius);
+    background: transparent;
+    color: var(--fg-1);
     font: inherit;
+    font-weight: var(--wght-medium);
+    line-height: 18px;
     text-align: start;
-    user-select: none;
     cursor: pointer;
-    transition: color var(--duration-quick);
+    user-select: none;
+
+    &::after {
+      order: 2;
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      margin: 0 4px 0 auto;
+      border-radius: 50%;
+      background-color: var(--tool-tone);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool-tone) 20%, transparent);
+      content: "";
+    }
 
     &:focus-visible {
-      border-radius: 4px;
-      outline: 2px solid var(--focus-color);
-      outline-offset: 2px;
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
     }
 
     @media (hover: hover) {
-      &:hover {
+      &:hover .ui-tool-chevron {
         color: var(--fg-1);
       }
     }
+  }
 
-    &[data-panel-open] {
-      color: var(--fg-2);
-    }
+  .ui-tool[data-status="running"] .ui-tool-trigger::after {
+    animation: aave-tool-pulse 1.25s ease-in-out infinite;
   }
 
   .ui-tool-icon {
     display: flex;
     flex-shrink: 0;
-    color: var(--fg-4);
+    color: var(--fg-3);
 
     & svg,
     & .ui-spinner {
@@ -67,41 +113,45 @@
     }
   }
 
+  .ui-tool[data-status="error"] .ui-tool-icon {
+    color: var(--danger-text);
+  }
+
   .ui-tool-title {
+    min-width: 0;
     overflow: hidden;
-    font-weight: var(--font-weight-normal);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .ui-tool-description {
-    flex-shrink: 0;
-    color: var(--fg-4);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .ui-tool-chevron {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-    color: var(--fg-4);
-    transform-origin: 50%;
-    transition: transform var(--duration-chevron);
-
-    [data-panel-open] > & {
-      transform: rotate(90deg);
-    }
-  }
-
   .ui-tool[data-status="running"] .ui-tool-title {
-    color: var(--fg-1);
     mask-image: var(--shimmer-mask);
     mask-size: 200% 100%;
     animation: aave-tool-shimmer var(--duration-shimmer) linear infinite;
   }
 
-  .ui-tool[data-status="error"] :is(.ui-tool-title, .ui-tool-icon) {
-    color: var(--data-red);
+  .ui-tool-description {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--fg-3);
+    font-weight: var(--wght-regular);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-tool-chevron {
+    order: 3;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--fg-4);
+    transition:
+      transform var(--duration-chevron) ease,
+      color var(--duration-chevron) ease;
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
   }
 
   .ui-tool-content {
@@ -110,11 +160,15 @@
     flex-direction: column;
     gap: 12px;
     height: var(--collapsible-panel-height);
-    padding: 4px 0 8px 22px;
+    padding: 2px 14px 14px;
     overflow: hidden;
     transition:
       height var(--duration-collapse) var(--ease-collapse),
       padding-block var(--duration-collapse) var(--ease-collapse);
+
+    &[hidden] {
+      display: none;
+    }
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -126,47 +180,56 @@
   .ui-tool-section {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     min-width: 0;
   }
 
   .ui-tool-label {
     margin: 0;
     color: var(--fg-3);
-    font-size: var(--font-size-micro);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.2;
+    font-size: 11px;
+    font-weight: var(--wght-medium);
+    line-height: 11px;
     text-transform: uppercase;
   }
 
   .ui-tool-code {
-    box-sizing: border-box;
-    max-height: 256px;
     margin: 0;
     padding: 8px 12px;
-    overflow: auto;
+    overflow-x: auto;
     border-radius: var(--code-radius);
     background-color: var(--code-bg);
     box-shadow: inset 0 0 0 1px var(--code-ring);
     color: var(--fg-1);
     font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
-    line-height: 1.5;
+    font-size: 12px;
+    line-height: 16.2px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
 
-  .ui-tool-section[data-error] .ui-tool-code {
-    background-color: color-mix(in srgb, var(--data-red) 6%, var(--code-bg));
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--data-red) 30%, transparent);
-    color: var(--data-red);
+  .ui-tool-section[data-error] {
+    & .ui-tool-label {
+      color: var(--danger-text);
+    }
+
+    & .ui-tool-code {
+      background-color: color-mix(in srgb, var(--danger) 8%, transparent);
+      box-shadow: none;
+      color: var(--danger-text);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-tool-content,
+    .ui-tool-chevron {
+      transition: none;
+    }
+
+    .ui-tool[data-status="running"] .ui-tool-trigger::after,
     .ui-tool[data-status="running"] .ui-tool-title {
-      animation: none;
       mask-image: none;
-      color: var(--fg-2);
+      animation: none;
     }
   }
 }

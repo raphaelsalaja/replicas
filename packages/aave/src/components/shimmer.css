@@ -12,9 +12,11 @@
   .ui-shimmer {
     display: inline-block;
     color: var(--fg-1);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    font-weight: var(--wght-medium);
+    line-height: 18px;
+    -webkit-font-smoothing: antialiased;
     mask-image: var(--shimmer-mask);
     mask-size: 200% 100%;
     animation: aave-shimmer-sweep var(--duration-shimmer) linear infinite;
@@ -22,9 +24,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ui-shimmer {
-      animation: none;
-      mask-image: none;
       color: var(--fg-2);
+      mask-image: none;
+      animation: none;
     }
   }
 }

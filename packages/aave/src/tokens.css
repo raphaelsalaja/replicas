@@ -207,6 +207,12 @@
   --code-ring: var(--border-0);
   --code-radius: 6px;
 
+  --hover-card-bg: #f8f7f7;
+  --hover-card-well: #fff;
+  --hover-card-shadow: inset 0 0 0 1px var(--border-0), 0 16px 32px 0 #00000012;
+  --menu-item-text: var(--fg-3);
+  --ring-track: color-mix(in srgb, var(--fg-1) 8%, transparent);
+
   --status-blue: var(--blue-1);
   --status-green: var(--valid);
   --status-amber: var(--warning);
@@ -359,6 +365,11 @@
 
   --button-secondary-bg-hover: #292828;
   --danger-bg-hover: #ff51471a;
+
+  --hover-card-bg: var(--bg-3);
+  --hover-card-well: var(--bg-4);
+  --hover-card-shadow: inset 0 0 0 1px var(--border-1), 0 16px 32px 0 #00000059;
+  --menu-item-text: var(--fg-2);
 
   --wght-regular: "wght" 400, "opsz" 14;
   --wght-medium: "wght" 500, "opsz" 16;

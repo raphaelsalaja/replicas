@@ -1,22 +1,12 @@
-@keyframes aave-task-shimmer {
-  from {
-    mask-position: 200% 0;
-  }
-
-  to {
-    mask-position: -200% 0;
-  }
-}
-
 [data-style="aave"] {
   .ui-task {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--fg-3);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 135%;
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-task-trigger {
@@ -24,29 +14,29 @@
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
-    gap: 6px;
+    gap: 8px;
     max-width: 100%;
     height: 28px;
-    margin: 0;
     padding: 0;
     border: none;
-    background-color: transparent;
+    border-radius: 6px;
+    background: transparent;
     color: var(--fg-1);
     font: inherit;
+    font-weight: var(--wght-medium);
+    line-height: 18px;
     text-align: start;
-    user-select: none;
     cursor: pointer;
-    transition: color var(--duration-quick);
+    user-select: none;
 
     &:focus-visible {
-      border-radius: 4px;
-      outline: 2px solid var(--focus-color);
+      outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
     }
 
     @media (hover: hover) {
-      &:hover {
-        color: var(--fg-2);
+      &:hover .ui-task-chevron {
+        color: var(--fg-1);
       }
     }
   }
@@ -54,7 +44,7 @@
   .ui-task-icon {
     display: flex;
     flex-shrink: 0;
-    color: var(--fg-4);
+    color: var(--fg-3);
 
     & svg,
     & .ui-spinner {
@@ -65,7 +55,6 @@
 
   .ui-task-title {
     overflow: hidden;
-    font-weight: var(--font-weight-medium);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -73,45 +62,42 @@
   .ui-task-description {
     flex-shrink: 0;
     color: var(--fg-3);
-    font-weight: var(--font-weight-normal);
+    font-weight: var(--wght-regular);
     font-variant-numeric: tabular-nums;
   }
 
   .ui-task-chevron {
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
     flex-shrink: 0;
+    margin-left: -4px;
     color: var(--fg-4);
-    transform-origin: 50%;
-    transition: transform var(--duration-chevron);
+    transition:
+      transform var(--duration-chevron) ease,
+      color var(--duration-chevron) ease;
 
     [data-panel-open] > & {
       transform: rotate(90deg);
     }
   }
 
-  .ui-task[data-status="running"] .ui-task-title {
-    mask-image: var(--shimmer-mask);
-    mask-size: 200% 100%;
-    animation: aave-task-shimmer var(--duration-shimmer) linear infinite;
-  }
-
-  .ui-task[data-status="error"] .ui-task-title {
-    color: var(--data-red);
-  }
-
   .ui-task-content {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    gap: 10px;
     height: var(--collapsible-panel-height);
-    margin-left: 7px;
-    padding: 4px 0 4px 15px;
+    margin: 4px 0 0 7px;
+    padding: 4px 0 4px 17px;
     overflow: hidden;
-    border-left: 2px solid var(--border-1);
+    box-shadow: inset 2px 0 0 var(--border-1);
     transition:
       height var(--duration-collapse) var(--ease-collapse),
       padding-block var(--duration-collapse) var(--ease-collapse);
+
+    &[hidden] {
+      display: none;
+    }
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -122,20 +108,18 @@
 
   .ui-task-item {
     display: flex;
-    align-items: center;
-    gap: 6px;
+    align-items: flex-start;
+    gap: 8px;
     min-width: 0;
-    min-height: 28px;
     color: var(--fg-3);
-  }
-
-  .ui-task-item[data-status="error"] {
-    color: var(--data-red);
+    font-size: 14px;
+    line-height: 135%;
   }
 
   .ui-task-item-icon {
     display: flex;
     flex-shrink: 0;
+    margin-top: 1px;
     color: var(--fg-4);
 
     & svg,
@@ -146,28 +130,37 @@
   }
 
   .ui-task-item-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
   }
 
   .ui-task-file {
     display: inline-flex;
     align-items: center;
+    gap: 4px;
     height: 20px;
+    margin: 0 1px;
     padding: 0 6px;
-    border-radius: var(--radius-kbd);
-    background-color: var(--bg-4);
+    border-radius: 6px;
+    background-color: var(--button-bg-2);
+    box-shadow: 0 0 0 1px var(--border-secondary-btn);
     color: var(--fg-1);
-    font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
+    font-size: 13px;
+    font-weight: var(--wght-medium);
+    line-height: 20px;
     vertical-align: 1px;
+    white-space: nowrap;
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      color: var(--fg-3);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-task[data-status="running"] .ui-task-title {
-      animation: none;
-      mask-image: none;
+    .ui-task-content,
+    .ui-task-chevron {
+      transition: none;
     }
   }
 }

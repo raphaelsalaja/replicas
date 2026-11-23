@@ -3,24 +3,31 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    width: 100%;
     min-width: 0;
+    min-height: 28px;
     color: var(--fg-4);
-    font-family: inherit;
-    font-size: var(--font-size-micro);
-    line-height: 1.2;
+    font-family: var(--font-regular);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 13.2px;
+    text-transform: uppercase;
+    -webkit-font-smoothing: antialiased;
 
     &::after {
-      content: "";
+      order: 3;
       flex: 1;
-      height: 0;
-      margin-left: 6px;
-      border-top: 1px solid var(--border-1);
+      height: 1px;
+      margin: 0 4px;
+      background-color: var(--border-1);
+      content: "";
     }
   }
 
   .ui-checkpoint-icon {
     display: flex;
     flex-shrink: 0;
+    order: 1;
 
     & svg {
       width: 14px;
@@ -29,39 +36,45 @@
   }
 
   .ui-checkpoint-label {
-    font-weight: var(--font-weight-semibold);
-    text-transform: uppercase;
+    order: 2;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-checkpoint-trigger {
-    order: 1;
-    box-sizing: border-box;
-    display: inline-flex;
+    order: 4;
     flex-shrink: 0;
-    align-items: center;
-    height: 22px;
-    margin: 0 0 0 6px;
-    padding: 0;
+    height: 24px;
+    padding: 0 8px;
     border: none;
-    background-color: transparent;
-    color: var(--fg-2);
+    border-radius: 160px;
+    background: transparent;
+    color: var(--fg-3);
     font: inherit;
-    font-weight: var(--font-weight-semibold);
-    text-transform: uppercase;
+    text-transform: inherit;
     cursor: pointer;
-    transition: color var(--duration-quick);
+    transition:
+      background-color var(--duration-button) ease-out,
+      color var(--duration-button) ease-out;
 
     &:focus-visible {
-      border-radius: 4px;
-      outline: 2px solid var(--focus-color);
-      outline-offset: 2px;
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 1px;
     }
 
     @media (hover: hover) {
       &:hover {
+        background-color: var(--selected);
         color: var(--fg-1);
       }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkpoint-trigger {
+      transition: none;
     }
   }
 }

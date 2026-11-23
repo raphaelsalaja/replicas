@@ -3,21 +3,26 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 4px;
     min-width: 0;
     padding: 5px;
-    border-radius: var(--card-radius);
-    background-color: var(--elevated-0);
-    box-shadow: var(--shadow-card);
+    border-radius: var(--radius-menu);
+    background-color: var(--elevated-2);
+    box-shadow: var(--shadow-menu);
     color: var(--fg-1);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 1.125rem;
+    font-family: var(--font-regular);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-queue-section {
     display: flex;
     flex-direction: column;
+
+    & + & {
+      margin: 5px -5px 0;
+      padding: 5px 5px 0;
+      box-shadow: inset 0 1px 0 var(--border-1);
+    }
   }
 
   .ui-queue-section-trigger {
@@ -26,25 +31,23 @@
     align-items: center;
     gap: 6px;
     width: 100%;
-    height: 28px;
-    margin: 0;
-    padding: 0 6px;
+    padding: 6px 6px 8px;
     border: none;
     border-radius: 7px;
-    background-color: transparent;
+    background: transparent;
     color: var(--fg-4);
     font: inherit;
-    font-size: var(--font-size-micro);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 13.2px;
     text-align: start;
     text-transform: uppercase;
-    user-select: none;
     cursor: pointer;
-    transition: color var(--duration-quick);
+    user-select: none;
+    transition: color var(--duration-chevron) ease;
 
     &:focus-visible {
-      outline: 2px solid var(--focus-color);
+      outline: 2px solid var(--focus-ring);
       outline-offset: -2px;
     }
 
@@ -59,9 +62,7 @@
     width: 12px;
     height: 12px;
     flex-shrink: 0;
-    color: var(--fg-4);
-    transform-origin: 50%;
-    transition: transform var(--duration-chevron);
+    transition: transform var(--duration-chevron) ease;
 
     [data-panel-open] > & {
       transform: rotate(90deg);
@@ -70,10 +71,14 @@
 
   .ui-queue-section-label {
     flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-queue-section-count {
-    color: var(--fg-4);
+    flex-shrink: 0;
     font-variant-numeric: tabular-nums;
   }
 
@@ -93,17 +98,25 @@
     display: flex;
     flex-direction: column;
     margin: 0;
-    padding: 0 0 4px;
+    padding: 0;
     list-style: none;
   }
 
   .ui-queue-item {
+    box-sizing: border-box;
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    padding: 8px 8px 8px 24px;
+    padding: 8px;
     border-radius: 7px;
-    color: var(--fg-1);
+    transition: background-color 50ms ease;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--selected-1);
+        transition-duration: 0s;
+      }
+    }
   }
 
   .ui-queue-item-indicator {
@@ -116,35 +129,19 @@
     height: 16px;
     margin-top: 1px;
     border-radius: 4px;
-    background-color: transparent;
-    box-shadow: inset 0 0 0 1px var(--border-2);
-    color: var(--bg-1);
+    box-shadow: inset 0 0 0 1px var(--checkbox-border);
+    color: transparent;
     transition:
-      background-color 0.2s,
-      box-shadow 0.2s;
+      background-color var(--duration-quick) ease,
+      box-shadow var(--duration-quick) ease;
 
     & svg {
-      width: 10px;
-      height: 10px;
-      opacity: 0;
-    }
-  }
-
-  .ui-queue-item[data-done] {
-    color: var(--fg-3);
-
-    .ui-queue-item-label {
-      text-decoration: line-through;
-      text-decoration-color: var(--fg-4);
+      width: 12px;
+      height: 12px;
     }
 
-    .ui-queue-item-indicator {
-      background-color: var(--fg-1);
-      box-shadow: inset 0 0 0 1px var(--fg-1);
-
-      & svg {
-        opacity: 1;
-      }
+    & svg path {
+      stroke-width: 2;
     }
   }
 
@@ -155,9 +152,40 @@
     min-width: 0;
   }
 
+  .ui-queue-item-label {
+    color: var(--fg-1);
+    line-height: 18px;
+  }
+
   .ui-queue-item-description {
     color: var(--fg-3);
-    font-size: var(--font-size-mini);
-    line-height: 135%;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .ui-queue-item[data-done] {
+    & .ui-queue-item-indicator {
+      background-color: var(--fg-1);
+      box-shadow: none;
+      color: var(--bg-1);
+    }
+
+    & .ui-queue-item-label {
+      color: var(--fg-3);
+    }
+
+    & .ui-queue-item-description {
+      color: var(--fg-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-queue-section-trigger,
+    .ui-queue-chevron,
+    .ui-queue-section-content,
+    .ui-queue-item,
+    .ui-queue-item-indicator {
+      transition: none;
+    }
   }
 }
