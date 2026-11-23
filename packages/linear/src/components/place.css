@@ -1,0 +1,117 @@
+[data-style="linear"] {
+  .ui-place {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    box-shadow:
+      0 0 0 0.5px var(--card-ring),
+      var(--shadow-low);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+  }
+
+  .ui-place-media {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    height: 132px;
+    overflow: hidden;
+    border-bottom: 0.5px solid var(--border-secondary);
+    background-color: var(--fill-subtle);
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-place-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    color: var(--accent);
+    filter: drop-shadow(0 1px 2px lch(0% 0 0 / 0.3));
+    translate: -50% -100%;
+
+    & svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .ui-place-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    min-width: 0;
+    padding: 12px 14px 0;
+  }
+
+  .ui-place-title {
+    flex-basis: 100%;
+    margin: 0 0 2px;
+    color: var(--text-primary);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-semibold);
+    line-height: 22px;
+  }
+
+  .ui-place-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      color: var(--status-yellow);
+    }
+  }
+
+  .ui-place-rating-count {
+    color: var(--text-tertiary);
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-place-meta {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-place-address,
+  .ui-place-hours {
+    flex-basis: 100%;
+    min-width: 0;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: 18px;
+  }
+
+  .ui-place-hours[data-open] {
+    color: var(--status-green);
+  }
+
+  .ui-place-hours:not([data-open]) {
+    color: var(--danger-text);
+  }
+
+  .ui-place-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 14px 14px;
+  }
+}

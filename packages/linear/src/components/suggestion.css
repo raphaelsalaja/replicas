@@ -64,4 +64,19 @@
       opacity: 0.6;
     }
   }
+
+  .ui-suggestion-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-left: -2px;
+    color: var(--text-tertiary);
+    transition: color var(--speed-highlight-fade-out);
+  }
+
+  @media (hover: hover) {
+    .ui-suggestion:hover:not([data-disabled]) .ui-suggestion-icon {
+      color: var(--text-secondary);
+      transition-duration: var(--speed-highlight-fade-in);
+    }
+  }
 }

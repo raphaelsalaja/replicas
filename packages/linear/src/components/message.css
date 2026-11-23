@@ -90,4 +90,12 @@
       color: var(--accent);
     }
   }
+
+  .ui-message-timestamp {
+    margin-left: 6px;
+    color: var(--text-quaternary);
+    font-size: var(--font-size-mini);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 }

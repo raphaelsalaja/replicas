@@ -186,7 +186,7 @@
     }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled]) {
+      &:hover:not([data-disabled], [data-empty]) {
         background-color: var(--accent-hover);
         transition-duration: var(--speed-highlight-fade-in);
       }
@@ -197,7 +197,7 @@
       outline-offset: 2px;
     }
 
-    &[data-disabled] {
+    &:is([data-disabled], [data-empty]) {
       background-color: var(--fill-muted);
       box-shadow: none;
       color: var(--text-quaternary);
@@ -227,7 +227,7 @@
     }
   }
 
-  &[data-theme="dark"] .ui-prompt-input-submit[data-disabled] {
+  &[data-theme="dark"] .ui-prompt-input-submit:is([data-disabled], [data-empty]) {
     background-color: var(--chip-bg);
   }
 }
