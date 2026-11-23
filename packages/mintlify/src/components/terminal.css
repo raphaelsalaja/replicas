@@ -1,9 +1,3 @@
-@keyframes mintlify-terminal-cursor {
-  50% {
-    opacity: 0;
-  }
-}
-
 [data-style="mintlify"] {
   .ui-terminal {
     box-sizing: border-box;
@@ -15,18 +9,15 @@
     border: 1px solid var(--codegroup-border);
     border-radius: 16px;
     background-color: var(--codegroup-bg);
-    color: var(--code-text);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 20px;
+    font-family: var(--font-regular);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-terminal-header {
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 32px;
-    padding: 2px 4px 2px 16px;
+    padding: 4px 10px 4px 16px;
   }
 
   .ui-terminal-command {
@@ -52,15 +43,16 @@
     color: var(--codegroup-tab);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
+    line-height: 24px;
     font-variant-numeric: tabular-nums;
   }
 
   .ui-terminal[data-status="error"] .ui-terminal-status {
-    color: var(--status-red);
+    color: var(--assistant-error-subtle);
   }
 
-  .ui-terminal[data-status="done"] .ui-terminal-status {
-    color: var(--assistant-accent);
+  .ui-terminal[data-status="running"] .ui-terminal-status {
+    color: var(--assistant-faint);
   }
 
   .ui-terminal-actions {
@@ -68,6 +60,24 @@
     flex-shrink: 0;
     align-items: center;
     gap: 4px;
+
+    & .ui-button {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      color: var(--codegroup-tab);
+      font-family: var(--font-regular);
+      font-size: var(--font-size-mini);
+      line-height: 16px;
+      letter-spacing: normal;
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: var(--codegroup-hover);
+          color: var(--codegroup-title);
+        }
+      }
+    }
   }
 
   .ui-terminal-output {
@@ -85,26 +95,11 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     outline: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
 
     &:focus-visible {
       box-shadow: inset 0 0 0 2px var(--focus-ring);
-    }
-  }
-
-  .ui-terminal[data-status="running"] .ui-terminal-output::after {
-    content: "";
-    display: inline-block;
-    width: 0.55em;
-    height: 1.1em;
-    margin-left: 1px;
-    background-color: var(--code-text);
-    vertical-align: text-bottom;
-    animation: mintlify-terminal-cursor 1s steps(1) infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ui-terminal[data-status="running"] .ui-terminal-output::after {
-      animation: none;
     }
   }
 }

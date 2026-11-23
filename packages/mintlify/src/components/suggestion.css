@@ -4,43 +4,46 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    min-width: 0;
-    padding: 0;
   }
 
   .ui-suggestion {
-    box-sizing: border-box;
-    display: inline-flex;
-    max-width: 100%;
-    align-items: center;
+    display: inline;
     margin: 0;
     padding: 0;
-    border: none;
+    border: 0;
     border-radius: 4px;
-    background-color: transparent;
+    background: none;
     color: var(--assistant-accent);
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
     line-height: 20px;
     text-align: left;
+    -webkit-font-smoothing: antialiased;
     cursor: pointer;
-    transition: color var(--duration-short) var(--ease-in-out);
+    outline: none;
+    transition:
+      color var(--duration-short) var(--ease-in-out),
+      filter var(--duration-short) var(--ease-in-out);
+
+    @media (hover: hover) {
+      &:hover {
+        filter: var(--assistant-accent-hover);
+      }
+    }
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
     }
 
-    @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        filter: var(--assistant-accent-hover);
-      }
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
-    &[data-disabled] {
-      opacity: 0.4;
-      cursor: default;
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 }

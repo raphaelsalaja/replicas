@@ -4,10 +4,11 @@
     flex-direction: column;
     min-width: 0;
     color: var(--tree-text);
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
     line-height: 20px;
     letter-spacing: -0.1px;
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-file-tree-folder {
@@ -24,19 +25,17 @@
     width: 100%;
     height: 28px;
     margin: 0;
-    padding: 4px 6px;
+    padding: 4px 6px 4px 0;
     border: none;
-    border-radius: var(--radius-control);
+    border-radius: 0;
     background-color: transparent;
     color: var(--tree-text);
     font: inherit;
     font-weight: var(--font-weight-medium);
     text-align: start;
-    user-select: none;
     cursor: pointer;
-    transition:
-      background-color var(--duration-short) var(--ease-in-out),
-      color var(--duration-short) var(--ease-in-out);
+    outline: none;
+    transition: color var(--duration-short) var(--ease-in-out);
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
@@ -45,46 +44,18 @@
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--ghost-bg-hover);
-        color: var(--assistant-input-text);
-      }
-    }
-  }
-
-  .ui-file-tree-file {
-    padding-left: 24px;
-  }
-
-  .ui-file-tree-file[data-selected] {
-    border-radius: 0 var(--radius-control) var(--radius-control) 0;
-    background-color: var(--tree-highlight-bg);
-    box-shadow: inset 1px 0 0 var(--tree-highlight-accent);
-    color: var(--tree-highlight-text);
-
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--tree-highlight-bg-hover);
-        color: var(--tree-highlight-text);
+        color: var(--assistant-text-strong);
       }
     }
   }
 
   .ui-file-tree-chevron {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-    color: var(--assistant-faint);
-    transition: transform var(--duration-accordion) var(--ease-in-out);
-
-    [data-panel-open] > & {
-      transform: rotate(90deg);
-    }
+    display: none;
   }
 
   .ui-file-tree-icon {
     display: flex;
     flex-shrink: 0;
-    color: inherit;
 
     & svg {
       width: 16px;
@@ -101,27 +72,39 @@
   }
 
   .ui-file-tree-file[data-change="added"] .ui-file-tree-name {
-    color: var(--status-green);
+    color: var(--assistant-added);
   }
 
   .ui-file-tree-file[data-change="modified"] .ui-file-tree-name {
-    color: var(--status-amber);
+    color: var(--assistant-modified);
   }
 
   .ui-file-tree-file[data-change="deleted"] .ui-file-tree-name {
-    color: var(--status-red);
+    color: var(--assistant-deleted);
     text-decoration: line-through;
   }
 
-  .ui-file-tree-file[data-selected] .ui-file-tree-name {
-    color: inherit;
+  .ui-file-tree-file[data-selected] {
+    background-color: var(--tree-highlight-bg);
+    box-shadow: inset 1px 0 0 var(--tree-highlight-accent);
+    color: var(--tree-highlight-text);
+
+    & .ui-file-tree-name {
+      color: inherit;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--tree-highlight-bg-hover);
+        color: var(--tree-highlight-text);
+      }
+    }
   }
 
   .ui-file-tree-stats {
     display: flex;
     flex-shrink: 0;
     gap: 6px;
-    font-family: var(--font-monospace);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
     letter-spacing: normal;
@@ -129,11 +112,11 @@
   }
 
   .ui-file-tree-additions {
-    color: var(--status-green);
+    color: var(--assistant-added);
   }
 
   .ui-file-tree-deletions {
-    color: var(--status-red);
+    color: var(--assistant-deleted);
   }
 
   .ui-file-tree-children {
@@ -142,7 +125,7 @@
     display: flex;
     flex-direction: column;
     height: var(--collapsible-panel-height);
-    padding-left: 22px;
+    margin-left: 8px;
     overflow: hidden;
     transition: height var(--duration-accordion) var(--ease-in-out);
 
@@ -151,7 +134,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 11.5px;
+      left: 0;
       width: 1px;
       background-color: var(--tree-guide);
     }
@@ -159,6 +142,22 @@
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
+    }
+
+    & > .ui-file-tree-file,
+    & > .ui-file-tree-folder > .ui-file-tree-row {
+      padding-left: 14px;
+    }
+
+    & .ui-file-tree-children {
+      margin-left: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-file-tree-row,
+    .ui-file-tree-children {
+      transition: none;
     }
   }
 }

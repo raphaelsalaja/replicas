@@ -14,11 +14,13 @@
     background-image: var(--assistant-shimmer);
     background-size: 200% 100%;
     background-clip: text;
+    -webkit-background-clip: text;
     color: transparent;
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
     line-height: 20px;
+    -webkit-font-smoothing: antialiased;
     animation: mintlify-shimmer-sweep 2s var(--ease-in-out) infinite;
   }
 
@@ -26,7 +28,7 @@
     .ui-shimmer {
       animation: none;
       background: none;
-      color: var(--assistant-text-muted);
+      color: var(--assistant-faint);
     }
   }
 }

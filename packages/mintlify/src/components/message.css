@@ -4,93 +4,112 @@
     flex-direction: column;
     gap: 16px;
     min-width: 0;
-    color: var(--assistant-prose);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 24px;
+    font-family: var(--font-regular);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-message[data-from="user"] {
     align-items: flex-end;
-    gap: 8px;
   }
 
   .ui-message-content {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
     min-width: 0;
+    color: var(--assistant-prose);
+    font-size: var(--font-size-small);
+    line-height: 24px;
     overflow-wrap: anywhere;
+    hyphens: auto;
 
-    & > p {
-      margin: 0;
+    & > :first-child {
+      margin-top: 0;
+    }
+
+    & > :last-child {
+      margin-bottom: 0;
+    }
+
+    & p {
+      margin: 16px 0;
+    }
+
+    & strong {
+      color: var(--assistant-text-strong);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    & code {
+      padding: 1px 4px;
+      border-radius: 6px;
+      background-color: var(--assistant-tag-bg);
+      color: var(--assistant-text-strong);
+      font-family: var(--font-monospace);
+      font-size: 0.857em;
     }
   }
 
   .ui-message[data-from="user"] .ui-message-content {
     box-sizing: border-box;
+    width: fit-content;
     max-width: min(100%, 36rem);
     padding: 8px 12px;
     border-radius: 16px;
     background-color: var(--assistant-bubble);
     color: var(--assistant-text);
     line-height: 20px;
+    white-space: pre-wrap;
   }
 
   .ui-message-actions {
     display: flex;
     align-items: center;
     gap: 4px;
-    margin-left: -6px;
+    margin-top: -8px;
   }
 
   .ui-message[data-from="user"] .ui-message-actions {
-    margin-right: -6px;
-    margin-left: 0;
+    margin-top: -12px;
   }
 
   .ui-message-action {
-    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
-    margin: 0;
     padding: 6px;
-    border: none;
+    border: 0;
     border-radius: 8px;
-    background-color: transparent;
+    background: transparent;
     color: var(--assistant-text-muted);
     cursor: pointer;
+    outline: none;
     transition:
-      background-color var(--duration-short) var(--ease-in-out),
-      color var(--duration-short) var(--ease-in-out);
+      color var(--duration-short) var(--ease-in-out),
+      background-color var(--duration-short) var(--ease-in-out);
 
     & svg {
       width: 14px;
       height: 14px;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--assistant-hover);
+        color: var(--assistant-icon-hover);
+      }
     }
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
-      outline-offset: -2px;
-    }
-
-    @media (hover: hover) {
-      &:hover:not([data-pressed]) {
-        background-color: var(--assistant-hover);
-      }
+      outline-offset: 1px;
     }
 
     &[data-pressed] {
-      background-color: var(--mint-primary);
+      background-color: var(--assistant-accent);
       color: var(--assistant-pressed-text);
     }
 
-    &[data-disabled] {
-      opacity: 0.4;
-      cursor: default;
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 }

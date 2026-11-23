@@ -13,16 +13,13 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--assistant-text-muted);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 20px;
+    font-family: var(--font-regular);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-tool-trigger {
-    box-sizing: border-box;
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     align-self: flex-start;
     gap: 8px;
     max-width: 100%;
@@ -33,10 +30,12 @@
     background-color: transparent;
     color: var(--assistant-text-muted);
     font: inherit;
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
+    line-height: 20px;
     text-align: start;
-    user-select: none;
     cursor: pointer;
+    outline: none;
     transition: color var(--duration-short) var(--ease-in-out);
 
     &:focus-visible {
@@ -54,7 +53,7 @@
   .ui-tool-icon {
     display: flex;
     flex-shrink: 0;
-    color: inherit;
+    margin-top: 4px;
 
     & svg,
     & .ui-spinner {
@@ -63,7 +62,13 @@
     }
   }
 
+  .ui-tool-icon .ui-spinner {
+    border-color: color-mix(in srgb, currentColor 30%, transparent);
+    border-top-color: currentColor;
+  }
+
   .ui-tool-title {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -71,20 +76,38 @@
 
   .ui-tool-description {
     flex-shrink: 0;
+    margin-left: -2px;
     color: var(--assistant-faint);
     font-weight: var(--font-weight-normal);
     font-variant-numeric: tabular-nums;
   }
 
   .ui-tool-chevron {
+    order: -1;
+    flex-shrink: 0;
     width: 12px;
     height: 12px;
-    flex-shrink: 0;
-    color: inherit;
-    transition: transform var(--duration-accordion) var(--ease-in-out);
+    margin-top: 4px;
+    transition: rotate var(--duration-accordion) var(--ease-in-out);
+  }
 
-    [data-panel-open] > & {
-      transform: rotate(90deg);
+  .ui-tool-trigger[data-panel-open] .ui-tool-chevron {
+    rotate: 90deg;
+  }
+
+  .ui-tool-trigger:has(.ui-tool-icon) .ui-tool-chevron {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .ui-tool-trigger:has(.ui-tool-icon):hover {
+      & .ui-tool-icon {
+        display: none;
+      }
+
+      & .ui-tool-chevron {
+        display: block;
+      }
     }
   }
 
@@ -92,12 +115,13 @@
     background-image: var(--assistant-shimmer);
     background-size: 200% 100%;
     background-clip: text;
+    -webkit-background-clip: text;
     color: transparent;
     animation: mintlify-tool-shimmer 2s var(--ease-in-out) infinite;
   }
 
-  .ui-tool[data-status="error"] :is(.ui-tool-title, .ui-tool-icon) {
-    color: var(--status-red);
+  .ui-tool[data-status="error"] .ui-tool-trigger {
+    color: var(--assistant-error-subtle);
   }
 
   .ui-tool-content {
@@ -106,7 +130,7 @@
     flex-direction: column;
     gap: 8px;
     height: var(--collapsible-panel-height);
-    padding: 8px 0 4px 24px;
+    padding: 6px 0 2px 24px;
     overflow: hidden;
     transition:
       height var(--duration-accordion) var(--ease-in-out),
@@ -136,7 +160,7 @@
 
   .ui-tool-code {
     box-sizing: border-box;
-    max-height: 256px;
+    max-height: 240px;
     margin: 0;
     padding: 8px 12px;
     overflow: auto;
@@ -149,19 +173,33 @@
     line-height: 20px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
   }
 
-  .ui-tool-section[data-error] .ui-tool-code {
-    border-color: var(--assistant-error-border);
-    background-color: var(--assistant-error-bg);
-    color: var(--assistant-error-text);
+  .ui-tool-section[data-error] {
+    & .ui-tool-label {
+      color: var(--assistant-error-subtle);
+    }
+
+    & .ui-tool-code {
+      border-color: var(--assistant-error-border);
+      background-color: var(--assistant-error-bg);
+      color: var(--assistant-error-title);
+      font-family: var(--font-regular);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-tool-chevron,
+    .ui-tool-content {
+      transition: none;
+    }
+
     .ui-tool[data-status="running"] .ui-tool-title {
       animation: none;
       background: none;
-      color: var(--assistant-text-muted);
+      color: var(--assistant-faint);
     }
   }
 }

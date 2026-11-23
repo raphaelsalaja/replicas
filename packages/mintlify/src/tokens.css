@@ -313,6 +313,23 @@
   --assistant-error-bg: rgb(254 242 242 / 0.9);
   --assistant-error-border: #fecaca;
   --assistant-error-text: #b91c1c;
+  --assistant-error-title: #b91c1c;
+  --assistant-error-subtle: #dc2626;
+  --assistant-error-icon: #dc2626;
+  --assistant-solid: #000000;
+  --assistant-solid-text: #ffffff;
+  --assistant-press: rgb(10 13 12 / 0.03);
+  --assistant-ring: rgb(10 13 12 / 0.06);
+  --assistant-popover-shadow:
+    0 57px 34px 0 rgb(0 0 0 / 0.01), 0 25px 25px 0 rgb(0 0 0 / 0.02), 0 6px 14px 0 rgb(0 0 0 / 0.02);
+  --assistant-file-pdf: #ef4444;
+  --assistant-file-code: #3b82f6;
+  --assistant-file-warn: #ca8a04;
+  --assistant-tag-pdf-bg: #fef2f2;
+  --assistant-tag-pdf-text: #dc2626;
+  --assistant-added: #15803d;
+  --assistant-modified: #a16207;
+  --assistant-deleted: #dc2626;
 
   --codegroup-bg: var(--mint-gray-50);
   --codegroup-border: rgb(10 13 12 / 0.1);
@@ -334,6 +351,9 @@
   --step-bg: var(--mint-gray-50);
   --step-text: var(--mint-gray-900);
   --step-line: rgb(223 225 224 / 0.7);
+
+  --assistant-surface: #ffffff;
+  --assistant-skipped: var(--mint-gray-300);
 }
 
 [data-style="mintlify"][data-theme="dark"] {
@@ -546,6 +566,23 @@
   --assistant-error-bg: rgb(69 10 10 / 0.9);
   --assistant-error-border: rgb(153 27 27 / 0.5);
   --assistant-error-text: #f87171;
+  --assistant-error-title: #ffffff;
+  --assistant-error-subtle: #f87171;
+  --assistant-error-icon: #f87171;
+  --assistant-solid: #ffffff;
+  --assistant-solid-text: #000000;
+  --assistant-press: rgb(255 255 255 / 0.03);
+  --assistant-ring: rgb(255 255 255 / 0.08);
+  --assistant-popover-shadow:
+    0 57px 34px 0 rgb(0 0 0 / 0.01), 0 25px 25px 0 rgb(0 0 0 / 0.02), 0 6px 14px 0 rgb(0 0 0 / 0.02);
+  --assistant-file-pdf: #f87171;
+  --assistant-file-code: #60a5fa;
+  --assistant-file-warn: #facc15;
+  --assistant-tag-pdf-bg: rgb(239 68 68 / 0.1);
+  --assistant-tag-pdf-text: #f87171;
+  --assistant-added: #4ade80;
+  --assistant-modified: #facc15;
+  --assistant-deleted: #f87171;
 
   --codegroup-bg: rgb(255 255 255 / 0.05);
   --codegroup-border: rgb(255 255 255 / 0.1);
@@ -567,4 +604,7 @@
   --step-bg: rgb(255 255 255 / 0.1);
   --step-text: var(--mint-gray-50);
   --step-line: rgb(255 255 255 / 0.1);
+
+  --assistant-surface: rgb(10 13 13);
+  --assistant-skipped: var(--mint-gray-700);
 }

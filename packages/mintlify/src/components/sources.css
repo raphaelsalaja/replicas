@@ -3,16 +3,13 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--assistant-text-muted);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 20px;
+    font-family: var(--font-regular);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-sources-trigger {
-    box-sizing: border-box;
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     align-self: flex-start;
     gap: 8px;
     max-width: 100%;
@@ -23,10 +20,12 @@
     background-color: transparent;
     color: var(--assistant-text-muted);
     font: inherit;
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
+    line-height: 20px;
     text-align: start;
-    user-select: none;
     cursor: pointer;
+    outline: none;
     transition: color var(--duration-short) var(--ease-in-out);
 
     &:focus-visible {
@@ -44,7 +43,7 @@
   .ui-sources-icon {
     display: flex;
     flex-shrink: 0;
-    color: inherit;
+    margin-top: 4px;
 
     & svg {
       width: 12px;
@@ -53,20 +52,38 @@
   }
 
   .ui-sources-title {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-sources-chevron {
+    order: -1;
+    flex-shrink: 0;
     width: 12px;
     height: 12px;
-    flex-shrink: 0;
-    color: inherit;
-    transition: transform var(--duration-accordion) var(--ease-in-out);
+    margin-top: 4px;
+    transition: rotate var(--duration-accordion) var(--ease-in-out);
+  }
 
-    [data-panel-open] > & {
-      transform: rotate(90deg);
+  .ui-sources-trigger[data-panel-open] .ui-sources-chevron {
+    rotate: 90deg;
+  }
+
+  .ui-sources-trigger:has(.ui-sources-icon) .ui-sources-chevron {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .ui-sources-trigger:has(.ui-sources-icon):hover {
+      & .ui-sources-icon {
+        display: none;
+      }
+
+      & .ui-sources-chevron {
+        display: block;
+      }
     }
   }
 
@@ -76,35 +93,39 @@
     flex-direction: column;
     gap: 4px;
     height: var(--collapsible-panel-height);
-    padding: 2px 0 0 20px;
+    padding: 2px 0 0 24px;
     overflow: hidden;
     transition:
       height var(--duration-accordion) var(--ease-in-out),
-      padding-block var(--duration-accordion) var(--ease-in-out);
+      padding-top var(--duration-accordion) var(--ease-in-out);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
+      padding-top: 0;
     }
   }
 
   .ui-sources-source {
-    box-sizing: border-box;
     display: flex;
     align-items: center;
+    align-self: flex-start;
     gap: 4px;
+    max-width: 100%;
     min-width: 0;
     padding: 4px 0;
     border-radius: 4px;
     color: var(--assistant-accent);
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
+    line-height: 20px;
     text-decoration: none;
     outline: none;
-    transition: color var(--duration-short) var(--ease-in-out);
+    transition: filter var(--duration-short) var(--ease-in-out);
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
     }
 
     @media (hover: hover) {
@@ -114,30 +135,16 @@
     }
   }
 
-  .ui-sources-source-icon {
-    display: flex;
-    flex-shrink: 0;
-    margin-right: 2px;
-    color: var(--assistant-text-muted);
-
-    & :is(svg, img) {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-    }
+  .ui-sources-source-icon,
+  .ui-sources-source-description {
+    display: none;
   }
 
   .ui-sources-source-title {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .ui-sources-source-description {
-    flex-shrink: 0;
-    color: var(--assistant-text-muted);
-    font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-normal);
   }
 
   .ui-sources-source-hint {
@@ -150,10 +157,16 @@
   }
 
   .ui-sources-source-arrow {
+    flex-shrink: 0;
     width: 10px;
     height: 10px;
-    flex-shrink: 0;
-    color: currentColor;
     opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-sources-chevron,
+    .ui-sources-content {
+      transition: none;
+    }
   }
 }

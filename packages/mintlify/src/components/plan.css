@@ -3,51 +3,45 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    gap: 4px;
     min-width: 0;
     padding: 6px;
     border: 1px solid var(--assistant-border-weak);
     border-radius: 16px;
-    background-color: var(--bg-primary);
-    color: var(--assistant-prose);
-    font-family: inherit;
+    background-color: var(--assistant-surface);
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
     line-height: 20px;
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-plan-trigger {
-    box-sizing: border-box;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
     width: 100%;
     margin: 0;
     padding: 8px;
     border: none;
-    border-radius: 14px;
+    border-radius: 10px;
     background-color: transparent;
-    color: var(--assistant-text-strong);
+    color: var(--assistant-text-muted);
     font: inherit;
     text-align: start;
-    user-select: none;
     cursor: pointer;
-    transition: background-color var(--duration-short) var(--ease-in-out);
+    outline: none;
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
       outline-offset: -2px;
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--assistant-option-hover);
-      }
     }
   }
 
   .ui-plan-icon {
     display: flex;
     flex-shrink: 0;
-    color: var(--assistant-accent);
+    margin-top: 2px;
+    color: var(--assistant-text-muted);
 
     & svg {
       width: 16px;
@@ -57,7 +51,9 @@
 
   .ui-plan-title {
     flex: 1;
+    min-width: 0;
     overflow: hidden;
+    color: var(--assistant-text-strong);
     font-weight: var(--font-weight-medium);
     letter-spacing: -0.1px;
     text-overflow: ellipsis;
@@ -67,74 +63,65 @@
   .ui-plan-progress {
     flex-shrink: 0;
     color: var(--assistant-text-muted);
-    font-size: var(--font-size-mini);
-    line-height: 16px;
     font-variant-numeric: tabular-nums;
   }
 
   .ui-plan-chevron {
-    width: 12px;
-    height: 12px;
     flex-shrink: 0;
-    color: var(--assistant-text-muted);
-    transform: rotate(90deg);
-    transition: transform var(--duration-accordion) var(--ease-in-out);
+    width: 14px;
+    height: 14px;
+    margin-top: 3px;
+    color: var(--assistant-faint);
+    transition:
+      rotate var(--duration-accordion) var(--ease-in-out),
+      color var(--duration-short) var(--ease-in-out);
+  }
 
-    [data-panel-open] > & {
-      transform: rotate(-90deg);
+  @media (hover: hover) {
+    .ui-plan-trigger:hover .ui-plan-chevron {
+      color: var(--assistant-text-muted-hover);
     }
+  }
+
+  .ui-plan-trigger[data-panel-open] .ui-plan-chevron {
+    rotate: 90deg;
   }
 
   .ui-plan-content {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 12px;
     height: var(--collapsible-panel-height);
-    padding: 4px 8px 8px;
     overflow: hidden;
-    transition:
-      height var(--duration-accordion) var(--ease-in-out),
-      padding-block var(--duration-accordion) var(--ease-in-out);
+    transition: height var(--duration-accordion) var(--ease-in-out);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
     }
   }
 
   .ui-plan-description {
     margin: 0;
+    padding: 0 8px 8px;
     color: var(--assistant-text-subtle);
   }
 
   .ui-plan-steps {
     display: flex;
     flex-direction: column;
-    gap: 4px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .ui-plan-step {
-    position: relative;
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    padding: 4px 0;
-    color: var(--assistant-label);
-
-    &:not(:last-child)::before {
-      content: "";
-      position: absolute;
-      top: 26px;
-      bottom: -6px;
-      left: 9.5px;
-      width: 1px;
-      background-color: var(--step-line);
-    }
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 14px;
+    color: var(--assistant-text-strong);
   }
 
   .ui-plan-step-indicator {
@@ -143,49 +130,53 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background-color: var(--step-bg);
-    color: #ffffff;
-    transition: background-color var(--duration-short) var(--ease-in-out);
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    border: 1.5px solid var(--assistant-border);
+    border-radius: 9999px;
+    color: transparent;
 
     & svg {
       width: 12px;
       height: 12px;
-      opacity: 0;
     }
   }
 
-  .ui-plan-step[data-status="running"] {
-    color: var(--assistant-text-strong);
-
-    .ui-plan-step-indicator {
-      background: radial-gradient(circle, var(--assistant-accent) 0 3px, transparent 3.5px), var(--step-bg);
-    }
+  .ui-plan-step[data-status="running"] .ui-plan-step-indicator {
+    border-color: var(--assistant-accent);
+    background-image: radial-gradient(circle, var(--assistant-accent) 0 3px, transparent 3.5px);
   }
 
-  .ui-plan-step[data-status="done"] {
-    color: var(--assistant-text-muted);
-
-    .ui-plan-step-indicator {
-      background-color: var(--mint-primary);
-
-      & svg {
-        opacity: 1;
-      }
-    }
+  .ui-plan-step[data-status="done"] .ui-plan-step-indicator {
+    border-color: var(--assistant-accent);
+    background-color: var(--assistant-accent);
+    color: var(--assistant-pressed-text);
   }
 
-  .ui-plan-step[data-status="error"] {
-    color: var(--status-red);
-
-    .ui-plan-step-indicator {
-      box-shadow: inset 0 0 0 1px var(--status-red);
-    }
+  .ui-plan-step[data-status="error"] .ui-plan-step-indicator {
+    border-color: var(--assistant-error-subtle);
   }
 
   .ui-plan-step-label {
     min-width: 0;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.1px;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-plan-step[data-status="done"] .ui-plan-step-label {
+    color: var(--assistant-text-muted);
+  }
+
+  .ui-plan-step[data-status="error"] .ui-plan-step-label {
+    color: var(--assistant-error-subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-plan-chevron,
+    .ui-plan-content {
+      transition: none;
+    }
   }
 }
