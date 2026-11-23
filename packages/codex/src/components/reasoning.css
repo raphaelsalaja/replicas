@@ -10,13 +10,14 @@
 
 [data-style="codex"] {
   .ui-reasoning {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
     color: var(--text-tertiary);
     font-family: inherit;
     font-size: var(--font-size-small);
-    line-height: 21px;
+    line-height: 20px;
   }
 
   .ui-reasoning-trigger {
@@ -30,40 +31,37 @@
     padding: 0;
     border: none;
     border-radius: var(--radius-xs);
-    background-color: transparent;
+    background: none;
     color: var(--text-tertiary);
     font: inherit;
     text-align: start;
     user-select: none;
     cursor: default;
-    transition: color var(--transition-duration-basic) var(--ease-basic);
+    transition: color var(--duration-basic) var(--ease-basic);
+
+    &:hover {
+      color: var(--text-primary);
+    }
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--text-primary);
-      }
     }
   }
 
   .ui-reasoning-icon {
     display: flex;
     flex-shrink: 0;
-    margin-right: 4px;
-    color: inherit;
+    margin-inline-end: 4px;
 
-    & svg,
-    & .ui-spinner {
+    & svg {
       width: 16px;
       height: 16px;
     }
   }
 
   .ui-reasoning-title {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -71,28 +69,54 @@
 
   .ui-reasoning-description {
     flex-shrink: 0;
-    color: var(--text-tertiary);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .ui-reasoning-chevron {
     width: 14px;
     height: 14px;
     flex-shrink: 0;
-    color: var(--text-tertiary);
     opacity: 0;
     transition:
-      transform var(--duration-collapse) var(--ease-collapse),
-      opacity var(--transition-duration-basic) var(--ease-basic);
+      opacity var(--duration-basic) var(--ease-basic),
+      rotate var(--duration-collapse) var(--ease-collapse);
+  }
 
-    .ui-reasoning-trigger:hover > &,
-    .ui-reasoning-trigger:focus-visible > & {
-      opacity: 1;
+  .ui-reasoning-trigger:is(:hover, :focus-visible, [data-panel-open]) .ui-reasoning-chevron {
+    opacity: 1;
+  }
+
+  .ui-reasoning-trigger[data-panel-open] .ui-reasoning-chevron {
+    rotate: 90deg;
+  }
+
+  .ui-reasoning-content {
+    box-sizing: border-box;
+    position: relative;
+    height: var(--collapsible-panel-height);
+    padding: 12px 0 0 24px;
+    overflow: hidden;
+    color: var(--codex-description);
+    line-height: 1.625;
+    white-space: pre-wrap;
+    transition:
+      height var(--duration-collapse) var(--ease-collapse),
+      padding-top var(--duration-collapse) var(--ease-collapse);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      bottom: 0;
+      left: 8px;
+      border-left: 1px solid var(--alpha-08);
     }
 
-    [data-panel-open] > & {
-      opacity: 1;
-      transform: rotate(90deg);
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-top: 0;
     }
   }
 
@@ -107,43 +131,18 @@
     animation: codex-reasoning-shimmer var(--duration-shimmer) steps(48, end) infinite;
   }
 
-  .ui-reasoning-content {
-    position: relative;
-    box-sizing: border-box;
-    height: var(--collapsible-panel-height);
-    padding: 12px 0 0 24px;
-    overflow: hidden;
-    color: var(--codex-description);
-    white-space: pre-wrap;
-    transition:
-      height var(--duration-collapse) var(--ease-collapse),
-      opacity var(--duration-collapse) var(--ease-collapse),
-      padding-block var(--duration-collapse) var(--ease-collapse);
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 12px;
-      bottom: 0;
-      left: 8px;
-      width: 1px;
-      background-color: var(--border-secondary);
-    }
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      height: 0;
-      padding-block: 0;
-      opacity: 0;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    .ui-reasoning-trigger,
+    .ui-reasoning-chevron,
+    .ui-reasoning-content {
+      transition: none;
+    }
+
     .ui-reasoning[data-status="running"] .ui-reasoning-title {
-      animation: none;
       background: none;
-      color: var(--codex-description);
+      color: var(--text-tertiary);
       -webkit-text-fill-color: currentColor;
+      animation: none;
     }
   }
 }

@@ -10,13 +10,14 @@
 
 [data-style="codex"] {
   .ui-tool {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
     color: var(--text-tertiary);
     font-family: inherit;
     font-size: var(--font-size-small);
-    line-height: 21px;
+    line-height: 20px;
   }
 
   .ui-tool-trigger {
@@ -30,71 +31,147 @@
     padding: 0;
     border: none;
     border-radius: var(--radius-xs);
-    background-color: transparent;
+    background: none;
     color: var(--text-tertiary);
     font: inherit;
     text-align: start;
     user-select: none;
     cursor: default;
-    transition: color var(--transition-duration-basic) var(--ease-basic);
+    transition: color var(--duration-basic) var(--ease-basic);
+
+    &:hover {
+      color: var(--text-primary);
+    }
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--text-primary);
-      }
     }
   }
 
   .ui-tool-icon {
     display: flex;
     flex-shrink: 0;
-    margin-right: 4px;
-    color: inherit;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-inline-end: 4px;
 
-    & svg,
-    & .ui-spinner {
+    & svg {
       width: 16px;
       height: 16px;
     }
   }
 
   .ui-tool-title {
+    min-width: 0;
     overflow: hidden;
-    font-weight: var(--font-weight-normal);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-tool-description {
     flex-shrink: 0;
-    color: var(--text-tertiary);
-    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .ui-tool-chevron {
     width: 14px;
     height: 14px;
     flex-shrink: 0;
-    color: var(--text-tertiary);
     opacity: 0;
     transition:
-      transform var(--duration-collapse) var(--ease-collapse),
-      opacity var(--transition-duration-basic) var(--ease-basic);
+      opacity var(--duration-basic) var(--ease-basic),
+      rotate var(--duration-collapse) var(--ease-collapse);
+  }
 
-    .ui-tool-trigger:hover > &,
-    .ui-tool-trigger:focus-visible > & {
-      opacity: 1;
+  .ui-tool-trigger:is(:hover, :focus-visible, [data-panel-open]) .ui-tool-chevron {
+    opacity: 1;
+  }
+
+  .ui-tool-trigger[data-panel-open] .ui-tool-chevron {
+    rotate: 90deg;
+  }
+
+  .ui-tool-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: var(--collapsible-panel-height);
+    padding-top: 8px;
+    overflow: hidden;
+    transition:
+      height var(--duration-collapse) var(--ease-collapse),
+      padding-top var(--duration-collapse) var(--ease-collapse);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-top: 0;
+    }
+  }
+
+  .ui-tool-section {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--border-strong);
+    border-block-width: 0;
+    background-color: var(--ghost-bg-hover);
+
+    &:first-child {
+      border-top-width: 1px;
+      border-start-start-radius: var(--radius-lg);
+      border-start-end-radius: var(--radius-lg);
     }
 
-    [data-panel-open] > & {
-      opacity: 1;
-      transform: rotate(90deg);
+    &:last-child {
+      border-bottom-width: 1px;
+      border-end-start-radius: var(--radius-lg);
+      border-end-end-radius: var(--radius-lg);
     }
+  }
+
+  .ui-tool-label {
+    margin: 0;
+    padding: 4px 8px;
+    color: var(--codex-description);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-tool-code {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px 8px 0;
+    overflow: auto;
+    color: var(--codex-description);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-tool-section:is(:not(:first-child), :only-child) {
+    .ui-tool-label {
+      order: 1;
+      align-self: flex-end;
+      padding: 2px 10px 4px;
+      color: var(--text-tertiary);
+    }
+
+    .ui-tool-code {
+      max-height: 144px;
+      padding: 8px;
+    }
+  }
+
+  .ui-tool-section[data-error] .ui-tool-label {
+    color: var(--diff-deleted);
   }
 
   .ui-tool[data-status="running"] .ui-tool-title {
@@ -108,75 +185,18 @@
     animation: codex-tool-shimmer var(--duration-shimmer) steps(48, end) infinite;
   }
 
-  .ui-tool[data-status="error"] :is(.ui-tool-title, .ui-tool-icon) {
-    color: inherit;
-  }
-
-  .ui-tool-content {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    height: var(--collapsible-panel-height);
-    padding: 8px 0 0;
-    overflow: hidden;
-    transition:
-      height var(--duration-collapse) var(--ease-collapse),
-      opacity var(--duration-collapse) var(--ease-collapse),
-      padding-block var(--duration-collapse) var(--ease-collapse);
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      height: 0;
-      padding-block: 0;
-      opacity: 0;
-    }
-  }
-
-  .ui-tool-section {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    background-color: var(--ghost-bg-hover);
-  }
-
-  .ui-tool-label {
-    margin: 0;
-    padding: 4px 8px 0;
-    color: var(--codex-description);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-normal);
-    line-height: 20px;
-  }
-
-  .ui-tool-code {
-    box-sizing: border-box;
-    max-height: 144px;
-    margin: 0;
-    padding: 8px;
-    overflow: auto;
-    color: var(--codex-description);
-    font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .ui-tool-section[data-error] .ui-tool-label {
-    color: var(--text-tertiary);
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    .ui-tool-trigger,
+    .ui-tool-chevron,
+    .ui-tool-content {
+      transition: none;
+    }
+
     .ui-tool[data-status="running"] .ui-tool-title {
-      animation: none;
       background: none;
-      color: var(--codex-description);
+      color: var(--text-tertiary);
       -webkit-text-fill-color: currentColor;
+      animation: none;
     }
   }
 }

@@ -10,13 +10,14 @@
 
 [data-style="codex"] {
   .ui-task {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
     color: var(--text-tertiary);
     font-family: inherit;
     font-size: var(--font-size-small);
-    line-height: 21px;
+    line-height: 20px;
   }
 
   .ui-task-trigger {
@@ -30,40 +31,45 @@
     padding: 0;
     border: none;
     border-radius: var(--radius-xs);
-    background-color: transparent;
+    background: none;
     color: var(--text-tertiary);
     font: inherit;
     text-align: start;
     user-select: none;
     cursor: default;
-    transition: color var(--transition-duration-basic) var(--ease-basic);
+    transition: color var(--duration-basic) var(--ease-basic);
+
+    &:hover {
+      color: var(--text-primary);
+    }
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
     }
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--text-primary);
-      }
-    }
   }
 
-  .ui-task-icon {
+  .ui-task-icon,
+  .ui-task-item-icon {
     display: flex;
     flex-shrink: 0;
-    margin-right: 4px;
-    color: inherit;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
 
-    & svg,
-    & .ui-spinner {
+    & svg {
       width: 16px;
       height: 16px;
     }
   }
 
+  .ui-task-icon {
+    margin-inline-end: 4px;
+  }
+
   .ui-task-title {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -71,23 +77,80 @@
 
   .ui-task-description {
     flex-shrink: 0;
-    color: var(--text-tertiary);
-    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .ui-task-chevron {
     width: 14px;
     height: 14px;
     flex-shrink: 0;
-    color: var(--text-tertiary);
-    transition: transform var(--duration-collapse) var(--ease-collapse);
+    opacity: 0;
+    transition:
+      opacity var(--duration-basic) var(--ease-basic),
+      rotate var(--duration-collapse) var(--ease-collapse);
+  }
 
-    [data-panel-open] > & {
-      transform: rotate(90deg);
+  .ui-task-trigger:is(:hover, :focus-visible, [data-panel-open]) .ui-task-chevron {
+    opacity: 1;
+  }
+
+  .ui-task-trigger[data-panel-open] .ui-task-chevron {
+    rotate: 90deg;
+  }
+
+  .ui-task-content {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: var(--collapsible-panel-height);
+    padding: 12px 0 0 24px;
+    overflow: hidden;
+    transition:
+      height var(--duration-collapse) var(--ease-collapse),
+      padding-top var(--duration-collapse) var(--ease-collapse);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      bottom: 0;
+      left: 8px;
+      border-left: 1px solid var(--alpha-08);
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-top: 0;
     }
   }
 
-  .ui-task[data-status="running"] .ui-task-title {
+  .ui-task-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 21px;
+    color: var(--text-tertiary);
+  }
+
+  .ui-task-item-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-task-file {
+    color: inherit;
+    text-decoration: underline dotted 0.5px;
+    text-decoration-color: currentColor;
+    text-underline-offset: 3px;
+  }
+
+  :is(.ui-task[data-status="running"] .ui-task-title, .ui-task-item[data-status="running"] .ui-task-item-label) {
     background: var(--shimmer-base)
       linear-gradient(to right, transparent 0%, var(--shimmer-sweep) 40%, var(--shimmer-sweep) 60%, transparent 100%);
     background-size: 50% 200%;
@@ -98,90 +161,18 @@
     animation: codex-task-shimmer var(--duration-shimmer) steps(48, end) infinite;
   }
 
-  .ui-task[data-status="error"] .ui-task-title {
-    color: var(--danger-text);
-  }
-
-  .ui-task-content {
-    position: relative;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    height: var(--collapsible-panel-height);
-    padding: 12px 0 0 24px;
-    overflow: hidden;
-    transition:
-      height var(--duration-collapse) var(--ease-collapse),
-      opacity var(--duration-collapse) var(--ease-collapse),
-      padding-block var(--duration-collapse) var(--ease-collapse);
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 12px;
-      bottom: 0;
-      left: 8px;
-      width: 1px;
-      background-color: var(--border-secondary);
-    }
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      height: 0;
-      padding-block: 0;
-      opacity: 0;
-    }
-  }
-
-  .ui-task-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    color: var(--codex-description);
-  }
-
-  .ui-task-item[data-status="error"] {
-    color: var(--danger-text);
-  }
-
-  .ui-task-item-icon {
-    display: flex;
-    flex-shrink: 0;
-    color: var(--text-tertiary);
-
-    & svg,
-    & .ui-spinner {
-      width: 16px;
-      height: 16px;
-    }
-  }
-
-  .ui-task-item-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .ui-task-file {
-    display: inline-flex;
-    align-items: center;
-    padding: 1px 6px;
-    border-radius: var(--radius-sm);
-    background-color: color-mix(in srgb, var(--text-primary) 9%, transparent);
-    color: var(--text-primary);
-    font-family: var(--font-monospace);
-    font-size: 0.92em;
-    line-height: 18px;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .ui-task[data-status="running"] .ui-task-title {
-      animation: none;
+    .ui-task-trigger,
+    .ui-task-chevron,
+    .ui-task-content {
+      transition: none;
+    }
+
+    :is(.ui-task[data-status="running"] .ui-task-title, .ui-task-item[data-status="running"] .ui-task-item-label) {
       background: none;
-      color: var(--codex-description);
+      color: var(--text-tertiary);
       -webkit-text-fill-color: currentColor;
+      animation: none;
     }
   }
 }

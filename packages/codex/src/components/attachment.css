@@ -1,42 +1,52 @@
 [data-style="codex"] {
   .ui-attachment {
     box-sizing: border-box;
+    position: relative;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    min-width: 0;
     max-width: 240px;
-    min-height: 32px;
-    padding: 4px 6px 4px 4px;
-    border-radius: var(--radius-2xl);
-    background-color: transparent;
-    box-shadow: inset 0 0 0 1px var(--border-secondary);
-    color: var(--text-secondary);
+    height: 48px;
+    padding: 8px 12px 8px 8px;
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-control);
+    color: var(--text-primary);
     font-family: inherit;
-    font-size: var(--font-size-mini);
-    line-height: 16px;
-    corner-shape: var(--corner-shape);
-    transition:
-      background-color var(--transition-duration-basic) var(--ease-basic),
-      box-shadow var(--transition-duration-basic) var(--ease-basic);
+    font-size: var(--font-size-small);
+    line-height: 18px;
 
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--alpha-05);
-        box-shadow: inset 0 0 0 1px var(--border-strong);
-      }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-color: var(--alpha-05);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+      pointer-events: none;
     }
+  }
+
+  .ui-attachment[data-type="image"] {
+    width: 122px;
+    max-width: none;
+    height: 122px;
+    padding: 0;
   }
 
   .ui-attachment-preview {
     box-sizing: border-box;
     display: flex;
+    flex-direction: column;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    gap: 1px;
+    width: 32px;
+    height: 32px;
     overflow: hidden;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     background-color: var(--ghost-bg-hover);
     color: var(--text-tertiary);
 
@@ -46,19 +56,26 @@
     }
 
     & img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
     }
   }
 
-  .ui-attachment:has(.ui-attachment-info) {
-    padding: 6px 8px 6px 6px;
+  .ui-attachment[data-type="image"] .ui-attachment-preview {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--bg-control);
   }
 
-  .ui-attachment:has(.ui-attachment-info) .ui-attachment-preview {
-    width: 36px;
-    height: 36px;
+  .ui-attachment-extension {
+    font-size: 8px;
+    font-weight: var(--font-weight-semibold);
+    line-height: 8px;
+    letter-spacing: 0.02em;
   }
 
   .ui-attachment-info {
@@ -70,36 +87,41 @@
   .ui-attachment-name {
     min-width: 0;
     overflow: hidden;
-    color: var(--text-primary);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
-    line-height: 18px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-attachment-meta {
+    overflow: hidden;
     color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-attachment-remove {
     box-sizing: border-box;
-    display: inline-flex;
-    flex-shrink: 0;
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    z-index: 1;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     margin: 0;
     padding: 0;
     border: none;
     border-radius: var(--radius-rounded);
-    background-color: transparent;
-    color: var(--text-tertiary);
+    background-color: var(--attachment-remove-bg);
+    box-shadow:
+      0 0 0 2px var(--ink-text),
+      0 1px 2px -1px rgb(0 0 0 / 0.08);
+    color: var(--ink-text);
     cursor: default;
-    transition:
-      background-color var(--transition-duration-basic) var(--ease-basic),
-      color var(--transition-duration-basic) var(--ease-basic);
+    transition: opacity var(--duration-basic) var(--ease-basic);
 
     & svg {
       width: 12px;
@@ -107,15 +129,20 @@
     }
 
     &:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 2px var(--focus-ring);
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
     }
+  }
 
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--ghost-bg-hover);
-        color: var(--text-primary);
-      }
+  @media (hover: hover) {
+    .ui-attachment:not(:hover, :focus-within) .ui-attachment-remove {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-attachment-remove {
+      transition: none;
     }
   }
 }

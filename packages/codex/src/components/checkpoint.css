@@ -1,19 +1,22 @@
 [data-style="codex"] {
   .ui-checkpoint {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 8px;
     min-width: 0;
+    min-height: 28px;
     color: var(--text-tertiary);
     font-family: inherit;
     font-size: var(--font-size-small);
-    line-height: 21px;
+    line-height: 20px;
 
     &::after {
       content: "";
+      order: 1;
       flex: 1;
-      height: 0;
-      border-top: 1px solid var(--border-secondary);
+      min-width: 16px;
+      border-top: 1px solid var(--alpha-08);
     }
   }
 
@@ -28,12 +31,15 @@
   }
 
   .ui-checkpoint-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-checkpoint-trigger {
-    order: 1;
     box-sizing: border-box;
+    order: 2;
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -41,26 +47,32 @@
     height: 28px;
     margin: 0;
     padding: 0 8px;
-    border: 1px solid transparent;
-    border-radius: var(--radius-rounded);
-    background-color: transparent;
-    color: var(--text-tertiary);
+    border: none;
+    border-radius: var(--radius-lg);
+    background: none;
+    color: var(--text-primary);
     font: inherit;
+    font-size: var(--font-size-small);
     cursor: default;
-    transition:
-      background-color var(--transition-duration-basic) var(--ease-basic),
-      color var(--transition-duration-basic) var(--ease-basic);
+    transition: background-color var(--duration-basic) var(--ease-basic);
 
-    &:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 2px var(--focus-ring);
+    &:hover {
+      background-color: var(--ghost-bg-hover);
     }
 
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--ghost-bg-hover);
-        color: var(--text-primary);
-      }
+    &:active {
+      background-color: var(--ghost-bg-active);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkpoint-trigger {
+      transition: none;
     }
   }
 }

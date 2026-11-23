@@ -1,84 +1,94 @@
 [data-style="codex"] {
   .ui-prompt-input {
     box-sizing: border-box;
+    position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
     margin: 0;
-    padding: 0;
-    border: none;
     border-radius: var(--radius-composer);
-    background-color: var(--bg-elevated-opaque);
+    background-color: var(--composer-bg);
     box-shadow: var(--shadow-composer);
     color: var(--text-primary);
     font-family: inherit;
     font-size: var(--font-size-small);
-    corner-shape: var(--corner-shape);
+    line-height: 20px;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    cursor: text;
   }
 
   .ui-prompt-input-attachments {
+    box-sizing: border-box;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    padding: 8px 8px 0;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px 12px 10px;
+    cursor: default;
   }
 
   .ui-prompt-input-textarea {
-    box-sizing: border-box;
+    box-sizing: content-box;
     display: block;
-    width: 100%;
-    min-height: 54px;
-    max-height: 200px;
+    width: auto;
+    min-height: 40px;
+    max-height: 240px;
     margin: 0 0 8px;
-    padding: 14px 12px 0;
+    padding: 0 12px;
     border: none;
-    background-color: transparent;
-    color: inherit;
+    background: none;
+    color: var(--text-primary);
     font: inherit;
-    font-size: var(--font-size-regular);
-    font-weight: var(--font-weight-normal);
+    font-size: var(--font-size-small);
     line-height: 20px;
-    field-sizing: content;
     resize: none;
     outline: none;
+    field-sizing: content;
 
     &::placeholder {
-      color: color-mix(in srgb, var(--text-tertiary) 50%, transparent);
+      color: var(--text-tertiary);
+      opacity: 1;
+    }
+
+    &:first-child {
+      margin-top: 14px;
     }
   }
 
-  .ui-prompt-input-attachments + .ui-prompt-input-textarea {
-    min-height: 46px;
-    padding-top: 6px;
-  }
-
   .ui-prompt-input-footer {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 5px;
-    padding: 0 8px 8px;
+    min-width: 0;
+    margin-bottom: 8px;
+    padding: 0 8px;
+    cursor: default;
   }
 
   .ui-prompt-input-tools {
     display: flex;
+    flex: 1;
     align-items: center;
-    gap: 5px;
+    gap: 2px;
     min-width: 0;
   }
 
   .ui-prompt-input-button {
     box-sizing: border-box;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     gap: 4px;
     height: 28px;
     margin: 0;
-    padding: 0 8px;
+    padding: 0 6px;
     border: 1px solid transparent;
     border-radius: var(--radius-rounded);
-    background-color: transparent;
+    background: none;
     color: var(--text-tertiary);
     font: inherit;
     font-size: var(--font-size-small);
@@ -87,63 +97,63 @@
     white-space: nowrap;
     cursor: default;
     transition:
-      background-color var(--transition-duration-basic) var(--ease-basic),
-      color var(--transition-duration-basic) var(--ease-basic);
+      background-color var(--duration-basic) var(--ease-basic),
+      color var(--duration-basic) var(--ease-basic);
 
     & svg {
       width: 16px;
       height: 16px;
+      flex-shrink: 0;
     }
 
-    &:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 2px var(--focus-ring);
-    }
-
-    @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        background-color: var(--ghost-bg-hover);
-        color: var(--text-primary);
-      }
-    }
-
-    &[data-popup-open] {
+    &:hover {
       background-color: var(--ghost-bg-hover);
       color: var(--text-primary);
     }
 
-    &[data-disabled] {
-      opacity: 0.4;
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      pointer-events: none;
     }
   }
 
   .ui-prompt-input-button[data-icon-only] {
     width: 28px;
     padding: 0;
+    color: var(--text-primary);
   }
 
   .ui-prompt-input-submit {
     box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: 28px;
     height: 28px;
     margin: 0;
-    padding: 2px;
+    padding: 0;
     border: none;
     border-radius: var(--radius-rounded);
     background-color: var(--accent);
     color: var(--accent-text);
     cursor: default;
     transition:
-      background-color var(--transition-duration-basic) var(--ease-basic),
-      opacity var(--transition-duration-basic) var(--ease-basic);
+      opacity var(--duration-basic) var(--ease-basic),
+      background-color var(--duration-basic) var(--ease-basic);
 
     & svg {
       width: 16px;
       height: 16px;
+    }
+
+    &:hover {
+      background-color: var(--accent-hover);
     }
 
     &:focus-visible {
@@ -151,19 +161,21 @@
       outline-offset: 2px;
     }
 
-    @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        background-color: var(--accent-hover);
-      }
-    }
-
-    &[data-disabled] {
+    &:disabled {
       opacity: 0.5;
+      pointer-events: none;
     }
   }
 
-  .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) {
-    background-color: var(--accent);
-    color: var(--accent-text);
+  .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-prompt-input-button,
+    .ui-prompt-input-submit {
+      transition: none;
+    }
   }
 }

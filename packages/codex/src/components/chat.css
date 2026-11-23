@@ -1,13 +1,23 @@
+@keyframes codex-chat-scroll-button-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
 [data-style="codex"] {
   .ui-chat {
+    box-sizing: border-box;
     position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
     min-height: 0;
+    overflow: hidden;
     color: var(--text-primary);
     font-family: inherit;
     font-size: var(--font-size-small);
+    line-height: 1.625;
   }
 
   .ui-chat-viewport {
@@ -17,21 +27,26 @@
     overscroll-behavior: contain;
     scrollbar-width: thin;
     outline: none;
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--focus-ring);
+    }
   }
 
   .ui-chat-content {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 16px 0;
+    gap: 24px;
+    padding: 16px 0 24px;
   }
 
   .ui-chat-scroll-button {
+    box-sizing: border-box;
     position: absolute;
     bottom: 12px;
     left: 50%;
-    box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     width: 28px;
@@ -41,51 +56,65 @@
     border: none;
     border-radius: var(--radius-rounded);
     background-color: var(--bg-elevated-opaque);
-    box-shadow: var(--shadow-menu);
-    color: var(--text-secondary);
+    box-shadow: var(--shadow-composer);
+    color: var(--text-primary);
     translate: -50% 0;
     cursor: default;
-    transition: color var(--transition-duration-basic) var(--ease-basic);
+    animation: codex-chat-scroll-button-in var(--duration-basic) var(--ease-out);
+    transition: background-color var(--duration-basic) var(--ease-basic);
 
     & svg {
       width: 16px;
       height: 16px;
     }
 
+    &:hover {
+      background-color: color-mix(in srgb, var(--bg-elevated-opaque) 94.5%, var(--text-primary));
+    }
+
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
     }
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--text-primary);
-      }
-    }
   }
 
   .ui-chat-empty {
+    box-sizing: border-box;
     display: flex;
     flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    padding: 32px 16px;
+    gap: 8px;
+    padding: 24px;
     text-align: center;
   }
 
   .ui-chat-empty-title {
     margin: 0;
     color: var(--text-primary);
-    font-size: var(--font-size-large);
-    font-weight: var(--font-weight-medium);
-    line-height: 24px;
+    font-size: var(--font-size-title3);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.3;
+    text-wrap: balance;
   }
 
   .ui-chat-empty-description {
     margin: 0;
     color: var(--text-tertiary);
     font-size: var(--font-size-small);
+    line-height: 20px;
+    text-wrap: pretty;
+  }
+
+  &[data-theme="dark"] .ui-chat-scroll-button {
+    box-shadow: var(--shadow-composer), 0 0 0 1px var(--border-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chat-scroll-button {
+      animation: none;
+      transition: none;
+    }
   }
 }

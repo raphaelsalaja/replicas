@@ -18,18 +18,15 @@
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-normal);
     animation: codex-shimmer-sweep var(--duration-shimmer) steps(48, end) infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ui-shimmer {
-      animation: none;
       background: none;
-      color: var(--codex-description);
+      color: var(--text-tertiary);
       -webkit-text-fill-color: currentColor;
+      animation: none;
     }
   }
 }

@@ -220,6 +220,14 @@
   --menu-bg-translucent: rgb(255 255 255 / 0.9);
   --diff-added: #00a240;
   --diff-deleted: #ba2623;
+  --code-block-bg: linear-gradient(rgb(26 28 31 / 0.055), rgb(26 28 31 / 0.055)) var(--bg-primary);
+  --code-block-border: rgb(26 28 31 / 0.047);
+  --inline-code-bg: rgb(26 28 31 / 0.093);
+  --menu-item-highlight: rgb(26 28 31 / 0.08);
+  --ink-surface: #1a1c1f;
+  --ink-text: #ffffff;
+  --composer-bg: rgb(255 255 255 / 0.95);
+  --attachment-remove-bg: #1a1c1f;
 
   --tooltip-bg: #0d0d0d;
   --tooltip-text: #ffffff;
@@ -532,6 +540,14 @@
   --menu-bg-translucent: rgb(45 45 45 / 0.9);
   --diff-added: #00a240;
   --diff-deleted: #e02e2a;
+  --code-block-bg: linear-gradient(rgb(252 252 252 / 0.08), rgb(252 252 252 / 0.08)) var(--bg-primary);
+  --code-block-border: rgb(252 252 252 / 0.043);
+  --inline-code-bg: rgb(255 255 255 / 0.1);
+  --menu-item-highlight: rgb(255 255 255 / 0.08);
+  --ink-surface: #2d2d2d;
+  --ink-text: #ffffff;
+  --composer-bg: rgb(255 255 255 / 0.055);
+  --attachment-remove-bg: #1a1c1f;
 
   --tooltip-bg: #2d2d2d;
   --tooltip-text: #ffffff;

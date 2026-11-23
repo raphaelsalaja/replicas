@@ -1,47 +1,35 @@
 [data-style="codex"] {
   .ui-inline-citation-text {
-    text-decoration: underline;
-    text-decoration-color: var(--border-strong);
-    text-underline-offset: 3px;
+    transition: background-color var(--duration-basic) var(--ease-basic);
+  }
+
+  .ui-inline-citation-text:has(+ .ui-inline-citation-trigger:is(:hover, [data-popup-open])) {
+    border-radius: var(--radius-xs);
+    background-color: var(--ghost-bg-hover);
   }
 
   .ui-inline-citation-trigger {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    height: 18px;
-    padding: 0 6px;
-    border-radius: var(--radius-rounded);
-    background-color: var(--alpha-04);
-    color: var(--text-secondary);
-    font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-normal);
-    line-height: 1;
+    color: var(--link-text);
+    font-weight: var(--font-weight-medium);
     text-decoration: none;
-    vertical-align: 1px;
-    outline: none;
-    transition:
-      background-color var(--transition-duration-basic) var(--ease-basic),
-      color var(--transition-duration-basic) var(--ease-basic);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--duration-basic) var(--ease-basic);
+
+    &:hover,
+    &[data-popup-open] {
+      color: var(--link-text-hover);
+    }
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--focus-ring);
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--alpha-08);
-        color: var(--text-primary);
-      }
-    }
-
-    &[data-popup-open] {
-      background-color: var(--alpha-08);
-      color: var(--text-primary);
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-radius: var(--radius-xs);
     }
   }
 
   .ui-inline-citation-positioner {
+    z-index: 50;
     outline: none;
   }
 
@@ -50,32 +38,33 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    width: 280px;
-    max-width: var(--available-width);
-    padding: 12px 14px;
-    border-radius: var(--radius-xl);
-    corner-shape: var(--corner-shape);
-    background-color: var(--surface-bg);
-    box-shadow: var(--shadow-popover);
-    color: var(--surface-text);
+    width: max-content;
+    max-width: min(320px, var(--available-width));
+    padding: 10px 12px;
+    border-radius: var(--radius-2xl);
+    background-color: var(--menu-bg-translucent);
+    box-shadow: var(--shadow-menu);
+    color: var(--text-primary);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    line-height: 18px;
-    -webkit-font-smoothing: antialiased;
+    font-weight: var(--font-weight-normal);
+    line-height: 18.57px;
     outline: none;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--duration-popover-enter) var(--cubic-enter),
-      transform var(--duration-popover-enter) var(--cubic-enter);
+      opacity var(--duration-menu-enter) var(--cubic-enter),
+      scale var(--duration-menu-enter) var(--cubic-enter);
 
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
-      transform: scale(0.95);
+      scale: 0.95;
     }
 
     &[data-ending-style] {
-      transition-duration: var(--duration-popover-exit);
+      transition-duration: var(--duration-menu-exit);
       transition-timing-function: var(--cubic-exit);
     }
   }
@@ -84,40 +73,46 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
+    min-width: 0;
   }
 
   .ui-inline-citation-link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
     align-self: flex-start;
-    border-radius: var(--radius-xs);
+    gap: 4px;
+    max-width: 100%;
     color: var(--text-tertiary);
     font-size: var(--font-size-mini);
+    line-height: 16px;
     text-decoration: none;
-    outline: none;
-    transition: color var(--transition-duration-basic) var(--ease-basic);
+
+    &:hover {
+      color: var(--text-primary);
+    }
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
-      outline-offset: 1px;
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--text-primary);
-      }
+      outline-offset: 2px;
+      border-radius: var(--radius-xs);
     }
   }
 
   .ui-inline-citation-icon {
     display: flex;
+    flex-shrink: 0;
 
-    & :is(svg, img) {
-      width: 16px;
-      height: 16px;
-      border-radius: var(--radius-xs);
+    & svg,
+    & img {
+      width: 14px;
+      height: 14px;
     }
+  }
+
+  .ui-inline-citation-host {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-inline-citation-hint {
@@ -137,13 +132,25 @@
 
   .ui-inline-citation-description {
     margin: 0;
-    color: var(--codex-description);
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
   }
 
   .ui-inline-citation-quote {
     margin: 0;
-    padding-left: 10px;
-    border-left: 2px solid var(--border-secondary);
-    color: var(--text-tertiary);
+    padding-inline-start: 10px;
+    border-inline-start: 2px solid var(--alpha-08);
+    color: var(--codex-description);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-inline-citation-text,
+    .ui-inline-citation-trigger,
+    .ui-inline-citation-popup {
+      transition: none;
+    }
   }
 }
