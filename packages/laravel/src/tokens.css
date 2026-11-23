@@ -492,3 +492,47 @@
   --accent-text: var(--text-color-white);
   --button-secondary-bg-hover: color-mix(in srgb, var(--background-color-default), var(--white) 4%);
 }
+
+[data-style="laravel"] {
+  --code-background: var(--background-color-weak);
+  --code-foreground: #1f2937;
+  --code-command: #0e7c9b;
+  --code-string: #1f9d57;
+  --code-line-number: #8b8d98;
+  --code-selection: #e8e8ec;
+  --command-argument: #f67e35;
+
+  --deployment-disc: var(--white);
+  --deployment-disc-ring: #01213921;
+  --deployment-mark: var(--white);
+  --deployment-pending: #00111e78;
+  --deployment-building: #011e323d;
+  --deployment-deploying: #0091ff;
+  --deployment-deploying-ring: #0080f1fa;
+  --deployment-deployed: #04cda3;
+  --deployment-deployed-ring: #008764d9;
+  --deployment-failed: #e54666;
+  --deployment-failed-ring: #d2002cc4;
+  --duration-deployment-check: 0.5s;
+  --duration-deployment-cross: 0.4s;
+  --duration-deployment-build: 2.5s;
+}
+
+[data-style="laravel"][data-theme="dark"] {
+  --code-foreground: #f9fafb;
+  --code-command: #ffb054;
+  --code-string: #7cd827;
+  --code-line-number: #8091a0;
+  --code-selection: #43484e;
+
+  --deployment-disc: #151718;
+  --deployment-disc-ring: #e5f2fe42;
+  --deployment-pending: #697177;
+  --deployment-building: #697177;
+  --deployment-deploying: #0091ff;
+  --deployment-deploying-ring: #0080f1;
+  --deployment-deployed: #11ffb63b;
+  --deployment-deployed-ring: #29a383;
+  --deployment-failed: #fe2a6b53;
+  --deployment-failed-ring: #e54666;
+}

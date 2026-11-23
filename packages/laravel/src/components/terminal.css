@@ -1,0 +1,137 @@
+@keyframes laravel-terminal-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+[data-style="laravel"] {
+  .ui-terminal {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: clip;
+    border: 1px solid var(--border-color-weak);
+    border-radius: var(--radius-lg);
+    background-color: var(--code-background);
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 32px;
+    padding: 12px 12px 0 16px;
+  }
+
+  .ui-terminal-command {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--code-command);
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+    font-size: var(--text-xs);
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-terminal-prompt {
+    color: var(--code-line-number);
+    user-select: none;
+  }
+
+  .ui-terminal-status {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 8px;
+    border: 1px solid var(--border-color-weak);
+    border-radius: var(--radius-sm);
+    background-color: var(--background-color-default);
+    color: var(--text-color-default);
+    font-size: var(--text-2xs);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: 18px;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      margin-left: -2px;
+      border-radius: var(--radius-rounded);
+      background-color: currentColor;
+    }
+  }
+
+  .ui-terminal[data-status="running"] .ui-terminal-status {
+    border-color: var(--border-color-brand-weak);
+    background-color: var(--background-color-brand-weaker);
+    color: var(--text-color-brand);
+
+    &::before {
+      animation: laravel-terminal-pulse var(--duration-pulse) var(--ease-pulse) infinite;
+    }
+  }
+
+  .ui-terminal:is([data-status="done"], [data-status="success"]) .ui-terminal-status {
+    border-color: var(--border-color-success-weak);
+    background-color: var(--background-color-success-weak);
+    color: var(--text-color-success);
+  }
+
+  .ui-terminal:is([data-status="error"], [data-status="failed"]) .ui-terminal-status {
+    border-color: var(--border-color-danger-weak);
+    background-color: var(--background-color-danger-weak);
+    color: var(--text-color-danger);
+  }
+
+  .ui-terminal-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    margin-block: -4px;
+  }
+
+  .ui-terminal-output {
+    box-sizing: border-box;
+    max-height: 288px;
+    margin: 0;
+    padding: 8px 16px;
+    overflow: auto;
+    color: var(--code-foreground);
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+    font-size: var(--text-xs);
+    line-height: 24px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    scrollbar-width: none;
+    outline: none;
+
+    &::selection {
+      background-color: var(--code-selection);
+    }
+
+    &:focus-visible {
+      box-shadow: inset var(--shadow-xs-selected);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-terminal[data-status="running"] .ui-terminal-status::before {
+      animation: none;
+    }
+  }
+}

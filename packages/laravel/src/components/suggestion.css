@@ -1,0 +1,67 @@
+[data-style="laravel"] {
+  .ui-suggestion-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ui-suggestion {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    min-height: 32px;
+    margin: 0;
+    padding: 0 12px;
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-xs-with-border);
+    color: var(--text-color-strong);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    text-align: start;
+    user-select: none;
+    cursor: default;
+    outline: none;
+    transition-property: background-color, box-shadow;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-in-out);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--text-color-icon-alpha);
+    }
+
+    &:hover:not([data-disabled]) {
+      background-color: var(--button-secondary-bg-hover);
+      box-shadow: 0 0 0 1px var(--border-color-hovered), var(--shadow-xs);
+    }
+
+    &:active:not([data-disabled]) {
+      box-shadow: var(--shadow-xs-pressed);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-xs-selected);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-suggestion {
+      transition: none;
+    }
+  }
+}
