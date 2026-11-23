@@ -150,21 +150,14 @@
   }
 
   .ui-queue-item-label {
-    flex-shrink: 0;
-    max-width: 100%;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-queue-item-description {
-    min-width: 0;
-    overflow: hidden;
-    color: var(--text-tertiary);
-    font-size: var(--font-size-mini);
-    line-height: var(--line-height-mini);
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: none;
   }
 
   .ui-queue-item[data-done] {

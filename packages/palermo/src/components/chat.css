@@ -14,8 +14,7 @@
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-fill-quaternary) transparent;
+    scrollbar-width: none;
     mask-image: linear-gradient(to bottom, #0000, #000 16px, #000 calc(100% - 16px), #0000);
   }
 

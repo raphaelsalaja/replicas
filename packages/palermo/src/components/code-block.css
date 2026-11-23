@@ -14,18 +14,31 @@
 
   .ui-code-block-header {
     box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 4px;
-    min-height: 32px;
-    padding: 6px 14px 0 16px;
+    max-width: 100%;
+    padding: 6px;
+    border-radius: var(--radius-6);
+    background-color: var(--color-bg-tertiary);
+    opacity: 0;
+    transition: opacity var(--duration-reveal) var(--ease-in-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .ui-code-block-title {
     min-width: 0;
+    padding: 2px 8px;
     overflow: hidden;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-mini);
@@ -39,22 +52,16 @@
     align-items: center;
     order: -1;
     gap: 4px;
-    opacity: 0;
-    transition: opacity var(--duration-reveal) var(--ease-in-out);
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
   }
 
-  .ui-code-block:hover .ui-code-block-actions,
-  .ui-code-block:focus-within .ui-code-block-actions,
-  .ui-code-block-actions:has([data-copied]) {
+  .ui-code-block:hover .ui-code-block-header,
+  .ui-code-block:focus-within .ui-code-block-header,
+  .ui-code-block-header:has([data-copied]) {
     opacity: 1;
   }
 
   @media (hover: none) {
-    .ui-code-block-actions {
+    .ui-code-block-header {
       opacity: 1;
     }
   }
@@ -64,14 +71,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
+    width: 26px;
     height: 20px;
     margin: 0;
     padding: 0;
     border: none;
-    border-radius: var(--radius-4);
+    border-radius: var(--radius-8);
     background-color: transparent;
-    color: var(--text-tertiary);
+    color: var(--text-primary);
     cursor: pointer;
     outline: none;
     transition:
@@ -110,7 +117,6 @@
     line-height: 24px;
     white-space: pre;
     tab-size: 2;
-    counter-reset: palermo-code-line;
     outline: none;
 
     &:focus-visible {
@@ -124,24 +130,6 @@
     &[data-wrap] {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-    }
-  }
-
-  .ui-code-block-header + .ui-code-block-content {
-    padding-top: 4px;
-  }
-
-  .ui-code-block-line {
-    counter-increment: palermo-code-line;
-
-    &::before {
-      content: counter(palermo-code-line);
-      display: inline-block;
-      width: 2ch;
-      margin-inline-end: 16px;
-      color: var(--text-quaternary);
-      text-align: end;
-      user-select: none;
     }
   }
 }
