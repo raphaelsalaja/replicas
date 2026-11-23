@@ -49,6 +49,7 @@
       [data-variant="black"],
       [data-variant="dark"],
       [data-variant="white"],
+      [data-variant="default"],
       [data-variant="primary"],
       [data-variant="danger"],
       [data-variant="secondary"],
@@ -105,7 +106,7 @@
     color: #ecedee;
   }
 
-  .ui-button:is([data-variant="white"], [data-variant="secondary"]) {
+  .ui-button:is([data-variant="white"], [data-variant="secondary"], [data-variant="default"]) {
     --btn-bg: var(--background-color-default);
     --btn-border: var(--border-color-default);
     --btn-hover-overlay: color-mix(in srgb, var(--background-color-stronger) 2.5%, transparent);
@@ -258,6 +259,30 @@
       width: 40px;
       height: 40px;
     }
+  }
+
+  :is(.ui-calendar-event, .ui-email-draft, .ui-flight, .ui-place, .ui-question) .ui-button[data-variant="primary"] {
+    --btn-bg: var(--background-color-stronger);
+    --btn-border: var(--border-color-stronger);
+  }
+
+  &[data-theme="dark"]
+    :is(.ui-calendar-event, .ui-email-draft, .ui-flight, .ui-place, .ui-question)
+    .ui-button[data-variant="primary"] {
+    --btn-hover-overlay: rgb(0 0 0 / 0.08);
+    --btn-highlight: none;
+    --btn-icon: var(--slate-dark-1);
+
+    color: var(--slate-dark-1);
+  }
+
+  .ui-connector .ui-button[data-variant="primary"] {
+    --btn-bg: var(--background-color-default);
+    --btn-border: var(--border-color-default);
+    --btn-hover-overlay: color-mix(in srgb, var(--background-color-stronger) 2.5%, transparent);
+    --btn-icon: var(--text-color-icon-alpha);
+
+    color: var(--text-color-strong);
   }
 
   .ui-button[data-loading] {

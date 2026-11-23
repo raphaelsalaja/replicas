@@ -1,0 +1,147 @@
+[data-style="laravel"] {
+  .ui-files-changed {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 4px;
+    border-radius: var(--radius-xl);
+    background-color: var(--background-color-weak);
+    box-shadow: var(--shadow-inner);
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-files-changed-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 4px 4px 12px;
+  }
+
+  .ui-files-changed-title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-color-strong);
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-additions,
+  .ui-files-changed-deletions {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 20px;
+  }
+
+  .ui-files-changed-additions {
+    color: var(--text-color-success);
+  }
+
+  .ui-files-changed-deletions {
+    color: var(--text-color-danger);
+  }
+
+  .ui-files-changed-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .ui-files-changed-list {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-xs-with-border);
+    list-style: none;
+  }
+
+  .ui-files-changed-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 16px;
+
+    & + & {
+      border-top: 1px solid var(--border-color-weak);
+    }
+  }
+
+  .ui-files-changed-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-color-icon-alpha);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-files-changed-path {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+    font-size: var(--text-xs);
+    line-height: 20px;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-directory {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-color-weak);
+    text-overflow: ellipsis;
+  }
+
+  .ui-files-changed-name {
+    flex-shrink: 0;
+    color: var(--text-color-strong);
+  }
+
+  .ui-files-changed-stats {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+
+    & :is(.ui-files-changed-additions, .ui-files-changed-deletions) {
+      font-size: var(--text-2xs);
+      line-height: 16px;
+    }
+  }
+
+  .ui-files-changed-file[data-change="added"] .ui-files-changed-icon {
+    color: var(--text-color-icon-success);
+  }
+
+  .ui-files-changed-file[data-change="deleted"] {
+    .ui-files-changed-icon {
+      color: var(--text-color-icon-danger);
+    }
+
+    .ui-files-changed-name {
+      color: var(--text-color-weak);
+      text-decoration: line-through;
+    }
+  }
+
+  .ui-files-changed-file[data-change="renamed"] .ui-files-changed-icon {
+    color: var(--text-color-icon-brand);
+  }
+}

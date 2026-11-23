@@ -41,6 +41,10 @@
       color: var(--text-color-icon-alpha);
     }
 
+    &:hover:not([data-disabled]) .ui-suggestion-icon {
+      color: var(--text-color-icon-alpha-hovered);
+    }
+
     &:hover:not([data-disabled]) {
       background-color: var(--button-secondary-bg-hover);
       box-shadow: 0 0 0 1px var(--border-color-hovered), var(--shadow-xs);
@@ -56,6 +60,17 @@
 
     &[data-disabled] {
       opacity: 0.5;
+    }
+  }
+
+  .ui-suggestion-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-left: -2px;
+    color: var(--text-color-icon-alpha);
+
+    & svg {
+      color: inherit;
     }
   }
 

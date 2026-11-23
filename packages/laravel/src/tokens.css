@@ -498,6 +498,10 @@
   --code-foreground: #1f2937;
   --code-command: #0e7c9b;
   --code-string: #1f9d57;
+  --code-keyword: #a63df1;
+  --code-number: #c1852b;
+  --code-type: #c1852b;
+  --code-comment: #8b8d98;
   --code-line-number: #8b8d98;
   --code-selection: #e8e8ec;
   --command-argument: #f67e35;
@@ -522,6 +526,10 @@
   --code-foreground: #f9fafb;
   --code-command: #ffb054;
   --code-string: #7cd827;
+  --code-keyword: #ff9d00;
+  --code-number: #ff628c;
+  --code-type: #ff9d00;
+  --code-comment: #6b7280;
   --code-line-number: #8091a0;
   --code-selection: #43484e;
 

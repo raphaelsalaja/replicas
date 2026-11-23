@@ -118,6 +118,15 @@
     }
   }
 
+  .ui-message-timestamp {
+    margin-left: 6px;
+    color: var(--text-color-weak);
+    font-size: var(--text-2xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-message-action {
       transition: none;

@@ -45,6 +45,23 @@
     }
   }
 
+  .ui-inline-citation-trigger-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0 4px 0 -2px;
+    color: var(--text-color-icon-alpha);
+
+    & svg,
+    & img {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-inline-citation-trigger:is(:hover, [data-popup-open]) .ui-inline-citation-trigger-icon {
+    color: var(--text-color-icon-brand);
+  }
+
   .ui-inline-citation-positioner {
     outline: none;
   }
