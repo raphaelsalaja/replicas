@@ -16,7 +16,7 @@
     align-self: flex-start;
     gap: 6px;
     max-width: calc(100% + 16px);
-    min-height: 24px;
+    height: 24px;
     margin: 0 -8px;
     padding: 2px 8px;
     border: none;
@@ -48,7 +48,6 @@
     justify-content: center;
     width: 14px;
     height: 14px;
-    color: var(--c-redTexAccPri);
 
     & svg {
       width: 14px;
@@ -63,9 +62,9 @@
   }
 
   .ui-stack-trace-chevron {
-    width: 12px;
-    height: 12px;
     flex-shrink: 0;
+    width: 14px;
+    height: 14px;
     color: var(--c-icoSec);
     transition: transform var(--duration-chevron) var(--ease-chevron);
 
@@ -77,29 +76,29 @@
   .ui-stack-trace-content {
     box-sizing: border-box;
     height: var(--collapsible-panel-height);
-    padding: 8px 0 0;
+    padding-top: 8px;
     overflow: hidden;
     transition:
       height var(--duration-expand) var(--ease-expand),
       opacity var(--duration-expand) var(--ease-expand),
-      padding-block var(--duration-expand) var(--ease-expand);
+      padding-top var(--duration-expand) var(--ease-expand);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
+      padding-top: 0;
       opacity: 0;
     }
   }
 
   .ui-stack-trace-error {
     margin: 0;
-    padding: 12px 16px 4px;
+    padding: 12px 12px 4px;
     border-radius: var(--radius-code) var(--radius-code) 0 0;
-    background-color: var(--cd-codBloBac);
+    background-color: var(--ca-bacSecTra);
     color: var(--c-redTexAccPri);
     font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
+    font-size: 11.9px;
     line-height: 20px;
     overflow-wrap: anywhere;
   }
@@ -110,24 +109,29 @@
 
   .ui-stack-trace-frames {
     margin: 0;
-    padding: 0 16px 12px;
+    padding: 0 12px 12px;
+    overflow-x: auto;
     border-radius: 0 0 var(--radius-code) var(--radius-code);
-    background-color: var(--cd-codBloBac);
+    background-color: var(--ca-bacSecTra);
     font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
+    font-size: 11.9px;
     line-height: 20px;
     list-style: none;
+
+    &:only-child {
+      padding-top: 12px;
+      border-radius: var(--radius-code);
+    }
   }
 
   .ui-stack-trace-frame {
-    overflow: hidden;
+    padding-inline-start: 2ch;
     color: var(--c-texPri);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+    white-space: pre;
 
-  .ui-stack-trace-frame[data-internal] {
-    color: var(--c-texTer);
+    &[data-internal] {
+      color: var(--c-texTer);
+    }
   }
 
   .ui-stack-trace-at {
@@ -136,10 +140,10 @@
 
   .ui-stack-trace-location {
     color: var(--c-texSec);
-  }
 
-  .ui-stack-trace-frame[data-internal] .ui-stack-trace-location {
-    color: inherit;
+    [data-internal] > & {
+      color: var(--c-texTer);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

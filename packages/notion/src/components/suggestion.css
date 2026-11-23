@@ -1,40 +1,37 @@
 [data-style="notion"] {
   .ui-suggestion-list {
     display: flex;
-    gap: 6px;
+    flex-direction: column;
+    gap: 2px;
     min-width: 0;
-    padding: 1px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    padding: 4px 0;
   }
 
   .ui-suggestion {
     box-sizing: border-box;
-    display: inline-flex;
-    flex-shrink: 0;
+    display: flex;
     align-items: center;
-    gap: 4px;
-    height: 32px;
+    gap: 8px;
+    width: 100%;
+    min-height: 32px;
     margin: 0;
-    padding: 0 14px;
+    padding: 6px 8px;
     border: none;
-    border-radius: var(--radius-rounded);
-    background-color: var(--ca-bacIntTra);
+    border-radius: var(--radius-control);
+    background-color: transparent;
     color: var(--c-texPri);
     font-family: inherit;
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
-    line-height: 16.8px;
-    white-space: nowrap;
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    text-align: start;
     cursor: pointer;
     outline: none;
-    transition: background var(--duration-hover) var(--ease-hover);
+    transition: background var(--duration-highlight) var(--ease-highlight);
 
     & svg {
-      width: 16px;
-      height: 16px;
+      width: 20px;
+      height: 20px;
       flex-shrink: 0;
       color: var(--c-icoPri);
     }
@@ -45,17 +42,23 @@
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--ca-bacIntPre);
+        background-color: var(--ca-butHovBac);
       }
     }
 
     &:active:not([data-disabled]) {
-      background-color: var(--ca-butPreBac);
+      background-color: var(--ca-bacIntPre);
     }
 
     &[data-disabled] {
       opacity: 0.4;
       cursor: default;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-suggestion {
+      transition: none;
     }
   }
 }

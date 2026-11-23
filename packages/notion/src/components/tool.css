@@ -27,7 +27,7 @@
     align-self: flex-start;
     gap: 6px;
     max-width: calc(100% + 16px);
-    min-height: 24px;
+    height: 24px;
     margin: 0 -8px;
     padding: 2px 8px;
     border: none;
@@ -70,21 +70,26 @@
 
   .ui-tool-title {
     overflow: hidden;
-    font-weight: var(--font-weight-normal);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-tool-description {
     flex-shrink: 0;
-    color: var(--c-texTer);
+    margin-inline-start: -2px;
+    color: var(--c-texSec);
     font-variant-numeric: tabular-nums;
+
+    &::before {
+      content: "·";
+      margin-inline-end: 4px;
+    }
   }
 
   .ui-tool-chevron {
-    width: 12px;
-    height: 12px;
     flex-shrink: 0;
+    width: 14px;
+    height: 14px;
     color: var(--c-icoSec);
     transition: transform var(--duration-chevron) var(--ease-chevron);
 
@@ -100,7 +105,7 @@
     animation: notion-tool-shimmer var(--duration-shimmer-text) linear infinite;
   }
 
-  .ui-tool[data-status="error"] .ui-tool-icon {
+  .ui-tool[data-status="error"] :is(.ui-tool-icon, .ui-tool-title) {
     color: var(--c-redTexAccPri);
   }
 
@@ -110,8 +115,9 @@
     flex-direction: column;
     gap: 8px;
     height: var(--collapsible-panel-height);
-    padding: 8px 0 0;
+    padding: 8px 0 4px 22px;
     overflow: hidden;
+    background: linear-gradient(var(--ca-borSecTra), var(--ca-borSecTra)) 4px 8px / 2px calc(100% - 12px) no-repeat;
     transition:
       height var(--duration-expand) var(--ease-expand),
       opacity var(--duration-expand) var(--ease-expand),
@@ -128,34 +134,38 @@
   .ui-tool-section {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
     min-width: 0;
   }
 
   .ui-tool-label {
     margin: 0;
+    padding: 3px 0 0;
     color: var(--c-texSec);
-    font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-medium);
-    line-height: 16px;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: 20px;
   }
 
   .ui-tool-code {
     box-sizing: border-box;
-    max-height: 210px;
+    max-height: 240px;
     margin: 0;
     padding: 12px;
     overflow: auto;
     border-radius: var(--radius-code);
-    background-color: var(--cd-codBloBac);
+    background-color: var(--ca-bacSecTra);
     color: var(--c-texPri);
     font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
+    font-size: 11.9px;
     line-height: 20px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     tab-size: 2;
-    scrollbar-width: thin;
+  }
+
+  .ui-tool-section[data-error] .ui-tool-label {
+    color: var(--c-redTexAccPri);
   }
 
   .ui-tool-section[data-error] .ui-tool-code {

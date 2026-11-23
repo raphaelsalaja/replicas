@@ -189,7 +189,23 @@
 
   .ui-model-selector-separator {
     height: 1px;
-    margin: 4px 8px;
+    margin: 4px 12px;
     background-color: var(--ca-borSecTra);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-model-selector-popup {
+      transition: opacity var(--duration-popup) var(--ease-popup);
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+      }
+    }
+
+    .ui-model-selector-trigger,
+    .ui-model-selector-item {
+      transition: none;
+    }
   }
 }

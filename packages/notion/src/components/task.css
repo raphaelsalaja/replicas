@@ -27,7 +27,7 @@
     align-self: flex-start;
     gap: 6px;
     max-width: calc(100% + 16px);
-    min-height: 24px;
+    height: 24px;
     margin: 0 -8px;
     padding: 2px 8px;
     border: none;
@@ -70,21 +70,25 @@
 
   .ui-task-title {
     overflow: hidden;
-    font-weight: var(--font-weight-normal);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-task-description {
     flex-shrink: 0;
-    color: var(--c-texTer);
-    font-variant-numeric: tabular-nums;
+    margin-inline-start: -2px;
+    color: var(--c-texSec);
+
+    &::before {
+      content: "·";
+      margin-inline-end: 4px;
+    }
   }
 
   .ui-task-chevron {
-    width: 12px;
-    height: 12px;
     flex-shrink: 0;
+    width: 14px;
+    height: 14px;
     color: var(--c-icoSec);
     transition: transform var(--duration-chevron) var(--ease-chevron);
 
@@ -100,23 +104,15 @@
     animation: notion-task-shimmer var(--duration-shimmer-text) linear infinite;
   }
 
-  .ui-task[data-status="error"] .ui-task-icon {
-    color: var(--c-redTexAccPri);
-  }
-
   .ui-task-content {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 6px;
     height: var(--collapsible-panel-height);
-    margin-left: 4px;
-    padding: 8px 0 4px 18px;
+    padding: 8px 0 4px 22px;
     overflow: hidden;
-    background-image: linear-gradient(var(--ca-borSecTra), var(--ca-borSecTra));
-    background-position: 0 8px;
-    background-size: 2px calc(100% - 12px);
-    background-repeat: no-repeat;
+    background: linear-gradient(var(--ca-borSecTra), var(--ca-borSecTra)) 4px 8px / 2px calc(100% - 12px) no-repeat;
     transition:
       height var(--duration-expand) var(--ease-expand),
       opacity var(--duration-expand) var(--ease-expand),
@@ -131,16 +127,14 @@
   }
 
   .ui-task-item {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 6px;
     min-width: 0;
-    min-height: 20px;
+    min-height: 24px;
+    padding: 2px 0;
     color: var(--c-texSec);
-  }
-
-  .ui-task-item[data-status="error"] {
-    color: var(--c-redTexAccPri);
   }
 
   .ui-task-item-icon {
@@ -159,18 +153,25 @@
     }
   }
 
-  .ui-task-item[data-status="error"] .ui-task-item-icon {
-    color: var(--c-redTexAccPri);
-  }
-
   .ui-task-item-label {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
+  .ui-task-item[data-status="running"] .ui-task-item-label {
+    mask-image: linear-gradient(90deg, #000 40%, #0003 50%, #000 60%);
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+    animation: notion-task-shimmer var(--duration-shimmer-text) linear infinite;
+  }
+
+  .ui-task-item[data-status="error"] {
+    color: var(--c-redTexAccPri);
+  }
+
   .ui-task-file {
-    display: inline;
     padding: 0.2em 0.4em;
     border-radius: var(--radius-tag);
     background-color: var(--ca-bacTerTra);
@@ -181,7 +182,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-task[data-status="running"] .ui-task-title {
+    .ui-task[data-status="running"] .ui-task-title,
+    .ui-task-item[data-status="running"] .ui-task-item-label {
       mask-image: none;
       animation: none;
     }

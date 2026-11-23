@@ -2,7 +2,7 @@
   .ui-message {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
     min-width: 0;
     color: var(--c-texPri);
     font-family: inherit;
@@ -12,41 +12,88 @@
 
   .ui-message[data-from="user"] {
     align-items: flex-end;
+    gap: 4px;
   }
 
   .ui-message-content {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 2px;
     min-width: 0;
     overflow-wrap: anywhere;
 
-    & > p {
+    & > :is(p, ul, ol) {
       margin: 0;
+      padding: 3px 0;
+    }
+
+    & > :is(ul, ol) {
+      padding-inline-start: 24px;
+    }
+
+    & > h2 {
+      margin: 12px 0 2px;
+      font-size: 17.5px;
+      font-weight: var(--font-weight-semibold);
+      line-height: 20px;
+    }
+
+    & > h3 {
+      margin: 8px 0 2px;
+      font-size: 15.75px;
+      font-weight: var(--font-weight-semibold);
+      line-height: 20px;
+    }
+
+    & > :is(h2, h3):first-child {
+      margin-top: 0;
+    }
+
+    & :not(pre) > code {
+      padding: 0.2em 0.4em;
+      border-radius: var(--radius-tag);
+      background-color: var(--ca-bacTerTra);
+      color: var(--c-redTexAccPri);
+      font-family: var(--font-monospace);
+      font-size: 85%;
+    }
+
+    & a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--ca-borStrTra);
+      text-underline-offset: 2px;
     }
   }
 
   .ui-message[data-from="user"] .ui-message-content {
     box-sizing: border-box;
-    min-width: 40px;
-    min-height: 40px;
     max-width: 80%;
-    padding: 12px 14px;
+    padding: 10px 14px;
     border-radius: var(--radius-bubble);
-    background-color: var(--ca-bacTerTra);
+    background-color: var(--ca-bacIntTra);
     color: var(--c-texPri);
+    transition: background-color var(--duration-hover) var(--ease-hover);
+
+    & > :is(p, ul, ol) {
+      padding: 0;
+    }
   }
 
   .ui-message-actions {
     display: flex;
     align-items: center;
-    gap: 2px;
-    margin-left: -4px;
+    gap: 4px;
+    min-height: 24px;
   }
 
   .ui-message[data-from="user"] .ui-message-actions {
-    margin-right: -4px;
-    margin-left: 0;
+    opacity: 0;
+    transition: opacity var(--duration-hover) var(--ease-hover);
+  }
+
+  .ui-message[data-from="user"]:is(:hover, :focus-within) .ui-message-actions {
+    opacity: 1;
   }
 
   .ui-message-action {
@@ -54,8 +101,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     margin: 0;
     padding: 0;
     border: none;
@@ -64,7 +111,7 @@
     color: var(--c-icoSec);
     cursor: pointer;
     outline: none;
-    transition: background var(--duration-hover) var(--ease-hover);
+    transition: background var(--duration-hover) var(--ease-expand);
 
     & svg {
       width: 16px;
@@ -86,12 +133,20 @@
     }
 
     &[data-pressed] {
-      color: var(--c-icoPri);
+      color: var(--c-texPri);
     }
 
     &[data-disabled] {
       opacity: 0.4;
       cursor: default;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-message[data-from="user"] .ui-message-actions,
+    .ui-message[data-from="user"] .ui-message-content,
+    .ui-message-action {
+      transition: none;
     }
   }
 }

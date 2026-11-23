@@ -26,13 +26,17 @@
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--ca-bacIntTra);
+        background-color: var(--ca-butHovBac);
       }
     }
 
     &[data-popup-open] {
-      background-color: var(--ca-bacIntTra);
+      background-color: var(--ca-butHovBac);
     }
+  }
+
+  .ui-context-percent {
+    font-variant-numeric: tabular-nums;
   }
 
   .ui-context-ring {
@@ -48,6 +52,7 @@
   .ui-context-ring-value {
     stroke: var(--c-bluBacAccPri);
     stroke-linecap: round;
+    transition: stroke-dashoffset var(--duration-expand) var(--ease-expand);
   }
 
   .ui-context-positioner {
@@ -91,7 +96,7 @@
 
   .ui-context-title {
     color: var(--c-texPri);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
   }
 
   .ui-context-value {
@@ -151,5 +156,21 @@
     font-size: var(--font-size-mini);
     line-height: 16px;
     font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-context-popup {
+      transition: opacity var(--duration-popup) var(--ease-popup);
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+      }
+    }
+
+    .ui-context-trigger,
+    .ui-context-ring-value {
+      transition: none;
+    }
   }
 }

@@ -65,9 +65,14 @@
 
   .ui-prompt-input-tools {
     display: flex;
+    flex: 1;
     align-items: center;
     gap: 4px;
     min-width: 0;
+
+    & > .ui-model-selector-trigger {
+      margin-inline-start: auto;
+    }
   }
 
   .ui-prompt-input-button {
@@ -104,7 +109,7 @@
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--ca-bacIntTra);
+        background-color: var(--ca-butHovBac);
       }
     }
 
@@ -175,23 +180,25 @@
   }
 
   .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) {
-    background-color: var(--c-bacAccPri);
-    color: var(--c-texInvPri);
+    background-color: var(--c-texPri);
+    color: var(--c-bacPri);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--c-texAccPri);
+        background-color: var(--c-texSec);
       }
     }
   }
 
-  &[data-theme="dark"] .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) {
-    background-color: var(--c-graBacTer);
+  .ui-prompt-input-submit[data-status="error"] {
+    background-color: var(--c-redTexAccPri);
+  }
 
-    @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        background-color: var(--c-borStr);
-      }
+  @media (prefers-reduced-motion: reduce) {
+    .ui-prompt-input,
+    .ui-prompt-input-button,
+    .ui-prompt-input-submit {
+      transition: none;
     }
   }
 }

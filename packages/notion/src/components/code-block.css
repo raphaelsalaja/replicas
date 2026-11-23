@@ -1,12 +1,13 @@
 [data-style="notion"] {
   .ui-code-block {
+    position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
     border-radius: var(--radius-code);
-    background-color: var(--cd-codBloBac);
+    background-color: var(--ca-bacSecTra);
     color: var(--c-texSec);
     font-family: inherit;
     font-size: var(--font-size-small);
@@ -15,9 +16,8 @@
   .ui-code-block-header {
     display: flex;
     align-items: center;
-    gap: 8px;
-    height: 32px;
-    padding: 4px 6px 0 16px;
+    min-height: 16px;
+    padding: 12px 76px 0 12px;
   }
 
   .ui-code-block-title {
@@ -32,10 +32,25 @@
   }
 
   .ui-code-block-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
     display: flex;
-    flex-shrink: 0;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity var(--duration-hover) var(--ease-hover);
+  }
+
+  .ui-code-block:is(:hover, :focus-within) .ui-code-block-actions {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .ui-code-block-actions {
+      opacity: 1;
+    }
   }
 
   .ui-code-block-copy {
@@ -49,7 +64,8 @@
     padding: 0;
     border: none;
     border-radius: var(--radius-control);
-    background-color: transparent;
+    background-color: var(--c-bacEle);
+    box-shadow: var(--c-shaOutMd);
     color: var(--c-icoSec);
     cursor: pointer;
     outline: none;
@@ -61,17 +77,19 @@
     }
 
     &:focus-visible {
-      box-shadow: var(--c-focSha);
+      box-shadow:
+        var(--c-shaOutMd),
+        var(--c-focSha);
     }
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--ca-bacIntTra);
+        background-image: linear-gradient(var(--ca-bacIntTra), var(--ca-bacIntTra));
       }
     }
 
     &:active {
-      background-color: var(--ca-bacIntPre);
+      background-image: linear-gradient(var(--ca-bacIntPre), var(--ca-bacIntPre));
     }
 
     &[data-copied] {
@@ -83,22 +101,26 @@
     box-sizing: border-box;
     max-height: 360px;
     margin: 0;
-    padding: 8px 16px 16px;
+    padding: 12px;
     overflow: auto;
     color: var(--c-texPri);
     font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
+    font-size: 11.9px;
     line-height: 20px;
     tab-size: 2;
     outline: none;
 
     &:focus-visible {
-      box-shadow: var(--c-focSha);
+      box-shadow: inset var(--c-focSha);
     }
 
     & code {
       font: inherit;
     }
+  }
+
+  .ui-code-block-header + .ui-code-block-content {
+    padding-top: 8px;
   }
 
   .ui-code-block-content[data-wrap] {
@@ -125,6 +147,13 @@
       color: var(--c-texTer);
       text-align: right;
       user-select: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-code-block-actions,
+    .ui-code-block-copy {
+      transition: none;
     }
   }
 }

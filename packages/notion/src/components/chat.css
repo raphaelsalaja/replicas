@@ -1,3 +1,10 @@
+@keyframes notion-chat-scroll-button-in {
+  from {
+    opacity: 0;
+    translate: -50% 8px;
+  }
+}
+
 [data-style="notion"] {
   .ui-chat {
     position: relative;
@@ -19,13 +26,17 @@
     scrollbar-width: thin;
     scrollbar-color: var(--ca-borStrTra) transparent;
     outline: none;
+
+    &:focus-visible {
+      box-shadow: inset var(--c-focSha);
+    }
   }
 
   .ui-chat-content {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 16px;
+    gap: 24px;
+    padding: 16px 16px 24px;
   }
 
   .ui-chat-scroll-button {
@@ -39,14 +50,15 @@
     width: 32px;
     height: 32px;
     margin: 0;
-    padding: 6px;
+    padding: 0;
     border: none;
-    border-radius: var(--radius-bubble);
+    border-radius: var(--radius-rounded);
     background-color: var(--c-priBla);
     box-shadow: var(--c-scrBotSha);
     color: var(--c-whi);
     translate: -50% 0;
     cursor: pointer;
+    outline: none;
     animation: notion-chat-scroll-button-in var(--duration-scroll-button) var(--ease-scroll-button);
 
     & svg {
@@ -56,14 +68,9 @@
     }
 
     &:focus-visible {
-      outline: none;
       box-shadow:
         var(--c-scrBotSha),
         var(--c-focSha);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
     }
   }
 
@@ -92,11 +99,10 @@
     font-size: var(--font-size-small);
     line-height: 20px;
   }
-}
 
-@keyframes notion-chat-scroll-button-in {
-  from {
-    opacity: 0;
-    translate: -50% 8px;
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chat-scroll-button {
+      animation: none;
+    }
   }
 }
