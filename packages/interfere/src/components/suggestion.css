@@ -36,10 +36,18 @@
       color: var(--color-tertiary-foreground);
     }
 
+    &:has(> .ui-suggestion-icon) {
+      padding-inline-start: 8px;
+    }
+
     @media (hover: hover) {
       &:hover {
         background-color: var(--color-transparent-hover);
         color: var(--color-primary-foreground);
+      }
+
+      &:hover > .ui-suggestion-icon {
+        color: var(--color-secondary-foreground);
       }
     }
 
@@ -61,6 +69,23 @@
       &:active {
         scale: none;
       }
+    }
+  }
+
+  .ui-suggestion-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--color-tertiary-foreground);
+    transition: color var(--default-transition-duration) var(--ease-out);
+
+    & > svg,
+    & > img {
+      width: 16px;
+      height: 16px;
     }
   }
 }

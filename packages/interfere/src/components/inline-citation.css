@@ -7,6 +7,7 @@
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
+    gap: 3px;
     height: 18px;
     margin-inline-start: 2px;
     padding: 0 5px;
@@ -42,6 +43,24 @@
 
     &:focus-visible {
       box-shadow: var(--s-default), 0 0 0 1px var(--focus-ring);
+    }
+  }
+
+  .ui-inline-citation-trigger-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    margin-inline-start: -1px;
+    overflow: hidden;
+    border-radius: var(--radius-xs);
+
+    & > svg,
+    & > img {
+      width: 12px;
+      height: 12px;
     }
   }
 

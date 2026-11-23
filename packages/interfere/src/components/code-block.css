@@ -145,6 +145,28 @@
     }
   }
 
+  .ui-code-block-token {
+    &[data-token="keyword"] {
+      color: var(--code-keyword);
+    }
+
+    &[data-token="string"] {
+      color: var(--code-string);
+    }
+
+    &[data-token="function"] {
+      color: var(--code-function);
+    }
+
+    &:is([data-token="type"], [data-token="number"]) {
+      color: var(--code-type);
+    }
+
+    &[data-token="comment"] {
+      color: var(--color-tertiary-foreground);
+    }
+  }
+
   .ui-code-block-line {
     padding-inline-end: 1ch;
     counter-increment: interfere-line;

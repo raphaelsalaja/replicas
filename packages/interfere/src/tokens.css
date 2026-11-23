@@ -399,6 +399,9 @@
   --code-divider: var(--gray-3);
   --code-line-number: var(--color-secondary-foreground-solid);
   --code-function: var(--plum-10);
+  --code-keyword: color(display-p3 0.843 0.298 0.507);
+  --code-string: color(display-p3 0.38 0.647 0.378);
+  --code-type: color(display-p3 0.247 0.556 0.969);
   --collapsible-card-bg: var(--color-component-on-container-subtle);
   --collapsible-card-divider: var(--gray-3);
 

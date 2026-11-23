@@ -17,6 +17,75 @@
     line-height: 20px;
   }
 
+  .ui-chat-header {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 8px 8px 8px 16px;
+    border-bottom: 0.5px solid var(--color-border-default);
+  }
+
+  .ui-chat-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-primary-foreground);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ui-chat-typing {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+  }
+
+  .ui-chat-typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-tertiary-foreground);
+    animation: interfere-chat-typing 1.2s var(--ease-in-out) infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  .ui-chat-footer {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 8px 8px;
+  }
+
+  .ui-chat-disclaimer {
+    margin: 0;
+    color: var(--color-tertiary-foreground);
+    font-size: var(--font-size-micro);
+    line-height: 16px;
+    text-align: center;
+  }
+
   .ui-chat-viewport {
     flex: 1;
     min-height: 0;
@@ -80,6 +149,17 @@
       box-shadow: var(--s-large), 0 0 0 1px var(--focus-ring);
     }
 
+    &:has(+ .ui-chat-footer) {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      z-index: 1;
+      flex-shrink: 0;
+      align-self: center;
+      margin-block: -40px 12px;
+      translate: none;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       animation: none;
     }
@@ -110,6 +190,20 @@
     color: var(--color-tertiary-foreground);
     font-size: var(--font-size-small);
     line-height: 20px;
+  }
+}
+
+@keyframes interfere-chat-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+
+  30% {
+    opacity: 1;
+    translate: 0 -2px;
   }
 }
 
