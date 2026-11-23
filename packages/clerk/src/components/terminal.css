@@ -36,6 +36,57 @@
     padding: 0 6px 0 12px;
   }
 
+  .ui-terminal-title {
+    flex: none;
+    padding-right: 10px;
+    border-right: 1px solid var(--clerk-callout-ring);
+    color: var(--clerk-docs-code-muted);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    white-space: nowrap;
+  }
+
+  .ui-terminal-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--clerk-radius-md);
+    background-color: transparent;
+    color: var(--clerk-docs-code-icon);
+    cursor: pointer;
+    outline: 0;
+    transition-property: color, background-color, box-shadow;
+    transition-duration: var(--duration-chat-copy);
+    transition-timing-function: var(--ease-common);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--clerk-docs-code-icon-hover);
+      }
+    }
+
+    &[data-copied] {
+      color: var(--clerk-chat-success-text);
+    }
+  }
+
   .ui-terminal-command {
     flex: 1;
     min-width: 0;

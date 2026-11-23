@@ -165,7 +165,8 @@
     }
   }
 
-  .ui-message-action:not(:first-child) {
+  .ui-message-action:not(:first-child),
+  .ui-message-timestamp {
     display: none;
   }
 }

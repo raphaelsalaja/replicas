@@ -56,6 +56,22 @@
     }
   }
 
+  .ui-suggestion:has(> .ui-suggestion-icon) {
+    gap: 6px;
+    padding-left: 10px;
+  }
+
+  .ui-suggestion-icon {
+    display: flex;
+    flex: none;
+    color: var(--clerk-chat-subtle-text);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-suggestion:active:not([data-disabled]) {
       scale: none;

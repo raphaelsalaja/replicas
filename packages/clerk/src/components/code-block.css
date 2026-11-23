@@ -121,4 +121,22 @@
     overflow-wrap: anywhere;
   }
 
+  .ui-code-block-token {
+    &:is([data-token="keyword"], [data-token="function"]) {
+      color: var(--clerk-chat-code-keyword);
+    }
+
+    &[data-token="string"] {
+      color: var(--clerk-chat-code-string);
+    }
+
+    &:is([data-token="number"], [data-token="type"]) {
+      color: var(--clerk-chat-code-constant);
+    }
+
+    &[data-token="comment"] {
+      color: var(--clerk-chat-code-muted);
+    }
+  }
+
 }

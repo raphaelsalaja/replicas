@@ -22,6 +22,18 @@
     }
   }
 
+  .ui-inline-citation-trigger-icon {
+    display: inline-flex;
+    margin-right: 4px;
+    color: var(--clerk-chat-subtle-text);
+    vertical-align: -2px;
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
   .ui-inline-citation-trigger {
     padding: 2px 6px;
     border: 1px solid var(--clerk-chat-inline-code-border);
