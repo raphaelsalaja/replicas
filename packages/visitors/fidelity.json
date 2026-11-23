@@ -190,7 +190,8 @@
   },
   "model-selector": {
     "source": "concept",
-    "from": "Visitors' Today dropdown trigger and its menu, with the purple active dot"
+    "from": "Visitors' Today dropdown trigger and its menu, with the purple active dot",
+    "note": "The muted detail after the name uses fg-2, as Visitors uses for secondary text. The provider icon is sized like the 16px referrer avatar; no demo renders it, so it is unchecked."
   },
   "navigation-menu": {
     "source": "derived",
@@ -229,7 +230,8 @@
   },
   "prompt-input": {
     "source": "concept",
-    "from": "Visitors' input fill and purple focus ring, the surface and primary buttons"
+    "from": "Visitors' input fill and purple focus ring, the surface and primary buttons, and the Today dropdown trigger",
+    "note": "Visitors has no AI composer. It keeps the field, attachments, attach button, model picker with its muted effort and the purple send button. The workspace and notice bars, the permissions picker, the context ring, the dictation button and the voice icon are hidden because nothing in Visitors maps to them."
   },
   "queue": {
     "source": "concept",

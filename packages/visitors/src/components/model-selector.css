@@ -51,6 +51,32 @@
     }
   }
 
+  .ui-model-selector-trigger-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-left: -2px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    color: var(--fg-2);
+
+    & :is(svg, img) {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-model-selector-detail {
+    color: var(--fg-2);
+
+    [data-disabled] > & {
+      color: var(--fg-1);
+    }
+  }
+
   .ui-model-selector-chevron {
     width: 16px;
     height: 16px;

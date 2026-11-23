@@ -1,4 +1,15 @@
 [data-style="visitors"] {
+  .ui-prompt-input-frame {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ui-prompt-input-bar {
+    display: none;
+  }
+
   .ui-prompt-input {
     box-sizing: border-box;
     display: flex;
@@ -57,15 +68,27 @@
   .ui-prompt-input-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 8px;
   }
 
-  .ui-prompt-input-tools {
+  .ui-prompt-input-tools,
+  .ui-prompt-input-actions {
     display: flex;
     align-items: center;
     gap: 4px;
     min-width: 0;
+  }
+
+  .ui-prompt-input-tools {
+    margin-right: auto;
+  }
+
+  .ui-prompt-input-tools .ui-model-selector-trigger,
+  .ui-prompt-input-actions .ui-context-trigger,
+  .ui-prompt-input-actions .ui-prompt-input-button,
+  .ui-prompt-input-submit-voice {
+    display: none;
   }
 
   .ui-prompt-input-button {
