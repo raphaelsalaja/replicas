@@ -112,6 +112,31 @@ jobs:
   diff:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm fidelity --shard=${{ matrix.shard }}/4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fidelity-shard-${{ matrix.shard }}
+          path: .match/fidelity/
+          if-no-files-found: ignore
+
+  report:
+    needs: diff
+    if: always() && needs.diff.result != 'skipped'
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: write
@@ -123,14 +148,13 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - id: fidelity
-        run: pnpm fidelity
-        continue-on-error: true
-      - if: always()
-        run: pnpm fidelity:summary
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fidelity-shard-*
+          path: .match/fidelity
+          merge-multiple: true
+      - run: pnpm fidelity:summary
       - id: contract
-        if: always()
         run: node scripts/check-contract.mjs --results .match/fidelity/results
         continue-on-error: true
       - uses: actions/upload-artifact@v4
@@ -142,14 +166,13 @@ jobs:
             .match/*/*/index.html
             .match/*/*/compare.js
             .match/*/*/img/
-            .match/visual-report/
           if-no-files-found: ignore
       - uses: marocchino/sticky-pull-request-comment@v2
         if: always() && github.event_name == 'pull_request'
         with:
           header: fidelity
           path: .match/fidelity/summary.md
-      - if: steps.fidelity.outcome == 'failure' || steps.contract.outcome == 'failure'
+      - if: needs.diff.result != 'success' || steps.contract.outcome == 'failure'
         run: |
           echo "The replicas differ from the real apps, or fidelity.json claims a measurement the diff does not back. See the fidelity-report artifact."
           exit 1
