@@ -1,83 +1,74 @@
-@keyframes interfere-tool-shimmer {
-  from {
-    background-position: 200% 0;
-  }
-
-  to {
-    background-position: -200% 0;
-  }
-}
-
 [data-style="interfere"] {
   .ui-tool {
-    display: flex;
-    flex-direction: column;
+    box-sizing: border-box;
     min-width: 0;
-    color: var(--color-secondary-foreground);
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background-color: var(--collapsible-card-bg);
+    box-shadow: var(--s-default);
+    color: var(--color-primary-foreground);
     font-family: var(--font-regular);
     font-feature-settings: var(--font-features);
-    font-size: var(--font-size-small);
-    line-height: 20px;
   }
 
   .ui-tool-trigger {
     box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    align-self: flex-start;
     gap: 6px;
-    max-width: 100%;
-    height: 28px;
+    width: 100%;
     margin: 0;
-    padding: 0 6px 0 4px;
+    padding: 6px;
     border: 0;
-    border-radius: var(--radius-md);
+    border-radius: inherit;
     background-color: transparent;
     color: var(--color-secondary-foreground);
     font: inherit;
-    font-feature-settings: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
     text-align: start;
-    user-select: none;
     cursor: default;
-    transition-property: color, background-color;
-    transition-duration: var(--default-transition-duration);
-    transition-timing-function: var(--ease-out);
-
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-      outline-offset: -1px;
-    }
+    outline: none;
+    transition: color var(--default-transition-duration) var(--ease-out);
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--color-transparent-hover);
         color: var(--color-primary-foreground);
       }
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 1px var(--focus-ring);
     }
   }
 
   .ui-tool-icon {
     display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
     color: var(--color-tertiary-foreground);
 
-    & svg,
-    & .ui-spinner {
+    & > svg,
+    & > .ui-spinner {
       width: 16px;
       height: 16px;
     }
   }
 
   .ui-tool-title {
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
-    font-weight: var(--font-weight-medium);
-    text-overflow: ellipsis;
     white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .ui-tool-description {
     flex-shrink: 0;
-    color: var(--color-disabled-foreground);
+    color: var(--color-tertiary-foreground);
     font-size: var(--font-size-mini);
     line-height: 16px;
     font-variant-numeric: tabular-nums;
@@ -85,26 +76,15 @@
 
   .ui-tool-chevron {
     flex-shrink: 0;
-    width: 12px;
-    height: 12px;
+    box-sizing: content-box;
+    width: 16px;
+    height: 16px;
+    padding: 4px;
     color: var(--color-tertiary-foreground);
-    transition: transform var(--duration-popup) var(--ease-out);
 
     [data-panel-open] > & {
-      transform: rotate(90deg);
+      rotate: 90deg;
     }
-  }
-
-  .ui-tool[data-status="running"] .ui-tool-title {
-    background-image: var(--shimmer-gradient);
-    background-size: 200% 100%;
-    background-clip: text;
-    color: transparent;
-    animation: interfere-tool-shimmer var(--duration-shimmer) linear infinite;
-  }
-
-  .ui-tool[data-status="error"] :is(.ui-tool-title, .ui-tool-icon) {
-    color: var(--color-danger-foreground);
   }
 
   .ui-tool-content {
@@ -113,8 +93,9 @@
     flex-direction: column;
     gap: 8px;
     height: var(--collapsible-panel-height);
-    padding: 4px 0 8px 26px;
+    padding: 10px 12px 12px;
     overflow: hidden;
+    border-top: 0.5px solid var(--collapsible-card-divider);
     transition:
       height var(--duration-spring-collapsible) var(--ease-spring-collapsible),
       padding-block var(--duration-spring-collapsible) var(--ease-spring-collapsible),
@@ -130,6 +111,10 @@
     &[data-ending-style] {
       transition-delay: 0s;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .ui-tool-section {
@@ -142,42 +127,63 @@
   .ui-tool-label {
     margin: 0;
     color: var(--color-tertiary-foreground);
-    font-size: var(--font-scale-01);
+    font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
     line-height: 16px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
   }
 
   .ui-tool-code {
     box-sizing: border-box;
-    max-height: 256px;
     margin: 0;
     padding: 6px 8px;
     overflow: auto;
     border-radius: var(--radius-lg);
-    background-color: var(--color-container);
+    background-color: var(--code-background);
     box-shadow: var(--s-default);
     color: var(--color-primary-foreground);
     font-family: var(--font-monospace);
-    font-feature-settings: normal;
     font-size: var(--code-size-xs);
     line-height: 16px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
 
+  .ui-tool-section[data-error] .ui-tool-label {
+    color: var(--color-danger-foreground);
+  }
+
   .ui-tool-section[data-error] .ui-tool-code {
     background-color: var(--color-danger-subtle);
-    box-shadow: 0 0 0 0.5px var(--color-danger-border-subtle) inset;
+    box-shadow: inset 0 0 0 0.5px var(--color-danger-border-subtle);
     color: var(--color-on-danger-subtle-foreground);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ui-tool[data-status="running"] .ui-tool-title {
+  .ui-tool[data-status="error"] .ui-tool-icon {
+    color: var(--color-danger-foreground);
+  }
+
+  .ui-tool[data-status="running"] .ui-tool-title {
+    background-image: var(--shimmer-gradient);
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: interfere-tool-shimmer var(--duration-shimmer) linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      background-image: none;
+      color: var(--color-tertiary-foreground);
       animation: none;
-      background: none;
-      color: var(--color-secondary-foreground);
     }
+  }
+}
+
+@keyframes interfere-tool-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
   }
 }

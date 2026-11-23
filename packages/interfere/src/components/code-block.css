@@ -6,35 +6,56 @@
     min-width: 0;
     overflow: hidden;
     border-radius: var(--radius-xl);
-    background-color: var(--color-container);
+    background-color: var(--code-background);
     box-shadow: var(--s-default);
     color: var(--color-primary-foreground);
     font-family: var(--font-regular);
     font-feature-settings: var(--font-features);
-    font-size: var(--font-size-small);
-    line-height: 20px;
   }
 
   .ui-code-block-header {
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 6px;
-    min-height: 33px;
+    justify-content: space-between;
+    gap: 4px;
     padding: 4px 4px 4px 8px;
-    border-bottom: 1px solid var(--color-border-subtle);
+    border-bottom: 0.5px solid var(--code-divider);
   }
 
   .ui-code-block-title {
-    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     min-width: 0;
+    padding: 2px 6px;
     overflow: hidden;
-    color: var(--color-primary-foreground);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
-    line-height: 20px;
-    text-overflow: ellipsis;
+    color: var(--color-secondary-foreground);
+    font-family: var(--font-monospace);
+    font-size: var(--code-size-xs);
+    line-height: 16px;
     white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ui-code-block:is([data-language="ts"], [data-language="tsx"], [data-language="typescript"]) .ui-code-block-title::before {
+    content: "TS";
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 14px;
+    height: 14px;
+    padding: 0 1px 1px 0;
+    border-radius: 2px;
+    background-color: #3178c6;
+    color: var(--color-white-fill);
+    font-family: var(--font-regular);
+    font-size: 7px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
 
   .ui-code-block-actions {
@@ -65,11 +86,11 @@
     & svg {
       width: 16px;
       height: 16px;
-    }
+      animation: interfere-code-block-icon-in var(--duration-popup) var(--ease-out);
 
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-      outline-offset: 0;
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
 
     @media (hover: hover) {
@@ -79,6 +100,11 @@
       }
     }
 
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 0;
+    }
+
     &[data-copied] {
       color: var(--color-positive-foreground);
     }
@@ -86,51 +112,60 @@
 
   .ui-code-block-content {
     box-sizing: border-box;
-    max-height: 360px;
     margin: 0;
-    padding: 8px 1ch;
+    padding: 12px 0;
     overflow: auto;
     color: var(--color-primary-foreground);
     font-family: var(--font-monospace);
-    font-feature-settings: normal;
     font-size: var(--code-size-sm);
     line-height: 20px;
     tab-size: 4;
+    white-space: pre;
     outline: none;
+
+    & > code {
+      display: block;
+      min-width: fit-content;
+      padding: 0 2ch;
+      font: inherit;
+    }
+
+    &[data-line-numbers] > code {
+      padding: 0;
+      counter-reset: interfere-line;
+    }
+
+    &[data-wrap] {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
 
     &:focus-visible {
       box-shadow: inset 0 0 0 1px var(--focus-ring);
     }
-
-    & code {
-      font: inherit;
-    }
-  }
-
-  .ui-code-block-content[data-wrap] {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .ui-code-block-content[data-line-numbers] {
-    padding-left: 0;
-
-    & code {
-      counter-reset: line;
-    }
   }
 
   .ui-code-block-line {
-    counter-increment: line;
+    padding-inline-end: 1ch;
+    counter-increment: interfere-line;
 
     &::before {
-      content: counter(line);
+      content: counter(interfere-line);
       display: inline-block;
+      box-sizing: content-box;
       min-width: 2ch;
-      padding: 0 1ch 0 2ch;
-      color: var(--color-secondary-foreground);
+      padding: 0 2ch;
+      color: var(--code-line-number);
       text-align: right;
       user-select: none;
     }
+  }
+}
+
+@keyframes interfere-code-block-icon-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    scale: 0.8;
   }
 }

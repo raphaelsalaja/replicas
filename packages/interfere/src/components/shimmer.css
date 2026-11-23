@@ -1,13 +1,3 @@
-@keyframes interfere-shimmer-sweep {
-  from {
-    background-position: 200% 0;
-  }
-
-  to {
-    background-position: -200% 0;
-  }
-}
-
 [data-style="interfere"] {
   .ui-shimmer {
     display: inline-block;
@@ -15,21 +5,26 @@
     background-image: var(--shimmer-gradient);
     background-size: 200% 100%;
     background-clip: text;
+    -webkit-background-clip: text;
     color: transparent;
-    font-family: var(--font-regular);
-    font-feature-settings: var(--font-features);
-    font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
-    line-height: 16px;
     user-select: none;
     animation: interfere-shimmer-sweep var(--duration-shimmer) linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      background-image: none;
+      color: var(--color-tertiary-foreground);
+      animation: none;
+    }
+  }
+}
+
+@keyframes interfere-shimmer-sweep {
+  from {
+    background-position: 200% 0;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ui-shimmer {
-      animation: none;
-      background: none;
-      color: var(--color-secondary-foreground);
-    }
+  to {
+    background-position: -200% 0;
   }
 }

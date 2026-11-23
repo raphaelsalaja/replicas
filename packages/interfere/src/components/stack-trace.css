@@ -1,9 +1,12 @@
 [data-style="interfere"] {
   .ui-stack-trace {
-    display: flex;
-    flex-direction: column;
+    box-sizing: border-box;
     min-width: 0;
-    color: var(--color-secondary-foreground);
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background-color: var(--collapsible-card-bg);
+    box-shadow: var(--s-default);
+    color: var(--color-primary-foreground);
     font-family: var(--font-regular);
     font-feature-settings: var(--font-features);
     font-size: var(--font-size-small);
@@ -12,74 +15,71 @@
 
   .ui-stack-trace-trigger {
     box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    align-self: flex-start;
     gap: 6px;
-    max-width: 100%;
-    height: 28px;
+    width: 100%;
     margin: 0;
-    padding: 0 6px 0 4px;
+    padding: 6px;
     border: 0;
-    border-radius: var(--radius-md);
+    border-radius: inherit;
     background-color: transparent;
-    color: var(--color-danger-foreground);
+    color: var(--color-primary-foreground);
     font: inherit;
-    font-feature-settings: inherit;
-    font-weight: var(--font-weight-medium);
     text-align: start;
-    user-select: none;
     cursor: default;
-    transition-property: color, background-color;
-    transition-duration: var(--default-transition-duration);
-    transition-timing-function: var(--ease-out);
+    outline: none;
 
     &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-      outline-offset: -1px;
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--color-danger-subtle);
-      }
+      box-shadow: inset 0 0 0 1px var(--focus-ring);
     }
   }
 
   .ui-stack-trace-icon {
     display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
     color: var(--color-danger-foreground);
 
-    & svg {
+    & > svg {
       width: 16px;
       height: 16px;
     }
   }
 
   .ui-stack-trace-title {
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .ui-stack-trace-chevron {
     flex-shrink: 0;
-    width: 12px;
-    height: 12px;
+    box-sizing: content-box;
+    width: 16px;
+    height: 16px;
+    padding: 4px;
     color: var(--color-tertiary-foreground);
-    transition: transform var(--duration-popup) var(--ease-out);
 
     [data-panel-open] > & {
-      transform: rotate(90deg);
+      rotate: 90deg;
     }
   }
 
   .ui-stack-trace-content {
     box-sizing: border-box;
     height: var(--collapsible-panel-height);
-    padding: 4px 0 8px 26px;
+    padding: 12px 0;
     overflow: hidden;
+    border-top: 0.5px solid var(--collapsible-card-divider);
+    font-family: var(--font-monospace);
+    font-size: var(--code-size-xs);
+    line-height: 20px;
     transition:
       height var(--duration-spring-collapsible) var(--ease-spring-collapsible),
       padding-block var(--duration-spring-collapsible) var(--ease-spring-collapsible),
@@ -95,59 +95,52 @@
     &[data-ending-style] {
       transition-delay: 0s;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .ui-stack-trace-error {
-    margin: 0;
-    padding: 6px 8px;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    background-color: var(--color-container);
-    box-shadow: var(--s-default);
-    color: var(--color-danger-foreground);
-    font-family: var(--font-monospace);
-    font-feature-settings: normal;
-    font-size: var(--code-size-xs);
-    line-height: 16px;
+    margin: 0 0 4px;
+    padding: 0 2ch;
+    color: var(--color-primary-foreground);
     overflow-wrap: anywhere;
   }
 
   .ui-stack-trace-error-type {
-    font-weight: var(--font-weight-semibold);
+    color: var(--color-danger-foreground);
   }
 
   .ui-stack-trace-frames {
     margin: 0;
-    padding: 6px 8px;
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-    background-color: var(--color-container);
-    box-shadow: var(--s-default);
-    font-family: var(--font-monospace);
-    font-feature-settings: normal;
-    font-size: var(--code-size-xs);
-    line-height: 16px;
+    padding: 0;
+    overflow-x: auto;
     list-style: none;
   }
 
   .ui-stack-trace-frame {
-    overflow: hidden;
-    color: var(--color-primary-foreground);
-    text-overflow: ellipsis;
+    padding: 0 2ch 0 4ch;
+    color: var(--color-secondary-foreground);
     white-space: nowrap;
   }
 
-  .ui-stack-trace-frame[data-internal] {
-    color: var(--color-disabled-foreground);
-  }
-
   .ui-stack-trace-at {
-    color: var(--color-disabled-foreground);
-  }
-
-  .ui-stack-trace-location {
     color: var(--color-tertiary-foreground);
   }
 
-  .ui-stack-trace-frame[data-internal] .ui-stack-trace-location {
-    color: inherit;
+  .ui-stack-trace-function {
+    color: var(--code-function);
+  }
+
+  .ui-stack-trace-location {
+    color: var(--color-secondary-foreground);
+  }
+
+  .ui-stack-trace-frame[data-internal] {
+    & .ui-stack-trace-function,
+    & .ui-stack-trace-location {
+      color: var(--color-disabled-foreground);
+    }
   }
 }
