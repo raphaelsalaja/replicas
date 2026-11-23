@@ -20,6 +20,15 @@
     padding: 6px 6px 0 16px;
   }
 
+  .ui-terminal-title {
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-mini);
+    white-space: nowrap;
+  }
+
   .ui-terminal-command {
     flex: 1;
     min-width: 0;
@@ -68,6 +77,53 @@
           color: var(--text-primary);
         }
       }
+    }
+  }
+
+  .ui-terminal-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-8);
+    background-color: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--default-transition-duration) var(--ease-out),
+      color var(--default-transition-duration) var(--ease-out),
+      scale var(--duration-press) var(--ease-out);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-fill-quinary);
+        color: var(--text-primary);
+      }
+    }
+
+    &:active {
+      scale: 0.97;
+    }
+
+    &[data-copied] {
+      color: var(--text-primary);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
     }
   }
 

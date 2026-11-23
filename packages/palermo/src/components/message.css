@@ -118,4 +118,13 @@
       outline-offset: -1px;
     }
   }
+
+  .ui-message-timestamp {
+    padding-inline: 6px;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 }

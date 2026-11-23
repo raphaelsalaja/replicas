@@ -132,4 +132,24 @@
       overflow-wrap: anywhere;
     }
   }
+
+  .ui-code-block-token[data-token="comment"] {
+    color: var(--color-code-comment);
+  }
+
+  .ui-code-block-token[data-token="keyword"] {
+    color: var(--color-code-keyword);
+  }
+
+  .ui-code-block-token[data-token="function"] {
+    color: var(--color-code-entity);
+  }
+
+  .ui-code-block-token:is([data-token="number"], [data-token="type"]) {
+    color: var(--color-code-constant);
+  }
+
+  .ui-code-block-token[data-token="string"] {
+    color: var(--color-code-string);
+  }
 }

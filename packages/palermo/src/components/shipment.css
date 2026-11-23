@@ -1,0 +1,199 @@
+[data-style="palermo"] {
+  .ui-shipment {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border: 1px solid var(--color-fill-quaternary);
+    border-radius: var(--radius-10);
+    background-color: var(--color-bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-shipment-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin-bottom: 16px;
+  }
+
+  .ui-shipment-logo {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    overflow: hidden;
+    border-radius: var(--radius-8);
+    background-color: var(--color-bg-tertiary);
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-mini);
+
+    & img,
+    & svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .ui-shipment-merchant {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-shipment-name {
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-shipment-meta {
+    overflow: hidden;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-shipment-status {
+    color: var(--text-primary);
+    font-size: var(--font-size-title3);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-large);
+    letter-spacing: var(--letter-spacing-title);
+  }
+
+  .ui-shipment[data-status="delivered"] .ui-shipment-status {
+    color: var(--color-text-green);
+  }
+
+  .ui-shipment[data-status="delayed"] .ui-shipment-status {
+    color: var(--color-text-red);
+  }
+
+  .ui-shipment-arrival {
+    color: var(--text-secondary);
+  }
+
+  .ui-shipment-item {
+    margin-top: 2px;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+  }
+
+  .ui-shipment-progress {
+    position: relative;
+    margin-top: 16px;
+  }
+
+  .ui-shipment-track {
+    position: absolute;
+    top: 3px;
+    inset-inline: 12.5%;
+    height: 2px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-fill-tertiary);
+  }
+
+  .ui-shipment-progress:has(.ui-shipment-step:nth-child(2):last-child) .ui-shipment-track {
+    inset-inline: 25%;
+  }
+
+  .ui-shipment-progress:has(.ui-shipment-step:nth-child(3):last-child) .ui-shipment-track {
+    inset-inline: calc(100% / 6);
+  }
+
+  .ui-shipment-progress:has(.ui-shipment-step:nth-child(5):last-child) .ui-shipment-track {
+    inset-inline: 10%;
+  }
+
+  .ui-shipment-progress:has(.ui-shipment-step:nth-child(6):last-child) .ui-shipment-track {
+    inset-inline: calc(100% / 12);
+  }
+
+  .ui-shipment-fill {
+    display: block;
+    width: calc(var(--progress) * 100%);
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--color-fill-primary);
+    transition: width var(--duration-toast) var(--ease-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .ui-shipment-steps {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-shipment-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .ui-shipment-node {
+    box-sizing: border-box;
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border: 2px solid var(--color-fill-tertiary);
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-bg-base);
+  }
+
+  .ui-shipment-step[data-state="complete"] .ui-shipment-node {
+    border-color: var(--color-fill-primary);
+    background-color: var(--color-fill-primary);
+  }
+
+  .ui-shipment-step[data-state="current"] .ui-shipment-node {
+    border-color: var(--color-fill-primary);
+    box-shadow: var(--shadow-focus);
+  }
+
+  .ui-shipment-step-label {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+  }
+
+  .ui-shipment-step[data-state="complete"] .ui-shipment-step-label {
+    color: var(--text-secondary);
+  }
+
+  .ui-shipment-step[data-state="current"] .ui-shipment-step-label {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-shipment-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+}

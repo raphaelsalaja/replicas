@@ -51,6 +51,24 @@
     }
   }
 
+  .ui-inline-citation-trigger:has(> .ui-inline-citation-trigger-icon) {
+    padding-inline-start: 4px;
+  }
+
+  .ui-inline-citation-trigger-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-inline-end: 4px;
+    color: var(--text-tertiary);
+
+    & svg,
+    & img {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+  }
+
   .ui-inline-citation-positioner {
     z-index: 50;
     outline: none;

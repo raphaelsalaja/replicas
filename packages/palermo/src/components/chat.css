@@ -74,6 +74,94 @@
     }
   }
 
+  .ui-chat:has(> .ui-chat-footer) .ui-chat-scroll-button {
+    bottom: 140px;
+
+    @supports (anchor-name: --palermo-chat-footer) {
+      position-anchor: --palermo-chat-footer;
+      bottom: calc(anchor(top) + 12px);
+    }
+  }
+
+  .ui-chat-header {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+    min-height: 40px;
+    padding: 0 4px 0 8px;
+
+    & .ui-button[data-variant="ghost"] {
+      color: var(--text-tertiary);
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: var(--color-bg-tertiary);
+          color: var(--text-primary);
+        }
+      }
+    }
+  }
+
+  .ui-chat-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chat-typing {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+  }
+
+  .ui-chat-typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-fill-secondary);
+    animation: palermo-chat-typing var(--duration-spin-bar) var(--ease-in-out) infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: palermo-chat-typing-fade var(--duration-pulse) var(--ease-pulse) infinite;
+    }
+  }
+
+  .ui-chat-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    anchor-name: --palermo-chat-footer;
+  }
+
+  .ui-chat-disclaimer {
+    margin: 0;
+    padding: 8px 12px;
+    color: var(--text-quaternary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+    text-align: center;
+    user-select: none;
+  }
+
   .ui-chat-empty {
     display: flex;
     flex: 1;
@@ -118,5 +206,30 @@
   from {
     opacity: 0;
     scale: 0.9;
+  }
+}
+
+@keyframes palermo-chat-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+    translate: 0 0;
+  }
+
+  30% {
+    opacity: 1;
+    translate: 0 -3px;
+  }
+}
+
+@keyframes palermo-chat-typing-fade {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
   }
 }

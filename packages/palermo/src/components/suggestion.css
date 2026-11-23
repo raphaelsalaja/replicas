@@ -55,4 +55,8 @@
       cursor: not-allowed;
     }
   }
+
+  .ui-suggestion-icon {
+    display: none;
+  }
 }

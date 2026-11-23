@@ -51,6 +51,12 @@
   --color-cyan-emphasis: lab(37.3358% -37.1616 -15.1646);
   --color-yellow-brand: #fbbc05;
 
+  --color-code-comment: #6a737d;
+  --color-code-keyword: #d73a49;
+  --color-code-entity: #6f42c1;
+  --color-code-constant: #005cc5;
+  --color-code-string: #032f62;
+
   --color-bg-red: var(--color-red-muted-fill);
   --color-bg-blue: var(--color-blue-muted-fill);
   --color-bg-green: var(--color-green-muted-fill);
@@ -303,6 +309,12 @@
   --color-cyan-border: lab(31.3499% -31.0288 -12.6693 / 0.3);
   --color-cyan-muted-fill: lab(17.2342% -24.7161 -10.0814 / 0.7);
   --color-cyan-emphasis: color-mix(in oklch, var(--color-cyan-base) 90%, lab(100% 0 0));
+
+  --color-code-comment: #8b949e;
+  --color-code-keyword: #ff7b72;
+  --color-code-entity: #d2a8ff;
+  --color-code-constant: #79c0ff;
+  --color-code-string: #a5d6ff;
 
   --color-control-bg: #252423;
   --color-control-hover: #31302e;
