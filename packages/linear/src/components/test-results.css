@@ -290,6 +290,10 @@
     white-space: pre;
   }
 
+  &[data-theme="dark"] .ui-test-results-test {
+    border-top-color: var(--border-secondary);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-test-results-test[data-status="running"] .ui-test-results-indicator {
       animation: none;

@@ -1,4 +1,15 @@
 [data-style="linear"] {
+  .ui-prompt-input-frame {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-prompt-input-bar {
+    display: none;
+  }
+
   .ui-prompt-input {
     box-sizing: border-box;
     display: flex;
@@ -71,10 +82,26 @@
 
   .ui-prompt-input-tools {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 4px;
     min-width: 0;
+
+    & .ui-model-selector-trigger {
+      display: none;
+    }
+  }
+
+  .ui-prompt-input-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    margin-left: auto;
+
+    & .ui-context-trigger,
+    & .ui-prompt-input-button {
+      display: none;
+    }
   }
 
   .ui-prompt-input-button {
@@ -136,7 +163,7 @@
     justify-content: center;
     width: 28px;
     height: 28px;
-    margin: 0 0 0 auto;
+    margin: 0;
     padding: 0;
     border: none;
     border-radius: var(--radius-rounded);
@@ -152,6 +179,10 @@
     & svg {
       width: 14px;
       height: 14px;
+    }
+
+    & .ui-prompt-input-submit-voice {
+      display: none;
     }
 
     @media (hover: hover) {

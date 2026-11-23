@@ -185,6 +185,10 @@
     color: var(--text-tertiary);
   }
 
+  &[data-theme="dark"] .ui-queue-item {
+    border-top-color: var(--border-secondary);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-queue-chevron,
     .ui-queue-section-content {
