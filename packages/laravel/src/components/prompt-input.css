@@ -5,6 +5,52 @@
 }
 
 [data-style="laravel"] {
+  .ui-prompt-input-frame {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    &:has(> .ui-prompt-input-bar[data-side="bottom"]) {
+      padding: 4px;
+      border-radius: var(--radius-xl);
+      background-color: var(--background-color-weak);
+      box-shadow: var(--shadow-inner);
+    }
+  }
+
+  .ui-prompt-input-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding: 6px 8px 2px 13px;
+    color: var(--text-color-default);
+    font-size: var(--text-xs);
+    line-height: 20px;
+
+    &[data-side="top"] {
+      display: none;
+    }
+
+    & .ui-prompt-input-button {
+      min-height: 20px;
+      border-radius: var(--radius-sm);
+
+      &[data-icon-only] {
+        width: 20px;
+      }
+    }
+  }
+
+  .ui-prompt-input-bar-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .ui-prompt-input {
     box-sizing: border-box;
     display: flex;
@@ -74,15 +120,31 @@
     padding: 6px 8px 8px;
   }
 
-  .ui-prompt-input-tools {
+  .ui-prompt-input-tools,
+  .ui-prompt-input-actions {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 4px;
     min-width: 0;
+  }
+
+  .ui-prompt-input-tools .ui-model-selector-trigger,
+  .ui-prompt-input-actions :is(.ui-context-trigger, .ui-prompt-input-button) {
+    display: none;
+  }
+
+  .ui-prompt-input-actions {
+    margin-left: auto;
 
     & .ui-model-selector-trigger {
+      gap: 6px;
+      padding: 0 6px 0 8px;
       color: var(--text-color-default);
+      font-size: var(--text-xs);
+
+      &:is(:hover:not([data-disabled]), [data-popup-open]) {
+        color: var(--text-color-strong);
+      }
     }
   }
 
@@ -184,6 +246,14 @@
     & svg {
       width: 16px;
       height: 16px;
+    }
+
+    .ui-prompt-input-actions + & {
+      margin-left: 0;
+    }
+
+    & .ui-prompt-input-submit-voice {
+      display: none;
     }
 
     &:hover:not([data-disabled])::after {
