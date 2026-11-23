@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FoundationView, type Slice } from "@/components/foundations";
+import { Pager } from "@/components/pager";
 import { getBrands } from "@/lib/brand";
 import { foundationPages, isFoundationSlug } from "@/lib/foundation-pages";
 import { getFoundation } from "@/lib/foundations";
@@ -30,5 +31,13 @@ export default async function FoundationPage({ params }: PageProps<"/[style]/fou
     slug === "brand"
       ? { brand: foundation.brand, families: foundation.typography.families, identity }
       : ({ [slug]: foundation[slug] } as Slice);
-  return <FoundationView slug={slug} data={data} markdown={markdown} origin={siteUrl} />;
+  return (
+    <FoundationView
+      slug={slug}
+      data={data}
+      markdown={markdown}
+      origin={siteUrl}
+      footer={<Pager href={`/foundations/${slug}`} />}
+    />
+  );
 }

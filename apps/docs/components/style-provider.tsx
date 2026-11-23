@@ -2,43 +2,57 @@
 
 import { createContext, type ReactNode, use, useSyncExternalStore } from "react";
 import type { StyleId, Theme } from "@/lib/styles";
+import type { ThemeChoice } from "@/lib/theme";
 
 type StyleContext = {
   style: StyleId;
   theme: Theme;
-  setStyle: (style: StyleId) => void;
-  setTheme: (theme: Theme) => void;
+  themeChoice: ThemeChoice;
+  setThemeChoice: (choice: ThemeChoice) => void;
 };
 
 const Context = createContext<StyleContext | null>(null);
 
-const persist = (key: "style" | "theme", value: string) => {
-  document.cookie = `${key}=${value}; path=/; max-age=31536000; samesite=lax`;
-};
-
 const subscribe = (callback: () => void) => {
   const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  observer.observe(document.documentElement, { attributeFilter: ["data-theme", "data-theme-choice"] });
   return () => observer.disconnect();
 };
 
 const readTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
+const readChoice = (): ThemeChoice => {
+  const choice = document.documentElement.dataset.themeChoice;
+  return choice === "light" || choice === "dark" ? choice : "system";
+};
+
+const withoutTransitions = (change: () => void) => {
+  const style = document.createElement("style");
+  style.textContent = "*,*::before,*::after{transition:none!important}";
+  document.head.append(style);
+  change();
+  requestAnimationFrame(() => requestAnimationFrame(() => style.remove()));
+};
+
 export function StyleProvider({ style, children }: { style: StyleId; children: ReactNode }) {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "light" as const);
+  const themeChoice = useSyncExternalStore(subscribe, readChoice, () => "system" as const);
 
-  const setStyle = (next: StyleId) => {
-    if (next === style) return;
-    persist("style", next);
-    window.location.reload();
-  };
+  const setThemeChoice = (choice: ThemeChoice) =>
+    withoutTransitions(() => {
+      const root = document.documentElement;
+      if (choice === "system") {
+        document.cookie = "theme=; path=/; max-age=0; samesite=lax";
+        delete root.dataset.themeChoice;
+        root.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        return;
+      }
+      document.cookie = `theme=${choice}; path=/; max-age=31536000; samesite=lax`;
+      root.dataset.themeChoice = choice;
+      root.dataset.theme = choice;
+    });
 
-  const setTheme = (next: Theme) => {
-    persist("theme", next);
-    document.documentElement.dataset.theme = next;
-  };
-
-  return <Context value={{ style, theme, setStyle, setTheme }}>{children}</Context>;
+  return <Context value={{ style, theme, themeChoice, setThemeChoice }}>{children}</Context>;
 }
 
 export function useStyle() {

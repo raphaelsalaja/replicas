@@ -1,32 +1,13 @@
-import { componentGroups } from "@/lib/component-groups";
 import { getComponents } from "@/lib/docs";
-import { foundationPages } from "@/lib/foundation-pages";
+import { getNavigation, overview } from "@/lib/navigation";
 import { styles } from "@/lib/styles";
-import { NavLink } from "./nav-link";
+import { NavGroup, NavLink } from "./nav-link";
 import type { SearchGroup } from "./search";
 import { SidebarFrame } from "./sidebar-frame";
-import { StyleSwitcher } from "./style-switcher";
-
-const overview = [
-  { href: "/", label: "Styles" },
-  { href: "/overview/quick-start", label: "Quick Start" },
-  { href: "/compare/button", label: "Compare", match: "/compare/" },
-];
 
 export async function Sidebar() {
-  const components = await getComponents();
-  const grouped = new Set(componentGroups.flatMap(({ slugs }) => slugs));
-  const groups = [
-    ...componentGroups.map(({ title, slugs }) => ({
-      title,
-      items: components.filter(({ slug }) => slugs.includes(slug)),
-    })),
-    { title: "Other", items: components.filter(({ slug }) => !grouped.has(slug)) },
-  ].filter(({ items }) => items.length);
-  const foundations = Object.entries(foundationPages).map(([slug, { title }]) => ({
-    href: `/foundations/${slug}`,
-    label: title,
-  }));
+  const [sections, components] = await Promise.all([getNavigation(), getComponents()]);
+  const foundations = sections.find(({ title }) => title === "Foundations")?.items ?? [];
 
   const search: SearchGroup[] = [
     { value: "Overview", items: overview.map(({ href, label }) => ({ value: href, label })) },
@@ -43,33 +24,22 @@ export async function Sidebar() {
 
   return (
     <SidebarFrame search={search}>
-      <StyleSwitcher />
-      <div className="nav-group">
-        <span className="nav-label">Overview</span>
-        {overview.map(({ href, label, match }) => (
-          <NavLink key={href} href={href} match={match}>
-            {label}
-          </NavLink>
-        ))}
-      </div>
-      <div className="nav-group">
-        <span className="nav-label">Foundations</span>
-        {foundations.map(({ href, label }) => (
+      {sections.map(({ title, items }) => {
+        const links = items.map(({ href, label }) => (
           <NavLink key={href} href={href}>
             {label}
           </NavLink>
-        ))}
-      </div>
-      {groups.map(({ title, items }) => (
-        <div key={title} className="nav-group">
-          <span className="nav-label">{title}</span>
-          {items.map(({ slug, title: label }) => (
-            <NavLink key={slug} href={`/components/${slug}`}>
-              {label}
-            </NavLink>
-          ))}
-        </div>
-      ))}
+        ));
+        return title === "Overview" ? (
+          <div key={title} className="nav-items">
+            {links}
+          </div>
+        ) : (
+          <NavGroup key={title} title={title} hrefs={items.map(({ href }) => href)}>
+            {links}
+          </NavGroup>
+        );
+      })}
     </SidebarFrame>
   );
 }

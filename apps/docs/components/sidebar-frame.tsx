@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
 import { revealCurrent, useDocsPath } from "./nav-link";
 import { Search, type SearchGroup } from "./search";
+import { StylePicker, ThemeSwitch } from "./style-switcher";
 
-function SearchIcon() {
+function Logo() {
   return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden>
-      <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
+    <Link href="/" className="logo" translate="no">
+      Replicas
+    </Link>
   );
 }
 
@@ -26,7 +27,7 @@ export function SidebarFrame({ search, children }: { search: SearchGroup[]; chil
 
   useEffect(() => {
     if (!menu) return;
-    const frame = requestAnimationFrame(() => revealCurrent(sheet.current));
+    const frame = requestAnimationFrame(() => revealCurrent(sheet.current?.querySelector(".nav-sheet-body") ?? null));
     return () => cancelAnimationFrame(frame);
   }, [menu]);
 
@@ -54,46 +55,50 @@ export function SidebarFrame({ search, children }: { search: SearchGroup[]; chil
   return (
     <>
       <header className="topbar">
-        <Link href="/" className="logo">
-          Replicas
-        </Link>
-        <div className="topbar-actions">
-          <button type="button" className="icon-button" aria-label="Search" onClick={() => setSearching(true)}>
-            <SearchIcon />
-          </button>
-          <button type="button" className="icon-button" aria-label="Open Menu" aria-expanded={menu} onClick={openMenu}>
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden>
-              <path d="M2.5 5.5H13.5M2.5 10.5H13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </button>
-        </div>
+        <Logo />
+        <StylePicker />
+        <button type="button" className="icon-button" aria-label="Search" onClick={() => setSearching(true)}>
+          <SearchIcon />
+        </button>
+        <button type="button" className="icon-button" aria-label="Open Menu" aria-expanded={menu} onClick={openMenu}>
+          <MenuIcon />
+        </button>
       </header>
 
-      <nav className="sidebar" aria-label="Main navigation">
-        <Link href="/" className="logo">
-          Replicas
-        </Link>
-        <button type="button" className="search-trigger" onClick={() => setSearching(true)}>
-          <SearchIcon />
-          <span>Search</span>
-          <kbd>⌘K</kbd>
-        </button>
-        {children}
-      </nav>
+      <aside className="sidebar">
+        <div className="sidebar-head">
+          <Logo />
+          <button type="button" className="search-trigger" onClick={() => setSearching(true)}>
+            <SearchIcon />
+            <span>Search</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <StylePicker />
+        </div>
+        <nav className="sidebar-scroll" aria-label="Main navigation">
+          {children}
+        </nav>
+        <div className="sidebar-foot">
+          <ThemeSwitch />
+        </div>
+      </aside>
 
       <dialog ref={sheet} className="nav-sheet" aria-label="Menu" onClose={() => setMenu(false)} onClick={onSheetClick}>
         <div className="nav-sheet-panel">
           <div className="nav-sheet-header">
-            <Link href="/" className="logo">
-              Replicas
-            </Link>
+            <Logo />
             <button type="button" className="icon-button" aria-label="Close Menu" onClick={() => sheet.current?.close()}>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden>
-                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
+              <CloseIcon />
             </button>
           </div>
-          {menu && <div className="nav-sheet-body">{children}</div>}
+          {menu && (
+            <nav className="nav-sheet-body" aria-label="Main navigation">
+              {children}
+            </nav>
+          )}
+          <div className="nav-sheet-foot">
+            <ThemeSwitch />
+          </div>
         </div>
       </dialog>
 

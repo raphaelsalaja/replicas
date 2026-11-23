@@ -420,11 +420,13 @@ export function FoundationView({
   data,
   markdown,
   origin,
+  footer,
 }: {
   slug: FoundationSlug;
   data: Slice;
   markdown: string;
   origin: string;
+  footer?: ReactNode;
 }) {
   const { style, theme } = useStyle();
   const { title, subtitle } = foundationPages[slug];
@@ -448,6 +450,7 @@ export function FoundationView({
             {body}
           </section>
         ))}
+        {footer}
       </main>
       <Toc before={list.map(({ id, title: heading, children }) => ({ id, title: heading, children }))} />
     </>

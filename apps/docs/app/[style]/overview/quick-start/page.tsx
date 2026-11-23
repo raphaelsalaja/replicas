@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { PageActions, SkillInstall } from "@/components/agent-actions";
 import { PageHeader } from "@/components/page-header";
+import { Pager } from "@/components/pager";
+import { Toc } from "@/components/toc";
 import { quickStartMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
 import { styles } from "@/lib/styles";
@@ -48,14 +50,17 @@ export default async function QuickStart() {
           as <a href="/components/menu.md?style=linear">/components/menu.md?style=linear</a>. Point your agent at{" "}
           <a href="/llms.txt">/llms.txt</a> for the full index.
         </p>
+
+        <Pager href="/overview/quick-start" />
       </main>
-      <aside className="toc" aria-label="On this page">
-        <a href="#">(Top)</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#prompts">Prompts</a>
-        <a href="#skills">Skills</a>
-        <a href="#markdown">Markdown</a>
-      </aside>
+      <Toc
+        before={[
+          { id: "how-it-works", title: "How It Works" },
+          { id: "prompts", title: "Prompts" },
+          { id: "skills", title: "Skills" },
+          { id: "markdown", title: "Markdown" },
+        ]}
+      />
     </>
   );
 }
