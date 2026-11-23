@@ -91,6 +91,32 @@ function ScrollButton({ className, children, ...props }: Omit<BaseButton.Props, 
   );
 }
 
+function Header({ className, ...props }: ComponentProps<"div">) {
+  return <div className={join("ui-chat-header", className)} {...props} />;
+}
+
+function Title({ className, ...props }: ComponentProps<"h2">) {
+  return <h2 className={join("ui-chat-title", className)} {...props} />;
+}
+
+function Footer({ className, ...props }: ComponentProps<"div">) {
+  return <div className={join("ui-chat-footer", className)} {...props} />;
+}
+
+function Disclaimer({ className, ...props }: ComponentProps<"p">) {
+  return <p className={join("ui-chat-disclaimer", className)} {...props} />;
+}
+
+function Typing({ className, ...props }: Omit<ComponentProps<"span">, "children">) {
+  return (
+    <span role="status" aria-label="Thinking" className={join("ui-chat-typing", className)} {...props}>
+      <span className="ui-chat-typing-dot" />
+      <span className="ui-chat-typing-dot" />
+      <span className="ui-chat-typing-dot" />
+    </span>
+  );
+}
+
 function Empty({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-chat-empty", className)} {...props} />;
 }
@@ -105,8 +131,13 @@ function EmptyDescription({ className, ...props }: ComponentProps<"p">) {
 
 export const Chat = {
   Root,
+  Header,
+  Title,
   Viewport,
   ScrollButton,
+  Typing,
+  Footer,
+  Disclaimer,
   Empty,
   EmptyTitle,
   EmptyDescription,

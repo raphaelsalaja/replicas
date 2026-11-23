@@ -71,15 +71,28 @@ export const aiExtras: Record<string, Extra> = {
     title: "Chat",
     subtitle: "The thread. It stays pinned to the newest message while a reply streams.",
     anatomy: `<Chat.Root>
+  <Chat.Header>
+    <Chat.Title />
+  </Chat.Header>
   <Chat.Viewport>
     <Message.Root />
+    <Chat.Typing />
   </Chat.Viewport>
   <Chat.ScrollButton />
+  <Chat.Footer>
+    <PromptInput.Root />
+    <Chat.Disclaimer />
+  </Chat.Footer>
 </Chat.Root>`,
     parts: [
       { name: "Root", description: "Renders a <div> and holds the scroll state.", props: [className] },
+      { name: "Header", description: "Renders a <div> for the title and header buttons.", props: [className] },
+      plain("Title", "<h2>"),
       { name: "Viewport", description: "Renders the scrolling <div>. It follows new content while scrolled to the bottom, and stops once the reader scrolls up.", props: [children, className] },
       { name: "ScrollButton", description: "A Base UI button that scrolls to the newest message. It only renders while the reader is scrolled up.", props: [children, className] },
+      { name: "Typing", description: "Renders three dots with role status while the agent is preparing a reply.", props: [className] },
+      { name: "Footer", description: "Renders a <div> that docks the composer to the bottom of the thread.", props: [className] },
+      { name: "Disclaimer", description: "Renders a <p> for the note under the composer.", props: [className] },
       { name: "Empty", description: "Renders a <div> for the thread before the first message.", props: [className] },
       plain("EmptyTitle", "<h3>"),
       plain("EmptyDescription", "<p>"),
@@ -125,6 +138,7 @@ export const aiExtras: Record<string, Extra> = {
           { name: "children", type: "string", description: "The code." },
           { name: "lineNumbers", type: "boolean", default: "false", description: "Wraps each line in a span so the style can number it." },
           { name: "wrap", type: "boolean", default: "false", description: "Wraps long lines instead of scrolling." },
+          { name: "highlight", type: "boolean", default: "false", description: "Wraps keywords, strings, comments, numbers, functions and types in spans with data-token, so the style can colour them." },
           className,
         ],
       },
@@ -229,7 +243,7 @@ export const aiExtras: Record<string, Extra> = {
     parts: [
       { name: "Root", description: "A Base UI preview card.", props: [] },
       { name: "Text", description: "Renders a <span> around the cited words.", props: [className] },
-      { name: "Trigger", description: "Renders an <a> chip, usually the hostname.", props: [{ name: "href", type: "string", description: "The source." }, { name: "delay", type: "number", default: "100", description: "Milliseconds before the card opens." }, className] },
+      { name: "Trigger", description: "Renders an <a> chip, usually the hostname.", props: [{ name: "href", type: "string", description: "The source." }, { name: "icon", type: "ReactNode", description: "A favicon or file icon before the text." }, { name: "delay", type: "number", default: "100", description: "Milliseconds before the card opens." }, children, className] },
       { name: "Popup", description: "The card, portalled above the chip.", props: [{ name: "side", type: "Side", default: "'top'", description: "Side to open on." }, className] },
       {
         name: "Source",
@@ -255,6 +269,7 @@ export const aiExtras: Record<string, Extra> = {
   <Message.Content />
   <Message.Actions>
     <Message.Action label="Copy" />
+    <Message.Timestamp />
   </Message.Actions>
 </Message.Root>`,
     parts: [
@@ -262,6 +277,7 @@ export const aiExtras: Record<string, Extra> = {
       { name: "Content", description: "Renders a <div>. A bubble on the person's turn, plain text on the agent's.", props: [className] },
       { name: "Actions", description: "Renders a <div> for the action buttons.", props: [className] },
       { name: "Action", description: "A Base UI icon button.", props: [{ name: "label", type: "string", description: "Accessible label." }, { name: "pressed", type: "boolean", description: "For toggles such as Good response. Sets aria-pressed." }, children, className], attributes: [{ name: "data-pressed", type: "-", description: "Present while pressed." }] },
+      { name: "Timestamp", description: "Renders a <time> for when the message was sent.", props: [{ name: "dateTime", type: "string", description: "Machine-readable time." }, children, className] },
     ],
   },
   "model-selector": {
@@ -499,7 +515,7 @@ export const aiExtras: Record<string, Extra> = {
 </Suggestion.List>`,
     parts: [
       { name: "List", description: "Renders a <div> that scrolls sideways when the suggestions don't fit.", props: [className] },
-      { name: "Item", description: "A Base UI button.", props: [{ name: "onClick", type: "() => void", description: "Sends the suggestion." }, children, className] },
+      { name: "Item", description: "A Base UI button.", props: [{ name: "icon", type: "ReactNode", description: "Leading icon." }, { name: "onClick", type: "() => void", description: "Sends the suggestion." }, children, className] },
     ],
   },
   task: trace(
@@ -524,18 +540,23 @@ export const aiExtras: Record<string, Extra> = {
     subtitle: "A command the agent runs, with its output.",
     anatomy: `<Terminal.Root>
   <Terminal.Header>
+    <Terminal.Title />
     <Terminal.Command />
     <Terminal.Status />
-    <Terminal.Actions />
+    <Terminal.Actions>
+      <Terminal.Copy value={output} />
+    </Terminal.Actions>
   </Terminal.Header>
   <Terminal.Output />
 </Terminal.Root>`,
     parts: [
       { name: "Root", description: "Renders a <div> element.", props: [runStatus, className], attributes: [{ name: "data-status", type: "string", description: "The status passed in. A running terminal shows a cursor after the output." }] },
       plain("Header", "<div>"),
+      { name: "Title", description: "Renders a <span> for the shell's name, such as Shell or Bash.", props: [className] },
       { name: "Command", description: "Renders a <code> with a $ prompt before the command.", props: [children, className] },
       { name: "Status", description: "Renders a <span> for the exit code or duration.", props: [className] },
       plain("Actions", "<div>"),
+      { name: "Copy", description: "A Base UI button that copies the output and shows a check for two seconds.", props: [{ name: "value", type: "string", description: "The text to copy." }, className], attributes: [{ name: "data-copied", type: "-", description: "Present for two seconds after copying." }] },
       { name: "Output", description: "Renders a focusable, scrolling <pre>.", props: [className] },
     ],
   },

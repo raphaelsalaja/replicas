@@ -30,6 +30,7 @@ export default function MessageDemo() {
             {icon("M11 9V2.5M11 9l-2.5 4.5c-.9 0-1.5-.7-1.5-1.5V10H4a1 1 0 0 1-1-1.1l.6-5.5a1 1 0 0 1 1-.9H11M11 9h2V2.5h-2")}
           </Message.Action>
           <Message.Action label="Retry">{icon("M3 8a5 5 0 1 0 1.5-3.5M3 3v2.5h2.5")}</Message.Action>
+          <Message.Timestamp dateTime="2026-03-14T09:41">Just now</Message.Timestamp>
         </Message.Actions>
       </Message.Root>
     </div>

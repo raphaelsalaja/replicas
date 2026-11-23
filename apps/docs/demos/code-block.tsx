@@ -19,7 +19,9 @@ export default function CodeBlockDemo() {
           </Tooltip>
         </CodeBlock.Actions>
       </CodeBlock.Header>
-      <CodeBlock.Content lineNumbers>{code}</CodeBlock.Content>
+      <CodeBlock.Content lineNumbers highlight>
+        {code}
+      </CodeBlock.Content>
     </CodeBlock.Root>
   );
 }

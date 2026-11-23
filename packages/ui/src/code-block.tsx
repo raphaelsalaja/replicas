@@ -1,6 +1,6 @@
 import { Button as BaseButton } from "@base-ui/react/button";
-import { type ComponentProps, useEffect, useState } from "react";
-import { join } from "./utils";
+import { type ComponentProps, Fragment, type ReactNode } from "react";
+import { join, useCopy } from "./utils";
 
 function Root({ className, language, ...props }: ComponentProps<"div"> & { language?: string }) {
   return <div className={join("ui-code-block", className)} data-language={language} {...props} />;
@@ -21,13 +21,7 @@ function Actions({ className, ...props }: ComponentProps<"div">) {
 type CopyProps = Omit<BaseButton.Props, "className" | "value"> & { className?: string; value: string };
 
 function Copy({ className, value, onClick, ...props }: CopyProps) {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [copied]);
+  const { copied, copy } = useCopy(value);
 
   return (
     <BaseButton
@@ -36,7 +30,7 @@ function Copy({ className, value, onClick, ...props }: CopyProps) {
       data-copied={copied || undefined}
       onClick={(event) => {
         onClick?.(event);
-        navigator.clipboard.writeText(value).then(() => setCopied(true));
+        copy();
       }}
       {...props}
     >
@@ -54,13 +48,56 @@ function Copy({ className, value, onClick, ...props }: CopyProps) {
   );
 }
 
+const keywords = new Set(
+  "as async await break case catch class const continue default delete do else export extends false finally for from function if import in instanceof interface let new null of return static super switch this throw true try type typeof undefined var void while with yield".split(
+    " ",
+  ),
+);
+
+const pattern =
+  /(\/\/.*$|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\b\d[\d_]*(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(?=\s*\()|([A-Za-z_$][\w$]*)/g;
+
+function highlight(line: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  let last = 0;
+  for (const match of line.matchAll(pattern)) {
+    const [text, comment, string, number, call, word] = match;
+    const index = match.index ?? 0;
+    const token = comment
+      ? "comment"
+      : string
+        ? "string"
+        : number
+          ? "number"
+          : call && !keywords.has(call)
+            ? "function"
+            : keywords.has(call ?? word)
+              ? "keyword"
+              : /^[A-Z]/.test(word ?? "")
+                ? "type"
+                : undefined;
+    if (!token) continue;
+    if (index > last) nodes.push(line.slice(last, index));
+    nodes.push(
+      <span key={index} className="ui-code-block-token" data-token={token}>
+        {text}
+      </span>,
+    );
+    last = index + text.length;
+  }
+  if (last < line.length) nodes.push(line.slice(last));
+  return nodes;
+}
+
 type ContentProps = Omit<ComponentProps<"pre">, "children"> & {
   children: string;
   lineNumbers?: boolean;
   wrap?: boolean;
+  highlight?: boolean;
 };
 
-function Content({ className, children, lineNumbers = false, wrap = false, ...props }: ContentProps) {
+function Content({ className, children, lineNumbers = false, wrap = false, highlight: tokens = false, ...props }: ContentProps) {
+  const render = (line: string) => (tokens ? highlight(line) : line);
   return (
     <pre
       className={join("ui-code-block-content", className)}
@@ -73,11 +110,18 @@ function Content({ className, children, lineNumbers = false, wrap = false, ...pr
         {lineNumbers
           ? children.split("\n").map((line, index) => (
               <span key={index} className="ui-code-block-line">
-                {line}
+                {render(line)}
                 {"\n"}
               </span>
             ))
-          : children}
+          : tokens
+            ? children.split("\n").map((line, index) => (
+                <Fragment key={index}>
+                  {index ? "\n" : null}
+                  {render(line)}
+                </Fragment>
+              ))
+            : children}
       </code>
     </pre>
   );

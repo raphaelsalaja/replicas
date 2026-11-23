@@ -7,8 +7,19 @@ function Text({ className, ...props }: ComponentProps<"span">) {
   return <span className={join("ui-inline-citation-text", className)} {...props} />;
 }
 
-function Trigger({ className, delay = 100, ...props }: Omit<BasePreviewCard.Trigger.Props, "className"> & { className?: string }) {
-  return <BasePreviewCard.Trigger className={join("ui-inline-citation-trigger", className)} delay={delay} {...props} />;
+type TriggerProps = Omit<BasePreviewCard.Trigger.Props, "className"> & { className?: string; icon?: ReactNode };
+
+function Trigger({ className, delay = 100, icon, children, ...props }: TriggerProps) {
+  return (
+    <BasePreviewCard.Trigger className={join("ui-inline-citation-trigger", className)} delay={delay} {...props}>
+      {icon ? (
+        <span className="ui-inline-citation-trigger-icon" aria-hidden>
+          {icon}
+        </span>
+      ) : null}
+      {children}
+    </BasePreviewCard.Trigger>
+  );
 }
 
 type PopupProps = Omit<BasePreviewCard.Popup.Props, "className"> & {

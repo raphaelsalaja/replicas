@@ -7,7 +7,16 @@ const photo =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6c9a8'/%3E%3Cstop offset='1' stop-color='%23f2e4d3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' fill='url(%23s)'/%3E%3Ccircle cx='66' cy='30' r='10' fill='%23fff3e6'/%3E%3Cpath d='M0 70l26-22 18 14 16-12 36 28v18H0z' fill='%238aa58c'/%3E%3Cpath d='M0 80l30-16 24 12 18-8 24 12v16H0z' fill='%235f7f63'/%3E%3C/svg%3E";
 
 const models = ["Large", "Medium", "Small"];
-const modes = ["Ask every time", "Approve for me"];
+const modes = [
+  { name: "Ask every time", description: "Check with you before each command and edit." },
+  { name: "Approve for me", description: "Run safe actions and ask before anything risky." },
+];
+
+const spark = (
+  <svg viewBox="0 0 16 16" fill="none">
+    <path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4z" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" />
+  </svg>
+);
 
 export default function PromptInputDemo() {
   const [text, setText] = useState("");
@@ -68,13 +77,16 @@ export default function PromptInputDemo() {
             <ModelSelector.Root>
               <ModelSelector.Trigger aria-label={`Permissions: ${mode}`}>{mode}</ModelSelector.Trigger>
               <ModelSelector.Popup>
-                <ModelSelector.RadioGroup value={mode} onValueChange={setMode}>
-                  {modes.map((name) => (
-                    <ModelSelector.Item key={name} value={name}>
-                      {name}
-                    </ModelSelector.Item>
-                  ))}
-                </ModelSelector.RadioGroup>
+                <ModelSelector.Group>
+                  <ModelSelector.Label>How should the agent ask for approval?</ModelSelector.Label>
+                  <ModelSelector.RadioGroup value={mode} onValueChange={setMode}>
+                    {modes.map((option) => (
+                      <ModelSelector.Item key={option.name} value={option.name} description={option.description}>
+                        {option.name}
+                      </ModelSelector.Item>
+                    ))}
+                  </ModelSelector.RadioGroup>
+                </ModelSelector.Group>
               </ModelSelector.Popup>
             </ModelSelector.Root>
           </PromptInput.Tools>
@@ -87,7 +99,7 @@ export default function PromptInputDemo() {
               </Context.Popup>
             </Context.Root>
             <ModelSelector.Root>
-              <ModelSelector.Trigger aria-label={`Model: ${model}, high effort`} detail="High">
+              <ModelSelector.Trigger aria-label={`Model: ${model}, high effort`} icon={spark} detail="High">
                 {model}
               </ModelSelector.Trigger>
               <ModelSelector.Popup align="end">

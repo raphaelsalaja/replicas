@@ -14,9 +14,11 @@ export default function TerminalDemo() {
   return (
     <Terminal.Root status="error" style={{ width: "100%", maxWidth: 480 }}>
       <Terminal.Header>
+        <Terminal.Title>Shell</Terminal.Title>
         <Terminal.Command>pnpm lint</Terminal.Command>
         <Terminal.Status>Exit code 1</Terminal.Status>
         <Terminal.Actions>
+          <Terminal.Copy value={output} />
           <Button size="small" variant="ghost">
             Retry
           </Button>

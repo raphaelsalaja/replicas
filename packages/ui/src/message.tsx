@@ -36,9 +36,14 @@ function Action({ className, label, pressed, ...props }: ActionProps) {
   );
 }
 
+function Timestamp({ className, ...props }: ComponentProps<"time">) {
+  return <time className={join("ui-message-timestamp", className)} {...props} />;
+}
+
 export const Message = {
   Root,
   Content,
   Actions,
   Action,
+  Timestamp,
 };
