@@ -4,18 +4,19 @@
     align-items: center;
     gap: var(--p-space-150);
     min-width: 0;
+    min-height: var(--p-height-700);
     color: var(--p-color-text-secondary);
     font-family: var(--p-font-family-sans);
-    font-size: var(--p-font-size-body-small);
-    line-height: var(--p-font-line-height-body-small);
-    letter-spacing: var(--p-font-letter-spacing-body-small);
+    font-size: var(--p-font-size-300);
+    line-height: var(--p-font-line-height-400);
+    letter-spacing: normal;
 
     &::after {
       content: "";
       flex: 1;
       height: 0;
-      margin-left: var(--p-space-100);
-      border-top: var(--p-border-width-025) solid var(--p-color-border);
+      margin-inline-start: var(--p-space-100);
+      border-top: var(--p-border-width-025) solid var(--sidekick-rail);
     }
   }
 
@@ -25,13 +26,12 @@
     color: var(--p-color-icon-secondary);
 
     & svg {
-      width: 14px;
-      height: 14px;
+      width: var(--sidekick-disclosure-glyph);
+      height: var(--sidekick-disclosure-glyph);
     }
   }
 
   .ui-checkpoint-label {
-    font-weight: var(--p-font-weight-medium);
     white-space: nowrap;
   }
 
@@ -41,30 +41,41 @@
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    gap: var(--p-space-100);
     height: var(--p-height-600);
     margin: 0;
-    padding-inline: var(--p-space-200);
+    padding: 0 var(--p-space-150);
     border: none;
-    border-radius: var(--p-border-radius-full);
-    background-color: transparent;
+    border-radius: var(--p-border-radius-200);
+    background-color: var(--p-color-bg-fill-secondary);
     color: var(--p-color-text);
     font: inherit;
+    font-size: var(--p-font-size-275);
     font-weight: var(--p-font-weight-medium);
+    line-height: var(--p-font-line-height-500);
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition: background-color var(--p-motion-duration-200) var(--p-motion-ease);
+    transition: background-color var(--p-motion-duration-150) var(--p-motion-ease);
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
-      outline-offset: var(--p-space-050);
+      outline-offset: var(--p-space-025);
     }
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--p-color-bg-fill-transparent-hover);
+        background-color: var(--p-color-bg-fill-secondary-hover);
       }
+    }
+
+    &:active {
+      background-color: var(--p-color-bg-fill-secondary-active);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkpoint-trigger {
+      transition: none;
     }
   }
 }

@@ -1,53 +1,87 @@
+@keyframes shopify-message-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--p-space-600));
+  }
+}
+
 [data-style="shopify"] {
   .ui-message {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--p-space-050);
+    width: 100%;
     min-width: 0;
     color: var(--p-color-text);
     font-family: var(--p-font-family-sans);
     font-size: var(--p-font-size-325);
     line-height: var(--p-font-line-height-500);
-    letter-spacing: normal;
-  }
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+    animation: shopify-message-fade-up var(--p-motion-duration-300) var(--p-motion-ease);
 
-  .ui-message[data-from="user"] {
-    align-items: flex-end;
+    @media (hover: hover) {
+      &:hover {
+        z-index: 2;
+      }
+    }
   }
 
   .ui-message-content {
     display: flex;
     flex-direction: column;
-    gap: var(--p-space-300);
     min-width: 0;
     overflow-wrap: anywhere;
 
     & > p {
       margin: 0;
+      padding-block: var(--p-space-150);
     }
   }
 
   .ui-message[data-from="user"] .ui-message-content {
     width: fit-content;
     max-width: 90%;
+    margin-block-start: var(--p-space-025);
+    margin-inline-start: auto;
     padding: var(--p-space-200) var(--p-space-300);
     border-radius: var(--p-border-radius-300);
     background-color: var(--p-color-bg-fill-secondary);
-    color: var(--p-color-text);
     white-space: pre-wrap;
     text-wrap: pretty;
+
+    & > p {
+      padding-block: 0;
+    }
   }
 
   .ui-message-actions {
     display: flex;
     align-items: center;
-    gap: var(--p-space-100);
-    margin-left: calc(var(--p-space-100) * -1);
+    gap: var(--p-space-050);
+    min-height: var(--p-height-500);
+    margin-block-start: calc(var(--p-space-100) * -1);
+    margin-inline-start: calc(var(--p-space-150) * -1);
   }
 
   .ui-message[data-from="user"] .ui-message-actions {
-    margin-right: calc(var(--p-space-100) * -1);
-    margin-left: 0;
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% - var(--p-space-150));
+    z-index: 10;
+    justify-content: flex-end;
+    min-width: 100%;
+    margin: 0;
+    padding-inline-end: var(--p-space-150);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--p-motion-duration-150) var(--p-motion-ease),
+      visibility var(--p-motion-duration-150) var(--p-motion-ease);
+  }
+
+  .ui-message[data-from="user"]:has(.ui-message-content:hover, .ui-message-actions:hover, :focus-visible) .ui-message-actions {
+    visibility: visible;
+    opacity: 1;
   }
 
   .ui-message-action {
@@ -55,8 +89,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--p-height-600);
-    height: var(--p-height-600);
+    width: var(--p-height-700);
+    height: var(--p-height-700);
     margin: 0;
     padding: 0;
     border: none;
@@ -65,16 +99,18 @@
     color: var(--p-color-icon-secondary);
     cursor: pointer;
     user-select: none;
-    transition: background-color var(--p-motion-duration-200) var(--p-motion-ease);
+    transition:
+      background-color var(--p-motion-duration-150) var(--p-motion-ease),
+      color var(--p-motion-duration-150) var(--p-motion-ease);
 
     & svg {
-      width: 16px;
-      height: 16px;
+      width: var(--p-space-400);
+      height: var(--p-space-400);
     }
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
-      outline-offset: var(--p-space-050);
+      outline-offset: calc(var(--p-space-025) * -1);
     }
 
     @media (hover: hover) {
@@ -84,6 +120,10 @@
       }
     }
 
+    &:active:not([data-disabled]) {
+      background-color: var(--p-color-bg-fill-transparent-active);
+    }
+
     &[data-pressed] {
       color: var(--p-color-icon);
     }
@@ -91,6 +131,17 @@
     &[data-disabled] {
       color: var(--p-color-icon-disabled);
       cursor: default;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-message {
+      animation: none;
+    }
+
+    .ui-message-action,
+    .ui-message[data-from="user"] .ui-message-actions {
+      transition: none;
     }
   }
 }

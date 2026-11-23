@@ -1,19 +1,24 @@
 [data-style="shopify"] {
   .ui-file-tree {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: var(--p-space-025);
     min-width: 0;
+    padding: var(--p-space-100);
+    border-radius: var(--sidekick-todo-radius);
+    corner-shape: superellipse(1.4);
+    background-color: var(--p-color-bg-surface);
+    box-shadow: var(--p-shadow-100);
     color: var(--p-color-text);
     font-family: var(--p-font-family-sans);
     font-size: var(--p-font-size-325);
     line-height: var(--p-font-line-height-500);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
   }
 
   .ui-file-tree-folder {
     display: flex;
     flex-direction: column;
-    gap: var(--p-space-025);
   }
 
   .ui-file-tree-row {
@@ -22,18 +27,19 @@
     align-items: center;
     gap: var(--p-space-150);
     width: 100%;
-    min-height: var(--p-height-700);
+    min-width: 0;
     margin: 0;
-    padding: var(--p-space-100) var(--p-space-200) var(--p-space-100) var(--p-space-100);
+    padding: var(--p-space-100) var(--p-space-200) var(--p-space-100) var(--p-space-150);
     border: none;
     border-radius: var(--p-border-radius-200);
     background-color: transparent;
     color: var(--p-color-text);
     font: inherit;
+    letter-spacing: inherit;
     text-align: start;
     user-select: none;
     cursor: pointer;
-    transition: background-color var(--p-motion-duration-100) var(--p-motion-ease);
+    transition: background-color var(--p-motion-duration-300) var(--ease-sidekick-settle);
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
@@ -42,17 +48,18 @@
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--p-color-bg-fill-transparent-hover);
+        background-color: var(--sidekick-todo-fill);
+        transition-duration: var(--p-motion-duration-150);
       }
     }
 
     &:active {
-      background-color: var(--p-color-bg-fill-transparent-active);
+      background-color: var(--p-color-bg-fill-transparent-hover);
     }
   }
 
   .ui-file-tree-file {
-    padding-left: calc(var(--p-space-100) + 12px + var(--p-space-150));
+    padding-inline-start: calc(var(--p-space-150) + var(--p-space-300) + var(--p-space-150));
   }
 
   .ui-file-tree-file[data-selected] {
@@ -62,8 +69,8 @@
 
   .ui-file-tree-chevron {
     flex-shrink: 0;
-    width: 12px;
-    height: 12px;
+    width: var(--p-space-300);
+    height: var(--p-space-300);
     color: var(--p-color-icon-secondary);
     transition: transform var(--duration-sidekick-chevron) var(--p-motion-ease);
 
@@ -75,11 +82,15 @@
   .ui-file-tree-icon {
     display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--p-space-500);
+    height: var(--p-space-500);
     color: var(--p-color-icon-secondary);
 
     & svg {
-      width: 16px;
-      height: 16px;
+      width: var(--p-space-400);
+      height: var(--p-space-400);
     }
   }
 
@@ -100,17 +111,19 @@
   }
 
   .ui-file-tree-file[data-change="deleted"] .ui-file-tree-name {
-    color: var(--p-color-text-critical-accent);
+    color: var(--p-color-text-disabled);
     text-decoration: line-through;
+    text-decoration-thickness: var(--sidekick-stroke);
   }
 
   .ui-file-tree-stats {
     display: flex;
     flex-shrink: 0;
     gap: var(--p-space-150);
-    font-size: var(--p-font-size-body-small);
+    font-size: var(--p-font-size-300);
     font-weight: var(--p-font-weight-regular);
-    line-height: var(--p-font-line-height-body-small);
+    line-height: var(--p-font-line-height-400);
+    letter-spacing: normal;
     font-variant-numeric: tabular-nums;
   }
 
@@ -126,13 +139,14 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: var(--p-space-025);
     height: var(--collapsible-panel-height);
-    padding-left: var(--p-space-300);
+    margin-inline-start: calc(var(--p-space-150) + var(--p-space-300) / 2 - var(--sidekick-stroke) / 2);
+    padding-inline-start: var(--p-space-100);
     overflow: hidden;
+    border-inline-start: var(--sidekick-stroke) solid var(--p-color-border-secondary);
     transition:
-      height var(--duration-sidekick-disclosure) var(--p-motion-ease),
-      opacity var(--duration-sidekick-chevron) var(--p-motion-ease);
+      height var(--p-motion-duration-300) var(--ease-sidekick-settle),
+      opacity var(--p-motion-duration-200) var(--p-motion-ease);
 
     &[data-starting-style],
     &[data-ending-style] {

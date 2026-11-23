@@ -4,46 +4,43 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: var(--p-space-150);
+    gap: var(--p-space-200);
     min-width: 0;
-    min-height: 44px;
+    min-height: 2.75rem;
     margin: 0;
     padding: var(--p-space-300);
     border: none;
     border-radius: var(--sidekick-field-radius);
-    corner-shape: var(--p-border-radius-corner-shape);
+    corner-shape: superellipse(1.333);
     background-color: var(--p-color-bg-surface);
     box-shadow: var(--p-shadow-100);
     color: var(--p-color-text);
     font-family: var(--p-font-family-sans);
     font-size: var(--p-font-size-325);
     line-height: var(--p-font-line-height-500);
-    transition: border-radius var(--p-motion-duration-200) var(--p-motion-ease);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
   }
 
   .ui-prompt-input-attachments {
     display: flex;
     flex-wrap: wrap;
     gap: var(--p-space-200);
-    padding: var(--p-space-025) 0 var(--p-space-100);
+    padding-block-end: var(--p-space-100);
   }
 
   .ui-prompt-input-textarea {
     box-sizing: border-box;
     display: block;
     width: 100%;
-    min-height: 40px;
-    max-height: 88px;
+    min-height: 2.5rem;
+    max-height: 5.5rem;
     margin: 0;
-    padding: 0 0 0 var(--p-space-050);
+    padding: 0 var(--p-space-050);
     border: none;
     background-color: transparent;
     color: var(--p-color-text);
     font: inherit;
-    font-size: var(--p-font-size-325);
-    font-weight: var(--p-font-weight-regular);
-    line-height: var(--p-font-line-height-500);
-    letter-spacing: normal;
+    letter-spacing: inherit;
     field-sizing: content;
     resize: none;
     outline: none;
@@ -51,75 +48,101 @@
 
     &::placeholder {
       color: var(--sidekick-placeholder);
+      opacity: 1;
     }
   }
 
   .ui-prompt-input-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--p-space-150);
+    justify-content: flex-end;
+    gap: var(--p-space-100);
+    min-width: 0;
   }
 
   .ui-prompt-input-tools {
     display: flex;
+    flex: 1;
     align-items: center;
+    justify-content: flex-end;
     gap: var(--p-space-100);
     min-width: 0;
+
+    & > .ui-model-selector-trigger {
+      order: -2;
+    }
+
+    &:has(> .ui-model-selector-trigger):has(> .ui-prompt-input-button)::before {
+      content: "";
+      order: -1;
+      flex: none;
+      width: var(--p-border-width-025);
+      height: var(--p-space-300);
+      margin-inline: var(--p-space-150);
+      background-color: var(--p-color-border);
+    }
   }
 
   .ui-prompt-input-button {
     box-sizing: border-box;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     gap: var(--p-space-100);
-    height: var(--p-height-600);
+    height: var(--p-height-700);
     margin: 0;
-    padding-inline: var(--p-space-100) var(--p-space-200);
+    padding-inline: var(--p-space-150) var(--p-space-200);
     border: none;
-    border-radius: var(--p-border-radius-full);
+    border-radius: var(--p-border-radius-200);
     background-color: transparent;
-    color: var(--p-color-icon);
+    color: var(--p-color-text);
     font: inherit;
-    font-size: var(--p-font-size-body-small);
+    font-size: var(--p-font-size-300);
     font-weight: var(--p-font-weight-medium);
     line-height: var(--p-font-line-height-400);
+    letter-spacing: normal;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition: background-color var(--p-motion-duration-200) var(--p-motion-ease);
+    transition: background-color var(--p-motion-duration-150) var(--p-motion-ease);
 
     & svg {
       flex-shrink: 0;
-      width: 16px;
-      height: 16px;
-      margin: var(--p-space-050);
+      width: var(--p-space-400);
+      height: var(--p-space-400);
+      color: var(--p-color-icon);
     }
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
-      outline-offset: var(--p-space-100);
+      outline-offset: var(--p-space-025);
     }
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
         background-color: var(--p-color-bg-fill-transparent-hover);
-        color: var(--p-color-icon-hover);
       }
     }
 
+    &:active:not([data-disabled]) {
+      background-color: var(--p-color-bg-fill-transparent-active);
+    }
+
     &[data-disabled] {
-      color: var(--p-color-icon-disabled);
+      color: var(--p-color-text-disabled);
       cursor: default;
+
+      & svg {
+        color: var(--p-color-icon-disabled);
+      }
     }
   }
 
   .ui-prompt-input-button[data-icon-only] {
     justify-content: center;
     width: var(--p-height-700);
-    height: var(--p-height-700);
-    padding: var(--p-space-050);
-    background-clip: content-box;
+    padding: 0;
+    border-radius: var(--p-border-radius-full);
   }
 
   .ui-prompt-input-submit {
@@ -131,27 +154,26 @@
     width: var(--p-height-700);
     height: var(--p-height-700);
     margin: 0;
-    padding: var(--p-space-050);
+    padding: 0;
     border: none;
     border-radius: var(--p-border-radius-full);
     background-color: var(--p-color-bg-fill-inverse);
-    background-clip: content-box;
     color: var(--p-color-text-inverse);
     cursor: pointer;
     user-select: none;
     transition:
-      background-color var(--p-motion-duration-200) var(--p-motion-ease),
-      color var(--p-motion-duration-200) var(--p-motion-ease);
+      background-color var(--p-motion-duration-150) var(--p-motion-ease),
+      color var(--p-motion-duration-150) var(--p-motion-ease);
 
     & svg {
-      width: 16px;
-      height: 16px;
+      width: var(--p-space-400);
+      height: var(--p-space-400);
       transition: transform var(--p-motion-duration-250) var(--p-motion-ease);
     }
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
-      outline-offset: var(--p-space-100);
+      outline-offset: var(--p-space-050);
     }
 
     @media (hover: hover) {
@@ -165,7 +187,7 @@
     }
 
     &[data-disabled] {
-      background-color: var(--p-color-bg-surface-disabled);
+      background-color: transparent;
       color: var(--p-color-icon-disabled);
       cursor: default;
     }
@@ -178,11 +200,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-prompt-input,
     .ui-prompt-input-button,
     .ui-prompt-input-submit,
     .ui-prompt-input-submit svg {
-      transition-duration: var(--p-motion-duration-0);
+      transition: none;
     }
   }
 }

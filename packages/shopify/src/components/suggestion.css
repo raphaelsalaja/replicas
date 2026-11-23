@@ -1,35 +1,48 @@
 [data-style="shopify"] {
   .ui-suggestion-list {
     display: flex;
-    gap: var(--p-space-200);
+    flex-direction: column;
     min-width: 0;
-    padding: var(--p-space-050);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    mask-image: linear-gradient(to right, #000 calc(100% - var(--p-space-600)), transparent);
   }
 
   .ui-suggestion {
     box-sizing: border-box;
-    display: inline-flex;
-    flex-shrink: 0;
+    display: flex;
     align-items: center;
+    gap: var(--p-space-300);
+    width: 100%;
+    min-width: 0;
+    height: var(--p-height-1000);
     margin: 0;
-    padding: var(--p-space-150) var(--p-space-200);
+    padding: var(--p-space-250);
     overflow: hidden;
     border: none;
-    border-radius: var(--p-border-radius-200);
-    background-color: var(--p-color-bg-surface);
-    box-shadow: var(--p-shadow-100);
-    color: var(--p-color-text);
+    border-radius: var(--sidekick-chat-card-radius);
+    background-color: transparent;
+    color: var(--p-color-text-secondary);
     font-family: var(--p-font-family-sans);
     font-size: var(--p-font-size-325);
-    font-weight: var(--p-font-weight-regular);
-    line-height: var(--p-font-line-height-500);
+    font-weight: var(--p-font-weight-medium);
+    line-height: var(--p-font-line-height-400);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+    text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;
     cursor: pointer;
+    transition:
+      background-color var(--p-motion-duration-150) var(--p-motion-ease),
+      color var(--p-motion-duration-150) var(--p-motion-ease);
+
+    &::before {
+      content: "";
+      flex: none;
+      width: var(--p-space-400);
+      height: var(--p-space-400);
+      background-color: var(--p-color-icon);
+      opacity: .5;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      transition: opacity var(--p-motion-duration-150) var(--p-motion-ease);
+    }
 
     &:focus {
       outline: none;
@@ -37,19 +50,38 @@
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
-      border-radius: var(--p-border-radius-150);
+      outline-offset: calc(var(--p-border-width-050) * -1);
     }
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--p-color-bg-surface-hover);
-        transition: background-color var(--p-motion-duration-150) var(--p-motion-ease);
+        background-color: var(--sidekick-suggestion-hover-bg);
+        color: var(--p-color-text);
+
+        &::before {
+          opacity: 1;
+        }
       }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--sidekick-suggestion-active-bg);
     }
 
     &[data-disabled] {
       color: var(--p-color-text-disabled);
       cursor: default;
+
+      &::before {
+        opacity: .3;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-suggestion,
+    .ui-suggestion::before {
+      transition: none;
     }
   }
 }

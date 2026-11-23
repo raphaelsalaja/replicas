@@ -2,27 +2,29 @@
   .ui-model-selector-trigger {
     box-sizing: border-box;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     gap: var(--p-space-100);
-    height: var(--p-height-600);
+    height: var(--p-height-700);
     margin: 0;
-    padding-inline: var(--p-space-200) var(--p-space-100);
+    padding-inline: var(--p-space-200) var(--p-space-150);
     border: none;
-    border-radius: var(--p-border-radius-full);
+    border-radius: var(--p-border-radius-200);
     background-color: transparent;
     color: var(--p-color-text);
     font-family: var(--p-font-family-sans);
-    font-size: var(--p-font-size-body-small);
+    font-size: var(--p-font-size-300);
     font-weight: var(--p-font-weight-medium);
     line-height: var(--p-font-line-height-400);
+    letter-spacing: normal;
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
-    transition: background-color var(--p-motion-duration-200) var(--p-motion-ease);
+    transition: background-color var(--p-motion-duration-150) var(--p-motion-ease);
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
-      outline-offset: var(--p-space-100);
+      outline-offset: var(--p-space-025);
     }
 
     @media (hover: hover) {
@@ -32,14 +34,14 @@
     }
 
     &[data-popup-open] {
-      background-color: var(--p-color-bg-surface-active);
+      background-color: var(--p-color-bg-fill-transparent-active);
     }
   }
 
   .ui-model-selector-chevron {
     flex-shrink: 0;
-    width: 12px;
-    height: 12px;
+    width: var(--p-space-300);
+    height: var(--p-space-300);
     color: var(--p-color-icon-secondary);
     transition: transform var(--p-motion-duration-200) var(--p-motion-ease);
 
@@ -57,7 +59,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--p-space-050);
-    width: 240px;
+    width: max-content;
+    min-width: 15rem;
+    max-width: min(20rem, var(--available-width));
     max-height: 20rem;
     padding: var(--p-space-100);
     overflow: hidden auto;
@@ -130,8 +134,8 @@
     color: var(--p-color-icon);
 
     & :is(svg, img) {
-      width: 20px;
-      height: 20px;
+      width: var(--p-space-500);
+      height: var(--p-space-500);
       border-radius: var(--p-border-radius-100);
     }
   }
@@ -146,6 +150,7 @@
 
   .ui-model-selector-name {
     overflow: hidden;
+    white-space: nowrap;
     font-weight: var(--p-font-weight-regular);
     text-overflow: ellipsis;
   }
@@ -156,6 +161,7 @@
     font-size: var(--p-font-size-body-small);
     line-height: var(--p-font-line-height-body-small);
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-model-selector-badge {
@@ -165,11 +171,11 @@
     height: var(--p-height-500);
     padding: 0 var(--p-space-150);
     border-radius: var(--p-border-radius-150);
-    background-color: var(--p-color-bg-fill-ai);
-    color: var(--p-color-text-ai);
-    font-size: var(--p-font-size-body-small);
+    background-color: var(--p-color-bg-fill-secondary);
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-300);
     font-weight: var(--p-font-weight-medium);
-    line-height: var(--p-font-line-height-body-small);
+    line-height: var(--p-font-line-height-400);
   }
 
   .ui-model-selector-indicator {
@@ -178,8 +184,8 @@
     color: var(--p-color-icon);
 
     & svg {
-      width: 16px;
-      height: 16px;
+      width: var(--p-space-400);
+      height: var(--p-space-400);
     }
   }
 

@@ -1,5 +1,6 @@
 [data-style="shopify"] {
   .ui-code-block {
+    position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -17,10 +18,8 @@
   .ui-code-block-header {
     display: flex;
     align-items: center;
-    gap: var(--p-space-200);
-    min-height: var(--p-height-900);
-    padding: var(--p-space-100) var(--p-space-100) var(--p-space-100) var(--p-space-300);
-    border-bottom: var(--p-border-width-025) solid var(--p-color-border-secondary);
+    min-width: 0;
+    padding: var(--p-space-200) var(--p-space-300) 0;
   }
 
   .ui-code-block-title {
@@ -28,18 +27,36 @@
     min-width: 0;
     overflow: hidden;
     color: var(--p-color-text-secondary);
-    font-size: var(--p-font-size-body-small);
-    font-weight: var(--p-font-weight-medium);
-    line-height: var(--p-font-line-height-body-small);
+    font-size: var(--p-font-size-300);
+    line-height: var(--p-font-line-height-500);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-code-block-actions {
+    position: absolute;
+    top: var(--p-space-200);
+    right: var(--p-space-200);
+    z-index: 1;
     display: flex;
-    flex-shrink: 0;
     align-items: center;
     gap: var(--p-space-100);
+    padding: var(--p-space-100);
+    border-radius: var(--p-border-radius-300);
+    background-color: var(--p-color-bg-surface);
+    box-shadow: var(--p-shadow-200);
+    opacity: 0;
+    transition: opacity var(--p-motion-duration-100) var(--p-motion-ease);
+
+    .ui-code-block:hover &,
+    .ui-code-block:focus-within &,
+    &:has([data-copied]) {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
   }
 
   .ui-code-block-copy {
@@ -54,26 +71,23 @@
     border: none;
     border-radius: var(--p-border-radius-200);
     background-color: transparent;
-    color: var(--p-color-icon-secondary);
+    color: var(--p-color-icon);
     cursor: pointer;
-    transition:
-      background-color var(--p-motion-duration-100) var(--p-motion-ease),
-      color var(--p-motion-duration-100) var(--p-motion-ease);
+    transition: background-color var(--p-motion-duration-100) var(--p-motion-ease);
 
     & svg {
-      width: 16px;
-      height: 16px;
+      width: var(--p-space-400);
+      height: var(--p-space-400);
     }
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
-      outline-offset: var(--p-space-025);
+      outline-offset: calc(var(--p-space-025) * -1);
     }
 
     @media (hover: hover) {
       &:hover {
         background-color: var(--p-color-bg-fill-transparent-hover);
-        color: var(--p-color-icon-hover);
       }
     }
 
@@ -82,23 +96,24 @@
     }
 
     &[data-copied] {
-      color: var(--p-color-icon-success-accent);
+      color: var(--p-color-text-success);
     }
   }
 
   .ui-code-block-content {
     box-sizing: border-box;
-    max-height: 360px;
+    max-height: 22.5rem;
     margin: 0;
     padding: var(--p-space-200) var(--p-space-300);
     overflow: auto;
     color: var(--p-color-text);
     font-family: var(--p-font-family-mono);
-    font-size: var(--p-font-size-body-small);
+    font-size: var(--p-font-size-300);
     line-height: var(--p-font-line-height-500);
+    letter-spacing: normal;
     tab-size: 2;
     scrollbar-width: thin;
-    scrollbar-color: var(--p-color-border-secondary) transparent;
+    scrollbar-color: var(--p-color-border) transparent;
     outline: none;
 
     &:focus-visible {
@@ -110,13 +125,17 @@
     }
   }
 
+  .ui-code-block-header + .ui-code-block-content {
+    padding-block-start: var(--p-space-100);
+  }
+
   .ui-code-block-content[data-wrap] {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
 
   .ui-code-block-content[data-line-numbers] {
-    padding-left: 0;
+    padding-inline-start: 0;
 
     & code {
       counter-reset: line;
@@ -130,10 +149,17 @@
       content: counter(line);
       display: inline-block;
       width: 2.5em;
-      margin-right: var(--p-space-300);
+      margin-inline-end: var(--p-space-300);
       color: var(--p-color-text-disabled);
       text-align: right;
       user-select: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-code-block-actions,
+    .ui-code-block-copy {
+      transition: none;
     }
   }
 }

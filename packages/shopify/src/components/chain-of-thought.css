@@ -18,6 +18,7 @@
     font-family: var(--p-font-family-sans);
     font-size: var(--p-font-size-325);
     line-height: var(--p-font-line-height-500);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
   }
 
   .ui-chain-of-thought-trigger {
@@ -26,17 +27,21 @@
     align-items: center;
     align-self: flex-start;
     gap: var(--p-space-150);
-    max-width: 100%;
+    min-width: 0;
+    max-width: calc(100% + var(--p-space-200));
     margin: 0 0 0 calc(var(--p-space-200) * -1);
     padding: var(--sidekick-disclosure-padding) var(--p-space-200);
     border: none;
     border-radius: var(--p-border-radius-200);
-    background-color: transparent;
+    background: none;
     color: var(--p-color-text-secondary);
     font: inherit;
+    letter-spacing: inherit;
     text-align: start;
-    user-select: none;
+    white-space: nowrap;
     cursor: pointer;
+    user-select: none;
+    transition: background-color var(--p-motion-duration-150) var(--p-motion-ease);
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
@@ -50,32 +55,8 @@
     }
   }
 
-  .ui-chain-of-thought-icon {
-    display: flex;
-    flex-shrink: 0;
-    color: var(--p-color-icon-secondary);
-
-    & svg,
-    & .ui-spinner {
-      width: var(--sidekick-disclosure-glyph);
-      height: var(--sidekick-disclosure-glyph);
-    }
-  }
-
-  .ui-chain-of-thought-title {
-    overflow: hidden;
-    font-weight: var(--p-font-weight-regular);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .ui-chain-of-thought-description {
-    flex-shrink: 0;
-    color: var(--p-color-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-
   .ui-chain-of-thought-chevron {
+    order: -1;
     flex-shrink: 0;
     width: var(--sidekick-disclosure-glyph);
     height: var(--sidekick-disclosure-glyph);
@@ -85,6 +66,31 @@
     [data-panel-open] > & {
       transform: rotate(90deg);
     }
+  }
+
+  .ui-chain-of-thought-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--p-color-icon-secondary);
+
+    & svg,
+    & .ui-spinner {
+      --spinner-size: var(--sidekick-disclosure-glyph);
+
+      width: var(--sidekick-disclosure-glyph);
+      height: var(--sidekick-disclosure-glyph);
+    }
+  }
+
+  .ui-chain-of-thought-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-chain-of-thought-description {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
   }
 
   .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
@@ -101,18 +107,20 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    gap: var(--p-space-200);
     height: var(--collapsible-panel-height);
-    padding: var(--p-space-100) 0 var(--p-space-050);
+    margin-block-start: var(--p-space-100);
+    margin-inline-start: calc(var(--p-space-050) * -1);
     overflow: hidden;
     transition:
       height var(--duration-sidekick-disclosure) var(--p-motion-ease),
-      padding-block var(--duration-sidekick-disclosure) var(--p-motion-ease),
+      margin-block var(--duration-sidekick-disclosure) var(--p-motion-ease),
       opacity var(--duration-sidekick-chevron) var(--p-motion-ease);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
+      margin-block-start: 0;
       opacity: 0;
     }
   }
@@ -121,99 +129,116 @@
     position: relative;
     display: flex;
     gap: var(--p-space-200);
-    padding-bottom: var(--p-space-200);
+    min-width: 0;
+    padding-inline-start: var(--p-space-050);
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-300);
+    line-height: var(--p-font-line-height-500);
 
     &:not(:last-child)::before {
       content: "";
       position: absolute;
-      top: calc(var(--p-space-100) + var(--sidekick-disclosure-glyph) + var(--p-space-100));
-      bottom: var(--p-space-050);
-      left: calc(var(--sidekick-disclosure-glyph) / 2 - var(--p-border-width-025));
+      top: calc(var(--p-space-500) + var(--p-space-050));
+      bottom: calc(var(--p-space-050) - var(--p-space-200));
+      inset-inline-start: calc(var(--p-space-050) + var(--p-space-200) - var(--p-border-width-025) / 2);
       width: var(--p-border-width-025);
-      background-color: var(--p-color-border-secondary);
-    }
-
-    &:last-child {
-      padding-bottom: 0;
+      background-color: var(--p-color-border);
     }
   }
 
   .ui-chain-of-thought-step-icon {
     display: flex;
     flex-shrink: 0;
-    margin-top: var(--p-space-100);
+    align-items: center;
+    justify-content: center;
+    width: var(--p-space-400);
+    height: var(--p-height-500);
     color: var(--p-color-icon-secondary);
 
-    & svg,
-    & .ui-spinner {
-      width: var(--sidekick-disclosure-glyph);
-      height: var(--sidekick-disclosure-glyph);
+    & svg {
+      width: var(--p-space-400);
+      height: var(--p-space-400);
     }
-  }
 
-  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-icon {
-    color: var(--p-color-icon-ai);
-  }
-
-  .ui-chain-of-thought-step[data-status="done"] .ui-chain-of-thought-step-icon {
-    color: var(--p-color-icon-secondary);
-  }
-
-  .ui-chain-of-thought-step[data-status="error"] .ui-chain-of-thought-step-icon {
-    color: var(--p-color-icon-critical-accent);
+    & .ui-spinner {
+      --spinner-size: var(--p-space-400);
+    }
   }
 
   .ui-chain-of-thought-step-body {
     display: flex;
     flex-direction: column;
-    gap: var(--p-space-100);
+    gap: var(--p-space-050);
     min-width: 0;
   }
 
-  .ui-chain-of-thought-step-label {
+  .ui-chain-of-thought-step-label,
+  .ui-chain-of-thought-step-description {
     margin: 0;
+    font-size: inherit;
+    overflow-wrap: break-word;
+  }
+
+  .ui-chain-of-thought-step-label {
+    color: var(--p-color-text-secondary);
+  }
+
+  .ui-chain-of-thought-step-description {
+    color: var(--p-color-text-tertiary);
+  }
+
+  &[data-theme="dark"] .ui-chain-of-thought-step-description {
     color: var(--p-color-text-secondary);
   }
 
   .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-label {
-    color: var(--p-color-text);
+    background: linear-gradient(135deg, currentcolor 0%, var(--sidekick-shimmer-highlight) 48%, var(--sidekick-shimmer-highlight) 52%, currentcolor 100%) no-repeat;
+    background-color: currentcolor;
+    background-position: 200% 0;
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shopify-chain-of-thought-shimmer var(--duration-sidekick-shimmer) var(--p-motion-linear) infinite;
   }
 
-  .ui-chain-of-thought-step[data-status="error"] .ui-chain-of-thought-step-label {
-    color: var(--p-color-text-critical-accent);
-  }
-
-  .ui-chain-of-thought-step-description {
-    margin: 0;
-    color: var(--p-color-text-secondary);
-    font-size: var(--p-font-size-body-small);
-    line-height: var(--p-font-line-height-body-small);
+  .ui-chain-of-thought-step[data-status="error"] {
+    & .ui-chain-of-thought-step-icon,
+    & .ui-chain-of-thought-step-label {
+      color: var(--p-color-text-critical-accent);
+    }
   }
 
   .ui-chain-of-thought-results {
     display: flex;
     flex-wrap: wrap;
     gap: var(--p-space-100);
+    margin-block-start: var(--p-space-100);
   }
 
   .ui-chain-of-thought-result {
     display: inline-flex;
     align-items: center;
-    padding: var(--p-space-050) var(--p-space-150);
+    max-width: 100%;
+    padding: 0 var(--p-space-150);
+    overflow: hidden;
     border-radius: var(--p-border-radius-200);
     background-color: var(--p-color-bg-fill-secondary);
     color: var(--p-color-text);
     font-size: var(--p-font-size-275);
-    line-height: var(--p-font-line-height-400);
+    line-height: var(--p-font-line-height-500);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+    .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title,
+    .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-label {
       background: none;
       -webkit-text-fill-color: currentcolor;
       animation: none;
     }
 
+    .ui-chain-of-thought-trigger,
     .ui-chain-of-thought-chevron,
     .ui-chain-of-thought-content {
       transition: none;

@@ -18,6 +18,7 @@
     font-family: var(--p-font-family-sans);
     font-size: var(--p-font-size-325);
     line-height: var(--p-font-line-height-500);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
   }
 
   .ui-task-trigger {
@@ -26,17 +27,21 @@
     align-items: center;
     align-self: flex-start;
     gap: var(--p-space-150);
-    max-width: 100%;
+    min-width: 0;
+    max-width: calc(100% + var(--p-space-200));
     margin: 0 0 0 calc(var(--p-space-200) * -1);
     padding: var(--sidekick-disclosure-padding) var(--p-space-200);
     border: none;
     border-radius: var(--p-border-radius-200);
-    background-color: transparent;
-    color: var(--p-color-text);
+    background: none;
+    color: var(--p-color-text-secondary);
     font: inherit;
+    letter-spacing: inherit;
     text-align: start;
-    user-select: none;
+    white-space: nowrap;
     cursor: pointer;
+    user-select: none;
+    transition: background-color var(--p-motion-duration-150) var(--p-motion-ease);
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
@@ -50,32 +55,8 @@
     }
   }
 
-  .ui-task-icon {
-    display: flex;
-    flex-shrink: 0;
-    color: var(--p-color-icon-secondary);
-
-    & svg,
-    & .ui-spinner {
-      width: var(--sidekick-disclosure-glyph);
-      height: var(--sidekick-disclosure-glyph);
-    }
-  }
-
-  .ui-task-title {
-    overflow: hidden;
-    font-weight: var(--p-font-weight-medium);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .ui-task-description {
-    flex-shrink: 0;
-    color: var(--p-color-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-
   .ui-task-chevron {
+    order: -1;
     flex-shrink: 0;
     width: var(--sidekick-disclosure-glyph);
     height: var(--sidekick-disclosure-glyph);
@@ -85,6 +66,31 @@
     [data-panel-open] > & {
       transform: rotate(90deg);
     }
+  }
+
+  .ui-task-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--p-color-icon-secondary);
+
+    & svg,
+    & .ui-spinner {
+      --spinner-size: var(--sidekick-disclosure-glyph);
+
+      width: var(--sidekick-disclosure-glyph);
+      height: var(--sidekick-disclosure-glyph);
+    }
+  }
+
+  .ui-task-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-task-description {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
   }
 
   .ui-task[data-status="running"] .ui-task-title {
@@ -97,87 +103,85 @@
     animation: shopify-task-shimmer var(--duration-sidekick-shimmer) var(--p-motion-linear) infinite;
   }
 
-  .ui-task[data-status="error"] .ui-task-title {
-    color: var(--p-color-text-critical-accent);
-  }
-
   .ui-task-content {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: var(--p-space-050);
+    gap: var(--p-space-200);
     height: var(--collapsible-panel-height);
+    margin-block-start: var(--p-space-100);
     margin-inline-start: calc(var(--sidekick-disclosure-glyph) / 2 - var(--p-border-width-025));
-    padding: var(--p-space-100) 0 var(--p-space-100) var(--p-space-300);
     overflow: hidden;
-    border-inline-start: var(--p-border-width-025) solid var(--p-color-border-secondary);
+    border-inline-start: var(--p-border-width-025) solid var(--sidekick-rail);
     transition:
       height var(--duration-sidekick-disclosure) var(--p-motion-ease),
-      padding-block var(--duration-sidekick-disclosure) var(--p-motion-ease),
+      margin-block var(--duration-sidekick-disclosure) var(--p-motion-ease),
       opacity var(--duration-sidekick-chevron) var(--p-motion-ease);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
+      margin-block-start: 0;
       opacity: 0;
     }
   }
 
   .ui-task-item {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--p-space-150);
     min-width: 0;
-    min-height: var(--p-height-600);
+    padding-inline-start: var(--p-space-200);
     color: var(--p-color-text-secondary);
-  }
-
-  .ui-task-item[data-status="running"] {
-    color: var(--p-color-text);
-  }
-
-  .ui-task-item[data-status="error"] {
-    color: var(--p-color-text-critical-accent);
+    overflow-wrap: break-word;
   }
 
   .ui-task-item-icon {
     display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--sidekick-disclosure-glyph);
+    height: var(--p-height-500);
     color: var(--p-color-icon-secondary);
 
-    & svg,
-    & .ui-spinner {
+    & svg {
       width: var(--sidekick-disclosure-glyph);
       height: var(--sidekick-disclosure-glyph);
     }
-  }
 
-  .ui-task-item[data-status="running"] .ui-task-item-icon {
-    color: var(--p-color-icon-ai);
-  }
-
-  .ui-task-item[data-status="error"] .ui-task-item-icon {
-    color: var(--p-color-icon-critical-accent);
+    & .ui-spinner {
+      --spinner-size: var(--sidekick-disclosure-glyph);
+    }
   }
 
   .ui-task-item-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .ui-task-item[data-status="error"] {
+    color: var(--p-color-text-critical-accent);
+
+    & .ui-task-item-icon {
+      color: var(--p-color-icon-critical-accent);
+    }
   }
 
   .ui-task-file {
-    display: inline-flex;
-    align-items: center;
+    display: inline-block;
+    max-width: 100%;
     padding: 0 var(--p-space-150);
+    overflow: hidden;
     border-radius: var(--p-border-radius-150);
     background-color: var(--p-color-bg-fill-secondary);
     color: var(--p-color-text);
-    font-family: var(--p-font-family-mono);
+    margin-block-start: calc((var(--p-font-line-height-500) - var(--p-font-line-height-400)) / 2);
     font-size: var(--p-font-size-275);
     line-height: var(--p-font-line-height-400);
-    vertical-align: 1px;
+    letter-spacing: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: top;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -187,6 +191,7 @@
       animation: none;
     }
 
+    .ui-task-trigger,
     .ui-task-chevron,
     .ui-task-content {
       transition: none;

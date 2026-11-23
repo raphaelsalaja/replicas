@@ -1,8 +1,9 @@
 [data-style="shopify"] {
   .ui-inline-citation-text {
-    text-decoration: underline;
+    text-decoration: underline dotted;
     text-decoration-color: var(--p-color-border-tertiary);
-    text-underline-offset: 3px;
+    text-decoration-thickness: var(--p-border-width-025);
+    text-underline-offset: .1875rem;
   }
 
   .ui-inline-citation-trigger {
@@ -11,16 +12,18 @@
     align-items: center;
     height: var(--p-height-500);
     padding: 0 var(--p-space-150);
-    border-radius: var(--p-border-radius-150);
+    border-radius: var(--p-border-radius-200);
     background-color: var(--p-color-bg-fill-secondary);
     color: var(--p-color-text);
     font-size: var(--p-font-size-275);
     font-weight: var(--p-font-weight-regular);
     line-height: var(--p-font-line-height-400);
+    letter-spacing: normal;
     text-decoration: none;
-    vertical-align: 1px;
+    vertical-align: .0625rem;
     outline: none;
     cursor: pointer;
+    transition: background-color var(--p-motion-duration-150) var(--p-motion-ease);
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
@@ -47,32 +50,33 @@
     display: flex;
     flex-direction: column;
     gap: var(--p-space-200);
-    width: 280px;
+    width: 17.5rem;
     max-width: var(--available-width);
     padding: var(--p-space-300);
-    border-radius: var(--p-border-radius-popover);
-    corner-shape: var(--p-border-radius-corner-shape);
+    border-radius: var(--p-border-radius-300);
     background-color: var(--p-color-bg-surface);
-    box-shadow: var(--p-shadow-popover);
+    box-shadow: var(--p-shadow-300);
     color: var(--p-color-text);
     font-family: var(--p-font-family-sans);
-    font-size: var(--p-font-size-body-medium);
-    line-height: var(--p-font-line-height-body-medium);
+    font-size: var(--p-font-size-325);
+    line-height: var(--p-font-line-height-500);
     letter-spacing: var(--p-font-letter-spacing-body-medium);
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
-      opacity var(--duration-popover) var(--ease-out),
-      transform var(--duration-popover) var(--ease-out);
+      opacity var(--duration-sidekick-popover) var(--p-motion-ease),
+      transform var(--duration-sidekick-popover) var(--ease-sidekick-spring);
 
-    &[data-starting-style] {
+    &[data-starting-style],
+    &[data-ending-style] {
       opacity: 0;
-      transform: scale(0.95);
+      transform: scale(.95);
     }
 
     &[data-ending-style] {
-      opacity: 0;
-      transition: none;
+      transition:
+        opacity var(--duration-sidekick-popover-exit) var(--p-motion-ease),
+        transform var(--duration-sidekick-popover-exit) var(--p-motion-ease);
     }
   }
 
@@ -82,15 +86,16 @@
     gap: var(--p-space-050);
   }
 
-  .ui-inline-citation-link {
+  .ui-inline-citation-source .ui-inline-citation-link {
     display: inline-flex;
     align-items: center;
     gap: var(--p-space-150);
     align-self: flex-start;
     border-radius: var(--p-border-radius-100);
-    color: var(--p-color-text-secondary);
-    font-size: var(--p-font-size-body-small);
-    line-height: var(--p-font-line-height-body-small);
+    color: var(--p-color-text-link);
+    font-size: var(--p-font-size-300);
+    line-height: var(--p-font-line-height-400);
+    letter-spacing: normal;
     text-decoration: none;
     outline: none;
 
@@ -111,8 +116,8 @@
     display: flex;
 
     & :is(svg, img) {
-      width: 16px;
-      height: 16px;
+      width: var(--p-space-300);
+      height: var(--p-space-300);
       border-radius: var(--p-border-radius-100);
     }
   }
@@ -129,17 +134,12 @@
   .ui-inline-citation-title {
     margin: 0;
     color: var(--p-color-text);
-    font-size: var(--p-font-size-heading-medium);
-    font-weight: var(--p-font-weight-heading-medium);
-    line-height: var(--p-font-line-height-heading-medium);
-    letter-spacing: var(--p-font-letter-spacing-heading-medium);
+    font-weight: var(--p-font-weight-semibold);
   }
 
   .ui-inline-citation-description {
     margin: 0;
     color: var(--p-color-text-secondary);
-    font-size: var(--p-font-size-body-small);
-    line-height: var(--p-font-line-height-body-small);
   }
 
   .ui-inline-citation-quote {
@@ -152,7 +152,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-inline-citation-popup {
+    .ui-inline-citation-popup,
+    .ui-inline-citation-popup[data-ending-style],
+    .ui-inline-citation-trigger {
       transition: none;
     }
   }
