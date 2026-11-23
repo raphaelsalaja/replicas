@@ -40,6 +40,33 @@
     }
   }
 
+  .ui-model-selector-trigger-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-right: 2px;
+
+    & svg,
+    & img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-model-selector-detail {
+    color: var(--lens-text-tertiary);
+    transition: color var(--duration-short);
+
+    [data-popup-open] > & {
+      color: var(--lens-docs-muted);
+    }
+
+    @media (hover: hover) {
+      :hover > & {
+        color: var(--lens-docs-muted);
+      }
+    }
+  }
+
   .ui-model-selector-chevron {
     width: 14px;
     height: 14px;
@@ -209,6 +236,7 @@
     }
 
     .ui-model-selector-trigger,
+    .ui-model-selector-detail,
     .ui-model-selector-chevron,
     .ui-model-selector-item {
       transition: none;

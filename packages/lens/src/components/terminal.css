@@ -95,6 +95,16 @@
     flex-shrink: 0;
     align-items: center;
     gap: 4px;
+
+    & .ui-button[data-variant="ghost"] {
+      color: var(--lens-code-icon);
+
+      @media (hover: hover) {
+        &:hover:not(:disabled) {
+          color: var(--lens-docs-heading);
+        }
+      }
+    }
   }
 
   .ui-terminal-output {
