@@ -1,0 +1,105 @@
+[data-style="visitors"] {
+  .ui-popover-positioner {
+    outline: none;
+  }
+
+  .ui-popover-popup {
+    --popover-enter-x: 0px;
+    --popover-enter-y: -8px;
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 128px;
+    max-width: min(320px, var(--available-width));
+    padding: 12px 16px;
+    border-radius: var(--radius-menu);
+    background-color: var(--background);
+    box-shadow: var(--shadow-3);
+    color: var(--fg-3);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transform-origin: var(--transform-origin);
+
+    &[data-side="top"] {
+      --popover-enter-y: 8px;
+    }
+
+    &[data-side="left"] {
+      --popover-enter-x: 8px;
+      --popover-enter-y: 0px;
+    }
+
+    &[data-side="right"] {
+      --popover-enter-x: -8px;
+      --popover-enter-y: 0px;
+    }
+
+    &[data-open] {
+      animation: visitors-popover-enter var(--duration-popup) var(--ease-enter);
+    }
+
+    &[data-closed] {
+      animation: visitors-popover-exit var(--duration-popup) var(--ease-enter) forwards;
+    }
+  }
+
+  .ui-popover-title {
+    margin: 0;
+    color: var(--fg-4);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+  }
+
+  .ui-popover-description {
+    margin: 0;
+    color: var(--fg-2);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-popover-popup[data-open] {
+      animation-name: visitors-popover-fade-in;
+    }
+
+    .ui-popover-popup[data-closed] {
+      animation-name: visitors-popover-fade-out;
+    }
+  }
+}
+
+@keyframes visitors-popover-enter {
+  from {
+    opacity: 0;
+    filter: blur(0px);
+    transform: translate3d(var(--popover-enter-x), var(--popover-enter-y), 0) scale3d(0.95, 0.95, 0.95) rotate(0deg);
+  }
+}
+
+@keyframes visitors-popover-exit {
+  to {
+    opacity: 0;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale3d(0.95, 0.95, 0.95) rotate(0deg);
+  }
+}
+
+@keyframes visitors-popover-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes visitors-popover-fade-out {
+  to {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "accordion": {
+    "source": "measured",
+    "from": "The homepage FAQ accordion",
+    "note": "Closed item, trigger and hover fill checked in light and dark. The open panel's 200ms ease-out height and the purple chevron's 90 to 270 degree turn come from the same component's classes."
+  },
+  "alert-dialog": {
+    "source": "derived",
+    "from": "Visitors' dialog",
+    "note": "Visitors has no separate alert dialog. It reuses the dialog surface, title and description; the actions row is derived."
+  },
+  "attachment": {
+    "source": "concept",
+    "from": "Visitors' referrer badges, the avatar ring and the grey chevron buttons"
+  },
+  "autocomplete": {
+    "source": "derived",
+    "from": "Visitors' input and dropdown menu surface",
+    "note": "No autocomplete in the product. The field is the measured input and the list is the measured menu surface and item."
+  },
+  "avatar": {
+    "source": "measured",
+    "from": "The referrer avatar on the public demo dashboard (visitors.now/s/godly.website)",
+    "note": "The xs size is checked in light and dark. The dashboard turns off the placeholder fill, so the check ignores background; the component default keeps its bg-4 placeholder. The sm, md, lg and xl sizes come from the component's size map."
+  },
+  "badge": {
+    "source": "measured",
+    "from": "The homepage pricing badges",
+    "note": "Ghost lg and warning sm are checked in light and dark. The other variants and the md size come from the same component's variant map."
+  },
+  "banner": {
+    "source": "derived",
+    "from": "Visitors' badge colours and card radius",
+    "note": "Visitors has no banner. Each tone uses the badge's alpha fill and colour on a 12px radius."
+  },
+  "breadcrumbs": {
+    "source": "derived",
+    "from": "Visitors' header nav links",
+    "note": "No breadcrumbs in the product; built from the nav link type and colours."
+  },
+  "button": {
+    "source": "measured",
+    "from": "The Today, Realtime, Performance and Start trial buttons on the public demo dashboard (visitors.now/s/godly.website), and the login page buttons",
+    "note": "Surface, surface hover, primary, primary disabled, ghost, ghost xs, its hover and its disabled state are checked in light and dark. Solid, outline, transparent, destructive and the icon size come from the same variant map."
+  },
+  "button-group": {
+    "source": "derived",
+    "from": "Visitors' surface button",
+    "note": "No button group in the product; joins surface buttons with shared edges."
+  },
+  "card": {
+    "source": "measured",
+    "from": "The Pages card on the public demo dashboard (visitors.now/s/godly.website)",
+    "note": "Card, header and title checked in light and dark. Content and footer spacing come from the card component's classes."
+  },
+  "chain-of-thought": {
+    "source": "concept",
+    "from": "Visitors' slim tabs, the referrer badges and the alpha grey fills"
+  },
+  "chat": {
+    "source": "concept",
+    "from": "Visitors' dashboard card and bar list fade mask"
+  },
+  "checkbox": {
+    "source": "derived",
+    "from": "Visitors' switch and purple accent",
+    "note": "The product has no checkbox. A 16px box on the surface shadow, purple when checked."
+  },
+  "checkbox-group": {
+    "source": "derived",
+    "from": "Visitors' checkbox concept and label type"
+  },
+  "checkpoint": {
+    "source": "concept",
+    "from": "Visitors' menu separator, ghost button and purple accent"
+  },
+  "code-block": {
+    "source": "concept",
+    "from": "Visitors' docs code block: the tinted outer well, filename header, raised code panel and copy button"
+  },
+  "collapsible": {
+    "source": "derived",
+    "from": "Visitors' accordion",
+    "note": "Uses the accordion's purple chevron and 200ms ease-out height on a slim trigger."
+  },
+  "combobox": {
+    "source": "derived",
+    "from": "Visitors' input and dropdown menu",
+    "note": "No combobox in the product. The field is the measured input; the list and the 8px purple selected dot come from the dropdown menu."
+  },
+  "command-palette": {
+    "source": "partial",
+    "from": "Visitors' command component classes",
+    "note": "Read from the command component in the bundle; it isn't reachable on the public pages, so nothing was checked live."
+  },
+  "confirmation": {
+    "source": "concept",
+    "from": "Visitors' card with its footer row, badge colours and the primary and surface buttons"
+  },
+  "context": {
+    "source": "concept",
+    "from": "Visitors' ghost button, progress bar and dropdown menu surface"
+  },
+  "context-menu": {
+    "source": "derived",
+    "from": "Visitors' dropdown menu",
+    "note": "No context menu in the product; it reuses the measured menu surface and items."
+  },
+  "data-table": {
+    "source": "derived",
+    "from": "Visitors' table classes",
+    "note": "Sorting and selection are derived; the sort icon turns purple when active."
+  },
+  "dialog": {
+    "source": "partial",
+    "from": "Visitors' shipped component classes for the dialog",
+    "note": "24px radius, shadow, 200ms fade and scale, overlay and padding are read from the component. No dialog opens on the public pages without saving something, so it wasn't checked live."
+  },
+  "drawer": {
+    "source": "derived",
+    "from": "Visitors' realtime panel and dialog",
+    "note": "No drawer in the product. 22px radius and padding follow the realtime panel; the slide uses the panel spring (0.4s, bounce 0.03)."
+  },
+  "empty": {
+    "source": "partial",
+    "from": "Visitors' shipped component classes for empty states",
+    "note": "Read from the empty state classes in the bundle; the demo dashboard shows no data but renders no empty state component."
+  },
+  "field": {
+    "source": "derived",
+    "from": "Visitors' label and input"
+  },
+  "fieldset": {
+    "source": "derived",
+    "from": "Visitors' label and card type"
+  },
+  "file-tree": {
+    "source": "concept",
+    "from": "Visitors' tinted code block well, the segmented control's raised active pill and the menu item rows"
+  },
+  "form": {
+    "source": "derived",
+    "from": "Visitors' login form spacing"
+  },
+  "inline-citation": {
+    "source": "concept",
+    "from": "Visitors' ghost badge, the dropdown menu surface and the code block's highlighted line"
+  },
+  "input": {
+    "source": "measured",
+    "from": "The email field on the login page",
+    "note": "Rest and focus are checked in light and dark. The sm size comes from the input component; the title and description role variants are derived."
+  },
+  "input-group": {
+    "source": "derived",
+    "from": "Visitors' input"
+  },
+  "kbd": {
+    "source": "derived",
+    "from": "Visitors' badge type",
+    "note": "The product shows no keyboard hints."
+  },
+  "label": {
+    "source": "partial",
+    "from": "Visitors' shipped component classes for the label",
+    "note": "Type and colour are from the label component; required and optional markers are derived."
+  },
+  "link": {
+    "source": "derived",
+    "from": "Visitors' nav links and bar list labels",
+    "note": "Colour and hover come from the header nav; the underline variant follows the bar list's hover underline."
+  },
+  "menu": {
+    "source": "measured",
+    "from": "The Today period menu on the public demo dashboard (visitors.now/s/godly.website)",
+    "note": "Popup, item, separator and the open motion are checked in light and dark, with Escape to close."
+  },
+  "menubar": {
+    "source": "derived",
+    "from": "Visitors' header nav",
+    "note": "Triggers use the nav link type; the menus are the measured dropdown."
+  },
+  "message": {
+    "source": "concept",
+    "from": "Visitors' input fill and type, and the code block's copy button"
+  },
+  "meter": {
+    "source": "derived",
+    "from": "Visitors' progress"
+  },
+  "model-selector": {
+    "source": "concept",
+    "from": "Visitors' Today dropdown trigger and its menu, with the purple active dot"
+  },
+  "navigation-menu": {
+    "source": "derived",
+    "from": "Visitors' header nav and dropdown menu"
+  },
+  "number-field": {
+    "source": "derived",
+    "from": "Visitors' input and ghost button"
+  },
+  "otp-field": {
+    "source": "partial",
+    "from": "Visitors' shipped component classes for the sign-in code field",
+    "note": "Slot size, borders, outer radius and the purple active outline are read from the component. It only appears after sending a sign-in email, so it wasn't checked live."
+  },
+  "pagination": {
+    "source": "derived",
+    "from": "Visitors' ghost and surface buttons"
+  },
+  "plan": {
+    "source": "concept",
+    "from": "Visitors' dashboard card header, ghost badge, accordion chevron and live dot"
+  },
+  "popover": {
+    "source": "partial",
+    "from": "Visitors' dropdown menu surface",
+    "note": "The popover uses the same surface, radius and tw-animate motion as the measured menu; no popover opens on the public pages."
+  },
+  "preview-card": {
+    "source": "derived",
+    "from": "Visitors' dropdown menu surface"
+  },
+  "progress": {
+    "source": "partial",
+    "from": "Visitors' shipped component classes for the progress bar",
+    "note": "Track, fill colours and the default, warning and destructive variants come from the component; it only shows on billing pages behind a login."
+  },
+  "prompt-input": {
+    "source": "concept",
+    "from": "Visitors' input fill and purple focus ring, the surface and primary buttons"
+  },
+  "queue": {
+    "source": "concept",
+    "from": "Visitors' dashboard card, the dashed add-filter outline and the ghost badge"
+  },
+  "radio-group": {
+    "source": "derived",
+    "from": "Visitors' checkbox concept and purple accent"
+  },
+  "reasoning": {
+    "source": "concept",
+    "from": "Visitors' slim tabs colours and timing"
+  },
+  "scroll-area": {
+    "source": "derived",
+    "from": "Visitors' alpha greys",
+    "note": "The product hides its scrollbars; the thumb uses bg-a3."
+  },
+  "select": {
+    "source": "partial",
+    "from": "The Today dropdown trigger and menu on the public demo dashboard (visitors.now/s/godly.website)",
+    "note": "The trigger is the measured surface button and the list is the measured menu. The 8px purple selected dot comes from the menu's active item."
+  },
+  "separator": {
+    "source": "derived",
+    "from": "Visitors' menu separator"
+  },
+  "shimmer": {
+    "source": "concept",
+    "from": "Visitors' foreground greys and the skeleton's 2s pulse"
+  },
+  "skeleton": {
+    "source": "partial",
+    "from": "Visitors' shipped component classes for the skeleton",
+    "note": "bg-4 fill and the 2s pulse come from the component; the text, circle and rect shapes are derived."
+  },
+  "slider": {
+    "source": "measured",
+    "from": "The homepage pricing slider",
+    "note": "The thumb is checked in light and dark. The dotted track and gradient fill come from the same slider's classes."
+  },
+  "sources": {
+    "source": "concept",
+    "from": "Visitors' realtime list: rows raised on a tinted well, with the bar list's hover underline"
+  },
+  "spinner": {
+    "source": "partial",
+    "from": "Visitors' shipped component classes for the spinner",
+    "note": "Sizes, border widths and the 1s spin come from the component."
+  },
+  "stack-trace": {
+    "source": "concept",
+    "from": "Visitors' destructive badge colours and the docs code block's raised panel"
+  },
+  "subagent": {
+    "source": "concept",
+    "from": "Visitors' docs code block well, the live ping dot and the realtime list rows"
+  },
+  "suggestion": {
+    "source": "concept",
+    "from": "Visitors' surface button"
+  },
+  "switch": {
+    "source": "partial",
+    "from": "Visitors' shipped component classes for the switch",
+    "note": "Size, colours and thumb shadow come from the component; it only shows in settings behind a login."
+  },
+  "table": {
+    "source": "partial",
+    "from": "Visitors' shipped component classes for the table",
+    "note": "Row borders, header and cell spacing come from the component; no table renders on the public pages."
+  },
+  "tabs": {
+    "source": "measured",
+    "from": "The slim tabs on the public demo dashboard (visitors.now/s/godly.website) and the homepage segmented tabs",
+    "note": "Slim list, active and inactive tabs, the hover colour and the segmented list are checked in light and dark. The lined variant comes from the same component."
+  },
+  "tag": {
+    "source": "derived",
+    "from": "Visitors' referrer badge"
+  },
+  "tag-input": {
+    "source": "derived",
+    "from": "Visitors' input and referrer badge"
+  },
+  "task": {
+    "source": "concept",
+    "from": "Visitors' slim tabs and ghost badge"
+  },
+  "terminal": {
+    "source": "concept",
+    "from": "Visitors' realtime panel: the forced dark surface, 20px radius and comparison badges"
+  },
+  "test-results": {
+    "source": "concept",
+    "from": "Visitors' dashboard card, the comparison badge colours, the ticker bar and the accordion rows"
+  },
+  "text": {
+    "source": "derived",
+    "from": "Visitors' type scale",
+    "note": "Sizes and weights come from the homepage, dashboard and docs; the variant names are derived."
+  },
+  "textarea": {
+    "source": "derived",
+    "from": "Visitors' input"
+  },
+  "toast": {
+    "source": "derived",
+    "from": "Visitors' card and panel spring",
+    "note": "The product has no toasts."
+  },
+  "toggle": {
+    "source": "partial",
+    "from": "The homepage segmented tabs",
+    "note": "Height, padding and the active fill come from the measured segmented tab; the toggle fixture itself isn't in the check."
+  },
+  "toggle-group": {
+    "source": "partial",
+    "from": "The homepage segmented tabs list",
+    "note": "The group outline, padding and gap come from the measured segmented list."
+  },
+  "tool": {
+    "source": "concept",
+    "from": "Visitors' accordion item, its purple chevron and the docs code block's raised panel"
+  },
+  "toolbar": {
+    "source": "derived",
+    "from": "The realtime panel's bottom nav"
+  },
+  "tooltip": {
+    "source": "partial",
+    "from": "Visitors' shipped component classes for the tooltip",
+    "note": "Radius, padding, type and blur come from the component; no tooltip shows on the empty demo dashboard."
+  }
+}

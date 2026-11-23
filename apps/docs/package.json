@@ -24,6 +24,7 @@
     "@replicas/shopify": "workspace:*",
     "@replicas/stripe": "workspace:*",
     "@replicas/ui": "workspace:*",
+    "@replicas/visitors": "workspace:*",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

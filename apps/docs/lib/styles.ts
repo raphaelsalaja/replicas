@@ -14,6 +14,7 @@ export const styles = {
   family: { name: "Family", url: "https://app.family.co" },
   shopify: { name: "Shopify", url: "https://admin.shopify.com" },
   stripe: { name: "Stripe", url: "https://dashboard.stripe.com" },
+  visitors: { name: "Visitors", url: "https://visitors.now" },
 } satisfies Record<string, { name: string; url: string }>;
 
 export type StyleId = keyof typeof styles;

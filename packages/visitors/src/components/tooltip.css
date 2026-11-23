@@ -1,0 +1,92 @@
+[data-style="visitors"] {
+  .ui-tooltip-popup {
+    --tooltip-enter-x: 0px;
+    --tooltip-enter-y: 8px;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 176px;
+    padding: 4px 8px;
+    border-radius: var(--radius-3);
+    background-color: var(--background);
+    box-shadow: var(--shadow-1);
+    backdrop-filter: blur(12px);
+    color: var(--fg-4);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+    transform-origin: var(--transform-origin);
+
+    &[data-side="bottom"] {
+      --tooltip-enter-y: -8px;
+    }
+
+    &[data-side="left"] {
+      --tooltip-enter-x: 8px;
+      --tooltip-enter-y: 0px;
+    }
+
+    &[data-side="right"] {
+      --tooltip-enter-x: -8px;
+      --tooltip-enter-y: 0px;
+    }
+
+    &[data-open] {
+      animation: visitors-tooltip-enter var(--duration-popup) var(--ease-enter);
+    }
+
+    &[data-closed] {
+      animation: visitors-tooltip-exit var(--duration-popup) var(--ease-enter) forwards;
+    }
+  }
+
+  .ui-tooltip-label {
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-tooltip-popup > kbd {
+    margin-right: -4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-tooltip-popup[data-open] {
+      animation-name: visitors-tooltip-fade-in;
+    }
+
+    .ui-tooltip-popup[data-closed] {
+      animation-name: visitors-tooltip-fade-out;
+    }
+  }
+}
+
+@keyframes visitors-tooltip-enter {
+  from {
+    opacity: 0;
+    filter: blur(0px);
+    transform: translate3d(var(--tooltip-enter-x), var(--tooltip-enter-y), 0) scale3d(0.95, 0.95, 0.95) rotate(0deg);
+  }
+}
+
+@keyframes visitors-tooltip-exit {
+  to {
+    opacity: 0;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale3d(0.95, 0.95, 0.95) rotate(0deg);
+  }
+}
+
+@keyframes visitors-tooltip-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes visitors-tooltip-fade-out {
+  to {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,129 @@
+[data-style="visitors"] {
+  .ui-chat {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--radius-6);
+    corner-shape: superellipse(1.125);
+    background-color: var(--background);
+    box-shadow: var(--shadow-2);
+    font-family: var(--font-regular);
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-chat-viewport {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+    outline: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .ui-chat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .ui-chat-scroll-button {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-rounded);
+    background-color: var(--surface-control);
+    box-shadow: var(--shadow-surface);
+    color: var(--fg-2);
+    outline: none;
+    cursor: pointer;
+    transform: translateX(-50%);
+    transition: all var(--duration-fast) var(--ease-in-out);
+    animation: visitors-chat-scroll-in var(--duration-popup) var(--ease-enter);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: var(--shadow-surface-hover);
+        color: var(--fg-4);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow:
+        0 0 0 4px var(--background),
+        0 0 0 6px var(--purple-2),
+        var(--shadow-surface);
+    }
+  }
+
+  .ui-chat-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .ui-chat-empty-title {
+    margin: 0;
+    color: var(--fg-4);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: 24px;
+  }
+
+  .ui-chat-empty-description {
+    max-width: 280px;
+    margin: 0;
+    color: var(--fg-2);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chat-scroll-button {
+      transition-duration: 0s;
+      animation-name: visitors-chat-fade-in;
+    }
+  }
+}
+
+@keyframes visitors-chat-scroll-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scale(0.95);
+  }
+}
+
+@keyframes visitors-chat-fade-in {
+  from {
+    opacity: 0;
+  }
+}

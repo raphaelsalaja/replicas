@@ -1,0 +1,73 @@
+[data-style="visitors"] {
+  .ui-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    corner-shape: superellipse(1.125);
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-2);
+    color: var(--fg-3);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    letter-spacing: var(--letter-spacing);
+  }
+
+  .ui-card[data-variant="subtle"] {
+    background-color: var(--background-subtle);
+    box-shadow: none;
+  }
+
+  .ui-card[data-variant="outline"] {
+    box-shadow: 0 0 0 1px var(--bg-3);
+  }
+
+  .ui-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+  }
+
+  .ui-card-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    color: var(--fg-4);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+  }
+
+  .ui-card-description {
+    margin: 0;
+    color: var(--fg-2);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    text-wrap: balance;
+  }
+
+  .ui-card-content {
+    padding: 0 16px 16px;
+    color: var(--fg-3);
+  }
+
+  .ui-card-header + .ui-card-content {
+    padding-top: 0;
+  }
+
+  .ui-card-footer {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 16px;
+    border-top: 1px solid var(--bg-3);
+  }
+}

@@ -232,6 +232,9 @@ importers:
       '@replicas/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@replicas/visitors':
+        specifier: workspace:*
+        version: link:../../packages/visitors
       next:
         specifier: ^16.4.6
         version: 16.4.6(@playwright/test@1.65.1)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -339,6 +342,8 @@ importers:
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
+
+  packages/visitors: {}
 
 packages:
 

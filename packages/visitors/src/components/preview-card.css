@@ -1,0 +1,99 @@
+[data-style="visitors"] {
+  .ui-preview-card-trigger {
+    border-radius: var(--radius-1);
+    color: var(--fg-4);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    outline: none;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .ui-preview-card-positioner {
+    outline: none;
+  }
+
+  .ui-preview-card-popup {
+    --preview-enter-y: -8px;
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 320px;
+    max-width: var(--available-width);
+    padding: 16px;
+    border-radius: var(--radius-2xl);
+    corner-shape: superellipse(1.125);
+    background-color: var(--background);
+    box-shadow: var(--shadow-3);
+    color: var(--fg-3);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transform-origin: var(--transform-origin);
+
+    &[data-side="top"] {
+      --preview-enter-y: 8px;
+    }
+
+    &[data-open] {
+      animation: visitors-preview-card-enter var(--duration-popup) var(--ease-enter);
+    }
+
+    &[data-closed] {
+      animation: visitors-preview-card-exit var(--duration-popup) var(--ease-enter) forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-preview-card-popup[data-open] {
+      animation-name: visitors-preview-card-fade-in;
+    }
+
+    .ui-preview-card-popup[data-closed] {
+      animation-name: visitors-preview-card-fade-out;
+    }
+  }
+}
+
+@keyframes visitors-preview-card-enter {
+  from {
+    opacity: 0;
+    filter: blur(0px);
+    transform: translate3d(0, var(--preview-enter-y), 0) scale3d(0.95, 0.95, 0.95) rotate(0deg);
+  }
+}
+
+@keyframes visitors-preview-card-exit {
+  to {
+    opacity: 0;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale3d(0.95, 0.95, 0.95) rotate(0deg);
+  }
+}
+
+@keyframes visitors-preview-card-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes visitors-preview-card-fade-out {
+  to {
+    opacity: 0;
+  }
+}

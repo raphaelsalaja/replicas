@@ -1,0 +1,9 @@
+{
+  "name": "Visitors",
+  "source": "https://visitors.now",
+  "naming": "Write Visitors with a capital V. It names both the company and the product, so don't write \"Visitors app\" or \"Visitors analytics\".",
+  "colors": [
+    { "name": "Visitors Black", "hex": "#181925" },
+    { "name": "Visitors Purple", "hex": "#918DF6" }
+  ]
+}

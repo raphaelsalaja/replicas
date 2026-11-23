@@ -1,0 +1,96 @@
+[data-style="visitors"] {
+  .ui-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    margin: 0;
+    padding: 0 16px;
+    border: 0 solid transparent;
+    border-radius: var(--radius-5);
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: 24px;
+    letter-spacing: var(--letter-spacing);
+    outline: 2px solid transparent;
+    backdrop-filter: blur(12px);
+    transition: all var(--duration-fast) var(--ease-in-out);
+
+    &::placeholder {
+      color: var(--fg-1);
+    }
+
+    &:focus {
+      outline-color: var(--purple-4);
+      box-shadow: 0 0 0 2px var(--purple-2);
+    }
+
+    &:is([data-invalid], [aria-invalid="true"]) {
+      border-width: 1px;
+      border-color: var(--red-1);
+    }
+
+    &:read-only:not([data-disabled]) {
+      border-width: 1px;
+      border-color: var(--bg-4);
+      color: var(--fg-2);
+      cursor: default;
+
+      &:focus {
+        outline-color: transparent;
+        box-shadow: none;
+      }
+    }
+
+    &[data-disabled] {
+      color: var(--fg-1);
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-input:is([data-size="sm"], [data-size="small"], [data-size="medium"]) {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--radius-4);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-input:is([data-size="lg"], [data-size="large"]) {
+    height: 44px;
+  }
+
+  .ui-input:is([data-variant="title"], [data-variant="description"]) {
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+    outline: none;
+    backdrop-filter: none;
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  .ui-input[data-variant="title"] {
+    font-size: var(--font-size-title3);
+    line-height: 28px;
+  }
+
+  .ui-input[data-variant="description"] {
+    color: var(--fg-3);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-input {
+      transition-duration: 0s;
+    }
+  }
+}

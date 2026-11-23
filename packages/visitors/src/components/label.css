@@ -1,0 +1,28 @@
+[data-style="visitors"] {
+  .ui-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fg-4);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    letter-spacing: var(--letter-spacing);
+    user-select: none;
+  }
+
+  .ui-label:is([data-size="sm"], [data-size="small"]) {
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-label-required {
+    margin-left: -6px;
+    color: var(--red-4);
+  }
+
+  .ui-label-optional {
+    color: var(--fg-2);
+    font-weight: var(--font-weight-normal);
+  }
+}

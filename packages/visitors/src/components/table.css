@@ -1,0 +1,76 @@
+[data-style="visitors"] {
+  .ui-table-container {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .ui-table {
+    width: 100%;
+    border-collapse: collapse;
+    caption-side: bottom;
+    color: var(--fg-3);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    letter-spacing: var(--letter-spacing);
+  }
+
+  .ui-table-caption {
+    margin-top: 16px;
+    color: var(--fg-2);
+    font-size: var(--font-size-small);
+  }
+
+  .ui-table-row {
+    border-bottom: 1px solid var(--bg-3);
+  }
+
+  .ui-table-body .ui-table-row:last-child {
+    border-bottom: 0;
+  }
+
+  .ui-table-head {
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 8px;
+    color: var(--fg-4);
+    font-weight: var(--font-weight-medium);
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  .ui-table-cell {
+    padding: 8px;
+    vertical-align: top;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  .ui-table[data-variant="bordered"] {
+    & .ui-table-row {
+      border-bottom-color: var(--bg-4);
+    }
+
+    & .ui-table-head,
+    & .ui-table-cell {
+      padding: 16px;
+    }
+  }
+}
