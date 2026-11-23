@@ -3,7 +3,7 @@
   "slug": "switch",
   "state": "on",
   "theme": "dark",
-  "source": "https://linear.app/epoch-engineering/settings/account/preferences",
+  "source": "https://linear.app/$LINEAR_WORKSPACE/settings/account/preferences",
   "capturedAt": "2026-11-22T01:55:00.000Z",
   "parts": {
     "Track": {
