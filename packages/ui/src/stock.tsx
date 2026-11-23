@@ -19,7 +19,7 @@ const text = (name: string) =>
     return <span className={join(`ui-stock-${name}`, className)} {...props} />;
   };
 
-type ChartProps = Omit<ComponentProps<"svg">, "children"> & { points: number[]; baseline?: number };
+type ChartProps = Omit<ComponentProps<"svg">, "children" | "points"> & { points: number[]; baseline?: number };
 
 function Chart({ className, points, baseline, ...props }: ChartProps) {
   const width = 300;
