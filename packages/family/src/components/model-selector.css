@@ -69,6 +69,24 @@
     }
   }
 
+  .ui-model-selector-trigger-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-right: 0.125rem;
+    color: var(--icon-color-secondary);
+
+    & svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  .ui-model-selector-detail {
+    margin-left: 0.125rem;
+    color: var(--body-color-muted);
+    font-weight: var(--font-weight-medium);
+  }
+
   .ui-model-selector-chevron {
     width: 1rem;
     height: 1rem;
