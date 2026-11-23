@@ -1,0 +1,149 @@
+[data-style="grok"] {
+  .ui-autocomplete-input {
+    box-sizing: border-box;
+    width: 240px;
+    height: var(--grok-control-height-xl);
+    margin: 0;
+    padding: 0 var(--grok-space-2-5) 0 11px;
+    border: 1px solid var(--grok-border-secondary-translucent);
+    border-radius: var(--grok-radius-control);
+    background-color: var(--grok-bg-quaternary);
+    color: var(--grok-text-primary);
+    font-family: inherit;
+    font-size: var(--grok-font-size-chrome);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+    outline: none;
+    transition-property: border-color, background-color;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    &::placeholder {
+      color: var(--grok-text-tertiary);
+    }
+
+    &:focus {
+      border-color: color-mix(in oklab, var(--grok-border-secondary), var(--grok-border-primary));
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-autocomplete-positioner {
+    outline: none;
+  }
+
+  .ui-autocomplete-popup {
+    box-sizing: border-box;
+    min-width: max(var(--anchor-width), var(--grok-menu-min-width));
+    max-width: var(--available-width);
+    border: 1px solid var(--grok-border-tertiary-translucent);
+    border-radius: var(--grok-radius-panel);
+    background-color: var(--grok-bg-elevated);
+    box-shadow: var(--grok-elevation-menu);
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+    overflow: hidden;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, transform;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-decelerate);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  .ui-autocomplete-list {
+    box-sizing: border-box;
+    max-height: min(420px, var(--available-height));
+    padding: var(--grok-space-1-5);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--grok-space-1-5);
+    scrollbar-width: none;
+    outline: none;
+
+    &:empty {
+      padding: 0;
+    }
+  }
+
+  .ui-autocomplete-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--grok-space-1-5);
+    height: var(--grok-control-height-lg);
+    padding: 0 var(--grok-space-2);
+    border-radius: var(--grok-radius-control);
+    color: var(--grok-text-primary);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+
+    &[data-highlighted] {
+      background-color: var(--grok-bg-hover);
+    }
+
+    &[data-disabled] {
+      color: var(--grok-text-tertiary);
+      cursor: default;
+    }
+  }
+
+  .ui-autocomplete-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-autocomplete-shortcut {
+    margin-left: var(--grok-space-4);
+    color: var(--grok-text-tertiary);
+    font-size: var(--grok-font-size-hint);
+    line-height: var(--grok-line-height-hint);
+    letter-spacing: var(--grok-letter-spacing-hint);
+  }
+
+  .ui-autocomplete-empty:not(:empty) {
+    display: flex;
+    align-items: center;
+    height: var(--grok-control-height-lg);
+    margin: var(--grok-space-1-5);
+    padding: 0 var(--grok-space-2);
+    color: var(--grok-text-tertiary);
+  }
+
+  .ui-autocomplete-separator {
+    height: 0;
+    margin: var(--grok-space-1-5) 0 var(--grok-space-1);
+    border-bottom: 1px solid var(--grok-border-tertiary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-autocomplete-input {
+      transition-duration: 0s;
+    }
+
+    .ui-autocomplete-popup {
+      transition-property: opacity;
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+      }
+    }
+  }
+}

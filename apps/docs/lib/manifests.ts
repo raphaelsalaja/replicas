@@ -3,6 +3,7 @@ import clerk from "@replicas/clerk/manifest.json";
 import codex from "@replicas/codex/manifest.json";
 import cursor from "@replicas/cursor/manifest.json";
 import geist from "@replicas/geist/manifest.json";
+import grok from "@replicas/grok/manifest.json";
 import interfere from "@replicas/interfere/manifest.json";
 import kumo from "@replicas/kumo/manifest.json";
 import linear from "@replicas/linear/manifest.json";
@@ -36,6 +37,7 @@ export const manifests: Record<StyleId, Manifest> = {
   shopify,
   stripe,
   visitors,
+  grok,
 };
 
 export function axes(style: StyleId, slug: string) {

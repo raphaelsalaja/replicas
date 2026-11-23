@@ -1,0 +1,9 @@
+{
+  "name": "Grok",
+  "source": "https://x.ai/legal/brand-guidelines",
+  "naming": "Write Grok as one word with a capital G. Credit work made with it as \"Written with Grok\" or \"Created with Grok\". Grok is made by SpaceXSI, which is a separate company from X, so don't present it as an X product.",
+  "colors": [
+    { "name": "Grok Black", "hex": "#050505" },
+    { "name": "Grok White", "hex": "#FCFCFC" }
+  ]
+}

@@ -1,0 +1,24 @@
+[data-style="grok"] {
+  .ui-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--grok-space-1-5);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .ui-fieldset-legend {
+    padding: 0 var(--grok-space-3) var(--grok-space-1-5);
+    color: var(--grok-text-chrome);
+    font-size: var(--grok-font-size-chrome);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+
+    &[data-disabled] {
+      color: var(--grok-text-tertiary);
+    }
+  }
+}

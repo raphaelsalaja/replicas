@@ -1,0 +1,96 @@
+[data-style="grok"] {
+  .ui-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--grok-space-2-5);
+    padding: 0;
+    border: 1px solid var(--grok-border-secondary);
+    border-radius: 25px;
+    background-color: var(--grok-bg-chrome);
+    box-shadow: var(--grok-elevation-menu);
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+    overflow: hidden;
+    transition-property: background-color, box-shadow, transform;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    & > * {
+      padding-inline: var(--grok-space-4);
+    }
+
+    & > :first-child {
+      padding-top: var(--grok-space-3-5);
+    }
+
+    & > :last-child {
+      padding-bottom: var(--grok-space-3);
+    }
+  }
+
+  .ui-card[data-variant="section"] {
+    gap: var(--grok-space-2);
+
+    & > :first-child {
+      padding-top: var(--grok-space-2);
+    }
+
+    & > :last-child {
+      padding-bottom: var(--grok-space-2);
+    }
+
+    border-color: var(--grok-border-tertiary);
+    border-radius: var(--grok-radius-panel);
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .ui-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--grok-space-0-5);
+  }
+
+  .ui-card-title {
+    margin: 0;
+    overflow: hidden;
+    color: var(--grok-text-primary);
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-body);
+  }
+
+  .ui-card-description {
+    margin: 0;
+    color: var(--grok-text-secondary);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+  }
+
+  .ui-card-content {
+    color: var(--grok-text-primary);
+  }
+
+  .ui-card-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--grok-space-2);
+    padding-inline: var(--grok-space-3);
+
+    & > .ui-button {
+      flex: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-card {
+      transition-duration: 0s;
+    }
+  }
+}

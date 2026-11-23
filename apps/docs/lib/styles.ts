@@ -15,6 +15,7 @@ export const styles = {
   shopify: { name: "Shopify", url: "https://admin.shopify.com" },
   stripe: { name: "Stripe", url: "https://dashboard.stripe.com" },
   visitors: { name: "Visitors", url: "https://visitors.now" },
+  grok: { name: "Grok", url: "https://grok.com" },
 } satisfies Record<string, { name: string; url: string }>;
 
 export type StyleId = keyof typeof styles;

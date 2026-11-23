@@ -1,0 +1,17 @@
+[data-style="grok"] {
+  .ui-separator {
+    flex-shrink: 0;
+    border: 0;
+    background-color: var(--grok-border-tertiary-translucent);
+
+    &[data-orientation="horizontal"] {
+      width: 100%;
+      height: var(--grok-border-width-hairline);
+    }
+
+    &[data-orientation="vertical"] {
+      align-self: stretch;
+      width: var(--grok-border-width-hairline);
+    }
+  }
+}

@@ -1,0 +1,239 @@
+@keyframes grok-chain-of-thought-sweep {
+  from {
+    mask-position: 200% 0;
+  }
+
+  to {
+    mask-position: 0 0;
+  }
+}
+
+[data-style="grok"] {
+  .ui-chain-of-thought {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-body);
+    letter-spacing: var(--grok-letter-spacing-body);
+  }
+
+  .ui-chain-of-thought-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: var(--grok-space-1);
+    height: var(--grok-control-height-sm);
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--grok-text-chrome);
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition-property: color;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    &:focus-visible {
+      border-radius: var(--grok-radius-xs);
+      outline: 1px solid var(--grok-border-focus-primary);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--grok-text-primary);
+      }
+    }
+
+    &[data-panel-open] {
+      color: var(--grok-text-primary);
+    }
+  }
+
+  .ui-chain-of-thought-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-right: var(--grok-space-1);
+
+    & svg {
+      width: var(--grok-icon-size-sm);
+      height: var(--grok-icon-size-sm);
+    }
+  }
+
+  .ui-chain-of-thought-title,
+  .ui-chain-of-thought-description {
+    white-space: nowrap;
+  }
+
+  .ui-chain-of-thought-description {
+    margin-left: var(--grok-space-1);
+    color: var(--grok-text-tertiary);
+  }
+
+  .ui-chain-of-thought-chevron {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    margin-left: var(--grok-space-0-5);
+    color: var(--grok-text-tertiary);
+    transition-property: opacity, transform;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+  }
+
+  .ui-chain-of-thought-trigger[data-panel-open] .ui-chain-of-thought-chevron {
+    transform: rotate(90deg);
+  }
+
+  .ui-chain-of-thought[data-status="streaming"] .ui-chain-of-thought-trigger :is(.ui-chain-of-thought-title, .ui-chain-of-thought-description),
+  .ui-chain-of-thought-step:is([data-status="running"], [data-status="active"]) .ui-chain-of-thought-step-label {
+    mask-image: linear-gradient(90deg, #0009 0% 25%, #000 60%, #0009 75% 100%);
+    mask-repeat: repeat-x;
+    mask-size: 200% 100%;
+    animation: grok-chain-of-thought-sweep 1s linear infinite;
+  }
+
+  .ui-chain-of-thought-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--grok-space-2);
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    opacity: 1;
+    transform: none;
+    transition-property: height, opacity, transform;
+    transition-duration: var(--grok-duration-plate);
+    transition-timing-function: var(--grok-ease-spring);
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      height: var(--grok-border-width-hairline);
+      margin: var(--grok-space-3) 0 var(--grok-space-1);
+      background-color: var(--grok-border-tertiary-translucent);
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    &[data-ending-style] {
+      transition-duration: var(--grok-duration-fast);
+      transition-timing-function: var(--grok-ease-standard);
+    }
+  }
+
+  .ui-chain-of-thought-step {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--grok-space-2);
+    min-width: 0;
+    color: var(--grok-text-chrome);
+  }
+
+  .ui-chain-of-thought-step-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--grok-icon-size-sm);
+    height: var(--grok-line-height-body);
+    color: var(--grok-text-secondary);
+
+    & svg {
+      width: var(--grok-icon-size-sm);
+      height: var(--grok-icon-size-sm);
+    }
+  }
+
+  .ui-chain-of-thought-step:is([data-status="pending"], [data-status="queued"]) {
+    color: var(--grok-text-tertiary);
+
+    & .ui-chain-of-thought-step-icon {
+      color: var(--grok-text-quaternary);
+    }
+  }
+
+  .ui-chain-of-thought-step-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--grok-space-1);
+    min-width: 0;
+  }
+
+  .ui-chain-of-thought-step-label {
+    margin: 0;
+  }
+
+  .ui-chain-of-thought-step-description {
+    margin: 0;
+    color: var(--grok-text-secondary);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+  }
+
+  .ui-chain-of-thought-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--grok-space-1);
+  }
+
+  .ui-chain-of-thought-result {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--grok-space-1);
+    height: var(--grok-control-height-sm);
+    padding: 0 var(--grok-space-2);
+    border-radius: var(--grok-radius-full);
+    background-color: var(--grok-bg-tertiary);
+    color: var(--grok-text-secondary);
+    font-size: var(--grok-font-size-hint);
+    line-height: var(--grok-line-height-hint);
+    letter-spacing: var(--grok-letter-spacing-hint);
+    white-space: nowrap;
+
+    & img,
+    & svg {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--grok-radius-full);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chain-of-thought-trigger,
+    .ui-chain-of-thought-chevron {
+      transition-duration: 0s;
+    }
+
+    .ui-chain-of-thought[data-status="streaming"] .ui-chain-of-thought-trigger :is(.ui-chain-of-thought-title, .ui-chain-of-thought-description),
+    .ui-chain-of-thought-step:is([data-status="running"], [data-status="active"]) .ui-chain-of-thought-step-label {
+      mask-image: none;
+      animation: none;
+    }
+
+    .ui-chain-of-thought-content {
+      transition-property: opacity;
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+      }
+    }
+  }
+}

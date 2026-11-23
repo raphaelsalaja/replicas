@@ -1,0 +1,204 @@
+[data-style="grok"] {
+  .ui-shipment {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--grok-space-3-5) var(--grok-space-4) var(--grok-space-4);
+    border-radius: var(--grok-card-radius);
+    background-color: var(--grok-card-bg);
+    box-shadow: var(--grok-card-shadow);
+    color: var(--grok-card-text);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-chrome);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: 19.6px;
+    letter-spacing: var(--grok-letter-spacing-body);
+  }
+
+  .ui-shipment-header {
+    display: flex;
+    align-items: center;
+    gap: var(--grok-space-2-5);
+    min-width: 0;
+    margin-bottom: var(--grok-space-3);
+  }
+
+  .ui-shipment-logo {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--grok-control-height-md);
+    height: var(--grok-control-height-md);
+    overflow: hidden;
+    border-radius: var(--grok-radius-sm);
+    background-color: var(--grok-card-tile);
+    color: var(--grok-card-text-muted);
+    font-size: var(--grok-font-size-section-headline);
+    font-weight: var(--grok-font-weight-card-title);
+    line-height: var(--grok-line-height-body);
+
+    & img,
+    & svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-shipment-merchant {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: var(--grok-space-1-5);
+    min-width: 0;
+  }
+
+  .ui-shipment-name {
+    flex-shrink: 0;
+    font-weight: var(--grok-font-weight-card-title);
+  }
+
+  .ui-shipment-meta {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--grok-card-text-hint);
+    font-size: var(--grok-font-size-section-headline);
+    line-height: 18.2px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-shipment-status {
+    color: var(--grok-card-text);
+    font-size: 18px;
+    font-weight: var(--grok-font-weight-card-title);
+    line-height: 23.4px;
+    letter-spacing: -0.2px;
+  }
+
+  .ui-shipment-arrival {
+    margin-top: var(--grok-space-1);
+    color: var(--grok-card-text-muted);
+    font-size: var(--grok-font-size-section-headline);
+    line-height: 18.2px;
+  }
+
+  .ui-shipment-item {
+    margin-top: var(--grok-space-1);
+    color: var(--grok-card-text-muted);
+  }
+
+  .ui-shipment-progress {
+    position: relative;
+    margin-top: var(--grok-space-3);
+  }
+
+  .ui-shipment-track {
+    position: absolute;
+    top: 9px;
+    right: 14px;
+    left: 14px;
+    height: 10px;
+    overflow: hidden;
+    border-radius: var(--grok-radius-full);
+    background-color: var(--grok-card-tile);
+  }
+
+  .ui-shipment-fill {
+    display: block;
+    width: calc(var(--progress, 0) * 100%);
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--grok-card-success);
+    transition: width var(--grok-duration-slow) var(--grok-ease-standard);
+  }
+
+  .ui-shipment-steps {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-shipment-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--grok-control-height-md);
+    height: var(--grok-control-height-md);
+  }
+
+  .ui-shipment-node {
+    box-sizing: border-box;
+    width: var(--grok-control-height-sm);
+    height: var(--grok-control-height-sm);
+    border: 1px solid var(--grok-card-ring);
+    border-radius: var(--grok-radius-full);
+    background-color: var(--grok-card-node);
+  }
+
+  .ui-shipment-step[data-state="upcoming"] .ui-shipment-node,
+  .ui-shipment-step[data-state="complete"]:not(:first-child) .ui-shipment-node {
+    visibility: hidden;
+  }
+
+  .ui-shipment-step[data-state="current"] .ui-shipment-node {
+    border: none;
+    background-color: var(--grok-card-success);
+    box-shadow: 0 0 0 2px var(--grok-card-node);
+  }
+
+  .ui-shipment-step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ui-shipment[data-status="delayed"] {
+    & .ui-shipment-fill,
+    & .ui-shipment-step[data-state="current"] .ui-shipment-node {
+      background-color: var(--grok-card-warn);
+    }
+  }
+
+  .ui-shipment-actions {
+    display: flex;
+    gap: var(--grok-space-2);
+    margin-top: var(--grok-space-3);
+
+    & .ui-button {
+      flex: 1;
+      height: 48px;
+      padding: 13px var(--grok-space-4);
+      border-radius: var(--grok-radius-full);
+      background-color: var(--grok-card-fill);
+      color: var(--grok-card-text);
+      font-size: var(--grok-font-size-chrome);
+      font-weight: var(--grok-font-weight-card-title);
+      line-height: 19.6px;
+      transition-property: background-color, color;
+      transition-duration: 0.15s;
+      transition-timing-function: var(--grok-card-ease-swap);
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: var(--grok-card-fill-hover);
+        }
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shipment-fill,
+    .ui-shipment-actions .ui-button {
+      transition-duration: 0s;
+    }
+  }
+}

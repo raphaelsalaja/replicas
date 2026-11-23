@@ -202,6 +202,9 @@ importers:
       '@replicas/geist':
         specifier: workspace:*
         version: link:../../packages/geist
+      '@replicas/grok':
+        specifier: workspace:*
+        version: link:../../packages/grok
       '@replicas/interfere':
         specifier: workspace:*
         version: link:../../packages/interfere
@@ -283,6 +286,8 @@ importers:
       '@fontsource-variable/geist-mono':
         specifier: ^5.3.0
         version: 5.3.0
+
+  packages/grok: {}
 
   packages/interfere: {}
 

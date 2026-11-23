@@ -1,0 +1,152 @@
+[data-style="grok"] {
+  .ui-terminal {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--grok-border-secondary);
+    border-radius: var(--grok-radius-lg);
+    background-color: var(--grok-bg-elevated);
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-body);
+    letter-spacing: var(--grok-letter-spacing-body);
+    overflow: clip;
+  }
+
+  .ui-terminal-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--grok-space-2);
+    min-height: var(--grok-control-height-lg);
+    padding: var(--grok-space-1) var(--grok-space-1) var(--grok-space-1) var(--grok-space-3);
+  }
+
+  .ui-terminal-title {
+    flex-shrink: 0;
+    color: var(--grok-text-secondary);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+    white-space: nowrap;
+  }
+
+  .ui-terminal-command {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-mono);
+    font-size: var(--grok-font-size-code);
+    line-height: var(--grok-line-height-code);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-terminal-prompt {
+    color: var(--grok-text-success-primary);
+    user-select: none;
+  }
+
+  .ui-terminal-status {
+    flex-shrink: 0;
+    color: var(--grok-text-secondary);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+    white-space: nowrap;
+  }
+
+  .ui-terminal:is([data-status="error"], [data-status="failed"]) .ui-terminal-status {
+    color: var(--grok-text-danger-primary);
+  }
+
+  .ui-terminal:is([data-status="success"], [data-status="passed"]) .ui-terminal-status {
+    color: var(--grok-text-success-primary);
+  }
+
+  .ui-terminal-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--grok-space-0-5);
+  }
+
+  .ui-terminal-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--grok-control-height-sm);
+    height: var(--grok-control-height-sm);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--grok-radius-full);
+    background-color: transparent;
+    color: var(--grok-text-secondary);
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    & svg {
+      width: var(--grok-icon-size-sm);
+      height: var(--grok-icon-size-sm);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--grok-border-focus-primary);
+      outline-offset: 0;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--grok-bg-hover);
+        color: var(--grok-text-primary);
+      }
+    }
+
+    &:active {
+      background-color: var(--grok-bg-active);
+    }
+
+    &[data-copied] {
+      color: var(--grok-text-primary);
+    }
+  }
+
+  .ui-terminal-output {
+    box-sizing: border-box;
+    max-height: 320px;
+    margin: 0;
+    padding: var(--grok-space-1) var(--grok-space-3) var(--grok-space-3);
+    overflow: auto;
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-mono);
+    font-size: var(--grok-font-size-code);
+    line-height: var(--grok-line-height-code);
+    letter-spacing: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 1px var(--grok-border-focus-primary);
+    }
+  }
+
+  .ui-terminal:not(:has(.ui-terminal-header)) .ui-terminal-output {
+    padding-top: var(--grok-space-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-terminal-copy {
+      transition-duration: 0s;
+    }
+  }
+}

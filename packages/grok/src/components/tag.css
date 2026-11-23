@@ -1,0 +1,95 @@
+[data-style="grok"] {
+  .ui-tag {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--grok-space-1-5);
+    max-width: 100%;
+    height: var(--grok-control-height-md);
+    padding: 1px var(--grok-space-2-5);
+    border-radius: var(--grok-radius-full);
+    background-color: var(--grok-bg-secondary);
+    color: var(--grok-text-primary);
+    font-family: inherit;
+    font-size: var(--grok-font-size-chrome);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+    white-space: nowrap;
+    user-select: none;
+
+    &[data-removable] {
+      padding-right: var(--grok-space-1);
+    }
+  }
+
+  .ui-tag:is([data-size="sm"], [data-size="small"]) {
+    height: var(--grok-control-height-sm);
+    padding: 0 var(--grok-space-2);
+
+    &[data-removable] {
+      padding-right: var(--grok-space-1);
+    }
+  }
+
+  .ui-tag[data-variant="outline"] {
+    border: 1px solid var(--grok-border-secondary);
+    background-color: transparent;
+  }
+
+  .ui-tag-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--tag-color);
+  }
+
+  .ui-tag-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-tag-remove {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--grok-control-height-xs);
+    height: var(--grok-control-height-xs);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--grok-radius-full);
+    background-color: transparent;
+    color: var(--grok-text-secondary);
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    & svg {
+      width: var(--grok-icon-size-xs);
+      height: var(--grok-icon-size-xs);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--grok-bg-secondary-hover);
+        color: var(--grok-text-primary);
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--grok-border-focus-primary);
+      outline-offset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-tag-remove {
+      transition-duration: 0s;
+    }
+  }
+}

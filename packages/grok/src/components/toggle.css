@@ -1,0 +1,92 @@
+[data-style="grok"] {
+  .ui-toggle {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--grok-space-1-5);
+    height: var(--grok-control-height-md);
+    margin: 0;
+    padding: 1px var(--grok-space-2-5);
+    border: none;
+    border-radius: var(--grok-radius-full);
+    background-color: transparent;
+    color: var(--grok-text-chrome);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: var(--grok-line-height-control);
+    letter-spacing: var(--grok-letter-spacing-body);
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition-property: background-color, color, box-shadow;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    &:focus-visible {
+      outline: 1px solid var(--grok-border-focus-primary);
+      outline-offset: 0;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-pressed]) {
+        background-color: var(--grok-bg-hover);
+      }
+    }
+
+    &[data-pressed] {
+      background-color: var(--grok-bg-secondary);
+      color: var(--grok-text-primary);
+    }
+
+    &[data-disabled] {
+      color: var(--grok-text-tertiary);
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: var(--grok-icon-size-sm);
+      height: var(--grok-icon-size-sm);
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-toggle:is([data-size="sm"], [data-size="small"]) {
+    height: var(--grok-control-height-sm);
+    padding: 0 var(--grok-space-2);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+  }
+
+  .ui-toggle:is([data-size="md"], [data-size="medium"]) {
+    height: var(--grok-control-height-md);
+  }
+
+  .ui-toggle:is([data-size="lg"], [data-size="large"]) {
+    height: var(--grok-control-height-lg);
+    padding: 1px var(--grok-space-3);
+
+    & svg {
+      width: var(--grok-icon-size-lg);
+      height: var(--grok-icon-size-lg);
+    }
+  }
+
+  .ui-toggle[data-icon-only] {
+    aspect-ratio: 1;
+    padding: 0;
+    color: var(--grok-text-secondary);
+
+    &[data-pressed] {
+      color: var(--grok-text-primary);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-toggle {
+      transition-duration: 0s;
+    }
+  }
+}

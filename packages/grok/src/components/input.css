@@ -1,0 +1,77 @@
+[data-style="grok"] {
+  .ui-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border: none;
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-sans);
+    outline: none;
+
+    &::placeholder {
+      color: var(--grok-text-tertiary);
+    }
+
+    &[data-disabled] {
+      color: var(--grok-text-tertiary);
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-input[data-variant="default"] {
+    height: var(--grok-control-height-xl);
+    padding: 0 var(--grok-space-2-5) 0 11px;
+    border: 1px solid var(--grok-border-secondary-translucent);
+    border-radius: var(--grok-radius-control);
+    background-color: var(--grok-bg-quaternary);
+    font-size: var(--grok-font-size-chrome);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+
+    &:focus-visible {
+      border-color: color-mix(in oklab, var(--grok-border-secondary), var(--grok-border-primary));
+    }
+
+    &:is([data-invalid], [aria-invalid="true"]) {
+      border-color: var(--grok-danger);
+    }
+
+    &:is([data-size="lg"], [data-size="small"], [data-size="medium"]) {
+      height: var(--grok-control-height-lg);
+    }
+
+    &:is([data-size="xl"], [data-size="normal"]) {
+      height: var(--grok-control-height-xl);
+    }
+
+    &:is([data-size="2xl"], [data-size="large"], [data-size="xlarge"]) {
+      height: var(--grok-control-height-2xl);
+      padding: 0 var(--grok-space-3-5);
+      border-radius: var(--grok-radius-lg);
+      font-size: var(--grok-font-size-body);
+      line-height: var(--grok-line-height-body);
+      letter-spacing: var(--grok-letter-spacing-body);
+    }
+  }
+
+  .ui-input:is([data-variant="flat"], [data-variant="title"], [data-variant="description"]) {
+    padding: 0;
+    background-color: transparent;
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-body);
+    letter-spacing: var(--grok-letter-spacing-body);
+  }
+
+  .ui-input[data-variant="title"] {
+    font-size: var(--grok-font-size-title-medium);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: var(--grok-line-height-title-medium);
+  }
+
+  .ui-input[data-variant="description"] {
+    color: var(--grok-text-secondary);
+  }
+}

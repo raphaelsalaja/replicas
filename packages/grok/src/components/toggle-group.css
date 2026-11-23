@@ -1,0 +1,29 @@
+[data-style="grok"] {
+  .ui-toggle-group-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--grok-space-1);
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-toggle-group-group[data-variant="segmented"] {
+    gap: var(--grok-space-0-5);
+    padding: var(--grok-space-0-5);
+    border-radius: var(--grok-radius-full);
+    background-color: var(--grok-bg-tertiary);
+
+    & > .ui-toggle[data-pressed] {
+      background-color: var(--grok-bg-elevated);
+      box-shadow: var(--grok-elevation-raised);
+    }
+  }
+}

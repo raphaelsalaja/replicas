@@ -14,6 +14,7 @@
     "@replicas/cursor": "workspace:*",
     "@replicas/family": "workspace:*",
     "@replicas/geist": "workspace:*",
+    "@replicas/grok": "workspace:*",
     "@replicas/interfere": "workspace:*",
     "@replicas/kumo": "workspace:*",
     "@replicas/lens": "workspace:*",

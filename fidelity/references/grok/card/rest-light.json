@@ -1,0 +1,77 @@
+{
+  "style": "grok",
+  "slug": "card",
+  "state": "rest",
+  "theme": "light",
+  "source": "https://grok.com/",
+  "capturedAt": "2026-11-23T04:24:19.465Z",
+  "parts": {
+    "Card": {
+      "box": {
+        "width": 233,
+        "height": 124
+      },
+      "styles": {
+        "width": "233px",
+        "height": "124px",
+        "min-height": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(230, 229, 227, 1)",
+        "border-right-color": "rgba(230, 229, 227, 1)",
+        "border-bottom-color": "rgba(230, 229, 227, 1)",
+        "border-left-color": "rgba(230, 229, 227, 1)",
+        "border-top-left-radius": "25px",
+        "border-top-right-radius": "25px",
+        "border-bottom-right-radius": "25px",
+        "border-bottom-left-radius": "25px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "1px",
+        "outline-style": "none",
+        "outline-color": "rgba(16, 132, 254, 0.9)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(70, 36, -3, 0.03) 0px 2px 6px 0px, rgba(70, 36, -3, 0.03) 0px 8px 12px 0px",
+        "background-color": "rgba(249, 248, 247, 1)",
+        "background-image": "none",
+        "color": "rgba(44, 44, 43, 1)",
+        "font-size": "14px",
+        "font-weight": "425",
+        "font-style": "normal",
+        "line-height": "20px",
+        "letter-spacing": "0.0994px",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "background-color, box-shadow, transform",
+        "transition-duration": "0.12s",
+        "transition-timing-function": "cubic-bezier(0.2, 0, 0, 1)",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "X VF"
+      ]
+    }
+  }
+}

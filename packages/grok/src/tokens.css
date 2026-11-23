@@ -1,0 +1,431 @@
+[data-style="grok"] {
+  color-scheme: light;
+
+  --grok-base: lab(17.9802% -0.17719 0.656915);
+  --grok-base-wash: lab(11.7509% 5.21329 17.5102);
+  --grok-white: lab(100% 0 0);
+  --grok-hairline: lab(0% 0 0);
+  --grok-ink: lab(6.12372% 2.33333 9.15604);
+  --grok-shadow-ink: lab(18.5992% 14.5443 28.198);
+  --grok-modal-ink: lab(3.7357% 0.333399 1.47944);
+
+  --grok-blue: lab(54.7206% 6.54727 -70.0917);
+  --grok-purple: lab(51.235% 50.431 -75.3063);
+  --grok-magenta: lab(58.3728% 79.6013 -6.20089);
+  --grok-red: lab(55.9999% 77.47 46.6542);
+  --grok-orange: lab(63.3247% 56.6394 72.7117);
+  --grok-yellow: lab(72.7388% 33.8912 77.4878);
+  --grok-green: lab(71.484% -58.6538 31.1208);
+  --grok-cyan: lab(68.2741% -45.2246 -0.667822);
+  --grok-brown: lab(46.8151% 16.135 32.081);
+  --grok-gray: lab(50.0388% 0 0);
+  --grok-accent: var(--grok-blue);
+  --grok-danger: var(--grok-red);
+  --grok-success: lab(60.926% -51.3195 27.3678);
+  --grok-warn: lab(61.9475% 29.9723 67.7778);
+
+  --grok-alpha-text-primary: 100%;
+  --grok-alpha-text-chrome: 75.6%;
+  --grok-alpha-text-secondary: 61.5%;
+  --grok-alpha-text-tertiary: 43.9%;
+  --grok-alpha-text-quaternary: 18.3%;
+  --grok-alpha-border-primary: 20%;
+  --grok-alpha-border-secondary: 11%;
+  --grok-alpha-border-tertiary: 6%;
+  --grok-alpha-focus-ring: 90%;
+  --grok-alpha-hue-secondary: 14%;
+  --grok-alpha-hue-secondary-hover: 18%;
+  --grok-alpha-hue-secondary-active: 24%;
+
+  --grok-text-primary: color-mix(in srgb, var(--grok-base) var(--grok-alpha-text-primary), transparent);
+  --grok-text-chrome: color-mix(in srgb, var(--grok-base) var(--grok-alpha-text-chrome), transparent);
+  --grok-text-secondary: color-mix(in srgb, var(--grok-base) var(--grok-alpha-text-secondary), transparent);
+  --grok-text-tertiary: color-mix(in srgb, var(--grok-base) var(--grok-alpha-text-tertiary), transparent);
+  --grok-text-quaternary: color-mix(in srgb, var(--grok-base) var(--grok-alpha-text-quaternary), transparent);
+  --grok-text-on-primary: var(--grok-white);
+  --grok-text-accent-primary: var(--grok-accent);
+  --grok-text-danger-primary: var(--grok-danger);
+  --grok-text-success-primary: var(--grok-success);
+  --grok-text-warn-primary: var(--grok-warn);
+  --grok-icon-primary: var(--grok-text-primary);
+  --grok-icon-secondary: var(--grok-text-secondary);
+  --grok-icon-tertiary: var(--grok-text-tertiary);
+  --grok-icon-blue-primary: var(--grok-blue);
+
+  --grok-bg-chat: lab(97.6338% 0.212163 0.601578);
+  --grok-bg-sidebar: var(--grok-bg-chat);
+  --grok-bg-chrome: var(--grok-bg-chat);
+  --grok-bg-elevated: #fefefc;
+  --grok-bg-pane: lab(99.5182% 0.0999272 0.676191);
+  --grok-bg-scrim: lab(1.39904% 0 0 / 0.2);
+  --grok-bg-quaternary: color-mix(in srgb, var(--grok-base-wash) 3%, transparent);
+  --grok-bg-hover: color-mix(in srgb, var(--grok-base-wash) 5%, transparent);
+  --grok-bg-tertiary: color-mix(in srgb, var(--grok-base-wash) 6%, transparent);
+  --grok-bg-active: color-mix(in srgb, var(--grok-base-wash) 7%, transparent);
+  --grok-bg-secondary: color-mix(in srgb, var(--grok-base-wash) 8%, transparent);
+  --grok-bg-secondary-hover: color-mix(in srgb, var(--grok-base-wash) 12%, transparent);
+  --grok-bg-secondary-active: color-mix(in srgb, var(--grok-base-wash) 16%, transparent);
+  --grok-bg-secondary-disabled: color-mix(in srgb, var(--grok-base-wash) 4.5%, transparent);
+  --grok-bg-primary: var(--grok-base);
+  --grok-bg-primary-hover: lab(26.949% -0.334248 1.24188);
+  --grok-bg-primary-active: lab(9.7636% 0 0);
+  --grok-bg-primary-disabled: color-mix(in srgb, var(--grok-base) 24%, transparent);
+  --grok-bg-accent-primary: var(--grok-accent);
+  --grok-bg-accent-primary-hover: lab(62.7143% 1.47137 -62.6986);
+  --grok-bg-accent-primary-active: lab(49.0178% 6.62783 -65.7674);
+  --grok-bg-accent-secondary: color-mix(in srgb, var(--grok-accent) var(--grok-alpha-hue-secondary), transparent);
+  --grok-bg-accent-secondary-hover: color-mix(in srgb, var(--grok-accent) var(--grok-alpha-hue-secondary-hover), transparent);
+  --grok-bg-danger-primary: var(--grok-danger);
+  --grok-bg-danger-secondary: color-mix(in srgb, var(--grok-danger) var(--grok-alpha-hue-secondary), transparent);
+  --grok-bg-danger-secondary-hover: color-mix(in srgb, var(--grok-danger) var(--grok-alpha-hue-secondary-hover), transparent);
+  --grok-bg-success-secondary: color-mix(in srgb, var(--grok-success) var(--grok-alpha-hue-secondary), transparent);
+  --grok-bg-warn-secondary: color-mix(in srgb, var(--grok-warn) var(--grok-alpha-hue-secondary), transparent);
+  --grok-bg-text-selection: color-mix(in srgb, var(--grok-accent) 20%, transparent);
+  --grok-glass-fill: lab(99.5182% 0.0999272 0.676191 / 0.64);
+
+  --grok-border-primary: lab(84.5492% -0.180125 2.12762);
+  --grok-border-secondary: lab(90.9753% 0.0839531 1.10129);
+  --grok-border-tertiary: lab(94.4785% 0.0838041 1.10126);
+  --grok-border-secondary-translucent: color-mix(in srgb, var(--grok-ink) var(--grok-alpha-border-secondary), transparent);
+  --grok-border-tertiary-translucent: color-mix(in srgb, var(--grok-hairline) var(--grok-alpha-border-tertiary), transparent);
+  --grok-border-focus-primary: color-mix(in srgb, var(--grok-accent) var(--grok-alpha-focus-ring), transparent);
+  --grok-border-width-hairline: 0.5px;
+
+  --grok-elevation-raised:
+    0 1px 2px lab(3.7357% 0.333399 1.47944 / 0.05), 0 2px 8px lab(3.7357% 0.333399 1.47944 / 0.05);
+  --grok-elevation-menu:
+    0 2px 6px lab(18.5992% 14.5443 28.198 / 0.03), 0 8px 12px lab(18.5992% 14.5443 28.198 / 0.03);
+  --grok-elevation-composer: var(--grok-elevation-menu);
+  --grok-elevation-overlay:
+    0 4px 16px lab(3.7357% 0.333399 1.47944 / 0.1), 0 1px 3px lab(3.7357% 0.333399 1.47944 / 0.06);
+  --grok-elevation-modal:
+    0 12px 40px lab(3.7357% 0.333399 1.47944 / 0.18), 0 2px 8px lab(3.7357% 0.333399 1.47944 / 0.08);
+  --grok-elevation-outline-diffuse:
+    0 0 0 1px lab(11.7509% 5.21329 17.5102 / 0.071), 0 12px 32px lab(18.5992% 14.5443 28.198 / 0.03);
+
+  --grok-card-bg: rgb(255 255 255);
+  --grok-card-ring: rgb(15 13 10 / 0.08);
+  --grok-card-shadow: 0 0 0 var(--grok-border-width-hairline) var(--grok-card-ring), 0 2px 8px rgb(0 0 0 / 0.04);
+  --grok-card-shadow-raised:
+    0 0 0 var(--grok-border-width-hairline) var(--grok-card-ring), 0 1px 4px rgb(0 0 0 / 0.07), 0 6px 12px rgb(0 0 0 / 0.035);
+  --grok-card-text: rgb(5 5 5);
+  --grok-card-text-muted: rgb(99 99 99);
+  --grok-card-text-hint: rgb(133 133 133);
+  --grok-card-text-dim: rgb(158 158 158);
+  --grok-card-divider: rgb(5 5 5 / 0.06);
+  --grok-card-chip: rgb(5 5 5 / 0.06);
+  --grok-card-chip-hover: rgb(5 5 5 / 0.06);
+  --grok-card-chip-border: rgb(5 5 5 / 0.08);
+  --grok-card-fill: rgb(5 5 5 / 0.04);
+  --grok-card-fill-hover: rgb(5 5 5 / 0.06);
+  --grok-card-soft: rgb(5 5 5 / 0.028);
+  --grok-card-soft-hover: rgb(5 5 5 / 0.04);
+  --grok-card-press: rgb(5 5 5 / 0.14);
+  --grok-card-tile: rgb(234 232 230);
+  --grok-card-node: rgb(249 248 247);
+  --grok-card-success: rgb(0 148 39);
+  --grok-card-warn: rgb(148 111 0);
+  --grok-card-strong: rgb(5 5 5);
+  --grok-card-strong-hover: rgb(41 41 41);
+  --grok-card-on-strong: rgb(252 252 252);
+  --grok-card-scrim: lab(0% 0 0 / 0.32);
+  --grok-card-avatar: oklab(0.6366 0.0546 0.1133);
+  --grok-card-avatar-bg: oklab(0.7703 0.076 0.1566 / 0.16);
+  --grok-card-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --grok-card-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --grok-card-ease-swap: cubic-bezier(0.4, 0, 0.2, 1);
+  --grok-card-radius: 24px;
+  --grok-card-radius-option: 16px;
+  --grok-font-weight-card-title: 550;
+  --grok-font-weight-card-label: 500;
+
+  --grok-font-sans: "X-VF", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --grok-font-display: "X-VF Display", "X-VF", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --grok-font-mono: "X Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --grok-font-size-hint: 12px;
+  --grok-font-size-section-headline: 13px;
+  --grok-font-size-chrome: 14px;
+  --grok-font-size-body: 15px;
+  --grok-font-size-title-small: 17px;
+  --grok-font-size-title-medium: 20px;
+  --grok-font-size-display: 28px;
+  --grok-font-size-code: 0.9em;
+  --grok-font-size-body-h1: 1.5em;
+  --grok-font-size-body-h2: 1.35em;
+  --grok-font-size-body-h3: 1.1em;
+  --grok-font-weight-regular: 425;
+  --grok-font-weight-medium: 525;
+  --grok-font-weight-semibold: 650;
+  --grok-font-weight-bold: 700;
+  --grok-line-height-hint: 16px;
+  --grok-line-height-compact: 20px;
+  --grok-line-height-control: 22px;
+  --grok-line-height-body: 24px;
+  --grok-line-height-title-small: 22px;
+  --grok-line-height-title-medium: 26px;
+  --grok-line-height-body-heading: 1.3;
+  --grok-line-height-code: 1.5;
+  --grok-letter-spacing-body: 0.0027em;
+  --grok-letter-spacing-chrome: 0.0071em;
+  --grok-letter-spacing-hint: 0.01em;
+  --grok-letter-spacing-section-headline: 0.0077em;
+  --grok-letter-spacing-title-small: 0em;
+  --grok-letter-spacing-title-medium: 0em;
+  --grok-line-height-heading: 16px;
+  --grok-font-weight-body-heading: 650;
+
+  --grok-radius-xs: 4px;
+  --grok-radius-sm: 6px;
+  --grok-radius-md: 8px;
+  --grok-radius-control: 10px;
+  --grok-radius-lg: 12px;
+  --grok-radius-alert: 14px;
+  --grok-radius-panel: 16px;
+  --grok-radius-card: 18px;
+  --grok-radius-overlay: 20px;
+  --grok-radius-island: 22px;
+  --grok-radius-xl: 24px;
+  --grok-radius-composer: 28px;
+  --grok-radius-full: 999px;
+
+  --grok-space-0-25: 1px;
+  --grok-space-0-5: 2px;
+  --grok-space-0-75: 3px;
+  --grok-space-1: 4px;
+  --grok-space-1-5: 6px;
+  --grok-space-2: 8px;
+  --grok-space-2-5: 10px;
+  --grok-space-3: 12px;
+  --grok-space-3-5: 14px;
+  --grok-space-4: 16px;
+  --grok-space-5: 20px;
+  --grok-space-6: 24px;
+  --grok-control-height-xs: 20px;
+  --grok-control-height-sm: 24px;
+  --grok-control-height-md: 28px;
+  --grok-control-height-lg: 32px;
+  --grok-control-height-xl: 36px;
+  --grok-control-height-2xl: 44px;
+  --grok-row-height: 40px;
+  --grok-icon-size-xs: 14px;
+  --grok-icon-size-sm: 16px;
+  --grok-icon-size-lg: 18px;
+  --grok-icon-size-xl: 20px;
+  --grok-icon-size-2xl: 24px;
+  --grok-menu-min-width: 240px;
+  --grok-page-max-width: 800px;
+  --grok-table-max-width: 108ch;
+  --grok-trace-text-inset: 24px;
+  --grok-radius-highlight: 2px;
+  --grok-glass-filter: blur(36px) saturate(180%);
+
+  --grok-duration-fast: 0.12s;
+  --grok-duration-base: 0.18s;
+  --grok-duration-morph: 0.2s;
+  --grok-duration-plate: 0.26s;
+  --grok-duration-slow: 0.32s;
+  --grok-duration-spring: 0.4s;
+  --grok-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --grok-ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --grok-ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --grok-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swap: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-resize: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-swap: 0.18s;
+  --duration-text-swap: 0.15s;
+  --duration-resize: 0.22s;
+  --duration-shimmer: 2.4s;
+  --duration-spin: 1s;
+  --duration-toast: 0.4s;
+  --duration-toast-shadow: 0.2s;
+
+  --bg-primary: var(--grok-bg-chat);
+  --bg-secondary: var(--grok-bg-elevated);
+  --bg-tertiary: var(--grok-bg-pane);
+  --bg-quaternary: var(--grok-bg-quaternary);
+  --bg-sidebar: var(--grok-bg-sidebar);
+
+  --border-primary: var(--grok-border-tertiary);
+  --border-secondary: var(--grok-border-secondary);
+  --border-tertiary: var(--grok-border-primary);
+
+  --text-primary: var(--grok-text-primary);
+  --text-secondary: var(--grok-text-secondary);
+  --text-tertiary: var(--grok-text-tertiary);
+  --text-quaternary: var(--grok-text-quaternary);
+
+  --surface-bg: var(--grok-bg-elevated);
+  --surface-border: var(--grok-border-secondary);
+  --surface-divider: var(--grok-border-tertiary-translucent);
+  --surface-text: var(--grok-text-primary);
+  --surface-text-strong: var(--grok-text-primary);
+  --surface-text-muted: var(--grok-text-secondary);
+  --surface-highlight: var(--grok-bg-hover);
+
+  --dialog-bg: var(--grok-bg-elevated);
+  --dialog-text: var(--grok-text-primary);
+  --overlay: var(--grok-bg-scrim);
+
+  --accent: var(--grok-bg-accent-primary);
+  --accent-hover: var(--grok-bg-accent-primary-hover);
+  --accent-text: var(--grok-white);
+
+  --chip-bg: var(--grok-bg-secondary);
+  --chip-bg-hover: var(--grok-bg-secondary-hover);
+  --chip-text: var(--grok-text-primary);
+  --chip-ring: var(--grok-border-secondary);
+  --chip-ring-hover: var(--grok-border-primary);
+
+  --ghost-text: var(--grok-text-secondary);
+  --ghost-text-hover: var(--grok-text-primary);
+  --ghost-bg-hover: var(--grok-bg-hover);
+
+  --switch-bg: var(--grok-bg-secondary);
+  --switch-thumb: var(--grok-white);
+
+  --bg-hover: var(--grok-bg-hover);
+  --text-faint: var(--grok-text-tertiary);
+
+  --button-secondary-bg: var(--grok-bg-secondary);
+  --button-secondary-bg-hover: var(--grok-bg-secondary-hover);
+  --button-ring: var(--grok-border-secondary);
+  --button-ring-hover: var(--grok-border-primary);
+  --button-ghost-border: var(--grok-border-secondary);
+  --button-tab-active: var(--grok-bg-active);
+  --button-circle-bg: var(--grok-bg-secondary);
+
+  --danger: var(--grok-bg-danger-primary);
+  --danger-hover: var(--grok-red);
+  --danger-text: var(--grok-text-danger-primary);
+  --danger-bg-hover: var(--grok-bg-danger-secondary);
+
+  --input-bg: var(--grok-bg-quaternary);
+  --input-border: var(--grok-border-secondary-translucent);
+  --input-border-hover: var(--grok-border-primary);
+  --input-text: var(--grok-text-primary);
+
+  --card-bg: var(--grok-bg-elevated);
+  --card-ring: var(--grok-border-secondary);
+
+  --fill-subtle: var(--grok-bg-quaternary);
+  --fill-muted: var(--grok-bg-tertiary);
+
+  --status-blue: var(--grok-accent);
+  --status-green: var(--grok-success);
+  --status-amber: var(--grok-warn);
+  --status-red: var(--grok-danger);
+
+  --shadow-low: var(--grok-elevation-raised);
+  --shadow-menu: var(--grok-elevation-menu);
+  --shadow-dialog: var(--grok-elevation-modal);
+
+  --focus-ring: var(--grok-border-focus-primary);
+
+  --font-regular: var(--grok-font-sans);
+  --font-monospace: var(--grok-font-mono);
+
+  --font-size-micro: var(--grok-font-size-hint);
+  --font-size-mini: var(--grok-font-size-section-headline);
+  --font-size-small: var(--grok-font-size-chrome);
+  --font-size-regular: var(--grok-font-size-body);
+  --font-size-large: var(--grok-font-size-title-small);
+  --font-size-title3: var(--grok-font-size-title-medium);
+  --font-size-title2: 22.5px;
+  --font-size-title1: var(--grok-font-size-display);
+
+  --font-weight-light: var(--grok-font-weight-regular);
+  --font-weight-normal: var(--grok-font-weight-regular);
+  --font-weight-medium: var(--grok-font-weight-medium);
+  --font-weight-semibold: var(--grok-font-weight-semibold);
+  --font-weight-bold: var(--grok-font-weight-bold);
+
+  --radius-control: var(--grok-radius-control);
+  --radius-menu: var(--grok-radius-overlay);
+  --radius-dialog: var(--grok-radius-overlay);
+  --radius-kbd: var(--grok-radius-xs);
+  --radius-rounded: var(--grok-radius-full);
+
+  --speed-highlight-fade-in: var(--grok-duration-fast);
+  --speed-quick: var(--grok-duration-fast);
+  --speed-highlight-fade-out: var(--grok-duration-fast);
+  --speed-regular: var(--grok-duration-base);
+  --speed-slow: var(--grok-duration-slow);
+
+  --ease-out-quad: var(--grok-ease-standard);
+  --ease-out-cubic: var(--grok-ease-decelerate);
+  --ease-out-quint: var(--grok-ease-spring);
+  --ease-in-out-quad: var(--ease-resize);
+}
+
+[data-style="grok"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --grok-base: lab(90.9753% 0.0839531 1.10129);
+  --grok-base-wash: lab(100% 0 0);
+  --grok-ink: lab(100% 0 0);
+  --grok-hairline: lab(100% 0 0);
+  --grok-success: lab(71.484% -58.6538 31.1208);
+  --grok-warn: lab(72.7388% 33.8912 77.4878);
+
+  --grok-alpha-text-chrome: 70.3%;
+  --grok-alpha-text-secondary: 64.7%;
+  --grok-alpha-text-tertiary: 46.7%;
+  --grok-alpha-text-quaternary: 13.3%;
+  --grok-alpha-border-secondary: 14%;
+  --grok-alpha-border-tertiary: 8%;
+  --grok-alpha-focus-ring: 80%;
+
+  --grok-text-on-primary: lab(10.8848% 0.483073 0.174704);
+
+  --grok-bg-chat: lab(10.8848% 0.483073 0.174704);
+  --grok-bg-elevated: #191919;
+  --grok-bg-pane: lab(15.7144% 0.292525 0.815976);
+  --grok-bg-scrim: lab(1.39904% 0 0 / 0.5);
+  --grok-bg-hover: color-mix(in srgb, var(--grok-base-wash) 6%, transparent);
+  --grok-bg-quaternary: color-mix(in srgb, var(--grok-base-wash) 4%, transparent);
+  --grok-bg-active: color-mix(in srgb, var(--grok-base-wash) 10%, transparent);
+  --grok-bg-primary-hover: lab(97.6912% -0.128686 0.47369);
+  --grok-bg-primary-active: lab(84.5492% -0.180125 2.12762);
+  --grok-bg-primary-disabled: lab(39.8721% -0.348732 3.03939);
+  --grok-bg-accent-primary-hover: lab(62.8081% 2.98738 -67.3723);
+  --grok-bg-accent-primary-active: lab(49.1471% 8.02276 -68.7698);
+  --grok-bg-text-selection: color-mix(in srgb, var(--grok-accent) 30%, transparent);
+  --grok-glass-fill: lab(15.7144% 0.292525 0.815976 / 0.66);
+  --grok-glass-filter: blur(36px) saturate(160%);
+
+  --grok-border-primary: lab(39.8721% -0.348732 3.03939);
+  --grok-border-secondary: lab(23.4689% -0.333622 1.24234);
+  --grok-border-tertiary: lab(100% 0 0 / 0.06);
+
+  --grok-elevation-raised: 0 2px 8px lab(0% 0 0 / 0.18);
+  --grok-elevation-menu: 0 2px 6px lab(0% 0 0 / 0.3), 0 8px 12px lab(0% 0 0 / 0.25);
+  --grok-elevation-composer: 0 2px 6px lab(0% 0 0 / 0.12), 0 8px 12px lab(0% 0 0 / 0.1);
+  --grok-elevation-overlay: 0 4px 16px lab(0% 0 0 / 0.4), 0 1px 3px lab(0% 0 0 / 0.3);
+  --grok-elevation-modal: 0 12px 40px lab(0% 0 0 / 0.55), 0 2px 8px lab(0% 0 0 / 0.35);
+  --grok-elevation-outline-diffuse: 0 0 0 1px lab(100% 0 0 / 0.086), 0 12px 32px lab(0% 0 0 / 0.25);
+
+  --grok-card-bg: rgb(35 33 31);
+  --grok-card-ring: rgb(252 252 252 / 0.1);
+  --grok-card-text: rgb(252 252 252);
+  --grok-card-text-muted: rgb(158 158 158);
+  --grok-card-text-dim: rgb(99 99 99);
+  --grok-card-divider: rgb(252 252 252 / 0.06);
+  --grok-card-chip: rgb(252 252 252 / 0.04);
+  --grok-card-chip-hover: rgb(252 252 252 / 0.06);
+  --grok-card-chip-border: rgb(252 252 252 / 0.06);
+  --grok-card-fill: rgb(252 252 252 / 0.08);
+  --grok-card-fill-hover: rgb(252 252 252 / 0.1);
+  --grok-card-soft: rgb(252 252 252 / 0.056);
+  --grok-card-soft-hover: rgb(252 252 252 / 0.08);
+  --grok-card-press: rgb(252 252 252 / 0.14);
+  --grok-card-tile: rgb(32 31 29);
+  --grok-card-node: rgb(19 18 17);
+  --grok-card-success: rgb(140 227 143);
+  --grok-card-warn: rgb(253 215 63);
+  --grok-card-strong: rgb(252 252 252);
+  --grok-card-strong-hover: rgb(222 222 222);
+  --grok-card-on-strong: rgb(5 5 5);
+  --grok-card-avatar: oklab(0.8128 0.0548 0.1136);
+
+  --accent-text: var(--grok-white);
+}

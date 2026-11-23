@@ -55,6 +55,7 @@ export type StyleTargets = {
   auth?: boolean;
   login?: string;
   env?: string[];
+  proprietaryFonts?: string[];
   theme: ThemeSwitch;
   desktop?: { app: string; executable: string; args?: string[]; page?: string };
   targets: Target[];

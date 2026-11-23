@@ -1,0 +1,63 @@
+[data-style="grok"] {
+  .ui-badge {
+    --badge-color: var(--grok-text-secondary);
+    --badge-bg: var(--grok-bg-secondary);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--grok-space-1);
+    height: var(--grok-control-height-xs);
+    padding: 0 var(--grok-space-1-5);
+    border-radius: var(--grok-radius-full);
+    background-color: var(--badge-bg);
+    color: var(--badge-color);
+    font-family: inherit;
+    font-size: var(--grok-font-size-hint);
+    font-weight: var(--grok-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--grok-line-height-hint);
+    letter-spacing: var(--grok-letter-spacing-hint);
+    white-space: nowrap;
+  }
+
+  .ui-badge:is([data-variant="accent"], [data-variant="info"]) {
+    --badge-color: var(--grok-text-accent-primary);
+    --badge-bg: var(--grok-bg-accent-secondary);
+  }
+
+  .ui-badge[data-variant="success"] {
+    --badge-color: var(--grok-text-success-primary);
+    --badge-bg: var(--grok-bg-success-secondary);
+  }
+
+  .ui-badge:is([data-variant="warn"], [data-variant="warning"]) {
+    --badge-color: var(--grok-text-warn-primary);
+    --badge-bg: var(--grok-bg-warn-secondary);
+  }
+
+  .ui-badge:is([data-variant="danger"], [data-variant="error"]) {
+    --badge-color: var(--grok-text-danger-primary);
+    --badge-bg: var(--grok-bg-danger-secondary);
+  }
+
+  .ui-badge[data-variant="solid"] {
+    --badge-color: var(--grok-text-on-primary);
+    --badge-bg: var(--grok-bg-primary);
+  }
+
+  .ui-badge:is([data-size="sm"], [data-size="small"]) {
+    height: 16px;
+    padding: 0 var(--grok-space-1);
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  .ui-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}
