@@ -16,7 +16,7 @@
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 10px;
     background-color: var(--ds-terminal-bg);
     box-shadow: 0 0 0 1px var(--ds-terminal-ring);
     color: var(--ds-terminal-text);
@@ -24,6 +24,7 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     line-height: 20px;
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-terminal-header {
@@ -31,19 +32,23 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
-    padding: 8px 8px 8px 16px;
+    min-height: 45px;
+    padding: 6px 8px 6px 16px;
     border-bottom: 1px solid var(--ds-terminal-divider);
   }
 
   .ui-terminal-command {
     flex: 1;
     min-width: 0;
+    padding: 0;
     overflow: hidden;
+    border: none;
+    border-radius: 0;
     background: none;
-    color: var(--ds-terminal-text);
+    color: var(--ds-terminal-muted);
     font-family: var(--font-monospace);
     font-size: var(--font-size-mini);
+    line-height: 20px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -85,7 +90,7 @@
     color: var(--ds-terminal-text);
     font-family: var(--font-monospace);
     font-size: var(--font-size-mini);
-    line-height: 20px;
+    line-height: 22px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     outline: none;

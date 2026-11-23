@@ -3,7 +3,6 @@
     border-radius: 2px;
     transition: background-color var(--default-transition-duration) var(--ease-in-out);
 
-    &:has(+ .ui-inline-citation-trigger:hover),
     &:has(+ .ui-inline-citation-trigger[data-popup-open]) {
       background-color: var(--ds-gray-alpha-200);
     }
@@ -13,18 +12,20 @@
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    height: 20px;
-    margin-left: 2px;
-    padding: 0 8px;
+    gap: 4px;
+    height: 22px;
+    padding: 2px 8px;
     border-radius: var(--radius-rounded);
     background-color: var(--ds-gray-100);
     color: var(--ds-gray-1000);
+    font-family: var(--font-regular);
     font-size: var(--font-size-micro);
     font-weight: var(--font-weight-medium);
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
+    line-height: 16px;
     text-decoration: none;
     vertical-align: 1px;
+    white-space: nowrap;
+    cursor: pointer;
     outline: none;
     transition: background-color var(--default-transition-duration) var(--ease-in-out);
 
@@ -44,26 +45,25 @@
   }
 
   .ui-inline-citation-positioner {
+    z-index: 50;
     outline: none;
   }
 
   .ui-inline-citation-popup {
-    --tip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7' fill='none'%3E%3Cpath fill='%23fff' d='M0 0h14L7 7z'/%3E%3Cpath stroke='%23dbdbdb' d='M.5 0 7 6.5 13.5 0'/%3E%3C/svg%3E");
-
-    position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
     width: 320px;
     max-width: var(--available-width);
     padding: 12px;
-    border-radius: var(--radius-control);
+    border: 1px solid var(--ds-material-menu-border);
+    border-radius: 8px;
     background-color: var(--ds-background-100);
-    background-clip: padding-box;
     box-shadow:
-      var(--ds-shadow-tooltip),
-      0 0 0 1px var(--ds-background-100);
+      0 1px 1px #00000005,
+      0 4px 8px -4px #0000000a,
+      0 16px 24px -8px #0000000f;
     color: var(--ds-gray-900);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
@@ -72,80 +72,31 @@
     outline: none;
     transition: opacity var(--default-transition-duration) var(--ease-context-card);
 
-    &::before {
-      content: "";
-      position: absolute;
-      left: calc(50% - 7px);
-      width: 14px;
-      height: 7px;
-      background: var(--tip) no-repeat;
-    }
-
-    &[data-align="start"]::before {
-      left: clamp(12px, calc(var(--anchor-width) / 2 - 7px), calc(100% - 26px));
-    }
-
-    &[data-align="end"]::before {
-      left: clamp(12px, calc(100% - var(--anchor-width) / 2 - 7px), calc(100% - 26px));
-    }
-
-    &[data-side="top"] {
-      translate: 0 -10px;
-
-      &::before {
-        top: 100%;
-      }
-    }
-
-    &[data-side="bottom"] {
-      translate: 0 10px;
-
-      &::before {
-        bottom: 100%;
-        rotate: 180deg;
-      }
-    }
-
-    &:is([data-side="left"], [data-side="right"])::before {
-      display: none;
-    }
-
-    &[data-side="left"] {
-      translate: -10px 0;
-    }
-
-    &[data-side="right"] {
-      translate: 10px 0;
-    }
-
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
     }
   }
 
-  &[data-theme="dark"] .ui-inline-citation-popup {
-    --tip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7' fill='none'%3E%3Cpath fill='%230a0a0a' d='M0 0h14L7 7z'/%3E%3Cpath stroke='%23252525' d='M.5 0 7 6.5 13.5 0'/%3E%3C/svg%3E");
-  }
-
   .ui-inline-citation-source {
     display: flex;
     flex-direction: column;
     gap: 4px;
+    min-width: 0;
   }
 
   .ui-inline-citation-link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
     align-self: flex-start;
+    gap: 6px;
+    max-width: 100%;
     border-radius: var(--radius-kbd);
     color: var(--ds-gray-900);
-    font-size: var(--font-size-mini);
+    font-size: var(--font-size-micro);
     line-height: 16px;
     text-decoration: none;
     outline: none;
-    transition: color var(--default-transition-duration) var(--ease-in-out);
 
     &:focus-visible {
       box-shadow: var(--ds-focus-ring);
@@ -154,18 +105,28 @@
     @media (hover: hover) {
       &:hover {
         color: var(--ds-gray-1000);
+        text-decoration: underline;
+        text-underline-offset: 3px;
       }
     }
   }
 
   .ui-inline-citation-icon {
     display: flex;
+    flex-shrink: 0;
 
-    & :is(svg, img) {
+    & svg,
+    & img {
       width: 16px;
       height: 16px;
       border-radius: var(--radius-kbd);
     }
+  }
+
+  .ui-inline-citation-host {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-inline-citation-hint {
@@ -184,10 +145,12 @@
   }
 
   .ui-inline-citation-description {
+    display: -webkit-box;
     margin: 0;
+    overflow: hidden;
     color: var(--ds-gray-900);
-    font-size: var(--font-size-mini);
-    line-height: 18px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
 
   .ui-inline-citation-quote {
@@ -195,7 +158,14 @@
     padding-left: 12px;
     border-left: 2px solid var(--ds-gray-alpha-400);
     color: var(--ds-gray-900);
-    font-size: var(--font-size-mini);
-    line-height: 18px;
+    font-style: italic;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-inline-citation-text,
+    .ui-inline-citation-trigger,
+    .ui-inline-citation-popup {
+      transition: none;
+    }
   }
 }

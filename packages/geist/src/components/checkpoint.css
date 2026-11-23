@@ -2,18 +2,19 @@
   .ui-checkpoint {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
     min-width: 0;
     color: var(--ds-gray-900);
     font-family: inherit;
-    font-size: var(--font-size-mini);
-    line-height: 16px;
+    font-size: var(--font-size-small);
+    line-height: 20px;
 
     &::after {
       content: "";
-      order: 2;
       flex: 1;
+      min-width: 16px;
       height: 1px;
+      margin-left: 8px;
       background-color: var(--ds-gray-alpha-400);
     }
   }
@@ -21,6 +22,10 @@
   .ui-checkpoint-icon {
     display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
 
     & svg {
       width: 16px;
@@ -29,41 +34,58 @@
   }
 
   .ui-checkpoint-label {
-    font-weight: var(--font-weight-medium);
+    flex-shrink: 0;
+    padding-left: 4px;
     white-space: nowrap;
   }
 
   .ui-checkpoint-trigger {
-    order: 3;
     box-sizing: border-box;
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    height: 28px;
+    gap: 6px;
+    height: 32px;
     margin: 0;
     padding: 0 8px;
-    border: 1px solid transparent;
+    border: none;
     border-radius: var(--radius-control);
     background-color: transparent;
     color: var(--ds-gray-900);
     font: inherit;
     font-weight: var(--font-weight-medium);
+    white-space: nowrap;
     cursor: pointer;
     transition:
       background-color var(--default-transition-duration) var(--ease-in-out),
       color var(--default-transition-duration) var(--ease-in-out);
 
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
     &:focus-visible {
       outline: none;
-      background-color: var(--ds-gray-alpha-400);
       box-shadow: var(--ds-focus-ring);
     }
 
     @media (hover: hover) {
-      &:hover {
-        background-color: var(--ds-gray-alpha-400);
+      &:hover:not([data-disabled]) {
+        background-color: var(--ds-gray-alpha-200);
         color: var(--ds-gray-1000);
       }
+    }
+
+    &[data-disabled] {
+      color: var(--ds-gray-700);
+      cursor: not-allowed;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkpoint-trigger {
+      transition: none;
     }
   }
 }

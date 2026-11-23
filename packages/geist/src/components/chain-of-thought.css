@@ -21,12 +21,10 @@
 
   .ui-chain-of-thought-trigger {
     box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    align-self: flex-start;
     gap: 8px;
-    max-width: 100%;
-    min-height: 20px;
+    width: 100%;
     margin: 0;
     padding: 0;
     border: none;
@@ -55,14 +53,14 @@
     display: flex;
     flex-shrink: 0;
 
-    & svg,
-    & .ui-spinner {
+    & svg {
       width: 16px;
       height: 16px;
     }
   }
 
   .ui-chain-of-thought-title {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -78,10 +76,12 @@
     width: 16px;
     height: 16px;
     flex-shrink: 0;
-    transition: rotate var(--duration-normal) var(--ease-in-out);
+    margin-left: auto;
+    rotate: 90deg;
+    transition: rotate var(--default-transition-duration) var(--ease-in-out);
 
     [data-panel-open] > & {
-      rotate: 90deg;
+      rotate: -90deg;
     }
   }
 
@@ -106,95 +106,88 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    gap: 12px;
     height: var(--collapsible-panel-height);
-    padding: 8px 0 0;
+    padding-top: 16px;
     overflow: hidden;
     transition:
-      height var(--duration-normal) var(--ease-in-out),
-      padding-block var(--duration-normal) var(--ease-in-out),
-      opacity var(--duration-normal) var(--ease-in-out);
+      height var(--default-transition-duration) var(--ease-in-out),
+      padding-top var(--default-transition-duration) var(--ease-in-out),
+      opacity var(--default-transition-duration) var(--ease-in-out);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
+      padding-top: 0;
       opacity: 0;
     }
   }
 
   .ui-chain-of-thought-step {
     position: relative;
-    display: flex;
-    gap: 8px;
-    padding-bottom: 12px;
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    column-gap: 8px;
+    color: var(--ds-gray-900);
 
-    &::before {
+    &:not(:last-child)::after {
       content: "";
       position: absolute;
-      top: 22px;
-      bottom: 2px;
+      top: 24px;
+      bottom: -8px;
       left: 7.5px;
       width: 1px;
       background-color: var(--ds-gray-alpha-400);
-    }
-
-    &:last-child {
-      padding-bottom: 0;
-
-      &::before {
-        content: none;
-      }
     }
   }
 
   .ui-chain-of-thought-step-icon {
     display: flex;
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: var(--ds-gray-900);
+    align-items: center;
+    justify-content: center;
+    height: 20px;
 
-    & svg,
-    & .ui-spinner {
+    & svg {
       width: 16px;
       height: 16px;
     }
   }
 
-  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-icon {
-    color: var(--ds-gray-1000);
-  }
-
   .ui-chain-of-thought-step-body {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 2px;
     min-width: 0;
   }
 
   .ui-chain-of-thought-step-label {
     margin: 0;
-    color: var(--ds-gray-900);
-  }
-
-  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-label {
-    color: var(--ds-gray-1000);
-  }
-
-  .ui-chain-of-thought-step[data-status="error"] .ui-chain-of-thought-step-label {
-    color: var(--ds-red-900);
   }
 
   .ui-chain-of-thought-step-description {
-    margin: -4px 0 0;
+    margin: 0;
     color: var(--ds-gray-900);
     font-size: var(--font-size-micro);
     line-height: 16px;
+  }
+
+  .ui-chain-of-thought-step:is([data-status="active"], [data-status="running"]) {
+    color: var(--ds-gray-1000);
+  }
+
+  .ui-chain-of-thought-step[data-status="pending"] {
+    color: var(--ds-gray-700);
+  }
+
+  .ui-chain-of-thought-step[data-status="error"] .ui-chain-of-thought-step-icon {
+    color: var(--ds-red-900);
   }
 
   .ui-chain-of-thought-results {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-top: 6px;
   }
 
   .ui-chain-of-thought-result {
@@ -203,17 +196,27 @@
     align-items: center;
     gap: 4px;
     height: 22px;
-    padding: 0 8px;
+    padding: 2px 8px;
     border-radius: var(--radius-rounded);
     background-color: var(--ds-gray-100);
     color: var(--ds-gray-1000);
     font-size: var(--font-size-micro);
-    font-weight: var(--font-weight-medium);
     line-height: 16px;
     white-space: nowrap;
+
+    & svg,
+    & img {
+      width: 12px;
+      height: 12px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-chain-of-thought-chevron,
+    .ui-chain-of-thought-content {
+      transition: none;
+    }
+
     .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
       animation: none;
       background: none;

@@ -7,7 +7,7 @@
     color: var(--ds-gray-1000);
     font-family: inherit;
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: 22.75px;
   }
 
   .ui-message[data-from="user"] {
@@ -28,23 +28,21 @@
 
   .ui-message[data-from="user"] .ui-message-content {
     box-sizing: border-box;
+    gap: 8px;
     max-width: 80%;
-    padding: 12px 16px;
+    min-height: 40px;
+    padding: 8px 16px;
     border-radius: var(--radius-menu);
-    background-color: var(--ds-gray-100);
-    color: var(--ds-gray-1000);
+    background-color: var(--ds-message-user-bg);
+    color: var(--ds-message-user-text);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-message-actions {
     display: flex;
     align-items: center;
-    gap: 2px;
-    margin-left: -6px;
-  }
-
-  .ui-message[data-from="user"] .ui-message-actions {
-    margin-right: -6px;
-    margin-left: 0;
+    gap: 0;
   }
 
   .ui-message-action {
@@ -52,14 +50,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     margin: 0;
     padding: 0;
-    border: 1px solid transparent;
+    border: none;
     border-radius: var(--radius-control);
     background-color: transparent;
-    color: var(--ds-gray-900);
+    color: var(--ds-gray-800);
     cursor: pointer;
     transition:
       background-color var(--default-transition-duration) var(--ease-in-out),
@@ -72,13 +70,12 @@
 
     &:focus-visible {
       outline: none;
-      background-color: var(--ds-gray-alpha-400);
       box-shadow: var(--ds-focus-ring);
     }
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--ds-gray-alpha-400);
+        background-color: var(--ds-gray-alpha-200);
         color: var(--ds-gray-1000);
       }
     }
@@ -88,8 +85,14 @@
     }
 
     &[data-disabled] {
-      color: var(--ds-gray-700);
+      color: var(--ds-gray-600);
       cursor: not-allowed;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-message-action {
+      transition: none;
     }
   }
 }

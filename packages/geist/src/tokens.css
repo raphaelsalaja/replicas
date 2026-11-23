@@ -153,6 +153,9 @@
   --ds-composer-ease: cubic-bezier(0.31, 0.1, 0.08, 0.96);
   --ds-material-menu-border: var(--ds-gray-alpha-400);
 
+  --ds-message-user-bg: var(--ds-gray-1000);
+  --ds-message-user-text: var(--ds-background-100);
+
   --ds-terminal-bg: hsl(0 0% 9%);
   --ds-terminal-ring: var(--ds-gray-alpha-400);
   --ds-terminal-divider: #ffffff24;
@@ -445,6 +448,9 @@
   --ds-composer-border: var(--ds-gray-400);
   --ds-composer-border-focus: var(--ds-gray-500);
   --ds-material-menu-border: var(--ds-gray-300);
+
+  --ds-message-user-bg: var(--ds-gray-100);
+  --ds-message-user-text: var(--ds-gray-1000);
 
   --ds-terminal-bg: hsl(0 0% 4%);
   --ds-terminal-ring: var(--ds-gray-alpha-400);
