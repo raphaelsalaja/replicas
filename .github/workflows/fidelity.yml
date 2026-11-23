@@ -107,7 +107,7 @@ jobs:
           add-paths: fidelity/references
           commit-message: "chore(fidelity): refresh references"
           title: "chore(fidelity): refresh references"
-          body: Values and screenshots recaptured from the real apps by the scheduled fidelity job. Merging this makes the PR diff check compare against them.
+          body: Values recaptured from the real apps by the scheduled fidelity job. The screenshots are in this run's references artifacts. Merging this makes the PR diff check compare against them.
 
   diff:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
