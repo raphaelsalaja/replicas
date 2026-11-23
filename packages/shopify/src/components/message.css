@@ -84,6 +84,15 @@
     opacity: 1;
   }
 
+  .ui-message-timestamp {
+    margin-inline-start: var(--p-space-150);
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-300);
+    line-height: var(--p-font-line-height-400);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
   .ui-message-action {
     box-sizing: border-box;
     display: inline-flex;

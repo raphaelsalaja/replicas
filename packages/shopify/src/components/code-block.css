@@ -106,7 +106,7 @@
     margin: 0;
     padding: var(--p-space-200) var(--p-space-300);
     overflow: auto;
-    color: var(--p-color-text);
+    color: var(--p-color-code-text);
     font-family: var(--p-font-family-mono);
     font-size: var(--p-font-size-300);
     line-height: var(--p-font-line-height-500);
@@ -153,6 +153,32 @@
       color: var(--p-color-text-disabled);
       text-align: right;
       user-select: none;
+    }
+  }
+
+  .ui-code-block-token {
+    &[data-token="keyword"] {
+      color: var(--p-color-code-text-keyword);
+    }
+
+    &[data-token="string"] {
+      color: var(--p-color-code-text-string);
+    }
+
+    &[data-token="number"] {
+      color: var(--p-color-code-text-number);
+    }
+
+    &[data-token="function"] {
+      color: var(--p-color-code-text-function);
+    }
+
+    &[data-token="type"] {
+      color: var(--p-color-code-text-type);
+    }
+
+    &[data-token="comment"] {
+      color: var(--p-color-code-text-comment);
     }
   }
 

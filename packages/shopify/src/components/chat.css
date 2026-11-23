@@ -1,3 +1,15 @@
+@keyframes shopify-chat-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
 [data-style="shopify"] {
   .ui-chat {
     position: relative;
@@ -5,6 +17,10 @@
     flex-direction: column;
     min-width: 0;
     min-height: 0;
+    overflow: hidden;
+    border-radius: var(--sidekick-card-radius);
+    background-color: var(--p-color-bg-surface);
+    box-shadow: var(--p-shadow-100);
     color: var(--p-color-text);
     font-family: var(--p-font-family-sans);
     font-size: var(--p-font-size-325);
@@ -32,7 +48,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--p-space-300);
-    padding: var(--p-space-300) var(--p-space-400) var(--p-space-1000);
+    padding: var(--p-space-200) var(--p-space-400) var(--p-space-400);
 
     & > .ui-message[data-from="user"] + .ui-message:not([data-from="user"]) {
       margin-block-start: var(--p-space-100);
@@ -89,6 +105,91 @@
     }
   }
 
+  .ui-chat-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--p-space-100);
+    min-width: 0;
+    padding: var(--sidekick-chat-card-spacing) var(--p-space-300);
+
+    & > .ui-button[data-icon-only] {
+      width: var(--p-height-700);
+      min-width: var(--p-height-700);
+      height: var(--p-height-700);
+      min-height: var(--p-height-700);
+      padding: 0;
+      border-radius: var(--p-border-radius-full);
+      background-color: var(--p-color-bg-surface);
+      box-shadow: var(--p-shadow-100);
+      color: var(--p-color-icon);
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--p-color-bg-surface-hover);
+        }
+      }
+
+      &:active {
+        background-color: var(--p-color-bg-surface-active);
+      }
+    }
+  }
+
+  .ui-chat-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ui-chat-typing {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: var(--p-space-100);
+    height: var(--p-font-line-height-500);
+    padding-inline: var(--p-space-050);
+    transition: opacity var(--p-motion-duration-500) var(--p-motion-ease-in-out);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .ui-chat-typing-dot {
+    width: var(--p-space-150);
+    height: var(--p-space-150);
+    border-radius: var(--p-border-radius-full);
+    background-color: var(--p-color-icon-secondary);
+    animation: shopify-chat-typing calc(var(--p-motion-duration-400) * 3) var(--p-motion-ease-in-out) infinite;
+
+    &:nth-child(2) {
+      animation-delay: var(--p-motion-duration-200);
+    }
+
+    &:nth-child(3) {
+      animation-delay: var(--p-motion-duration-400);
+    }
+  }
+
+  .ui-chat-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: var(--p-space-200);
+    padding: 0 var(--p-space-300) var(--p-space-300);
+  }
+
+  .ui-chat-disclaimer {
+    display: none;
+  }
+
   .ui-chat-empty {
     display: flex;
     flex: 1;
@@ -126,6 +227,14 @@
       &:active {
         scale: none;
       }
+    }
+
+    .ui-chat-typing {
+      transition: none;
+    }
+
+    .ui-chat-typing-dot {
+      animation: none;
     }
   }
 }

@@ -1,4 +1,8 @@
 [data-style="shopify"] {
+  .ui-suggestion-icon {
+    display: none;
+  }
+
   .ui-suggestion-list {
     display: flex;
     flex-direction: column;
