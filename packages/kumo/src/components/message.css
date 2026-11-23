@@ -1,0 +1,128 @@
+[data-style="kumo"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    color: var(--text-color-kumo-strong);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: var(--letter-spacing-chat);
+
+    &::before {
+      content: "Assistant" / "";
+      color: var(--text-color-kumo-strong);
+      font-weight: 500;
+      line-height: 18px;
+    }
+  }
+
+  .ui-message[data-from="user"] {
+    color: var(--text-color-kumo-subtle);
+
+    &::before {
+      content: "You" / "";
+      color: var(--text-color-kumo-subtle);
+    }
+  }
+
+  .ui-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    overflow-wrap: break-word;
+
+    & > p,
+    & p {
+      margin: 0;
+    }
+
+    .ui-message[data-from="user"] > & {
+      white-space: pre-wrap;
+    }
+
+    & a {
+      color: var(--text-color-kumo-link);
+      text-decoration: none;
+    }
+
+    & code:not(pre code) {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background-color: var(--color-kumo-tint);
+      font-family: var(--font-monospace);
+      font-size: 0.9em;
+    }
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 4px 0 0 -6px;
+  }
+
+  .ui-message-timestamp {
+    margin-left: 8px;
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: var(--letter-spacing-chat);
+    white-space: nowrap;
+  }
+
+  .ui-message-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--text-color-kumo-subtle);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-default),
+      color var(--duration-fast) var(--ease-default);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-kumo-tint);
+        color: var(--text-color-kumo-default);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    &[data-pressed] {
+      background-color: var(--color-kumo-tint);
+      color: var(--text-color-kumo-strong);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-message-action {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,172 @@
+[data-style="clerk"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--clerk-chat-prose);
+    font-family: inherit;
+    font-size: var(--clerk-font-size-chat);
+    line-height: var(--clerk-line-height-chat);
+  }
+
+  .ui-message[data-from="user"] {
+    align-items: flex-end;
+  }
+
+  .ui-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    max-width: 95%;
+    overflow-wrap: anywhere;
+
+    & > :is(p, ul, ol) {
+      margin: 0;
+    }
+
+    & :where(ul, ol) {
+      padding-left: 40px;
+    }
+
+    & :where(li > input[type="checkbox"]) {
+      width: 13px;
+      height: 13px;
+      margin: 3px 3px 3px 4px;
+      vertical-align: -2px;
+    }
+
+    & :where(strong, b) {
+      color: var(--clerk-chat-strong);
+      font-weight: var(--font-weight-bold);
+    }
+
+    & :where(h3) {
+      margin: 8px 0 0;
+      color: var(--clerk-chat-heading);
+      font-size: 1.17em;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.6;
+    }
+
+    & :where(a) {
+      color: var(--clerk-chat-link);
+      font-weight: var(--font-weight-medium);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    & :where(:not(pre) > code) {
+      padding: 3px 6px;
+      border: 1px solid var(--clerk-chat-inline-code-border);
+      border-radius: var(--clerk-radius-lg);
+      background-color: var(--clerk-chat-inline-code-bg);
+      color: var(--clerk-chat-inline-code-text);
+      font-family: var(--font-monospace);
+      font-size: 13px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    & :where(pre:not([class])) {
+      margin: 0;
+      padding: 12px 44px 12px 16px;
+      overflow-x: auto;
+      border-radius: var(--clerk-radius-xl);
+      background-color: var(--clerk-chat-code-bg);
+      box-shadow: var(--clerk-shadow-chat-code);
+      color: var(--clerk-chat-code-text);
+      font-family: var(--font-monospace);
+      font-size: 13px;
+      line-height: 1.5;
+      scrollbar-color: var(--clerk-chat-code-scrollbar) transparent;
+    }
+
+    & :where(table) {
+      border-collapse: collapse;
+    }
+
+    & :where(th, td) {
+      padding: 1px;
+      vertical-align: middle;
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-content {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: var(--clerk-radius-lg) var(--clerk-radius-lg) 3px var(--clerk-radius-lg);
+    background-color: var(--clerk-chat-primary-bg);
+    color: var(--clerk-chat-primary-text);
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-left: -4px;
+  }
+
+  .ui-message[data-from="user"] .ui-message-actions {
+    margin-right: -4px;
+    margin-left: 0;
+  }
+
+  .ui-message-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--clerk-radius-md);
+    background-color: transparent;
+    color: var(--clerk-chat-muted-text);
+    opacity: 0.72;
+    cursor: pointer;
+    outline: 0;
+    transition-property: color, opacity, box-shadow;
+    transition-duration: var(--duration-chat-ghost);
+    transition-timing-function: var(--clerk-chat-ease);
+
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:focus-visible {
+      opacity: 1;
+      box-shadow: var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        opacity: 1;
+      }
+    }
+
+    &[data-pressed] {
+      color: var(--clerk-chat-text);
+      opacity: 1;
+    }
+
+    &[data-disabled] {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-message-action:not(:first-child),
+  .ui-message-timestamp {
+    display: none;
+  }
+}

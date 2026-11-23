@@ -505,8 +505,7 @@ html:has(.nav-sheet[open]) {
   border-radius: 0;
 }
 
-.style-scope-portal {
-  position: relative;
+.style-scope-portal [data-base-ui-portal] > * {
   z-index: 1;
 }
 
@@ -635,7 +634,7 @@ html:has(.nav-sheet[open]) {
   background: var(--docs-code-bg);
 }
 
-.content :not(pre) > code {
+.content :not(pre) > code:not(.demo-stage *) {
   background: var(--docs-hover);
   font-family: var(--docs-mono);
   font-size: inherit;

@@ -1,0 +1,203 @@
+[data-style="kumo"] {
+  .ui-chat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+  }
+
+  .ui-chat-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 0 0 0 4px;
+    border-bottom: 1px solid var(--color-kumo-hairline);
+  }
+
+  .ui-chat-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--text-color-kumo-strong);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: var(--letter-spacing-chat);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chat-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    anchor-name: --kumo-chat-footer;
+  }
+
+  .ui-chat-disclaimer {
+    margin: 0;
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: var(--letter-spacing-chat);
+    text-align: center;
+  }
+
+  .ui-chat-typing {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+  }
+
+  .ui-chat-typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--text-color-kumo-subtle);
+    animation: kumo-chat-typing 1.2s var(--ease-default) infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+  }
+
+  .ui-chat-viewport {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-kumo-fill) transparent;
+    mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  }
+
+  .ui-chat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px 4px;
+  }
+
+  .ui-chat-scroll-button {
+    position: absolute;
+    bottom: calc(anchor(--kumo-chat-footer top, 0px) + 12px);
+    left: 50%;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-md);
+    color: var(--text-color-kumo-default);
+    cursor: pointer;
+    outline: none;
+    translate: -50% 0;
+    transition: background-color var(--duration-fast) var(--ease-default);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-kumo-tint);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow:
+        0 0 0 2px var(--color-kumo-brand),
+        var(--shadow-md);
+    }
+  }
+
+  .ui-chat-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px;
+    text-align: center;
+
+    & > svg,
+    & > :is(span, div):first-child:not(:only-child) {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 8px;
+      border-radius: 8px;
+      background-color: var(--color-kumo-tint);
+      color: var(--text-color-kumo-default);
+    }
+  }
+
+  .ui-chat-empty-title {
+    margin: 0;
+    color: var(--text-color-kumo-default);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: var(--letter-spacing-chat);
+  }
+
+  .ui-chat-empty-description {
+    max-width: 320px;
+    margin: -12px 0 0;
+    color: var(--text-color-kumo-subtle);
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: var(--letter-spacing-chat);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chat-scroll-button {
+      transition: none;
+    }
+
+    .ui-chat-typing-dot {
+      animation: none;
+      opacity: 0.6;
+    }
+  }
+}
+
+@keyframes kumo-chat-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    translate: 0 0;
+  }
+
+  30% {
+    opacity: 1;
+    translate: 0 -2px;
+  }
+}

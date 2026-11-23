@@ -1,0 +1,44 @@
+@keyframes palermo-shimmer-sweep {
+  from {
+    background-position: 100% center;
+  }
+
+  to {
+    background-position: 0% center;
+  }
+}
+
+[data-style="palermo"] {
+  .ui-shimmer {
+    --shimmer-spread: 16px;
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    padding-block: 4px;
+    background-image:
+      linear-gradient(
+        90deg,
+        #0000 calc(50% - var(--shimmer-spread)),
+        var(--text-primary),
+        #0000 calc(50% + var(--shimmer-spread))
+      ),
+      linear-gradient(var(--text-tertiary), var(--text-tertiary));
+    background-position: 100% center;
+    background-repeat: no-repeat, padding-box;
+    background-size: 250% 100%, auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-family: inherit;
+    font-size: inherit;
+    animation: palermo-shimmer-sweep var(--duration-shimmer) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shimmer {
+      animation: none;
+      background: none;
+      color: var(--text-tertiary);
+    }
+  }
+}

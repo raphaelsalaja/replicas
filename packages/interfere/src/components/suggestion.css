@@ -1,0 +1,91 @@
+[data-style="interfere"] {
+  .ui-suggestion-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .ui-suggestion {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--color-border-default);
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--color-secondary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    white-space: nowrap;
+    cursor: default;
+    outline: none;
+    transition-property: color, background-color, scale;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-out);
+
+    & > svg {
+      width: 14px;
+      height: 14px;
+      color: var(--color-tertiary-foreground);
+    }
+
+    &:has(> .ui-suggestion-icon) {
+      padding-inline-start: 8px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-transparent-hover);
+        color: var(--color-primary-foreground);
+      }
+
+      &:hover > .ui-suggestion-icon {
+        color: var(--color-secondary-foreground);
+      }
+    }
+
+    &:active {
+      scale: 0.98;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 1px var(--focus-ring);
+    }
+
+    &:disabled,
+    &[data-disabled] {
+      color: var(--color-disabled-foreground);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:active {
+        scale: none;
+      }
+    }
+  }
+
+  .ui-suggestion-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--color-tertiary-foreground);
+    transition: color var(--default-transition-duration) var(--ease-out);
+
+    & > svg,
+    & > img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

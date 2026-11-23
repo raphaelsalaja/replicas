@@ -1,0 +1,144 @@
+[data-style="linear"] {
+  .ui-files-changed {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    box-shadow:
+      0 0 0 0.5px var(--card-ring),
+      var(--shadow-low);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+  }
+
+  .ui-files-changed-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 8px 0 14px;
+    border-bottom: 0.5px solid var(--border-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-files-changed-title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-additions {
+    color: var(--status-green);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-files-changed-deletions {
+    color: var(--danger-text);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-files-changed-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+
+    & .ui-button[data-variant="ghost"] {
+      border-color: transparent;
+    }
+  }
+
+  .ui-files-changed-list {
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+  }
+
+  .ui-files-changed-file {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 32px;
+    padding: 0 14px;
+    transition: background-color var(--speed-highlight-fade-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--fill-subtle);
+        transition-duration: var(--speed-highlight-fade-in);
+      }
+    }
+  }
+
+  .ui-files-changed-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--text-quaternary);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-files-changed-file[data-change="added"] .ui-files-changed-icon {
+    color: var(--status-green);
+  }
+
+  .ui-files-changed-file[data-change="deleted"] .ui-files-changed-icon {
+    color: var(--danger-text);
+  }
+
+  .ui-files-changed-file[data-change="renamed"] .ui-files-changed-icon {
+    color: var(--status-yellow);
+  }
+
+  .ui-files-changed-path {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--font-size-small);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-directory {
+    color: var(--text-tertiary);
+  }
+
+  .ui-files-changed-name {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-files-changed-file[data-change="deleted"] .ui-files-changed-name {
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+    text-decoration-color: var(--text-quaternary);
+  }
+
+  .ui-files-changed-stats {
+    display: flex;
+    flex-shrink: 0;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+
+    & .ui-files-changed-additions,
+    & .ui-files-changed-deletions {
+      font-weight: var(--font-weight-normal);
+    }
+  }
+}

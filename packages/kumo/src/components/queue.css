@@ -1,0 +1,191 @@
+[data-style="kumo"] {
+  .ui-queue {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-kumo-line);
+    border-radius: var(--radius-chat-card);
+    background-color: var(--color-kumo-base);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: var(--letter-spacing-chat);
+  }
+
+  .ui-queue-section {
+    display: flex;
+    flex-direction: column;
+
+    & + & {
+      border-top: 1px solid var(--color-kumo-hairline);
+    }
+  }
+
+  .ui-queue-section-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border: 0;
+    background: none;
+    color: var(--text-color-kumo-default);
+    font: inherit;
+    font-weight: 500;
+    line-height: 16px;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--duration-fast) var(--ease-default);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-kumo-tint);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+    }
+  }
+
+  .ui-queue-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--text-color-kumo-strong);
+    transition: transform var(--duration-popup) var(--ease-default);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-queue-section-label {
+    min-width: 0;
+  }
+
+  .ui-queue-section-count {
+    flex-shrink: 0;
+    padding: 0 6px;
+    border-radius: 9999px;
+    background-color: var(--color-kumo-badge-secondary);
+    color: var(--text-color-kumo-badge-neutral-subtle);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: normal;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-queue-section-content {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    transition:
+      height var(--duration-popup) var(--ease-out),
+      opacity var(--duration-popup) var(--ease-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      opacity: 0;
+    }
+
+    &[hidden]:not([hidden="until-found"]) {
+      display: none;
+    }
+  }
+
+  .ui-queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0 6px 8px;
+    list-style: none;
+  }
+
+  .ui-queue-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background-color var(--duration-fast) var(--ease-default);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-kumo-tint);
+      }
+    }
+  }
+
+  .ui-queue-item-indicator {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 1px 0 0 18px;
+    border-radius: 4px;
+    background-color: var(--color-kumo-base);
+    box-shadow: inset 0 0 0 1px var(--color-kumo-interact);
+    color: var(--text-color-kumo-inverse);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0;
+    }
+
+    .ui-queue-item[data-done] > & {
+      background-color: var(--color-kumo-contrast);
+      box-shadow: none;
+
+      & svg {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ui-queue-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-queue-item-label {
+    color: var(--text-color-kumo-default);
+
+    .ui-queue-item[data-done] & {
+      color: var(--text-color-kumo-subtle);
+      text-decoration: line-through;
+      text-decoration-color: var(--color-kumo-interact);
+    }
+  }
+
+  .ui-queue-item-description {
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-queue-section-trigger,
+    .ui-queue-chevron,
+    .ui-queue-section-content,
+    .ui-queue-item {
+      transition: none;
+    }
+  }
+}

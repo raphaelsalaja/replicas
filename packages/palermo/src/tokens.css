@@ -51,6 +51,12 @@
   --color-cyan-emphasis: lab(37.3358% -37.1616 -15.1646);
   --color-yellow-brand: #fbbc05;
 
+  --color-code-comment: #6a737d;
+  --color-code-keyword: #d73a49;
+  --color-code-entity: #6f42c1;
+  --color-code-constant: #005cc5;
+  --color-code-string: #032f62;
+
   --color-bg-red: var(--color-red-muted-fill);
   --color-bg-blue: var(--color-blue-muted-fill);
   --color-bg-green: var(--color-green-muted-fill);
@@ -153,6 +159,7 @@
   --font-monospace:
     "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --font-system: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   --font-size-micro: 0.625rem;
   --font-size-mini: 0.75rem;
@@ -189,6 +196,27 @@
   --radius-10: 10px;
   --radius-12: 12px;
   --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-composer: var(--radius-20);
+
+  --line-height-chat: 22px;
+
+  --composer-working-accent: var(--color-fill-blue);
+  --composer-working-spectrum: linear-gradient(
+    90deg,
+    var(--composer-working-accent) 0%,
+    var(--composer-working-accent) 5%,
+    color-mix(in oklch, var(--composer-working-accent) 72%, var(--color-bg-base)) 16%,
+    color-mix(in oklch, var(--composer-working-accent) 28%, var(--color-bg-base)) 22%,
+    color-mix(in oklch, var(--composer-working-accent) 90%, var(--color-bg-base)) 34%,
+    color-mix(in oklch, var(--composer-working-accent) 18%, var(--color-bg-base)) 44%,
+    var(--color-bg-base) 50%,
+    color-mix(in oklch, var(--composer-working-accent) 40%, var(--color-bg-base)) 55%,
+    var(--composer-working-accent) 62%,
+    color-mix(in oklch, var(--composer-working-accent) 55%, var(--color-bg-base)) 78%,
+    color-mix(in oklch, var(--composer-working-accent) 12%, var(--color-bg-base)) 86%,
+    var(--composer-working-accent) 100%
+  );
 
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
@@ -205,6 +233,7 @@
   --default-transition-timing-function: var(--ease-in-out);
 
   --duration-fast: 100ms;
+  --duration-reveal: 120ms;
   --default-transition-duration: 150ms;
   --duration-fade: 200ms;
   --duration-smooth: 250ms;
@@ -216,6 +245,8 @@
   --duration-progress: 1.4s;
   --duration-spin-bar: 1.5s;
   --duration-pulse: 2s;
+  --duration-shimmer: 1s;
+  --duration-working-fade: 280ms;
 
   --speed-quick: var(--duration-fast);
   --speed-highlight-fade-out: 0s;
@@ -278,6 +309,12 @@
   --color-cyan-border: lab(31.3499% -31.0288 -12.6693 / 0.3);
   --color-cyan-muted-fill: lab(17.2342% -24.7161 -10.0814 / 0.7);
   --color-cyan-emphasis: color-mix(in oklch, var(--color-cyan-base) 90%, lab(100% 0 0));
+
+  --color-code-comment: #8b949e;
+  --color-code-keyword: #ff7b72;
+  --color-code-entity: #d2a8ff;
+  --color-code-constant: #79c0ff;
+  --color-code-string: #a5d6ff;
 
   --color-control-bg: #252423;
   --color-control-hover: #31302e;

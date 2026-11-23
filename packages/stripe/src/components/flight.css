@@ -1,0 +1,178 @@
+[data-style="stripe"] {
+  .ui-flight {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-medium);
+    background-color: var(--card-bg);
+    color: var(--color-text);
+    font-family: var(--font-family-typeface);
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-flight-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .ui-flight-airline {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ui-flight-number {
+    flex-shrink: 0;
+    color: var(--color-text-subdued);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-flight-status {
+    --status-color: var(--color-on-feedback-neutral);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    margin-left: auto;
+    padding: 1px 6px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-xsmall);
+    background-color: var(--color-background-surface);
+    color: var(--status-color);
+    font-size: var(--font-label-small);
+    line-height: var(--line-height-small);
+    white-space: nowrap;
+  }
+
+  .ui-flight:is([data-status="on-time"], [data-status="landed"]) .ui-flight-status {
+    --status-color: var(--color-on-feedback-success);
+  }
+
+  .ui-flight[data-status="delayed"] .ui-flight-status {
+    --status-color: var(--color-on-feedback-attention);
+  }
+
+  .ui-flight[data-status="cancelled"] .ui-flight-status {
+    --status-color: var(--color-on-feedback-critical);
+  }
+
+  .ui-flight-route {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .ui-flight-endpoint {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    &:last-child {
+      align-items: flex-end;
+      text-align: right;
+    }
+  }
+
+  .ui-flight-time {
+    color: var(--color-text);
+    font-size: var(--font-heading-large);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-xxlarge);
+  }
+
+  .ui-flight-code {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .ui-flight-city {
+    color: var(--color-text-subdued);
+    font-size: var(--font-label-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-flight-path {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    color: var(--color-text-subdued);
+    font-size: var(--font-label-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-flight-line {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    color: var(--color-icon-subdued);
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--color-border);
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      margin: 0 8px;
+    }
+  }
+
+  .ui-flight[data-status="cancelled"] .ui-flight-line {
+    color: var(--color-on-feedback-critical);
+
+    &::before,
+    &::after {
+      background-image: linear-gradient(to right, var(--color-border) 50%, transparent 0);
+      background-color: transparent;
+      background-size: 6px 1px;
+    }
+  }
+
+  .ui-flight-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 16px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .ui-flight-detail {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text-subdued);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ui-flight-price {
+    flex-shrink: 0;
+    color: var(--color-text);
+    font-size: var(--font-label-large);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-large);
+  }
+}

@@ -1,0 +1,134 @@
+[data-style="kumo"] {
+  .ui-files-changed {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ui-files-changed-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 8px 0 16px;
+    border-bottom: 1px solid var(--color-kumo-hairline);
+    background-color: var(--color-kumo-elevated);
+  }
+
+  .ui-files-changed-title {
+    color: var(--text-color-kumo-strong);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .ui-files-changed-additions,
+  .ui-files-changed-deletions {
+    font-family: var(--font-monospace);
+    font-size: 12px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-files-changed-additions {
+    color: var(--text-color-kumo-success);
+  }
+
+  .ui-files-changed-deletions {
+    color: var(--text-color-kumo-danger);
+  }
+
+  .ui-files-changed-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .ui-files-changed-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+  }
+
+  .ui-files-changed-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 16px;
+    transition: background-color var(--duration-fast) var(--ease-default);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-kumo-tint);
+      }
+    }
+  }
+
+  .ui-files-changed-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-color-kumo-subtle);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-files-changed-path {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-monospace);
+    font-size: 13px;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-directory {
+    color: var(--text-color-kumo-subtle);
+  }
+
+  .ui-files-changed-name {
+    color: var(--text-color-kumo-default);
+  }
+
+  .ui-files-changed-file[data-change="added"] .ui-files-changed-name {
+    color: var(--text-color-kumo-success);
+  }
+
+  .ui-files-changed-file[data-change="deleted"] .ui-files-changed-name {
+    color: var(--text-color-kumo-danger);
+    text-decoration: line-through;
+  }
+
+  .ui-files-changed-file[data-change="renamed"] .ui-files-changed-name {
+    color: var(--text-color-kumo-info);
+  }
+
+  .ui-files-changed-stats {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-files-changed-file {
+      transition: none;
+    }
+  }
+}

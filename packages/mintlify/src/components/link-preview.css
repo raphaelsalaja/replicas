@@ -1,0 +1,110 @@
+[data-style="mintlify"] {
+  .ui-link-preview {
+    box-sizing: border-box;
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--card-ring);
+    border-radius: 16px;
+    background-color: var(--card-bg);
+    color: var(--card-text);
+    font-family: var(--font-regular);
+    text-decoration: none;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transition: border-color var(--duration-short) var(--ease-in-out);
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--assistant-accent);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  .ui-link-preview-media {
+    display: block;
+    flex-shrink: 0;
+    width: 168px;
+    border-right: 1px solid var(--card-ring);
+    background-color: var(--codegroup-bg);
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+    }
+  }
+
+  .ui-link-preview-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 16px 20px;
+  }
+
+  .ui-link-preview-site {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--assistant-text-muted);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-link-preview-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: var(--step-bg);
+    color: var(--step-text);
+    font-size: 9px;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+
+    & :is(svg, img) {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .ui-link-preview-title {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--card-title);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-semibold);
+    line-height: 24px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .ui-link-preview-description {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-link-preview {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,189 @@
+@keyframes geist-terminal-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+[data-style="geist"] {
+  .ui-terminal {
+    --ghost-text: var(--ds-terminal-text);
+    --ghost-text-hover: var(--ds-terminal-text);
+    --ghost-bg-hover: var(--ds-terminal-hover);
+    --ds-focus-ring: 0 0 0 2px var(--ds-terminal-bg), 0 0 0 4px var(--ds-blue-900);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: var(--ds-terminal-bg);
+    box-shadow: 0 0 0 1px var(--ds-terminal-ring);
+    color: var(--ds-terminal-text);
+    color-scheme: dark;
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-terminal-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 45px;
+    padding: 6px 8px 6px 16px;
+    border-bottom: 1px solid var(--ds-terminal-divider);
+  }
+
+  .ui-terminal-title {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    color: var(--ds-terminal-muted);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6.5 8 3 11.5M8 12h5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+  }
+
+  .ui-terminal-title + .ui-terminal-command {
+    padding-left: 8px;
+    border-left: 1px solid var(--ds-terminal-divider);
+  }
+
+  .ui-terminal-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--ds-terminal-muted);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--default-transition-duration) var(--ease-in-out),
+      color var(--default-transition-duration) var(--ease-in-out);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ds-terminal-hover);
+        color: var(--ds-terminal-text);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--ds-focus-ring);
+    }
+
+    &[data-copied] {
+      color: var(--ds-terminal-green);
+    }
+  }
+
+  .ui-terminal-command {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: var(--ds-terminal-muted);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-terminal-prompt {
+    color: var(--ds-terminal-faint);
+    user-select: none;
+  }
+
+  .ui-terminal-status {
+    flex-shrink: 0;
+    color: var(--ds-terminal-muted);
+    font-size: var(--font-size-micro);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-terminal[data-status="error"] .ui-terminal-status {
+    color: var(--ds-terminal-red);
+  }
+
+  .ui-terminal[data-status="done"] .ui-terminal-status {
+    color: var(--ds-terminal-green);
+  }
+
+  .ui-terminal-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ui-terminal-output {
+    box-sizing: border-box;
+    max-height: 384px;
+    margin: 0;
+    padding: 16px;
+    overflow: auto;
+    color: var(--ds-terminal-text);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: 22px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--ds-blue-900);
+    }
+  }
+
+  .ui-terminal[data-status="running"] .ui-terminal-output::after {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 1.15em;
+    margin-left: 1px;
+    background-color: var(--ds-terminal-text);
+    vertical-align: text-bottom;
+    animation: geist-terminal-cursor 1s steps(1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-terminal[data-status="running"] .ui-terminal-output::after {
+      animation: none;
+    }
+
+    .ui-terminal-copy {
+      transition: none;
+    }
+  }
+}

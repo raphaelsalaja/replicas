@@ -1,0 +1,98 @@
+[data-style="notion"] {
+  .ui-place {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-menu);
+    background-color: var(--c-bacEle);
+    box-shadow: var(--c-shaOutSm);
+    color: var(--c-texPri);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-place-media {
+    position: relative;
+    display: block;
+    height: 128px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--ca-borSecTra);
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .ui-place-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    color: var(--c-redTexAccPri);
+    translate: -50% -100%;
+
+    & svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .ui-place-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px 0;
+  }
+
+  .ui-place-title {
+    color: var(--c-texPri);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-semibold);
+    line-height: 24px;
+  }
+
+  .ui-place-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--c-texPri);
+    font-variant-numeric: tabular-nums;
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      color: var(--c-yelTexAccPri);
+    }
+  }
+
+  .ui-place-rating-count {
+    color: var(--c-texSec);
+  }
+
+  .ui-place-meta,
+  .ui-place-address {
+    color: var(--c-texSec);
+  }
+
+  .ui-place-hours {
+    color: var(--c-redTexAccPri);
+
+    &[data-open] {
+      color: var(--c-greTexSec);
+    }
+  }
+
+  .ui-place-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px 14px;
+  }
+}

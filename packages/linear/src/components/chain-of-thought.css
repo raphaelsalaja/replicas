@@ -1,0 +1,244 @@
+@keyframes linear-chain-of-thought-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+[data-style="linear"] {
+  .ui-chain-of-thought {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--text-tertiary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+  }
+
+  .ui-chain-of-thought-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    max-width: 100%;
+    height: 24px;
+    margin: 0 0 0 -6px;
+    padding: 0 6px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--text-tertiary);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: default;
+    transition:
+      background-color var(--speed-highlight-fade-out),
+      color var(--speed-highlight-fade-out);
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--fill-subtle);
+        color: var(--text-secondary);
+        transition-duration: var(--speed-highlight-fade-in);
+      }
+    }
+  }
+
+  .ui-chain-of-thought-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-quaternary);
+
+    & svg,
+    & .ui-spinner {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-chain-of-thought-title {
+    overflow: hidden;
+    font-weight: var(--font-weight-normal);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chain-of-thought-description {
+    flex-shrink: 0;
+    color: var(--text-quaternary);
+    font-variant-numeric: tabular-nums;
+
+    &::before {
+      content: "·";
+      margin-right: 6px;
+    }
+  }
+
+  .ui-chain-of-thought-chevron {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    margin-left: -1px;
+    background-color: var(--text-quaternary);
+    clip-path: polygon(25% 12%, 85% 50%, 25% 88%);
+    transition: transform var(--speed-quick) ease-in-out;
+
+    & path {
+      display: none;
+    }
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+    background: linear-gradient(
+        90deg,
+        var(--text-tertiary) 0 40%,
+        var(--text-primary) 50%,
+        var(--text-tertiary) 60% 100%
+      )
+      0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: linear-chain-of-thought-shimmer 1.6s linear infinite;
+  }
+
+  .ui-chain-of-thought-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: var(--collapsible-panel-height);
+    padding: 6px 0 2px;
+    overflow: hidden;
+    transition:
+      height var(--duration-spring-collapse) var(--ease-spring-collapse),
+      padding-block var(--duration-spring-collapse) var(--ease-spring-collapse);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+    }
+  }
+
+  .ui-chain-of-thought-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    column-gap: 10px;
+    padding-bottom: 12px;
+
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 21px;
+      bottom: 3px;
+      left: 7.5px;
+      width: 1px;
+      background-color: var(--border-secondary);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .ui-chain-of-thought-step-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 20px;
+    color: var(--text-quaternary);
+
+    & svg,
+    & .ui-spinner {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-chain-of-thought-step:last-child .ui-chain-of-thought-step-icon {
+    color: var(--text-tertiary);
+  }
+
+  .ui-chain-of-thought-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-chain-of-thought-step-label {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 20px;
+  }
+
+  .ui-chain-of-thought-step-description {
+    margin: 0;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-label {
+    background: linear-gradient(
+        90deg,
+        var(--text-tertiary) 0 40%,
+        var(--text-primary) 50%,
+        var(--text-tertiary) 60% 100%
+      )
+      0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: linear-chain-of-thought-shimmer 1.6s linear infinite;
+  }
+
+  .ui-chain-of-thought-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .ui-chain-of-thought-result {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 7px;
+    border: 0.5px solid var(--border-tertiary);
+    border-radius: var(--radius-rounded);
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title,
+    .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-label {
+      background: none;
+      color: var(--text-secondary);
+      animation: none;
+    }
+
+    .ui-chain-of-thought-chevron,
+    .ui-chain-of-thought-content {
+      transition: none;
+    }
+  }
+}

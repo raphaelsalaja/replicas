@@ -1,0 +1,203 @@
+[data-style="aave"] {
+  .ui-task {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-task-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    max-width: 100%;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--fg-1);
+    font: inherit;
+    font-variation-settings: var(--wght-medium);
+    line-height: 18px;
+    text-align: start;
+    cursor: pointer;
+    user-select: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover .ui-task-chevron {
+        color: var(--fg-1);
+      }
+    }
+  }
+
+  .ui-task-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--fg-3);
+
+    & svg,
+    & .ui-spinner {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-task-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-task-description {
+    flex-shrink: 0;
+    color: var(--fg-3);
+    font-variation-settings: var(--wght-regular);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-task-chevron {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-left: -4px;
+    color: var(--fg-4);
+    transition:
+      transform var(--duration-chevron) ease,
+      color var(--duration-chevron) ease;
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-task-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: var(--collapsible-panel-height);
+    margin: 4px 0 0 7px;
+    padding: 4px 0 4px 17px;
+    overflow: hidden;
+    box-shadow: inset 2px 0 0 var(--border-1);
+    transition:
+      height var(--duration-collapse) var(--ease-collapse),
+      padding-block var(--duration-collapse) var(--ease-collapse);
+
+    &[hidden] {
+      display: none;
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+    }
+  }
+
+  .ui-task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    color: var(--fg-3);
+    font-size: 14px;
+    line-height: 135%;
+  }
+
+  .ui-task-item-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--fg-4);
+
+    & svg,
+    & .ui-spinner {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-task-item-label {
+    min-width: 0;
+  }
+
+  .ui-task[data-status="running"] .ui-task-title,
+  .ui-task-item[data-status="running"] .ui-task-item-label {
+    color: var(--fg-1);
+    mask-image: var(--shimmer-mask);
+    mask-size: 200% 100%;
+    animation: aave-task-shimmer var(--duration-shimmer) linear infinite;
+  }
+
+  .ui-task-item[data-status="running"] .ui-task-item-icon {
+    color: var(--primary);
+  }
+
+  .ui-task-item[data-status="pending"] {
+    color: var(--fg-4);
+  }
+
+  .ui-task[data-status="error"] .ui-task-icon,
+  .ui-task-item[data-status="error"] .ui-task-item-icon {
+    color: var(--danger);
+  }
+
+  .ui-task-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+    margin: 0 1px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background-color: var(--button-bg-2);
+    box-shadow: 0 0 0 1px var(--border-secondary-btn);
+    color: var(--fg-1);
+    font-size: 13px;
+    font-variation-settings: var(--wght-medium);
+    line-height: 20px;
+    vertical-align: 1px;
+    white-space: nowrap;
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      color: var(--fg-3);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-task-content,
+    .ui-task-chevron {
+      transition: none;
+    }
+
+    .ui-task[data-status="running"] .ui-task-title,
+    .ui-task-item[data-status="running"] .ui-task-item-label {
+      mask-image: none;
+      animation: none;
+    }
+  }
+}
+
+@keyframes aave-task-shimmer {
+  from {
+    mask-position: 200% 0;
+  }
+
+  to {
+    mask-position: -200% 0;
+  }
+}

@@ -69,6 +69,19 @@
   --card-bg: lch(100% 0 282);
   --card-ring: lch(0% 0 0 / 0.088);
 
+  --fill-subtle: lch(0% 0 0 / 0.032);
+  --fill-muted: lch(0% 0 0 / 0.055);
+  --bubble-bg: lch(94.9% 0.5 282);
+  --code-bg: lch(96.2% 0.5 282);
+  --code-border: lch(89.5% 0 282);
+  --code-keyword: lch(45% 52 300);
+  --code-string: lch(46% 38 145);
+  --code-number: lch(52% 52 58);
+  --code-function: lch(44% 48 270);
+  --code-type: lch(47% 34 210);
+  --status-yellow: lch(76% 78 82);
+  --status-todo: lch(66% 1 282);
+
   --status-blue: lch(53% 52.26 286.91);
   --status-green: lch(52% 48 152);
   --status-amber: lch(62% 62 72);
@@ -233,6 +246,19 @@
 
   --card-bg: lch(9.345% 0.85 272);
   --card-ring: lch(100% 0 0 / 0.083);
+
+  --fill-subtle: lch(100% 0 0 / 0.035);
+  --fill-muted: lch(100% 0 0 / 0.065);
+  --bubble-bg: lch(12.6% 1.2 272);
+  --code-bg: lch(7.9% 0.85 272);
+  --code-border: lch(16.32% 1.48 272);
+  --code-keyword: lch(72% 38 300);
+  --code-string: lch(74% 32 145);
+  --code-number: lch(76% 38 62);
+  --code-function: lch(74% 34 272);
+  --code-type: lch(75% 26 210);
+  --status-yellow: lch(80% 66 86);
+  --status-todo: lch(56% 1.2 272);
 
   --status-blue: lch(68% 45 287);
   --status-green: lch(70% 45 152);

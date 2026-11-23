@@ -1,0 +1,194 @@
+[data-style="lens"] {
+  .ui-context-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    margin: 0;
+    padding: 0 8px 0 6px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    background: transparent;
+    color: var(--lens-docs-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-short),
+      color var(--duration-short);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--lens-background-quaternary);
+        color: var(--lens-docs-heading);
+      }
+    }
+
+    &[data-popup-open] {
+      background: var(--lens-background-quaternary);
+      color: var(--lens-docs-heading);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--lens-focus-element);
+    }
+  }
+
+  .ui-context-ring {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .ui-context-ring-track {
+    stroke: var(--lens-switch-track);
+  }
+
+  .ui-context-ring-value {
+    stroke: var(--lens-green);
+    stroke-linecap: round;
+    transition: stroke-dasharray var(--duration-progress) ease;
+  }
+
+  .ui-context-percent {
+    color: inherit;
+  }
+
+  .ui-context-positioner {
+    z-index: 2147483647;
+    outline: 0;
+  }
+
+  .ui-context-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    max-width: var(--available-width);
+    padding: 14px 16px 0;
+    border: 0;
+    border-radius: 8px;
+    outline: none;
+    background: var(--lens-white);
+    box-shadow: var(--lens-shadow-palette);
+    color: var(--lens-docs-body);
+    font-family: var(--font-regular);
+    font-size: 13px;
+    line-height: 20px;
+    transform-origin: var(--transform-origin);
+    transition: all var(--duration-popup);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+
+  .ui-context-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ui-context-title {
+    color: var(--lens-docs-heading);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: var(--lens-tracking-palette);
+  }
+
+  .ui-context-value {
+    color: var(--lens-docs-muted);
+    font-family: var(--font-monospace);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-context-bar {
+    height: 4px;
+    margin: 10px 0 12px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--lens-switch-track);
+  }
+
+  .ui-context-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--lens-green);
+    transition: width var(--duration-progress) ease;
+  }
+
+  .ui-context-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0 0 12px;
+  }
+
+  .ui-context-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ui-context-row-label {
+    margin: 0;
+    color: var(--lens-docs-muted);
+  }
+
+  .ui-context-row-value {
+    margin: 0;
+    color: var(--lens-docs-heading);
+    font-family: var(--font-monospace);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-context-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 -16px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--lens-code-stroke);
+    border-radius: 0 0 8px 8px;
+    background: var(--lens-background-secondary);
+    color: var(--lens-docs-muted);
+
+    & > :last-child {
+      color: var(--lens-docs-heading);
+      font-family: var(--font-monospace);
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-context-popup {
+      transition: opacity var(--duration-popup);
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+      }
+    }
+
+    .ui-context-trigger,
+    .ui-context-ring-value,
+    .ui-context-bar-fill {
+      transition: none;
+    }
+  }
+}

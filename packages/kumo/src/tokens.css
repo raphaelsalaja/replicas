@@ -161,6 +161,18 @@
 
   --focus-ring: var(--color-kumo-brand);
 
+  --shimmer-base: var(--text-color-kumo-strong);
+  --shimmer-shine: var(--text-color-kumo-placeholder);
+  --duration-text-shimmer: 2.8s;
+
+  --color-orange-400: oklch(75% 0.183 55.934);
+  --color-green-600: oklch(62.7% 0.194 149.214);
+  --radius-chat-card: 12px;
+  --radius-composer: 16px;
+  --shadow-composer: 0 2px 8px 0 rgb(0 0 0 / 0.08);
+  --shadow-composer-focus: 0 3px 12px 0 rgb(0 0 0 / 0.12);
+  --letter-spacing-chat: -0.25px;
+
   --font-regular:
     "Inter", "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji";
@@ -279,4 +291,16 @@
   --text-color-kumo-badge-orange-subtle: oklch(90.1% 0.076 70.697);
 
   --switch-bg: var(--color-neutral-700);
+
+  --shimmer-base: var(--text-color-kumo-strong);
+  --shimmer-shine: var(--text-color-kumo-placeholder);
+  --duration-text-shimmer: 2.8s;
+
+  --color-orange-400: oklch(75% 0.183 55.934);
+  --color-green-600: oklch(62.7% 0.194 149.214);
+  --radius-chat-card: 12px;
+  --radius-composer: 16px;
+  --shadow-composer: 0 2px 8px 0 rgb(0 0 0 / 0.08);
+  --shadow-composer-focus: 0 3px 12px 0 rgb(0 0 0 / 0.12);
+  --letter-spacing-chat: -0.25px;
 }

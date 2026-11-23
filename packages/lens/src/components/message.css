@@ -1,0 +1,121 @@
+[data-style="lens"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    font-family: inherit;
+  }
+
+  .ui-message[data-from="user"] {
+    align-items: flex-end;
+  }
+
+  .ui-message-content {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--lens-docs-body);
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+
+    & p {
+      margin: 0;
+    }
+
+    & p + p {
+      margin-top: 12px;
+    }
+
+    & .ui-reasoning {
+      margin-bottom: 4px;
+    }
+
+    & code {
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: var(--lens-code-pill-bg);
+      box-shadow: var(--lens-code-pill-ring);
+      color: var(--lens-code-inline);
+      font-family: var(--font-monospace);
+      font-size: 13px;
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-content {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--lens-background-quaternary);
+    color: var(--lens-docs-heading);
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: -6px;
+  }
+
+  .ui-message-timestamp {
+    margin-left: auto;
+    padding-left: 8px;
+    color: var(--lens-text-tertiary);
+    font-size: 12px;
+    line-height: 18px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-message-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    background: transparent;
+    color: var(--lens-docs-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-short),
+      color var(--duration-short);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--lens-background-tertiary);
+        color: var(--lens-docs-heading);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--lens-focus-element);
+      color: var(--lens-docs-heading);
+    }
+
+    &[data-pressed] {
+      background: var(--lens-background-quaternary);
+      color: var(--lens-docs-heading);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-message-action {
+      transition: none;
+    }
+  }
+}

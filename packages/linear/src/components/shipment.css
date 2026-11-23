@@ -1,0 +1,228 @@
+[data-style="linear"] {
+  .ui-shipment {
+    --shipment-tint: var(--accent);
+    --shipment-share: 0.5;
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    box-shadow:
+      0 0 0 0.5px var(--card-ring),
+      var(--shadow-low);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+  }
+
+  .ui-shipment[data-status="ordered"] {
+    --shipment-tint: var(--status-todo);
+    --shipment-share: 0;
+  }
+
+  .ui-shipment[data-status="out-for-delivery"] {
+    --shipment-tint: var(--status-yellow);
+    --shipment-share: 0.75;
+  }
+
+  .ui-shipment[data-status="delivered"] {
+    --shipment-tint: var(--status-green);
+    --shipment-share: 1;
+  }
+
+  .ui-shipment[data-status="delayed"] {
+    --shipment-tint: var(--status-red);
+    --shipment-share: 1;
+  }
+
+  .ui-shipment-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding-bottom: 12px;
+    border-bottom: 0.5px solid var(--border-primary);
+  }
+
+  &[data-theme="dark"] .ui-shipment-header {
+    border-bottom-color: var(--border-secondary);
+  }
+
+  .ui-shipment-logo {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-control);
+    background-color: var(--button-secondary-bg);
+    box-shadow:
+      0 0 0 0.5px var(--button-ring),
+      var(--shadow-low);
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .ui-shipment-merchant {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-shipment-name {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+  }
+
+  .ui-shipment-meta {
+    overflow: hidden;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-shipment-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+
+    &::before {
+      content: "";
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border: 1.5px solid var(--shipment-tint);
+      border-radius: var(--radius-rounded);
+      background: conic-gradient(var(--shipment-tint) calc(var(--shipment-share) * 360deg), transparent 0);
+    }
+  }
+
+  .ui-shipment-arrival {
+    margin-top: 2px;
+    color: var(--text-primary);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-semibold);
+    line-height: 22px;
+  }
+
+  .ui-shipment-item {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-shipment-progress {
+    position: relative;
+    margin-top: 16px;
+  }
+
+  .ui-shipment-track {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    left: 5px;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 1px;
+    background-color: var(--border-secondary);
+  }
+
+  .ui-shipment-fill {
+    display: block;
+    width: calc(var(--progress, 0) * 100%);
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--shipment-tint);
+    transition: width var(--speed-slow) var(--ease-out-quart);
+  }
+
+  .ui-shipment-steps {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0 5px;
+    list-style: none;
+  }
+
+  .ui-shipment-step {
+    display: flex;
+    flex: 0 0 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ui-shipment-node {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--card-bg);
+    box-shadow: inset 0 0 0 1.5px var(--border-tertiary);
+  }
+
+  .ui-shipment-step[data-state="complete"] .ui-shipment-node {
+    background-color: var(--shipment-tint);
+    box-shadow: none;
+  }
+
+  .ui-shipment-step[data-state="current"] .ui-shipment-node {
+    box-shadow:
+      inset 0 0 0 2.5px var(--shipment-tint),
+      0 0 0 3px color-mix(in lch, var(--shipment-tint) 18%, transparent);
+  }
+
+  .ui-shipment-step-label {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-micro);
+    line-height: 14px;
+    white-space: nowrap;
+  }
+
+  .ui-shipment-step:first-child .ui-shipment-step-label {
+    align-self: flex-start;
+    translate: -5px 0;
+  }
+
+  .ui-shipment-step:last-child .ui-shipment-step-label {
+    align-self: flex-end;
+    translate: 5px 0;
+  }
+
+  .ui-shipment-step[data-state="complete"] .ui-shipment-step-label {
+    color: var(--text-secondary);
+  }
+
+  .ui-shipment-step[data-state="current"] .ui-shipment-step-label {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-shipment-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shipment-fill {
+      transition: none;
+    }
+  }
+}

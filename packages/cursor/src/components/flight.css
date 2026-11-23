@@ -1,0 +1,183 @@
+[data-style="cursor"] {
+  .ui-flight {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 4px 12px 12px;
+    border: 1px solid var(--cursor-stroke-secondary);
+    border-radius: var(--radius-dialog);
+    background-color: var(--cursor-elevated);
+    color: var(--text-secondary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--cursor-line-height-base);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-flight-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: var(--cursor-height-lg);
+  }
+
+  .ui-flight-airline {
+    overflow: hidden;
+    color: var(--text-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-flight-number {
+    color: var(--text-tertiary);
+    white-space: nowrap;
+  }
+
+  .ui-flight-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--cursor-icon-quaternary);
+    }
+  }
+
+  .ui-flight[data-status="on-time"] .ui-flight-status::before {
+    background-color: var(--cursor-icon-green);
+  }
+
+  .ui-flight[data-status="delayed"] .ui-flight-status {
+    color: var(--cursor-text-warning);
+
+    &::before {
+      background-color: var(--cursor-icon-yellow);
+    }
+  }
+
+  .ui-flight[data-status="cancelled"] .ui-flight-status {
+    color: var(--cursor-text-danger);
+
+    &::before {
+      background-color: var(--cursor-icon-red);
+    }
+  }
+
+  .ui-flight[data-status="cancelled"] .ui-flight-time {
+    color: var(--text-tertiary);
+    text-decoration-line: line-through;
+  }
+
+  .ui-flight-route {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 12px;
+  }
+
+  .ui-flight-endpoint {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    &:last-child {
+      align-items: flex-end;
+      text-align: end;
+    }
+  }
+
+  .ui-flight-time {
+    color: var(--text-primary);
+    font-size: var(--font-size-title3);
+    font-weight: var(--font-weight-medium);
+    line-height: 24px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-flight-code {
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-flight-city {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: var(--cursor-line-height-sm);
+  }
+
+  .ui-flight-path {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    line-height: var(--cursor-line-height-sm);
+  }
+
+  .ui-flight-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    color: var(--cursor-icon-tertiary);
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--cursor-stroke-secondary);
+    }
+
+    & svg {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-flight-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cursor-stroke-tertiary);
+  }
+
+  .ui-flight-detail {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-tertiary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-flight-price {
+    color: var(--text-primary);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--cursor-line-height-lg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-flight .ui-flight-footer .ui-button {
+    height: var(--cursor-height-md);
+    padding: 0 12px;
+    border-radius: var(--radius-rounded);
+    font-size: var(--font-size-small);
+    line-height: var(--cursor-line-height-base);
+  }
+}

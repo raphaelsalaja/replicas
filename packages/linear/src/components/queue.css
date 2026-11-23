@@ -1,0 +1,198 @@
+[data-style="linear"] {
+  .ui-queue {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    box-shadow:
+      0 0 0 0.5px var(--card-ring),
+      var(--shadow-low);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-queue-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-queue-section + .ui-queue-section {
+    border-top: 0.5px solid var(--border-secondary);
+  }
+
+  .ui-queue-section-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    padding: 0 14px 0 12px;
+    border: none;
+    background-color: var(--fill-subtle);
+    color: var(--text-primary);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: default;
+    transition: background-color var(--speed-highlight-fade-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--fill-muted);
+        transition-duration: var(--speed-highlight-fade-in);
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+  }
+
+  .ui-queue-chevron {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background-color: var(--text-tertiary);
+    clip-path: polygon(25% 12%, 85% 50%, 25% 88%);
+    transition: transform var(--speed-quick) ease-in-out;
+
+    & path {
+      display: none;
+    }
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-queue-section-label {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-queue-section-count {
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-queue-section-content {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    transition: height var(--duration-spring-collapse) var(--ease-spring-collapse);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+
+  .ui-queue-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-queue-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    height: 40px;
+    padding: 0 14px 0 28px;
+    border-top: 0.5px solid var(--border-primary);
+    box-sizing: border-box;
+    transition: background-color var(--speed-highlight-fade-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--fill-subtle);
+        transition-duration: var(--speed-highlight-fade-in);
+      }
+    }
+  }
+
+  .ui-queue-item-indicator {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--status-todo);
+    border-radius: var(--radius-rounded);
+    color: var(--accent-text);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      stroke-width: 2;
+    }
+  }
+
+  .ui-queue-item[data-done] .ui-queue-item-indicator {
+    border: none;
+    background-color: var(--accent);
+
+    & svg {
+      opacity: 1;
+    }
+  }
+
+  .ui-queue-item-body {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .ui-queue-item-label {
+    flex-shrink: 0;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-queue-item-description {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-tertiary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-queue-item[data-done] .ui-queue-item-label {
+    color: var(--text-tertiary);
+  }
+
+  &[data-theme="dark"] .ui-queue-item {
+    border-top-color: var(--border-secondary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-queue-chevron,
+    .ui-queue-section-content {
+      transition: none;
+    }
+  }
+}

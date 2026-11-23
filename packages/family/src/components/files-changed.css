@@ -1,0 +1,175 @@
+[data-style="family"] {
+  .ui-files-changed {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-control);
+    background: var(--body-bg);
+    box-shadow:
+      0 0 0 1px var(--hr-color),
+      var(--shadow-low);
+    color: var(--body-color);
+    font-family: var(--font-regular);
+  }
+
+  .ui-files-changed-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    padding: 0.625rem 0.75rem 0.625rem 1rem;
+    border-bottom: 1px solid var(--hr-color);
+  }
+
+  .ui-files-changed-title {
+    color: var(--body-color);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.1875rem;
+    letter-spacing: var(--letter-spacing-input);
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-additions,
+  .ui-files-changed-deletions {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.0625rem;
+    letter-spacing: var(--letter-spacing-small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-additions {
+    color: var(--valid);
+  }
+
+  .ui-files-changed-deletions {
+    color: var(--danger);
+  }
+
+  .ui-files-changed-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-left: auto;
+
+    & .ui-button {
+      padding: 0.375rem 0.875rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--font-size-small);
+      line-height: 1.0625rem;
+    }
+  }
+
+  .ui-files-changed-list {
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+  }
+
+  .ui-files-changed-file {
+    --file-tile: var(--input-background);
+    --file-icon: var(--icon-color-secondary);
+
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+
+    & + .ui-files-changed-file::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 3.75rem;
+      height: 1px;
+      background: var(--hr-color);
+    }
+  }
+
+  .ui-files-changed-file[data-change="added"] {
+    --file-tile: color-mix(in srgb, var(--valid) 14%, transparent);
+    --file-icon: var(--valid);
+  }
+
+  .ui-files-changed-file[data-change="deleted"] {
+    --file-tile: color-mix(in srgb, var(--danger) 12%, transparent);
+    --file-icon: var(--danger);
+  }
+
+  .ui-files-changed-file[data-change="renamed"] {
+    --file-tile: color-mix(in srgb, var(--primary) 16%, transparent);
+    --file-icon: var(--primary);
+  }
+
+  .ui-files-changed-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--file-tile);
+    color: var(--file-icon);
+
+    & svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  .ui-files-changed-path {
+    display: flex;
+    min-width: 0;
+    font-size: var(--font-size-small);
+    line-height: 1.0625rem;
+    letter-spacing: var(--letter-spacing-small);
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-directory {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--body-color-muted);
+    text-overflow: ellipsis;
+  }
+
+  .ui-files-changed-name {
+    flex-shrink: 0;
+    color: var(--body-color);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-files-changed-file[data-change="deleted"] .ui-files-changed-name {
+    color: var(--body-color-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--icon-color-tertiary);
+  }
+
+  .ui-files-changed-stats {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+
+    & .ui-files-changed-additions,
+    & .ui-files-changed-deletions {
+      font-size: var(--font-size-mini);
+      line-height: 1rem;
+    }
+  }
+
+  &[data-theme="dark"] .ui-files-changed {
+    box-shadow: 0 0 0 1px var(--hr-color);
+  }
+
+  &[data-theme="dark"] .ui-files-changed-file:is([data-change="modified"], :not([data-change])) {
+    --file-tile: var(--body-bg-tertiary);
+  }
+}

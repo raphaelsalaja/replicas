@@ -1,0 +1,119 @@
+[data-style="mintlify"] {
+  .ui-message {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    font-family: var(--font-regular);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-message[data-from="user"] {
+    align-items: flex-end;
+  }
+
+  .ui-message-content {
+    min-width: 0;
+    color: var(--assistant-prose);
+    font-size: var(--font-size-small);
+    line-height: 24px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+
+    & > :first-child {
+      margin-top: 0;
+    }
+
+    & > :last-child {
+      margin-bottom: 0;
+    }
+
+    & p {
+      margin: 16px 0;
+    }
+
+    & strong {
+      color: var(--assistant-text-strong);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    & code {
+      padding: 1px 4px;
+      border-radius: 6px;
+      background-color: var(--assistant-tag-bg);
+      color: var(--assistant-text-strong);
+      font-family: var(--font-monospace);
+      font-size: 0.857em;
+    }
+  }
+
+  .ui-message[data-from="user"] .ui-message-content {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: min(100%, 36rem);
+    padding: 8px 12px;
+    border-radius: 16px;
+    background-color: var(--assistant-bubble);
+    color: var(--assistant-text);
+    line-height: 20px;
+    white-space: pre-wrap;
+  }
+
+  .ui-message-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: -8px;
+  }
+
+  .ui-message[data-from="user"] .ui-message-actions {
+    margin-top: -12px;
+  }
+
+  .ui-message-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--assistant-text-muted);
+    cursor: pointer;
+    outline: none;
+    transition:
+      color var(--duration-short) var(--ease-in-out),
+      background-color var(--duration-short) var(--ease-in-out);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--assistant-hover);
+        color: var(--assistant-icon-hover);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 1px;
+    }
+
+    &[data-pressed] {
+      background-color: var(--assistant-accent);
+      color: var(--assistant-pressed-text);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .ui-message-timestamp {
+    display: none;
+  }
+}

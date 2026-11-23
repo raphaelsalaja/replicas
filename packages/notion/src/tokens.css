@@ -90,6 +90,29 @@
   --c-inpBluFocRin: 0px 0px 0px 1px #2383e2 inset, 0px 0px 0px 1px #2383e2;
   --c-inpRedFocRin: 0px 0px 0px 1px #cd3c3a inset, 0px 0px 0px 1px #cd3c3a;
 
+  --c-priBla: #000;
+  --c-whi: #fff;
+  --ca-staHov: #37352f0a;
+  --ca-staPre: #37352f1a;
+  --ca-butHovBac: #37352f0f;
+  --ca-butPreBac: #37352f29;
+  --cd-codBloBac: #f7f6f3;
+  --ca-citBor: #0000001a;
+  --ca-citBorHov: #0000002e;
+  --ca-citHov: #94949426;
+  --c-shiBac: #00000008;
+  --ca-palTraGra300: #0000001c;
+  --c-graBacTer: #e6e5e3;
+  --c-scrBotSha: 0px 0px 0px 0.5px var(--c-borPri), 0px 1px 2px 0px #00000005, 0px 4px 16px -2px #0000001a;
+  --c-comBarBac: #f9f8f7;
+  --c-comBarSha: 0px 12px 32px 0px #00000008, 0px 0px 0px 1px #0000000d;
+  --c-codKey: #0077aa;
+  --c-codStr: #669900;
+  --c-codCom: #708090;
+  --c-codNum: #990055;
+  --c-codFun: #dd4a68;
+  --c-scrTex: #fff;
+
   --bg-primary: var(--c-bacPri);
   --bg-secondary: var(--c-bacSec);
   --bg-tertiary: var(--c-bacTer);
@@ -202,6 +225,9 @@
   --radius-search: 20px;
   --radius-kbd: 4px;
   --radius-rounded: 9999px;
+  --radius-code: 10px;
+  --radius-composer: 16px;
+  --radius-bubble: 20px;
 
   --duration-hover: 100ms;
   --duration-highlight: 20ms;
@@ -213,8 +239,16 @@
   --duration-shimmer: 1s;
   --duration-resize: 200ms;
   --duration-drawer: 340ms;
+  --duration-expand: 200ms;
+  --duration-chevron: 150ms;
+  --duration-composer: 100ms;
+  --duration-scroll-button: 150ms;
+  --duration-shimmer-text: 1.68s;
 
   --ease-hover: ease-in-out;
+  --ease-expand: ease-in-out;
+  --ease-chevron: ease-in-out;
+  --ease-scroll-button: ease-out;
   --ease-highlight: ease-in;
   --ease-tooltip: ease-out;
   --ease-popup: ease;
@@ -311,4 +345,26 @@
   --c-shaOutLg: 0px 0px 0px 1px #383836, 0px 14px 28px -6px #19191933, 0px 2px 4px -1px #1919191e;
   --c-shaOutScr: 0px 0px 0px 1px #383836, 0px 24px 48px 0px #191919a3, 0px 4px 12px 0px #1919198f;
   --c-avaBoxSha: 0 2px 4px #0f0f0f33;
+
+  --c-priBla: #fff;
+  --c-whi: #000;
+  --ca-staHov: #ffffff0e;
+  --ca-staPre: #ffffff21;
+  --ca-butHovBac: #ffffff0e;
+  --ca-butPreBac: #ffffff08;
+  --cd-codBloBac: #ffffff08;
+  --ca-citBor: #ffffff1a;
+  --ca-citBorHov: #ffffff2e;
+  --c-shiBac: #5656561a;
+  --ca-palTraGra300: #ffffff18;
+  --c-graBacTer: #5f5e59;
+  --c-scrBotSha: 0px 0px 0px 0.5px var(--c-borPri), 0px 1px 2px 0px #0000001f, 0px 4px 16px -2px #00000099;
+  --c-comBarBac: #ffffff05;
+  --c-comBarSha: none;
+  --c-codKey: #66a2cc;
+  --c-codStr: #bde052;
+  --c-codCom: #998066;
+  --c-codNum: #d1949e;
+  --c-codFun: #ecec93;
+  --c-scrTex: #fff;
 }

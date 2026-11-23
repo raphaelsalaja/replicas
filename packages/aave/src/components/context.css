@@ -1,0 +1,195 @@
+[data-style="aave"] {
+  .ui-context-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 10px 0 8px;
+    border: none;
+    border-radius: 160px;
+    background: transparent;
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    font-variation-settings: var(--wght-medium);
+    line-height: 14px;
+    -webkit-font-smoothing: antialiased;
+    cursor: pointer;
+    transition: background-color var(--duration-button) ease-out;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 1px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--selected);
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--selected);
+    }
+  }
+
+  .ui-context-ring {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .ui-context-ring-track {
+    stroke: var(--ring-track);
+    stroke-width: 2.25;
+  }
+
+  .ui-context-ring-value {
+    stroke: var(--primary);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+  }
+
+  .ui-context-percent {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-context-positioner {
+    z-index: 50;
+    outline: none;
+  }
+
+  .ui-context-popup {
+    box-sizing: border-box;
+    width: 300px;
+    max-width: var(--available-width);
+    padding: 5px;
+    border-radius: var(--radius-menu);
+    outline: none;
+    background-color: var(--hover-card-bg);
+    box-shadow: var(--hover-card-shadow);
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--duration-hover-card) var(--ease-hover-card),
+      transform var(--duration-hover-card) var(--ease-hover-card);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+    }
+
+    &[data-side="bottom"]:is([data-starting-style], [data-ending-style]) {
+      transform: translateY(-10px) scale(0.95);
+    }
+  }
+
+  .ui-context-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 5px 10px 8px;
+    font-variation-settings: var(--wght-medium);
+    line-height: 18px;
+  }
+
+  .ui-context-title {
+    margin: 0;
+    color: var(--fg-1);
+    font: inherit;
+  }
+
+  .ui-context-value {
+    color: var(--purple-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-context-bar {
+    height: 6px;
+    margin: 0 8px 12px;
+    overflow: hidden;
+    border-radius: 100px;
+    background-color: var(--ring-track);
+  }
+
+  .ui-context-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--primary);
+    transition: width var(--duration-hover-card) var(--ease-hover-card);
+  }
+
+  .ui-context-rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0 4px;
+    border-radius: 7px;
+    background-color: var(--hover-card-well);
+  }
+
+  .ui-context-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 4px;
+    line-height: 18px;
+
+    & + & {
+      box-shadow: inset 0 1px 0 var(--border-0);
+    }
+  }
+
+  .ui-context-row-label {
+    color: var(--fg-1);
+  }
+
+  .ui-context-row-value {
+    margin: 0;
+    color: var(--fg-1);
+    font-variation-settings: var(--wght-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-context-footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 8px 6px;
+    color: var(--fg-3);
+    line-height: 18px;
+    font-variant-numeric: tabular-nums;
+
+    & > :last-child:not(:first-child) {
+      color: var(--fg-1);
+      font-variation-settings: var(--wght-medium);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-context-popup {
+      transition: opacity var(--duration-hover-card) var(--ease-hover-card);
+
+      &[data-starting-style],
+      &[data-ending-style],
+      &[data-side="bottom"]:is([data-starting-style], [data-ending-style]) {
+        transform: none;
+      }
+    }
+
+    .ui-context-trigger,
+    .ui-context-bar-fill {
+      transition: none;
+    }
+  }
+}

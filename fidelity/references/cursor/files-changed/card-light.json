@@ -1,0 +1,59 @@
+{
+  "style": "cursor",
+  "slug": "files-changed",
+  "state": "card",
+  "theme": "light",
+  "source": "Cursor for Mac",
+  "capturedAt": "2026-11-22T21:08:51Z",
+  "method": "Measured by hand from card-light.png, a 2x screenshot of the Files Changed card under an agent reply.",
+  "parts": {
+    "Root": {
+      "box": { "width": 738, "height": 96 },
+      "styles": {
+        "padding-top": "4px",
+        "padding-right": "12px",
+        "padding-bottom": "6px",
+        "padding-left": "12px",
+        "border-top-width": "1px",
+        "border-top-style": "solid",
+        "border-top-color": "rgba(28, 28, 28, 0.12)",
+        "border-top-left-radius": "12px",
+        "background-color": "rgb(255, 255, 255)"
+      }
+    },
+    "Header": {
+      "box": { "height": 28 },
+      "text": "2 Files Changed",
+      "styles": {
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgba(28, 28, 28, 0.74)"
+      }
+    },
+    "Review": {
+      "styles": {
+        "font-size": "13px",
+        "color": "rgba(28, 28, 28, 0.74)"
+      }
+    },
+    "File": {
+      "box": { "height": 28 },
+      "styles": {
+        "column-gap": "8px",
+        "font-size": "13px",
+        "line-height": "18px",
+        "color": "rgba(28, 28, 28, 0.74)"
+      },
+      "notes": "Only the file name is shown, after a 16px file-type icon in the language colour."
+    },
+    "Additions": {
+      "styles": { "font-size": "13px", "color": "rgb(57, 131, 80)" }
+    },
+    "Deletions": {
+      "styles": { "font-size": "13px", "color": "rgb(189, 57, 59)" }
+    },
+    "Stats": {
+      "styles": { "column-gap": "8px" }
+    }
+  }
+}

@@ -1,0 +1,241 @@
+@keyframes stripe-chain-of-thought-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+[data-style="stripe"] {
+  .ui-chain-of-thought {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--color-text);
+    font-family: inherit;
+  }
+
+  .ui-chain-of-thought-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--border-radius-xsmall);
+    background: none;
+    color: var(--color-text-subdued);
+    font: inherit;
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-small);
+    text-align: left;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: color var(--duration-medium) var(--ease-default);
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-text);
+      }
+    }
+  }
+
+  .ui-chain-of-thought-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--color-icon-subdued);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    & .ui-spinner {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-chain-of-thought-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chain-of-thought-description {
+    flex-shrink: 0;
+    color: var(--color-text-subdued);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-chain-of-thought-chevron {
+    flex-shrink: 0;
+    order: -1;
+    width: 8px;
+    height: 8px;
+    transition: rotate var(--duration-medium) var(--ease-default);
+
+    & path {
+      stroke-width: 2.5;
+    }
+  }
+
+  .ui-chain-of-thought-trigger[data-panel-open] .ui-chain-of-thought-chevron {
+    rotate: 90deg;
+  }
+
+  .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-trigger {
+    font-size: var(--font-label-medium);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+    background-image: var(--gradient-assistant-shimmer);
+    background-size: 200% auto;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: stripe-chain-of-thought-shimmer var(--duration-assistant-shimmer) linear infinite;
+  }
+
+  .ui-chain-of-thought-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: var(--collapsible-panel-height);
+    padding: 16px 0 0;
+    overflow: hidden;
+    transition:
+      height 200ms ease-in-out,
+      padding-top 200ms ease-in-out,
+      opacity 200ms ease-in-out;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-top: 0;
+      opacity: 0;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .ui-chain-of-thought-step {
+    position: relative;
+    display: flex;
+    gap: 8px;
+
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 24px;
+      bottom: -12px;
+      left: 5.5px;
+      width: 1px;
+      background-color: var(--color-border);
+    }
+  }
+
+  .ui-chain-of-thought-step-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: var(--color-icon-subdued);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    & .ui-spinner {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-icon {
+    color: var(--color-text-action-primary);
+  }
+
+  .ui-chain-of-thought-step[data-status="done"] .ui-chain-of-thought-step-icon {
+    color: var(--color-text-action-primary);
+  }
+
+  .ui-chain-of-thought-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-chain-of-thought-step-label {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-label {
+    color: var(--color-text-subdued);
+  }
+
+  .ui-chain-of-thought-step[data-status="error"] .ui-chain-of-thought-step-label {
+    color: var(--color-on-feedback-critical);
+  }
+
+  .ui-chain-of-thought-step-description {
+    margin: 0;
+    color: var(--color-text-subdued);
+    font-size: var(--font-label-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-chain-of-thought-results {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .ui-chain-of-thought-result {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text-action-primary);
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chain-of-thought-trigger,
+    .ui-chain-of-thought-chevron,
+    .ui-chain-of-thought-content {
+      transition: none;
+    }
+
+    .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+      background-image: none;
+      color: var(--color-text-subdued);
+      -webkit-text-fill-color: currentColor;
+      animation: none;
+    }
+  }
+}

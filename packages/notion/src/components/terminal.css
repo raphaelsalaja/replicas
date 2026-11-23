@@ -1,0 +1,173 @@
+@keyframes notion-terminal-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+[data-style="notion"] {
+  .ui-terminal {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-code);
+    background-color: var(--ca-bacSecTra);
+    color: var(--c-texSec);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 8px 0 12px;
+  }
+
+  .ui-terminal-command {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--c-texPri);
+    font-family: var(--font-monospace);
+    font-size: 11.9px;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-terminal-title {
+    display: none;
+  }
+
+  .ui-terminal-prompt {
+    color: var(--c-texTer);
+    user-select: none;
+  }
+
+  .ui-terminal-status {
+    flex-shrink: 0;
+    color: var(--c-texSec);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-terminal[data-status="error"] .ui-terminal-status {
+    color: var(--c-redTexAccPri);
+  }
+
+  .ui-terminal[data-status="done"] .ui-terminal-status {
+    color: var(--c-greTexAccPri);
+  }
+
+  .ui-terminal-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ui-terminal-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: var(--c-bacEle);
+    box-shadow: var(--c-shaOutMd);
+    color: var(--c-icoSec);
+    cursor: pointer;
+    outline: none;
+    opacity: 0;
+    transition:
+      opacity var(--duration-hover) var(--ease-hover),
+      background var(--duration-highlight) var(--ease-highlight);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:focus-visible {
+      box-shadow:
+        var(--c-shaOutMd),
+        var(--c-focSha);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-image: linear-gradient(var(--ca-bacIntTra), var(--ca-bacIntTra));
+      }
+    }
+
+    &:active {
+      background-image: linear-gradient(var(--ca-bacIntPre), var(--ca-bacIntPre));
+    }
+
+    &[data-copied] {
+      color: var(--c-greTexAccPri);
+      opacity: 1;
+    }
+  }
+
+  .ui-terminal:is(:hover, :focus-within) .ui-terminal-copy {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .ui-terminal-copy {
+      opacity: 1;
+    }
+  }
+
+  .ui-terminal-output {
+    box-sizing: border-box;
+    max-height: 220px;
+    margin: 0;
+    padding: 4px 12px 12px;
+    overflow: auto;
+    color: var(--c-texSec);
+    font-family: var(--font-monospace);
+    font-size: 11.9px;
+    line-height: 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 2;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: inset var(--c-focSha);
+    }
+  }
+
+  .ui-terminal[data-status="running"] .ui-terminal-output::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 1px;
+    background-color: var(--c-texSec);
+    vertical-align: text-bottom;
+    animation: notion-terminal-cursor 1s steps(1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-terminal[data-status="running"] .ui-terminal-output::after {
+      animation: none;
+    }
+
+    .ui-terminal-copy {
+      transition: none;
+    }
+  }
+}

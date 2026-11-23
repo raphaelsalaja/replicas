@@ -1,0 +1,198 @@
+[data-style="palermo"] {
+  .ui-context-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    margin: 0;
+    padding: 0 10px 0 7px;
+    border: none;
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-control-bg);
+    box-shadow: var(--shadow-low);
+    color: var(--text-secondary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-mini);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    cursor: default;
+    outline: none;
+    transition: background-color var(--default-transition-duration) var(--ease-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-control-hover);
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--color-control-hover);
+      color: var(--text-primary);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-low-focus);
+    }
+  }
+
+  .ui-context-ring {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .ui-context-ring-track {
+    stroke: var(--color-fill-quaternary);
+  }
+
+  .ui-context-ring-value {
+    stroke: var(--color-fill-primary);
+    stroke-linecap: round;
+    transition: stroke-dasharray var(--duration-smooth) var(--ease-out);
+  }
+
+  .ui-context-positioner {
+    z-index: 50;
+    outline: none;
+  }
+
+  .ui-context-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 248px;
+    max-width: var(--available-width);
+    padding: 16px;
+    border-radius: var(--radius-menu);
+    background-color: var(--surface-bg);
+    box-shadow: var(--shadow-medium);
+    color: var(--surface-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--duration-fast) var(--ease-popup),
+      scale var(--duration-fast) var(--ease-popup),
+      translate var(--duration-fast) var(--ease-popup);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.95;
+    }
+
+    &[data-side="top"][data-starting-style] {
+      translate: 0 8px;
+    }
+
+    &[data-side="bottom"][data-starting-style] {
+      translate: 0 -8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity var(--duration-fast) var(--ease-popup);
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        scale: 1;
+        translate: none;
+      }
+    }
+  }
+
+  .ui-context-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ui-context-title {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-context-value {
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-context-bar {
+    position: relative;
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    background-color: var(--color-fill-quaternary);
+  }
+
+  .ui-context-bar-fill {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    border-radius: inherit;
+    background-color: var(--color-fill-primary);
+    transition: width var(--default-transition-duration) var(--ease-out);
+  }
+
+  .ui-context-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .ui-context-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+  }
+
+  .ui-context-row-label {
+    color: var(--text-secondary);
+  }
+
+  .ui-context-row-value {
+    margin: 0;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-context-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--surface-divider);
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+
+    & > :last-child {
+      color: var(--text-primary);
+      font-weight: var(--font-weight-medium);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &[data-theme="dark"] .ui-context-trigger {
+    background-color: var(--color-bg-secondary);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-control-bg);
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--color-control-bg);
+    }
+  }
+}

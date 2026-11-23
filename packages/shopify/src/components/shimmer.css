@@ -1,0 +1,36 @@
+@keyframes shopify-shimmer-sweep {
+  from {
+    background-position: 200% 0;
+  }
+
+  75%,
+  to {
+    background-position: -200% 0;
+  }
+}
+
+[data-style="shopify"] {
+  .ui-shimmer {
+    display: inline-block;
+    background: linear-gradient(135deg, currentcolor 0%, var(--sidekick-shimmer-highlight) 48%, var(--sidekick-shimmer-highlight) 52%, currentcolor 100%) no-repeat;
+    background-color: currentcolor;
+    background-position: 200% 0;
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--p-color-text-secondary);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-325);
+    font-weight: var(--p-font-weight-regular);
+    line-height: var(--p-font-line-height-500);
+    animation: shopify-shimmer-sweep var(--duration-sidekick-shimmer) var(--p-motion-linear) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shimmer {
+      background: none;
+      -webkit-text-fill-color: currentcolor;
+      animation: none;
+    }
+  }
+}

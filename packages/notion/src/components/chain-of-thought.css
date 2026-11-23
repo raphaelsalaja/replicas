@@ -1,0 +1,224 @@
+@keyframes notion-chain-of-thought-shimmer {
+  0% {
+    mask-position: 100% 0;
+  }
+
+  57.1429%,
+  100% {
+    mask-position: 0 0;
+  }
+}
+
+[data-style="notion"] {
+  .ui-chain-of-thought {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--c-texSec);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-chain-of-thought-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    max-width: calc(100% + 16px);
+    height: 24px;
+    margin: 0 -8px;
+    padding: 2px 8px;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--c-texSec);
+    font: inherit;
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    transition: background var(--duration-highlight) var(--ease-highlight);
+
+    &:focus-visible {
+      box-shadow: var(--c-focSha);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ca-staHov);
+      }
+    }
+  }
+
+  .ui-chain-of-thought-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    color: var(--c-icoSec);
+
+    & svg,
+    & .ui-spinner {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-chain-of-thought-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chain-of-thought-description {
+    flex-shrink: 0;
+    margin-inline-start: -2px;
+    color: var(--c-texSec);
+    font-variant-numeric: tabular-nums;
+
+    &::before {
+      content: "·";
+      margin-inline-end: 4px;
+    }
+  }
+
+  .ui-chain-of-thought-chevron {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    color: var(--c-icoSec);
+    transition: transform var(--duration-chevron) var(--ease-chevron);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title {
+    mask-image: linear-gradient(90deg, #000 40%, #0003 50%, #000 60%);
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+    animation: notion-chain-of-thought-shimmer var(--duration-shimmer-text) linear infinite;
+  }
+
+  .ui-chain-of-thought-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: var(--collapsible-panel-height);
+    padding: 8px 0 4px 22px;
+    overflow: hidden;
+    background: linear-gradient(var(--ca-borSecTra), var(--ca-borSecTra)) 4px 8px / 2px calc(100% - 12px) no-repeat;
+    transition:
+      height var(--duration-expand) var(--ease-expand),
+      opacity var(--duration-expand) var(--ease-expand),
+      padding-block var(--duration-expand) var(--ease-expand);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-block: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-chain-of-thought-step {
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+    padding: 2px 0;
+  }
+
+  .ui-chain-of-thought-step-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 20px;
+    color: var(--c-icoSec);
+
+    & svg,
+    & .ui-spinner {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-chain-of-thought-step-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-chain-of-thought-step-label {
+    margin: 0;
+    overflow: hidden;
+    color: var(--c-texSec);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chain-of-thought-step-description {
+    margin: 0;
+    color: var(--c-texTer);
+  }
+
+  .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-label {
+    mask-image: linear-gradient(90deg, #000 40%, #0003 50%, #000 60%);
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+    animation: notion-chain-of-thought-shimmer var(--duration-shimmer-text) linear infinite;
+  }
+
+  .ui-chain-of-thought-results {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+    margin-inline-start: -20px;
+  }
+
+  .ui-chain-of-thought-result {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: 24px;
+    padding: 2px 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: var(--c-texSec);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      background-color: var(--c-icoSec);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.25'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Cpath d='M1.75 8h12.5M8 1.75c1.75 1.8 2.5 3.9 2.5 6.25S9.75 12.45 8 14.25C6.25 12.45 5.5 10.35 5.5 8S6.25 3.55 8 1.75z'/%3E%3C/svg%3E") center / 14px no-repeat;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chain-of-thought[data-status="running"] .ui-chain-of-thought-title,
+    .ui-chain-of-thought-step[data-status="running"] .ui-chain-of-thought-step-label {
+      mask-image: none;
+      animation: none;
+    }
+
+    .ui-chain-of-thought-content,
+    .ui-chain-of-thought-chevron {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,177 @@
+[data-style="mintlify"] {
+  .ui-file-tree {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--tree-text);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    letter-spacing: -0.1px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-file-tree-folder {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-file-tree-row {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    padding: 4px 6px 4px 0;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--tree-text);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+    transition: color var(--duration-short) var(--ease-in-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--assistant-text-strong);
+      }
+    }
+  }
+
+  .ui-file-tree-chevron {
+    display: none;
+  }
+
+  .ui-file-tree-icon {
+    display: flex;
+    flex-shrink: 0;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-file-tree-folder-trigger[data-panel-open] .ui-file-tree-icon {
+    & svg {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 11.5v-7A1.5 1.5 0 0 1 3.5 3h2.6l1.4 1.5h4A1.5 1.5 0 0 1 13 6v1'/%3E%3Cpath d='M2 11.5 3.6 7.9A1.5 1.5 0 0 1 5 7h8.6a.9.9 0 0 1 .83 1.25l-1.4 3.55A1.8 1.8 0 0 1 11.4 13H3.5A1.5 1.5 0 0 1 2 11.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+  }
+
+  .ui-file-tree-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-file-tree-file[data-change="added"] .ui-file-tree-name {
+    color: var(--assistant-added);
+  }
+
+  .ui-file-tree-file[data-change="modified"] .ui-file-tree-name {
+    color: var(--assistant-modified);
+  }
+
+  .ui-file-tree-file[data-change="deleted"] .ui-file-tree-name {
+    color: var(--assistant-deleted);
+    text-decoration: line-through;
+  }
+
+  .ui-file-tree-file[data-selected] {
+    background-color: var(--tree-highlight-bg);
+    box-shadow: inset 1px 0 0 var(--tree-highlight-accent);
+    color: var(--tree-highlight-text);
+
+    & .ui-file-tree-name {
+      color: inherit;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--tree-highlight-bg-hover);
+        color: var(--tree-highlight-text);
+      }
+    }
+  }
+
+  .ui-file-tree-stats {
+    display: flex;
+    flex-shrink: 0;
+    gap: 6px;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: normal;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-file-tree-additions {
+    color: var(--assistant-added);
+  }
+
+  .ui-file-tree-deletions {
+    color: var(--assistant-deleted);
+  }
+
+  .ui-file-tree-children {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: var(--collapsible-panel-height);
+    margin-left: 8px;
+    overflow: hidden;
+    transition: height var(--duration-accordion) var(--ease-in-out);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 1px;
+      background-color: var(--tree-guide);
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+
+    & > .ui-file-tree-file,
+    & > .ui-file-tree-folder > .ui-file-tree-row {
+      padding-left: 14px;
+    }
+
+    & .ui-file-tree-children {
+      margin-left: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-file-tree-row,
+    .ui-file-tree-children {
+      transition: none;
+    }
+  }
+}

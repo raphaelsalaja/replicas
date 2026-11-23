@@ -1,0 +1,108 @@
+[data-style="palermo"] {
+  .ui-connector-list {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    border-radius: var(--radius-12);
+    background-color: var(--color-bg-base);
+    box-shadow: var(--shadow-medium);
+    color: var(--text-primary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-connector {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px;
+    border-radius: var(--radius-8);
+  }
+
+  .ui-connector-icon {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-8);
+    background-color: var(--color-bg-tertiary);
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-mini);
+
+    & svg,
+    & img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-connector-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-connector-title {
+    overflow: hidden;
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-connector-description {
+    overflow: hidden;
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-connector-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ui-connector-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-rounded);
+      background-color: var(--color-fill-green);
+    }
+  }
+
+  .ui-connector[data-connected] .ui-button[data-variant="ghost"] {
+    color: var(--text-secondary);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        color: var(--text-primary);
+      }
+    }
+  }
+}

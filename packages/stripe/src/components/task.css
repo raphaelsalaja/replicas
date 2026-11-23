@@ -1,0 +1,194 @@
+@keyframes stripe-task-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+[data-style="stripe"] {
+  .ui-task {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--color-text);
+    font-family: inherit;
+  }
+
+  .ui-task-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--border-radius-xsmall);
+    background: none;
+    color: var(--color-text-subdued);
+    font: inherit;
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-small);
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    transition: color var(--duration-medium) var(--ease-default);
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-text);
+      }
+    }
+  }
+
+  .ui-task-chevron {
+    flex-shrink: 0;
+    order: -1;
+    width: 8px;
+    height: 8px;
+    transition: rotate var(--duration-medium) var(--ease-default);
+
+    & path {
+      stroke-width: 2.5;
+    }
+  }
+
+  .ui-task-trigger[data-panel-open] .ui-task-chevron {
+    rotate: 90deg;
+  }
+
+  .ui-task-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--color-text-action-primary);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-task-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-task-description {
+    flex-shrink: 0;
+    color: var(--color-text-subdued);
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-task[data-status="running"] .ui-task-trigger {
+    font-size: var(--font-label-medium);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-task[data-status="running"] .ui-task-title {
+    background-image: var(--gradient-assistant-shimmer);
+    background-size: 200% auto;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: stripe-task-shimmer var(--duration-assistant-shimmer) linear infinite;
+  }
+
+  .ui-task[data-status="error"] .ui-task-title {
+    color: var(--color-on-feedback-critical);
+  }
+
+  .ui-task-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: var(--collapsible-panel-height);
+    padding: 16px 0 0;
+    overflow: hidden;
+    transition:
+      height 200ms ease-in-out,
+      padding-top 200ms ease-in-out,
+      opacity 200ms ease-in-out;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-top: 0;
+      opacity: 0;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .ui-task-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--color-text);
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-task-item-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--color-text-action-primary);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    & .ui-spinner {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-task-item-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-task-item[data-status="running"] .ui-task-item-label {
+    color: var(--color-text-subdued);
+  }
+
+  .ui-task-file {
+    color: var(--color-text-markdown);
+    font-family: var(--font-family-markdown-code);
+    font-size: var(--font-label-small);
+    font-weight: var(--font-weight-normal);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-task-chevron,
+    .ui-task-content {
+      transition: none;
+    }
+
+    .ui-task[data-status="running"] .ui-task-title {
+      background-image: none;
+      color: var(--color-text-subdued);
+      -webkit-text-fill-color: currentColor;
+      animation: none;
+    }
+  }
+}

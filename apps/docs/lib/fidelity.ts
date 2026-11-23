@@ -2,9 +2,14 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { StyleId } from "./styles";
 
-export type Fidelity = { source: "measured" | "partial" | "derived"; from: string; note?: string };
+export type Fidelity = { source: "measured" | "partial" | "derived" | "concept"; from: string; note?: string };
 
-const lead = { measured: "Measured from", partial: "Partly measured from", derived: "Derived from" };
+const lead = {
+  measured: "Measured from",
+  partial: "Partly measured from",
+  derived: "Derived from",
+  concept: "Concept, not a real feature. Designed from",
+};
 
 async function read(style: StyleId): Promise<Record<string, Fidelity>> {
   const file = path.join(process.cwd(), "..", "..", "packages", style, "fidelity.json");

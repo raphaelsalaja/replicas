@@ -1,0 +1,192 @@
+[data-style="clerk"] {
+  .ui-queue {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--clerk-radius-lg);
+    background-color: var(--clerk-prompt-card-bg);
+    box-shadow: inset 0 0 0 1px var(--clerk-prompt-card-ring);
+    color: var(--clerk-chat-prose);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-queue-section {
+    display: flex;
+    flex-direction: column;
+
+    & + & {
+      border-top: 1px solid var(--clerk-prompt-card-rule);
+    }
+  }
+
+  .ui-queue-section-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0 16px 0 12px;
+    border: 0;
+    background-color: transparent;
+    color: var(--clerk-chat-text);
+    font: inherit;
+    font-weight: var(--font-weight-semibold);
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    outline: 0;
+    transition: background-color var(--duration-chat-ghost) var(--clerk-chat-ease);
+
+    &:focus-visible {
+      box-shadow: inset var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--clerk-neutral-25);
+      }
+    }
+  }
+
+  .ui-queue-chevron {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    color: var(--clerk-chat-subtle-text);
+    transition: transform var(--duration-slow) var(--ease-out);
+
+    [data-panel-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-queue-section-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-queue-section-count {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: var(--clerk-radius-sm);
+    background-color: var(--clerk-neutral-50);
+    box-shadow: var(--clerk-shadow-badge-ring);
+    color: var(--clerk-neutral-600);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-micro);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-queue-section-content {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    transition:
+      height var(--duration-slow) var(--ease-out),
+      opacity var(--duration-slow) var(--ease-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-queue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0 8px 8px;
+    list-style: none;
+  }
+
+  .ui-queue-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: var(--clerk-radius-md);
+    transition: background-color var(--duration-controls);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--clerk-chat-bg);
+      }
+    }
+  }
+
+  .ui-queue-item-indicator {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+    border-radius: var(--clerk-radius-sm);
+    background-color: var(--clerk-input);
+    box-shadow: var(--clerk-shadow-input);
+    color: transparent;
+    transition-property: background-color, box-shadow, color;
+    transition-duration: var(--duration-focus-ring);
+    transition-timing-function: var(--ease-common);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-queue-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-queue-item-label {
+    color: var(--clerk-chat-text);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-queue-item-description {
+    color: var(--clerk-chat-muted-text);
+  }
+
+  .ui-queue-item[data-done] {
+    & .ui-queue-item-indicator {
+      background-color: var(--clerk-primary);
+      box-shadow: none;
+      color: var(--clerk-primary-foreground);
+    }
+
+    & .ui-queue-item-label {
+      color: var(--clerk-chat-muted-text);
+      font-weight: var(--font-weight-normal);
+      text-decoration: line-through;
+      text-decoration-color: var(--clerk-chat-subtle-text);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-queue-section-content,
+    .ui-queue-chevron,
+    .ui-queue-item-indicator {
+      transition: none;
+    }
+  }
+}

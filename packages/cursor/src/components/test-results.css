@@ -1,0 +1,266 @@
+[data-style="cursor"] {
+  .ui-test-results {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--cursor-stroke-tertiary);
+    border-radius: var(--radius-control);
+    background-color: var(--cursor-bg-editor);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--cursor-line-height-base);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-test-results-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    padding: 0 10px;
+  }
+
+  .ui-test-results-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .ui-test-results-count {
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    &[data-status="passed"] {
+      color: var(--cursor-added);
+    }
+
+    &[data-status="failed"] {
+      color: var(--cursor-removed);
+    }
+
+    &[data-status="skipped"],
+    &[data-status="running"] {
+      color: var(--text-tertiary);
+    }
+  }
+
+  .ui-test-results-duration {
+    margin-left: auto;
+    color: var(--text-quaternary);
+    font-size: var(--font-size-mini);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-test-results-progress {
+    display: flex;
+    gap: 2px;
+    height: 4px;
+    margin: 0 10px 6px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--cursor-bg-tertiary);
+  }
+
+  .ui-test-results-segment {
+    height: 100%;
+    border-radius: 1px;
+
+    &[data-status="passed"] {
+      background-color: var(--cursor-icon-green);
+    }
+
+    &[data-status="failed"] {
+      background-color: var(--cursor-icon-red);
+    }
+
+    &[data-status="skipped"] {
+      background-color: var(--cursor-icon-quaternary);
+    }
+  }
+
+  .ui-test-results-suites {
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    border-top: 1px solid var(--cursor-stroke-tertiary);
+  }
+
+  .ui-test-results-suite {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-test-results-suite-trigger {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    height: var(--cursor-height-md);
+    padding: 0 6px 0 4px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-secondary);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--cursor-bg-tertiary);
+      }
+    }
+
+    &:focus-visible {
+      background-color: var(--cursor-bg-tertiary);
+      box-shadow: inset 0 0 0 1px var(--focus-ring);
+    }
+
+    &[data-panel-open] .ui-test-results-chevron {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-test-results-chevron {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    color: var(--cursor-icon-tertiary);
+    transition: transform var(--cursor-duration-slow) var(--ease-sharp);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .ui-test-results-suite-name {
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-test-results-suite[data-status="failed"] .ui-test-results-suite-name {
+    color: var(--cursor-removed);
+  }
+
+  .ui-test-results-suite-stats {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-mini);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-test-results-suite-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: var(--collapsible-panel-height);
+    padding: 0 0 2px 20px;
+    transition:
+      height var(--cursor-duration-slow) var(--ease-sharp),
+      padding-bottom var(--cursor-duration-slow) var(--ease-sharp);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      padding-bottom: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .ui-test-results-test {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: 22px;
+    padding-right: 6px;
+    color: var(--text-tertiary);
+
+    &[data-status="passed"] .ui-test-results-indicator {
+      color: var(--cursor-icon-green);
+    }
+
+    &[data-status="failed"] {
+      color: var(--text-secondary);
+
+      .ui-test-results-indicator {
+        color: var(--cursor-icon-red);
+      }
+    }
+
+    &[data-status="skipped"] {
+      color: var(--text-quaternary);
+
+      .ui-test-results-indicator {
+        color: var(--cursor-icon-quaternary);
+      }
+    }
+
+    &[data-status="running"] .ui-test-results-indicator {
+      color: var(--cursor-icon-tertiary);
+      animation: cursor-test-results-spin var(--cursor-duration-1s) var(--ease-linear) infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+  }
+
+  .ui-test-results-indicator {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+  }
+
+  .ui-test-results-test-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-test-results-test-duration {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--text-quaternary);
+    font-size: var(--font-size-mini);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-test-results-error {
+    margin: 2px 6px 4px 18px;
+    padding: 6px 8px;
+    overflow-x: auto;
+    border-radius: 6px;
+    background-color: var(--cursor-bg-quaternary);
+    color: var(--cursor-text-danger);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    line-height: var(--cursor-line-height-base);
+    white-space: pre;
+  }
+}
+
+@keyframes cursor-test-results-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

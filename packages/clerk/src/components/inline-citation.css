@@ -1,0 +1,190 @@
+@keyframes clerk-inline-citation-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-style="clerk"] {
+  .ui-inline-citation-text {
+    border-radius: 2px;
+    transition: background-color var(--duration-chat-ghost) var(--clerk-chat-ease);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+
+    &:has(+ .ui-inline-citation-trigger:is([data-popup-open], :hover)) {
+      background-color: var(--clerk-neutral-100);
+    }
+  }
+
+  .ui-inline-citation-trigger-icon {
+    display: inline-flex;
+    margin-right: 4px;
+    color: var(--clerk-chat-subtle-text);
+    vertical-align: -2px;
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-inline-citation-trigger {
+    padding: 2px 6px;
+    border: 1px solid var(--clerk-chat-inline-code-border);
+    border-radius: var(--clerk-radius-lg);
+    background-color: var(--clerk-chat-inline-code-bg);
+    color: var(--clerk-chat-link);
+    font-family: var(--font-monospace);
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: 0;
+    transition-property: background-color, box-shadow;
+    transition-duration: var(--duration-chat-ghost);
+    transition-timing-function: var(--clerk-chat-ease);
+
+    &:focus-visible {
+      box-shadow: var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--clerk-chat-pill-bg);
+      }
+    }
+
+    &[data-popup-open] {
+      background-color: var(--clerk-chat-pill-bg);
+    }
+  }
+
+  .ui-inline-citation-positioner {
+    outline: none;
+  }
+
+  .ui-inline-citation-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 300px;
+    max-width: var(--available-width);
+    padding: 12px 16px 14px;
+    border-radius: var(--clerk-radius-xl);
+    background-color: var(--clerk-background);
+    box-shadow: var(--clerk-shadow-popover);
+    color: var(--clerk-foreground);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    animation: clerk-inline-citation-in var(--duration-modal) var(--ease-out);
+
+    &[data-ending-style] {
+      opacity: 0;
+      transition: opacity var(--duration-fast) var(--ease-common);
+    }
+  }
+
+  .ui-inline-citation-source {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-inline-citation-source .ui-inline-citation-link {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    border-radius: var(--clerk-radius-sm);
+    color: var(--clerk-neutral-500);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-mini);
+    text-decoration: none;
+    outline: 0;
+    transition: color var(--duration-controls);
+
+    &:focus-visible {
+      box-shadow: var(--clerk-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--clerk-foreground);
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .ui-inline-citation-icon {
+    display: flex;
+
+    & :is(svg, img) {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+  }
+
+  .ui-inline-citation-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ui-inline-citation-title {
+    margin: 0;
+    color: var(--clerk-foreground);
+    font-size: var(--clerk-font-size-chat);
+    font-weight: var(--font-weight-semibold);
+    line-height: 20px;
+  }
+
+  .ui-inline-citation-description {
+    margin: 0;
+    color: var(--clerk-muted-foreground);
+  }
+
+  .ui-inline-citation-quote {
+    position: relative;
+    margin: 0;
+    padding: 2px 0 2px 12px;
+    color: var(--clerk-chat-prose);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      border-radius: 2px;
+      background-color: var(--clerk-callout-bar);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-inline-citation-popup {
+      animation: none;
+    }
+  }
+}

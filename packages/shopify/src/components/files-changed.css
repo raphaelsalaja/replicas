@@ -1,0 +1,142 @@
+[data-style="shopify"] {
+  .ui-files-changed {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--p-space-025);
+    border-radius: var(--sidekick-chat-card-radius);
+    background-color: var(--p-color-bg-surface);
+    box-shadow: var(--p-shadow-100);
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-300);
+    line-height: var(--p-font-line-height-400);
+    letter-spacing: normal;
+  }
+
+  .ui-files-changed-header {
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-150);
+    min-width: 0;
+    padding: var(--sidekick-chat-card-spacing) var(--p-space-300);
+  }
+
+  .ui-files-changed-title {
+    color: var(--p-color-text);
+    font-size: var(--p-font-size-325);
+    font-weight: var(--p-font-weight-semibold);
+    line-height: var(--p-font-line-height-500);
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-additions,
+  .ui-files-changed-deletions {
+    font-weight: var(--p-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-additions {
+    color: var(--p-color-text-success-accent);
+  }
+
+  .ui-files-changed-deletions {
+    color: var(--p-color-text-critical-accent);
+  }
+
+  .ui-files-changed-actions {
+    display: flex;
+    gap: var(--p-space-200);
+    margin-inline-start: auto;
+  }
+
+  .ui-files-changed-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: var(--p-space-100) 0;
+    border-block-start: var(--p-border-width-025) solid var(--p-color-border-secondary);
+    list-style: none;
+  }
+
+  .ui-files-changed-file {
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-200);
+    min-width: 0;
+    margin-inline: var(--p-space-100);
+    padding: var(--p-space-150) var(--p-space-200);
+    border-radius: var(--p-border-radius-200);
+    transition: background-color var(--p-motion-duration-150) var(--p-motion-ease);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--p-color-bg-surface-hover);
+      }
+    }
+  }
+
+  .ui-files-changed-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--p-color-icon-secondary);
+
+    & svg {
+      width: var(--p-space-400);
+      height: var(--p-space-400);
+    }
+  }
+
+  .ui-files-changed-path {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-directory {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--p-color-text-secondary);
+    text-overflow: ellipsis;
+  }
+
+  .ui-files-changed-name {
+    flex-shrink: 0;
+    color: var(--p-color-text);
+    font-weight: var(--p-font-weight-medium);
+  }
+
+  .ui-files-changed-file[data-change="added"] :is(.ui-files-changed-name, .ui-files-changed-icon) {
+    color: var(--p-color-text-success-accent);
+  }
+
+  .ui-files-changed-file[data-change="deleted"] .ui-files-changed-name {
+    color: var(--p-color-text-secondary);
+    text-decoration: line-through;
+  }
+
+  .ui-files-changed-file[data-change="deleted"] .ui-files-changed-icon {
+    color: var(--p-color-text-critical-accent);
+  }
+
+  .ui-files-changed-file[data-change="renamed"] .ui-files-changed-name {
+    color: var(--p-color-text-caution-accent);
+  }
+
+  .ui-files-changed-stats {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--p-space-150);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-files-changed-file {
+      transition: none;
+    }
+  }
+}

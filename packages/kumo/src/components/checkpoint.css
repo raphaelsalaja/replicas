@@ -1,0 +1,87 @@
+[data-style="kumo"] {
+  .ui-checkpoint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--text-color-kumo-subtle);
+    font-family: var(--font-regular);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: var(--letter-spacing-chat);
+
+    &::after {
+      content: "";
+      order: 2;
+      flex: 1;
+      height: 1px;
+      margin: 0 2px;
+      background-color: var(--color-kumo-hairline);
+    }
+  }
+
+  .ui-checkpoint-icon {
+    display: flex;
+    flex-shrink: 0;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-checkpoint-label {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .ui-checkpoint-trigger {
+    order: 3;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+    margin: 0;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 4px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--duration-fast) var(--ease-default);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--color-kumo-tint);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkpoint-trigger {
+      transition: none;
+    }
+  }
+}

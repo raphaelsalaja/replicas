@@ -1,0 +1,42 @@
+[data-style="family"] {
+  .ui-shimmer {
+    display: inline-block;
+    background-image: linear-gradient(
+      90deg,
+      var(--input-placeholder) 0,
+      var(--input-placeholder) 2.5%,
+      var(--input-color) 47.5%,
+      var(--input-color) 52.5%,
+      var(--input-placeholder) 97.5%,
+      var(--input-placeholder) 100%
+    );
+    background-size: 200% 100%;
+    background-repeat: repeat-x;
+    background-clip: text;
+    color: transparent;
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.125rem;
+    letter-spacing: var(--letter-spacing-small);
+    animation: family-shimmer-loading 0.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shimmer {
+      background: none;
+      color: var(--body-color-muted);
+      animation: none;
+    }
+  }
+}
+
+@keyframes family-shimmer-loading {
+  from {
+    background-position-x: 0%;
+  }
+
+  to {
+    background-position-x: -200%;
+  }
+}
