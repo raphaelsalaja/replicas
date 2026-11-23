@@ -6,6 +6,12 @@
     &:has(+ .ui-inline-citation-trigger[data-popup-open]) {
       background-color: var(--ds-gray-alpha-200);
     }
+
+    @media (hover: hover) {
+      &:has(+ .ui-inline-citation-trigger:hover) {
+        background-color: var(--ds-gray-alpha-200);
+      }
+    }
   }
 
   .ui-inline-citation-trigger {

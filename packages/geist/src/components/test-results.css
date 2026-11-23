@@ -95,7 +95,7 @@
   }
 
   .ui-test-results-segment[data-status="skipped"] {
-    background-color: var(--ds-amber-700);
+    background-color: transparent;
   }
 
   .ui-test-results-suites {

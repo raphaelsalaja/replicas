@@ -4,10 +4,10 @@
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     height: 28px;
     margin: 0;
-    padding: 0 6px 0 8px;
+    padding: 0 8px;
     border: 1px solid transparent;
     border-radius: var(--radius-control);
     background-color: transparent;
@@ -44,6 +44,21 @@
       color: var(--ds-gray-700);
       cursor: not-allowed;
     }
+  }
+
+  .ui-model-selector-trigger-icon {
+    display: flex;
+    flex-shrink: 0;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-model-selector-detail {
+    color: var(--ds-gray-700);
+    font-weight: var(--font-weight-normal);
   }
 
   .ui-model-selector-chevron {
