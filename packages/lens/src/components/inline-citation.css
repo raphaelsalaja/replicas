@@ -47,6 +47,18 @@
     }
   }
 
+  .ui-inline-citation-trigger-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin: 0 4px 0 -2px;
+
+    & svg,
+    & img {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
   .ui-inline-citation-positioner {
     z-index: 2147483647;
     outline: 0;

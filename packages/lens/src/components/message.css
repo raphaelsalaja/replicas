@@ -61,6 +61,16 @@
     margin-left: -6px;
   }
 
+  .ui-message-timestamp {
+    margin-left: auto;
+    padding-left: 8px;
+    color: var(--lens-text-tertiary);
+    font-size: 12px;
+    line-height: 18px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
   .ui-message-action {
     box-sizing: border-box;
     display: inline-flex;
