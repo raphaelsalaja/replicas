@@ -1,52 +1,44 @@
 [data-style="clerk"] {
   .ui-prompt-input {
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
     min-width: 0;
     margin: 0;
-    padding: 0 0 8px;
+    padding: 12px;
     border: 1px solid var(--clerk-chat-border);
     border-radius: var(--clerk-radius-lg);
-    background-color: var(--clerk-chat-bg);
+    background-color: var(--clerk-chat-muted-bg);
     color: var(--clerk-chat-text);
     font-family: inherit;
     font-size: var(--clerk-font-size-chat);
-    transition-property: border-color, box-shadow;
-    transition-duration: var(--duration-focus-ring);
-    transition-timing-function: var(--ease-common);
-
-    @media (hover: hover) {
-      &:hover:not(:focus-within) {
-        border-color: var(--clerk-neutral-300);
-      }
-    }
-
-    &:focus-within {
-      border-color: var(--clerk-neutral-300);
-      box-shadow: var(--clerk-ring);
-    }
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-prompt-input-attachments {
     display: flex;
+    grid-column: 1 / -1;
     flex-wrap: wrap;
-    gap: 6px;
-    padding: 10px 12px 0;
+    gap: 12px;
+    padding: 0;
   }
 
   .ui-prompt-input-textarea {
     box-sizing: border-box;
     display: block;
+    grid-column: 1;
     width: 100%;
-    min-height: 40px;
+    min-height: 64px;
     max-height: 160px;
     margin: 0;
-    padding: 10px 12px 0;
-    border: 0;
-    background-color: transparent;
-    color: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--clerk-chat-border);
+    border-radius: var(--clerk-radius-lg);
+    background-color: var(--clerk-chat-bg);
+    color: var(--clerk-chat-text);
     font: inherit;
     font-size: var(--clerk-font-size-chat);
     font-weight: var(--font-weight-normal);
@@ -58,27 +50,37 @@
     &::placeholder {
       color: var(--clerk-chat-subtle-text);
     }
+
+    &:disabled {
+      color: var(--clerk-chat-muted-text);
+      cursor: not-allowed;
+    }
   }
 
   .ui-prompt-input-footer {
     display: flex;
+    grid-column: 2;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
-    padding: 0 8px;
+    padding: 0;
   }
 
   .ui-prompt-input-tools {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
     min-width: 0;
+
+    &:empty {
+      display: none;
+    }
   }
 
   .ui-prompt-input-button {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     height: 28px;
     margin: 0;
@@ -86,7 +88,7 @@
     border: 0;
     border-radius: var(--clerk-radius-md);
     background-color: transparent;
-    color: var(--clerk-chat-subtle-text);
+    color: var(--clerk-chat-muted-text);
     font: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
@@ -120,7 +122,6 @@
   }
 
   .ui-prompt-input-button[data-icon-only] {
-    justify-content: center;
     width: 28px;
     padding: 0;
   }
@@ -131,24 +132,32 @@
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    width: 28px;
+    min-width: 28px;
     height: 28px;
     margin: 0;
-    padding: 0;
+    padding: 3px 12px;
     border: 1px solid var(--clerk-chat-action-bg);
     border-radius: var(--clerk-radius-md);
     background-color: var(--clerk-chat-action-bg);
     box-shadow: var(--clerk-shadow-chat-action);
     color: var(--clerk-chat-action-text);
+    font: inherit;
+    font-size: var(--clerk-font-size-chat);
+    font-weight: var(--font-weight-semibold);
+    line-height: 20px;
     cursor: pointer;
     outline: 0;
-    transition-property: opacity, filter, box-shadow;
-    transition-duration: var(--duration-fast);
+    transition-property: opacity, box-shadow;
+    transition-duration: var(--duration-chat-copy);
     transition-timing-function: var(--ease-common);
 
     & svg {
       width: 16px;
       height: 16px;
+    }
+
+    &:has(> svg:only-child) {
+      padding: 0;
     }
 
     &:focus-visible {
@@ -157,7 +166,7 @@
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        filter: brightness(1.05);
+        opacity: 0.9;
       }
     }
 
@@ -167,9 +176,24 @@
     }
   }
 
+  .ui-prompt-input-submit:is([data-status="ready"], [data-status="error"]):has(> svg:only-child) {
+    padding: 3px 12px;
+
+    & > svg {
+      display: none;
+    }
+
+    &::before {
+      content: "Ask";
+    }
+  }
+
   .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) {
-    border-color: var(--clerk-chat-primary-bg);
-    background-color: var(--clerk-chat-primary-bg);
-    color: var(--clerk-chat-primary-text);
+    width: 28px;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
   }
 }

@@ -1,113 +1,111 @@
+@keyframes clerk-plan-cursor {
+  from {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+
+  to {
+    opacity: 0.2;
+  }
+}
+
 [data-style="clerk"] {
   .ui-plan {
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    overflow: hidden;
-    border: 1px solid var(--clerk-chat-border);
-    border-radius: var(--clerk-radius-lg);
-    background-color: var(--clerk-chat-muted-bg);
-    color: var(--clerk-chat-muted-text);
+    color: var(--clerk-chat-prose);
     font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: var(--line-height-small);
+    font-size: var(--clerk-font-size-chat);
+    line-height: var(--clerk-line-height-chat);
   }
 
   .ui-plan-trigger {
     box-sizing: border-box;
-    display: flex;
+    display: inline-flex;
+    align-self: flex-start;
     align-items: center;
     gap: 8px;
-    width: 100%;
-    height: 44px;
-    margin: 0;
-    padding: 0 16px 0 12px;
+    max-width: 100%;
+    min-height: 32px;
+    margin: 0 0 0 -6px;
+    padding: 0 6px;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--clerk-radius-md);
     background-color: transparent;
-    color: var(--clerk-chat-text);
+    color: var(--clerk-chat-heading);
     font: inherit;
     text-align: start;
     user-select: none;
     cursor: pointer;
     outline: 0;
     transition-property: background-color, box-shadow;
-    transition-duration: var(--duration-controls);
+    transition-duration: var(--duration-chat-ghost);
+    transition-timing-function: var(--clerk-chat-ease);
 
     &:focus-visible {
-      box-shadow: inset var(--clerk-ring);
+      box-shadow: var(--clerk-ring);
     }
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--clerk-neutral-25);
+        background-color: var(--clerk-chat-ghost-hover);
       }
-    }
-
-    &[data-panel-open] {
-      box-shadow: inset 0 -1px 0 var(--clerk-chat-border);
-    }
-
-    &[data-panel-open]:focus-visible {
-      box-shadow: inset var(--clerk-ring);
     }
   }
 
   .ui-plan-icon {
     display: flex;
-    flex-shrink: 0;
-    color: var(--clerk-chat-text);
+    flex: none;
+    color: var(--clerk-chat-subtle-text);
 
-    & svg {
-      width: 20px;
-      height: 20px;
+    & :is(svg, .ui-spinner) {
+      width: 16px;
+      height: 16px;
     }
   }
 
   .ui-plan-title {
-    flex: 1;
-    min-width: 0;
     overflow: hidden;
-    font-weight: var(--font-weight-medium);
+    font-size: 1.17em;
+    font-weight: var(--font-weight-bold);
+    line-height: 26px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-plan-progress {
-    flex-shrink: 0;
+    flex: none;
     color: var(--clerk-chat-subtle-text);
-    font-size: var(--font-size-mini);
-    line-height: var(--line-height-mini);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
     font-variant-numeric: tabular-nums;
   }
 
   .ui-plan-chevron {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    color: var(--clerk-docs-code-icon);
-    transform: rotate(90deg);
-    transition: transform var(--duration-fast) var(--ease-common);
+    width: 12px;
+    height: 12px;
+    flex: none;
+    color: var(--clerk-chat-subtle-text);
+    transition: transform var(--duration-slow) var(--ease-out);
 
     [data-panel-open] > & {
-      transform: rotate(-90deg);
+      transform: rotate(90deg);
     }
   }
 
   .ui-plan-content {
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
     height: var(--collapsible-panel-height);
-    padding: 12px 16px 14px;
+    padding: 4px 0 0;
     overflow: hidden;
-    background-color: var(--clerk-chat-bg);
     transition:
-      height var(--duration-fast) var(--ease-out),
-      opacity var(--duration-fast) var(--ease-out),
-      padding-block var(--duration-fast) var(--ease-out);
+      height var(--duration-slow) var(--ease-out),
+      padding-block var(--duration-slow) var(--ease-out),
+      opacity var(--duration-slow) var(--ease-out);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -118,105 +116,101 @@
   }
 
   .ui-plan-description {
-    margin: 0;
-    color: var(--clerk-chat-muted-text);
+    margin: 0 0 8px;
+    color: var(--clerk-chat-prose);
   }
 
   .ui-plan-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    margin: 8px 0 0;
+    padding-left: 40px;
+    list-style: disc;
   }
 
   .ui-plan-step {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 2px 0;
-    color: var(--clerk-chat-text);
+    color: var(--clerk-chat-prose);
+
+    &::marker {
+      color: var(--clerk-chat-prose);
+    }
   }
 
   .ui-plan-step-indicator {
     box-sizing: border-box;
-    display: flex;
-    flex-shrink: 0;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 14px;
-    height: 14px;
-    margin-top: 2px;
-    border-radius: var(--clerk-radius-sm);
-    background-color: var(--clerk-input);
-    box-shadow:
-      0 0 0 1px var(--clerk-neutral-150),
-      0 0 1px 0 var(--clerk-neutral-100);
-    color: var(--clerk-primary-foreground);
-    transition-property: background-color, box-shadow;
-    transition-duration: var(--duration-focus-ring);
+    width: 13px;
+    height: 13px;
+    margin: 3px 7px 3px 4px;
+    border-radius: 3px;
+    background-color: var(--clerk-chat-bg);
+    box-shadow: inset 0 0 0 1px var(--clerk-neutral-300);
+    color: transparent;
+    vertical-align: -2px;
+    opacity: 0.7;
+    transition-property: background-color, box-shadow, color, opacity;
+    transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-common);
 
     & svg {
-      width: 8px;
-      height: 8px;
-      opacity: 0;
+      width: 11px;
+      height: 11px;
     }
-  }
-
-  .ui-plan-step[data-status="running"] .ui-plan-step-indicator {
-    box-sizing: border-box;
-    border: 2px solid var(--clerk-primary);
-    border-bottom-color: transparent;
-    border-left-color: transparent;
-    border-radius: 99999px;
-    background-color: transparent;
-    box-shadow: none;
-    animation: clerk-plan-spin var(--duration-spinner) linear infinite;
   }
 
   .ui-plan-step[data-status="done"] {
     color: var(--clerk-chat-muted-text);
 
-    .ui-plan-step-label {
-      text-decoration: line-through;
-      text-decoration-color: var(--clerk-chat-subtle-text);
+    & .ui-plan-step-indicator {
+      background-color: var(--clerk-chat-primary-bg);
+      box-shadow: none;
+      color: var(--clerk-chat-primary-text);
+      opacity: 1;
+    }
+  }
+
+  .ui-plan-step[data-status="running"] {
+    & .ui-plan-step-indicator {
+      box-shadow: inset 0 0 0 1px var(--clerk-chat-text);
+      opacity: 1;
     }
 
-    .ui-plan-step-indicator {
-      background-color: var(--clerk-primary);
-      box-shadow: none;
+    & .ui-plan-step-label {
+      color: var(--clerk-chat-text);
+    }
 
-      & svg {
-        opacity: 1;
-      }
+    & .ui-plan-step-label::after {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 14px;
+      margin-left: 4px;
+      border-radius: 999px;
+      background-color: var(--clerk-chat-subtle-text);
+      vertical-align: -2px;
+      animation: clerk-plan-cursor var(--duration-chat-cursor) steps(1, end) infinite;
     }
   }
 
   .ui-plan-step[data-status="error"] {
-    color: var(--clerk-danger);
+    color: var(--clerk-chat-danger-text);
 
-    .ui-plan-step-indicator {
-      box-shadow:
-        0 0 0 1px var(--clerk-danger-400),
-        0 0 1px 0 var(--clerk-danger-200);
+    & .ui-plan-step-indicator {
+      box-shadow: inset 0 0 0 1px var(--clerk-chat-danger-text);
+      opacity: 1;
     }
-  }
-
-  .ui-plan-step-label {
-    min-width: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-plan-step[data-status="running"] .ui-plan-step-indicator {
+    .ui-plan-step[data-status="running"] .ui-plan-step-label::after {
       animation: none;
+      opacity: 0.6;
     }
-  }
-}
 
-@keyframes clerk-plan-spin {
-  to {
-    transform: rotate(360deg);
+    .ui-plan-content,
+    .ui-plan-chevron,
+    .ui-plan-step-indicator {
+      transition: none;
+    }
   }
 }

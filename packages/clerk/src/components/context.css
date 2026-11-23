@@ -1,7 +1,7 @@
-@keyframes clerk-context-dropdown {
+@keyframes clerk-context-in {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(4px);
   }
 
   to {
@@ -18,19 +18,19 @@
     gap: 6px;
     height: 28px;
     margin: 0;
-    padding: 0 8px;
+    padding: 0 8px 0 6px;
     border: 0;
     border-radius: var(--clerk-radius-md);
     background-color: transparent;
-    color: var(--clerk-chat-subtle-text);
+    color: var(--clerk-chat-muted-text);
     font-family: inherit;
-    font-size: var(--font-size-mini);
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-mini);
+    line-height: var(--line-height-small);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
     outline: 0;
-    transition-property: color, background-color, box-shadow;
+    transition-property: background-color, color, box-shadow;
     transition-duration: var(--duration-chat-ghost);
     transition-timing-function: var(--clerk-chat-ease);
 
@@ -54,7 +54,7 @@
   .ui-context-ring {
     width: 16px;
     height: 16px;
-    flex-shrink: 0;
+    flex: none;
   }
 
   .ui-context-ring-track {
@@ -62,8 +62,13 @@
   }
 
   .ui-context-ring-value {
-    stroke: var(--clerk-primary);
+    stroke: var(--clerk-chat-text);
     stroke-linecap: round;
+    transition: stroke-dasharray var(--duration-slower) var(--ease-slow-bezier);
+  }
+
+  .ui-context-percent {
+    min-width: 3ch;
   }
 
   .ui-context-positioner {
@@ -74,10 +79,9 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    width: 264px;
+    width: 248px;
     max-width: var(--available-width);
-    padding: 16px 20px;
+    overflow: hidden;
     border-radius: var(--clerk-radius-xl);
     background-color: var(--clerk-background);
     box-shadow: var(--clerk-shadow-popover);
@@ -87,7 +91,13 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    animation: clerk-context-dropdown var(--duration-fast) var(--ease-common);
+    transform-origin: var(--transform-origin);
+    animation: clerk-context-in var(--duration-modal) var(--ease-out);
+
+    &[data-ending-style] {
+      opacity: 0;
+      transition: opacity var(--duration-fast) var(--ease-common);
+    }
   }
 
   .ui-context-header {
@@ -95,11 +105,12 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
+    padding: 14px 16px 8px;
   }
 
   .ui-context-title {
     color: var(--clerk-foreground);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
   }
 
   .ui-context-value {
@@ -110,10 +121,11 @@
   }
 
   .ui-context-bar {
-    height: 4px;
+    height: 6px;
+    margin: 0 16px 10px;
     overflow: hidden;
-    border-radius: var(--radius-rounded);
-    background-color: var(--clerk-neutral-150);
+    border-radius: 999px;
+    background-color: var(--clerk-neutral-100);
   }
 
   .ui-context-bar-fill {
@@ -121,25 +133,26 @@
     height: 100%;
     border-radius: inherit;
     background-color: var(--clerk-primary);
+    transition: width var(--duration-slower) var(--ease-slow-bezier);
   }
 
   .ui-context-rows {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
     margin: 0;
+    padding: 2px 16px 14px;
   }
 
   .ui-context-row {
     display: flex;
+    align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-    font-size: var(--font-size-mini);
-    line-height: var(--line-height-mini);
   }
 
   .ui-context-row-label {
-    color: var(--clerk-muted-foreground);
+    color: var(--clerk-neutral-600);
   }
 
   .ui-context-row-value {
@@ -151,16 +164,31 @@
 
   .ui-context-footer {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin: 0 -20px -16px;
-    padding: 12px 20px;
-    border-radius: 0 0 var(--clerk-radius-xl) var(--clerk-radius-xl);
+    padding: 10px 16px;
+    border-top: 1px solid var(--clerk-neutral-100);
     background: var(--clerk-muted);
-    box-shadow: inset 0 1px 0 var(--clerk-neutral-100);
-    color: var(--clerk-muted-foreground);
+    color: var(--clerk-neutral-600);
     font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
     line-height: var(--line-height-mini);
     font-variant-numeric: tabular-nums;
+
+    & > :last-child {
+      color: var(--clerk-foreground);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-context-popup {
+      animation: none;
+    }
+
+    .ui-context-ring-value,
+    .ui-context-bar-fill {
+      transition: none;
+    }
   }
 }

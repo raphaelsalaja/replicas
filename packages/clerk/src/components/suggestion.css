@@ -1,52 +1,64 @@
 [data-style="clerk"] {
   .ui-suggestion-list {
     display: flex;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 8px;
     min-width: 0;
-    padding: 1px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
   }
 
   .ui-suggestion {
     box-sizing: border-box;
     display: inline-flex;
-    flex-shrink: 0;
+    flex: none;
     align-items: center;
-    gap: 4px;
-    height: 26px;
+    max-width: 100%;
+    height: 28px;
     margin: 0;
-    padding: 5px 12px;
+    padding: 0 12px;
     border: 0;
-    border-radius: var(--radius-rounded);
+    border-radius: 999px;
     background-color: var(--clerk-chat-pill-bg);
     box-shadow: inset 0 0 0 1px var(--clerk-chat-pill-ring);
     color: var(--clerk-chat-pill-text);
     font-family: inherit;
-    font-size: var(--font-size-mini);
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
-    line-height: var(--line-height-mini);
+    line-height: var(--line-height-small);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     cursor: pointer;
-    outline: none;
-    transition: background-color var(--duration-chat-ghost) var(--clerk-chat-ease);
+    outline: 0;
+    transition-property: background-color, color, box-shadow;
+    transition-duration: var(--duration-chat-ghost);
+    transition-timing-function: var(--clerk-chat-ease);
 
     &:focus-visible {
-      outline: 2px solid var(--clerk-chat-text);
-      outline-offset: 2px;
+      box-shadow:
+        inset 0 0 0 1px var(--clerk-chat-pill-ring),
+        var(--clerk-ring);
     }
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
         background-color: var(--clerk-chat-pill-bg-hover);
+        color: var(--clerk-chat-text);
       }
+    }
+
+    &:active:not([data-disabled]) {
+      scale: 0.98;
     }
 
     &[data-disabled] {
       opacity: 0.5;
       cursor: not-allowed;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-suggestion:active:not([data-disabled]) {
+      scale: none;
     }
   }
 }

@@ -26,25 +26,26 @@
   .ui-tool-trigger {
     box-sizing: border-box;
     display: inline-flex;
-    align-items: center;
     align-self: flex-start;
+    align-items: center;
     gap: 6px;
     max-width: 100%;
-    min-height: 26px;
-    margin: 0;
-    padding: 4px 8px 4px 4px;
+    height: 26px;
+    margin: 0 0 0 -6px;
+    padding: 0 6px;
     border: 0;
-    border-radius: var(--clerk-radius-sm);
+    border-radius: var(--clerk-radius-md);
     background-color: transparent;
     color: var(--clerk-chat-muted-text);
     font: inherit;
-    font-weight: var(--font-weight-medium);
+    font-style: italic;
     text-align: start;
     user-select: none;
     cursor: pointer;
     outline: 0;
     transition-property: background-color, color, box-shadow;
-    transition-duration: var(--duration-controls);
+    transition-duration: var(--duration-chat-ghost);
+    transition-timing-function: var(--clerk-chat-ease);
 
     &:focus-visible {
       box-shadow: var(--clerk-ring);
@@ -52,28 +53,27 @@
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--clerk-neutral-50);
+        background-color: var(--clerk-chat-ghost-hover);
         color: var(--clerk-chat-text);
       }
-    }
-
-    &[data-panel-open] {
-      color: var(--clerk-chat-text);
     }
   }
 
   .ui-tool-icon {
     display: flex;
-    flex-shrink: 0;
+    flex: none;
     color: var(--clerk-chat-subtle-text);
 
-    & svg {
-      width: 16px;
-      height: 16px;
+    & :is(svg, .ui-spinner) {
+      width: 14px;
+      height: 14px;
     }
 
-    & .ui-spinner[data-size] {
-      --spinner-size: 14px;
+    & .ui-spinner {
+      width: 12px;
+      height: 12px;
+      margin: 1px;
+      border-width: 1.5px;
     }
   }
 
@@ -84,61 +84,55 @@
   }
 
   .ui-tool-description {
-    flex-shrink: 0;
+    flex: none;
     color: var(--clerk-chat-subtle-text);
-    font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-normal);
     font-variant-numeric: tabular-nums;
   }
 
   .ui-tool-chevron {
     width: 12px;
     height: 12px;
-    flex-shrink: 0;
-    color: var(--clerk-neutral-400);
-    transition: transform var(--duration-fast) var(--ease-common);
+    flex: none;
+    color: var(--clerk-chat-subtle-text);
+    transition: transform var(--duration-slow) var(--ease-out);
 
     [data-panel-open] > & {
       transform: rotate(90deg);
     }
   }
 
-  .ui-tool[data-status="running"] .ui-tool-title {
-    font-style: italic;
-    font-weight: var(--font-weight-normal);
-
-    &::after {
-      content: "";
-      display: inline-block;
-      width: 6px;
-      height: 14px;
-      margin-left: 3px;
-      border-radius: 999px;
-      background-color: var(--clerk-chat-subtle-text);
-      transform: translateY(2px);
-      animation: clerk-tool-cursor var(--duration-chat-cursor) steps(1, end) infinite;
-    }
+  .ui-tool[data-status="error"] :is(.ui-tool-title, .ui-tool-icon) {
+    color: var(--clerk-chat-danger-text);
   }
 
-  .ui-tool[data-status="error"] :is(.ui-tool-title, .ui-tool-icon) {
-    color: var(--clerk-danger);
+  .ui-tool[data-status="running"] .ui-tool-title::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 14px;
+    margin-left: 4px;
+    border-radius: 999px;
+    background-color: var(--clerk-chat-subtle-text);
+    vertical-align: -2px;
+    animation: clerk-tool-cursor var(--duration-chat-cursor) steps(1, end) infinite;
   }
 
   .ui-tool-content {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
     height: var(--collapsible-panel-height);
-    margin-left: 11px;
-    padding: 4px 0 8px 14px;
+    margin-top: 4px;
+    padding: 0 4px 4px;
     overflow: hidden;
-    border-left: 1px solid var(--clerk-chat-border);
+    border-radius: 16px;
+    background-color: var(--clerk-docs-code-frame);
+    box-shadow: inset 0 0 0 1px var(--clerk-callout-ring);
     transition:
-      height var(--duration-fast) var(--ease-out),
-      opacity var(--duration-fast) var(--ease-out),
-      padding-block var(--duration-fast) var(--ease-out);
+      height var(--duration-slow) var(--ease-out),
+      padding-block var(--duration-slow) var(--ease-out),
+      opacity var(--duration-slow) var(--ease-out);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -151,44 +145,58 @@
   .ui-tool-section {
     display: flex;
     flex-direction: column;
-    gap: 4px;
     min-width: 0;
   }
 
   .ui-tool-label {
+    display: flex;
+    align-items: center;
+    height: 36px;
     margin: 0;
-    color: var(--clerk-chat-subtle-text);
-    font-size: var(--font-size-micro);
+    padding: 0 12px;
+    color: var(--clerk-docs-code-muted);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-micro);
+    line-height: 20px;
   }
 
   .ui-tool-code {
-    box-sizing: border-box;
-    max-height: 256px;
     margin: 0;
     padding: 10px 12px;
-    overflow: auto;
-    border: 1px solid var(--clerk-chat-border);
-    border-radius: var(--clerk-radius-lg);
-    background-color: var(--clerk-chat-muted-bg);
-    color: var(--clerk-chat-text);
+    overflow-x: auto;
+    border-radius: var(--clerk-radius-xl);
+    background-color: var(--clerk-docs-code-bg);
+    box-shadow: var(--clerk-shadow-docs-code);
+    color: var(--clerk-docs-code-text);
     font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
+    font-size: 13px;
     line-height: 20px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
 
-  .ui-tool-section[data-error] .ui-tool-code {
-    border-color: transparent;
-    background-color: var(--clerk-chat-danger-bg);
-    color: var(--clerk-chat-danger-text);
+  .ui-tool-section[data-error] {
+    & .ui-tool-label {
+      color: var(--clerk-chat-danger-text);
+    }
+
+    & .ui-tool-code {
+      background-color: var(--clerk-chat-danger-bg);
+      box-shadow: inset 0 0 0 1px var(--clerk-danger-200);
+      color: var(--clerk-chat-danger-text);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ui-tool[data-status="running"] .ui-tool-title::after {
       animation: none;
+      opacity: 0.6;
+    }
+
+    .ui-tool-content,
+    .ui-tool-chevron {
+      transition: none;
     }
   }
 }

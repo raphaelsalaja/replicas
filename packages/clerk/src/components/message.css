@@ -9,7 +9,7 @@
     color: var(--clerk-chat-prose);
     font-family: inherit;
     font-size: var(--clerk-font-size-chat);
-    line-height: 1.6;
+    line-height: var(--clerk-line-height-chat);
   }
 
   .ui-message[data-from="user"] {
@@ -24,8 +24,74 @@
     max-width: 95%;
     overflow-wrap: anywhere;
 
-    & > p {
+    & > :is(p, ul, ol) {
       margin: 0;
+    }
+
+    & :where(ul, ol) {
+      padding-left: 40px;
+    }
+
+    & :where(li > input[type="checkbox"]) {
+      width: 13px;
+      height: 13px;
+      margin: 3px 3px 3px 4px;
+      vertical-align: -2px;
+    }
+
+    & :where(strong, b) {
+      color: var(--clerk-chat-strong);
+      font-weight: var(--font-weight-bold);
+    }
+
+    & :where(h3) {
+      margin: 8px 0 0;
+      color: var(--clerk-chat-heading);
+      font-size: 1.17em;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.6;
+    }
+
+    & :where(a) {
+      color: var(--clerk-chat-link);
+      font-weight: var(--font-weight-medium);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    & :where(:not(pre) > code) {
+      padding: 3px 6px;
+      border: 1px solid var(--clerk-chat-inline-code-border);
+      border-radius: var(--clerk-radius-lg);
+      background-color: var(--clerk-chat-inline-code-bg);
+      color: var(--clerk-chat-inline-code-text);
+      font-family: var(--font-monospace);
+      font-size: 13px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    & :where(pre:not([class])) {
+      margin: 0;
+      padding: 12px 44px 12px 16px;
+      overflow-x: auto;
+      border-radius: var(--clerk-radius-xl);
+      background-color: var(--clerk-chat-code-bg);
+      box-shadow: var(--clerk-shadow-chat-code);
+      color: var(--clerk-chat-code-text);
+      font-family: var(--font-monospace);
+      font-size: 13px;
+      line-height: 1.5;
+      scrollbar-color: var(--clerk-chat-code-scrollbar) transparent;
+    }
+
+    & :where(table) {
+      border-collapse: collapse;
+    }
+
+    & :where(th, td) {
+      padding: 1px;
+      vertical-align: middle;
     }
   }
 
@@ -42,7 +108,7 @@
   .ui-message-actions {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 0;
     margin-left: -4px;
   }
 
@@ -62,15 +128,15 @@
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--clerk-radius-lg);
+    border-radius: var(--clerk-radius-md);
     background-color: transparent;
     color: var(--clerk-chat-muted-text);
     opacity: 0.72;
     cursor: pointer;
     outline: 0;
-    transition-property: color, background-color, opacity, box-shadow;
-    transition-duration: var(--duration-fast);
-    transition-timing-function: var(--ease-common);
+    transition-property: color, opacity, box-shadow;
+    transition-duration: var(--duration-chat-ghost);
+    transition-timing-function: var(--clerk-chat-ease);
 
     & svg {
       width: 18px;

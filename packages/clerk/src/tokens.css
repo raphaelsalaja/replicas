@@ -100,10 +100,36 @@
     0 1.5px 2px 0 rgb(0 0 0 / 0.32), 0 0 0 1px rgb(255 255 255 / 0.1), 0 -1px 0 0 rgb(255 255 255 / 0.04);
   --clerk-shadow-chat-action: 0 1px 0 0 rgb(255 255 255 / 0.07) inset, 0 1px 3px 0 rgb(19 19 22 / 0.2);
   --clerk-shadow-docs-code: 0 0 2px 0 rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.04);
+  --clerk-chat-link: #131316;
+  --clerk-chat-heading: #42434d;
+  --clerk-chat-inline-code-bg: #ffffff;
+  --clerk-chat-inline-code-border: #d9d9de;
+  --clerk-chat-inline-code-text: #131316;
+  --clerk-chat-code-keyword: #bab1ff;
+  --clerk-chat-code-string: #5de3ff;
+  --clerk-chat-code-constant: #86ef9b;
+  --clerk-chat-code-punctuation: #b7b8c2;
+  --clerk-chat-code-scrollbar: #5e5f6e;
+  --clerk-chat-tooltip-bg: #212126;
+  --clerk-chat-tooltip-text: #ffffff;
+  --clerk-chat-strong: #42434d;
+  --clerk-callout-ring: #eeeef0;
+  --clerk-callout-bar: #9394a1;
+  --clerk-callout-bar-important: #6c47ff;
+  --clerk-callout-bar-success: #22c543;
+  --clerk-callout-bar-danger: #ef4444;
+  --clerk-prompt-card-bg: #fafafb;
+  --clerk-prompt-card-ring: rgb(34 42 53 / 0.08);
+  --clerk-prompt-card-rule: #eeeef0;
+  --clerk-chat-success-text: #15803d;
+  --clerk-chat-warning-text: #b45309;
+  --clerk-shadow-chat-panel: 0 0 0 1px rgb(33 33 38 / 0.075), 0 1px 5px -4px rgb(19 19 22 / 0.7);
   --clerk-font-size-chat: 0.875rem;
+  --clerk-line-height-chat: 1.6;
   --clerk-chat-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --duration-chat-ghost: 150ms;
   --duration-chat-cursor: 840ms;
+  --duration-chat-copy: 120ms;
 
   --clerk-radius-sm: 4px;
   --clerk-radius-md: 6px;
@@ -269,6 +295,25 @@
   --clerk-docs-code-icon: #9394a1;
   --clerk-docs-code-icon-hover: #ffffff;
   --clerk-shadow-docs-code: var(--clerk-shadow-chat-code);
+  --clerk-chat-link: #d9d9de;
+  --clerk-chat-heading: #9394a1;
+  --clerk-chat-inline-code-bg: #212126;
+  --clerk-chat-inline-code-border: #2f3037;
+  --clerk-chat-inline-code-text: #eeeef0;
+  --clerk-chat-tooltip-bg: #2f3037;
+  --clerk-chat-tooltip-text: #ffffff;
+  --clerk-chat-strong: #9394a1;
+  --clerk-callout-ring: #2f3037;
+  --clerk-callout-bar: #747686;
+  --clerk-callout-bar-important: #8f75ff;
+  --clerk-prompt-card-bg: rgb(255 255 255 / 0.03);
+  --clerk-prompt-card-ring: rgb(255 255 255 / 0.08);
+  --clerk-prompt-card-rule: #2f3037;
+  --clerk-chat-success-text: #86ef9b;
+  --clerk-chat-warning-text: #fdba74;
+  --clerk-shadow-chat-panel:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.05), inset 0 0 0 1px rgb(255 255 255 / 0.03), 0 4px 8px 0 rgb(0 0 0 / 0.05),
+    0 1px 6px -4px #000000;
 
   --bg-secondary: color-mix(in srgb, var(--clerk-background), white 3%);
   --bg-tertiary: color-mix(in srgb, var(--clerk-background), white 7%);
