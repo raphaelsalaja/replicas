@@ -17,7 +17,7 @@ export default function ShipmentDemo() {
       <Shipment.Item>Prime 35mm f/1.4 lens</Shipment.Item>
       <Shipment.Progress steps={["Ordered", "Shipped", "Out for delivery", "Delivered"]} current={1} />
       <Shipment.Actions>
-        <Button variant="default" size="small">
+        <Button size="small">
           Track package
         </Button>
       </Shipment.Actions>
