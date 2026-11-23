@@ -1,12 +1,18 @@
 [data-style="palermo"] {
   .ui-file-tree {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--color-fill-quaternary);
+    border-radius: var(--radius-12);
+    background-color: var(--color-bg-base);
     color: var(--text-primary);
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
     line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-file-tree-folder {
@@ -21,25 +27,17 @@
     gap: 8px;
     width: 100%;
     min-height: 36px;
-    margin: 0;
+    margin: 0 0 2px;
     padding: 8px;
     border: none;
     border-radius: var(--radius-6);
     background-color: transparent;
     color: var(--text-primary);
     font: inherit;
-    font-weight: var(--font-weight-normal);
     text-align: start;
-    user-select: none;
     cursor: pointer;
     outline: none;
-    transition:
-      color var(--default-transition-duration) var(--ease-out),
-      background-color var(--duration-fast) var(--ease-out);
-
-    &:focus-visible {
-      box-shadow: inset 0 0 0 2px var(--color-fill-blue);
-    }
+    transition: background-color var(--default-transition-duration) var(--ease-out);
 
     @media (hover: hover) {
       &:hover {
@@ -47,41 +45,35 @@
       }
     }
 
-    &[data-disabled] {
-      opacity: 0.4;
-      cursor: not-allowed;
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-fill-blue);
     }
   }
 
   .ui-file-tree-file {
-    padding-left: 36px;
+    padding-inline-start: 28px;
   }
 
   .ui-file-tree-file[data-selected] {
     background-color: var(--color-bg-tertiary);
-    color: var(--text-primary);
   }
 
   .ui-file-tree-chevron {
     box-sizing: border-box;
+    flex-shrink: 0;
     width: 20px;
     height: 20px;
-    flex-shrink: 0;
     padding: 3px;
     border-radius: var(--radius-4);
     color: var(--text-tertiary);
-    transition:
-      rotate var(--default-transition-duration) var(--ease-in-out),
-      background-color var(--duration-fast) var(--ease-out);
+    transition: rotate var(--default-transition-duration) var(--ease-in-out);
 
     [data-panel-open] > & {
       rotate: 90deg;
     }
 
-    @media (hover: hover) {
-      .ui-file-tree-row:hover > & {
-        background-color: var(--color-fill-quaternary);
-      }
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -104,34 +96,37 @@
     white-space: nowrap;
   }
 
-  .ui-file-tree-file[data-change="added"] .ui-file-tree-name {
-    color: var(--color-text-green);
-  }
-
-  .ui-file-tree-file[data-change="modified"] .ui-file-tree-name {
-    color: var(--color-text-yellow);
-  }
-
-  .ui-file-tree-file[data-change="deleted"] .ui-file-tree-name {
-    color: var(--color-text-red);
-    text-decoration: line-through;
-  }
-
   .ui-file-tree-stats {
-    display: flex;
+    display: inline-flex;
     flex-shrink: 0;
     gap: 6px;
     font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
     line-height: var(--line-height-mini);
     font-variant-numeric: tabular-nums;
   }
 
   .ui-file-tree-additions {
-    color: var(--color-text-green);
+    color: var(--color-green-base);
   }
 
   .ui-file-tree-deletions {
-    color: var(--color-text-red);
+    color: var(--color-red-base);
+  }
+
+  .ui-file-tree-file[data-change="added"] .ui-file-tree-icon {
+    color: var(--color-green-base);
+  }
+
+  .ui-file-tree-file[data-change="deleted"] {
+    & .ui-file-tree-icon {
+      color: var(--color-red-base);
+    }
+
+    & .ui-file-tree-name {
+      color: var(--text-tertiary);
+      text-decoration: line-through;
+    }
   }
 
   .ui-file-tree-children {
@@ -139,7 +134,7 @@
     display: flex;
     flex-direction: column;
     height: var(--collapsible-panel-height);
-    padding-left: 16px;
+    padding-inline-start: 16px;
     overflow: hidden;
     transition: height var(--duration-fade) var(--ease-fade);
 
@@ -147,5 +142,14 @@
     &[data-ending-style] {
       height: 0;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .ui-file-tree > :last-child,
+  .ui-file-tree-children > :last-child:is(.ui-file-tree-row) {
+    margin-bottom: 0;
   }
 }

@@ -1,74 +1,68 @@
-@keyframes palermo-subagent-shimmer {
-  from {
-    background-position: 100% center;
-  }
-
-  to {
-    background-position: 0% center;
-  }
-}
-
 [data-style="palermo"] {
   .ui-subagent {
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
     border-radius: var(--radius-12);
     background-color: var(--color-bg-primary);
     box-shadow: var(--shadow-low);
-    color: var(--text-secondary);
-    font-family: inherit;
+    color: var(--text-primary);
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
     line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-subagent-trigger {
     box-sizing: border-box;
-    display: flex;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon title chevron"
+      "icon description chevron";
     align-items: center;
-    gap: 12px;
+    column-gap: 12px;
     width: 100%;
     margin: 0;
     padding: 12px 16px 12px 12px;
     border: none;
-    border-radius: var(--radius-12);
+    border-radius: inherit;
     background-color: transparent;
     color: var(--text-primary);
     font: inherit;
     text-align: start;
-    user-select: none;
     cursor: pointer;
     outline: none;
 
     &:focus-visible {
-      box-shadow: var(--shadow-focus);
+      box-shadow: inset 0 0 0 2px var(--color-fill-blue);
     }
   }
 
+  .ui-subagent-trigger:not(:has(.ui-subagent-description)) {
+    grid-template-areas: "icon title chevron";
+  }
+
   .ui-subagent-icon {
-    box-sizing: border-box;
+    grid-area: icon;
     display: flex;
-    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: 30px;
     height: 30px;
     border-radius: var(--radius-6);
-    background-color: var(--color-bg-primary);
-    box-shadow: var(--shadow-low);
+    background-color: var(--color-bg-tertiary);
     color: var(--text-secondary);
 
-    & svg,
-    & .ui-spinner {
-      --spinner-size: 16px;
+    & svg {
       width: 16px;
       height: 16px;
     }
   }
 
   .ui-subagent-title {
-    flex: 1;
+    grid-area: title;
+    min-width: 0;
     overflow: hidden;
     font-weight: var(--font-weight-medium);
     text-overflow: ellipsis;
@@ -76,7 +70,7 @@
   }
 
   .ui-subagent-description {
-    flex-shrink: 0;
+    grid-area: description;
     color: var(--text-secondary);
     font-size: var(--font-size-mini);
     line-height: var(--line-height-mini);
@@ -84,43 +78,53 @@
   }
 
   .ui-subagent-chevron {
-    box-sizing: border-box;
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    padding: 2px;
-    color: var(--text-secondary);
-    rotate: 90deg;
-    transition: rotate var(--duration-fade) var(--ease-out);
+    grid-area: chevron;
+    width: 14px;
+    height: 14px;
+    color: var(--text-tertiary);
+    transition:
+      rotate var(--default-transition-duration) var(--ease-in-out),
+      color var(--default-transition-duration) var(--ease-out);
 
     [data-panel-open] > & {
-      rotate: -90deg;
+      rotate: 90deg;
+    }
+
+    @media (hover: hover) {
+      .ui-subagent-trigger:hover > & {
+        color: var(--text-primary);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
-  :is(
-    .ui-subagent[data-status="running"] .ui-subagent-title,
-    .ui-subagent-step[data-status="running"] .ui-subagent-step-label
-  ) {
-    --shimmer-spread: 3em;
+  .ui-subagent[data-status="running"] .ui-subagent-title {
+    width: fit-content;
+    max-width: 100%;
     background-image:
-      linear-gradient(
-        90deg,
-        #0000 calc(50% - var(--shimmer-spread)),
-        var(--text-primary),
-        #0000 calc(50% + var(--shimmer-spread))
-      ),
-      linear-gradient(var(--text-tertiary), var(--text-tertiary));
+      linear-gradient(90deg, #0000 calc(50% - 16px), var(--text-tertiary), #0000 calc(50% + 16px)),
+      linear-gradient(var(--text-primary), var(--text-primary));
     background-position: 100% center;
     background-repeat: no-repeat, padding-box;
     background-size: 250% 100%, auto;
+    -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: palermo-subagent-shimmer var(--duration-shimmer) linear infinite;
+    animation: palermo-shimmer-sweep var(--duration-shimmer) linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      background: none;
+      color: var(--text-primary);
+    }
   }
 
-  .ui-subagent[data-status="error"] .ui-subagent-title {
-    color: var(--color-text-red);
+  .ui-subagent[data-status="error"] .ui-subagent-icon {
+    background-color: var(--color-red-muted-fill);
+    color: var(--color-red-base);
   }
 
   .ui-subagent-content {
@@ -129,29 +133,33 @@
     flex-direction: column;
     gap: 12px;
     height: var(--collapsible-panel-height);
-    padding: 0 16px 12px 54px;
+    padding: 0 16px 16px 54px;
     overflow: hidden;
     transition:
       height var(--duration-fade) var(--ease-fade),
-      padding-block var(--duration-fade) var(--ease-fade);
+      padding-bottom var(--duration-fade) var(--ease-fade);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
+      padding-bottom: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
   .ui-subagent-prompt {
     margin: 0;
     color: var(--text-secondary);
-    line-height: 20px;
+    line-height: var(--line-height-regular);
   }
 
   .ui-subagent-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 6px;
   }
 
   .ui-subagent-steps {
@@ -168,43 +176,57 @@
     color: var(--text-secondary);
   }
 
-  .ui-subagent-step[data-status="error"] {
-    color: var(--color-text-red);
-  }
-
   .ui-subagent-step-icon {
     display: flex;
     flex-shrink: 0;
-    color: var(--text-secondary);
+    color: var(--text-tertiary);
 
-    & svg,
-    & .ui-spinner {
-      --spinner-size: 16px;
+    & svg {
       width: 16px;
       height: 16px;
+    }
+
+    & .ui-spinner {
+      --spinner-size: 14px;
+      --spinner-ring: var(--color-fill-quaternary);
+      --spinner-head: var(--text-secondary);
+      margin: 1px;
     }
   }
 
   .ui-subagent-step-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-subagent-step[data-status="running"] .ui-subagent-step-label {
+    background-image:
+      linear-gradient(90deg, #0000 calc(50% - 16px), var(--text-primary), #0000 calc(50% + 16px)),
+      linear-gradient(var(--text-tertiary), var(--text-tertiary));
+    background-position: 100% center;
+    background-repeat: no-repeat, padding-box;
+    background-size: 250% 100%, auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: palermo-shimmer-sweep var(--duration-shimmer) linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      background: none;
+      color: var(--text-tertiary);
+    }
+  }
+
+  .ui-subagent-step[data-status="error"] .ui-subagent-step-icon {
+    color: var(--color-red-base);
   }
 
   .ui-subagent-result {
-    padding-top: 12px;
-    border-top: 1px solid var(--color-fill-quaternary);
-    color: var(--text-secondary);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :is(
-      .ui-subagent[data-status="running"] .ui-subagent-title,
-      .ui-subagent-step[data-status="running"] .ui-subagent-step-label
-    ) {
-      animation: none;
-      background: none;
-      color: var(--text-secondary);
-    }
+    padding: 8px 12px;
+    border-radius: var(--radius-6);
+    background-color: var(--color-bg-tertiary);
+    color: var(--text-primary);
+    line-height: var(--line-height-regular);
   }
 }

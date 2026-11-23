@@ -1,76 +1,77 @@
-@keyframes palermo-tool-shimmer {
-  from {
-    background-position: 100% center;
-  }
-
-  to {
-    background-position: 0% center;
-  }
-}
-
 [data-style="palermo"] {
   .ui-tool {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--text-tertiary);
-    font-family: inherit;
+    overflow: hidden;
+    border: 1px solid var(--color-fill-quaternary);
+    border-radius: var(--radius-10);
+    background-color: var(--color-bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
     line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-tool-trigger {
     box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    align-self: flex-start;
-    gap: 6px;
-    max-width: 100%;
-    min-height: 26px;
+    gap: 8px;
+    width: 100%;
+    min-height: 38px;
     margin: 0;
-    padding: 4px 0;
+    padding: 10px 12px;
     border: none;
-    border-radius: var(--radius-6);
     background-color: transparent;
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
     font: inherit;
     text-align: start;
-    user-select: none;
     cursor: pointer;
     outline: none;
-    transition: color var(--duration-fast) var(--ease-out);
-
-    &:focus-visible {
-      box-shadow: var(--shadow-focus);
-    }
+    transition:
+      background-color var(--default-transition-duration) var(--ease-out),
+      color var(--default-transition-duration) var(--ease-out);
 
     @media (hover: hover) {
       &:hover {
-        color: var(--text-secondary);
+        background-color: var(--color-bg-secondary);
+        color: var(--text-primary);
       }
     }
 
     &[data-panel-open] {
-      color: var(--text-secondary);
+      color: var(--text-primary);
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-fill-blue);
     }
   }
 
   .ui-tool-icon {
     display: flex;
     flex-shrink: 0;
-    color: inherit;
+    color: var(--text-tertiary);
 
-    & svg,
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+
     & .ui-spinner {
       --spinner-size: 14px;
-      width: 14px;
-      height: 14px;
+      --spinner-ring: var(--color-fill-quaternary);
+      --spinner-head: var(--text-secondary);
+      margin: 1px;
     }
   }
 
   .ui-tool-title {
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
-    font-weight: var(--font-weight-normal);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -86,43 +87,49 @@
     height: 14px;
     flex-shrink: 0;
     color: var(--text-tertiary);
-    transition: rotate var(--duration-fade) var(--ease-out);
+    transition: rotate var(--default-transition-duration) var(--ease-in-out);
 
     [data-panel-open] > & {
       rotate: 90deg;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .ui-tool[data-status="running"] .ui-tool-title {
-    --shimmer-spread: 3em;
     background-image:
-      linear-gradient(
-        90deg,
-        #0000 calc(50% - var(--shimmer-spread)),
-        var(--text-primary),
-        #0000 calc(50% + var(--shimmer-spread))
-      ),
+      linear-gradient(90deg, #0000 calc(50% - 16px), var(--text-primary), #0000 calc(50% + 16px)),
       linear-gradient(var(--text-tertiary), var(--text-tertiary));
     background-position: 100% center;
     background-repeat: no-repeat, padding-box;
     background-size: 250% 100%, auto;
+    -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: palermo-tool-shimmer var(--duration-shimmer) linear infinite;
+    animation: palermo-shimmer-sweep var(--duration-shimmer) linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      background: none;
+      color: var(--text-tertiary);
+    }
   }
 
-  .ui-tool[data-status="error"] :is(.ui-tool-title, .ui-tool-icon) {
-    color: var(--color-text-red);
+  .ui-tool[data-status="error"] .ui-tool-icon {
+    color: var(--color-red-base);
   }
 
   .ui-tool-content {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
     height: var(--collapsible-panel-height);
-    padding: 4px 0 8px 20px;
+    padding: 12px;
     overflow: hidden;
+    border-top: 1px solid var(--color-fill-quaternary);
     transition:
       height var(--duration-fade) var(--ease-fade),
       padding-block var(--duration-fade) var(--ease-fade);
@@ -132,49 +139,50 @@
       height: 0;
       padding-block: 0;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .ui-tool-section {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
     min-width: 0;
   }
 
   .ui-tool-label {
     margin: 0;
-    color: var(--text-secondary);
+    color: var(--text-tertiary);
     font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-medium);
     line-height: var(--line-height-mini);
   }
 
   .ui-tool-code {
     box-sizing: border-box;
-    max-height: 256px;
     margin: 0;
     padding: 8px 12px;
-    overflow: auto;
+    overflow-x: auto;
     border-radius: var(--radius-6);
     background-color: var(--color-bg-tertiary);
     color: var(--text-primary);
     font-family: var(--font-code);
     font-size: var(--font-size-mini);
-    line-height: var(--line-height-code);
+    line-height: 20px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
 
-  .ui-tool-section[data-error] .ui-tool-code {
-    background-color: var(--color-red-muted-fill);
-    color: var(--color-text-red);
-  }
+  .ui-tool-section[data-error] {
+    & .ui-tool-label {
+      color: var(--color-red-base);
+    }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ui-tool[data-status="running"] .ui-tool-title {
-      animation: none;
-      background: none;
-      color: var(--text-tertiary);
+    & .ui-tool-code {
+      background-color: var(--color-red-muted-fill);
+      color: var(--color-red-emphasis);
     }
   }
 }

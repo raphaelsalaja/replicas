@@ -1,26 +1,18 @@
-@keyframes palermo-plan-shimmer {
-  from {
-    background-position: 100% center;
-  }
-
-  to {
-    background-position: 0% center;
-  }
-}
-
 [data-style="palermo"] {
   .ui-plan {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    border-radius: var(--radius-12);
-    background-color: var(--color-bg-primary);
-    box-shadow: var(--shadow-low);
-    color: var(--text-secondary);
-    font-family: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--color-fill-quaternary);
+    border-radius: var(--radius-10);
+    background-color: var(--color-bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
     line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-plan-trigger {
@@ -29,16 +21,14 @@
     align-items: center;
     gap: 8px;
     width: 100%;
-    min-height: 50px;
     margin: 0;
-    padding: 16px;
+    padding: 4px 8px;
     border: none;
-    border-radius: var(--radius-12);
+    border-radius: var(--radius-6);
     background-color: transparent;
     color: var(--text-primary);
     font: inherit;
     text-align: start;
-    user-select: none;
     cursor: pointer;
     outline: none;
 
@@ -49,7 +39,6 @@
 
   .ui-plan-icon {
     display: flex;
-    flex-shrink: 0;
     color: var(--text-secondary);
 
     & svg {
@@ -60,6 +49,7 @@
 
   .ui-plan-title {
     flex: 1;
+    min-width: 0;
     overflow: hidden;
     font-weight: var(--font-weight-medium);
     text-overflow: ellipsis;
@@ -69,23 +59,30 @@
   .ui-plan-progress {
     flex-shrink: 0;
     color: var(--text-tertiary);
-    font-size: var(--font-size-mini);
-    line-height: var(--line-height-mini);
     font-variant-numeric: tabular-nums;
   }
 
   .ui-plan-chevron {
-    box-sizing: border-box;
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     flex-shrink: 0;
-    padding: 2px;
-    color: var(--text-secondary);
-    rotate: 90deg;
-    transition: rotate var(--duration-fade) var(--ease-out);
+    color: var(--text-tertiary);
+    transition:
+      rotate var(--default-transition-duration) var(--ease-in-out),
+      color var(--default-transition-duration) var(--ease-out);
 
     [data-panel-open] > & {
-      rotate: -90deg;
+      rotate: 90deg;
+    }
+
+    @media (hover: hover) {
+      .ui-plan-trigger:hover > & {
+        color: var(--text-primary);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -93,123 +90,140 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 4px;
     height: var(--collapsible-panel-height);
-    padding: 0 16px 16px;
+    padding-top: 4px;
     overflow: hidden;
     transition:
       height var(--duration-fade) var(--ease-fade),
-      padding-block var(--duration-fade) var(--ease-fade);
+      padding-top var(--duration-fade) var(--ease-fade);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
-      padding-block: 0;
+      padding-top: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
   .ui-plan-description {
     margin: 0;
+    padding: 0 8px 6px;
     color: var(--text-secondary);
-    line-height: 20px;
   }
 
   .ui-plan-steps {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
+    counter-reset: palermo-plan-step;
   }
 
   .ui-plan-step {
     display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    color: var(--text-secondary);
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 8px;
+    border-radius: var(--radius-8);
+    counter-increment: palermo-plan-step;
   }
 
   .ui-plan-step-indicator {
     box-sizing: border-box;
-    display: flex;
+    display: inline-flex;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
-    margin-top: 1px;
-    border: 1.25px dashed var(--text-tertiary);
-    border-radius: 50%;
-    color: var(--color-text-inverse);
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--color-fill-quaternary);
+    border-radius: var(--radius-6);
+    color: var(--text-secondary);
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-micro);
+    font-variant-numeric: tabular-nums;
 
     & svg {
-      width: 10px;
-      height: 10px;
-      opacity: 0;
-    }
-  }
-
-  .ui-plan-step[data-status="running"] {
-    .ui-plan-step-indicator {
-      border-color: var(--text-secondary);
+      display: none;
+      width: 14px;
+      height: 14px;
     }
 
-    .ui-plan-step-label {
-      --shimmer-spread: 3em;
-      background-image:
-        linear-gradient(
-          90deg,
-          #0000 calc(50% - var(--shimmer-spread)),
-          var(--text-primary),
-          #0000 calc(50% + var(--shimmer-spread))
-        ),
-        linear-gradient(var(--text-tertiary), var(--text-tertiary));
-      background-position: 100% center;
-      background-repeat: no-repeat, padding-box;
-      background-size: 250% 100%, auto;
-      background-clip: text;
-      color: transparent;
-      animation: palermo-plan-shimmer var(--duration-shimmer) linear infinite;
-    }
-  }
-
-  .ui-plan-step[data-status="done"] {
-    color: var(--text-tertiary);
-
-    .ui-plan-step-label {
-      text-decoration: line-through;
-      text-decoration-color: var(--text-quaternary);
-    }
-
-    .ui-plan-step-indicator {
-      border: none;
-      background-color: var(--color-fill-primary);
-
-      & svg {
-        opacity: 1;
-      }
-    }
-  }
-
-  .ui-plan-step[data-status="error"] {
-    color: var(--color-text-red);
-
-    .ui-plan-step-indicator {
-      border-style: solid;
-      border-color: var(--color-fill-red);
+    &::before {
+      content: counter(palermo-plan-step);
     }
   }
 
   .ui-plan-step-label {
     min-width: 0;
+    font-weight: var(--font-weight-medium);
+    overflow-wrap: anywhere;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ui-plan-step[data-status="running"] .ui-plan-step-label {
-      animation: none;
-      background: none;
-      color: var(--text-secondary);
+  .ui-plan-step[data-status="done"] {
+    & .ui-plan-step-indicator {
+      border-color: var(--color-fill-primary);
+      background-color: var(--color-fill-primary);
+      color: var(--color-text-inverse);
+
+      & svg {
+        display: block;
+      }
+
+      &::before {
+        content: none;
+      }
     }
+
+    & .ui-plan-step-label {
+      color: var(--text-secondary);
+      font-weight: var(--font-weight-normal);
+    }
+  }
+
+  .ui-plan-step[data-status="running"] {
+    background-color: var(--color-bg-tertiary);
+
+    & .ui-plan-step-indicator {
+      border-color: var(--text-quaternary);
+      color: var(--text-primary);
+    }
+
+    & .ui-plan-step-label {
+      background-image:
+        linear-gradient(90deg, #0000 calc(50% - 16px), var(--text-tertiary), #0000 calc(50% + 16px)),
+        linear-gradient(var(--text-primary), var(--text-primary));
+      background-position: 100% center;
+      background-repeat: no-repeat, padding-box;
+      background-size: 250% 100%, auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: palermo-shimmer-sweep var(--duration-shimmer) linear infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        background: none;
+        color: var(--text-primary);
+      }
+    }
+  }
+
+  .ui-plan-step[data-status="pending"] .ui-plan-step-label {
+    color: var(--text-primary);
+  }
+
+  .ui-plan-step[data-status="error"] .ui-plan-step-indicator {
+    border-color: var(--color-red-border);
+    background-color: var(--color-red-muted-fill);
+    color: var(--color-red-base);
   }
 }

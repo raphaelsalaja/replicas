@@ -10,10 +10,11 @@
 
 [data-style="palermo"] {
   .ui-shimmer {
-    --shimmer-spread: 3em;
+    --shimmer-spread: 16px;
     position: relative;
     display: inline-block;
     width: fit-content;
+    padding-block: 4px;
     background-image:
       linear-gradient(
         90deg,
@@ -25,6 +26,7 @@
     background-position: 100% center;
     background-repeat: no-repeat, padding-box;
     background-size: 250% 100%, auto;
+    -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     font-family: inherit;

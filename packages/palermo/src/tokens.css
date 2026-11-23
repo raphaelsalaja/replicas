@@ -194,7 +194,6 @@
   --radius-composer: var(--radius-20);
 
   --line-height-chat: 22px;
-  --line-height-code: 1.71429;
 
   --composer-working-accent: var(--color-fill-blue);
   --composer-working-spectrum: linear-gradient(
@@ -242,7 +241,6 @@
   --duration-pulse: 2s;
   --duration-shimmer: 1s;
   --duration-working-fade: 280ms;
-  --duration-success-halo: 1.2s;
 
   --speed-quick: var(--duration-fast);
   --speed-highlight-fade-out: 0s;

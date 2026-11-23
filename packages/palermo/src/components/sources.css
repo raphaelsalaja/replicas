@@ -3,37 +3,31 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--text-tertiary);
-    font-family: inherit;
+    color: var(--text-primary);
+    font-family: var(--font-regular);
     font-size: var(--font-size-small);
     line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
   }
 
   .ui-sources-trigger {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    align-self: flex-start;
     gap: 6px;
-    max-width: 100%;
+    align-self: flex-start;
     min-height: 26px;
-    margin: 0;
-    padding: 4px 0;
+    margin: 0 0 0 -6px;
+    padding: 4px 6px;
     border: none;
     border-radius: var(--radius-6);
     background-color: transparent;
     color: var(--text-tertiary);
     font: inherit;
     font-weight: var(--font-weight-medium);
-    text-align: start;
-    user-select: none;
     cursor: pointer;
     outline: none;
-    transition: color var(--duration-fast) var(--ease-out);
-
-    &:focus-visible {
-      box-shadow: var(--shadow-focus);
-    }
+    transition: color var(--default-transition-duration) var(--ease-out);
 
     @media (hover: hover) {
       &:hover {
@@ -44,12 +38,14 @@
     &[data-panel-open] {
       color: var(--text-secondary);
     }
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
   }
 
   .ui-sources-icon {
     display: flex;
-    flex-shrink: 0;
-    color: inherit;
 
     & svg {
       width: 14px;
@@ -57,21 +53,19 @@
     }
   }
 
-  .ui-sources-title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   .ui-sources-chevron {
     width: 14px;
     height: 14px;
     flex-shrink: 0;
     color: var(--text-tertiary);
-    transition: rotate var(--duration-fade) var(--ease-out);
+    transition: rotate var(--default-transition-duration) var(--ease-in-out);
 
     [data-panel-open] > & {
       rotate: 90deg;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -79,59 +73,62 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 2px;
     height: var(--collapsible-panel-height);
-    padding: 4px 0;
+    margin-top: 6px;
+    padding: 8px;
     overflow: hidden;
+    border: 1px solid var(--color-fill-quaternary);
+    border-radius: var(--radius-12);
     transition:
       height var(--duration-fade) var(--ease-fade),
-      padding-block var(--duration-fade) var(--ease-fade);
+      margin-top var(--duration-fade) var(--ease-fade),
+      padding-block var(--duration-fade) var(--ease-fade),
+      border-color var(--duration-fade) var(--ease-fade);
 
     &[data-starting-style],
     &[data-ending-style] {
       height: 0;
+      margin-top: 0;
       padding-block: 0;
+      border-color: transparent;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
   .ui-sources-source {
     box-sizing: border-box;
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     align-items: center;
-    gap: 8px;
-    min-width: 0;
+    column-gap: 8px;
     min-height: 36px;
     padding: 8px;
     border-radius: var(--radius-6);
     color: var(--text-primary);
     text-decoration: none;
     outline: none;
-    transition:
-      color var(--default-transition-duration) var(--ease-out),
-      background-color var(--duration-fast) var(--ease-out);
-
-    &:focus-visible {
-      box-shadow: inset 0 0 0 2px var(--color-fill-blue);
-    }
+    transition: background-color var(--default-transition-duration) var(--ease-out);
 
     @media (hover: hover) {
       &:hover {
         background-color: var(--color-bg-secondary);
-
-        .ui-sources-source-arrow {
-          opacity: 1;
-          translate: 2px 0;
-        }
       }
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-fill-blue);
     }
   }
 
   .ui-sources-source-icon {
     display: flex;
-    flex-shrink: 0;
     color: var(--text-secondary);
 
-    & :is(svg, img) {
+    & svg,
+    & img {
       width: 16px;
       height: 16px;
       border-radius: var(--radius-4);
@@ -145,10 +142,10 @@
   }
 
   .ui-sources-source-description {
-    flex-shrink: 0;
-    color: var(--text-secondary);
+    color: var(--text-tertiary);
     font-size: var(--font-size-mini);
     line-height: var(--line-height-mini);
+    white-space: nowrap;
   }
 
   .ui-sources-source-hint {
@@ -161,14 +158,16 @@
   }
 
   .ui-sources-source-arrow {
+    grid-column: 4;
     width: 14px;
     height: 14px;
-    flex-shrink: 0;
-    margin-left: auto;
     color: var(--text-tertiary);
     opacity: 0;
-    transition:
-      opacity var(--duration-fade) var(--ease-out),
-      translate var(--duration-fade) var(--ease-out);
+    transition: opacity var(--duration-reveal) var(--ease-in-out);
+
+    .ui-sources-source:hover &,
+    .ui-sources-source:focus-visible & {
+      opacity: 1;
+    }
   }
 }
