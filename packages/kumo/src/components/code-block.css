@@ -141,6 +141,57 @@
     }
   }
 
+  .ui-code-block-content:has(.ui-code-block-token) {
+    color: #24292e;
+  }
+
+  .ui-code-block-token {
+    &[data-token="keyword"] {
+      color: #d73a49;
+    }
+
+    &[data-token="string"] {
+      color: #032f62;
+    }
+
+    &[data-token="comment"] {
+      color: #6a737d;
+    }
+
+    &[data-token="number"] {
+      color: #005cc5;
+    }
+
+    &[data-token="function"],
+    &[data-token="type"] {
+      color: #6f42c1;
+    }
+  }
+
+  &[data-theme="dark"] {
+    .ui-code-block-content:has(.ui-code-block-token) {
+      color: #fff;
+    }
+
+    .ui-code-block-token {
+      &[data-token="keyword"] {
+        color: #a0a0a0;
+      }
+
+      &[data-token="string"] {
+        color: #99ffe4;
+      }
+
+      &[data-token="comment"] {
+        color: #8b8b8b94;
+      }
+
+      &:is([data-token="number"], [data-token="function"], [data-token="type"]) {
+        color: #ffc799;
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-code-block-copy {
       transition: none;

@@ -65,6 +65,15 @@
     margin: 4px 0 0 -6px;
   }
 
+  .ui-message-timestamp {
+    margin-left: 8px;
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: var(--letter-spacing-chat);
+    white-space: nowrap;
+  }
+
   .ui-message-action {
     box-sizing: border-box;
     display: inline-flex;

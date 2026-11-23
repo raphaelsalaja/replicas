@@ -8,6 +8,72 @@
     font-family: var(--font-regular);
   }
 
+  .ui-chat-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 0 0 0 4px;
+    border-bottom: 1px solid var(--color-kumo-hairline);
+  }
+
+  .ui-chat-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--text-color-kumo-strong);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: var(--letter-spacing-chat);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-chat-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    anchor-name: --kumo-chat-footer;
+  }
+
+  .ui-chat-disclaimer {
+    margin: 0;
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: var(--letter-spacing-chat);
+    text-align: center;
+  }
+
+  .ui-chat-typing {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+  }
+
+  .ui-chat-typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--text-color-kumo-subtle);
+    animation: kumo-chat-typing 1.2s var(--ease-default) infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+  }
+
   .ui-chat-viewport {
     flex: 1;
     min-height: 0;
@@ -27,7 +93,7 @@
 
   .ui-chat-scroll-button {
     position: absolute;
-    bottom: 12px;
+    bottom: calc(anchor(--kumo-chat-footer top, 0px) + 12px);
     left: 50%;
     box-sizing: border-box;
     display: inline-flex;
@@ -114,5 +180,24 @@
     .ui-chat-scroll-button {
       transition: none;
     }
+
+    .ui-chat-typing-dot {
+      animation: none;
+      opacity: 0.6;
+    }
+  }
+}
+
+@keyframes kumo-chat-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    translate: 0 0;
+  }
+
+  30% {
+    opacity: 1;
+    translate: 0 -2px;
   }
 }

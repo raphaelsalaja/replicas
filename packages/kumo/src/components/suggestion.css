@@ -55,6 +55,12 @@
     }
   }
 
+  .ui-suggestion-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-color-kumo-subtle);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-suggestion {
       transition: none;

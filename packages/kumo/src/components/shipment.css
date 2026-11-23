@@ -1,0 +1,212 @@
+[data-style="kumo"] {
+  .ui-shipment {
+    --shipment-status: var(--color-kumo-info);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 1.5;
+
+    &[data-status="ordered"] {
+      --shipment-status: var(--color-kumo-badge-neutral);
+    }
+
+    &[data-status="delivered"] {
+      --shipment-status: var(--color-kumo-success);
+    }
+
+    &[data-status="delayed"] {
+      --shipment-status: var(--color-kumo-badge-orange);
+    }
+  }
+
+  .ui-shipment-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 -16px 16px;
+    padding: 0 16px 16px;
+    border-bottom: 1px solid var(--color-kumo-hairline);
+  }
+
+  .ui-shipment-logo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: var(--color-kumo-contrast);
+    color: var(--text-color-kumo-inverse);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .ui-shipment-merchant {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-shipment-name {
+    color: var(--text-color-kumo-strong);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  .ui-shipment-meta {
+    overflow: hidden;
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-shipment-status {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+    color: var(--text-color-kumo-default);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+
+    &::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--shipment-status);
+    }
+  }
+
+  .ui-shipment-arrival {
+    color: var(--text-color-kumo-strong);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .ui-shipment-item {
+    color: var(--text-color-kumo-subtle);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .ui-shipment-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .ui-shipment-track {
+    position: relative;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--color-kumo-fill);
+  }
+
+  .ui-shipment-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--progress, 0) * 100%);
+    min-width: 8px;
+    border-radius: 9999px;
+    background-color: var(--color-kumo-brand);
+    transition: width var(--duration-meter) var(--ease-out);
+  }
+
+  .ui-shipment[data-status="delivered"] .ui-shipment-fill {
+    background-color: var(--color-kumo-success);
+  }
+
+  .ui-shipment[data-status="delayed"] .ui-shipment-fill {
+    background-color: var(--color-kumo-badge-orange);
+  }
+
+  .ui-shipment-steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-shipment-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+
+    &[data-state="complete"] {
+      color: var(--text-color-kumo-default);
+    }
+
+    &[data-state="current"] {
+      color: var(--text-color-kumo-strong);
+      font-weight: 500;
+    }
+  }
+
+  .ui-shipment-node {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background-color: var(--color-kumo-fill);
+
+    .ui-shipment-step:is([data-state="complete"], [data-state="current"]) > & {
+      background-color: var(--color-kumo-brand);
+    }
+
+    .ui-shipment-step[data-state="current"] > & {
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-kumo-brand) 25%, transparent);
+    }
+  }
+
+  .ui-shipment-step-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-shipment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 16px -16px -16px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--color-kumo-hairline);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-shipment-fill {
+      transition: none;
+    }
+  }
+}

@@ -87,11 +87,59 @@
     }
   }
 
+  .ui-terminal-title {
+    display: none;
+  }
+
   .ui-terminal-actions {
     display: flex;
     flex-shrink: 0;
     align-items: center;
     gap: 4px;
+  }
+
+  .ui-terminal-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-xs);
+    color: var(--text-color-kumo-subtle);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-default),
+      color var(--duration-fast) var(--ease-default);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-kumo-tint);
+        color: var(--text-color-kumo-default);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+    }
+
+    &[data-copied] {
+      color: var(--color-green-600);
+    }
   }
 
   .ui-terminal-output {
@@ -117,6 +165,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-terminal-copy {
+      transition: none;
+    }
+
     .ui-terminal[data-status="running"] .ui-terminal-status {
       background: none;
       color: var(--text-color-kumo-subtle);
