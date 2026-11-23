@@ -1,6 +1,7 @@
 import "@replicas/aave/fonts.css";
 import "@replicas/family/fonts.css";
 import "@replicas/geist/fonts.css";
+import "@replicas/grok/fonts.css";
 import "@replicas/interfere/fonts.css";
 import "@replicas/kumo/fonts.css";
 import "@replicas/lens/fonts.css";

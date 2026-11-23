@@ -1,0 +1,65 @@
+{
+  "button": {
+    "variant": ["primary", "secondary", "outline", "ghost", "chip", "accent", "danger", "danger-secondary"],
+    "size": ["xs", "sm", "md", "lg", "xl", "2xl"],
+    "features": ["iconOnly", "loading"]
+  },
+  "input": {
+    "variant": ["default", "flat"],
+    "size": ["lg", "xl", "2xl"]
+  },
+  "textarea": {
+    "variant": ["default", "flat", "composer"]
+  },
+  "input-group": {
+    "size": ["lg", "xl", "2xl"]
+  },
+  "select": {
+    "variant": ["outline", "ghost"],
+    "size": ["md", "sm"]
+  },
+  "tabs": {
+    "variant": ["pill", "nav"],
+    "size": ["md", "sm"]
+  },
+  "toggle": {
+    "size": ["sm", "md", "lg"],
+    "features": ["iconOnly"]
+  },
+  "toggle-group": {
+    "variant": ["default", "segmented"]
+  },
+  "avatar": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "dialog": {
+    "size": ["md", "lg", "xl"]
+  },
+  "badge": {
+    "variant": ["default", "accent", "success", "warn", "danger", "solid"]
+  },
+  "tag": {
+    "variant": ["default", "outline"],
+    "size": ["sm", "md"],
+    "features": ["remove"]
+  },
+  "link": {
+    "variant": ["default", "chrome", "accent"]
+  },
+  "text": {
+    "variant": ["hint", "section-headline", "chrome", "body", "title-small", "title-medium", "display"],
+    "tone": ["primary", "chrome", "secondary", "tertiary"]
+  },
+  "banner": {
+    "variant": ["neutral", "accent", "success", "warn", "danger"]
+  },
+  "card": {
+    "variant": ["default", "section"]
+  },
+  "skeleton": {
+    "variant": ["text", "circle", "rect"]
+  },
+  "spinner": {
+    "size": ["sm", "md", "lg"]
+  }
+}

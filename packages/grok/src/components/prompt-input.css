@@ -1,0 +1,216 @@
+[data-style="grok"] {
+  .ui-prompt-input {
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--grok-space-3);
+    min-width: 0;
+    margin: 0;
+    padding: var(--grok-space-3);
+    border: 1px solid var(--grok-border-secondary);
+    border-radius: calc(var(--grok-radius-composer) + 1px);
+    background-color: var(--grok-bg-elevated);
+    box-shadow: var(--grok-elevation-composer);
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-body);
+    letter-spacing: var(--grok-letter-spacing-body);
+    overflow: clip;
+    transition-property: background-color, border-color;
+    transition-duration: var(--grok-duration-morph);
+    transition-timing-function: var(--grok-ease-standard);
+
+    &:focus-within {
+      border-color: color-mix(in oklab, var(--grok-border-secondary), var(--grok-border-primary));
+    }
+  }
+
+  .ui-prompt-input-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--grok-space-2);
+  }
+
+  .ui-prompt-input-textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    max-height: 240px;
+    margin: 0;
+    padding: var(--grok-space-2) var(--grok-space-1) 0;
+    border: none;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    field-sizing: content;
+    resize: none;
+    outline: none;
+
+    &::placeholder {
+      color: var(--grok-text-tertiary);
+      opacity: 1;
+    }
+  }
+
+  .ui-prompt-input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--grok-space-2);
+    min-width: 0;
+  }
+
+  .ui-prompt-input-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--grok-space-2);
+    min-width: 0;
+  }
+
+  .ui-prompt-input-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--grok-space-1);
+    height: var(--grok-control-height-lg);
+    margin: 0;
+    padding: 0 var(--grok-space-3);
+    border: none;
+    border-radius: var(--grok-radius-full);
+    background-color: transparent;
+    color: var(--grok-text-secondary);
+    font: inherit;
+    font-weight: var(--grok-font-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    & svg {
+      flex-shrink: 0;
+      width: var(--grok-icon-size-lg);
+      height: var(--grok-icon-size-lg);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--grok-border-focus-primary);
+      outline-offset: 1px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--grok-bg-hover);
+        color: var(--grok-text-primary);
+      }
+    }
+
+    &[data-disabled] {
+      color: var(--grok-text-quaternary);
+      cursor: default;
+    }
+  }
+
+  .ui-prompt-input-button[data-icon-only] {
+    width: var(--grok-control-height-lg);
+    padding: 0;
+  }
+
+  .ui-prompt-input-tools > .ui-prompt-input-button[data-icon-only]:first-child {
+    background-color: var(--grok-bg-secondary);
+    color: var(--grok-text-primary);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--grok-bg-secondary-hover);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--grok-bg-secondary-active);
+    }
+  }
+
+  .ui-prompt-input-submit {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--grok-control-height-lg);
+    height: var(--grok-control-height-lg);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--grok-radius-full);
+    background-color: var(--grok-bg-accent-primary);
+    color: var(--grok-white);
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    & svg {
+      width: var(--grok-icon-size-lg);
+      height: var(--grok-icon-size-lg);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--grok-border-focus-primary);
+      outline-offset: 1px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--grok-bg-accent-primary-hover);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--grok-bg-accent-primary-active);
+    }
+
+    &[data-disabled] {
+      background-color: var(--grok-bg-secondary);
+      color: var(--grok-text-quaternary);
+      cursor: default;
+    }
+  }
+
+  .ui-prompt-input-submit:is([data-status="streaming"], [data-status="submitted"]) {
+    background-color: var(--grok-bg-secondary);
+    color: var(--grok-text-primary);
+
+    & svg {
+      width: var(--grok-icon-size-sm);
+      height: var(--grok-icon-size-sm);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--grok-bg-secondary-hover);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--grok-bg-secondary-active);
+    }
+  }
+
+  .ui-prompt-input-submit[data-status="error"] {
+    background-color: var(--grok-bg-danger-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-prompt-input,
+    .ui-prompt-input-button,
+    .ui-prompt-input-submit {
+      transition-duration: 0s;
+    }
+  }
+}

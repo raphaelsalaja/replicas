@@ -1,0 +1,115 @@
+[data-style="grok"] {
+  .ui-chat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-body);
+    line-height: var(--grok-line-height-body);
+    letter-spacing: var(--grok-letter-spacing-body);
+  }
+
+  .ui-chat-viewport {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--grok-text-tertiary) 40%, transparent) transparent;
+    outline: none;
+  }
+
+  .ui-chat-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--grok-space-6);
+    width: 100%;
+    max-width: var(--grok-page-max-width);
+    margin-inline: auto;
+    padding: var(--grok-space-4);
+  }
+
+  .ui-chat-scroll-button {
+    position: absolute;
+    bottom: var(--grok-space-3);
+    left: 50%;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--grok-control-height-lg);
+    height: var(--grok-control-height-lg);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--grok-radius-full);
+    background-color: var(--grok-bg-elevated);
+    box-shadow:
+      0 0 0 var(--grok-border-width-hairline) var(--grok-border-tertiary-translucent),
+      var(--grok-elevation-raised);
+    color: var(--grok-text-secondary);
+    translate: -50% 0;
+    cursor: pointer;
+    transition-property: color, background-color;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    & svg {
+      width: var(--grok-icon-size-sm);
+      height: var(--grok-icon-size-sm);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--grok-border-focus-primary);
+      outline-offset: 1px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--grok-text-primary);
+      }
+    }
+
+    &:active {
+      background-color: color-mix(in oklab, var(--grok-bg-elevated), var(--grok-text-primary) 5%);
+    }
+  }
+
+  .ui-chat-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--grok-space-2);
+    padding: var(--grok-space-6) var(--grok-space-4);
+    text-align: center;
+  }
+
+  .ui-chat-empty-title {
+    margin: 0;
+    color: var(--grok-text-primary);
+    font-family: var(--grok-font-display);
+    font-size: var(--grok-font-size-display);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: normal;
+    letter-spacing: normal;
+  }
+
+  .ui-chat-empty-description {
+    margin: 0;
+    color: var(--grok-text-secondary);
+    font-size: var(--grok-font-size-body);
+    line-height: var(--grok-line-height-body);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chat-scroll-button {
+      transition-duration: 0s;
+    }
+  }
+}

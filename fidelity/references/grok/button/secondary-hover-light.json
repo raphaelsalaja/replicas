@@ -1,0 +1,77 @@
+{
+  "style": "grok",
+  "slug": "button",
+  "state": "secondary-hover",
+  "theme": "light",
+  "source": "https://grok.com/",
+  "capturedAt": "2026-11-23T04:04:53.681Z",
+  "parts": {
+    "Button": {
+      "box": {
+        "width": 207,
+        "height": 24
+      },
+      "styles": {
+        "width": "207px",
+        "height": "24px",
+        "min-height": "auto",
+        "padding-top": "1px",
+        "padding-right": "10px",
+        "padding-bottom": "1px",
+        "padding-left": "10px",
+        "row-gap": "4px",
+        "column-gap": "4px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "none",
+        "border-right-style": "none",
+        "border-bottom-style": "none",
+        "border-left-style": "none",
+        "border-top-color": "rgba(15, 13, 10, 0.039)",
+        "border-right-color": "rgba(15, 13, 10, 0.039)",
+        "border-bottom-color": "rgba(15, 13, 10, 0.039)",
+        "border-left-color": "rgba(15, 13, 10, 0.039)",
+        "border-top-left-radius": "999px",
+        "border-top-right-radius": "999px",
+        "border-bottom-right-radius": "999px",
+        "border-bottom-left-radius": "999px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "1px",
+        "outline-style": "none",
+        "outline-color": "rgba(16, 132, 254, 0.9)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(43, 28, 0, 0.12)",
+        "background-image": "none",
+        "color": "rgba(44, 44, 43, 1)",
+        "font-size": "15px",
+        "font-weight": "525",
+        "font-style": "normal",
+        "line-height": "22px",
+        "letter-spacing": "0.0405px",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "background-color, color, opacity",
+        "transition-duration": "0.12s",
+        "transition-timing-function": "cubic-bezier(0.2, 0, 0, 1)",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "X VF"
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+[data-style="grok"] {
+  .ui-collapsible-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--grok-space-1-5);
+    height: var(--grok-control-height-sm);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--grok-radius-xs);
+    background-color: transparent;
+    color: var(--grok-text-chrome);
+    font-family: inherit;
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-body);
+    letter-spacing: var(--grok-letter-spacing-body);
+    user-select: none;
+    cursor: pointer;
+    transition-property: color;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    &:focus-visible {
+      outline: 1px solid var(--grok-border-focus-primary);
+      outline-offset: 0;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        color: var(--grok-text-primary);
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  .ui-collapsible-caret {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    color: var(--grok-text-tertiary);
+    transform: rotate(-90deg);
+    transition-property: transform;
+    transition-duration: var(--grok-duration-fast);
+    transition-timing-function: var(--grok-ease-standard);
+
+    [data-panel-open] > & {
+      transform: none;
+    }
+  }
+
+  .ui-collapsible-panel {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    opacity: 1;
+    transform: none;
+    transition-property: height, opacity, transform;
+    transition-duration: var(--grok-duration-plate);
+    transition-timing-function: var(--grok-ease-spring);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    &[data-ending-style] {
+      transition-duration: var(--grok-duration-fast);
+      transition-timing-function: var(--grok-ease-standard);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-collapsible-trigger,
+    .ui-collapsible-caret,
+    .ui-collapsible-panel {
+      transition-duration: 0s;
+    }
+  }
+}

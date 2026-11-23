@@ -1,0 +1,86 @@
+[data-style="grok"] {
+  .ui-banner {
+    --banner-color: var(--grok-text-accent-primary);
+    --banner-bg: var(--grok-bg-accent-secondary);
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--grok-space-2-5);
+    padding: var(--grok-space-3) var(--grok-space-3-5);
+    border-radius: var(--grok-radius-alert);
+    background-color: var(--banner-bg);
+    color: var(--grok-text-primary);
+    font-family: inherit;
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+  }
+
+  .ui-banner:is([data-variant="info"], [data-variant="accent"]) {
+    --banner-color: var(--grok-text-accent-primary);
+    --banner-bg: var(--grok-bg-accent-secondary);
+  }
+
+  .ui-banner[data-variant="neutral"] {
+    --banner-color: var(--grok-text-secondary);
+    --banner-bg: var(--grok-bg-secondary);
+  }
+
+  .ui-banner[data-variant="success"] {
+    --banner-color: var(--grok-text-success-primary);
+    --banner-bg: var(--grok-bg-success-secondary);
+  }
+
+  .ui-banner:is([data-variant="warning"], [data-variant="warn"]) {
+    --banner-color: var(--grok-text-warn-primary);
+    --banner-bg: var(--grok-bg-warn-secondary);
+  }
+
+  .ui-banner:is([data-variant="error"], [data-variant="danger"]) {
+    --banner-color: var(--grok-text-danger-primary);
+    --banner-bg: var(--grok-bg-danger-secondary);
+  }
+
+  .ui-banner-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--banner-color);
+
+    & svg {
+      width: var(--grok-icon-size-sm);
+      height: var(--grok-icon-size-sm);
+    }
+  }
+
+  .ui-banner-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--grok-space-0-5);
+    min-width: 0;
+  }
+
+  .ui-banner-title {
+    margin: 0;
+    color: var(--grok-text-primary);
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-body);
+  }
+
+  .ui-banner-description {
+    margin: 0;
+    color: var(--grok-text-secondary);
+  }
+
+  .ui-banner-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--grok-space-2);
+    align-self: center;
+  }
+}

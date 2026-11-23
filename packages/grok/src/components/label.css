@@ -1,0 +1,22 @@
+[data-style="grok"] {
+  .ui-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--grok-space-1);
+    color: var(--grok-text-primary);
+    font-family: inherit;
+    font-size: var(--grok-font-size-chrome);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+  }
+
+  .ui-label-required {
+    margin-left: -2px;
+    color: var(--grok-text-danger-primary);
+  }
+
+  .ui-label-optional {
+    color: var(--grok-text-tertiary);
+  }
+}

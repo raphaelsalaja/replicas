@@ -1,0 +1,69 @@
+[data-style="grok"] {
+  .ui-text {
+    margin: 0;
+    color: var(--grok-text-primary);
+    font-family: inherit;
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-body);
+    letter-spacing: var(--grok-letter-spacing-body);
+  }
+
+  .ui-text[data-variant="hint"] {
+    font-size: var(--grok-font-size-hint);
+    line-height: var(--grok-line-height-hint);
+    letter-spacing: var(--grok-letter-spacing-hint);
+  }
+
+  .ui-text[data-variant="section-headline"] {
+    color: var(--grok-text-tertiary);
+    font-size: var(--grok-font-size-section-headline);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: var(--grok-line-height-heading);
+    letter-spacing: var(--grok-letter-spacing-section-headline);
+  }
+
+  .ui-text[data-variant="chrome"] {
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+  }
+
+  .ui-text:is([data-variant="title-small"], [data-variant="heading"]) {
+    font-size: var(--grok-font-size-title-small);
+    font-weight: var(--grok-font-weight-semibold);
+    line-height: var(--grok-line-height-title-small);
+    letter-spacing: var(--grok-letter-spacing-title-small);
+  }
+
+  .ui-text[data-variant="title-medium"] {
+    font-size: var(--grok-font-size-title-medium);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: var(--grok-line-height-title-medium);
+    letter-spacing: var(--grok-letter-spacing-title-medium);
+  }
+
+  .ui-text[data-variant="display"] {
+    font-family: var(--grok-font-display);
+    font-size: var(--grok-font-size-display);
+    font-weight: var(--grok-font-weight-medium);
+    line-height: normal;
+    letter-spacing: 0;
+  }
+
+  .ui-text[data-tone="primary"] {
+    color: var(--grok-text-primary);
+  }
+
+  .ui-text[data-tone="chrome"] {
+    color: var(--grok-text-chrome);
+  }
+
+  .ui-text[data-tone="secondary"] {
+    color: var(--grok-text-secondary);
+  }
+
+  .ui-text[data-tone="tertiary"] {
+    color: var(--grok-text-tertiary);
+  }
+}

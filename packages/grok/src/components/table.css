@@ -1,0 +1,72 @@
+[data-style="grok"] {
+  .ui-table-container {
+    width: 100%;
+    max-width: var(--grok-table-max-width);
+    overflow: auto;
+    border-radius: var(--grok-radius-panel);
+    background-color: var(--grok-bg-elevated);
+    box-shadow:
+      0 0 0 var(--grok-border-width-hairline) var(--grok-border-tertiary-translucent),
+      var(--grok-elevation-raised);
+  }
+
+  .ui-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: var(--grok-text-primary);
+    font-family: inherit;
+    font-size: var(--grok-font-size-body);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: var(--grok-line-height-body);
+    letter-spacing: var(--grok-letter-spacing-body);
+  }
+
+  .ui-table-caption {
+    caption-side: bottom;
+    padding: var(--grok-space-2) var(--grok-space-4);
+    color: var(--grok-text-tertiary);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+    text-align: left;
+  }
+
+  .ui-table-head {
+    padding: var(--grok-space-2-5) var(--grok-space-4);
+    border-bottom: var(--grok-border-width-hairline) solid var(--grok-border-tertiary);
+    color: var(--grok-text-primary);
+    font-weight: var(--grok-font-weight-semibold);
+    text-align: start;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+
+  .ui-table-row {
+    border-top: var(--grok-border-width-hairline) solid var(--grok-border-tertiary);
+
+    &:first-child {
+      border-top-width: 0;
+    }
+  }
+
+  .ui-table-cell {
+    max-width: 36ch;
+    padding: var(--grok-space-2-5) var(--grok-space-4);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .ui-table[data-variant="dense"] {
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
+    letter-spacing: var(--grok-letter-spacing-chrome);
+
+    & .ui-table-head,
+    & .ui-table-cell {
+      padding: var(--grok-space-2) var(--grok-space-3);
+    }
+  }
+}
