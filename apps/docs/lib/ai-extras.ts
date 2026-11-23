@@ -281,7 +281,16 @@ export const aiExtras: Record<string, Extra> = {
 </ModelSelector.Root>`,
     parts: [
       { name: "Root", description: "A Base UI menu.", props: [] },
-      { name: "Trigger", description: "The menu button, with a chevron.", props: [children, className] },
+      {
+        name: "Trigger",
+        description: "The menu button, with a chevron.",
+        props: [
+          { name: "icon", type: "ReactNode", description: "Provider logo before the name." },
+          { name: "detail", type: "ReactNode", description: "Muted text after the name, such as the reasoning effort." },
+          children,
+          className,
+        ],
+      },
       { name: "Popup", description: "The menu, portalled.", props: [{ name: "side", type: "Side", default: "'bottom'", description: "Side to open on." }, { name: "align", type: "Align", default: "'start'", description: "Alignment against the trigger." }, className] },
       { name: "RadioGroup", description: "Holds the selected value.", props: [{ name: "value", type: "string", description: "Selected model." }, { name: "onValueChange", type: "(value: string) => void", description: "Called with the new model." }] },
       plain("Group", "<div>"),
@@ -325,28 +334,49 @@ export const aiExtras: Record<string, Extra> = {
   ),
   "prompt-input": {
     title: "Prompt Input",
-    subtitle: "The message field, with attachments, tools and a send button.",
-    anatomy: `<PromptInput.Root onSubmit={send}>
-  <PromptInput.Attachments />
-  <PromptInput.Textarea />
-  <PromptInput.Footer>
-    <PromptInput.Tools>
-      <PromptInput.Button />
-    </PromptInput.Tools>
-    <PromptInput.Submit />
-  </PromptInput.Footer>
-</PromptInput.Root>`,
+    subtitle: "The message field, with attachments, pickers, tools and a send button.",
+    anatomy: `<PromptInput.Frame>
+  <PromptInput.Bar side="top" />
+  <PromptInput.Root onSubmit={send}>
+    <PromptInput.Attachments />
+    <PromptInput.Textarea />
+    <PromptInput.Footer>
+      <PromptInput.Tools>
+        <PromptInput.Button />
+        <ModelSelector.Root />
+      </PromptInput.Tools>
+      <PromptInput.Actions>
+        <Context.Root />
+        <ModelSelector.Root />
+        <PromptInput.Button />
+      </PromptInput.Actions>
+      <PromptInput.Submit />
+    </PromptInput.Footer>
+  </PromptInput.Root>
+  <PromptInput.Bar side="bottom">
+    <PromptInput.BarLabel />
+  </PromptInput.Bar>
+</PromptInput.Frame>`,
     parts: [
+      { name: "Frame", description: "Renders a <div> that holds the field and the bars attached to it.", props: [className] },
+      { name: "Bar", description: "Renders a <div> attached above or below the field, for the workspace, a notice or a prompt to connect apps.", props: [{ name: "side", type: "'top' | 'bottom'", default: "'top'", description: "Where it attaches. Exposed as data-side." }, children, className] },
+      plain("BarLabel", "<span>"),
       { name: "Root", description: "Renders a <form> that draws the field.", props: [{ name: "onSubmit", type: "(event: FormEvent) => void", description: "Called on send." }, className] },
       { name: "Attachments", description: "Renders a <div> for Attachment chips above the text.", props: [className] },
       { name: "Textarea", description: "Renders a <textarea> that grows with its text. Enter sends; Shift+Enter adds a line.", props: [{ name: "rows", type: "number", default: "1", description: "Starting rows." }, className] },
       plain("Footer", "<div>"),
-      { name: "Tools", description: "Renders a <div> for buttons and menus before the send button.", props: [className] },
-      { name: "Button", description: "A Base UI button for tools such as attach or search.", props: [{ name: "iconOnly", type: "boolean", default: "false", description: "Square button that holds a single icon." }, children, className] },
+      { name: "Tools", description: "Renders a <div> for the leading buttons and menus, such as attach and permissions.", props: [className] },
+      { name: "Actions", description: "Renders a <div> for the trailing controls before the send button, such as context, the model and dictation.", props: [className] },
+      { name: "Button", description: "A Base UI button for tools such as attach, search or dictation.", props: [{ name: "iconOnly", type: "boolean", default: "false", description: "Square button that holds a single icon." }, children, className] },
       {
         name: "Submit",
-        description: "The send button. While the reply streams it becomes a stop button.",
-        props: [{ name: "status", type: "'ready' | 'submitted' | 'streaming' | 'error'", default: "'ready'", description: "Chat status. Exposed as data-status." }, children, className],
+        description: "The send button, with a send and a voice icon. While the reply streams it becomes a stop button.",
+        props: [
+          { name: "status", type: "'ready' | 'submitted' | 'streaming' | 'error'", default: "'ready'", description: "Chat status. Exposed as data-status." },
+          { name: "empty", type: "boolean", default: "false", description: "Whether the field is empty. Exposed as data-empty, so a style can show the voice icon instead." },
+          children,
+          className,
+        ],
       },
     ],
   },

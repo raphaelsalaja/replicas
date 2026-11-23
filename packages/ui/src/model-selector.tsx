@@ -3,10 +3,18 @@ import type { ReactNode } from "react";
 import { usePortalContainer } from "./portal";
 import { join } from "./utils";
 
-function Trigger({ className, children, ...props }: Omit<BaseMenu.Trigger.Props, "className"> & { className?: string }) {
+type TriggerProps = Omit<BaseMenu.Trigger.Props, "className"> & {
+  className?: string;
+  icon?: ReactNode;
+  detail?: ReactNode;
+};
+
+function Trigger({ className, icon, detail, children, ...props }: TriggerProps) {
   return (
     <BaseMenu.Trigger className={join("ui-model-selector-trigger", className)} {...props}>
+      {icon ? <span className="ui-model-selector-trigger-icon" aria-hidden>{icon}</span> : null}
       {children}
+      {detail ? <span className="ui-model-selector-detail">{detail}</span> : null}
       <svg className="ui-model-selector-chevron" viewBox="0 0 16 16" fill="none" aria-hidden>
         <path d="M4.5 6.5L8 10l3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
