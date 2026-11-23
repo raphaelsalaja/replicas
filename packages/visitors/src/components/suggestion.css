@@ -5,6 +5,16 @@
     gap: 8px;
   }
 
+  .ui-suggestion-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-left: -2px;
+  }
+
+  .ui-suggestion:has(> .ui-suggestion-icon) {
+    padding-left: 10px;
+  }
+
   .ui-suggestion {
     box-sizing: border-box;
     display: inline-flex;

@@ -64,6 +64,18 @@
     }
   }
 
+  .ui-message-timestamp {
+    margin-left: 6px;
+    color: var(--fg-1);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    letter-spacing: var(--letter-spacing);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
   .ui-message-action {
     box-sizing: border-box;
     display: inline-flex;

@@ -85,6 +85,7 @@
   }
 
   .ui-prompt-input-tools .ui-model-selector-trigger,
+  .ui-prompt-input .ui-model-selector-trigger-icon,
   .ui-prompt-input-actions .ui-context-trigger,
   .ui-prompt-input-actions .ui-prompt-input-button,
   .ui-prompt-input-submit-voice {

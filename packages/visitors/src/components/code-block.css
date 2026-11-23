@@ -134,6 +134,30 @@
     }
   }
 
+  .ui-code-block-token {
+    &[data-token="keyword"] {
+      color: var(--code-punctuation);
+    }
+
+    &[data-token="string"],
+    &[data-token="number"] {
+      color: var(--code-string);
+    }
+
+    &[data-token="comment"] {
+      color: var(--code-comment);
+      font-style: italic;
+    }
+
+    &[data-token="function"] {
+      color: var(--code-function);
+    }
+
+    &[data-token="type"] {
+      color: var(--code-keyword);
+    }
+  }
+
   .ui-code-block-line {
     counter-increment: visitors-code-line;
 

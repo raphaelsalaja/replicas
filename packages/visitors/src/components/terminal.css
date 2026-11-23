@@ -112,6 +112,53 @@
     gap: 4px;
   }
 
+  .ui-terminal-title {
+    display: none;
+  }
+
+  .ui-terminal-copy {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-4);
+    background-color: transparent;
+    color: var(--fg-2);
+    outline: none;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-in-out);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--bg-3);
+        color: var(--fg-4);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--purple-2);
+    }
+
+    &[data-copied] {
+      color: var(--sky-4);
+
+      & svg {
+        animation: visitors-terminal-pop var(--duration-spring-copy) var(--ease-spring-copy);
+      }
+    }
+  }
+
   .ui-terminal-output {
     box-sizing: border-box;
     max-height: 260px;
@@ -141,5 +188,23 @@
         inset 0 0 0 1px rgba(255, 255, 255, 0.06),
         0 0 0 2px var(--purple-2);
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-terminal-copy {
+      transition-duration: 0s;
+
+      &[data-copied] svg {
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes visitors-terminal-pop {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: scale(0.5);
   }
 }

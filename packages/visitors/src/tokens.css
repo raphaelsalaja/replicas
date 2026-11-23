@@ -297,6 +297,11 @@
   --ghost-fill: var(--bg-a3);
   --ghost-fill-hover: var(--bg-a4);
   --code-text: var(--fg-4);
+  --code-comment: #6b7280;
+  --code-punctuation: #9ca3af;
+  --code-keyword: #a78bfa;
+  --code-string: #2dd4bf;
+  --code-function: #fb923c;
 
   --chip-ring: rgba(255, 255, 255, 0.1);
   --chip-ring-hover: rgba(255, 255, 255, 0.2);
