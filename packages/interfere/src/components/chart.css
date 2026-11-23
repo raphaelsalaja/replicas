@@ -1,0 +1,204 @@
+[data-style="interfere"] {
+  .ui-chart {
+    --chart-1: var(--blue-9);
+    --chart-2: var(--purple-9);
+    --chart-3: var(--green-9);
+    --chart-4: var(--orange-9);
+    --chart-5: var(--gray-8);
+    --chart-grid: color-mix(in oklab, var(--color-border-default) 50%, transparent);
+    --chart-axis: var(--color-tertiary-foreground);
+    --chart-track: var(--color-component);
+
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 240px;
+    color: var(--color-secondary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-mini);
+    font-variant-numeric: tabular-nums;
+
+    &[data-chart="pie"],
+    &[data-chart="radial"] {
+      height: 280px;
+    }
+  }
+
+  .ui-chart .recharts-surface {
+    overflow: visible;
+  }
+
+  .ui-chart .recharts-surface:focus,
+  .ui-chart .recharts-wrapper:focus {
+    outline: none;
+  }
+
+  .ui-chart .recharts-cartesian-grid line {
+    stroke: var(--chart-grid);
+    stroke-width: 1px;
+  }
+
+  .ui-chart .recharts-cartesian-axis-tick-value {
+    fill: var(--chart-axis);
+    font-size: var(--font-scale-01);
+  }
+
+  .ui-chart .recharts-cartesian-axis-line,
+  .ui-chart .recharts-cartesian-axis-tick-line {
+    stroke: var(--color-border-default);
+    shape-rendering: crispEdges;
+  }
+
+  .ui-chart .recharts-area-curve,
+  .ui-chart .recharts-line-curve {
+    stroke-width: 1.5px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ui-chart .ui-chart-gradient-start {
+    stop-opacity: 0.16;
+  }
+
+  .ui-chart .ui-chart-gradient-end {
+    stop-opacity: 0.02;
+  }
+
+  .ui-chart .recharts-active-dot {
+    clip-path: none;
+  }
+
+  .ui-chart .recharts-active-dot circle {
+    stroke: transparent;
+    r: 3.5px;
+  }
+
+  .ui-chart .recharts-tooltip-cursor {
+    stroke: var(--color-border-default);
+    stroke-width: 1px;
+  }
+
+  .ui-chart .recharts-rectangle.recharts-tooltip-cursor {
+    fill: var(--color-transparent-hover);
+    stroke: none;
+  }
+
+  .ui-chart-bar {
+    rx: var(--radius-sm);
+  }
+
+  .ui-chart .recharts-pie-sector .recharts-sector {
+    stroke: transparent;
+  }
+
+  .ui-chart .recharts-radial-bar-background-sector {
+    fill: var(--chart-track);
+  }
+
+  .ui-chart-center-value {
+    fill: var(--color-primary-foreground);
+    font-size: var(--font-size-title2);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.01em;
+  }
+
+  .ui-chart-center-label {
+    fill: var(--color-tertiary-foreground);
+    font-size: var(--font-size-mini);
+  }
+
+  .ui-chart-tooltip {
+    box-sizing: border-box;
+    display: grid;
+    gap: 4px;
+    min-width: 128px;
+    padding: 6px 10px;
+    border-radius: var(--radius-lg);
+    background-color: var(--tooltip-bg);
+    box-shadow: var(--tooltip-shadow);
+    color: var(--tooltip-text);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+  }
+
+  .ui-chart-tooltip-label {
+    color: var(--tooltip-text);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-chart-tooltip-items {
+    display: grid;
+    gap: 2px;
+  }
+
+  .ui-chart-tooltip-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ui-chart-tooltip-indicator {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-xs);
+    background-color: var(--chart-indicator);
+  }
+
+  .ui-chart-tooltip[data-indicator="line"] .ui-chart-tooltip-indicator {
+    width: 2px;
+    height: 12px;
+    border-radius: var(--radius-xs);
+  }
+
+  .ui-chart-tooltip[data-indicator="dashed"] .ui-chart-tooltip-indicator {
+    width: 0;
+    height: 12px;
+    border-left: 1.5px dashed var(--chart-indicator);
+    border-radius: 0;
+    background: none;
+  }
+
+  .ui-chart-tooltip-name {
+    color: var(--tooltip-kbd-text);
+    font-weight: var(--font-weight-normal);
+  }
+
+  .ui-chart-tooltip-value {
+    margin-left: auto;
+    padding-left: 12px;
+    color: var(--tooltip-text);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    margin: 0;
+    padding: 12px 0 0;
+    list-style: none;
+    color: var(--color-secondary-foreground);
+    font-size: var(--font-size-mini);
+    line-height: 16px;
+  }
+
+  .ui-chart-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ui-chart-legend-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-xs);
+    background-color: var(--chart-indicator);
+  }
+}

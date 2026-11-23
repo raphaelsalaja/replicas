@@ -10,6 +10,7 @@ export const componentGroups = [
   { title: "Menus", slugs: ["command-palette", "context-menu", "menu", "menubar"] },
   { title: "Navigation", slugs: ["breadcrumbs", "navigation-menu", "pagination", "tabs"] },
   { title: "Data Display", slugs: ["avatar", "badge", "code-block", "data-table", "kbd", "table", "tag", "text"] },
+  { title: "Charts", slugs: ["area-chart", "bar-chart", "bar-list", "line-chart", "pie-chart", "radial-chart", "sparkline"] },
   { title: "Feedback", slugs: ["banner", "empty", "meter", "progress", "shimmer", "skeleton", "spinner", "toast"] },
   { title: "Layout", slugs: ["accordion", "card", "collapsible", "scroll-area", "separator"] },
   {

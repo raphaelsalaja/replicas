@@ -1,0 +1,104 @@
+[data-style="shopify"] {
+  .ui-bar-list {
+    --bar-list-fill: color-mix(in srgb, #13acf0 16%, transparent);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-100);
+    min-width: 0;
+    color: var(--p-color-text);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-body-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &[data-theme="dark"] .ui-bar-list {
+    --bar-list-fill: color-mix(in srgb, #3672bb 24%, transparent);
+  }
+
+  .ui-bar-list-header {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--p-space-300);
+    padding: 0 var(--p-space-200) var(--p-space-100);
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-300);
+    font-weight: var(--p-font-weight-medium);
+    line-height: var(--p-font-line-height-400);
+  }
+
+  .ui-bar-list-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-100);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-bar-list-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-300);
+    min-height: var(--p-height-700);
+    padding: 0 var(--p-space-200);
+    border-radius: var(--p-border-radius-200);
+    isolation: isolate;
+  }
+
+  .ui-bar-list-bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: calc(var(--bar-list-share) * 100%);
+    min-width: 2px;
+    border-radius: var(--p-border-radius-200);
+    background-color: var(--bar-list-fill);
+  }
+
+  .ui-bar-list-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--p-space-200);
+    min-width: 0;
+    color: var(--p-color-text);
+  }
+
+  .ui-bar-list-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--p-width-500);
+    height: var(--p-height-500);
+    border-radius: var(--p-border-radius-150);
+    background-color: var(--p-color-bg-fill-transparent-secondary);
+    color: var(--p-color-icon-secondary);
+    font-size: var(--p-font-size-275);
+    font-weight: var(--p-font-weight-semibold);
+
+    & img,
+    & svg {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+    }
+  }
+
+  .ui-bar-list-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-bar-list-value {
+    flex: none;
+    color: var(--p-color-text);
+    font-weight: var(--p-font-weight-medium);
+  }
+}

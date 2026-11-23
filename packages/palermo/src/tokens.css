@@ -85,6 +85,7 @@
   --color-text-red: #fb2c36;
   --color-text-tooltip: #fff;
   --color-text-tooltip-secondary: #b4b4b4;
+  --color-chart-other: #888;
 
   --color-shadow-ring-1: #00000005;
   --color-shadow-ring-2: #0000000d;
@@ -328,6 +329,7 @@
   --color-text-inverse: #0f0e0d;
   --color-text-red: #ff6568;
   --color-text-tooltip: #ecebe9;
+  --color-chart-other: #5b5956;
 
   --color-shadow-ring-1: #0000;
   --color-shadow-ring-2: #d6d5d41f;

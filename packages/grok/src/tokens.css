@@ -23,6 +23,11 @@
   --grok-danger: var(--grok-red);
   --grok-success: lab(60.926% -51.3195 27.3678);
   --grok-warn: lab(61.9475% 29.9723 67.7778);
+  --grok-chart-1: oklch(62.4% 0.2039 255.6);
+  --grok-chart-2: oklch(77.03% 0.1741 64.1);
+  --grok-chart-3: oklch(61.31% 0.2321 294.1);
+  --grok-chart-4: oklch(66.91% 0.2492 355.6);
+  --grok-chart-5: oklch(71.26% 0.1289 180.4);
 
   --grok-alpha-text-primary: 100%;
   --grok-alpha-text-chrome: 75.6%;
@@ -123,6 +128,7 @@
   --grok-card-press: rgb(5 5 5 / 0.14);
   --grok-card-tile: rgb(234 232 230);
   --grok-card-node: rgb(249 248 247);
+  --grok-dashboard-tile: rgb(243 241 240);
   --grok-card-success: rgb(0 148 39);
   --grok-card-warn: rgb(148 111 0);
   --grok-card-strong: rgb(5 5 5);
@@ -420,6 +426,7 @@
   --grok-card-press: rgb(252 252 252 / 0.14);
   --grok-card-tile: rgb(32 31 29);
   --grok-card-node: rgb(19 18 17);
+  --grok-dashboard-tile: oklch(27.34% 0.0023 67.7);
   --grok-card-success: rgb(140 227 143);
   --grok-card-warn: rgb(253 215 63);
   --grok-card-strong: rgb(252 252 252);

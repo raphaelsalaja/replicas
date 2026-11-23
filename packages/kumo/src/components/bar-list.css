@@ -1,0 +1,101 @@
+[data-style="kumo"] {
+  .ui-bar-list {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-bar-list-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 8px 4px;
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  .ui-bar-list-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-bar-list-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 32px;
+    padding: 0 8px;
+    border-radius: 6px;
+    isolation: isolate;
+  }
+
+  .ui-bar-list-bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: calc(var(--bar-list-share) * 100%);
+    min-width: 2px;
+    border-radius: 6px;
+    background-color: color-mix(in oklab, #4290f0 16%, transparent);
+  }
+
+  &[data-theme="dark"] .ui-bar-list-bar {
+    background-color: color-mix(in oklab, #4290f0 18%, transparent);
+  }
+
+  .ui-bar-list-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--text-color-kumo-default);
+  }
+
+  .ui-bar-list-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background-color: var(--color-kumo-fill);
+    color: var(--text-color-kumo-subtle);
+    font-size: 10px;
+    font-weight: 600;
+
+    & img,
+    & svg {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+    }
+  }
+
+  .ui-bar-list-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-bar-list-value {
+    flex: none;
+    color: var(--text-color-kumo-default);
+    font-weight: 500;
+  }
+}
