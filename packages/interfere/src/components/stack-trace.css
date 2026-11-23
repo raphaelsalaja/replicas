@@ -60,6 +60,7 @@
 
   .ui-stack-trace-chevron {
     flex-shrink: 0;
+    order: -1;
     box-sizing: content-box;
     width: 16px;
     height: 16px;

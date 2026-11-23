@@ -47,6 +47,28 @@
     }
   }
 
+  .ui-model-selector-trigger-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-inline: -2px 4px;
+
+    & > svg,
+    & > img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-model-selector-detail {
+    margin-inline-start: 2px;
+    color: var(--color-tertiary-foreground);
+    font-weight: var(--font-weight-normal);
+  }
+
   .ui-model-selector-chevron {
     flex-shrink: 0;
     width: 16px;

@@ -64,6 +64,7 @@
 
   .ui-subagent-description {
     flex-shrink: 0;
+    margin-inline-end: 6px;
     color: var(--color-tertiary-foreground);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-normal);
@@ -73,6 +74,7 @@
 
   .ui-subagent-chevron {
     flex-shrink: 0;
+    order: -1;
     box-sizing: content-box;
     width: 16px;
     height: 16px;
