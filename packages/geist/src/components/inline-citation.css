@@ -14,6 +14,19 @@
     }
   }
 
+  .ui-inline-citation-trigger-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-left: -3px;
+    color: var(--ds-gray-900);
+
+    & :is(svg, img) {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+    }
+  }
+
   .ui-inline-citation-trigger {
     box-sizing: border-box;
     display: inline-flex;

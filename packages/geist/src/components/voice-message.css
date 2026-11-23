@@ -1,0 +1,104 @@
+[data-style="geist"] {
+  .ui-voice-message {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    height: 32px;
+    overflow: hidden;
+    border: 1px solid var(--ds-gray-alpha-400);
+    border-radius: 8px;
+    background-color: var(--ds-background-100);
+    color: var(--ds-gray-1000);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+
+    & > * + * {
+      border-left: 1px solid var(--ds-gray-alpha-400);
+    }
+  }
+
+  .ui-voice-message-play,
+  .ui-voice-message-speed {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--default-transition-duration) var(--ease-in-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ds-gray-100);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--ds-focus-color);
+    }
+  }
+
+  .ui-voice-message-play {
+    width: 30px;
+    border-left: none;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ui-voice-message-waveform {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 0 16px;
+  }
+
+  .ui-voice-message-bar {
+    flex-shrink: 0;
+    width: 2px;
+    height: max(3px, calc(var(--bar-height, 0.5) * 20px));
+    border-radius: var(--radius-rounded);
+    background-color: var(--ds-gray-alpha-500);
+    transition: background-color var(--duration-fast) var(--ease-in-out);
+  }
+
+  .ui-voice-message-bar[data-played] {
+    background-color: var(--ds-gray-1000);
+  }
+
+  .ui-voice-message-speed {
+    min-width: 48px;
+    padding: 0 12px;
+  }
+
+  .ui-voice-message-duration {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 0 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-voice-message-play,
+    .ui-voice-message-speed,
+    .ui-voice-message-bar {
+      transition: none;
+    }
+  }
+}

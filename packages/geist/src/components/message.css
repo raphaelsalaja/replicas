@@ -45,6 +45,16 @@
     gap: 0;
   }
 
+  .ui-message-timestamp {
+    flex-shrink: 0;
+    margin-left: 8px;
+    color: var(--ds-gray-900);
+    font-size: var(--font-size-micro);
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
   .ui-message-action {
     box-sizing: border-box;
     display: inline-flex;

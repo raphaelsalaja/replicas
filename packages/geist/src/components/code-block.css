@@ -149,6 +149,26 @@
     }
   }
 
+  .ui-code-block-token[data-token="keyword"] {
+    color: var(--ds-pink-900);
+  }
+
+  .ui-code-block-token[data-token="string"] {
+    color: var(--ds-green-900);
+  }
+
+  .ui-code-block-token[data-token="comment"] {
+    color: var(--ds-gray-900);
+  }
+
+  .ui-code-block-token:is([data-token="number"], [data-token="type"]) {
+    color: var(--ds-blue-900);
+  }
+
+  .ui-code-block-token[data-token="function"] {
+    color: var(--ds-purple-900);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-code-block-copy[data-copied] svg {
       animation: none;
