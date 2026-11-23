@@ -67,7 +67,7 @@
   "select": { "source": "partial", "from": "Linear's settings select and its dropdown, light and dark", "note": "The trigger has no chevron yet, and the chip variant has no reference." },
   "separator": { "source": "derived", "from": "Linear's border tokens" },
   "shimmer": { "source": "concept", "from": "Linear's tertiary and primary text colours" },
-  "shipment": { "source": "concept", "from": "Linear's project progress: the status pie, progress track and milestone nodes", "note": "Each status picks a Linear status colour; the default button variant is styled as secondary." },
+  "shipment": { "source": "concept", "from": "Linear's project progress: the status pie, progress track and milestone nodes", "note": "Each status picks a Linear status colour." },
   "skeleton": { "source": "derived", "from": "Linear's tokens and skeleton animation" },
   "slider": { "source": "derived", "from": "Linear's switch and chip tokens" },
   "sources": { "source": "concept", "from": "Linear's sidebar section trigger and link rows on its card surface" },
