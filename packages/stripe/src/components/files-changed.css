@@ -1,0 +1,127 @@
+[data-style="stripe"] {
+  .ui-files-changed {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-medium);
+    background-color: var(--card-bg);
+    color: var(--color-text);
+    font-family: var(--font-family-typeface);
+    font-size: var(--font-label-medium);
+    line-height: var(--line-height-medium);
+  }
+
+  .ui-files-changed-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 16px;
+  }
+
+  .ui-files-changed-title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  :is(.ui-files-changed-additions, .ui-files-changed-deletions) {
+    flex-shrink: 0;
+    font-family: var(--font-family-monospace);
+    font-size: var(--font-label-small);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-small);
+  }
+
+  .ui-files-changed-additions {
+    color: var(--color-on-feedback-success);
+  }
+
+  .ui-files-changed-deletions {
+    color: var(--color-on-feedback-critical);
+  }
+
+  .ui-files-changed-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .ui-files-changed-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-files-changed-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 16px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .ui-files-changed-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--color-icon-subdued);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-files-changed-file[data-change="added"] .ui-files-changed-icon {
+    color: var(--color-on-feedback-success);
+  }
+
+  .ui-files-changed-file[data-change="deleted"] .ui-files-changed-icon {
+    color: var(--color-on-feedback-critical);
+  }
+
+  .ui-files-changed-file[data-change="renamed"] .ui-files-changed-icon {
+    color: var(--color-on-feedback-info);
+  }
+
+  .ui-files-changed-path {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-family-monospace);
+    font-size: var(--font-label-small);
+    line-height: var(--line-height-small);
+    white-space: nowrap;
+  }
+
+  .ui-files-changed-directory {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text-subdued);
+    text-overflow: ellipsis;
+  }
+
+  .ui-files-changed-name {
+    flex-shrink: 0;
+    color: var(--color-text);
+  }
+
+  .ui-files-changed-file[data-change="deleted"] .ui-files-changed-name {
+    color: var(--color-text-subdued);
+    text-decoration: line-through;
+  }
+
+  .ui-files-changed-stats {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+}

@@ -199,6 +199,7 @@
   --color-border-markdown: #e5e7eb;
   --color-text-markdown: #30313d;
   --color-icon-action-destructive: var(--color-critical-500);
+  --color-chart-line: #9966ff;
   --font-family-markdown-code: Menlo, Consolas, monospace;
   --shadow-composer: 0 0 15px 0 rgba(0, 0, 0, 0.12), 0 0 35px 0 rgba(48, 49, 61, 0.08);
   --shadow-feedback-hover: 0 4px 12px 0 rgba(0, 0, 0, 0.06), 0 2px 4px 0 rgba(0, 0, 0, 0.1);
@@ -465,6 +466,7 @@
   --color-border-markdown: var(--color-neutral-100);
   --color-text-markdown: var(--color-neutral-800);
   --color-icon-action-destructive: var(--color-critical-600);
+  --color-chart-line: #9966ff;
   --shadow-composer: 0 0 15px 0 rgba(0, 0, 0, 0.12), 0 0 35px 0 rgba(14, 14, 17, 0.4);
   --shadow-feedback-hover: 0 4px 12px 0 rgba(0, 0, 0, 0.24), 0 2px 4px 0 rgba(0, 0, 0, 0.32);
 
