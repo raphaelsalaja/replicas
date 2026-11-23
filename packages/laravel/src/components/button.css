@@ -49,7 +49,6 @@
       [data-variant="black"],
       [data-variant="dark"],
       [data-variant="white"],
-      [data-variant="default"],
       [data-variant="primary"],
       [data-variant="danger"],
       [data-variant="secondary"],
@@ -106,7 +105,7 @@
     color: #ecedee;
   }
 
-  .ui-button:is([data-variant="white"], [data-variant="secondary"], [data-variant="default"]) {
+  .ui-button:is([data-variant="white"], [data-variant="secondary"]) {
     --btn-bg: var(--background-color-default);
     --btn-border: var(--border-color-default);
     --btn-hover-overlay: color-mix(in srgb, var(--background-color-stronger) 2.5%, transparent);
