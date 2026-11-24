@@ -648,5 +648,26 @@ export default {
       replica: { url: "/fixture/autocomplete" },
       parts: [{ name: "Input", reference: `${demo("autocomplete")} input >> nth=0`, replica: ".ui-autocomplete-input" }],
     },
+    {
+      slug: "command-palette",
+      state: "open",
+      reference: page("command-palette", { click: `${demo("command-palette-basic")} button` }, { waitFor: "[role=dialog] [role=listbox]" }, away, { wait: 600 }),
+      replica: { url: "/fixture/command-palette", setup: [{ click: ".ui-button" }, { waitFor: ".ui-command-palette" }, away, { wait: 600 }] },
+      parts: [
+        { name: "Popup", reference: "[role=dialog]:has([role=listbox])", replica: ".ui-command-palette", ignore: ["height"] },
+        { name: "Search", reference: "[role=dialog] div.flex.items-center.gap-3 >> nth=0", replica: ".ui-command-palette-input-group" },
+        { name: "Input", reference: "[role=dialog] input[role=combobox]", replica: ".ui-command-palette-input", ignore: ["width"] },
+        { name: "Group Label", reference: "[role=dialog] [role=group] >> nth=0 >> div >> nth=0", replica: ".ui-command-palette-group-label >> nth=0", ignore: ["width"] },
+        { name: "Highlighted Item", reference: "[role=dialog] [role=option][data-highlighted]", replica: ".ui-command-palette-item[data-highlighted]", ignore: ["width"] },
+        { name: "Item", reference: "[role=dialog] [role=option]:not([data-highlighted]) >> nth=0", replica: ".ui-command-palette-item:not([data-highlighted]) >> nth=0", ignore: ["width"] },
+      ],
+    },
+    {
+      slug: "command-palette",
+      state: "item-highlighted",
+      reference: page("command-palette", { click: `${demo("command-palette-basic")} button` }, { waitFor: "[role=dialog] [role=listbox]" }, away, { press: "ArrowDown" }, { wait: 400 }),
+      replica: { url: "/fixture/command-palette", setup: [{ click: ".ui-button" }, { waitFor: ".ui-command-palette" }, away, { press: "ArrowDown" }, { wait: 400 }] },
+      parts: [{ name: "Highlighted Item", reference: "[role=dialog] [role=option][data-highlighted]", replica: ".ui-command-palette-item[data-highlighted]", ignore: ["width"] }],
+    },
   ],
 } satisfies StyleTargets;
