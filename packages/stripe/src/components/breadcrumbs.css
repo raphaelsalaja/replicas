@@ -2,7 +2,7 @@
   .ui-breadcrumbs {
     font-family: inherit;
     font-size: var(--font-label-medium);
-    font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-medium);
   }
 
@@ -30,7 +30,6 @@
     color: var(--color-text-action-primary);
     text-decoration: none;
     outline: none;
-    transition: color var(--duration-medium) var(--ease-action);
 
     @media (hover: hover) {
       &:hover {
@@ -40,6 +39,7 @@
 
     &:focus-visible {
       box-shadow: var(--shadow-focus);
+      outline: 1px solid transparent;
     }
   }
 

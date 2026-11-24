@@ -18,6 +18,7 @@
     background:
       linear-gradient(var(--color-background-surface), var(--color-background-surface)) padding-box,
       var(--gradient-assistant) border-box;
+    background-color: ButtonFace;
     color: var(--color-text);
     font: inherit;
     font-size: var(--font-label-small);

@@ -1,9 +1,7 @@
 [data-style="stripe"] {
   .ui-settings {
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+    display: block;
     color: var(--color-text);
     font-family: inherit;
     font-size: var(--font-label-medium);
@@ -12,19 +10,26 @@
   }
 
   .ui-settings-section {
-    display: flex;
-    flex-direction: column;
+    display: block;
+    padding-top: 24px;
   }
 
   .ui-settings-header {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding-bottom: 16px;
+    display: block;
+
+    &:has(.ui-settings-description) {
+      padding-bottom: 16px;
+
+      .ui-settings-title {
+        padding-bottom: 0;
+      }
+    }
   }
 
   .ui-settings-title {
+    box-sizing: border-box;
     margin: 0;
+    padding-bottom: 16px;
     color: var(--color-text);
     font-size: var(--font-heading-medium);
     font-weight: var(--font-weight-bold);
@@ -32,7 +37,7 @@
   }
 
   .ui-settings-description {
-    margin: 0;
+    margin: 4px 0 0;
     color: var(--color-text-subdued);
     font-size: var(--font-label-medium);
     line-height: var(--line-height-medium);
@@ -41,7 +46,15 @@
   .ui-settings-group {
     display: flex;
     flex-direction: column;
-    border-top: 1px solid var(--color-border);
+
+    &::before {
+      content: "";
+      display: block;
+      box-sizing: border-box;
+      height: 1px;
+      padding: 1px 0 0 1px;
+      background-color: var(--color-border);
+    }
 
     &[data-variant="danger"] .ui-settings-control .ui-button {
       color: var(--color-on-feedback-critical);
@@ -50,19 +63,18 @@
 
   .ui-settings-row {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px 24px;
     box-sizing: border-box;
-    padding: 16px 0;
+    padding-top: 16px;
 
     & + .ui-settings-row {
+      margin-top: 16px;
       border-top: 1px solid var(--color-border-subdued);
     }
   }
 
   .ui-settings-text {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 4px;
     min-width: 0;
@@ -80,16 +92,15 @@
     color: var(--color-text);
     font-size: var(--font-label-medium);
     font-weight: var(--font-weight-normal);
-    line-height: var(--line-height-medium);
+    line-height: var(--line-height-paragraph);
   }
 
   .ui-settings-control {
     display: flex;
     flex-shrink: 0;
-    align-items: center;
+    align-items: flex-start;
     justify-content: flex-end;
     gap: 8px;
-    min-height: var(--line-height-large);
 
     .ui-input {
       width: 240px;
@@ -101,7 +112,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 16px 0;
+    margin-top: 16px;
+    padding-top: 16px;
     border-top: 1px solid var(--color-border-subdued);
 
     .ui-settings-hint {

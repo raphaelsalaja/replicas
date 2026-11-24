@@ -75,11 +75,12 @@
     }
 
     &:focus-visible::after {
+      outline: 1px solid transparent;
       box-shadow: var(--shadow-focus);
     }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], [data-active]) {
+      &:hover:not([data-disabled]) {
         color: var(--color-text);
 
         &::after {

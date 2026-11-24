@@ -28,12 +28,18 @@
     outline: none;
     transition: box-shadow var(--duration-form);
 
+    &::before {
+      content: "\200b";
+    }
+
     &::placeholder {
       color: var(--color-text-form-placeholder);
     }
 
     &:focus {
       --focus-shadow: var(--shadow-focus);
+
+      outline: 1px solid transparent;
     }
 
     &[aria-invalid="true"] {

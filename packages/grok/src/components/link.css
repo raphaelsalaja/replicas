@@ -26,12 +26,14 @@
 
   .ui-link:is([data-variant="muted"], [data-variant="chrome"]) {
     color: var(--grok-text-chrome);
+    font-size: var(--grok-font-size-chrome);
+    line-height: var(--grok-line-height-compact);
     text-decoration-line: none;
+    transition: none;
 
     @media (hover: hover) {
       &:hover {
         color: var(--grok-text-primary);
-        text-decoration-line: underline;
       }
     }
   }

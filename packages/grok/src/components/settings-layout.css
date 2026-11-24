@@ -20,9 +20,9 @@
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    gap: var(--grok-space-5);
+    gap: var(--grok-space-2);
     width: 208px;
-    padding: var(--grok-space-3) var(--grok-space-2) var(--grok-space-6);
+    padding: var(--grok-space-3) 0 0;
     overflow-y: auto;
     border-right: 1px solid var(--grok-border-tertiary-translucent);
   }
@@ -31,10 +31,14 @@
     display: flex;
     flex-direction: column;
     gap: var(--grok-space-0-25);
+    padding: 0 var(--grok-space-2);
   }
 
   .ui-settings-layout-nav-label {
-    padding: 0 var(--grok-space-3) var(--grok-space-1);
+    display: flex;
+    align-items: center;
+    height: var(--grok-control-height-sm);
+    padding: 0 var(--grok-space-3);
     color: var(--grok-text-tertiary);
     font-size: var(--grok-font-size-section-headline);
     font-weight: var(--grok-font-weight-medium);
@@ -51,20 +55,21 @@
     padding: 1px var(--grok-space-3);
     border-radius: var(--grok-radius-lg);
     color: var(--grok-text-chrome);
-    font-size: var(--grok-font-size-body);
+    font-size: var(--grok-font-size-chrome);
     font-weight: var(--grok-font-weight-regular);
-    line-height: var(--grok-line-height-control);
+    line-height: var(--grok-line-height-compact);
     letter-spacing: var(--grok-letter-spacing-body);
     text-decoration: none;
     outline: none;
     cursor: pointer;
-    transition-property: background-color, color;
+    transition-property: background-color, color, opacity;
     transition-duration: var(--grok-duration-fast);
     transition-timing-function: var(--grok-ease-standard);
 
     @media (hover: hover) {
       &:hover:not([data-active]) {
         background-color: var(--grok-bg-hover);
+        color: var(--grok-text-primary);
       }
     }
 
@@ -75,7 +80,8 @@
 
     &:focus-visible {
       outline: 1px solid var(--grok-border-focus-primary);
-      outline-offset: 0;
+      outline-offset: -1px;
+      color: var(--grok-text-primary);
     }
   }
 
@@ -94,9 +100,9 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: var(--grok-space-4);
+    gap: 17px;
     min-width: 0;
-    padding: var(--grok-space-3) var(--grok-space-6) var(--grok-space-6);
+    padding: var(--grok-space-2) var(--grok-space-6) var(--grok-space-6);
     overflow-y: auto;
 
     & > * {
@@ -110,7 +116,12 @@
     flex-direction: column;
     justify-content: center;
     gap: var(--grok-space-0-5);
-    min-height: var(--grok-control-height-xl);
+    height: var(--grok-control-height-xl);
+    margin-top: var(--grok-space-1);
+
+    &:has(.ui-settings-layout-description) {
+      height: auto;
+    }
   }
 
   .ui-settings-layout-title {

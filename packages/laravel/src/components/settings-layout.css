@@ -2,7 +2,9 @@
   .ui-settings-layout {
     box-sizing: border-box;
     display: flex;
+    gap: 32px;
     min-height: 0;
+    padding: 0 24px;
     overflow: hidden;
     border-radius: var(--radius-lg);
     background-color: var(--background-color-weaker);
@@ -21,22 +23,21 @@
     flex-direction: column;
     flex-shrink: 0;
     gap: 24px;
-    width: 216px;
-    padding: 56px 0 24px 24px;
+    width: 192px;
+    padding: 56px 0 24px;
     overflow-y: auto;
   }
 
   .ui-settings-layout-nav-group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: block;
   }
 
   .ui-settings-layout-nav-label {
     display: flex;
     align-items: center;
+    height: 32px;
     min-height: 32px;
-    margin-bottom: 12px;
+    margin-bottom: 24px;
     padding-left: 12px;
     color: var(--text-color-strong);
     font-size: var(--text-base);
@@ -59,6 +60,10 @@
     text-decoration: none;
     outline: none;
     cursor: default;
+
+    &:not(:last-child) {
+      margin-bottom: 4px;
+    }
 
     &:hover {
       background-color: var(--background-color-hovered);
@@ -96,7 +101,7 @@
     flex-direction: column;
     gap: 24px;
     min-width: 0;
-    padding: 56px 24px 48px 32px;
+    padding: 56px 0 80px;
     overflow-y: auto;
 
     & > * {
