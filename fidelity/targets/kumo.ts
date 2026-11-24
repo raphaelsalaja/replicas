@@ -56,7 +56,6 @@ export default {
   style: "kumo",
   source: "Kumo UI docs at kumo-ui.com",
   platform: "web",
-  login: "https://dash.cloudflare.com/login",
   theme: { mode: "storage", key: "theme", light: "light", dark: "dark" },
   targets: [
     {

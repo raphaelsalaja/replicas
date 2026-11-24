@@ -55,7 +55,6 @@ export default {
   style: "palermo",
   source: "Palermo design system docs",
   platform: "web",
-  login: "https://app.tryprofound.com",
   theme: { mode: "storage", key: "theme", light: "light", dark: "dark" },
   targets: [
     {

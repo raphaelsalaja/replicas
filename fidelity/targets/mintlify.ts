@@ -75,7 +75,6 @@ export default {
   style: "mintlify",
   source: "Mintlify dashboard login and the Mintlify docs at mintlify.com/docs",
   platform: "web",
-  login: "https://app.mintlify.com/login",
   theme: { mode: "media" },
   targets: [
     {
