@@ -85,6 +85,8 @@
       z-index: -1;
       border-radius: var(--border-radius-small);
       background-color: var(--color-background-surface);
+      color: var(--color-text);
+      font-weight: var(--font-weight-normal);
       pointer-events: none;
       transition:
         background-color var(--duration-short) cubic-bezier(0, 0, 0.4, 1),

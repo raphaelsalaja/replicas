@@ -410,9 +410,9 @@
     "note": "Size, colours and thumb shadow come from the component; it only shows in settings behind a login."
   },
   "table": {
-    "source": "partial",
-    "from": "Visitors' shipped component classes for the table",
-    "note": "Row borders, header and cell spacing come from the component; no table renders on the public pages."
+    "source": "measured",
+    "from": "The comparison table on the visitors.now homepage, as the bordered variant",
+    "note": "The row, row label and value cell are checked in light and dark. The value cells are centred on the homepage because they hold check marks, so text alignment isn't compared. The default variant still comes from the component classes."
   },
   "tabs": {
     "source": "measured",

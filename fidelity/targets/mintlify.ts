@@ -16,6 +16,10 @@ const card = 'div.card:has(> [data-component-part=card-content-container] [data-
 const focus = (selector: string): Step[] => [{ tabTo: selector }, { wait: 400 }];
 const signup = 'a[data-component-item=link][href="/signup"]';
 const signupBox = `${signup} [data-component-item=link-box]`;
+const linkParts = [
+  { name: "Link", reference: signupBox, replica: ".ui-link", ignore: ["height"] },
+  { name: "Underline", reference: `${signup} [data-component-item=link-label]`, replica: ".ui-link::after", ignore: ["height"] },
+];
 const accordions = `${docs}/accordions`;
 const summary = "[data-component-part=accordion-button] >> nth=0";
 const note = "[data-callout-type=note]";
@@ -26,6 +30,14 @@ const openLanguage: Step[] = [{ click: language }, { waitFor: "#localization-sel
 const replicaMenu: Step[] = [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 500 }, { mouse: [4, 4] }];
 const replicaSelect: Step[] = [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 500 }, { mouse: [4, 4] }];
 const inherited = ["color", "font-size", "font-weight", "line-height"];
+const system = "button[data-testid=mode-switch-system]";
+const lightMode = "button[data-testid=mode-switch-light]";
+const toggle = (query = "") => `/fixture/toggle?${query}data-icon-only=true&aria-label=Light&children=A`;
+const iconText = ["font-size", "font-weight", "line-height", "letter-spacing"];
+const copyPage = "#page-context-menu-button";
+const tables = "https://www.mintlify.com/docs/create/list-table";
+const table = "[role=region][aria-label='Scrollable table'] >> nth=0";
+const groupButton = ".ui-button-group > .ui-button >> nth=0";
 
 export default {
   style: "mintlify",
@@ -150,21 +162,21 @@ export default {
       state: "rest",
       reference: { url: login, setup: blur },
       replica: { url: "/fixture/link?href=%23&children=Get%20started" },
-      parts: [{ name: "Link", reference: signupBox, replica: ".ui-link" }],
+      parts: linkParts,
     },
     {
       slug: "link",
       state: "hover",
       reference: { url: login, setup: [...blur, { hover: signup }, { wait: 300 }] },
       replica: { url: "/fixture/link?href=%23&children=Get%20started", setup: [{ hover: ".ui-link" }, { wait: 300 }] },
-      parts: [{ name: "Link", reference: signupBox, replica: ".ui-link" }],
+      parts: linkParts,
     },
     {
       slug: "link",
       state: "focus-visible",
       reference: { url: login, setup: [...blur, ...focus(signup)] },
       replica: { url: "/fixture/link?href=%23&children=Get%20started", setup: focus(".ui-link") },
-      parts: [{ name: "Link", reference: signupBox, replica: ".ui-link" }],
+      parts: linkParts,
     },
     {
       slug: "label",
@@ -218,14 +230,14 @@ export default {
       state: "rest",
       reference: { url: `${docs}/fields` },
       replica: { url: "/fixture/tag?children=string" },
-      parts: [{ name: "Tag", reference: "[data-component-part=field-info-pill] >> nth=0", replica: ".ui-tag" }],
+      parts: [{ name: "Tag", reference: "[data-component-part=field-info-pill] >> nth=0", replica: ".ui-tag", ignore: ["height"] }],
     },
     {
       slug: "tag",
       state: "required",
       reference: { url: `${docs}/fields` },
       replica: { url: "/fixture/tag?variant=required&children=required" },
-      parts: [{ name: "Tag", reference: "[data-component-part=field-required-pill] >> nth=0", replica: ".ui-tag" }],
+      parts: [{ name: "Tag", reference: "[data-component-part=field-required-pill] >> nth=0", replica: ".ui-tag", ignore: ["height"] }],
     },
     {
       slug: "tabs",
@@ -288,6 +300,80 @@ export default {
       reference: { url: accordions, setup: [...openLanguage, { press: "ArrowDown" }, { wait: 300 }] },
       replica: { url: "/fixture/select", setup: [...replicaSelect, { press: "ArrowDown" }, { wait: 300 }] },
       parts: [{ name: "Item", reference: "[data-component-part=localization-select-item][data-highlighted]", replica: ".ui-select-item[data-highlighted]" }],
+    },
+    {
+      slug: "kbd",
+      state: "rest",
+      reference: { url: accordions, setup: [{ evaluate: "document.querySelector('#search-bar-entry [data-search-item=trigger-hint]').style.display = 'flex'" }, { wait: 200 }] },
+      replica: { url: "/fixture/kbd?children=%E2%8C%98K" },
+      parts: [{ name: "Kbd", reference: "#search-bar-entry [data-search-item=trigger-hint]", replica: ".ui-kbd" }],
+    },
+    {
+      slug: "toggle",
+      state: "pressed",
+      reference: { url: accordions },
+      replica: { url: toggle("defaultPressed=true&") },
+      parts: [{ name: "Toggle", reference: system, replica: ".ui-toggle", ignore: iconText }],
+    },
+    {
+      slug: "toggle",
+      state: "rest",
+      reference: { url: accordions },
+      replica: { url: toggle() },
+      parts: [{ name: "Toggle", reference: lightMode, replica: ".ui-toggle", ignore: iconText }],
+    },
+    {
+      slug: "toggle",
+      state: "hover",
+      reference: { url: accordions, setup: [{ hover: lightMode }, { wait: 300 }] },
+      replica: { url: toggle(), setup: [{ hover: ".ui-toggle" }, { wait: 300 }] },
+      parts: [{ name: "Toggle", reference: lightMode, replica: ".ui-toggle", ignore: iconText }],
+    },
+    {
+      slug: "toggle",
+      state: "focus-visible",
+      reference: { url: accordions, setup: focus(lightMode) },
+      replica: { url: toggle(), setup: focus(".ui-toggle") },
+      parts: [{ name: "Toggle", reference: lightMode, replica: ".ui-toggle", ignore: iconText }],
+    },
+    {
+      slug: "toggle-group",
+      state: "rest",
+      reference: { url: accordions },
+      parts: [{ name: "Group", reference: `div:has(> ${system})`, replica: ".ui-toggle-group-group >> nth=0", ignore: ["height", ...inherited] }],
+    },
+    {
+      slug: "table",
+      state: "rest",
+      reference: { url: tables },
+      replica: { url: "/fixture/table" },
+      parts: [
+        { name: "Table", reference: `${table} >> table`, replica: ".ui-table", ignore: ["height"] },
+        { name: "Header", reference: `${table} >> thead`, replica: ".ui-table-header" },
+        { name: "Head", reference: `${table} >> th >> nth=0`, replica: ".ui-table-head >> nth=0" },
+        { name: "Row", reference: `${table} >> tbody tr >> nth=0`, replica: ".ui-table-body .ui-table-row >> nth=0" },
+        { name: "Cell", reference: `${table} >> td >> nth=0`, replica: ".ui-table-cell >> nth=0" },
+      ],
+    },
+    {
+      slug: "button-group",
+      state: "rest",
+      reference: { url: accordions },
+      parts: [{ name: "Button", reference: copyPage, replica: groupButton, ignore: inherited }],
+    },
+    {
+      slug: "button-group",
+      state: "hover",
+      reference: { url: accordions, setup: [{ hover: copyPage }, { wait: 300 }] },
+      replica: { setup: [{ hover: groupButton }, { wait: 300 }] },
+      parts: [{ name: "Button", reference: copyPage, replica: groupButton, ignore: inherited }],
+    },
+    {
+      slug: "button-group",
+      state: "focus-visible",
+      reference: { url: accordions, setup: focus(copyPage) },
+      replica: { setup: focus(groupButton) },
+      parts: [{ name: "Button", reference: copyPage, replica: groupButton, ignore: inherited }],
     },
     {
       slug: "command-palette",

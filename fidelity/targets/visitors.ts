@@ -26,6 +26,9 @@ const tag = (selector: string): Step => ({ evaluate: `document.querySelector('${
 const focused: Step[] = [{ wait: 300 }];
 const register = 'a:has-text("Register")';
 const registerFixture = "/fixture/link?href=%23&variant=accent&children=Register";
+const comparisonRow = "table tbody tr >> nth=0";
+const borderedTable = { evaluate: "document.querySelector('.demo-stage .ui-table')?.setAttribute('data-variant', 'bordered')" };
+const demoRow = ".demo-stage >> nth=0 >> .ui-table-body .ui-table-row >> nth=0";
 
 export default {
   style: "visitors",
@@ -393,6 +396,17 @@ export default {
       reference: page(`${site}/login`, blur, { tabTo: register }, ...focused),
       replica: { url: registerFixture, setup: [{ tabTo: ".ui-link" }, ...focused] },
       parts: [{ name: "Link", reference: register, replica: ".ui-link" }],
+    },
+    {
+      slug: "table",
+      state: "bordered",
+      reference: page(site, ...reveal("table")),
+      replica: { url: "/components/table", setup: [borderedTable] },
+      parts: [
+        { name: "Row", reference: comparisonRow, replica: demoRow, ignore: ["width"] },
+        { name: "Row Label", reference: `${comparisonRow} >> th`, replica: `${demoRow} >> .ui-table-cell >> nth=0`, ignore: ["width"] },
+        { name: "Cell", reference: `${comparisonRow} >> td >> nth=1`, replica: `${demoRow} >> .ui-table-cell >> nth=1`, ignore: ["width", "text-align"] },
+      ],
     },
   ],
 } satisfies StyleTargets;

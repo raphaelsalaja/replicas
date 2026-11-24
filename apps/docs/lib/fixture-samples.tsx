@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Card, Input, Select, Settings, SettingsLayout, Switch } from "@replicas/ui";
+import { Button, Card, Input, Select, Settings, SettingsLayout, Switch, Tooltip } from "@replicas/ui";
 import { type ReactNode, useId } from "react";
 
 type Control =
@@ -168,4 +168,9 @@ export const fixtureSamples: Record<string, (props: Record<string, string>) => R
       </Card.Root>
     );
   },
+  tooltip: ({ content = "Search", shortcut, side, variant = "ghost", children = "Search" }) => (
+    <Tooltip content={content} shortcut={shortcut} side={side as "top" | "bottom" | "left" | "right" | undefined}>
+      <Button variant={variant}>{children}</Button>
+    </Tooltip>
+  ),
 };

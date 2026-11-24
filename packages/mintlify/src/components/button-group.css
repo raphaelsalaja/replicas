@@ -14,11 +14,12 @@
       background-color: var(--bg-primary);
       box-shadow: none;
       color: var(--mint-gray-700);
+      font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
       letter-spacing: normal;
 
       @media (hover: hover) {
         &:hover:not([data-disabled]) {
-          background-color: color-mix(in srgb, var(--mint-gray-600) 5%, var(--bg-primary));
+          background-color: var(--surface-highlight);
           color: var(--mint-gray-700);
         }
       }
@@ -32,8 +33,8 @@
     & > .ui-button:focus-visible {
       z-index: 1;
       box-shadow: none;
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
+      outline: 1px auto var(--focus-ring);
+      outline-offset: 0;
     }
   }
 

@@ -2,10 +2,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { applyTheme, captureSide, matchDir, referenceFile, themesOf } from "./lib/capture.ts";
-import { styles } from "./targets/index.ts";
+import { loadStyle } from "./lib/load.ts";
 
 const [id, only, state] = process.argv.slice(2);
-const config = styles.find(({ style }) => style === id);
+const config = await loadStyle(id);
 if (!config || config.platform !== "web") {
   console.error("Usage: node fidelity/reference.ts <web style> [slug] [state]\nCaptures references from the real app in headless Chromium.");
   process.exit(1);

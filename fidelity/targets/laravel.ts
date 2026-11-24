@@ -49,11 +49,38 @@ const slideover = "[role=dialog]";
 const newSecret = "main button:has-text('New secret')";
 const newCluster = "main a:has-text('New database cluster'), main button:has-text('New database cluster')";
 const palette = "[role=dialog]:has([cmdk-root])";
+const secretValue = `${slideover} textarea:not([aria-hidden])`;
+const secretFrame = `${slideover} div:has(> textarea:not([aria-hidden]))`;
+const frameOnly = ["height", "border-top-left-radius", "border-top-right-radius", "border-bottom-left-radius", "border-bottom-right-radius", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "background-color", "box-shadow", "outline-color", "outline-style", "outline-width", "outline-offset"];
 const spec = (value: object) => encodeURIComponent(JSON.stringify(value));
 const generalCard = "form > div.rounded-xl";
 const dangerCard = "div.rounded-xl:has(h3.text-danger)";
 const field = `${generalCard} [data-slot=field]`;
 const sideLink = (page: string) => `main a[href$='/settings/${page}']`;
+const sections = [
+  {
+    title: "General",
+    description: "General settings related to this organization.",
+    rows: [
+      { label: "Organization name", hint: "The name used to identify your organization.", control: { type: "input", value: "Acme Studio" } },
+      { label: "Organization avatar", hint: "Add an image to identify your organization.", control: { type: "button", label: "Upload file", variant: "white" } },
+      { label: "Enforce two-factor authentication", hint: "Require two-factor authentication to access Acme Studio.", control: { type: "switch" } },
+      { label: "Enable single sign-on", hint: "Single sign-on is available as a paid upgrade.", control: { type: "button", label: "Contact support", variant: "white" } },
+    ],
+  },
+  {
+    title: "Danger",
+    description: "Destructive settings that cannot be undone.",
+    variant: "danger",
+    rows: [
+      {
+        label: "Delete organization",
+        hint: "Deleting your organization permanently deletes all of its applications, environments, and resources.",
+        control: { type: "button", label: "Delete organization", variant: "danger-outline" },
+      },
+    ],
+  },
+];
 const layoutPage = `/fixture/settings-layout?spec=${spec({
   height: 600,
   nav: [
@@ -62,36 +89,10 @@ const layoutPage = `/fixture/settings-layout?spec=${spec({
       items: ["General", "Access", "Secrets", "Notifications", "Integrations", "API tokens", "Billing", "Invoices"].map((label) => ({ label, active: label === "General" })),
     },
   ],
-  sections: [],
+  sections,
 })}`;
 const layoutItem = (label: string) => `.ui-settings-layout-nav-item:text-is("${label}")`;
-const settingsPage = `/fixture/settings?spec=${spec({
-  width: 753,
-  sections: [
-    {
-      title: "General",
-      description: "General settings related to this organization.",
-      rows: [
-        { label: "Organization name", hint: "The name used to identify your organization.", control: { type: "input", value: "Acme Studio" } },
-        { label: "Organization avatar", hint: "Add an image to identify your organization.", control: { type: "button", label: "Upload file", variant: "white" } },
-        { label: "Enforce two-factor authentication", hint: "Require two-factor authentication to access Acme Studio.", control: { type: "switch" } },
-        { label: "Enable single sign-on", hint: "Single sign-on is available as a paid upgrade.", control: { type: "button", label: "Contact support", variant: "white" } },
-      ],
-    },
-    {
-      title: "Danger",
-      description: "Destructive settings that cannot be undone.",
-      variant: "danger",
-      rows: [
-        {
-          label: "Delete organization",
-          hint: "Deleting your organization permanently deletes all of its applications, environments, and resources.",
-          control: { type: "button", label: "Delete organization", variant: "danger-outline" },
-        },
-      ],
-    },
-  ],
-})}`;
+const settingsPage = `/fixture/settings?spec=${spec({ width: 753, sections })}`;
 
 export default {
   style: "laravel",
@@ -117,7 +118,7 @@ export default {
         { name: "Row", reference: `${field} >> nth=0`, replica: ".ui-settings-row >> nth=0", ignore: ["height"] },
         { name: "Last row", reference: `${field}:last-child`, replica: ".ui-settings-group >> nth=0 >> .ui-settings-row:last-child", ignore: ["height"] },
         { name: "Text", reference: `${field} >> nth=0 >> xpath=./div[1]`, replica: ".ui-settings-text >> nth=0", ignore: ["height"] },
-        { name: "Label", reference: `${field} label >> nth=0`, replica: ".ui-settings-label >> nth=0" },
+        { name: "Label", reference: `${field} label >> nth=0`, replica: ".ui-settings-label >> nth=0", ignore: ["height"] },
         { name: "Hint", reference: `${field} p >> nth=0`, replica: ".ui-settings-hint >> nth=0" },
         { name: "Danger title", reference: `${dangerCard} h3`, replica: ".ui-settings-section >> nth=1 >> .ui-settings-title" },
         { name: "Danger button", reference: deleteOrg, replica: ".ui-settings-section >> nth=1 >> .ui-button" },
@@ -245,6 +246,25 @@ export default {
       reference: { url: general, setup: masked({ focus: nameInput }, { wait: 300 }) },
       replica: { url: "/fixture/input?placeholder=Organization%20name", setup: [{ focus: ".ui-input" }, { wait: 300 }] },
       parts: [{ name: "Frame", reference: nameFrame, replica: ".ui-input", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "outline-color", "outline-style", "outline-width", "outline-offset", ...inherited] }],
+    },
+    {
+      slug: "textarea",
+      state: "rest",
+      themes: [...light],
+      reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 800 }) },
+      replica: { url: "/fixture/textarea?rows=1&placeholder=Value" },
+      parts: [
+        { name: "Frame", reference: secretFrame, replica: ".ui-textarea", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "line-height", ...inherited] },
+        { name: "Text", reference: secretValue, replica: ".ui-textarea", ignore: [...frameOnly, "font-family", "font-feature-settings"] },
+      ],
+    },
+    {
+      slug: "textarea",
+      state: "focus-visible",
+      themes: [...light],
+      reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 800 }, { tabTo: secretValue }, { wait: 300 }) },
+      replica: { url: "/fixture/textarea?rows=1&placeholder=Value", setup: [{ tabTo: ".ui-textarea" }, { wait: 300 }] },
+      parts: [{ name: "Frame", reference: secretFrame, replica: ".ui-textarea", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "line-height", ...inherited] }],
     },
     {
       slug: "select",

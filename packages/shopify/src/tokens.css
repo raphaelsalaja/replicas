@@ -506,9 +506,9 @@
   --settings-nav-text-active: #fcfcfc;
   --settings-nav-icon: #8c8c8c;
   --settings-nav-label: #a6a6a6;
-  --settings-nav-bg-hover: #1a1a1a;
+  --settings-nav-bg-focus: #1a1a1a;
   --settings-nav-bg-active: #222;
-  --settings-nav-ring-active: #ffffff0f;
+  --settings-nav-focus: #97adff;
 }
 
 [data-style="shopify"] :where(button, input, select, textarea) {
@@ -714,9 +714,9 @@
   --settings-nav-text-active: #fcfcfc;
   --settings-nav-icon: #8c8c8c;
   --settings-nav-label: #a6a6a6;
-  --settings-nav-bg-hover: #141414;
+  --settings-nav-bg-focus: #141414;
   --settings-nav-bg-active: #1f1f1f;
-  --settings-nav-ring-active: #ffffff0f;
+  --settings-nav-focus: #97adff;
 }
 
 [data-style="shopify"] .ui-tooltip-popup {

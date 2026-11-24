@@ -9,8 +9,10 @@
     padding: 4px;
     border-radius: var(--radius-menu);
     corner-shape: var(--corner-shape);
-    background-color: var(--surface-bg);
+    background-color: var(--menu-bg-translucent);
     box-shadow: var(--shadow-menu);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
@@ -42,6 +44,8 @@
     align-items: center;
     gap: 6px;
     padding: 5px 8px;
+    border-radius: var(--radius-xl);
+    corner-shape: var(--corner-shape);
     color: var(--surface-text);
     cursor: pointer;
     user-select: none;

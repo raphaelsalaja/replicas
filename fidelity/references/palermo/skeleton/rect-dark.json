@@ -4,7 +4,7 @@
   "state": "rect",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/skeleton",
-  "capturedAt": "2026-11-24T03:47:00.191Z",
+  "capturedAt": "2026-11-24T10:39:03.733Z",
   "parts": {
     "Skeleton": {
       "box": {
@@ -55,7 +55,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
-        "opacity": "0.500291",
+        "opacity": "1",
         "transform": "none",
         "filter": "none",
         "backdrop-filter": "none",

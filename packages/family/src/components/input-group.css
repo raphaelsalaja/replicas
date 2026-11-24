@@ -67,6 +67,7 @@
     line-height: 1.125rem;
     letter-spacing: inherit;
     text-overflow: ellipsis;
+    transition: opacity 0.3s;
 
     &::placeholder {
       color: var(--input-placeholder);

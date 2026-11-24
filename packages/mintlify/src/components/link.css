@@ -1,7 +1,9 @@
 [data-style="mintlify"] {
   .ui-link {
-    padding-block: 0.1667em;
-    border-bottom: 1px solid var(--mint-stroke-strong);
+    position: relative;
+    display: inline;
+    padding-top: 0.1667em;
+    padding-bottom: 0.2333em;
     border-radius: 2px;
     color: var(--mint-text-strong);
     font-weight: var(--font-weight-medium);
@@ -10,10 +12,24 @@
     cursor: pointer;
     outline: none;
 
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding-bottom: 0.1667em;
+      border-bottom: 1px solid var(--mint-stroke-strong);
+      pointer-events: none;
+    }
+
     @media (hover: hover) {
       &:hover {
-        border-bottom-color: color-mix(in srgb, var(--mint-canvas) 32%, var(--mint-stroke-strong));
         color: color-mix(in srgb, var(--mint-canvas) 32%, var(--mint-text-strong));
+
+        &::after {
+          border-bottom-color: color-mix(in srgb, var(--mint-canvas) 32%, var(--mint-stroke-strong));
+        }
       }
     }
 
@@ -35,13 +51,19 @@
   }
 
   .ui-link[data-variant="accent"] {
-    border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent);
     color: var(--accent);
+
+    &::after {
+      border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    }
 
     @media (hover: hover) {
       &:hover {
-        border-bottom-color: currentColor;
         color: var(--accent);
+
+        &::after {
+          border-bottom-color: currentColor;
+        }
       }
     }
   }

@@ -26,6 +26,7 @@
 
   .ui-breadcrumbs-link,
   .ui-breadcrumbs-page {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -49,7 +50,9 @@
     color: var(--color-secondary-foreground);
     text-decoration: none;
     cursor: default;
-    transition: color var(--default-transition-duration) var(--ease-in-out), background-color var(--default-transition-duration) var(--ease-in-out);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-in-out);
 
     & svg {
       transition: color var(--default-transition-duration) var(--ease-in-out);

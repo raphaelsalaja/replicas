@@ -1,7 +1,7 @@
 [data-style="codex"] {
   .ui-switch {
-    --switch-inset: 3px;
-    --switch-thumb-size: 13px;
+    --switch-inset: 2px;
+    --switch-thumb-size: 16px;
 
     position: relative;
     box-sizing: border-box;
@@ -34,12 +34,8 @@
     }
 
     &[data-disabled] {
-      background-color: var(--switch-bg-disabled);
+      opacity: 0.6;
       cursor: default;
-
-      &[data-checked] {
-        background-color: var(--switch-bg-checked-disabled);
-      }
     }
   }
 
@@ -49,9 +45,11 @@
     left: var(--switch-inset);
     width: var(--switch-thumb-size);
     height: var(--switch-thumb-size);
+    box-sizing: border-box;
+    border: 1px solid var(--switch-thumb);
     border-radius: var(--radius-rounded);
     background-color: var(--switch-thumb);
-    box-shadow: var(--shadow-thumb);
+    box-shadow: var(--shadow-low);
     transition: left var(--duration-switch-thumb) var(--cubic-move);
 
     &[data-checked] {

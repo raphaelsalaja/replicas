@@ -3,11 +3,12 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium, type Page } from "@playwright/test";
 import { applyTheme, captureSide, matchDir, referenceFile, themesOf } from "./lib/capture.ts";
-import { styles } from "./targets/index.ts";
+import { loadStyle } from "./lib/load.ts";
 
 const [id, only, state] = process.argv.slice(2);
-const config = styles.find(({ style }) => style === id);
+const config = await loadStyle(id);
 if (!config?.desktop) {
+  const { styles } = await import("./targets/index.ts");
   const desktop = styles.filter(({ desktop }) => desktop).map(({ style }) => style);
   console.error(`Usage: pnpm fidelity:desktop <style> [slug] [state]\nDesktop styles with targets: ${desktop.join(", ") || "none yet"}`);
   process.exit(1);

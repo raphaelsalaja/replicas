@@ -28,8 +28,8 @@
 
     &::after {
       content: "";
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
       background-color: var(--icon-secondary);
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.25 8 9.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
@@ -157,8 +157,10 @@
     min-width: max(220px, var(--anchor-width));
     border-radius: var(--radius-menu);
     corner-shape: var(--corner-shape);
-    background-color: var(--surface-bg);
+    background-color: var(--menu-bg-translucent);
     box-shadow: var(--shadow-menu);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
@@ -204,6 +206,8 @@
     align-items: center;
     gap: 6px;
     padding: 5px 8px;
+    border-radius: var(--radius-xl);
+    corner-shape: var(--corner-shape);
     color: var(--surface-text);
     cursor: pointer;
     user-select: none;

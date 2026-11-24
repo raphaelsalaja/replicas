@@ -37,6 +37,18 @@ const keyboard = (selector: string): Step[] => [{ tabTo: selector }, { wait: 300
 const pointer = (selector: string): Step[] => [{ click: selector }, away, { wait: 300 }];
 const arrowed: Step[] = [away, { press: "ArrowDown" }, { press: "ArrowUp" }, { wait: 300 }];
 
+const menuTrigger = `${demo("dropdown-basic")} button[aria-haspopup=menu]`;
+const menuPopup = "[role=menu][data-kumo-part=popup]";
+const menuOpen = (trigger: string): Step[] => [{ click: trigger }, { waitFor: "[role=menu]" }, away, { wait: 500 }];
+const slider = `${demo("slider-basic")} [role=group]`;
+const meter = `${demo("meter-basic")} [role=meter]`;
+const crumbs = `${demo("breadcrumbs")} nav div[class*="sm:contents"]`;
+const paginationNext = `${demo("pagination-basic")} nav button:not([disabled])`;
+const table = `${demo("table-basic")} astro-island > div`;
+const banner = `${demo("banner-default")} astro-island > div`;
+const empty = `${demo("empty-basic")} astro-island > div`;
+const tagInput = `${demo("tag-input")} div.flex-wrap`;
+
 export default {
   style: "kumo",
   source: "Kumo UI docs at kumo-ui.com",
@@ -344,6 +356,210 @@ export default {
       reference: page("badge"),
       replica: { url: "/fixture/badge?variant=secondary&children=Secondary" },
       parts: [{ name: "Badge", reference: `${demo("badge-semantic-variants")} span[data-kumo-component=Badge]:text-is("Secondary")`, replica: ".ui-badge" }],
+    },
+    {
+      slug: "menu",
+      state: "open",
+      reference: page("dropdown", ...menuOpen(menuTrigger)),
+      replica: { url: "/fixture/menu", setup: menuOpen(".ui-button") },
+      parts: [
+        { name: "Popup", reference: menuPopup, replica: ".ui-menu-popup", ignore: ["height"] },
+        { name: "Item", reference: `${menuPopup} [role=menuitem] >> nth=1`, replica: ".ui-menu-item >> nth=1" },
+      ],
+    },
+    {
+      slug: "menu",
+      state: "highlighted-focus-visible",
+      reference: page("dropdown", ...menuOpen(menuTrigger), { press: "ArrowDown" }, { wait: 300 }),
+      replica: { url: "/fixture/menu", setup: [...menuOpen(".ui-button"), { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [{ name: "Highlighted", reference: `${menuPopup} [role=menuitem][data-highlighted]`, replica: ".ui-menu-item[data-highlighted]" }],
+    },
+    {
+      slug: "select",
+      state: "open",
+      reference: page("select", { click: select }, { waitFor: "[role=listbox]" }, away, { wait: 500 }),
+      replica: { url: "/fixture/select", setup: [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, away, { wait: 500 }] },
+      parts: [
+        { name: "Popup", reference: "[role=listbox] >> xpath=..", replica: ".ui-select-popup", ignore: ["height"] },
+        { name: "Item", reference: "[role=listbox] [role=option] >> nth=1", replica: ".ui-select-item >> nth=1" },
+      ],
+    },
+    {
+      slug: "select",
+      state: "highlighted-focus-visible",
+      reference: page("select", { click: select }, { waitFor: "[role=listbox]" }, away, { wait: 500 }, { press: "ArrowDown" }, { wait: 300 }),
+      replica: {
+        url: "/fixture/select",
+        setup: [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, away, { wait: 500 }, { press: "ArrowDown" }, { wait: 300 }],
+      },
+      parts: [{ name: "Highlighted", reference: "[role=listbox] [role=option][data-highlighted]", replica: ".ui-select-item[data-highlighted]" }],
+    },
+    {
+      slug: "combobox",
+      state: "open",
+      reference: page("combobox", { click: `${demo("combobox")} input` }, { waitFor: "[role=listbox]" }, away, { wait: 500 }),
+      replica: { url: "/fixture/combobox", setup: [{ click: ".ui-combobox-trigger" }, { waitFor: ".ui-combobox-popup" }, away, { wait: 500 }] },
+      parts: [
+        { name: "Popup", reference: "[role=listbox] >> xpath=..", replica: ".ui-combobox-popup", ignore: ["height"] },
+        { name: "Item", reference: "[role=listbox] [role=option] >> nth=1", replica: ".ui-combobox-item >> nth=1" },
+      ],
+    },
+    {
+      slug: "popover",
+      state: "open",
+      reference: page("popover", { click: `${demo("popover-basic")} button` }, { waitFor: "[role=dialog]" }, away, { wait: 500 }),
+      replica: { url: "/fixture/popover", setup: [{ click: ".ui-button" }, { waitFor: ".ui-popover-popup" }, away, { wait: 500 }] },
+      parts: [
+        { name: "Popup", reference: "[role=dialog][data-kumo-part=popup]", replica: ".ui-popover-popup", ignore: ["height"] },
+        { name: "Title", reference: "[role=dialog][data-kumo-part=popup] h2", replica: ".ui-popover-title" },
+        { name: "Description", reference: "[role=dialog][data-kumo-part=popup] p", replica: ".ui-popover-description" },
+      ],
+    },
+    {
+      slug: "dialog",
+      state: "open",
+      reference: page("dialog", { click: `${demo("dialog-basic")} button` }, { waitFor: "[role=dialog]" }, away, { wait: 500 }),
+      replica: { url: "/fixture/dialog?label=modal", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, away, { wait: 500 }] },
+      parts: [
+        { name: "Popup", reference: "[role=dialog]", replica: ".ui-dialog-popup", ignore: ["height"] },
+        { name: "Title", reference: "[role=dialog] h2", replica: ".ui-dialog-title" },
+      ],
+    },
+    {
+      slug: "tooltip",
+      state: "open",
+      reference: page("tooltip", ...reveal("tooltip-basic"), { hover: `${demo("tooltip-basic")} button` }, { waitFor: ".kumo-tooltip-popup" }, { wait: 500 }),
+      replica: { url: "/fixture/tooltip", setup: [{ hover: ".ui-button" }, { waitFor: ".ui-tooltip-popup" }, { wait: 500 }] },
+      parts: [{ name: "Popup", reference: ".kumo-tooltip-popup", replica: ".ui-tooltip-popup" }],
+    },
+    {
+      slug: "toast",
+      state: "open",
+      reference: page("toast", ...reveal("toast-basic"), { click: `${demo("toast-basic")} button` }, { waitFor: "[role=region] [role=dialog]" }, away, { wait: 800 }),
+      replica: { url: "/fixture/toast", setup: [{ click: ".ui-button" }, { waitFor: ".ui-toast" }, away, { wait: 800 }] },
+      parts: [{ name: "Toast", reference: "[role=region] [role=dialog]", replica: ".ui-toast", ignore: ["height"] }],
+    },
+    {
+      slug: "slider",
+      state: "rest",
+      reference: page("slider", ...reveal("slider-basic"), away),
+      replica: { url: "/fixture/slider", setup: [away] },
+      parts: [
+        { name: "Label", reference: `${slider} > div:first-child`, replica: ".ui-slider-label" },
+        { name: "Control", reference: `${slider} > div:nth-child(2)`, replica: ".ui-slider-control" },
+        { name: "Indicator", reference: `${slider} [data-base-ui-slider-indicator]`, replica: ".ui-slider-indicator" },
+        { name: "Thumb", reference: `${slider} [data-index="0"]`, replica: ".ui-slider-thumb" },
+      ],
+    },
+    {
+      slug: "slider",
+      state: "focus-visible",
+      reference: page("slider", ...reveal("slider-basic"), ...keyboard(`${slider} input[type=range]`)),
+      replica: { url: "/fixture/slider", setup: keyboard(".ui-slider-thumb input") },
+      parts: [{ name: "Thumb", reference: `${slider} [data-index="0"]`, replica: ".ui-slider-thumb" }],
+    },
+    {
+      slug: "meter",
+      state: "rest",
+      reference: page("meter", ...reveal("meter-basic")),
+      replica: { url: "/fixture/meter?label=storage-used" },
+      parts: [
+        { name: "Label", reference: `${meter} span[role=presentation]:has-text("Storage")`, replica: ".ui-meter-label" },
+        { name: "Value", reference: `${meter} span.tabular-nums`, replica: ".ui-meter-value" },
+        { name: "Track", reference: `${meter} > div.relative`, replica: ".ui-meter-track" },
+        { name: "Indicator", reference: `${meter} > div.relative > div`, replica: ".ui-meter-indicator" },
+      ],
+    },
+    {
+      slug: "breadcrumbs",
+      state: "rest",
+      reference: page("breadcrumbs", ...reveal("breadcrumbs")),
+      replica: { url: "/fixture/breadcrumbs" },
+      parts: [
+        { name: "List", reference: `${demo("breadcrumbs")} nav`, replica: ".ui-breadcrumbs-list" },
+        { name: "Link", reference: `${crumbs} > a`, replica: ".ui-breadcrumbs-link" },
+        { name: "Separator", reference: `${crumbs} > span`, replica: ".ui-breadcrumbs-separator" },
+        { name: "Page", reference: `${crumbs} > div`, replica: ".ui-breadcrumbs-page" },
+      ],
+    },
+    {
+      slug: "pagination",
+      state: "rest",
+      reference: page("pagination", ...reveal("pagination-basic"), away),
+      replica: { url: "/fixture/pagination", setup: [away] },
+      parts: [{ name: "Button", reference: paginationNext, replica: ".ui-pagination-button[data-direction=next]" }],
+    },
+    {
+      slug: "pagination",
+      state: "hover",
+      reference: page("pagination", ...reveal("pagination-basic")),
+      replica: { url: "/fixture/pagination" },
+      force: ["hover"],
+      parts: [{ name: "Button", reference: paginationNext, replica: ".ui-pagination-button[data-direction=next]" }],
+    },
+    {
+      slug: "pagination",
+      state: "focus-visible",
+      reference: page("pagination", ...reveal("pagination-basic"), ...keyboard(paginationNext)),
+      replica: { url: "/fixture/pagination", setup: keyboard(".ui-pagination-button[data-direction=next]") },
+      parts: [{ name: "Button", reference: paginationNext, replica: ".ui-pagination-button[data-direction=next]" }],
+    },
+    {
+      slug: "tag-input",
+      state: "rest",
+      reference: page("tag-input", ...reveal("tag-input"), away),
+      replica: { url: "/fixture/tag-input", setup: [away] },
+      parts: [
+        { name: "Frame", reference: tagInput, replica: ".ui-tag-input", ignore: ["height"] },
+        { name: "Input", reference: `${tagInput} > input`, replica: ".ui-tag-input-input" },
+      ],
+    },
+    {
+      slug: "tag-input",
+      state: "focus-visible",
+      reference: page("tag-input", ...reveal("tag-input"), ...keyboard(`${tagInput} > input`)),
+      replica: { url: "/fixture/tag-input", setup: keyboard(".ui-tag-input-input") },
+      parts: [{ name: "Frame", reference: tagInput, replica: ".ui-tag-input", ignore: ["height"] }],
+    },
+    {
+      slug: "table",
+      state: "rest",
+      reference: page("table", ...reveal("table-basic")),
+      replica: { url: "/fixture/table" },
+      parts: [
+        { name: "Container", reference: table, replica: ".ui-table-container", ignore: ["height"] },
+        { name: "Head", reference: `${table} th >> nth=0`, replica: ".ui-table-head >> nth=0" },
+        { name: "Cell", reference: `${table} td >> nth=0`, replica: ".ui-table-cell >> nth=0" },
+      ],
+    },
+    {
+      slug: "banner",
+      state: "info",
+      reference: page("banner", ...reveal("banner-default")),
+      replica: { url: "/fixture/banner?title=update-available&variant=info" },
+      parts: [
+        { name: "Banner", reference: banner, replica: ".ui-banner", ignore: ["height"] },
+        { name: "Title", reference: `${banner} p.font-medium`, replica: ".ui-banner-title" },
+        { name: "Description", reference: `${banner} div.text-sm`, replica: ".ui-banner-description" },
+      ],
+    },
+    {
+      slug: "empty",
+      state: "rest",
+      reference: page("empty", ...reveal("empty-basic")),
+      replica: { url: "/fixture/empty" },
+      parts: [
+        { name: "Empty", reference: empty, replica: ".ui-empty", ignore: ["height", "row-gap"] },
+        { name: "Title", reference: `${empty} h2`, replica: ".ui-empty-title" },
+        { name: "Description", reference: `${empty} p`, replica: ".ui-empty-description" },
+      ],
+    },
+    {
+      slug: "skeleton",
+      state: "line",
+      reference: page("skeleton-line", ...reveal("skeleton-line")),
+      replica: { url: "/fixture/skeleton?variant=text&width=200px" },
+      parts: [{ name: "Line", reference: `${demo("skeleton-line")} .skeleton-line`, replica: ".ui-skeleton", ignore: ["height"] }],
     },
     {
       slug: "card",

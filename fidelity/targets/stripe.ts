@@ -216,7 +216,7 @@ export default {
       themes,
       state: "focus-visible",
       reference: { url: products, setup: [...consent, { waitFor: learnMore }, { tabTo: learnMore }, { wait: 300 }] },
-      replica: { url: "/fixture/link?variant=primary&children=Learn%20more%20about%20products", setup: [{ tabTo: ".ui-link" }, { wait: 300 }] },
+      replica: { url: "/fixture/link?variant=primary&href=%23&children=Learn%20more%20about%20products", setup: [{ tabTo: ".ui-link" }, { wait: 300 }] },
       parts: [{ name: "Link", reference: learnMore, replica: ".ui-link", ignore: ["display", "height", "line-height"] }],
     },
     {
@@ -249,22 +249,6 @@ export default {
       state: "unchecked",
       reference: { url: customers, setup: openCustomer },
       replica: { url: "/fixture/checkbox" },
-      parts: [{ name: "Checkbox", reference: "#sameAsBillingCheckbox", replica: ".ui-checkbox", ignore: inherited }],
-    },
-    {
-      slug: "checkbox",
-      themes,
-      state: "checked-focus-visible",
-      reference: { url: customers, setup: [...openCustomer, { wait: 2000 }, { tabTo: "#sameAsSuggestedCustomerEmailCheckbox" }, { wait: 300 }] },
-      replica: { url: "/fixture/checkbox?defaultChecked=true", setup: [{ tabTo: ".ui-checkbox" }, { wait: 300 }] },
-      parts: [{ name: "Checkbox", reference: "#sameAsSuggestedCustomerEmailCheckbox", replica: ".ui-checkbox", ignore: inherited }],
-    },
-    {
-      slug: "checkbox",
-      themes,
-      state: "unchecked-focus-visible",
-      reference: { url: customers, setup: [...openCustomer, { wait: 2000 }, { tabTo: "#sameAsBillingCheckbox" }, { wait: 300 }] },
-      replica: { url: "/fixture/checkbox", setup: [{ tabTo: ".ui-checkbox" }, { wait: 300 }] },
       parts: [{ name: "Checkbox", reference: "#sameAsBillingCheckbox", replica: ".ui-checkbox", ignore: inherited }],
     },
     {

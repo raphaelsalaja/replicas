@@ -101,6 +101,9 @@
   --mint-callout-danger-bg: #fef2f2;
   --mint-callout-danger-border: #fecaca;
   --mint-callout-danger-text: #991b1b;
+  --mint-table-head: oklch(0.21 0.034 264.665);
+  --mint-table-header-border: var(--mint-gray-200);
+  --mint-table-row-border: var(--mint-gray-100);
 
   --bg-primary: #ffffff;
   --bg-secondary: var(--mint-gray-50);
@@ -436,6 +439,9 @@
   --mint-callout-danger-bg: rgb(220 38 38 / 0.2);
   --mint-callout-danger-border: #7f1d1d;
   --mint-callout-danger-text: #fca5a5;
+  --mint-table-head: #ffffff;
+  --mint-table-header-border: rgb(63 65 64 / 0.5);
+  --mint-table-row-border: rgb(38 40 39 / 0.5);
 
   --bg-primary: rgb(10 13 13);
   --bg-secondary: var(--mint-gray-900);

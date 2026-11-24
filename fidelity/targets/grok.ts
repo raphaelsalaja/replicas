@@ -25,6 +25,12 @@ const thread = "https://grok.com/c/55703029-b377-4013-bd30-7414202a01bd";
 const reply: Step[] = [...ready, { waitFor: "table" }, { wait: 1000 }];
 const behavior: Step[] = [...settings, { click: `${dialog} [data-settings-tab=behavior]` }, { wait: 900 }];
 const dataControls: Step[] = [...settings, { click: `${dialog} [data-settings-tab=data]` }, { wait: 900 }];
+const account: Step[] = [...settings, { click: `${dialog} [data-settings-tab=account]` }, { wait: 900 }];
+const connectors: Step[] = [...settings, { click: `${dialog} [data-settings-tab=connectors]` }, { wait: 900 }];
+const handle = `${dialog} a[href^='https://x.com/']`;
+const handleLink = "/fixture/link?variant=muted&href=%23&children=%40acme";
+const pills = `${dialog} [role=group][aria-label='App categories']`;
+const codeCard = "[data-code-card] >> nth=0";
 const sending = `${dialog} section:has(> h3:text-is("Sending"))`;
 const voice = `${dialog} section:has(> h3:text-is("Voice"))`;
 const spec = (value: object) => encodeURIComponent(JSON.stringify(value));
@@ -417,6 +423,63 @@ export default {
       reference: { url: home, setup: settings },
       replica: { url: "/fixture/dialog?size=xl", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 700 }] },
       parts: [{ name: "Popup", reference: dialog, replica: ".ui-dialog-popup", compareWidth: true, ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", ...inherited] }],
+    },
+    {
+      slug: "link",
+      state: "muted",
+      reference: { url: home, setup: account },
+      replica: { url: handleLink },
+      parts: [{ name: "Link", reference: handle, replica: ".ui-link", ignore: ["display"] }],
+    },
+    {
+      slug: "link",
+      state: "muted-hover",
+      reference: { url: home, setup: [...account, { hover: handle }, { wait: 400 }] },
+      replica: { url: handleLink, setup: [{ hover: ".ui-link" }, { wait: 400 }] },
+      parts: [{ name: "Link", reference: handle, replica: ".ui-link", ignore: ["display"] }],
+    },
+    {
+      slug: "link",
+      state: "muted-focus-visible",
+      reference: { url: home, setup: [...account, { tabTo: handle }, { wait: 300 }] },
+      replica: { url: handleLink, setup: [{ tabTo: ".ui-link" }, { wait: 300 }] },
+      parts: [{ name: "Link", reference: handle, replica: ".ui-link", ignore: ["display"] }],
+    },
+    {
+      slug: "toggle-group",
+      state: "rest",
+      reference: { url: home, setup: connectors },
+      replica: { url: "/fixture/toggle-group" },
+      parts: [
+        { name: "Group", reference: pills, replica: ".ui-toggle-group-group" },
+        { name: "Pressed", reference: `${pills} [aria-pressed=true]`, replica: ".ui-toggle[data-pressed]" },
+        { name: "Item", reference: `${pills} [aria-pressed=false] >> nth=0`, replica: ".ui-toggle:not([data-pressed])" },
+      ],
+    },
+    {
+      slug: "toggle-group",
+      state: "item-hover",
+      reference: { url: home, setup: [...connectors, { hover: `${pills} [aria-pressed=false] >> nth=0` }, { wait: 400 }] },
+      replica: { url: "/fixture/toggle-group", setup: [{ hover: ".ui-toggle:not([data-pressed])" }, { wait: 400 }] },
+      parts: [{ name: "Item", reference: `${pills} [aria-pressed=false] >> nth=0`, replica: ".ui-toggle:not([data-pressed])" }],
+    },
+    {
+      slug: "toggle-group",
+      state: "item-focus-visible",
+      reference: { url: home, setup: [...connectors, { tabTo: `${pills} [aria-pressed=false] >> nth=0` }, { wait: 300 }] },
+      replica: { url: "/fixture/toggle-group", setup: [{ tabTo: ".ui-toggle:not([data-pressed])" }, { wait: 300 }] },
+      parts: [{ name: "Item", reference: `${pills} [aria-pressed=false] >> nth=0`, replica: ".ui-toggle:not([data-pressed])" }],
+    },
+    {
+      slug: "code-block",
+      state: "rest",
+      reference: { url: thread, setup: reply },
+      replica: { url: "/fixture/code-block" },
+      parts: [
+        { name: "Card", reference: codeCard, replica: ".ui-code-block >> nth=0", ignore: ["height"] },
+        { name: "Header", reference: `${codeCard} >> xpath=./*[1]`, replica: ".ui-code-block-header >> nth=0" },
+        { name: "Content", reference: `${codeCard} >> pre`, replica: ".ui-code-block-content >> nth=0", ignore: ["height"] },
+      ],
     },
   ],
 } satisfies StyleTargets;

@@ -4,10 +4,9 @@
     --tag-text: var(--tag-neutral-text);
 
     box-sizing: border-box;
-    display: inline-flex;
+    display: inline;
     align-items: center;
     gap: 4px;
-    height: 24px;
     padding: 2px 8px;
     border-radius: 6px;
     background-color: var(--tag-bg);
@@ -20,13 +19,14 @@
     white-space: nowrap;
     vertical-align: middle;
 
-    &[data-removable] {
-      padding-right: 4px;
+    &[data-removable],
+    &:has(.ui-tag-dot) {
+      display: inline-flex;
+      height: 24px;
     }
 
-    &:not([data-removable], :has(.ui-tag-dot)) {
-      display: inline;
-      height: auto;
+    &[data-removable] {
+      padding-right: 4px;
     }
   }
 

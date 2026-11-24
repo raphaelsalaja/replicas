@@ -6,6 +6,19 @@ const account = `${app}/account`;
 const security = `${app}/account-security`;
 const contacts = `${app}/address-book`;
 const importer = `${app}/import`;
+const connections = `${app}/connections`;
+const disconnect = 'button[aria-label="Disconnect"]';
+const tip = "[data-fidelity-tip]";
+const markTip: Step = {
+  evaluate: `(() => {
+    const wrapper = document.querySelector("[data-radix-popper-content-wrapper]");
+    const painted = [...wrapper.querySelectorAll("*")].find((el) => {
+      const style = getComputedStyle(el);
+      return style.backgroundColor !== "rgba(0, 0, 0, 0)" || style.boxShadow !== "none";
+    });
+    painted?.setAttribute("data-fidelity-tip", "");
+  })()`,
+};
 const dots = 'li:has(h2:text-is("Test Wallet #1")) button[aria-haspopup="menu"]';
 const menu = '[role="menu"]';
 const editWallet: Step[] = [{ click: dots }, { waitFor: menu }, { wait: 300 }, { click: '[role="menuitem"]:has-text("Edit Wallet")' }, { waitFor: "#wallet-name" }, { wait: 600 }];
@@ -41,6 +54,11 @@ const section = 'section:has(h1:text-is("Authentication"))';
 const navItem = (name: string) => `aside li[id="${name}"] > a`;
 const replicaItem = (name: string) => `.ui-settings-layout-nav-item:has-text("${name}")`;
 const iconless = ["height"];
+const footerLink = 'aside a[href="https://family.co/privacy"]';
+const mutedLink = "/fixture/link?variant=muted&href=%23&children=Privacy";
+const search = 'main input[type="search"]';
+const searchFrame = '[class*="EkH3Mq__inputContainer"]:has(input[type="search"])';
+const accountAvatar = 'aside[class*="8Bqjaq__sidebar"] [class*="rINl7W__avatar"]:visible';
 
 export default {
   style: "family",
@@ -268,6 +286,62 @@ export default {
         { name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-active]", ignore: ["background-color", "box-shadow"] },
         { name: "Tab", reference: '[role="tab"][data-state="inactive"]', replica: ".ui-tabs-tab:not([data-active])" },
       ],
+    },
+    {
+      slug: "link",
+      state: "muted",
+      reference: { url: account },
+      replica: { url: mutedLink },
+      parts: [{ name: "Link", reference: footerLink, replica: ".ui-link" }],
+    },
+    {
+      slug: "link",
+      state: "muted-hover",
+      reference: { url: account },
+      replica: { url: mutedLink },
+      force: ["hover"],
+      parts: [{ name: "Link", reference: footerLink, replica: ".ui-link" }],
+    },
+    {
+      slug: "link",
+      state: "muted-focus-visible",
+      reference: { url: account, setup: [{ tabTo: footerLink }, { wait: 300 }] },
+      replica: { url: mutedLink, setup: [{ tabTo: ".ui-link" }, { wait: 300 }] },
+      parts: [{ name: "Link", reference: footerLink, replica: ".ui-link" }],
+    },
+    {
+      slug: "input-group",
+      state: "rest",
+      reference: { url: contacts },
+      replica: { url: "/fixture/input-group" },
+      parts: [
+        { name: "Frame", reference: searchFrame, replica: ".ui-input-group" },
+        { name: "Input", reference: search, replica: ".ui-input-group-input", ignore: ["padding-left", "padding-right"] },
+      ],
+    },
+    {
+      slug: "input-group",
+      state: "focus-visible",
+      reference: { url: contacts, setup: [{ tabTo: search }, { wait: 300 }] },
+      replica: { url: "/fixture/input-group", setup: [{ tabTo: ".ui-input-group-input" }, { wait: 300 }] },
+      parts: [
+        { name: "Frame", reference: searchFrame, replica: ".ui-input-group" },
+        { name: "Input", reference: search, replica: ".ui-input-group-input", ignore: ["padding-left", "padding-right"] },
+      ],
+    },
+    {
+      slug: "tooltip",
+      state: "open",
+      reference: { url: connections, setup: [{ hover: disconnect }, { waitFor: "[data-radix-popper-content-wrapper]" }, { wait: 600 }, markTip] },
+      replica: { setup: [{ hover: '.ui-button:has-text("Search")' }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
+      parts: [{ name: "Popup", reference: tip, replica: ".ui-tooltip-popup", ignore: ["height", "transform"] }],
+    },
+    {
+      slug: "avatar",
+      state: "small",
+      reference: { url: account },
+      replica: { url: "/fixture/avatar?size=small" },
+      parts: [{ name: "Avatar", reference: accountAvatar, replica: ".ui-avatar" }],
     },
     {
       slug: "badge",

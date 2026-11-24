@@ -6,13 +6,14 @@ const themes = ["light" as const];
 const gutter = ["padding-left", "padding-right"];
 
 const away: Step[] = [{ evaluate: "document.activeElement?.blur()" }, { mouse: [1600, 1000] }, { wait: 300 }];
+const navButton = (name: string) => `div[class*="group/nav-list"] button[aria-label="${name}"]`;
 const page = (name: string): Step[] => [
-  { waitFor: 'button[aria-label="Open profile menu"]' },
+  { waitFor: 'button[aria-label="Open profile menu"]:not([aria-busy=true])' },
   { click: 'button[aria-label="Open profile menu"]' },
   { waitFor: '[role=menuitem]:has-text("Settings")' },
   { click: '[role=menuitem]:has-text("Settings")' },
-  { waitFor: `button[aria-label="${name}"]` },
-  { click: `button[aria-label="${name}"]` },
+  { waitFor: navButton(name) },
+  { click: navButton(name) },
   { waitFor: "h1.heading-xl" },
   { wait: 1200 },
   ...away,
@@ -20,6 +21,8 @@ const page = (name: string): Step[] => [
 const account = page("Account");
 const general = page("General");
 const personalization = page("Personalization");
+const shortcuts = page("Keyboard shortcuts");
+const usage = page("Usage");
 
 const row = (label: string) => `div[class*="@container/settings-row"]:has(div:text-is("${label}"))`;
 const details = 'section:has(div:text-is("Details"))';
@@ -27,6 +30,33 @@ const deleteButton = 'button:text-is("Delete")';
 const selectTrigger = 'main button[aria-haspopup=menu]:has-text("Never") >> nth=0';
 const switchOff = 'main [role=switch][aria-label="Prevent sleep while running"]';
 const learnMore = 'main a:has-text("Learn more") >> nth=0';
+const switchOn = 'main [role=switch][aria-label="Enable ChatGPT memory"]';
+const switchLocked = 'main [role=switch][aria-label="Default permissions are always shown"]';
+const switchParts = (sw: string) => [
+  { name: "Switch", reference: sw, replica: ".ui-switch", ignore: trackOnly },
+  { name: "Track", reference: `${sw} > span`, replica: ".ui-switch" },
+  { name: "Thumb", reference: `${sw} > span > span`, replica: ".ui-switch-thumb", ignore: ["transition"] },
+];
+const closeSelect = 'main button[aria-haspopup=menu]:has-text("Close shortcut only")';
+const menuPopup = "[data-radix-popper-content-wrapper] [role=menu]";
+const menuOpen: Step[] = [{ focus: closeSelect }, { press: "Enter" }, { waitFor: menuPopup }, { wait: 600 }];
+const tabActive = "main [role=tab][aria-selected=true]";
+const tabIdle = "main [role=tab][aria-selected=false] >> nth=0";
+const segments = 'main [role=group][aria-label="Usage sections"]';
+const segmentOn = `${segments} button[aria-pressed=true]`;
+const segmentOff = `${segments} button[aria-pressed=false] >> nth=0`;
+const tabsParts = [
+  { name: "List", reference: "main [role=tablist]", replica: ".ui-tabs-list", ignore: ["width", "height"] },
+  { name: "Active", reference: tabActive, replica: ".ui-tabs-tab[data-active]", ignore: ["width"] },
+  { name: "Tab", reference: tabIdle, replica: ".ui-tabs-tab:not([data-active]) >> nth=0", ignore: ["width"] },
+];
+const segmentParts = [
+  { name: "Group", reference: segments, replica: ".ui-toggle-group-group >> nth=0", ignore: ["width", "height"] },
+  { name: "Pressed", reference: segmentOn, replica: ".ui-toggle-group-group >> nth=0 >> .ui-toggle[data-pressed]", ignore: ["width"] },
+  { name: "Item", reference: segmentOff, replica: ".ui-toggle-group-group >> nth=0 >> .ui-toggle:not([data-pressed]) >> nth=0", ignore: ["width"] },
+];
+const kbd = 'main kbd:text-is("⌘N")';
+const manage = 'main button:text-is("Manage")';
 const navLink = 'button[aria-label="General"]';
 const navActive = "button[aria-current=page]";
 const selectParts = [
@@ -47,6 +77,10 @@ const dangerSection = {
 };
 const settingsSpec = fixture("settings", { width: 728, sections: [detailsSection] });
 const dangerSpec = fixture("settings", { width: 728, sections: [dangerSection] });
+const manageSpec = fixture("settings", {
+  width: 728,
+  sections: [{ rows: [{ label: "Memory summary", hint: "View an overview of what ChatGPT has learned about you", control: { type: "button", label: "Manage", variant: "secondary" } }] }],
+});
 const layoutSpec = fixture("settings-layout", {
   height: 720,
   title: "Account",
@@ -187,10 +221,7 @@ export default {
       state: "off",
       reference: { setup: general },
       replica: { url: "/fixture/switch?aria-label=Setting" },
-      parts: [
-        { name: "Switch", reference: switchOff, replica: ".ui-switch", ignore: trackOnly },
-        { name: "Track", reference: `${switchOff} > span`, replica: ".ui-switch" },
-      ],
+      parts: switchParts(switchOff),
     },
     {
       slug: "switch",
@@ -198,10 +229,7 @@ export default {
       state: "off-focus-visible",
       reference: { setup: [...general, { tabTo: switchOff }, { wait: 400 }] },
       replica: { url: "/fixture/switch?aria-label=Setting", setup: [{ tabTo: ".ui-switch" }, { wait: 400 }] },
-      parts: [
-        { name: "Switch", reference: switchOff, replica: ".ui-switch", ignore: trackOnly },
-        { name: "Track", reference: `${switchOff} > span`, replica: ".ui-switch", ignore: ["box-shadow"] },
-      ],
+      parts: switchParts(switchOff).map((part) => (part.name === "Track" ? { ...part, ignore: ["box-shadow"] } : part)),
     },
     {
       slug: "link",
@@ -252,6 +280,158 @@ export default {
       replica: { url: "/fixture/button?variant=ghost&size=medium&children=Codex" },
       force: ["hover"],
       parts: [{ name: "Button", reference: mode, replica: ".ui-button", ignore: gutter }],
+    },
+    {
+      slug: "switch",
+      themes,
+      state: "off-hover",
+      reference: { setup: [...general, { hover: switchOff }, { wait: 400 }] },
+      replica: { url: "/fixture/switch?aria-label=Setting", setup: [{ hover: ".ui-switch" }, { wait: 400 }] },
+      parts: switchParts(switchOff),
+    },
+    {
+      slug: "switch",
+      themes,
+      state: "on",
+      reference: { setup: personalization },
+      replica: { url: "/fixture/switch?aria-label=Setting&defaultChecked=true" },
+      parts: switchParts(switchOn),
+    },
+    {
+      slug: "switch",
+      themes,
+      state: "on-disabled",
+      reference: { setup: general },
+      replica: { url: "/fixture/switch?aria-label=Setting&defaultChecked=true&disabled=true" },
+      parts: switchParts(switchLocked).map((part) => (part.name === "Track" ? { ...part, ignore: ["opacity"] } : part)),
+    },
+    {
+      slug: "select",
+      themes,
+      state: "trigger-hover",
+      reference: { setup: [...general, { hover: selectTrigger }, { wait: 400 }] },
+      replica: { url: "/fixture/select", setup: [{ hover: ".ui-select-trigger" }, { wait: 400 }] },
+      parts: selectParts,
+    },
+    {
+      slug: "select",
+      themes,
+      state: "open-highlighted",
+      reference: { setup: [...general, ...menuOpen, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { url: "/fixture/select", setup: [{ focus: ".ui-select-trigger" }, { press: "Enter" }, { waitFor: ".ui-select-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [
+        { name: "Popup", reference: menuPopup, replica: ".ui-select-popup", ignore: ["width", "height", ...paddings, "transition"] },
+        { name: "List", reference: menuPopup, replica: ".ui-select-list", ignore: ["width", "height", ...radii, "background-color", "box-shadow", "backdrop-filter", "font-size", "font-weight", "line-height", "color"] },
+        { name: "Highlighted", reference: `${menuPopup} [data-highlighted]`, replica: ".ui-select-item[data-highlighted]", ignore: ["width"] },
+        { name: "Item", reference: `${menuPopup} [role=menuitemradio]:not([data-highlighted]) >> nth=0`, replica: ".ui-select-item:not([data-highlighted]) >> nth=0", ignore: ["width"] },
+      ],
+    },
+    {
+      slug: "menu",
+      themes,
+      state: "open-highlighted",
+      reference: { setup: [...general, ...menuOpen, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { setup: [{ focus: "text=Account" }, { press: "Enter" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [
+        { name: "Popup", reference: menuPopup, replica: ".ui-menu-popup", ignore: ["width", "height", "transition"] },
+        { name: "Highlighted", reference: `${menuPopup} [data-highlighted]`, replica: ".ui-menu-item[data-highlighted]", ignore: ["width"] },
+        { name: "Item", reference: `${menuPopup} [role=menuitemradio]:not([data-highlighted]) >> nth=0`, replica: ".ui-menu-item:not([data-highlighted]) >> nth=0", ignore: ["width"] },
+      ],
+    },
+    {
+      slug: "kbd",
+      themes,
+      state: "rest",
+      reference: { setup: shortcuts },
+      replica: { url: "/fixture/kbd?children=%E2%8C%98N" },
+      parts: [{ name: "Kbd", reference: kbd, replica: ".ui-kbd" }],
+    },
+    {
+      slug: "button",
+      themes,
+      state: "secondary",
+      reference: { setup: personalization },
+      replica: { url: manageSpec },
+      parts: [{ name: "Button", reference: manage, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      themes,
+      state: "secondary-hover",
+      reference: { setup: [...personalization, { hover: manage }, { wait: 400 }] },
+      replica: { url: manageSpec, setup: [{ hover: ".ui-button" }, { wait: 400 }] },
+      parts: [{ name: "Button", reference: manage, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      themes,
+      state: "secondary-focus-visible",
+      reference: { setup: [...personalization, { tabTo: manage }, { wait: 400 }] },
+      replica: { url: manageSpec, setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
+      parts: [{ name: "Button", reference: manage, replica: ".ui-button" }],
+    },
+    {
+      slug: "tabs",
+      themes,
+      state: "rest",
+      reference: { setup: usage },
+      replica: { url: "/fixture/tabs" },
+      parts: tabsParts,
+    },
+    {
+      slug: "tabs",
+      themes,
+      state: "tab-hover",
+      reference: { setup: [...usage, { hover: tabIdle }, { wait: 400 }] },
+      replica: { url: "/fixture/tabs", setup: [{ hover: ".ui-tabs-tab:not([data-active]) >> nth=0" }, { wait: 400 }] },
+      parts: [tabsParts[2]],
+    },
+    {
+      slug: "tabs",
+      themes,
+      state: "focus-visible",
+      reference: { setup: [...usage, { tabTo: tabActive }, { wait: 400 }] },
+      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { wait: 400 }] },
+      parts: [tabsParts[1]],
+    },
+    {
+      slug: "tabs",
+      themes,
+      state: "focus-pointer",
+      reference: { setup: [...usage, { click: tabActive }, { wait: 400 }, { mouse: [1600, 1000] }, { wait: 300 }] },
+      replica: { url: "/fixture/tabs", setup: [{ click: ".ui-tabs-tab[data-active]" }, { mouse: [1270, 10] }, { wait: 400 }] },
+      parts: [tabsParts[1]],
+    },
+    {
+      slug: "toggle-group",
+      themes,
+      state: "rest",
+      reference: { setup: usage },
+      parts: segmentParts,
+    },
+    {
+      slug: "toggle-group",
+      themes,
+      state: "item-hover",
+      reference: { setup: [...usage, { hover: segmentOff }, { wait: 400 }] },
+      replica: { setup: [{ hover: segmentParts[2].replica }, { wait: 400 }] },
+      parts: [segmentParts[2]],
+    },
+    {
+      slug: "toggle-group",
+      themes,
+      state: "focus-visible",
+      reference: { setup: [...usage, { tabTo: segmentOn }, { wait: 400 }] },
+      replica: { setup: [{ tabTo: segmentParts[1].replica }, { wait: 400 }] },
+      parts: [segmentParts[1]],
+    },
+    {
+      slug: "progress",
+      themes,
+      state: "rest",
+      reference: { setup: usage },
+      replica: { url: "/fixture/progress" },
+      parts: [{ name: "Track", reference: "main progress", replica: ".ui-progress-track", ignore: ["width", "background-color"] }],
     },
   ],
 } satisfies StyleTargets;

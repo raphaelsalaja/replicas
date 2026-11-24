@@ -59,6 +59,15 @@ const openReplicaMenu: Step[] = [{ click: "text=Account" }, { waitFor: ".ui-menu
 const text = ["color", "font-size", "font-weight", "line-height", "font-variation-settings"];
 const navItem = 'aside a[href="/account"]';
 const replicaNavItem = '.ui-settings-layout-nav-item:has-text("Account")';
+const insights = `${pro}/insights`;
+const loaded: Step[] = [...consent, { waitFor: "[role=table] [role=cell] img" }, { wait: 800 }, { mouse: [4, 700] }];
+const tableBody = "[role=table] [class*=_tableBody]";
+const tableHead = "[role=table] button[role=columnheader] >> nth=1 >> span";
+const tableRow = `${tableBody} [role=row] >> nth=0`;
+const tableCell = `${tableBody} [role=row] >> nth=0 >> [role=cell] >> nth=1`;
+const tipTrigger = 'button[aria-label="Protocol Deposits"]';
+const dialogTitle =
+  "document.getElementById(document.querySelector('[role=dialog]').getAttribute('aria-labelledby'))?.setAttribute('data-dialog-title', '')";
 
 export default {
   style: "aave",
@@ -311,6 +320,42 @@ export default {
       state: "rest",
       reference: { url: preferences, setup: consent },
       parts: [{ name: "Card", reference: card, replica: ".ui-card", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"] }],
+    },
+    {
+      slug: "table",
+      state: "rest",
+      reference: { url: insights, setup: loaded },
+      replica: { url: "/fixture/table", setup: [{ mouse: [4, 700] }] },
+      parts: [
+        { name: "Head", reference: tableHead, replica: ".ui-table-head >> nth=1" },
+        { name: "Row", reference: tableRow, replica: ".ui-table-body .ui-table-row >> nth=0" },
+        { name: "Cell", reference: tableCell, replica: ".ui-table-body .ui-table-cell >> nth=1" },
+      ],
+    },
+    {
+      slug: "table",
+      state: "row-hover",
+      reference: { url: insights, setup: loaded },
+      replica: { url: "/fixture/table" },
+      force: ["hover"],
+      parts: [{ name: "Row", reference: tableRow, replica: ".ui-table-body .ui-table-row >> nth=0" }],
+    },
+    {
+      slug: "dialog",
+      state: "open",
+      reference: { url: watch, setup: [...dialog, { mouse: [4, 700] }, { evaluate: dialogTitle }] },
+      replica: { url: "/fixture/dialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }, { mouse: [4, 700] }] },
+      parts: [
+        { name: "Popup", reference: "[role=dialog]", replica: ".ui-dialog-popup", ignore: ["height"] },
+        { name: "Title", reference: "[data-dialog-title]", replica: ".ui-dialog-title" },
+      ],
+    },
+    {
+      slug: "tooltip",
+      state: "open",
+      reference: { url: insights, setup: [...consent, { hover: tipTrigger }, { wait: 1200 }] },
+      replica: { url: "/fixture/tooltip?content=Protocol%20Deposits&children=Info", setup: [{ hover: "[data-base-ui-tooltip-trigger]" }, { wait: 1200 }] },
+      parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > div", replica: ".ui-tooltip-popup", ignore: ["width", "height"] }],
     },
   ],
 } satisfies StyleTargets;
