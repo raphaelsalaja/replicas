@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-23T00:02:10.409Z",
+  "capturedAt": "2026-11-24T05:20:08.689Z",
   "parts": {
     "Popup": {
       "box": {
@@ -226,7 +226,7 @@
     {
       "property": "opacity (sampled)",
       "duration": 583,
-      "delay": 10,
+      "delay": 17,
       "easing": "sampled",
       "from": "1",
       "to": "1"
@@ -234,7 +234,7 @@
     {
       "property": "scale (sampled)",
       "duration": 583,
-      "delay": 10,
+      "delay": 17,
       "easing": "sampled",
       "from": "1",
       "to": "1"

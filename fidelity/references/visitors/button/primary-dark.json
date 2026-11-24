@@ -4,15 +4,15 @@
   "state": "primary",
   "theme": "dark",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-22T23:58:40.380Z",
+  "capturedAt": "2026-11-24T05:13:16.069Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 153.09,
+        "width": 151.64,
         "height": 32
       },
       "styles": {
-        "width": "153.094px",
+        "width": "151.641px",
         "height": "32px",
         "min-height": "0px",
         "padding-top": "0px",

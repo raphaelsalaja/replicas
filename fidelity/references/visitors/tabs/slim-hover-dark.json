@@ -4,15 +4,15 @@
   "state": "slim-hover",
   "theme": "dark",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-23T00:00:31.056Z",
+  "capturedAt": "2026-11-24T05:17:42.272Z",
   "parts": {
     "Inactive": {
       "box": {
-        "width": 50,
+        "width": 48.77,
         "height": 20
       },
       "styles": {
-        "width": "50px",
+        "width": "48.7656px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

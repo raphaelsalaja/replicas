@@ -4,15 +4,15 @@
   "state": "surface-hover",
   "theme": "dark",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-22T23:58:33.691Z",
+  "capturedAt": "2026-11-24T05:13:12.141Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 81.22,
+        "width": 81.41,
         "height": 32
       },
       "styles": {
-        "width": "81.2188px",
+        "width": "81.4062px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",

@@ -4,15 +4,15 @@
   "state": "warning-sm",
   "theme": "light",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-23T00:01:12.514Z",
+  "capturedAt": "2026-11-24T05:19:01.014Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 38.98,
+        "width": 39.73,
         "height": 18
       },
       "styles": {
-        "width": "38.9844px",
+        "width": "39.7344px",
         "height": "18px",
         "min-height": "auto",
         "padding-top": "0px",
