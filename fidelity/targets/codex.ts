@@ -29,6 +29,10 @@ const switchOff = 'main [role=switch][aria-label="Prevent sleep while running"]'
 const learnMore = 'main a:has-text("Learn more") >> nth=0';
 const navLink = 'button[aria-label="General"]';
 const navActive = "button[aria-current=page]";
+const selectParts = [
+  { name: "Trigger", reference: selectTrigger, replica: ".ui-select-trigger" },
+  { name: "Chevron", reference: `${selectTrigger} >> svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
+];
 const fixture = (slug: string, spec: unknown) => `/fixture/${slug}?spec=${encodeURIComponent(JSON.stringify(spec))}`;
 const detailsSection = {
   title: "Details",
@@ -167,7 +171,7 @@ export default {
       state: "trigger",
       reference: { setup: general },
       replica: { url: "/fixture/select" },
-      parts: [{ name: "Trigger", reference: selectTrigger, replica: ".ui-select-trigger" }],
+      parts: selectParts,
     },
     {
       slug: "select",
@@ -175,7 +179,7 @@ export default {
       state: "trigger-focus-visible",
       reference: { setup: [...general, { tabTo: selectTrigger }, { wait: 400 }] },
       replica: { url: "/fixture/select", setup: [{ tabTo: ".ui-select-trigger" }, { wait: 400 }] },
-      parts: [{ name: "Trigger", reference: selectTrigger, replica: ".ui-select-trigger" }],
+      parts: selectParts,
     },
     {
       slug: "switch",

@@ -4,20 +4,20 @@
   "state": "rest",
   "theme": "light",
   "source": "https://app.mintlify.com/login",
-  "capturedAt": "2026-11-24T03:39:39.394Z",
+  "capturedAt": "2026-11-24T08:16:55.670Z",
   "parts": {
     "Link": {
       "box": {
         "width": 74.52,
-        "height": 20
+        "height": 22.59
       },
       "styles": {
-        "width": "74.5156px",
-        "height": "20px",
-        "min-height": "auto",
-        "padding-top": "0px",
+        "width": "auto",
+        "height": "auto",
+        "min-height": "0px",
+        "padding-top": "2.3338px",
         "padding-right": "0px",
-        "padding-bottom": "0px",
+        "padding-bottom": "3.2662px",
         "padding-left": "0px",
         "row-gap": "normal",
         "column-gap": "normal",
@@ -33,10 +33,10 @@
         "border-right-color": "rgba(232, 232, 232, 1)",
         "border-bottom-color": "rgba(232, 232, 232, 1)",
         "border-left-color": "rgba(232, 232, 232, 1)",
-        "border-top-left-radius": "0px",
-        "border-top-right-radius": "0px",
-        "border-bottom-right-radius": "0px",
-        "border-bottom-left-radius": "0px",
+        "border-top-left-radius": "2px",
+        "border-top-right-radius": "2px",
+        "border-bottom-right-radius": "2px",
+        "border-bottom-left-radius": "2px",
         "corner-shape": "superellipse(1)",
         "outline-width": "3px",
         "outline-style": "none",

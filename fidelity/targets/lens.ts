@@ -67,6 +67,9 @@ const layout = (active: string) =>
     ],
     sections: [],
   })}`;
+const back = 'a[class*="Bg2BGa__backLink"]';
+const backReplica = "/fixture/link?variant=back&children=Back%20to%20Apps&href=%23";
+const empty = '[class*="ucmjXq__empty"]';
 const panel = '[class*="5JMomq__panel"]';
 const link = (href: string) => `aside a[href="${href}"]`;
 const item = (name: string) => `.ui-settings-layout-nav-item:has-text("${name}")`;
@@ -452,6 +455,59 @@ export default {
         { name: "Title", reference: `${box} [class*="xUKcpq__title"]`, replica: ".ui-card-title" },
         { name: "Description", reference: `${box} [class*="xUKcpq__text"]`, replica: ".ui-card-description" },
       ],
+    },
+    {
+      slug: "link",
+      state: "back",
+      themes,
+      reference: { url: detail, setup: ready },
+      replica: { url: backReplica },
+      parts: [{ name: "Link", reference: back, replica: ".ui-link" }],
+    },
+    {
+      slug: "link",
+      state: "back-hover",
+      themes,
+      reference: { url: detail, setup: ready },
+      replica: { url: backReplica },
+      force: ["hover"],
+      parts: [{ name: "Link", reference: back, replica: ".ui-link" }],
+    },
+    {
+      slug: "link",
+      state: "back-focus-visible",
+      themes,
+      reference: { url: detail, setup: [...ready, { tabTo: back }, { wait: 300 }] },
+      replica: { url: backReplica, setup: [{ tabTo: ".ui-link" }, { wait: 300 }] },
+      parts: [{ name: "Link", reference: back, replica: ".ui-link" }],
+    },
+    {
+      slug: "label",
+      state: "rest",
+      themes,
+      reference: { url: detail, setup: ready },
+      replica: { url: "/fixture/label?children=Testnet%20Mode" },
+      parts: [{ name: "Label", reference: 'label[class*="XT-ybG__label"]', replica: ".ui-label" }],
+    },
+    {
+      slug: "empty",
+      state: "rest",
+      themes,
+      reference: { url: detail, setup: ready },
+      replica: { url: "/fixture/empty" },
+      parts: [
+        { name: "Root", reference: empty, replica: ".ui-empty", ignore: ["height", "min-height"] },
+        { name: "Title", reference: `${empty} h1`, replica: ".ui-empty-title" },
+        { name: "Description", reference: `${empty} p`, replica: ".ui-empty-description" },
+      ],
+    },
+    {
+      slug: "avatar",
+      state: "rest",
+      themes,
+      reference: { url: detail, setup: ready },
+      replica: { url: "/fixture/avatar" },
+      parts: [{ name: "Avatar", reference: '[class*="3r9KwW__avatar"]', replica: ".ui-avatar" }],
     },
     {
       slug: "badge",

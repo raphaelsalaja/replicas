@@ -252,6 +252,22 @@ export default {
       parts: [{ name: "Checkbox", reference: "#sameAsBillingCheckbox", replica: ".ui-checkbox", ignore: inherited }],
     },
     {
+      slug: "checkbox",
+      themes,
+      state: "checked-focus-visible",
+      reference: { url: customers, setup: [...openCustomer, { wait: 2000 }, { tabTo: "#sameAsSuggestedCustomerEmailCheckbox" }, { wait: 300 }] },
+      replica: { url: "/fixture/checkbox?defaultChecked=true", setup: [{ tabTo: ".ui-checkbox" }, { wait: 300 }] },
+      parts: [{ name: "Checkbox", reference: "#sameAsSuggestedCustomerEmailCheckbox", replica: ".ui-checkbox", ignore: inherited }],
+    },
+    {
+      slug: "checkbox",
+      themes,
+      state: "unchecked-focus-visible",
+      reference: { url: customers, setup: [...openCustomer, { wait: 2000 }, { tabTo: "#sameAsBillingCheckbox" }, { wait: 300 }] },
+      replica: { url: "/fixture/checkbox", setup: [{ tabTo: ".ui-checkbox" }, { wait: 300 }] },
+      parts: [{ name: "Checkbox", reference: "#sameAsBillingCheckbox", replica: ".ui-checkbox", ignore: inherited }],
+    },
+    {
       slug: "dialog",
       themes,
       state: "open",

@@ -53,8 +53,7 @@ const spec = (value: object) => encodeURIComponent(JSON.stringify(value));
 const generalCard = "form > div.rounded-xl";
 const dangerCard = "div.rounded-xl:has(h3.text-danger)";
 const field = `${generalCard} [data-slot=field]`;
-const sideNav = "main h2:text-is('Settings') + div";
-const sideLink = (label: string) => `${sideNav} a:has(span:text-is('${label}'))`;
+const sideLink = (page: string) => `main a[href$='/settings/${page}']`;
 const layoutPage = `/fixture/settings-layout?spec=${spec({
   height: 600,
   nav: [
@@ -132,9 +131,9 @@ export default {
       replica: { url: layoutPage },
       parts: [
         { name: "Nav label", reference: "main h2:text-is('Settings')", replica: ".ui-settings-layout-nav-label" },
-        { name: "Nav item", reference: sideLink("Access"), replica: layoutItem("Access") },
-        { name: "Last item", reference: sideLink("Invoices"), replica: layoutItem("Invoices") },
-        { name: "Active", reference: sideLink("General"), replica: layoutItem("General") },
+        { name: "Nav item", reference: sideLink("members"), replica: layoutItem("Access") },
+        { name: "Last item", reference: sideLink("invoices"), replica: layoutItem("Invoices") },
+        { name: "Active", reference: sideLink("general"), replica: layoutItem("General") },
         { name: "Content", reference: "main [data-slot=container]", replica: ".ui-settings-layout-content", ignore: ["height"] },
       ],
     },
@@ -142,25 +141,25 @@ export default {
       slug: "settings-layout",
       state: "nav-hover",
       themes: [...light],
-      reference: { url: general, setup: masked({ waitFor: field }, { hover: sideLink("Access") }, { wait: 400 }) },
+      reference: { url: general, setup: masked({ waitFor: field }, { hover: sideLink("members") }, { wait: 400 }) },
       replica: { url: layoutPage, setup: [{ hover: layoutItem("Access") }, { wait: 400 }] },
-      parts: [{ name: "Nav item", reference: sideLink("Access"), replica: layoutItem("Access") }],
+      parts: [{ name: "Nav item", reference: sideLink("members"), replica: layoutItem("Access") }],
     },
     {
       slug: "settings-layout",
       state: "nav-focus-visible",
       themes: [...light],
-      reference: { url: general, setup: masked({ waitFor: field }, { tabTo: sideLink("Access") }, { wait: 400 }) },
+      reference: { url: general, setup: masked({ waitFor: field }, { tabTo: sideLink("members") }, { wait: 400 }) },
       replica: { url: layoutPage, setup: [{ tabTo: layoutItem("Access") }, { wait: 400 }] },
-      parts: [{ name: "Nav item", reference: sideLink("Access"), replica: layoutItem("Access") }],
+      parts: [{ name: "Nav item", reference: sideLink("members"), replica: layoutItem("Access") }],
     },
     {
       slug: "settings-layout",
       state: "nav-focus-pointer",
       themes: [...light],
-      reference: { url: general, setup: masked({ waitFor: field }, { click: sideLink("General") }, { wait: 1500 }, { mouse: [900, 700] }, { wait: 300 }) },
+      reference: { url: general, setup: masked({ waitFor: field }, { click: sideLink("general") }, { wait: 1500 }, { mouse: [900, 700] }, { wait: 300 }) },
       replica: { url: layoutPage, setup: [{ click: layoutItem("General") }, { wait: 300 }, { mouse: [900, 700] }, { wait: 300 }] },
-      parts: [{ name: "Active", reference: sideLink("General"), replica: layoutItem("General") }],
+      parts: [{ name: "Active", reference: sideLink("general"), replica: layoutItem("General") }],
     },
     {
       slug: "button",
