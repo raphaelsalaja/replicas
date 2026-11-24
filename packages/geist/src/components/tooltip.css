@@ -70,7 +70,7 @@
 
     &:has(> kbd) {
       gap: 4px;
-      padding: 4px 4px 4px 8px;
+      padding-right: 6px;
     }
   }
 

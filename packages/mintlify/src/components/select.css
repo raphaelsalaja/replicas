@@ -31,7 +31,7 @@
 
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
+      outline-offset: -2px;
     }
 
     &[data-disabled] {
@@ -63,6 +63,7 @@
   .ui-select-popup {
     box-sizing: border-box;
     min-width: var(--anchor-width);
+    padding: 4px;
     border: 1px solid var(--surface-border);
     border-radius: var(--radius-menu);
     background-color: var(--surface-bg);
@@ -92,7 +93,6 @@
   .ui-select-list {
     box-sizing: border-box;
     max-height: min(420px, var(--available-height));
-    padding: 4px;
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding-block: 4px;
@@ -105,9 +105,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 36px;
     padding: 8px 16px 8px 10px;
     box-sizing: border-box;
+    border-radius: 12px;
     color: var(--surface-text);
     font-weight: var(--font-weight-medium);
     cursor: pointer;

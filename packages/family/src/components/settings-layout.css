@@ -20,12 +20,15 @@
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    gap: 1rem;
+    gap: 0.5rem;
     width: 16.25rem;
     padding: 1rem 0.75rem 0.8125rem;
     overflow-y: auto;
     background: var(--body-bg);
     box-shadow: inset -1px 0 0 0 var(--hr-color);
+    transition:
+      transform 0.7s,
+      visibility 0.7s;
   }
 
   .ui-settings-layout-nav-group {
@@ -71,7 +74,7 @@
       border-radius: inherit;
       background: var(--body-bg-secondary);
       opacity: 0;
-      transition: opacity var(--duration-control);
+      transition: var(--duration-control);
     }
 
     @media (hover: hover) {
@@ -94,6 +97,7 @@
 
       &::before {
         opacity: 1;
+        transition-duration: 60ms;
       }
 
       & .ui-settings-layout-nav-icon {
@@ -124,7 +128,7 @@
     flex-direction: column;
     gap: 2.5rem;
     min-width: 0;
-    padding: 2.5rem 1.5rem 3rem;
+    padding: 3rem 1.5rem 6rem;
     overflow-y: auto;
 
     & > * {
@@ -145,7 +149,7 @@
     color: var(--body-color);
     font-size: 1.125rem;
     font-weight: var(--font-weight-semibold);
-    line-height: 1.25;
+    line-height: 1;
     letter-spacing: var(--letter-spacing-title);
   }
 

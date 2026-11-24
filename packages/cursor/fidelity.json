@@ -10,7 +10,7 @@
   "bar-chart": { "source": "concept", "from": "the Personal Usage chart's grid, ticks and tooltip, with the accent and orange as the two series", "note": "Cursor has no bar chart. The 4px radius and the 6% hover band are guesses." },
   "bar-list": { "source": "concept", "from": "Cursor's 28px rows, 6px radius, text colours and accent", "note": "Cursor has no breakdown list. The 14% accent bar is a guess." },
   "breadcrumbs": { "source": "partial", "from": "the breadcrumbs in the Cursor desktop app bundle", "note": "The separator is derived." },
-  "button": { "source": "measured", "from": "the Cursor desktop app's sign-in buttons", "note": "Only the xl primary and secondary buttons in light mode have references." },
+  "button": { "source": "measured", "from": "the Cursor desktop app's sign-in buttons", "note": "Only the xl primary and secondary buttons in light mode have references, at rest, hover and keyboard focus; the sign-in screen draws no focus ring." },
   "button-group": { "source": "partial", "from": "the button group in the Cursor desktop app bundle", "note": "No reference has been captured yet." },
   "calendar-event": { "source": "concept", "from": "Cursor's bordered tray card, tertiary icon rows and pill buttons", "note": "Cursor has no calendar card. The date tile, type and spacing reuse its card tokens. No reference." },
   "card": { "source": "partial", "from": "the card component in the Cursor desktop app bundle", "note": "The footer is derived." },

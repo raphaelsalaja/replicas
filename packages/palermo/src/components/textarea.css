@@ -64,7 +64,7 @@
 
     @media (hover: hover) {
       &:hover:not(:disabled, :focus-visible) {
-        background-color: var(--color-control-bg);
+        background-color: var(--color-control-hover);
       }
     }
 

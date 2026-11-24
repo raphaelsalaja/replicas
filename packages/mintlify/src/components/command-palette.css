@@ -45,8 +45,9 @@
     outline: none;
     transform-origin: center;
     transition:
+      opacity var(--duration-long) var(--ease-dialog),
       scale var(--duration-long) var(--ease-dialog),
-      opacity var(--duration-long) var(--ease-dialog);
+      transform var(--duration-long) var(--ease-dialog);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -93,8 +94,10 @@
     padding: 0 0 0 30px;
     border: 0;
     background-color: transparent;
+    box-shadow: 0 0 0 0 rgb(59 130 246 / 0.5);
     color: var(--mint-gray-950);
     caret-color: var(--mint-gray-950);
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     font-family: inherit;
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-medium);

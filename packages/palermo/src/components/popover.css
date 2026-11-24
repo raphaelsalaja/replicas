@@ -5,9 +5,7 @@
 
   .ui-popover-popup {
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: block;
     width: 256px;
     max-width: var(--available-width);
     padding: 12px;
@@ -20,7 +18,7 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transition: opacity var(--duration-fast) var(--ease-popup);
+    transition: all var(--duration-fast) var(--ease-popup);
 
     &[data-ending-style] {
       opacity: 0;
@@ -52,7 +50,7 @@
   }
 
   .ui-popover-description {
-    margin: 0;
+    margin: 4px 0 0;
     color: var(--surface-text-muted);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);

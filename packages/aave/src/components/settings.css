@@ -77,8 +77,8 @@
     box-sizing: border-box;
     padding: 0.91rem 0;
 
-    & + .ui-settings-row {
-      border-top: 1px solid var(--border-0);
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--border-0);
     }
   }
 

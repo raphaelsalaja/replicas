@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/organization-profile",
-  "capturedAt": "2026-11-22T12:45:53.746Z",
+  "capturedAt": "2026-11-24T02:39:37.837Z",
   "parts": {
     "Active": {
       "box": {
-        "width": 62.25,
+        "width": 59.84,
         "height": 38.98
       },
       "styles": {
-        "width": "62.25px",
+        "width": "59.8438px",
         "height": "38.9844px",
         "min-height": "auto",
         "padding-top": "10px",
@@ -70,16 +70,16 @@
         "text": true
       },
       "fonts": [
-        "DejaVu Sans"
+        ".SF NS"
       ]
     },
     "Tab": {
       "box": {
-        "width": 102.13,
+        "width": 98.19,
         "height": 37.98
       },
       "styles": {
-        "width": "102.125px",
+        "width": "98.1875px",
         "height": "37.9844px",
         "min-height": "auto",
         "padding-top": "10px",
@@ -137,7 +137,7 @@
         "text": true
       },
       "fonts": [
-        "DejaVu Sans"
+        ".SF NS"
       ]
     }
   }

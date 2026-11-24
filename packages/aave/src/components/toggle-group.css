@@ -45,6 +45,10 @@
       &[data-icon-only] {
         padding: 0;
       }
+
+      &:focus-visible {
+        outline-offset: 0;
+      }
     }
 
     &[data-orientation="vertical"] > .ui-toggle {

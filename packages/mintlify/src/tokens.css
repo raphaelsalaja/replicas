@@ -34,7 +34,7 @@
   --mint-brand-base: #16433c;
   --mint-brand-weak: #c8f4e9;
   --mint-brand-focus: #4cbba5;
-  --mint-brand-halo: #ddf9f2;
+  --mint-brand-halo: #c8f4e9;
   --mint-on-brand: #f9fefd;
 
   --mint-surface-0: var(--mint-grey-2);
@@ -44,6 +44,7 @@
   --mint-sunken-1: var(--mint-grey-3);
   --mint-sunken-2: var(--mint-grey-4);
   --mint-inverse: #111111;
+  --mint-canvas: #ffffff;
   --mint-on-inverse: var(--mint-grey-1);
   --mint-on-color: var(--mint-grey-1);
   --mint-hover-base: rgb(0 0 0 / 0.02);
@@ -74,7 +75,7 @@
   --mint-shadow-layer-4: 0 16px 8px -4px rgb(0 0 0 / 0.02);
   --mint-shadow-weak: var(--mint-shadow-layer-1), var(--mint-shadow-border), var(--mint-shadow-inset);
   --mint-shadow-weak-focus:
-    0 0 0 1px var(--mint-brand-focus), 0 0 0 3px var(--mint-brand-halo), var(--mint-shadow-layer-1),
+    0 0 0 1px var(--mint-brand-focus), 0 0 0 2px var(--mint-brand-halo), var(--mint-shadow-layer-1),
     var(--mint-shadow-inset);
   --mint-shadow-weak-destructive:
     0 0 0 1px var(--mint-destructive-stroke), 0 0 0 3px var(--mint-destructive-halo),
@@ -385,8 +386,8 @@
 
   --mint-brand-base: color(display-p3 0.104 0.275 0.264);
   --mint-brand-weak: color(display-p3 0.104 0.275 0.264);
-  --mint-brand-focus: color(display-p3 0.258 0.49 0.441);
-  --mint-brand-halo: color(display-p3 0.154 0.332 0.313 / 0.5);
+  --mint-brand-focus: #105650;
+  --mint-brand-halo: #092c2b;
   --mint-on-brand: #eeeeee;
 
   --mint-surface-0: var(--mint-grey-2);
@@ -396,6 +397,7 @@
   --mint-sunken-1: var(--mint-grey-1);
   --mint-sunken-2: #000000;
   --mint-inverse: #fcfcfc;
+  --mint-canvas: #000000;
   --mint-on-inverse: #202020;
   --mint-on-color: #eeeeee;
   --mint-hover-base: rgb(255 255 255 / 0.02);
@@ -625,4 +627,9 @@
   --assistant-surface: rgb(10 13 13);
   --assistant-skipped: var(--mint-gray-700);
   --assistant-typing: #71717a;
+
+  @media (color-gamut: p3) {
+    --mint-brand-focus: color(display-p3 0.258 0.49 0.441);
+    --mint-brand-halo: color(display-p3 0.154 0.332 0.313 / 0.5);
+  }
 }

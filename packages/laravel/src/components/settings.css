@@ -11,8 +11,7 @@
   }
 
   .ui-settings-section {
-    display: flex;
-    flex-direction: column;
+    display: block;
     padding: 4px;
     border-radius: var(--radius-xl);
     background-color: var(--background-color-weak);
@@ -24,9 +23,7 @@
   }
 
   .ui-settings-header {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: block;
     padding: 16px 24px;
   }
 
@@ -36,6 +33,10 @@
     font-size: var(--text-sm);
     font-weight: var(--font-weight-medium);
     line-height: 20px;
+
+    &:has(+ .ui-settings-description) {
+      margin-bottom: 4px;
+    }
   }
 
   .ui-settings-description {
@@ -46,8 +47,7 @@
   }
 
   .ui-settings-group {
-    display: flex;
-    flex-direction: column;
+    display: block;
     border-radius: var(--radius-lg);
     background-color: var(--background-color-default);
     box-shadow: var(--shadow-xs-with-border);
@@ -63,23 +63,23 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 32px 48px;
+    gap: 32px 80px;
     box-sizing: border-box;
     padding: 24px;
 
-    & + .ui-settings-row {
-      border-top: 1px solid var(--border-color-default);
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--border-color-default);
     }
   }
 
   .ui-settings-text {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: block;
+    flex: 1;
     min-width: 0;
   }
 
   .ui-settings-label {
+    display: block;
     color: var(--text-color-strong);
     font-size: var(--text-sm);
     font-weight: var(--font-weight-medium);
@@ -88,7 +88,7 @@
 
   .ui-settings-hint {
     max-width: 490px;
-    margin: 0;
+    margin: 4px 0 0;
     color: var(--text-color-weak);
     font-size: var(--text-xs);
     line-height: calc(var(--text-xs) * var(--text-xs--line-height));

@@ -55,6 +55,8 @@
     }
 
     &:focus-visible {
+      outline-color: var(--lens-blackberry-black-a3);
+      outline-offset: 2px;
       background: var(--lens-white);
       box-shadow: var(--lens-ring-control-focus);
     }

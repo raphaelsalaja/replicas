@@ -12,6 +12,10 @@ const trackOff = `${settings} div:has(> input[role=switch]:not(:checked)) >> nth
 const thumbOff = `${settings} div:has(> input[role=switch]:not(:checked)) >> nth=0 >> div >> nth=1`;
 const trackOn = `${settings} div:has(> input[role=switch]:checked) >> nth=0 >> div >> nth=0`;
 const thumbOn = `${settings} div:has(> input[role=switch]:checked) >> nth=0 >> div >> nth=1`;
+const ringOff = `${settings} div:has(> input[role=switch]:not(:checked)) >> nth=0`;
+const addPasskey = `${panel} [role=button]:not([aria-label]):text-is("Add passkey")`;
+const deleteAccount = `${panel} [role=button]:text-is("Delete my account")`;
+const selectTrigger = `${settings} [role=button]:has-text("Default") >> nth=-1`;
 
 const mask: Step = {
   evaluate: `(() => {
@@ -39,6 +43,94 @@ const openSettings: Step[] = [
   { mouse: [1350, 920] },
 ];
 const openProfile: Step[] = [...openSettings, { click: "[data-testid=settings-tab-profile]" }, { wait: 800 }, { mouse: [1350, 920] }, mask];
+const openPrefs: Step[] = [
+  ...openSettings,
+  { click: "[data-testid=settings-tab-user_settings]" },
+  { wait: 800 },
+  { evaluate: "document.activeElement?.blur()" },
+  { mouse: [1350, 920] },
+  { wait: 300 },
+];
+
+const openMembers: Step[] = [
+  ...openSettings,
+  { click: "[data-testid=settings-tab-members]" },
+  { wait: 1500 },
+  { evaluate: "document.activeElement?.blur()" },
+  { mouse: [1350, 920] },
+  { wait: 300 },
+  mask,
+];
+const groupsTab = `${panel} [role=tab]:has-text("Groups")`;
+const activeTab = `${panel} [role=tab][aria-selected=true]`;
+const closeAll: Step[] = [{ press: "Escape" }, { wait: 300 }, { press: "Escape" }, { wait: 300 }, { press: "Escape" }, { wait: 300 }];
+const selectPopup = '[role=dialog]:has([role=menu] [role=menuitem]:has-text("1,000,000.00"))';
+const switcherSettings = '[role=dialog] div[role=button]:has([role=presentation]:text-is("Settings")) >> nth=0';
+const switcherFocus = "[role=dialog] div[role=button]:focus";
+const radii = ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius"];
+const itemBox = ["font-size", "line-height", "padding-top", "padding-right", "padding-bottom", "padding-left", "column-gap", "row-gap"];
+const itemContent = ["min-height", "background-color", "box-shadow", ...radii, "outline-style", "outline-width", "outline-color", "outline-offset", "transition"];
+const tabText = ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", ...radii, "background-color", "box-shadow", "transition"];
+
+const prefs = `${panel} section`;
+const navTab = "[data-testid=settings-tab-notifications]";
+const navActive = "[data-testid=settings-tab-user_settings]";
+const fixture = (slug: string, spec: unknown) => `/fixture/${slug}?spec=${encodeURIComponent(JSON.stringify(spec))}`;
+const appearance = {
+  title: "Appearance",
+  rows: [
+    { label: "Theme", hint: "Choose a theme for Notion on this device", control: { type: "select", value: "Use system setting" } },
+    { label: "High contrast", hint: "Increase contrast for improved visibility", control: { type: "select", value: "Use system setting" } },
+  ],
+};
+const settingsSpec = fixture("settings", { width: 800, sections: [appearance] });
+const dangerSpec = fixture("settings", {
+  width: 800,
+  sections: [
+    {
+      title: "Devices",
+      variant: "danger",
+      rows: [
+        {
+          label: "Log out of all devices",
+          hint: "Log out of active sessions on all your devices, other than this one",
+          control: { type: "button", label: "Log out of all devices", variant: "danger" },
+        },
+      ],
+    },
+  ],
+});
+const layoutSpec = fixture("settings-layout", {
+  height: 825,
+  title: "Preferences",
+  description: "Choose how you want Notion to look and behave",
+  nav: [
+    { label: "Account", items: [{ label: "Profile" }, { label: "Preferences", active: true }, { label: "Notifications" }, { label: "Mail & Calendar" }] },
+    { label: "Workspace", items: [{ label: "General" }, { label: "People" }, { label: "Sidebar" }, { label: "Import" }] },
+  ],
+  sections: [appearance],
+});
+const navText = ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "background-color", "box-shadow", "outline-style", "outline-width", "outline-color", "transition"];
+const navBox = ["color", "font-size", "font-weight", "line-height"];
+const navItem = (name: string, reference: string, replica: string, label: string) => [
+  { name, reference, replica, ignore: navBox },
+  { name: `${name} Text`, reference: `${reference} div:text-is("${label}")`, replica, ignore: navText },
+];
+const layoutParts = [
+  { name: "Surface", reference: settings, replica: ".ui-settings-layout" },
+  { name: "Nav", reference: `${settings} div:has(> [role=tablist])`, replica: ".ui-settings-layout-nav", ignore: ["background-color", "height"] },
+  { name: "Nav Surface", reference: `${settings} [role=presentation] > div:first-child`, replica: ".ui-settings-layout-nav", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
+  { name: "Nav List", reference: `${settings} [role=tablist]`, replica: ".ui-settings-layout-nav", ignore: ["background-color", "height", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
+  { name: "Nav Group", reference: `${settings} [role=tablist] > div >> nth=0`, replica: ".ui-settings-layout-nav-group >> nth=0" },
+  { name: "Nav Label", reference: `${settings} [role=tablist] div:text-is("Account")`, replica: ".ui-settings-layout-nav-label >> nth=0" },
+  ...navItem("Nav Item", navTab, '.ui-settings-layout-nav-item:text-is("Notifications")', "Notifications"),
+  ...navItem("Nav Active", navActive, ".ui-settings-layout-nav-item[data-active]", "Preferences"),
+  { name: "Content", reference: `${panel} .notion-scroller`, replica: ".ui-settings-layout-content", ignore: ["background-color"] },
+  { name: "Content Surface", reference: `${panel} > div`, replica: ".ui-settings-layout-content", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
+  { name: "Header", reference: `${panel} header > div`, replica: ".ui-settings-layout-header" },
+  { name: "Title", reference: `${panel} header div:text-is("Preferences")`, replica: ".ui-settings-layout-title" },
+  { name: "Description", reference: `${panel} header div:text-is("Choose how you want Notion to look and behave")`, replica: ".ui-settings-layout-description" },
+];
 
 export default {
   style: "notion",
@@ -51,6 +143,58 @@ export default {
     page: "app.notion.com",
   },
   targets: [
+    {
+      slug: "settings",
+      state: "preferences",
+      reference: { setup: openPrefs },
+      replica: { url: settingsSpec },
+      parts: [
+        { name: "Section Title", reference: `${prefs} > div:text-is("Appearance")`, replica: ".ui-settings-header >> nth=0" },
+        { name: "Group", reference: `${prefs} > div:has(> div:has-text("Choose a theme for Notion")) >> nth=0`, replica: ".ui-settings-group >> nth=0" },
+        { name: "Row", reference: `${prefs} > div > div:has-text("Choose a theme for Notion") >> nth=0`, replica: ".ui-settings-row >> nth=0" },
+        { name: "Label", reference: `${panel} div:text-is("Theme")`, replica: ".ui-settings-label >> nth=0" },
+        { name: "Hint", reference: `${panel} div:text-is("Choose a theme for Notion on this device")`, replica: ".ui-settings-hint >> nth=0" },
+      ],
+    },
+    {
+      slug: "settings",
+      state: "danger",
+      reference: { setup: openProfile },
+      replica: { url: dangerSpec },
+      parts: [
+        { name: "Section Title", reference: `${panel} section > div:has(> div:text-is("Devices"))`, replica: ".ui-settings-header >> nth=0" },
+        { name: "Row", reference: `${panel} section > div:has-text("Log out of active sessions")`, replica: ".ui-settings-row >> nth=0" },
+        { name: "Danger Button", reference: `${panel} [role=button]:text-is("Log out of all devices")`, replica: ".ui-settings-group[data-variant=danger] .ui-button" },
+      ],
+    },
+    {
+      slug: "settings-layout",
+      state: "preferences",
+      reference: { setup: openPrefs },
+      replica: { url: layoutSpec },
+      parts: layoutParts,
+    },
+    {
+      slug: "settings-layout",
+      state: "item-hover",
+      reference: { setup: [...openPrefs, { hover: navTab }, { wait: 400 }] },
+      replica: { url: layoutSpec, setup: [{ hover: '.ui-settings-layout-nav-item:text-is("Notifications")' }, { wait: 400 }] },
+      parts: navItem("Nav Item", navTab, '.ui-settings-layout-nav-item:text-is("Notifications")', "Notifications"),
+    },
+    {
+      slug: "settings-layout",
+      state: "item-focus-visible",
+      reference: { setup: [...openPrefs, { tabTo: navTab }, { wait: 400 }] },
+      replica: { url: layoutSpec, setup: [{ tabTo: '.ui-settings-layout-nav-item:text-is("Notifications")' }, { wait: 400 }] },
+      parts: navItem("Nav Item", navTab, '.ui-settings-layout-nav-item:text-is("Notifications")', "Notifications"),
+    },
+    {
+      slug: "settings-layout",
+      state: "item-focus-pointer",
+      reference: { setup: [...openPrefs, { click: navActive }, { mouse: [1350, 920] }, { wait: 400 }] },
+      replica: { url: layoutSpec, setup: [{ click: ".ui-settings-layout-nav-item[data-active]" }, { mouse: [1270, 10] }, { wait: 400 }] },
+      parts: navItem("Nav Active", navActive, ".ui-settings-layout-nav-item[data-active]", "Preferences"),
+    },
     {
       slug: "button",
       state: "ghost",
@@ -249,6 +393,90 @@ export default {
         { name: "Item", reference: `${search} [role=option] >> nth=1`, replica: ".ui-command-palette-item:not([data-highlighted]) >> nth=0" },
         { name: "Highlighted", reference: `${search} [role=option] >> nth=0`, replica: ".ui-command-palette-item[data-highlighted]" },
       ],
+    },
+    {
+      slug: "button",
+      state: "ghost-focus-visible",
+      reference: { setup: [...rest, { waitFor: share }, { tabTo: share }, { wait: 400 }] },
+      replica: { url: "/fixture/button?variant=ghost&iconOnly=true&aria-label=Share&children=%E2%80%A6", setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
+      parts: [{ name: "Button", reference: share, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "primary-focus-visible",
+      reference: { setup: [...openProfile, { tabTo: addPasskey }, { wait: 400 }] },
+      replica: { url: "/fixture/button?variant=primary&children=Add%20passkey", setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
+      parts: [{ name: "Button", reference: addPasskey, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "danger-focus-visible",
+      reference: { setup: [...openProfile, { tabTo: deleteAccount }, { wait: 400 }] },
+      replica: { url: "/fixture/button?variant=danger&children=Delete%20my%20account", setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
+      parts: [{ name: "Button", reference: deleteAccount, replica: ".ui-button" }],
+    },
+    {
+      slug: "input",
+      state: "focus-visible",
+      reference: { setup: [...openProfile, { tabTo: `${panel} input[type=text] >> nth=0` }, { wait: 400 }] },
+      replica: { url: "/fixture/input?placeholder=Preferred%20name", setup: [{ tabTo: ".ui-input" }, { wait: 400 }] },
+      parts: [{ name: "Input", reference: `${panel} div:has(> input[type=text]) >> nth=0`, replica: ".ui-input" }],
+    },
+    {
+      slug: "select",
+      state: "trigger-focus-visible",
+      reference: { setup: [...openSettings, { tabTo: selectTrigger }, { wait: 400 }] },
+      replica: { url: "/fixture/select", setup: [{ tabTo: ".ui-select-trigger" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: selectTrigger, replica: ".ui-select-trigger" }],
+    },
+    {
+      slug: "switch",
+      state: "off-focus-visible",
+      reference: { setup: [...openSettings, { tabTo: `${settings} input[role=switch]:not(:checked) >> nth=0` }, { wait: 400 }] },
+      replica: { url: "/fixture/switch?aria-label=Setting", setup: [{ tabTo: ".ui-switch" }, { wait: 400 }] },
+      parts: [
+        { name: "Ring", reference: ringOff, replica: ".ui-switch", ignore: ["background-color", "height", "padding-top", "padding-right", "padding-bottom", "padding-left", "transition"] },
+        { name: "Track", reference: trackOff, replica: ".ui-switch", ignore: ["box-shadow", "outline-width"] },
+      ],
+    },
+    {
+      slug: "select",
+      state: "item-highlight",
+      reference: { setup: [...closeAll, ...openSettings, { click: selectTrigger }, { waitFor: selectPopup }, { wait: 500 }, { press: "ArrowDown" }, { wait: 400 }] },
+      replica: { url: "/fixture/select", setup: [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 400 }, { press: "ArrowDown" }, { wait: 400 }] },
+      parts: [
+        { name: "Item", reference: `${selectPopup} [role=menuitem] >> nth=0`, replica: ".ui-select-item[data-highlighted]", ignore: itemBox },
+        { name: "Item Content", reference: `${selectPopup} [role=menuitem] >> nth=0 >> div >> nth=0`, replica: ".ui-select-item[data-highlighted]", ignore: itemContent },
+      ],
+    },
+    {
+      slug: "menu",
+      state: "item-highlight",
+      reference: { setup: [...closeAll, ...rest, { click: ".notion-sidebar-switcher" }, { waitFor: switcherSettings }, { wait: 800 }, { press: "ArrowDown" }, { wait: 400 }] },
+      replica: { setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 400 }, { press: "ArrowDown" }, { wait: 400 }] },
+      parts: [
+        { name: "Item", reference: switcherFocus, replica: ".ui-menu-item[data-highlighted]", ignore: itemBox },
+        { name: "Item Content", reference: `${switcherFocus} >> div >> nth=0`, replica: ".ui-menu-item[data-highlighted]", ignore: [...itemContent, "font-size", "line-height", "padding-left", "padding-right", "column-gap", "row-gap"] },
+      ],
+    },
+    {
+      slug: "tabs",
+      state: "pill",
+      reference: { setup: openMembers },
+      replica: { url: "/fixture/tabs?variant=pill" },
+      parts: [
+        { name: "Active", reference: activeTab, replica: ".ui-tabs-tab[data-active]", ignore: ["line-height"] },
+        { name: "Active Text", reference: `${activeTab} > div`, replica: ".ui-tabs-tab[data-active]", ignore: tabText },
+        { name: "Tab", reference: groupsTab, replica: ".ui-tabs-tab:not([data-active]) >> nth=0", ignore: ["color", "line-height"] },
+        { name: "Tab Text", reference: `${groupsTab} > div`, replica: ".ui-tabs-tab:not([data-active]) >> nth=0", ignore: tabText },
+      ],
+    },
+    {
+      slug: "tabs",
+      state: "pill-focus-visible",
+      reference: { setup: [...openMembers, { tabTo: groupsTab }, { wait: 400 }] },
+      replica: { url: "/fixture/tabs?variant=pill", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { press: "ArrowRight" }, { wait: 400 }] },
+      parts: [{ name: "Tab", reference: groupsTab, replica: ".ui-tabs-tab:focus-visible", ignore: ["color", "line-height"] }],
     },
   ],
 } satisfies StyleTargets;

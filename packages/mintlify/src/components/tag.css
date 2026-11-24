@@ -15,12 +15,18 @@
     font-family: var(--font-monospace);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     line-height: 20px;
     white-space: nowrap;
     vertical-align: middle;
 
     &[data-removable] {
       padding-right: 4px;
+    }
+
+    &:not([data-removable], :has(.ui-tag-dot)) {
+      display: inline;
+      height: auto;
     }
   }
 

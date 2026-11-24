@@ -7,14 +7,16 @@
     box-sizing: border-box;
     flex-shrink: 0;
     width: 32px;
-    height: 19px;
+    height: 20px;
     margin: 0;
     padding: 0;
     border: 0;
     border-radius: var(--radius-rounded);
     background-color: var(--switch-bg);
     cursor: pointer;
-    transition: background-color var(--duration-switch-track) linear var(--duration-switch-track-delay);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-duration: var(--transition-duration-basic);
+    transition-timing-function: var(--ease-out);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-checked]) {
@@ -23,8 +25,8 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
+      outline: none;
+      box-shadow: 0 0 0 2px var(--focus-ring);
     }
 
     &[data-checked] {

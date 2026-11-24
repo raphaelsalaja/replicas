@@ -44,6 +44,8 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
+    transition-property: background-color, background, color, fill, stroke, opacity, box-shadow, transform;
+    transition-duration: var(--duration-slow);
     animation: clerk-dialog-popup var(--duration-modal) var(--ease-out);
 
     @media (max-width: 640px) {

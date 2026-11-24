@@ -21,6 +21,58 @@ const palette = "[role=dialog][data-analytics-name=command_menu]";
 const tooltip = "[role=presentation][data-side][data-open]:has(kbd) > *";
 const modelMenu = "[role=menu][aria-labelledby=model-select-trigger]";
 const inherited = ["color", "font-size", "font-weight", "line-height", "letter-spacing"];
+const thread = "https://grok.com/c/55703029-b377-4013-bd30-7414202a01bd";
+const reply: Step[] = [...ready, { waitFor: "table" }, { wait: 1000 }];
+const behavior: Step[] = [...settings, { click: `${dialog} [data-settings-tab=behavior]` }, { wait: 900 }];
+const dataControls: Step[] = [...settings, { click: `${dialog} [data-settings-tab=data]` }, { wait: 900 }];
+const sending = `${dialog} section:has(> h3:text-is("Sending"))`;
+const voice = `${dialog} section:has(> h3:text-is("Voice"))`;
+const spec = (value: object) => encodeURIComponent(JSON.stringify(value));
+const behaviorSections = [
+  {
+    title: "Sending",
+    rows: [
+      { label: "Require ⌘Enter to Submit", control: { type: "switch" } },
+      { label: "Auto-Scroll", hint: "Follow each reply to the bottom as it streams. Turn off to keep your message at the top.", control: { type: "switch", on: true } },
+    ],
+  },
+  {
+    title: "Voice",
+    rows: [
+      { label: "Voice", control: { type: "select", value: "Ara" } },
+      { label: "Speed", control: { type: "select", value: "Normal" } },
+      { label: "Personality", control: { type: "select", value: "Assistant" } },
+      { label: "Dictation Refinement", hint: "How much Grok refines your speech-to-text transcriptions", control: { type: "select", value: "Tidy up" } },
+    ],
+    footer: { hint: "Changes apply from Grok's next reply, even during a call." },
+  },
+];
+const settingsPage = `/fixture/settings?spec=${spec({ width: 662, sections: behaviorSections })}`;
+const dangerPage = `/fixture/settings?spec=${spec({
+  width: 662,
+  sections: [
+    {
+      title: "Data",
+      variant: "danger",
+      rows: [
+        { label: "Deleted Conversations", hint: "View and restore conversations that you have deleted." },
+        { label: "Delete All Conversations", hint: "Delete all of your conversation data.", control: { type: "button", label: "Delete All", variant: "outline" } },
+        { label: "Delete All Imagine Data", hint: "Delete all of your Imagine posts, conversations and projects.", control: { type: "button", label: "Delete All", variant: "outline" } },
+      ],
+    },
+  ],
+})}`;
+const navItems = ["Account", "Appearance", "Behavior", "Notifications", "Customize", "Connect Apps", "Skills", "Automations", "Bots", "Data Controls", "Billing", "Usage"];
+const layoutPage = `/fixture/settings-layout?spec=${spec({
+  height: 608,
+  title: "Behavior",
+  nav: [{ items: navItems.map((label) => ({ label, active: label === "Behavior" })) }],
+  sections: behaviorSections,
+})}`;
+const labelPage = `/fixture/settings-layout?spec=${spec({ height: 320, nav: [{ label: "Bots", items: [{ label: "Assistant" }, { label: "Training" }] }], sections: [] })}`;
+const navItem = (label: string) => `.ui-settings-layout-nav-item:text-is("${label}")`;
+const box = ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "outline-width", "outline-style", "outline-color", "outline-offset", "background-color", "transition"];
+const labelText = ["font-size", "line-height", "letter-spacing"];
 
 export default {
   style: "grok",
@@ -31,6 +83,87 @@ export default {
   proprietaryFonts: ["X VF"],
   theme: { mode: "media" },
   targets: [
+    {
+      slug: "settings",
+      state: "behavior",
+      reference: { url: home, setup: behavior },
+      replica: { url: settingsPage },
+      parts: [
+        { name: "Root", reference: `${dialog} [role=region] > [data-settings-stack]`, replica: ".ui-settings" },
+        { name: "Section", reference: sending, replica: ".ui-settings-section:first-child" },
+        { name: "Section title", reference: `${sending} > h3`, replica: ".ui-settings-section:first-child .ui-settings-title" },
+        { name: "Group", reference: `${sending} > [data-settings-stack]`, replica: ".ui-settings-section:first-child .ui-settings-group" },
+        { name: "Row", reference: `${sending} [data-settings-row] >> nth=0`, replica: ".ui-settings-section:first-child .ui-settings-row:first-child" },
+        { name: "First edge", reference: `${sending} [data-settings-row] >> nth=0::before`, replica: ".ui-settings-section:first-child .ui-settings-row:first-child::before" },
+        { name: "Middle edge", reference: `${voice} [data-settings-row] >> nth=1::before`, replica: ".ui-settings-section:nth-child(2) .ui-settings-row:nth-child(2)::before" },
+        { name: "Last row", reference: `${sending} [data-settings-row]:last-child`, replica: ".ui-settings-section:first-child .ui-settings-row:last-child" },
+        { name: "Last edge", reference: `${sending} [data-settings-row]:last-child::before`, replica: ".ui-settings-section:first-child .ui-settings-row:last-child::before" },
+        { name: "Text", reference: `${sending} [data-settings-row]:last-child [data-settings-row-text]`, replica: ".ui-settings-section:first-child .ui-settings-row:last-child .ui-settings-text" },
+        { name: "Label", reference: `${sending} [data-settings-row-text] > span:text-is("Auto-Scroll")`, replica: '.ui-settings-label:text-is("Auto-Scroll")' },
+        { name: "Hint", reference: `${sending} [data-settings-row-text] > span:nth-child(2)`, replica: ".ui-settings-section:first-child .ui-settings-hint" },
+        { name: "Footer", reference: `${voice} > p`, replica: ".ui-settings-footer" },
+      ],
+    },
+    {
+      slug: "settings",
+      state: "danger",
+      reference: { url: home, setup: dataControls },
+      replica: { url: dangerPage },
+      parts: [
+        { name: "Row", reference: `${dialog} [data-settings-row]:has(button:has-text("Delete All"))`, replica: ".ui-settings-group[data-variant=danger] .ui-settings-row:nth-child(2)" },
+        { name: "Button", reference: `${dialog} [data-settings-row] button:has-text("Delete All")`, replica: ".ui-settings-group[data-variant=danger] .ui-button" },
+      ],
+    },
+    {
+      slug: "settings-layout",
+      state: "behavior",
+      reference: { url: home, setup: behavior },
+      replica: { url: layoutPage },
+      parts: [
+        { name: "Root", reference: dialog, replica: ".ui-settings-layout", ignore: ["box-shadow", "transition"] },
+        { name: "Nav", reference: `${dialog} nav[aria-label="Settings sections"]`, replica: ".ui-settings-layout-nav" },
+        { name: "Nav group", reference: `${dialog} [data-slot=sidebar-scrolling-content] > div`, replica: ".ui-settings-layout-nav-group" },
+        { name: "Nav item", reference: `${dialog} [data-settings-tab=appearance]`, replica: navItem("Appearance"), ignore: labelText },
+        { name: "Nav item text", reference: `${dialog} [data-settings-tab=appearance] [data-sidebar-item-label]`, replica: navItem("Appearance"), ignore: box },
+        { name: "Active", reference: `${dialog} [data-settings-tab=behavior]`, replica: navItem("Behavior"), ignore: labelText },
+        { name: "Active text", reference: `${dialog} [data-settings-tab=behavior] [data-sidebar-item-label]`, replica: navItem("Behavior"), ignore: box },
+        { name: "Header", reference: `${dialog} [data-settings-shell] header > div:first-child`, replica: ".ui-settings-layout-header" },
+        { name: "Title", reference: `${dialog} [data-settings-shell] header h1`, replica: ".ui-settings-layout-title" },
+        { name: "Content", reference: `${dialog} [data-settings-scroll-viewport] > div > div`, replica: ".ui-settings-layout-content", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "settings-layout",
+      state: "nav-label",
+      reference: { url: home, setup: ready },
+      replica: { url: labelPage },
+      parts: [
+        { name: "Nav label", reference: "#app-sidebar button:has(> span:text-is('Bots'))", replica: ".ui-settings-layout-nav-label", ignore: ["padding-left", "padding-right", ...labelText, "font-weight", "transition"] },
+        { name: "Nav label text", reference: "#app-sidebar button > span:text-is('Bots')", replica: ".ui-settings-layout-nav-label", ignore: box },
+      ],
+    },
+    {
+      slug: "settings-layout",
+      state: "nav-hover",
+      reference: { url: home, setup: behavior },
+      replica: { url: layoutPage },
+      force: ["hover"],
+      parts: [{ name: "Nav item", reference: `${dialog} [data-settings-tab=appearance]`, replica: navItem("Appearance"), ignore: labelText }],
+    },
+    {
+      slug: "settings-layout",
+      state: "nav-focus-visible",
+      reference: { url: home, setup: [...behavior, { tabTo: `${dialog} [data-settings-tab=appearance]` }, { wait: 300 }] },
+      replica: { url: layoutPage, setup: [{ tabTo: navItem("Appearance") }, { wait: 300 }] },
+      parts: [{ name: "Nav item", reference: `${dialog} [data-settings-tab=appearance]`, replica: navItem("Appearance"), ignore: labelText }],
+    },
+    {
+      slug: "settings-layout",
+      state: "nav-focus-pointer",
+      reference: { url: home, setup: [...behavior, { click: `${dialog} [data-settings-tab=behavior]` }, { mouse: [4, 4] }, { wait: 300 }] },
+      replica: { url: layoutPage, setup: [{ click: navItem("Behavior") }, { mouse: [4, 4] }, { wait: 300 }] },
+      parts: [{ name: "Active", reference: `${dialog} [data-settings-tab=behavior]`, replica: navItem("Behavior"), ignore: labelText }],
+    },
     {
       slug: "button",
       state: "secondary",
@@ -67,6 +200,79 @@ export default {
       reference: { url: home, setup: settings },
       replica: { url: "/fixture/button?variant=outline&size=md&children=Manage%20Account" },
       parts: [{ name: "Button", reference: `${dialog} button:has-text('Manage Account')`, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "secondary-focus-visible",
+      reference: { url: home, setup: [...ready, { tabTo: "button:has-text('Invite teammates')" }, { wait: 300 }] },
+      replica: { url: "/fixture/button?variant=secondary&size=sm&children=Invite%20teammates", setup: [{ tabTo: ".ui-button" }, { wait: 300 }] },
+      parts: [{ name: "Button", reference: "button:has-text('Invite teammates')", replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "ghost-icon-focus-visible",
+      reference: { url: home, setup: [...ready, { tabTo: search }, { wait: 300 }] },
+      replica: { url: "/fixture/button?variant=ghost&size=lg&iconOnly=true&children=%E2%8C%95", setup: [{ tabTo: ".ui-button" }, { wait: 300 }] },
+      parts: [{ name: "Button", reference: search, replica: ".ui-button", ignore: ["font-size", "line-height", "letter-spacing"] }],
+    },
+    {
+      slug: "button",
+      state: "outline-focus-visible",
+      reference: { url: home, setup: [...settings, { tabTo: `${dialog} button:has-text('Manage Account')` }, { wait: 300 }] },
+      replica: { url: "/fixture/button?variant=outline&size=md&children=Manage%20Account", setup: [{ tabTo: ".ui-button" }, { wait: 300 }] },
+      parts: [{ name: "Button", reference: `${dialog} button:has-text('Manage Account')`, replica: ".ui-button" }],
+    },
+    {
+      slug: "toggle",
+      state: "focus-visible",
+      reference: { url: home, setup: [...ready, { tabTo: "[aria-label='Switch to Private Chat']" }, { wait: 300 }] },
+      replica: { url: "/fixture/toggle?children=Private", setup: [{ tabTo: ".ui-toggle" }, { wait: 300 }] },
+      parts: [{ name: "Toggle", reference: "[aria-label='Switch to Private Chat']", replica: ".ui-toggle" }],
+    },
+    {
+      slug: "input",
+      state: "focus-visible",
+      reference: { url: home, setup: [...settings, { tabTo: `${dialog} nav input` }, { wait: 300 }] },
+      replica: { url: "/fixture/input?placeholder=Search", setup: [{ tabTo: ".ui-input" }, { wait: 300 }] },
+      parts: [{ name: "Field", reference: `${dialog} nav label:has(input)`, replica: ".ui-input", ignore: ["padding-left", ...inherited] }],
+    },
+    {
+      slug: "select",
+      state: "focus-visible",
+      reference: { url: home, setup: [...settings, { tabTo: language }, { wait: 300 }] },
+      replica: { url: "/fixture/select", setup: [{ tabTo: ".ui-select-trigger" }, { wait: 300 }] },
+      parts: [
+        { name: "Trigger", reference: language, replica: ".ui-select-trigger" },
+        { name: "Chevron", reference: `${language} svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
+      ],
+    },
+    {
+      slug: "select",
+      state: "open-highlighted",
+      reference: { url: home, setup: [...settings, { focus: language }, { press: "Enter" }, { waitFor: languageMenu }, { wait: 500 }, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { url: "/fixture/select", setup: [{ focus: ".ui-select-trigger" }, { press: "Enter" }, { waitFor: ".ui-select-popup" }, { wait: 500 }, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [{ name: "Highlighted", reference: `${languageMenu} [data-highlighted]`, replica: ".ui-select-item[data-highlighted]" }],
+    },
+    {
+      slug: "switch",
+      state: "focus-visible",
+      reference: { url: home, setup: [...appearance, { tabTo: `${dialog} [role=switch][aria-checked=false]` }, { wait: 300 }] },
+      replica: { url: "/fixture/switch", setup: [{ tabTo: ".ui-switch" }, { wait: 300 }] },
+      parts: [{ name: "Track", reference: `${dialog} [role=switch][aria-checked=false]`, replica: ".ui-switch", ignore: inherited }],
+    },
+    {
+      slug: "tabs",
+      state: "nav-focus-visible",
+      reference: { url: home, setup: [...settings, { tabTo: `${dialog} [data-settings-tab][aria-current=true]` }, { wait: 300 }] },
+      replica: { url: "/fixture/tabs?variant=nav", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { wait: 300 }] },
+      parts: [{ name: "Active", reference: `${dialog} [data-settings-tab][aria-current=true]`, replica: ".ui-tabs-tab[data-active]" }],
+    },
+    {
+      slug: "menu",
+      state: "open-highlighted",
+      reference: { url: home, setup: [...ready, { focus: "#model-select-trigger" }, { press: "Enter" }, { waitFor: modelMenu }, { wait: 500 }, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { setup: [{ focus: "button:has-text('Account')" }, { press: "Enter" }, { waitFor: ".ui-menu-popup" }, { wait: 500 }, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [{ name: "Highlighted", reference: `${modelMenu} [data-highlighted]`, replica: ".ui-menu-item[data-highlighted]" }],
     },
     {
       slug: "toggle",
@@ -145,6 +351,26 @@ export default {
       reference: { url: home, setup: [...ready, { hover: search }, { waitFor: tooltip }, { wait: 500 }] },
       replica: { setup: [{ hover: "button[data-base-ui-tooltip-trigger]:has-text('Search')" }, { waitFor: ".ui-tooltip-popup" }, { wait: 500 }] },
       parts: [{ name: "Popup", reference: tooltip, replica: ".ui-tooltip-popup" }],
+    },
+    {
+      slug: "table",
+      state: "rest",
+      reference: { url: thread, setup: reply },
+      replica: { url: "/fixture/table" },
+      parts: [
+        { name: "Container", reference: "[data-markdown-table] > div >> nth=0", replica: ".ui-table-container", ignore: ["height", "max-width"] },
+        { name: "Table", reference: "table >> nth=0", replica: ".ui-table", ignore: ["height"] },
+        { name: "Head", reference: "table >> nth=0 >> th >> nth=0", replica: ".ui-table-head >> nth=0", ignore: ["height"] },
+        { name: "Row", reference: "table >> nth=0 >> tbody tr >> nth=0", replica: ".ui-table-body .ui-table-row >> nth=0", ignore: ["height"] },
+        { name: "Cell", reference: "table >> nth=0 >> tbody td >> nth=0", replica: ".ui-table-body .ui-table-cell >> nth=0", ignore: ["height", "max-width", "white-space", "font-variant-numeric"] },
+      ],
+    },
+    {
+      slug: "checkbox",
+      state: "rest",
+      reference: { url: thread, setup: reply },
+      replica: { url: "/fixture/checkbox" },
+      parts: [{ name: "Checkbox", reference: "[role=checkbox]:not([data-checked]) >> nth=0", replica: ".ui-checkbox" }],
     },
     {
       slug: "kbd",

@@ -2,7 +2,7 @@
   "accordion": {
     "source": "measured",
     "from": "The homepage FAQ accordion",
-    "note": "Closed item, trigger and hover fill checked in light and dark. The open panel's 200ms ease-out height and the purple chevron's 90 to 270 degree turn come from the same component's classes."
+    "note": "Closed item, trigger, hover fill, the 3px fg-4 keyboard ring and no ring after a click are checked in light and dark. The open panel's 200ms ease-out height and the purple chevron's 90 to 270 degree turn come from the same component's classes."
   },
   "alert-dialog": {
     "source": "derived",
@@ -56,7 +56,7 @@
   "button": {
     "source": "measured",
     "from": "The Today, Realtime, Performance and Start trial buttons on the public demo dashboard (visitors.now/s/godly.website), and the login page buttons",
-    "note": "Surface, surface hover, primary, primary disabled, ghost, ghost xs, its hover and its disabled state are checked in light and dark. Solid, outline, transparent, destructive and the icon size come from the same variant map."
+    "note": "Surface, surface hover, primary, primary disabled, ghost, ghost xs, its hover and its disabled state are checked in light and dark, plus the keyboard ring (a 4px background gap and a 2px purple-2 ring) on surface, primary, ghost and ghost xs. Clicking any reachable button opens a menu or leaves the page, so no click-focus state is checked. Solid, outline, transparent, destructive and the icon size come from the same variant map."
   },
   "button-group": {
     "source": "derived",
@@ -197,7 +197,7 @@
   "input": {
     "source": "measured",
     "from": "The email field on the login page",
-    "note": "Rest and focus are checked in light and dark. The sm size comes from the input component; the title and description role variants are derived."
+    "note": "Rest, focus and keyboard focus are checked in light and dark; the purple-4 outline and purple-2 ring show on click and on keyboard focus alike. The sm size comes from the input component; the title and description role variants are derived."
   },
   "input-group": {
     "source": "derived",
@@ -219,9 +219,9 @@
     "note": "Line width, colours, hover line and tooltip are measured from the area chart. Visitors has no multi-line chart, so the third series and the dashed style are derived."
   },
   "link": {
-    "source": "derived",
-    "from": "Visitors' nav links and bar list labels",
-    "note": "Colour and hover come from the header nav; the underline variant follows the bar list's hover underline."
+    "source": "measured",
+    "from": "The Register link on the login page (visitors.now/login)",
+    "note": "The accent variant's sky-4 colour, sky-3 hover and the browser's own focus ring are checked in light and dark. The default, muted and underline variants follow the header nav links' fg-3 to fg-4 colours, which were not checked."
   },
   "link-preview": {
     "source": "concept",
@@ -231,7 +231,7 @@
   "menu": {
     "source": "measured",
     "from": "The Today period menu on the public demo dashboard (visitors.now/s/godly.website)",
-    "note": "Popup, item, separator and the open motion are checked in light and dark, with Escape to close."
+    "note": "Popup, item, separator and the open motion are checked in light and dark, with Escape to close, plus the hovered item and the item ArrowDown highlights. The real highlight is a separate element painted behind the item, so those two states compare the item without its fill; the crops show the same bg-3 grey."
   },
   "menubar": {
     "source": "derived",
@@ -370,7 +370,7 @@
   "slider": {
     "source": "measured",
     "from": "The homepage pricing slider",
-    "note": "The thumb is checked in light and dark. The dotted track and gradient fill come from the same slider's classes."
+    "note": "The thumb at rest and on keyboard focus, where the real thumb shows no ring, is checked in light and dark. The dotted track and gradient fill come from the same slider's classes."
   },
   "sources": {
     "source": "concept",
@@ -417,7 +417,7 @@
   "tabs": {
     "source": "measured",
     "from": "The slim tabs on the public demo dashboard (visitors.now/s/godly.website) and the homepage segmented tabs",
-    "note": "Slim list, active and inactive tabs, the hover colour and the segmented list are checked in light and dark. The lined variant comes from the same component."
+    "note": "Slim list, active and inactive tabs, the hover colour, the segmented list and the keyboard rings are checked in light and dark: a 1px blue-1 outline with a 3px blue-1 ring on slim tabs, and a 1px blue-500 outline with a 30% ring on segmented tabs. Neither shows a ring after a click. The real segmented pill is a separate indicator element, so the segmented focus states compare the tab without its fill. The lined variant comes from the same component."
   },
   "tag": {
     "source": "derived",

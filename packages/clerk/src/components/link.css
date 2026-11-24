@@ -9,16 +9,15 @@
     gap: 4px;
     margin: 0;
     padding: 0;
-    border-radius: var(--clerk-radius-sm);
     background: none;
     color: var(--link-fg);
     font-family: inherit;
-    font-size: inherit;
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    line-height: inherit;
+    line-height: var(--line-height-small);
     text-decoration: none;
     cursor: pointer;
-    outline: 0;
+    outline: 3px none var(--clerk-link-ring);
 
     @media (hover: hover) {
       &:hover {
@@ -32,7 +31,8 @@
     }
 
     &:focus-visible {
-      box-shadow: var(--clerk-ring);
+      outline: 1px auto var(--clerk-link-ring);
+      outline-offset: 1px;
     }
   }
 

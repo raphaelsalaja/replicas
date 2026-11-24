@@ -49,6 +49,50 @@ const slideover = "[role=dialog]";
 const newSecret = "main button:has-text('New secret')";
 const newCluster = "main a:has-text('New database cluster'), main button:has-text('New database cluster')";
 const palette = "[role=dialog]:has([cmdk-root])";
+const spec = (value: object) => encodeURIComponent(JSON.stringify(value));
+const generalCard = "form > div.rounded-xl";
+const dangerCard = "div.rounded-xl:has(h3.text-danger)";
+const field = `${generalCard} [data-slot=field]`;
+const sideNav = "main h2:text-is('Settings') + div";
+const sideLink = (label: string) => `${sideNav} a:has(span:text-is('${label}'))`;
+const layoutPage = `/fixture/settings-layout?spec=${spec({
+  height: 600,
+  nav: [
+    {
+      label: "Settings",
+      items: ["General", "Access", "Secrets", "Notifications", "Integrations", "API tokens", "Billing", "Invoices"].map((label) => ({ label, active: label === "General" })),
+    },
+  ],
+  sections: [],
+})}`;
+const layoutItem = (label: string) => `.ui-settings-layout-nav-item:text-is("${label}")`;
+const settingsPage = `/fixture/settings?spec=${spec({
+  width: 753,
+  sections: [
+    {
+      title: "General",
+      description: "General settings related to this organization.",
+      rows: [
+        { label: "Organization name", hint: "The name used to identify your organization.", control: { type: "input", value: "Acme Studio" } },
+        { label: "Organization avatar", hint: "Add an image to identify your organization.", control: { type: "button", label: "Upload file", variant: "white" } },
+        { label: "Enforce two-factor authentication", hint: "Require two-factor authentication to access Acme Studio.", control: { type: "switch" } },
+        { label: "Enable single sign-on", hint: "Single sign-on is available as a paid upgrade.", control: { type: "button", label: "Contact support", variant: "white" } },
+      ],
+    },
+    {
+      title: "Danger",
+      description: "Destructive settings that cannot be undone.",
+      variant: "danger",
+      rows: [
+        {
+          label: "Delete organization",
+          hint: "Deleting your organization permanently deletes all of its applications, environments, and resources.",
+          control: { type: "button", label: "Delete organization", variant: "danger-outline" },
+        },
+      ],
+    },
+  ],
+})}`;
 
 export default {
   style: "laravel",
@@ -59,6 +103,65 @@ export default {
   env: ["LARAVEL_ORG"],
   theme: { mode: "media" },
   targets: [
+    {
+      slug: "settings",
+      state: "general",
+      themes: [...light],
+      reference: { url: general, setup: masked({ waitFor: field }) },
+      replica: { url: settingsPage },
+      parts: [
+        { name: "Section", reference: generalCard, replica: ".ui-settings-section >> nth=0", ignore: ["height"] },
+        { name: "Header", reference: `${generalCard} [data-slot=header]`, replica: ".ui-settings-header >> nth=0", ignore: ["height"] },
+        { name: "Section title", reference: `${generalCard} [data-slot=header] h3`, replica: ".ui-settings-title >> nth=0" },
+        { name: "Description", reference: `${generalCard} [data-slot=header] p`, replica: ".ui-settings-description >> nth=0" },
+        { name: "Group", reference: `${generalCard} [data-slot=content]`, replica: ".ui-settings-group >> nth=0", ignore: ["height"] },
+        { name: "Row", reference: `${field} >> nth=0`, replica: ".ui-settings-row >> nth=0", ignore: ["height"] },
+        { name: "Last row", reference: `${field}:last-child`, replica: ".ui-settings-group >> nth=0 >> .ui-settings-row:last-child", ignore: ["height"] },
+        { name: "Text", reference: `${field} >> nth=0 >> xpath=./div[1]`, replica: ".ui-settings-text >> nth=0", ignore: ["height"] },
+        { name: "Label", reference: `${field} label >> nth=0`, replica: ".ui-settings-label >> nth=0" },
+        { name: "Hint", reference: `${field} p >> nth=0`, replica: ".ui-settings-hint >> nth=0" },
+        { name: "Danger title", reference: `${dangerCard} h3`, replica: ".ui-settings-section >> nth=1 >> .ui-settings-title" },
+        { name: "Danger button", reference: deleteOrg, replica: ".ui-settings-section >> nth=1 >> .ui-button" },
+      ],
+    },
+    {
+      slug: "settings-layout",
+      state: "general",
+      themes: [...light],
+      reference: { url: general, setup: masked({ waitFor: field }) },
+      replica: { url: layoutPage },
+      parts: [
+        { name: "Nav label", reference: "main h2:text-is('Settings')", replica: ".ui-settings-layout-nav-label" },
+        { name: "Nav item", reference: sideLink("Access"), replica: layoutItem("Access") },
+        { name: "Last item", reference: sideLink("Invoices"), replica: layoutItem("Invoices") },
+        { name: "Active", reference: sideLink("General"), replica: layoutItem("General") },
+        { name: "Content", reference: "main [data-slot=container]", replica: ".ui-settings-layout-content", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "settings-layout",
+      state: "nav-hover",
+      themes: [...light],
+      reference: { url: general, setup: masked({ waitFor: field }, { hover: sideLink("Access") }, { wait: 400 }) },
+      replica: { url: layoutPage, setup: [{ hover: layoutItem("Access") }, { wait: 400 }] },
+      parts: [{ name: "Nav item", reference: sideLink("Access"), replica: layoutItem("Access") }],
+    },
+    {
+      slug: "settings-layout",
+      state: "nav-focus-visible",
+      themes: [...light],
+      reference: { url: general, setup: masked({ waitFor: field }, { tabTo: sideLink("Access") }, { wait: 400 }) },
+      replica: { url: layoutPage, setup: [{ tabTo: layoutItem("Access") }, { wait: 400 }] },
+      parts: [{ name: "Nav item", reference: sideLink("Access"), replica: layoutItem("Access") }],
+    },
+    {
+      slug: "settings-layout",
+      state: "nav-focus-pointer",
+      themes: [...light],
+      reference: { url: general, setup: masked({ waitFor: field }, { click: sideLink("General") }, { wait: 1500 }, { mouse: [900, 700] }, { wait: 300 }) },
+      replica: { url: layoutPage, setup: [{ click: layoutItem("General") }, { wait: 300 }, { mouse: [900, 700] }, { wait: 300 }] },
+      parts: [{ name: "Active", reference: sideLink("General"), replica: layoutItem("General") }],
+    },
     {
       slug: "button",
       state: "black",

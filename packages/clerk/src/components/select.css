@@ -9,7 +9,7 @@
     gap: 8px;
     height: 32px;
     margin: 0;
-    padding: 0 12px 0 14px;
+    padding: 7px 14px;
     border: 0;
     border-radius: var(--clerk-radius-md);
     background-color: transparent;
@@ -23,7 +23,7 @@
     user-select: none;
     cursor: pointer;
     outline: 0;
-    transition-property: background-color, color, box-shadow, opacity;
+    transition-property: background-color, background, border-color, color, fill, stroke, opacity, box-shadow, transform;
     transition-duration: var(--duration-controls);
 
     @media (hover: hover) {
@@ -38,6 +38,7 @@
 
     &:focus-visible {
       box-shadow: var(--button-shadow), var(--clerk-ring);
+      transition-duration: var(--duration-focus-ring);
     }
 
     &[data-disabled] {

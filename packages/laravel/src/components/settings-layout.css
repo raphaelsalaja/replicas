@@ -27,16 +27,14 @@
   }
 
   .ui-settings-layout-nav-group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: block;
   }
 
   .ui-settings-layout-nav-label {
     display: flex;
     align-items: center;
-    min-height: 32px;
-    margin-bottom: 12px;
+    height: 32px;
+    margin-bottom: 24px;
     padding-left: 12px;
     color: var(--text-color-strong);
     font-size: var(--text-base);
@@ -59,6 +57,10 @@
     text-decoration: none;
     outline: none;
     cursor: default;
+
+    &:not(:last-child) {
+      margin-bottom: 4px;
+    }
 
     &:hover {
       background-color: var(--background-color-hovered);
@@ -96,7 +98,7 @@
     flex-direction: column;
     gap: 24px;
     min-width: 0;
-    padding: 56px 24px 48px 32px;
+    padding: 56px 24px 80px 32px;
     overflow-y: auto;
 
     & > * {

@@ -47,6 +47,30 @@ const frame = [
 const type = ["color", "font-size", "font-weight", "line-height", "letter-spacing", "caret-color"];
 const padding = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
 const chevron = ["padding-right", "background-image", "background-position", "background-repeat", "background-size"];
+const outline = ["outline-style", "outline-width", "outline-color", "outline-offset"];
+
+const spec = (value: unknown) => encodeURIComponent(JSON.stringify(value));
+const settings = `/fixture/settings?spec=${spec({
+  width: 732,
+  sections: [
+    { rows: [{ label: "Make your app free to interact", hint: "Sponsor user transactions.", control: { type: "button", label: "Enable Sponsorships", variant: "white" } }] },
+    { title: "Configuration", rows: [{ label: "Graph", control: { type: "text", value: "None" } }] },
+  ],
+})}`;
+const layout = (active: string) =>
+  `/fixture/settings-layout?spec=${spec({
+    height: 664,
+    title: "Apps",
+    nav: [
+      { items: [{ label: "Apps", active: active === "Apps" || undefined }] },
+      { label: "Your Contracts", items: ["Feeds", "Graphs", "Groups", "Usernames", "Sponsorship"].map((label) => ({ label, active: label === active || undefined })) },
+    ],
+    sections: [],
+  })}`;
+const panel = '[class*="5JMomq__panel"]';
+const link = (href: string) => `aside a[href="${href}"]`;
+const item = (name: string) => `.ui-settings-layout-nav-item:has-text("${name}")`;
+const iconSlot = ["padding-left"];
 
 export default {
   style: "lens",
@@ -56,6 +80,149 @@ export default {
   env: ["LENS_APP"],
   theme: { mode: "media" },
   targets: [
+    {
+      slug: "settings",
+      state: "rest",
+      themes,
+      reference: { url: detail, setup: ready },
+      replica: { url: settings },
+      parts: [
+        { name: "Group", reference: panel, replica: ".ui-settings-group", ignore: [...padding, "row-gap", "column-gap"] },
+        {
+          name: "Row",
+          reference: panel,
+          replica: ".ui-settings-row",
+          ignore: ["height", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "background-color"],
+        },
+        { name: "Label", reference: `${panel} h5`, replica: ".ui-settings-label" },
+        { name: "Hint", reference: `${panel} p`, replica: ".ui-settings-hint" },
+        { name: "Title", reference: '[class*="7Xdsua__header"] p > span:text-is("Configuration")', replica: ".ui-settings-title" },
+      ],
+    },
+    {
+      slug: "settings-layout",
+      state: "rest",
+      themes,
+      reference: { url: apps, setup: list },
+      replica: { url: layout("Apps") },
+      parts: [
+        { name: "Nav", reference: '[class*="B3lG5a__menu"]', replica: ".ui-settings-layout-nav", ignore: ["padding-left", "padding-right", "height"] },
+        { name: "Nav inner", reference: 'aside[class*="6H6AiW__menu"]', replica: ".ui-settings-layout-nav", ignore: ["padding-top", "padding-bottom", "padding-left", "background-color", "height", "transition", "border-right-width", "border-right-style", "border-right-color"] },
+        { name: "NavLabel", reference: '[class*="6H6AiW__label"]', replica: ".ui-settings-layout-nav-label" },
+        { name: "NavItem", reference: link("/feeds"), replica: item("Feeds"), ignore: iconSlot },
+        { name: "Content", reference: '[class*="B3lG5a__content"]', replica: ".ui-settings-layout-content", ignore: ["height"] },
+        { name: "Title", reference: '[class*="to4nYa__header"] h1', replica: ".ui-settings-layout-title" },
+      ],
+    },
+    {
+      slug: "settings-layout",
+      state: "item-hover",
+      themes,
+      reference: { url: apps, setup: list },
+      replica: { url: layout("Apps") },
+      force: ["hover"],
+      parts: [{ name: "NavItem", reference: link("/feeds"), replica: item("Feeds"), ignore: iconSlot }],
+    },
+    {
+      slug: "settings-layout",
+      state: "item-active",
+      themes,
+      reference: { url: apps, setup: list },
+      replica: { url: layout("Apps") },
+      parts: [{ name: "NavItem", reference: link("/apps"), replica: item("Apps"), ignore: iconSlot }],
+    },
+    {
+      slug: "settings-layout",
+      state: "item-focus-visible",
+      themes,
+      reference: { url: apps, setup: [...list, { tabTo: link("/feeds") }, { wait: 300 }] },
+      replica: { url: layout("Apps"), setup: [{ tabTo: item("Feeds") }, { wait: 300 }] },
+      parts: [{ name: "NavItem", reference: link("/feeds"), replica: item("Feeds"), ignore: iconSlot }],
+    },
+    {
+      slug: "button",
+      state: "white-focus-visible",
+      themes,
+      reference: { url: detail, setup: [...ready, { tabTo: white }, { wait: 300 }] },
+      replica: { url: "/fixture/button?variant=white&children=Copy%20Address", setup: [{ tabTo: ".ui-button" }, { wait: 300 }] },
+      parts: [{ name: "Button", reference: white, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "white-focus-pointer",
+      themes,
+      reference: { url: detail, setup: [...ready, { click: white }, { mouse: [4, 4] }, { wait: 400 }] },
+      replica: { url: "/fixture/button?variant=white&children=Copy%20Address", setup: [{ click: ".ui-button" }, { mouse: [4, 4] }, { wait: 400 }] },
+      parts: [{ name: "Button", reference: white, replica: ".ui-button" }],
+    },
+    {
+      slug: "input",
+      state: "focus-visible",
+      themes,
+      reference: { url: create, setup: [...form, { tabTo: "input#metadata\\.name" }, { wait: 300 }] },
+      replica: { url: "/fixture/input?placeholder=App%20Name", setup: [{ tabTo: ".ui-input" }, { wait: 300 }] },
+      parts: [
+        { name: "Frame", reference: "[data-lens-input-container]:has(input#metadata\\.name)", replica: ".ui-input", ignore: [...type, ...padding, "display", "align-items", "column-gap", "row-gap"] },
+        { name: "Input", reference: "input#metadata\\.name", replica: ".ui-input", ignore: [...frame, ...outline] },
+      ],
+    },
+    {
+      slug: "textarea",
+      state: "focus-visible",
+      themes,
+      reference: { url: create, setup: [...form, { tabTo: "textarea#metadata\\.description" }, { wait: 300 }] },
+      replica: { url: "/fixture/textarea?placeholder=App%20Description&rows=4", setup: [{ tabTo: ".ui-textarea" }, { wait: 300 }] },
+      parts: [
+        { name: "Frame", reference: "[data-lens-input-container]:has(textarea)", replica: ".ui-textarea", ignore: [...type, ...padding, "display", "align-items", "column-gap", "row-gap", "height", "min-height"] },
+        { name: "Textarea", reference: "textarea#metadata\\.description", replica: ".ui-textarea", ignore: [...frame, ...outline, "height"] },
+      ],
+    },
+    {
+      slug: "select",
+      state: "profile-focus-visible",
+      themes,
+      reference: { url: detail, setup: [...ready, { tabTo: profile }, { wait: 300 }] },
+      replica: { url: "/fixture/select?variant=profile", setup: [{ tabTo: ".ui-select-trigger" }, { wait: 300 }] },
+      parts: [{ name: "Trigger", reference: profile, replica: ".ui-select-trigger", ignore: chevron }],
+    },
+    {
+      slug: "switch",
+      state: "focus-visible",
+      themes,
+      reference: { url: detail, setup: [...ready, { tabTo: toggle }, { wait: 300 }] },
+      replica: { url: "/fixture/switch", setup: [{ tabTo: ".ui-switch" }, { wait: 300 }] },
+      parts: [
+        { name: "Track", reference: toggle, replica: ".ui-switch" },
+        { name: "Thumb", reference: `${toggle}::after`, replica: ".ui-switch-thumb" },
+      ],
+    },
+    {
+      slug: "tabs",
+      state: "focus-visible",
+      themes,
+      reference: { url: detail, setup: [...ready, { tabTo: active }, { wait: 300 }] },
+      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { wait: 300 }] },
+      parts: [
+        { name: "Active", reference: active, replica: ".ui-tabs-tab[data-active]", ignore: ["content"] },
+        { name: "Underline", reference: `${active} [class*="UlixXW__underline"]`, replica: ".ui-tabs-tab[data-active]::after" },
+      ],
+    },
+    {
+      slug: "checkbox",
+      state: "focus-visible",
+      themes,
+      reference: { url: detail, setup: [...owner, { tabTo: '[role="dialog"] button[role="checkbox"]' }, { wait: 300 }] },
+      replica: { url: "/fixture/checkbox", setup: [{ tabTo: ".ui-checkbox" }, { wait: 300 }] },
+      parts: [{ name: "Box", reference: '[role="dialog"] button[role="checkbox"]', replica: ".ui-checkbox" }],
+    },
+    {
+      slug: "menu",
+      state: "item-highlighted",
+      themes,
+      reference: { url: detail, setup: [...menu, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { setup: [...replicaMenu, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [{ name: "Item", reference: '[role="menu"] [role="menuitem"][data-highlighted]', replica: ".ui-menu-item[data-highlighted]" }],
+    },
     {
       slug: "button",
       state: "white",

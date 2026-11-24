@@ -55,6 +55,9 @@
     }
 
     &:focus-visible {
+      outline: 2px solid transparent;
+      outline-offset: 0;
+      background-color: var(--ca-bacIntTra);
       box-shadow: var(--c-focSha);
     }
 
@@ -108,7 +111,6 @@
       margin: 0;
       padding: 0 10px;
       border-radius: var(--radius-rounded);
-      color: var(--c-texSec);
       line-height: 18px;
 
       &::after {

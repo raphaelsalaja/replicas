@@ -2,19 +2,19 @@
   .ui-skeleton {
     position: relative;
     display: block;
+    min-height: 24px;
     overflow: hidden;
     border-radius: 5px;
-    background-color: var(--ds-gray-100);
 
     &::after {
       content: "";
       position: absolute;
       inset: 0 -200% 0 0;
       background-image: linear-gradient(
-        to right,
-        var(--ds-gray-100),
-        var(--ds-gray-200),
-        var(--ds-gray-100)
+        to right in oklab,
+        var(--ds-gray-100) 0%,
+        var(--ds-gray-200) 50%,
+        var(--ds-gray-100) 100%
       );
       background-size: 50% 100%;
       animation: geist-skeleton-shimmer var(--duration-skeleton) ease-in-out infinite reverse;

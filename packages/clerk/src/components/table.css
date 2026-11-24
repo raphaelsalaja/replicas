@@ -23,6 +23,7 @@
   }
 
   .ui-table-head {
+    box-sizing: border-box;
     padding: 8px 16px 8px 8px;
     color: rgb(from var(--clerk-foreground) r g b / 0.62);
     font-size: var(--font-size-mini);

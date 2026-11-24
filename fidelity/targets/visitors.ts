@@ -17,6 +17,15 @@ const performance = 'button[data-slot=button]:has-text("Performance")';
 const pagesCard = "[data-slot=card] >> nth=2";
 const menuPopup = "[data-slot=dropdown-menu-content]";
 const callSite = ["padding-right", "column-gap", "row-gap"];
+const ghostLogin = "button[data-slot=button][type=button] >> nth=0";
+const slimTab = (n: number) => `[data-slot=tabs-list] >> nth=0 >> [data-slot=tabs-trigger] >> nth=${n}`;
+const segmentedTab = (n: number) => `[data-slot=marketing-tabs-list] >> nth=0 >> [data-slot=marketing-tabs-trigger] >> nth=${n}`;
+const closedTrigger = "[data-slot=accordion-item][data-closed] >> nth=0 >> [data-slot=accordion-trigger]";
+const replicaClosedTrigger = ".ui-accordion > [data-closed] >> nth=0 >> .ui-accordion-trigger";
+const tag = (selector: string): Step => ({ evaluate: `document.querySelector('${selector}')?.setAttribute('data-probe', '')` });
+const focused: Step[] = [{ wait: 300 }];
+const register = 'a:has-text("Register")';
+const registerFixture = "/fixture/link?href=%23&variant=accent&children=Register";
 
 export default {
   style: "visitors",
@@ -240,6 +249,150 @@ export default {
         reference: [{ press: "Escape" }, { wait: 400 }, { click: today }],
         replica: [{ press: "Escape" }, { wait: 400 }, { click: ".ui-button" }],
       },
+    },
+    {
+      slug: "menu",
+      state: "item-highlighted",
+      reference: page(demo, { click: today }, { wait: 500 }, { press: "ArrowDown" }, { wait: 300 }),
+      replica: { url: "/fixture/menu", setup: [{ click: ".ui-button" }, { wait: 500 }, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [
+        {
+          name: "Item",
+          reference: `${menuPopup} >> [data-slot=dropdown-menu-item][data-highlighted]`,
+          replica: ".ui-menu-item[data-highlighted]",
+          ignore: ["width", "background-color"],
+        },
+      ],
+    },
+    {
+      slug: "menu",
+      state: "item-hover",
+      reference: page(demo, { click: today }, { wait: 500 }, { hover: `${menuPopup} >> [data-slot=dropdown-menu-item] >> nth=1` }, { wait: 300 }),
+      replica: { url: "/fixture/menu", setup: [{ click: ".ui-button" }, { wait: 500 }, { hover: ".ui-menu-item >> nth=1" }, { wait: 300 }] },
+      parts: [
+        {
+          name: "Item",
+          reference: `${menuPopup} >> [data-slot=dropdown-menu-item] >> nth=1`,
+          replica: ".ui-menu-item >> nth=1",
+          ignore: ["width", "background-color"],
+        },
+      ],
+    },
+    {
+      slug: "button",
+      state: "surface-focus-visible",
+      reference: page(demo, { tabTo: today }, ...focused),
+      replica: { url: "/fixture/button?variant=surface&size=sm&children=Today", setup: [{ tabTo: ".ui-button" }, ...focused] },
+      parts: [{ name: "Button", reference: today, replica: ".ui-button", ignore: ["column-gap", "row-gap"] }],
+    },
+    {
+      slug: "button",
+      state: "primary-focus-visible",
+      reference: page(demo, { tabTo: trial }, ...focused),
+      replica: { url: "/fixture/button?variant=primary&size=sm&children=Start%20trial", setup: [{ tabTo: ".ui-button" }, ...focused] },
+      parts: [{ name: "Button", reference: trial, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "ghost-xs-focus-visible",
+      reference: page(demo, { tabTo: realtime }, ...focused),
+      replica: { url: "/fixture/button?variant=ghost&size=xs&children=Realtime", setup: [{ tabTo: ".ui-button" }, ...focused] },
+      parts: [{ name: "Button", reference: realtime, replica: ".ui-button", ignore: callSite }],
+    },
+    {
+      slug: "button",
+      state: "ghost-focus-visible",
+      reference: page(`${site}/login`, blur, { tabTo: ghostLogin }, ...focused),
+      replica: { url: "/fixture/button?variant=ghost&size=default&children=Continue", setup: [{ tabTo: ".ui-button" }, ...focused] },
+      parts: [{ name: "Button", reference: ghostLogin, replica: ".ui-button" }],
+    },
+    {
+      slug: "input",
+      state: "focus-visible",
+      reference: page(`${site}/login`, blur, { tabTo: "input[type=email]" }, ...focused),
+      replica: { url: "/fixture/input?placeholder=Email%20address", setup: [{ tabTo: ".ui-input" }, ...focused] },
+      parts: [{ name: "Input", reference: "input[type=email]", replica: ".ui-input" }],
+    },
+    {
+      slug: "tabs",
+      state: "slim-focus-visible",
+      reference: page(demo, { tabTo: "[data-slot=tabs-trigger][data-active] >> nth=0" }, ...focused),
+      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, ...focused] },
+      parts: [{ name: "Active", reference: "[data-slot=tabs-trigger][data-active] >> nth=0", replica: ".ui-tabs-tab[data-active]" }],
+    },
+    {
+      slug: "tabs",
+      state: "slim-focus-pointer",
+      reference: page(demo, { click: slimTab(1) }, { mouse: [0, 0] }, ...focused),
+      replica: { url: "/fixture/tabs", setup: [{ click: ".ui-tabs-tab >> nth=1" }, { mouse: [0, 0] }, ...focused] },
+      parts: [{ name: "Active", reference: slimTab(1), replica: ".ui-tabs-tab >> nth=1" }],
+    },
+    {
+      slug: "tabs",
+      state: "segmented-focus-visible",
+      reference: page(site, ...reveal("[data-slot=marketing-tabs-list]"), { tabTo: segmentedTab(0) }, ...focused),
+      replica: { url: "/fixture/tabs?variant=segmented", setup: [{ tabTo: ".ui-tabs-tab >> nth=0" }, ...focused] },
+      parts: [{ name: "Tab", reference: segmentedTab(0), replica: ".ui-tabs-tab >> nth=0", ignore: ["padding-right", "width", "background-color"] }],
+    },
+    {
+      slug: "tabs",
+      state: "segmented-focus-pointer",
+      reference: page(site, ...reveal("[data-slot=marketing-tabs-list]"), { click: segmentedTab(1) }, { mouse: [0, 0] }, ...focused),
+      replica: { url: "/fixture/tabs?variant=segmented", setup: [{ click: ".ui-tabs-tab >> nth=1" }, { mouse: [0, 0] }, ...focused] },
+      parts: [{ name: "Tab", reference: segmentedTab(1), replica: ".ui-tabs-tab >> nth=1", ignore: ["padding-right", "width", "background-color"] }],
+    },
+    {
+      slug: "accordion",
+      state: "trigger-focus-visible",
+      reference: page(site, ...reveal("[data-slot=accordion]"), { tabTo: closedTrigger }, ...focused),
+      replica: { url: "/fixture/accordion", setup: [{ tabTo: replicaClosedTrigger }, ...focused] },
+      parts: [{ name: "Trigger", reference: closedTrigger, replica: replicaClosedTrigger, ignore: ["height"] }],
+    },
+    {
+      slug: "accordion",
+      state: "trigger-focus-pointer",
+      reference: page(
+        site,
+        ...reveal("[data-slot=accordion]"),
+        tag("[data-slot=accordion-item][data-closed] [data-slot=accordion-trigger]"),
+        { click: "[data-probe]" },
+        { mouse: [0, 0] },
+        ...focused,
+      ),
+      replica: {
+        url: "/fixture/accordion",
+        setup: [tag(".ui-accordion > [data-closed] .ui-accordion-trigger"), { click: "[data-probe]" }, { mouse: [0, 0] }, ...focused],
+      },
+      parts: [{ name: "Trigger", reference: "[data-probe]", replica: "[data-probe]", ignore: ["height"] }],
+    },
+    {
+      slug: "slider",
+      state: "thumb-focus-visible",
+      reference: page(site, ...reveal("[role=slider]"), { tabTo: "[role=slider] >> nth=0" }, ...focused),
+      replica: { url: "/fixture/slider", setup: [{ tabTo: ".ui-slider-thumb" }, ...focused] },
+      parts: [{ name: "Thumb", reference: "[role=slider] >> nth=0", replica: ".ui-slider-thumb" }],
+    },
+    {
+      slug: "link",
+      state: "accent",
+      reference: page(`${site}/login`, blur),
+      replica: { url: registerFixture },
+      parts: [{ name: "Link", reference: register, replica: ".ui-link" }],
+    },
+    {
+      slug: "link",
+      state: "accent-hover",
+      reference: page(`${site}/login`, blur),
+      replica: { url: registerFixture },
+      force: ["hover"],
+      parts: [{ name: "Link", reference: register, replica: ".ui-link" }],
+    },
+    {
+      slug: "link",
+      state: "accent-focus-visible",
+      reference: page(`${site}/login`, blur, { tabTo: register }, ...focused),
+      replica: { url: registerFixture, setup: [{ tabTo: ".ui-link" }, ...focused] },
+      parts: [{ name: "Link", reference: register, replica: ".ui-link" }],
     },
   ],
 } satisfies StyleTargets;

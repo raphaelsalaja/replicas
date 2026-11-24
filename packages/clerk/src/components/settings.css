@@ -44,7 +44,9 @@
     &[data-variant="danger"] .ui-settings-control .ui-button {
       --button-shadow: 0 0 #0000;
       --button-fg: var(--clerk-danger);
-      --button-ring: 0 0 0 4px var(--clerk-danger-200);
+
+      height: 30px;
+      padding: 6px 12px 6px 10px;
 
       @media (hover: hover) {
         &:hover {

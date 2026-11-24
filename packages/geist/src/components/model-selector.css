@@ -189,7 +189,7 @@
     height: 20px;
     padding: 0 8px;
     border-radius: var(--radius-rounded);
-    background-color: oklch(from var(--ds-blue-200) 0.94 calc(c * 1.3) h);
+    background-color: oklch(from color-mix(in oklch, var(--ds-blue-200), var(--ds-blue-700) 0%) 0.94 calc(c * 1.3) h);
     color: var(--ds-blue-900);
     font-size: 11px;
     font-weight: var(--font-weight-medium);
@@ -215,7 +215,7 @@
   }
 
   &[data-theme="dark"] .ui-model-selector-badge {
-    background-color: oklch(from var(--ds-blue-200) 0.27 calc(c * 1.3) h);
+    background-color: oklch(from color-mix(in oklch, var(--ds-blue-200), var(--ds-blue-700) 0%) 0.27 calc(c * 1.3) h);
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -13,6 +13,19 @@ const tabs = "ul[role=tablist][data-component-part=tabs-list]";
 const badge = (color: string) =>
   `span[data-badge][data-color=${color}][data-size=md][data-shape=rounded][data-stroke=false][data-disabled=false]`;
 const card = 'div.card:has(> [data-component-part=card-content-container] [data-component-part=card-title]:text-is("Card title"))';
+const focus = (selector: string): Step[] => [{ tabTo: selector }, { wait: 400 }];
+const signup = 'a[data-component-item=link][href="/signup"]';
+const signupBox = `${signup} [data-component-item=link-box]`;
+const accordions = `${docs}/accordions`;
+const summary = "[data-component-part=accordion-button] >> nth=0";
+const note = "[data-callout-type=note]";
+const more = "#page-context-menu button[aria-haspopup]";
+const language = "#localization-select-trigger";
+const openMenu: Step[] = [{ click: more }, { waitFor: "[role=menu]" }, { wait: 500 }, { mouse: [4, 4] }];
+const openLanguage: Step[] = [{ click: language }, { waitFor: "#localization-select-content" }, { wait: 500 }, { mouse: [4, 4] }];
+const replicaMenu: Step[] = [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 500 }, { mouse: [4, 4] }];
+const replicaSelect: Step[] = [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 500 }, { mouse: [4, 4] }];
+const inherited = ["color", "font-size", "font-weight", "line-height"];
 
 export default {
   style: "mintlify",
@@ -102,6 +115,188 @@ export default {
         { name: "Card", reference: card, replica: ".ui-card", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap"] },
         { name: "Title", reference: `${card} [data-component-part=card-title]`, replica: ".ui-card-title" },
         { name: "Description", reference: `${card} [data-component-part=card-content]`, replica: ".ui-card-description", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "button",
+      state: "secondary-focus-visible",
+      reference: { url: login, setup: [...blur, ...focus(secondary)] },
+      replica: { url: "/fixture/button?variant=secondary&size=base&children=Continue%20with%20email", setup: focus(".ui-button") },
+      parts: [{ name: "Button", reference: secondary, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "primary-disabled",
+      reference: { url: login, setup: blur },
+      replica: { url: "/fixture/button?variant=primary&size=base&disabled=true&children=Continue" },
+      parts: [{ name: "Button", reference: primary, replica: ".ui-button" }],
+    },
+    {
+      slug: "input",
+      state: "hover",
+      reference: { url: login, setup: [...blur, { hover: frame }, { wait: 300 }] },
+      replica: { url: "/fixture/input?size=base&placeholder=name%40email.com", setup: [{ hover: ".ui-input" }, { wait: 300 }] },
+      parts: [{ name: "Frame", reference: frame, replica: ".ui-input", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "color", "font-size", "line-height", "letter-spacing"] }],
+    },
+    {
+      slug: "input",
+      state: "focus-visible",
+      reference: { url: login, setup: [...blur, ...focus(email)] },
+      replica: { url: "/fixture/input?size=base&placeholder=name%40email.com", setup: focus(".ui-input") },
+      parts: [{ name: "Frame", reference: frame, replica: ".ui-input", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "color", "font-size", "line-height", "letter-spacing"] }],
+    },
+    {
+      slug: "link",
+      state: "rest",
+      reference: { url: login, setup: blur },
+      replica: { url: "/fixture/link?href=%23&children=Get%20started" },
+      parts: [{ name: "Link", reference: signupBox, replica: ".ui-link" }],
+    },
+    {
+      slug: "link",
+      state: "hover",
+      reference: { url: login, setup: [...blur, { hover: signup }, { wait: 300 }] },
+      replica: { url: "/fixture/link?href=%23&children=Get%20started", setup: [{ hover: ".ui-link" }, { wait: 300 }] },
+      parts: [{ name: "Link", reference: signupBox, replica: ".ui-link" }],
+    },
+    {
+      slug: "link",
+      state: "focus-visible",
+      reference: { url: login, setup: [...blur, ...focus(signup)] },
+      replica: { url: "/fixture/link?href=%23&children=Get%20started", setup: focus(".ui-link") },
+      parts: [{ name: "Link", reference: signupBox, replica: ".ui-link" }],
+    },
+    {
+      slug: "label",
+      state: "rest",
+      reference: { url: login, setup: blur },
+      replica: { url: "/fixture/label?children=Enter%20your%20email" },
+      parts: [{ name: "Label", reference: "label[data-component-item=input-label] >> nth=0", replica: ".ui-label" }],
+    },
+    {
+      slug: "separator",
+      state: "rest",
+      reference: { url: login, setup: blur },
+      replica: { url: "/fixture/separator" },
+      parts: [{ name: "Line", reference: "[data-component-item=divider-line] >> nth=0", replica: ".ui-separator" }],
+    },
+    {
+      slug: "accordion",
+      state: "rest",
+      reference: { url: accordions },
+      parts: [
+        { name: "Root", reference: "details.accordion >> nth=0", replica: ".ui-accordion >> nth=0", ignore: ["height"] },
+        { name: "Trigger", reference: summary, replica: ".ui-accordion-trigger >> nth=0" },
+      ],
+    },
+    {
+      slug: "accordion",
+      state: "hover",
+      reference: { url: accordions, setup: [{ hover: summary }, { wait: 300 }] },
+      replica: { setup: [{ hover: ".ui-accordion-trigger >> nth=0" }, { wait: 300 }] },
+      parts: [{ name: "Trigger", reference: summary, replica: ".ui-accordion-trigger >> nth=0" }],
+    },
+    {
+      slug: "accordion",
+      state: "focus-visible",
+      reference: { url: accordions, setup: focus(summary) },
+      replica: { setup: focus(".ui-accordion-trigger >> nth=0") },
+      parts: [{ name: "Trigger", reference: summary, replica: ".ui-accordion-trigger >> nth=0" }],
+    },
+    {
+      slug: "banner",
+      state: "note",
+      reference: { url: `${docs}/callouts` },
+      replica: { url: "/fixture/banner?variant=note&children=Note" },
+      parts: [
+        { name: "Banner", reference: note, replica: ".ui-banner", ignore: ["height", ...inherited] },
+        { name: "Content", reference: `${note} [data-component-part=callout-content]`, replica: ".ui-banner-description", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "tag",
+      state: "rest",
+      reference: { url: `${docs}/fields` },
+      replica: { url: "/fixture/tag?children=string" },
+      parts: [{ name: "Tag", reference: "[data-component-part=field-info-pill] >> nth=0", replica: ".ui-tag" }],
+    },
+    {
+      slug: "tag",
+      state: "required",
+      reference: { url: `${docs}/fields` },
+      replica: { url: "/fixture/tag?variant=required&children=required" },
+      parts: [{ name: "Tag", reference: "[data-component-part=field-required-pill] >> nth=0", replica: ".ui-tag" }],
+    },
+    {
+      slug: "tabs",
+      state: "hover",
+      reference: { url: `${docs}/tabs`, setup: [{ hover: `${tabs} [data-component-part=tab-button][data-active=false] >> nth=0` }, { wait: 300 }] },
+      replica: { url: "/fixture/tabs", setup: [{ hover: ".ui-tabs-tab:not([data-active]) >> nth=0" }, { wait: 300 }] },
+      parts: [{ name: "Tab", reference: `${tabs} [data-component-part=tab-button][data-active=false] >> nth=0`, replica: ".ui-tabs-tab:not([data-active]) >> nth=0" }],
+    },
+    {
+      slug: "menu",
+      state: "open",
+      reference: { url: accordions, setup: openMenu },
+      replica: { setup: replicaMenu },
+      parts: [
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["height"] },
+        { name: "Item", reference: "[role=menuitem]:not([data-highlighted]) >> nth=1", replica: ".ui-menu-item:not([data-highlighted]) >> nth=1", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "menu",
+      state: "highlighted",
+      reference: { url: accordions, setup: [...openMenu, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { setup: [...replicaMenu, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [{ name: "Item", reference: "[role=menuitem][data-highlighted]", replica: ".ui-menu-item[data-highlighted]", ignore: ["height"] }],
+    },
+    {
+      slug: "select",
+      state: "rest",
+      reference: { url: accordions },
+      replica: { url: "/fixture/select" },
+      parts: [{ name: "Trigger", reference: language, replica: ".ui-select-trigger" }],
+    },
+    {
+      slug: "select",
+      state: "hover",
+      reference: { url: accordions, setup: [{ hover: language }, { wait: 300 }] },
+      replica: { url: "/fixture/select", setup: [{ hover: ".ui-select-trigger" }, { wait: 300 }] },
+      parts: [{ name: "Trigger", reference: language, replica: ".ui-select-trigger" }],
+    },
+    {
+      slug: "select",
+      state: "focus-visible",
+      reference: { url: accordions, setup: focus(language) },
+      replica: { url: "/fixture/select", setup: focus(".ui-select-trigger") },
+      parts: [{ name: "Trigger", reference: language, replica: ".ui-select-trigger" }],
+    },
+    {
+      slug: "select",
+      state: "open",
+      reference: { url: accordions, setup: openLanguage },
+      replica: { url: "/fixture/select", setup: replicaSelect },
+      parts: [
+        { name: "Popup", reference: "#localization-select-content", replica: ".ui-select-popup", ignore: ["height"] },
+        { name: "Item", reference: "[data-component-part=localization-select-item] >> nth=1", replica: ".ui-select-item >> nth=1" },
+      ],
+    },
+    {
+      slug: "select",
+      state: "highlighted",
+      reference: { url: accordions, setup: [...openLanguage, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { url: "/fixture/select", setup: [...replicaSelect, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [{ name: "Item", reference: "[data-component-part=localization-select-item][data-highlighted]", replica: ".ui-select-item[data-highlighted]" }],
+    },
+    {
+      slug: "command-palette",
+      state: "open",
+      reference: { url: accordions, setup: [{ click: "#search-bar-entry" }, { waitFor: "[data-component-part=search-modal]" }, { wait: 800 }] },
+      replica: { setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette" }, { wait: 800 }] },
+      parts: [
+        { name: "Popup", reference: "[data-component-part=search-modal]", replica: ".ui-command-palette", ignore: ["height"] },
+        { name: "Input", reference: "#search-input", replica: ".ui-command-palette-input" },
       ],
     },
   ],

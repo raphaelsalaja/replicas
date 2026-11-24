@@ -17,11 +17,12 @@
   }
 
   .ui-settings-header {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 2px;
-    min-height: 40px;
+    min-height: 46px;
     padding-bottom: 6px;
     border-bottom: 1px solid var(--border-secondary);
   }
@@ -54,18 +55,27 @@
   }
 
   .ui-settings-row {
+    position: relative;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
     padding: 12px 0;
 
-    & + .ui-settings-row {
-      border-top: 1px solid var(--border-secondary);
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      background-color: var(--border-secondary);
     }
   }
 
   .ui-settings-text {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -77,15 +87,15 @@
     color: var(--text-primary);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-small);
+    line-height: var(--line-height-settings);
   }
 
   .ui-settings-hint {
     margin: 0;
     color: var(--codex-description);
-    font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-normal);
-    line-height: var(--line-height-mini);
+    font-size: var(--font-size-small);
+    font-weight: 400;
+    line-height: var(--line-height-settings);
   }
 
   .ui-settings-control {
@@ -99,6 +109,11 @@
     .ui-input {
       width: 240px;
     }
+
+    & > span {
+      color: var(--codex-description);
+      line-height: var(--line-height-settings);
+    }
   }
 
   :is(.ui-settings-control, .ui-settings-footer) .ui-button {
@@ -107,6 +122,9 @@
 
     border-radius: var(--radius-lg);
     font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
+    transition: none;
   }
 
   .ui-settings-footer {
