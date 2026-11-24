@@ -32,6 +32,14 @@ const handleLink = "/fixture/link?variant=muted&href=%23&children=%40acme";
 const pills = `${dialog} [role=group][aria-label='App categories']`;
 const codeCard = "[data-code-card] >> nth=0";
 const group = ".ui-toggle-group-group[data-variant=default] >> nth=0";
+const composerForm = "form[data-composer]";
+const blur: Step = { evaluate: "document.activeElement && document.activeElement.blur()" };
+const suggestionRow = "[data-slot=composer-suggestion] >> nth=0";
+const modelTrigger = "#model-select-trigger";
+const thoughtToggle = "[data-testid=conversation-thought-toggle]";
+const sourcesToggle = "[data-testid=conversation-response-sources]";
+const bashCard = "[data-code-card] >> nth=1";
+const profileImage = "[aria-label^='Account menu for'] img";
 const sending = `${dialog} section:has(> h3:text-is("Sending"))`;
 const voice = `${dialog} section:has(> h3:text-is("Voice"))`;
 const spec = (value: object) => encodeURIComponent(JSON.stringify(value));
@@ -480,6 +488,161 @@ export default {
         { name: "Header", reference: `${codeCard} >> xpath=./*[1]`, replica: ".ui-code-block-header >> nth=0" },
         { name: "Content", reference: `${codeCard} >> pre`, replica: ".ui-code-block-content >> nth=0", ignore: ["height"] },
       ],
+    },
+    {
+      slug: "prompt-input",
+      state: "rest",
+      reference: { url: home, setup: [...ready, blur, { mouse: [4, 400] }, { wait: 400 }] },
+      replica: { setup: [blur, { mouse: [4, 400] }, { wait: 400 }] },
+      parts: [
+        { name: "Composer", reference: composerForm, replica: ".ui-prompt-input >> nth=0", ignore: ["height"] },
+        { name: "Field", reference: composer, replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "prompt-input",
+      state: "focus-visible",
+      reference: { url: home, setup: [...ready, blur, { tabTo: composer }, { wait: 400 }] },
+      replica: { setup: [{ tabTo: ".ui-prompt-input-textarea >> nth=0" }, { wait: 400 }] },
+      parts: [
+        { name: "Composer", reference: composerForm, replica: ".ui-prompt-input >> nth=0", ignore: ["height"] },
+        { name: "Field", reference: composer, replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "suggestion",
+      state: "rest",
+      reference: { url: home, setup: [...ready, { waitFor: suggestionRow }] },
+      parts: [{ name: "Row", reference: suggestionRow, replica: ".ui-suggestion >> nth=0" }],
+    },
+    {
+      slug: "suggestion",
+      state: "hover",
+      reference: { url: home, setup: [...ready, { waitFor: suggestionRow }, { hover: suggestionRow }, { wait: 400 }] },
+      replica: { setup: [{ hover: ".ui-suggestion >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Row", reference: suggestionRow, replica: ".ui-suggestion >> nth=0" }],
+    },
+    {
+      slug: "suggestion",
+      state: "focus-visible",
+      reference: { url: home, setup: [...ready, { waitFor: suggestionRow }, { tabTo: suggestionRow }, { wait: 400 }] },
+      replica: { setup: [{ tabTo: ".ui-suggestion >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Row", reference: suggestionRow, replica: ".ui-suggestion >> nth=0" }],
+    },
+    {
+      slug: "model-selector",
+      state: "rest",
+      reference: { url: home, setup: [...ready, { mouse: [4, 400] }] },
+      parts: [{ name: "Trigger", reference: modelTrigger, replica: ".ui-model-selector-trigger >> nth=0" }],
+    },
+    {
+      slug: "model-selector",
+      state: "hover",
+      reference: { url: home, setup: [...ready, { hover: modelTrigger }, { wait: 400 }] },
+      replica: { setup: [{ hover: ".ui-model-selector-trigger >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: modelTrigger, replica: ".ui-model-selector-trigger >> nth=0" }],
+    },
+    {
+      slug: "model-selector",
+      state: "focus-visible",
+      reference: { url: home, setup: [...ready, { tabTo: modelTrigger }, { wait: 400 }] },
+      replica: { setup: [{ tabTo: ".ui-model-selector-trigger >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: modelTrigger, replica: ".ui-model-selector-trigger >> nth=0" }],
+    },
+    {
+      slug: "message",
+      state: "user",
+      reference: { url: thread, setup: reply },
+      parts: [{ name: "Bubble", reference: "[data-testid=user-message] >> nth=0", replica: ".ui-message[data-from=user] .ui-message-content >> nth=0", ignore: ["height"] }],
+    },
+    {
+      slug: "reasoning",
+      state: "rest",
+      reference: { url: thread, setup: [...reply, { mouse: [4, 400] }] },
+      parts: [{ name: "Trigger", reference: thoughtToggle, replica: ".ui-reasoning-trigger >> nth=0" }],
+    },
+    {
+      slug: "reasoning",
+      state: "hover",
+      reference: { url: thread, setup: [...reply, { hover: thoughtToggle }, { wait: 400 }] },
+      replica: { setup: [{ hover: ".ui-reasoning-trigger >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: thoughtToggle, replica: ".ui-reasoning-trigger >> nth=0" }],
+    },
+    {
+      slug: "reasoning",
+      state: "focus-visible",
+      reference: { url: thread, setup: [...reply, { tabTo: thoughtToggle }, { wait: 400 }] },
+      replica: { setup: [{ tabTo: ".ui-reasoning-trigger >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: thoughtToggle, replica: ".ui-reasoning-trigger >> nth=0" }],
+    },
+    {
+      slug: "chain-of-thought",
+      state: "rest",
+      reference: { url: thread, setup: [...reply, { mouse: [4, 400] }] },
+      parts: [{ name: "Trigger", reference: thoughtToggle, replica: ".ui-chain-of-thought-trigger >> nth=0" }],
+    },
+    {
+      slug: "chain-of-thought",
+      state: "hover",
+      reference: { url: thread, setup: [...reply, { hover: thoughtToggle }, { wait: 400 }] },
+      replica: { setup: [{ hover: ".ui-chain-of-thought-trigger >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: thoughtToggle, replica: ".ui-chain-of-thought-trigger >> nth=0" }],
+    },
+    {
+      slug: "chain-of-thought",
+      state: "focus-visible",
+      reference: { url: thread, setup: [...reply, { tabTo: thoughtToggle }, { wait: 400 }] },
+      replica: { setup: [{ tabTo: ".ui-chain-of-thought-trigger >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: thoughtToggle, replica: ".ui-chain-of-thought-trigger >> nth=0" }],
+    },
+    {
+      slug: "collapsible",
+      state: "rest",
+      reference: { url: thread, setup: [...reply, { mouse: [4, 400] }] },
+      parts: [{ name: "Trigger", reference: thoughtToggle, replica: ".ui-collapsible-trigger >> nth=0" }],
+    },
+    {
+      slug: "sources",
+      state: "rest",
+      reference: { url: thread, setup: [...reply, { mouse: [4, 400] }] },
+      parts: [{ name: "Trigger", reference: sourcesToggle, replica: ".ui-sources-trigger >> nth=0" }],
+    },
+    {
+      slug: "sources",
+      state: "hover",
+      reference: { url: thread, setup: [...reply, { hover: sourcesToggle }, { wait: 400 }] },
+      replica: { setup: [{ hover: ".ui-sources-trigger >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: sourcesToggle, replica: ".ui-sources-trigger >> nth=0" }],
+    },
+    {
+      slug: "sources",
+      state: "focus-visible",
+      reference: { url: thread, setup: [...reply, { tabTo: sourcesToggle }, { wait: 400 }] },
+      replica: { setup: [{ tabTo: ".ui-sources-trigger >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: sourcesToggle, replica: ".ui-sources-trigger >> nth=0" }],
+    },
+    {
+      slug: "separator",
+      state: "rest",
+      reference: { url: thread, setup: reply },
+      replica: { url: "/fixture/separator" },
+      parts: [{ name: "Separator", reference: "[data-testid=conversation-trace-divider] >> nth=0", replica: ".ui-separator" }],
+    },
+    {
+      slug: "terminal",
+      state: "rest",
+      reference: { url: thread, setup: reply },
+      parts: [
+        { name: "Card", reference: bashCard, replica: ".ui-terminal >> nth=0", ignore: ["height"] },
+        { name: "Header", reference: `${bashCard} >> xpath=./*[1]`, replica: ".ui-terminal-header >> nth=0" },
+      ],
+    },
+    {
+      slug: "avatar",
+      state: "image",
+      reference: { url: home, setup: ready },
+      replica: { setup: [{ waitFor: ".ui-avatar[data-size=medium] .ui-avatar-image" }] },
+      parts: [{ name: "Avatar", reference: profileImage, replica: ".ui-avatar[data-size=medium] .ui-avatar-image >> nth=0", compareWidth: true, ignore: inherited }],
     },
   ],
 } satisfies StyleTargets;

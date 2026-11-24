@@ -1,42 +1,48 @@
 [data-style="stripe"] {
   .ui-toggle {
+    --toggle-ring: var(--shadow-legacy-keyline);
+
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
+    min-height: 28px;
     margin: 0;
-    padding: 8px 12px;
-    border: 1px solid var(--color-border-subdued);
-    border-radius: var(--border-radius-medium);
+    padding: 4px 8px;
+    border: none;
+    border-radius: var(--border-radius-small);
     background-color: var(--color-background-surface);
-    color: var(--color-text);
+    box-shadow: var(--toggle-ring);
+    color: var(--color-text-legacy);
     font-family: inherit;
     font-size: var(--font-label-medium);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-normal);
     line-height: var(--line-height-medium);
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
     outline: none;
-    transition:
-      box-shadow var(--duration-medium) var(--ease-segmented),
-      border-color var(--duration-medium);
-
-    &:focus-visible {
-      box-shadow: var(--shadow-focus);
-    }
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-pressed]) {
-        border-color: var(--color-border);
+        box-shadow:
+          var(--toggle-ring),
+          var(--shadow-legacy-hover);
+        color: var(--color-text-legacy-hovered);
       }
     }
 
+    &:focus-visible {
+      box-shadow:
+        var(--shadow-focus),
+        var(--toggle-ring);
+    }
+
     &[data-pressed] {
-      padding: 7px 11px;
-      border-width: 2px;
-      border-color: var(--color-text);
+      --toggle-ring: 0 0 0 2px var(--color-border-action-primary);
+
+      color: var(--color-text-action-primary);
     }
 
     &[data-disabled] {
@@ -53,22 +59,16 @@
   }
 
   .ui-toggle[data-size="small"] {
-    padding: 4px 8px;
-    border-radius: var(--border-radius-small);
-
-    &[data-pressed] {
-      padding: 3px 7px;
-    }
+    min-height: 24px;
+    font-size: var(--font-label-small);
+    line-height: var(--line-height-small);
   }
 
   .ui-toggle[data-size="large"] {
-    padding: 12px 16px;
+    min-height: 36px;
+    padding: 8px 12px;
     font-size: var(--font-label-large);
     line-height: var(--line-height-large);
-
-    &[data-pressed] {
-      padding: 11px 15px;
-    }
 
     & svg {
       width: 16px;

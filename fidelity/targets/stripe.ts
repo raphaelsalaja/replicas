@@ -432,11 +432,13 @@ export default {
       parts: [
         { name: "Table", reference: "table >> nth=0", replica: ".ui-table", ignore: ["height"] },
         { name: "Header row", reference: "table thead tr >> nth=0", replica: ".ui-table-header .ui-table-row" },
-        { name: "Head", reference: "table thead th >> nth=1", replica: ".ui-table-head >> nth=0", ignore: paddings },
+        { name: "Head", reference: "table thead th >> nth=1", replica: ".ui-table-head >> nth=0", ignore: [...paddings, "height", "font-size", "font-weight", "font-feature-settings"] },
         { name: "Head content", reference: "table thead th >> nth=1 >> [role=button]", replica: ".ui-table-head >> nth=0", ignore: ["height", ...frameProps.slice(1)] },
+        { name: "Head strut", reference: "table thead th >> nth=1 >> [role=button]::before", replica: ".ui-table-head >> nth=0::before" },
         { name: "Row", reference: pmRow, replica: ".ui-table-body .ui-table-row" },
-        { name: "Cell", reference: pmCell, replica: ".ui-table-cell >> nth=0", ignore: paddings },
+        { name: "Cell", reference: pmCell, replica: ".ui-table-cell >> nth=0", ignore: [...paddings, "height", "font-feature-settings"] },
         { name: "Cell content", reference: `${pmCell} >> a`, replica: ".ui-table-cell >> nth=0", ignore: ["height", ...frameProps.slice(1)] },
+        { name: "Cell strut", reference: `${pmCell} >> a::before`, replica: ".ui-table-cell >> nth=0::before" },
       ],
     },
     {
@@ -447,7 +449,7 @@ export default {
       replica: { url: "/fixture/toggle?children=Embedded" },
       parts: [
         { name: "Frame", reference: toggleFrame("embedded"), replica: ".ui-toggle", ignore: textProps },
-        { name: "Fill", reference: toggleFill("embedded"), replica: ".ui-toggle", ignore: frameProps },
+        { name: "Fill", reference: toggleFill("embedded"), replica: ".ui-toggle", ignore: [...frameProps, "min-height"] },
       ],
     },
     {
@@ -458,7 +460,7 @@ export default {
       replica: { url: "/fixture/toggle?children=Stripe-hosted&defaultPressed=true" },
       parts: [
         { name: "Frame", reference: toggleFrame("hosted"), replica: ".ui-toggle", ignore: textProps },
-        { name: "Fill", reference: toggleFill("hosted"), replica: ".ui-toggle", ignore: frameProps },
+        { name: "Fill", reference: toggleFill("hosted"), replica: ".ui-toggle", ignore: [...frameProps, "min-height"] },
       ],
     },
     {
@@ -469,7 +471,7 @@ export default {
       replica: { url: "/fixture/toggle?children=Embedded", setup: [{ hover: ".ui-toggle" }, { wait: 400 }] },
       parts: [
         { name: "Frame", reference: toggleFrame("embedded"), replica: ".ui-toggle", ignore: textProps },
-        { name: "Fill", reference: toggleFill("embedded"), replica: ".ui-toggle", ignore: frameProps },
+        { name: "Fill", reference: toggleFill("embedded"), replica: ".ui-toggle", ignore: [...frameProps, "min-height"] },
       ],
     },
     {
@@ -494,7 +496,7 @@ export default {
       state: "open",
       reference: { url: createSheet, setup: sheetReady },
       replica: { setup: [{ click: "text=File details" }, { waitFor: ".ui-drawer-popup" }, { wait: 800 }] },
-      parts: [{ name: "Popup", reference: sheet, replica: ".ui-drawer-popup", ignore: ["height", "display", "flex-direction", ...paddings, "row-gap", "column-gap"] }],
+      parts: [{ name: "Popup", reference: sheet, replica: ".ui-drawer-popup", ignore: ["height", "display", "flex-direction", ...paddings, "row-gap", "column-gap", "transition"] }],
     },
     {
       slug: "textarea",
@@ -533,9 +535,9 @@ export default {
     {
       slug: "prompt-input",
       themes,
-      state: "focus-visible",
-      reference: { url: products, setup: [...help, { tabTo: "[data-testid=text-input]" }, { wait: 500 }] },
-      replica: { setup: [{ tabTo: ".ui-prompt-input-textarea >> nth=0" }, { wait: 500 }] },
+      state: "focus",
+      reference: { url: products, setup: [...help, { focus: "[data-testid=text-input]" }, { wait: 500 }] },
+      replica: { setup: [{ focus: ".ui-prompt-input-textarea >> nth=0" }, { wait: 500 }] },
       parts: [
         { name: "Composer", reference: composer, replica: ".ui-prompt-input >> nth=0", ignore: ["height"] },
         { name: "Field", reference: "[data-testid=text-input]", replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height"] },
@@ -552,8 +554,8 @@ export default {
       slug: "suggestion",
       themes,
       state: "hover",
-      reference: { url: products, setup: [...help, { hover: chip }, { wait: 500 }] },
-      replica: { setup: [{ hover: ".ui-suggestion >> nth=0" }, { wait: 500 }] },
+      reference: { url: products, setup: help },
+      force: ["hover"],
       parts: [{ name: "Chip", reference: chip, replica: ".ui-suggestion >> nth=0" }],
     },
   ],

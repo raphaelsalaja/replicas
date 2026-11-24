@@ -91,6 +91,7 @@
   --grok-border-primary: lab(84.5492% -0.180125 2.12762);
   --grok-border-secondary: lab(90.9753% 0.0839531 1.10129);
   --grok-border-tertiary: lab(94.4785% 0.0838041 1.10126);
+  --grok-border-composer-focus: #dddcd9;
   --grok-border-secondary-translucent: color-mix(in srgb, var(--grok-ink) var(--grok-alpha-border-secondary), transparent);
   --grok-border-tertiary-translucent: color-mix(in srgb, var(--grok-hairline) var(--grok-alpha-border-tertiary), transparent);
   --grok-border-focus-primary: color-mix(in srgb, var(--grok-accent) var(--grok-alpha-focus-ring), transparent);
@@ -402,6 +403,7 @@
   --grok-border-primary: lab(39.8721% -0.348732 3.03939);
   --grok-border-secondary: lab(23.4689% -0.333622 1.24234);
   --grok-border-tertiary: lab(100% 0 0 / 0.06);
+  --grok-border-composer-focus: #4b4b47;
 
   --grok-elevation-raised: 0 2px 8px lab(0% 0 0 / 0.18);
   --grok-elevation-menu: 0 2px 6px lab(0% 0 0 / 0.3), 0 8px 12px lab(0% 0 0 / 0.25);

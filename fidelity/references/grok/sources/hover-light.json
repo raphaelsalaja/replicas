@@ -1,0 +1,77 @@
+{
+  "style": "grok",
+  "slug": "sources",
+  "state": "hover",
+  "theme": "light",
+  "source": "https://grok.com/c/55703029-b377-4013-bd30-7414202a01bd",
+  "capturedAt": "2026-11-24T13:10:02.335Z",
+  "parts": {
+    "Trigger": {
+      "box": {
+        "width": 117.73,
+        "height": 20
+      },
+      "styles": {
+        "width": "117.734px",
+        "height": "20px",
+        "min-height": "auto",
+        "padding-top": "1px",
+        "padding-right": "0px",
+        "padding-bottom": "1px",
+        "padding-left": "0px",
+        "row-gap": "6px",
+        "column-gap": "6px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "none",
+        "border-right-style": "none",
+        "border-bottom-style": "none",
+        "border-left-style": "none",
+        "border-top-color": "rgba(15, 13, 10, 0.039)",
+        "border-right-color": "rgba(15, 13, 10, 0.039)",
+        "border-bottom-color": "rgba(15, 13, 10, 0.039)",
+        "border-left-color": "rgba(15, 13, 10, 0.039)",
+        "border-top-left-radius": "999px",
+        "border-top-right-radius": "999px",
+        "border-bottom-right-radius": "999px",
+        "border-bottom-left-radius": "999px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "1px",
+        "outline-style": "none",
+        "outline-color": "rgba(16, 132, 254, 0.9)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "color": "rgba(44, 44, 43, 1)",
+        "font-size": "15px",
+        "font-weight": "425",
+        "font-style": "normal",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 2,
+        "text": false
+      },
+      "fonts": [
+        "X VF"
+      ]
+    }
+  }
+}

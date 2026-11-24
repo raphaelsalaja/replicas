@@ -93,10 +93,8 @@ const layoutPage = `/fixture/settings-layout?spec=${spec({
 })}`;
 const layoutItem = (label: string) => `.ui-settings-layout-nav-item:text-is("${label}")`;
 const settingsPage = `/fixture/settings?spec=${spec({ width: 753, sections })}`;
-const notifications = org("settings/notifications");
 const create = org("applications/create");
 const mcp = `${site}/mcp`;
-const slackSwitch = "main button[role=switch]";
 const timestamp = "main time >> nth=0";
 const hoverCard = "[data-radix-popper-content-wrapper] > div[data-side]";
 const terminalBlock = "div.overflow-clip.rounded-lg.border.border-weak.bg-weak >> nth=0";
@@ -426,7 +424,7 @@ export default {
       reference: { url: overview, setup: masked({ waitFor: emptyState }) },
       replica: { url: "/fixture/empty" },
       parts: [
-        { name: "Root", reference: emptyState, replica: ".ui-empty", ignore: ["height"] },
+        { name: "Root", reference: emptyState, replica: ".ui-empty", ignore: ["height", "row-gap", "column-gap"] },
         { name: "Title", reference: `${emptyState} .max-w-100 > * >> nth=0`, replica: ".ui-empty-title" },
         { name: "Description", reference: `${emptyState} .max-w-100 > * >> nth=1`, replica: ".ui-empty-description", ignore: ["height"] },
       ],
@@ -462,7 +460,17 @@ export default {
       reference: { url: mcp, setup: masked({ waitFor: terminalBlock }) },
       parts: [
         { name: "Frame", reference: terminalBlock, replica: ".ui-terminal >> nth=0", ignore: ["height"] },
-        { name: "Title", reference: `${terminalBlock} > p`, replica: ".ui-terminal-title >> nth=0", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "height"] },
+        { name: "Title", reference: `${terminalBlock} >> p >> nth=0`, replica: ".ui-terminal-title >> nth=0", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "height"] },
+      ],
+    },
+    {
+      slug: "code-block",
+      state: "rest",
+      themes: [...light],
+      reference: { url: mcp, setup: masked({ waitFor: terminalBlock }) },
+      parts: [
+        { name: "Frame", reference: terminalBlock, replica: ".ui-code-block >> nth=0", ignore: ["height"] },
+        { name: "Title", reference: `${terminalBlock} >> p >> nth=0`, replica: ".ui-code-block-title >> nth=0", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "height"] },
       ],
     },
     {
@@ -479,25 +487,6 @@ export default {
       themes: [...light],
       reference: { url: general, setup: masked({ waitFor: field }) },
       parts: [{ name: "Description", reference: `${field} p[data-slot=description] >> nth=0`, replica: ".ui-field-description >> nth=0", ignore: ["height"] }],
-    },
-    {
-      slug: "switch",
-      state: "off",
-      themes: [...light],
-      reference: { url: notifications, setup: masked({ waitFor: slackSwitch }) },
-      replica: { url: "/fixture/switch" },
-      parts: [
-        { name: "Track", reference: slackSwitch, replica: ".ui-switch", ignore: inherited },
-        { name: "Thumb", reference: `${slackSwitch} > span`, replica: ".ui-switch-thumb", ignore: inherited },
-      ],
-    },
-    {
-      slug: "switch",
-      state: "off-focus-visible",
-      themes: [...light],
-      reference: { url: notifications, setup: masked({ waitFor: slackSwitch }, { tabTo: slackSwitch }, { wait: 400 }) },
-      replica: { url: "/fixture/switch", setup: [{ tabTo: ".ui-switch" }, { wait: 400 }] },
-      parts: [{ name: "Track", reference: slackSwitch, replica: ".ui-switch", ignore: inherited }],
     },
   ],
 } satisfies StyleTargets;

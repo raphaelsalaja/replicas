@@ -41,9 +41,7 @@
     line-height: 20px;
     outline: none;
     transform: translateX(var(--drawer-swipe-movement-x, 0px));
-    transition:
-      opacity var(--duration-dialog) ease-out,
-      transform var(--duration-dialog) ease-out;
+    transition: all var(--duration-dialog) var(--ease-out);
 
     &[data-starting-style],
     &[data-ending-style] {
