@@ -64,8 +64,6 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     line-height: 20px;
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
     cursor: text;
   }
 
@@ -91,11 +89,12 @@
     background: none;
     color: var(--text-primary);
     font: inherit;
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-regular);
     line-height: 20px;
     resize: none;
     outline: none;
     field-sizing: content;
+    transition: min-height 0.3s var(--ease-enter-snappy);
 
     &::placeholder {
       color: var(--text-tertiary);
@@ -177,9 +176,6 @@
     white-space: nowrap;
     overflow: hidden;
     cursor: default;
-    transition:
-      background-color var(--duration-basic) var(--ease-basic),
-      color var(--duration-basic) var(--ease-basic);
 
     & svg {
       width: 16px;

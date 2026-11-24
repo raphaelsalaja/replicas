@@ -18,6 +18,13 @@ const page = (name: string): Step[] => [
   { wait: 1200 },
   ...away,
 ];
+const editor = '[contenteditable=true][data-codex-composer="true"]';
+const home: Step[] = [{ press: "Escape" }, { wait: 1200 }, { press: "Escape" }, { waitFor: editor }, { wait: 1200 }, ...away];
+const composerBody = 'div[class*="ComposerLayoutBody"]';
+const addFiles = 'button[aria-label="Add files and more"]';
+const modelTrigger = 'button[aria-haspopup=menu]:has([class*="ModelPickerTriggerContent"])';
+const modelPopup = '[role=menu]:has([aria-label="Select model"])';
+const modelOpen: Step[] = [{ focus: modelTrigger }, { press: "Enter" }, { waitFor: modelPopup }, { wait: 700 }];
 const account = page("Account");
 const general = page("General");
 const personalization = page("Personalization");
@@ -141,6 +148,14 @@ const layoutParts = [
   { name: "Title", reference: "h1.heading-xl", replica: ".ui-settings-layout-title" },
   { name: "Description", reference: "h1.heading-xl + div", replica: ".ui-settings-layout-description" },
 ];
+const composerParts = [
+  { name: "Body", reference: composerBody, replica: ".ui-prompt-input", ignore: ["width", "height"] },
+  { name: "Editor", reference: '[class*="ContainedEditor"]', replica: ".ui-prompt-input-textarea", ignore: ["width", "height"] },
+  { name: "Footer", reference: 'div[class*="ComposerLayoutFooter"]', replica: ".ui-prompt-input-footer", ignore: ["width", "height", "row-gap", "column-gap"] },
+  { name: "Tool Button", reference: addFiles, replica: ".ui-prompt-input-tools .ui-prompt-input-button >> nth=0" },
+  { name: "Model Trigger", reference: modelTrigger, replica: ".ui-prompt-input-actions .ui-model-selector-trigger", ignore: ["width", "color"] },
+];
+const modelParts = [{ name: "Trigger", reference: modelTrigger, replica: ".ui-model-selector-trigger >> nth=0", ignore: ["width", "color"] }];
 
 export default {
   style: "codex",
@@ -598,6 +613,54 @@ export default {
       reference: { setup: account },
       replica: { url: "/fixture/label?children=Plan" },
       parts: [{ name: "Label", reference: 'div:text-is("Plan")', replica: ".ui-label" }],
+    },
+    {
+      slug: "prompt-input",
+      themes,
+      state: "rest",
+      reference: { setup: home },
+      replica: { url: "/fixture/prompt-input" },
+      parts: composerParts,
+    },
+    {
+      slug: "prompt-input",
+      themes,
+      state: "focus-visible",
+      reference: { setup: [...home, { tabTo: editor }, { wait: 400 }] },
+      replica: { url: "/fixture/prompt-input", setup: [{ tabTo: ".ui-prompt-input-textarea" }, { wait: 400 }] },
+      parts: composerParts.slice(0, 2),
+    },
+    {
+      slug: "model-selector",
+      themes,
+      state: "trigger",
+      reference: { setup: home },
+      replica: { url: "/fixture/model-selector" },
+      parts: modelParts,
+    },
+    {
+      slug: "model-selector",
+      themes,
+      state: "trigger-hover",
+      reference: { setup: [...home, { hover: modelTrigger }, { wait: 400 }] },
+      replica: { url: "/fixture/model-selector", setup: [{ hover: ".ui-model-selector-trigger >> nth=0" }, { wait: 400 }] },
+      parts: modelParts,
+    },
+    {
+      slug: "model-selector",
+      themes,
+      state: "trigger-focus-visible",
+      reference: { setup: [...home, { tabTo: modelTrigger }, { wait: 400 }] },
+      replica: { url: "/fixture/model-selector", setup: [{ tabTo: ".ui-model-selector-trigger >> nth=0" }, { wait: 400 }] },
+      parts: modelParts,
+    },
+    {
+      slug: "model-selector",
+      themes,
+      state: "open",
+      reference: { setup: [...home, ...modelOpen] },
+      replica: { url: "/fixture/model-selector", setup: [{ focus: ".ui-model-selector-trigger >> nth=0" }, { press: "Enter" }, { waitFor: ".ui-model-selector-popup" }, { wait: 700 }] },
+      parts: [{ name: "Popup", reference: modelPopup, replica: ".ui-model-selector-popup", ignore: surfaceOnly }],
     },
   ],
 } satisfies StyleTargets;
