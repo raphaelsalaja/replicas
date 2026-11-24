@@ -15,13 +15,14 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
+    font-feature-settings: inherit;
     line-height: 20px;
     outline: none;
     resize: none;
     transition: box-shadow var(--default-transition-duration) var(--ease-in-out);
 
     &::placeholder {
-      color: var(--ds-gray-700);
+      color: color-mix(in srgb, currentColor 50%, transparent);
     }
 
     @media (hover: hover) {

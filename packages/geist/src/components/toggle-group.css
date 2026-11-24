@@ -10,7 +10,11 @@
     box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
 
     & > .ui-toggle {
-      border-radius: var(--radius-kbd);
+      border-radius: 0;
+
+      &[data-pressed] {
+        border-radius: var(--radius-kbd);
+      }
     }
 
     &[data-orientation="vertical"] {

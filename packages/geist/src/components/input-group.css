@@ -7,7 +7,7 @@
     height: 36px;
     overflow: hidden;
     border-radius: var(--radius-control);
-    background-color: var(--ds-background-100);
+    background-color: transparent;
     box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
     font-size: var(--font-size-small);
     line-height: 20px;
@@ -66,12 +66,10 @@
     }
 
     &:has(> svg:only-child) {
+      background-color: var(--ds-background-100);
       color: var(--ds-gray-700);
     }
 
-    &:has(> svg:only-child):first-child {
-      padding-right: 0;
-    }
 
     &:has(> svg:only-child):last-child {
       padding-left: 0;
@@ -95,7 +93,7 @@
     margin: 0;
     padding: 0 12px;
     border: none;
-    background: transparent;
+    background: var(--ds-background-100);
     color: var(--ds-foreground);
     font: inherit;
     outline: none;

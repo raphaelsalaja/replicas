@@ -26,7 +26,7 @@
     align-items: center;
     gap: 4px;
     width: 100%;
-    min-height: 28px;
+    height: 28px;
     margin: 0;
     padding: 4px 8px;
     border: none;
@@ -37,22 +37,20 @@
     text-align: start;
     user-select: none;
     cursor: pointer;
-    transition: background-color var(--default-transition-duration) var(--ease-in-out);
 
     &:focus-visible {
-      outline: none;
-      box-shadow: var(--ds-focus-ring);
+      outline: 1px auto -webkit-focus-ring-color;
     }
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--ds-gray-alpha-100);
+        background-color: var(--ds-gray-200);
       }
     }
   }
 
   .ui-file-tree-file {
-    padding-left: 28px;
+    padding: 0 13px 0 28px;
   }
 
   .ui-file-tree-file[data-selected] {
@@ -102,6 +100,9 @@
 
   .ui-file-tree-name {
     min-width: 0;
+    color: var(--ds-file-tree-text);
+    font-size: 13px;
+    line-height: 28px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

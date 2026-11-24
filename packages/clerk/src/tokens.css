@@ -62,6 +62,7 @@
   --clerk-shadow-switch:
     0 2px 2px -1px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 4px -2px rgb(0 0 0 / 0.06);
   --clerk-ring: 0 0 0 4px var(--clerk-neutral-200);
+  --clerk-link-ring: rgb(161 161 161 / 0.5);
   --clerk-shadow-popover: var(--clerk-shadow-menu), 0 0 0 1px var(--clerk-neutral-100);
   --clerk-shadow-solid: 0 0 0 1px var(--clerk-primary), var(--clerk-shadow-button);
   --clerk-shadow-outline-ring: 0 0 0 1px var(--clerk-neutral-100), var(--clerk-shadow-outline);
@@ -100,11 +101,28 @@
   --clerk-chat-code-button: rgb(47 48 55 / 0.75);
   --clerk-chat-code-button-hover: rgb(47 48 55 / 0.9);
   --clerk-docs-code-frame: #f7f7f8;
+  --clerk-docs-listbox-highlight: #f7f7f8;
+  --clerk-docs-listbox-fade: #ffffff;
+  --clerk-shadow-docs-search: 0 0 0 1px #21212613, 0 1px 5px -4px #131316b3, 0 6px 26px -6px #202a3699;
   --clerk-docs-code-bg: #ffffff;
   --clerk-docs-code-text: #131316;
   --clerk-docs-code-muted: #5e5f6e;
   --clerk-docs-code-icon: #747686;
   --clerk-docs-code-icon-hover: #131316;
+  --clerk-docs-code-keyword: #6504ff;
+  --clerk-docs-code-string: #0062c0;
+  --clerk-docs-code-constant: #007232;
+  --clerk-docs-code-copy-bg: rgb(255 255 255 / 0.75);
+  --clerk-docs-code-copy-ring: rgb(19 19 22 / 0.1);
+  --clerk-docs-divider: rgb(19 19 22 / 0.1);
+  --clerk-docs-kbd-bg: transparent;
+  --clerk-docs-kbd-ring: #eeeef0;
+  --clerk-chat-placeholder: #757575;
+  --clerk-divider-edge: #e5e5e5;
+  --clerk-shadow-docs-listbox: 0 0 0 1px rgb(0 0 0 / 0.1), 0 5px 15px 0 rgb(0 0 0 / 0.08), 0 15px 35px -5px rgb(25 28 33 / 0.2);
+  --clerk-docs-search-placeholder: #9394a1;
+  --clerk-docs-crumb: #5e5f6e;
+  --clerk-docs-crumb-hover: #131316;
   --clerk-shadow-chat-code:
     0 1.5px 2px 0 rgb(0 0 0 / 0.32), 0 0 0 1px rgb(255 255 255 / 0.1), 0 -1px 0 0 rgb(255 255 255 / 0.04);
   --clerk-shadow-chat-action: 0 1px 0 0 rgb(255 255 255 / 0.07) inset, 0 1px 3px 0 rgb(19 19 22 / 0.2);
@@ -267,6 +285,7 @@
   --clerk-primary-foreground: #000000;
   --clerk-primary-light: hsl(from #ffffff h s calc(l + ((97 - l) / 7)));
   --clerk-primary-dark: hsl(from #ffffff h s calc(l - ((l - 12) / 7)));
+  --clerk-link-ring: rgb(115 115 115 / 0.5);
 
   --clerk-neutral-25: rgb(255 255 255 / 0.02);
   --clerk-neutral-50: rgb(255 255 255 / 0.03);
@@ -305,11 +324,26 @@
   --clerk-chat-pill-ring: #42434d;
   --clerk-chat-pill-text: #d9d9de;
   --clerk-docs-code-frame: #212126;
+  --clerk-docs-listbox-highlight: #2f3037;
+  --clerk-docs-listbox-fade: #212126;
+  --clerk-shadow-docs-search: 0 0 0 0 #21212613, inset 0 1px 0 0 #ffffff0d, inset 0 0 0 1px #ffffff08, 0 4px 8px 0 #0000000d, 0 1px 6px -4px #000000;
   --clerk-docs-code-bg: #2f3037;
   --clerk-docs-code-text: #ffffff;
   --clerk-docs-code-muted: #9394a1;
   --clerk-docs-code-icon: #9394a1;
   --clerk-docs-code-icon-hover: #ffffff;
+  --clerk-docs-code-keyword: #bab1ff;
+  --clerk-docs-code-string: #5de3ff;
+  --clerk-docs-code-constant: #86ef9b;
+  --clerk-docs-code-copy-bg: rgb(47 48 55 / 0.75);
+  --clerk-docs-code-copy-ring: rgb(255 255 255 / 0.1);
+  --clerk-docs-divider: rgb(255 255 255 / 0.1);
+  --clerk-docs-kbd-bg: rgb(255 255 255 / 0.05);
+  --clerk-docs-kbd-ring: rgb(255 255 255 / 0.075);
+  --clerk-chat-placeholder: #757575;
+  --clerk-docs-search-placeholder: #9394a1;
+  --clerk-docs-crumb: #9394a1;
+  --clerk-docs-crumb-hover: #ffffff;
   --clerk-shadow-docs-code: var(--clerk-shadow-chat-code);
   --clerk-chat-link: #d9d9de;
   --clerk-chat-heading: #9394a1;

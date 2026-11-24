@@ -1,0 +1,77 @@
+{
+  "style": "clerk",
+  "slug": "settings-layout",
+  "state": "active-hover",
+  "theme": "light",
+  "source": "https://previews.clerkstage.dev/user-profile",
+  "capturedAt": "2026-11-24T02:00:39.923Z",
+  "parts": {
+    "Active": {
+      "box": {
+        "width": 196,
+        "height": 32
+      },
+      "styles": {
+        "width": "196px",
+        "height": "32px",
+        "min-height": "32px",
+        "padding-top": "6px",
+        "padding-right": "12px",
+        "padding-bottom": "6px",
+        "padding-left": "12px",
+        "row-gap": "12px",
+        "column-gap": "12px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(47, 48, 55, 1)",
+        "border-right-color": "rgba(47, 48, 55, 1)",
+        "border-bottom-color": "rgba(47, 48, 55, 1)",
+        "border-left-color": "rgba(47, 48, 55, 1)",
+        "border-top-left-radius": "6px",
+        "border-top-right-radius": "6px",
+        "border-bottom-right-radius": "6px",
+        "border-bottom-left-radius": "6px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "0px",
+        "outline-style": "none",
+        "outline-color": "rgba(47, 48, 55, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(0, 0, 0, 0.07)",
+        "background-image": "none",
+        "color": "rgba(47, 48, 55, 1)",
+        "font-size": "13px",
+        "font-weight": "500",
+        "font-style": "normal",
+        "line-height": "18px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "background-color, background, border-color, color, fill, stroke, opacity, box-shadow, transform",
+        "transition-duration": "0.1s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 2,
+        "text": false
+      },
+      "fonts": [
+        ".SF NS"
+      ]
+    }
+  }
+}

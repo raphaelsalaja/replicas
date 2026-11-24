@@ -77,6 +77,7 @@
 
   .ui-banner-description {
     margin: 0;
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     font-weight: var(--font-weight-normal);
   }
 

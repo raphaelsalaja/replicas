@@ -5,9 +5,8 @@
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
-    border: 1px solid var(--ds-gray-400);
+    border: 0 solid var(--ds-gray-200);
     border-radius: 8px;
-    background-color: var(--ds-background-100);
     color: var(--ds-gray-1000);
     font-family: inherit;
     font-size: var(--font-size-small);
@@ -17,10 +16,10 @@
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 8px;
     height: 40px;
     padding: 0 5px 0 16px;
-    border-bottom: 1px solid var(--ds-gray-400);
+    border: 1px solid var(--ds-gray-400);
+    border-radius: 8px 8px 0 0;
     background-color: var(--ds-background-200);
   }
 
@@ -65,9 +64,7 @@
     background-color: transparent;
     color: var(--ds-gray-900);
     cursor: pointer;
-    transition:
-      background-color var(--default-transition-duration) var(--ease-in-out),
-      color var(--default-transition-duration) var(--ease-in-out);
+    transition: all var(--default-transition-duration) var(--ease-in-out);
 
     & svg {
       width: 16px;
@@ -81,6 +78,7 @@
     &:focus-visible {
       outline: none;
       box-shadow: var(--ds-focus-ring);
+      transition-property: none;
     }
 
     @media (hover: hover) {
@@ -99,8 +97,11 @@
     box-sizing: border-box;
     max-height: 360px;
     margin: 0;
-    padding: 16px;
+    padding: 16px 0;
     overflow: auto;
+    border: 1px solid var(--ds-gray-400);
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
     background-color: var(--ds-background-100);
     color: var(--ds-gray-1000);
     font-family: var(--font-monospace);
@@ -126,26 +127,26 @@
     overflow-wrap: anywhere;
   }
 
-  .ui-code-block-content[data-line-numbers] {
-    padding-left: 0;
-  }
-
   .ui-code-block-content[data-line-numbers] code {
     counter-reset: line;
   }
 
   .ui-code-block-line {
+    display: block;
+    padding: 0 16px;
+    font-feature-settings: "liga" 0;
     counter-increment: line;
 
     &::before {
       content: counter(line);
       display: inline-block;
-      box-sizing: border-box;
-      width: 40px;
+      box-sizing: content-box;
+      width: 16px;
       padding-right: 16px;
       color: var(--ds-gray-600);
       text-align: right;
       user-select: none;
+      transition: color 0.125s ease-out;
     }
   }
 

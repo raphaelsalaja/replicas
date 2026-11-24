@@ -4,10 +4,8 @@
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 6px;
     width: 100%;
     height: 32px;
-    padding: 0 6px 0 8px;
     border-radius: 6px;
     background-color: var(--mint-surface-1);
     color: var(--mint-text-strong);
@@ -50,6 +48,8 @@
     flex-shrink: 0;
     align-items: center;
     gap: 4px;
+    align-self: stretch;
+    padding: 0 6px 0 4px;
     color: var(--mint-text-weak);
     font-size: 14px;
     white-space: nowrap;
@@ -61,13 +61,17 @@
     }
   }
 
+  .ui-input-group-addon:first-child {
+    padding: 0 0 0 8px;
+  }
+
   .ui-input-group-input {
     box-sizing: border-box;
     flex: 1;
     min-width: 0;
     height: 100%;
     margin: 0;
-    padding: 0;
+    padding: 6px 6px 6px 8px;
     border: 0;
     background: transparent;
     color: inherit;
@@ -80,5 +84,9 @@
     &::placeholder {
       color: var(--mint-text-weak);
     }
+  }
+
+  .ui-input-group-addon:first-child + .ui-input-group-input {
+    padding-left: 6px;
   }
 }
