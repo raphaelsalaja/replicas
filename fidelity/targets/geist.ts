@@ -18,6 +18,7 @@ export default {
   style: "geist",
   source: "Geist on vercel.com/geist",
   platform: "web",
+  login: "https://vercel.com/login",
   theme: { mode: "media" },
   targets: [
     {

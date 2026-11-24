@@ -72,6 +72,8 @@
   "scroll-area": { "source": "derived", "from": "the Codex app's tokens" },
   "select": { "source": "partial", "from": "the Codex app's Settings selects, from its CSS and screenshots", "note": "No reference has been captured yet." },
   "separator": { "source": "partial", "from": "the Codex desktop app's Separator CSS", "note": "No reference has been captured yet." },
+  "settings": { "source": "partial", "from": "Settings > General and Settings > Account in the Codex desktop app, light and dark", "note": "Rows sit on the page with hairlines between them under a 14px section title with a hairline, as in Codex; controls and the Delete button use the 28px settings size. The section description and the footer row are guessed, and the live app showed the user's own theme, so colours use the shipped tokens." },
+  "settings-layout": { "source": "partial", "from": "the Settings sidebar and page header in the Codex desktop app, light and dark", "note": "The nav background is the app sidebar token and the hairline between nav and content is added; the Settings title and search above the nav are left out." },
   "shimmer": { "source": "partial", "from": "the Codex loading shimmer on running rows", "note": "No fidelity reference has been saved yet." },
   "shipment": { "source": "concept", "from": "the Codex diff card", "note": "Card, tile and buttons follow the diff card. The progress track and steps are guesses." },
   "skeleton": { "source": "partial", "from": "the Codex desktop app's Placeholder CSS", "note": "No reference has been captured yet." },

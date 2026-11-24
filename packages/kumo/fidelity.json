@@ -72,6 +72,8 @@
   "scroll-area": { "source": "partial", "from": "the scroll area inside Kumo's Layer Dialog" },
   "select": { "source": "partial", "from": "Kumo's Select on kumo-ui.com and in its source", "note": "The shortcut digits have no Kumo equivalent and use its muted text colour. No reference has been captured yet." },
   "separator": { "source": "derived", "from": "Kumo's hairline divider and line tokens" },
+  "settings": { "source": "concept", "from": "Kumo's card ring and shadow, table-style rows with hairline dividers, Text heading and secondary sizes and the secondary-destructive button colour", "note": "Cloudflare's dashboard settings need a login, so none were read. The row height, the elevated footer band and the 240px input width are guesses." },
+  "settings-layout": { "source": "concept", "from": "The Sidebar component demo on kumo-ui.com, light and dark: 260px base panel with a line divider, 34px items, tint active state and subtle group labels, plus Kumo's heading2 title", "note": "Cloudflare's dashboard settings need a login, so this is Kumo's sidebar around a settings list. The canvas content area, its padding and the 680px column are guesses." },
   "shimmer": { "source": "concept", "from": "the AI Playground's loading shimmer: strong and placeholder text colours over 2.8s" },
   "shipment": { "source": "concept", "from": "Kumo's Surface and card footer, the Meter track for progress and the dot Badge for the status", "note": "Kumo has no card like this; built from its primitives and not compared with a reference." },
   "skeleton": { "source": "partial", "from": "Kumo's Skeleton Line source", "note": "No reference has been captured yet." },

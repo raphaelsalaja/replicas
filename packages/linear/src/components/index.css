@@ -67,6 +67,8 @@
 @import "./scroll-area.css";
 @import "./select.css";
 @import "./separator.css";
+@import "./settings.css";
+@import "./settings-layout.css";
 @import "./shimmer.css";
 @import "./shipment.css";
 @import "./skeleton.css";

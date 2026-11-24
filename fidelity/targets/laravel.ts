@@ -86,6 +86,14 @@ export default {
     },
     {
       slug: "button",
+      state: "white-focus-visible",
+      themes: [...light],
+      reference: { url: general, setup: masked({ tabTo: upload }, { wait: 300 }) },
+      replica: { url: "/fixture/button?variant=white&children=Upload%20file", setup: [{ tabTo: ".ui-button" }, { wait: 300 }] },
+      parts: [{ name: "Button", reference: upload, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
       state: "danger-outline",
       themes: [...light],
       reference: { url: general, setup: masked() },

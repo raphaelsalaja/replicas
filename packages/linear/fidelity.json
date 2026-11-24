@@ -72,6 +72,8 @@
   "scroll-area": { "source": "derived", "from": "Linear's text colour tokens", "note": "Thumb colours are guesses." },
   "select": { "source": "partial", "from": "Linear's settings select and its dropdown, light and dark", "note": "The trigger has no chevron yet, and the chip variant has no reference." },
   "separator": { "source": "derived", "from": "Linear's border tokens" },
+  "settings": { "source": "derived", "from": "Linear's settings pages: card-ring groups, hairline rows, medium labels with tertiary hints", "note": "Row height and section spacing are from memory of the settings pages, not measured." },
+  "settings-layout": { "source": "derived", "from": "Linear's settings sidebar and page header: 28px nav rows, hover-tint active item, title2 heading over a 640px column", "note": "The sidebar width and content padding are not measured." },
   "shimmer": { "source": "concept", "from": "Linear's tertiary and primary text colours" },
   "shipment": { "source": "concept", "from": "Linear's project progress: the status pie, progress track and milestone nodes", "note": "Each status picks a Linear status colour." },
   "skeleton": { "source": "derived", "from": "Linear's tokens and skeleton animation" },

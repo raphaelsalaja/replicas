@@ -22,6 +22,7 @@ export default {
   style: "visitors",
   source: "Visitors public demo dashboard at visitors.now/s/godly.website, plus the homepage and login page",
   platform: "web",
+  login: "https://visitors.now/login",
   auth: false,
   theme: {
     mode: "steps",
