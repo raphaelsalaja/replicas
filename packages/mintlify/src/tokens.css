@@ -128,6 +128,9 @@
   --surface-text-strong: var(--mint-gray-950);
   --surface-text-muted: var(--mint-gray-500);
   --surface-highlight: rgb(80 83 81 / 0.05);
+  --expandable-hover-bg: rgb(243 246 244 / 0.5);
+  --expandable-icon: #a1a1aa;
+  --expandable-divider: var(--mint-gray-100);
 
   --dialog-bg: #ffffff;
   --dialog-text: var(--mint-gray-800);
@@ -310,6 +313,7 @@
   --assistant-tag-text: var(--mint-gray-600);
   --assistant-accent: var(--mint-primary);
   --assistant-accent-hover: brightness(0.75);
+  --assistant-accent-hover-color: var(--mint-primary);
   --assistant-send: var(--mint-primary);
   --assistant-send-disabled: rgb(22 110 63 / 0.3);
   --assistant-pressed-text: #ffffff;
@@ -355,6 +359,10 @@
 
   --tree-text: var(--mint-gray-700);
   --tree-guide: #e5e5e5;
+  --scroll-area-track: #fafafa;
+  --scroll-area-docs-thumb: #d4d4d4;
+  --tree-hover-bg: #f5f5f5;
+  --tree-focus-ring: var(--mint-primary);
   --tree-highlight: #2563eb;
   --tree-highlight-bg: color-mix(in oklab, var(--tree-highlight) 15%, white);
   --tree-highlight-bg-hover: color-mix(in oklab, var(--tree-highlight) 25%, white);
@@ -466,6 +474,8 @@
   --surface-text-strong: #ffffff;
   --surface-text-muted: var(--mint-gray-400);
   --surface-highlight: rgb(223 225 224 / 0.05);
+  --expandable-hover-bg: rgb(255 255 255 / 0.05);
+  --expandable-divider: rgb(255 255 255 / 0.1);
 
   --dialog-bg: rgb(10 13 13);
   --dialog-text: var(--mint-gray-300);
@@ -576,6 +586,7 @@
   --assistant-tag-text: var(--mint-gray-300);
   --assistant-accent: var(--mint-primary-light);
   --assistant-accent-hover: brightness(1.35);
+  --assistant-accent-hover-color: var(--mint-primary);
   --assistant-send: var(--mint-primary-dark);
   --assistant-send-disabled: rgb(22 110 63 / 0.3);
   --assistant-pressed-text: var(--mint-gray-950);
@@ -621,6 +632,9 @@
 
   --tree-text: var(--mint-gray-400);
   --tree-guide: #262626;
+  --scroll-area-track: #262626;
+  --scroll-area-docs-thumb: #525252;
+  --tree-hover-bg: #171717;
   --tree-highlight: #2563eb;
   --tree-highlight-bg: color-mix(in oklab, var(--tree-highlight) 45%, black);
   --tree-highlight-bg-hover: color-mix(in oklab, var(--tree-highlight) 70%, black);

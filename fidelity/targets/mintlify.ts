@@ -50,6 +50,25 @@ const tooltips = `${docs}/tooltips`;
 const tip = "button[data-base-ui-tooltip-trigger]:has(span.tooltip) >> nth=0";
 const tipContent = "[data-component-part=tooltip-content]";
 const openTip: Step[] = [{ hover: tip }, { waitFor: tipContent }, { wait: 600 }];
+const rightClick = (selector: string): Step[] => [
+  { evaluate: `(() => { const t = document.querySelector(${JSON.stringify(selector)}); const r = t.getBoundingClientRect(); t.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.x + 10, clientY: r.y + 10, button: 2 })); })()` },
+  { waitFor: "[role=menu]" },
+  { wait: 500 },
+];
+const replicaContext = rightClick(".ui-context-menu-trigger");
+const codePage = "https://www.mintlify.com/docs/create/code";
+const titledPage = "https://www.mintlify.com/docs/organize/navigation";
+const group = ".code-block[data-has-header] >> nth=0";
+const copyButton = `${group} >> [data-testid=copy-code-button]`;
+const treePage = `${docs}/tree`;
+const folder = "[role=tree] [role=treeitem][aria-expanded] >> nth=0";
+const replicaFolderRow = ".ui-file-tree-folder-trigger >> nth=0";
+const expandables = `${docs}/expandables`;
+const expandable = "[data-component-part=expandable-button] >> nth=0";
+const closeCollapsible: Step[] = [{ click: ".ui-collapsible-trigger" }, { mouse: [4, 4] }, { wait: 500 }];
+const openAssistant: Step[] = [{ click: "#assistant-entry" }, { waitFor: "#chat-assistant-textarea" }, { wait: 800 }];
+const composer = "div:has(> div > #chat-assistant-textarea)";
+const suggestionButton = 'button:has-text("What is the contextual menu?")';
 const field = `fieldset[data-component-item=input]:has(${email})`;
 
 export default {
@@ -488,6 +507,201 @@ export default {
         { name: "Field", reference: field, replica: ".ui-field", ignore: ["height"] },
         { name: "Label", reference: `${field} >> label`, replica: ".ui-field-label" },
       ],
+    },
+    {
+      slug: "context-menu",
+      state: "open",
+      reference: { url: accordions, setup: openMenu },
+      replica: { setup: replicaContext },
+      parts: [
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["height"] },
+        { name: "Item", reference: "[role=menuitem]:not([data-highlighted]) >> nth=1", replica: ".ui-menu-item:not([data-highlighted]) >> nth=1", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "context-menu",
+      state: "highlighted",
+      reference: { url: accordions, setup: [...openMenu, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { setup: [...replicaContext, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [{ name: "Item", reference: "[role=menuitem][data-highlighted]", replica: ".ui-menu-item[data-highlighted]", ignore: ["height"] }],
+    },
+    {
+      slug: "code-block",
+      state: "rest",
+      reference: { url: titledPage },
+      parts: [
+        { name: "Block", reference: group, replica: ".ui-code-block", ignore: ["height"] },
+        { name: "Header", reference: `${group} >> [data-component-part=code-block-header]`, replica: ".ui-code-block-header", ignore: ["row-gap", "column-gap"] },
+        { name: "Title", reference: `${group} >> [data-component-part=code-block-header-filename] span`, replica: ".ui-code-block-title", ignore: ["width"] },
+        { name: "Content", reference: `${group} >> [data-component-part=code-block-root]`, replica: ".ui-code-block-content", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
+      ],
+    },
+    {
+      slug: "code-block",
+      state: "copy-hover",
+      reference: { url: titledPage, setup: [{ hover: copyButton }, { wait: 400 }] },
+      replica: { setup: [{ hover: ".ui-code-block-copy" }, { wait: 400 }] },
+      parts: [{ name: "Copy", reference: copyButton, replica: ".ui-code-block-copy" }],
+    },
+    {
+      slug: "code-block",
+      state: "copy-focus-visible",
+      reference: { url: titledPage, setup: [{ press: "Tab" }, { focus: copyButton }, { wait: 400 }] },
+      replica: { setup: [{ press: "Tab" }, { focus: ".ui-code-block-copy" }, { wait: 400 }] },
+      parts: [{ name: "Copy", reference: copyButton, replica: ".ui-code-block-copy" }],
+    },
+    {
+      slug: "file-tree",
+      state: "rest",
+      reference: { url: treePage },
+      parts: [
+        { name: "Tree", reference: "[role=tree] >> nth=0", replica: ".ui-file-tree", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
+        { name: "Folder", reference: folder, replica: replicaFolderRow, ignore: ["row-gap", "column-gap"] },
+        { name: "Name", reference: "[data-component-part=tree-folder-title] >> nth=0", replica: `${replicaFolderRow} >> .ui-file-tree-name` },
+        { name: "File", reference: "[role=tree] [role=treeitem]:not([aria-expanded]) >> nth=0", replica: ".ui-file-tree-file >> nth=0", ignore: ["row-gap", "column-gap", "padding-left"] },
+      ],
+    },
+    {
+      slug: "file-tree",
+      state: "hover",
+      reference: { url: treePage, setup: [{ hover: folder }, { wait: 400 }] },
+      replica: { setup: [{ hover: replicaFolderRow }, { wait: 400 }] },
+      parts: [{ name: "Folder", reference: folder, replica: replicaFolderRow, ignore: ["row-gap", "column-gap"] }],
+    },
+    {
+      slug: "file-tree",
+      state: "focus-visible",
+      reference: { url: treePage, setup: focus(folder) },
+      replica: { setup: focus(replicaFolderRow) },
+      parts: [{ name: "Folder", reference: folder, replica: replicaFolderRow, ignore: ["row-gap", "column-gap"] }],
+    },
+    {
+      slug: "collapsible",
+      state: "closed",
+      reference: { url: expandables },
+      replica: { setup: closeCollapsible },
+      parts: [
+        { name: "Trigger", reference: expandable, replica: ".ui-collapsible-trigger", ignore: ["row-gap", "column-gap"] },
+        { name: "Icon", reference: "[data-component-part=expandable-icon] >> nth=0", replica: ".ui-collapsible-caret", ignore: ["background-color", "color"] },
+      ],
+    },
+    {
+      slug: "collapsible",
+      state: "hover",
+      reference: { url: expandables, setup: [{ hover: expandable }, { wait: 400 }] },
+      replica: { setup: [...closeCollapsible, { hover: ".ui-collapsible-trigger" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: expandable, replica: ".ui-collapsible-trigger", ignore: ["row-gap", "column-gap"] }],
+    },
+    {
+      slug: "collapsible",
+      state: "focus-visible",
+      reference: { url: expandables, setup: focus(expandable) },
+      replica: { setup: [...closeCollapsible, ...focus(".ui-collapsible-trigger")] },
+      parts: [{ name: "Trigger", reference: expandable, replica: ".ui-collapsible-trigger", ignore: ["row-gap", "column-gap"] }],
+    },
+    {
+      slug: "collapsible",
+      state: "open",
+      reference: { url: expandables, setup: [{ click: expandable }, { mouse: [4, 4] }, { wait: 600 }] },
+      parts: [
+        { name: "Trigger", reference: expandable, replica: ".ui-collapsible-trigger", ignore: ["row-gap", "column-gap"] },
+        { name: "Icon", reference: "[data-component-part=expandable-icon] >> nth=0", replica: ".ui-collapsible-caret", ignore: ["background-color", "color"] },
+      ],
+    },
+    {
+      slug: "data-table",
+      state: "rest",
+      reference: { url: tables },
+      parts: [
+        { name: "Head", reference: `${table} >> th >> nth=1`, replica: ".ui-data-table .ui-table-head >> nth=1", ignore: ["height", "padding-right"] },
+        { name: "Cell", reference: `${table} >> tbody tr >> nth=0 >> td >> nth=1`, replica: ".ui-data-table .ui-table-body .ui-table-row >> nth=0 >> .ui-table-cell >> nth=1", ignore: ["height", "padding-right"] },
+      ],
+    },
+    {
+      slug: "scroll-area",
+      state: "rest",
+      reference: { url: codePage },
+      parts: [
+        { name: "Viewport", reference: "[data-component-part=scroll-area-viewport] >> nth=0", replica: ".ui-scroll-area-viewport", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
+        { name: "Scrollbar", reference: "[data-component-part=scroll-area-scrollbar] >> nth=0", replica: ".ui-scroll-area-scrollbar >> nth=0", ignore: ["height", "width"] },
+        { name: "Thumb", reference: "[data-component-part=scroll-area-thumb] >> nth=0", replica: ".ui-scroll-area-thumb >> nth=0", ignore: ["height", "width"] },
+      ],
+    },
+    {
+      slug: "prompt-input",
+      state: "rest",
+      reference: { url: accordions, setup: [...openAssistant, { evaluate: "document.activeElement?.blur()" }, { mouse: [4, 4] }, { wait: 400 }] },
+      parts: [
+        { name: "Frame", reference: composer, replica: ".ui-prompt-input >> nth=0", ignore: ["height", "transition"] },
+        { name: "Textarea", reference: "#chat-assistant-textarea", replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height", "min-height", "box-shadow"] },
+      ],
+    },
+    {
+      slug: "prompt-input",
+      state: "focus-visible",
+      reference: { url: accordions, setup: [...openAssistant, { click: "#chat-assistant-textarea" }, { wait: 400 }] },
+      replica: { setup: [{ click: ".ui-prompt-input-textarea >> nth=0" }, { wait: 400 }] },
+      parts: [
+        { name: "Frame", reference: composer, replica: ".ui-prompt-input >> nth=0", ignore: ["height", "transition"] },
+        { name: "Textarea", reference: "#chat-assistant-textarea", replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height", "min-height", "box-shadow"] },
+      ],
+    },
+    {
+      slug: "suggestion",
+      state: "rest",
+      reference: { url: accordions, setup: openAssistant },
+      parts: [{ name: "Suggestion", reference: suggestionButton, replica: ".ui-suggestion >> nth=0", ignore: ["transition"] }],
+    },
+    {
+      slug: "suggestion",
+      state: "hover",
+      reference: { url: accordions, setup: [...openAssistant, { hover: suggestionButton }, { wait: 400 }] },
+      replica: { setup: [{ hover: ".ui-suggestion >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Suggestion", reference: suggestionButton, replica: ".ui-suggestion >> nth=0", ignore: ["transition"] }],
+    },
+    {
+      slug: "suggestion",
+      state: "focus-visible",
+      reference: { url: accordions, setup: [...openAssistant, ...focus(suggestionButton)] },
+      replica: { setup: focus(".ui-suggestion >> nth=0") },
+      parts: [{ name: "Suggestion", reference: suggestionButton, replica: ".ui-suggestion >> nth=0", ignore: ["transition"] }],
+    },
+    {
+      slug: "tooltip",
+      state: "open",
+      reference: { url: titledPage, setup: [{ hover: copyButton }, { waitFor: "[role=tooltip]" }, { wait: 600 }] },
+      replica: { setup: [{ hover: '.ui-button:has-text("Search")' }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
+      parts: [{ name: "Popup", reference: "[role=tooltip]", replica: ".ui-tooltip-popup", ignore: ["width", "height", "transform", "translate"] }],
+    },
+    {
+      slug: "form",
+      state: "rest",
+      reference: { url: login, setup: blur },
+      parts: [{ name: "Form", reference: `form:has(${email})`, replica: ".ui-form >> nth=0", ignore: ["width", "height"] }],
+    },
+    {
+      slug: "input-group",
+      state: "rest",
+      reference: { url: login, setup: blur },
+      parts: [
+        { name: "Group", reference: "[data-component-item=input-group]:has(input[type=password])", replica: ".ui-input-group", ignore: ["width"] },
+        { name: "Input", reference: "input[data-component-item=input-control][type=password]", replica: ".ui-input-group-input", ignore: ["width", "padding-left"] },
+        { name: "Suffix", reference: "[data-component-item=input-suffix]", replica: ".ui-input-group-addon >> nth=1", ignore: ["width", "color", "cursor", "font-size", "line-height"] },
+      ],
+    },
+    {
+      slug: "text",
+      state: "text-14",
+      reference: { url: login, setup: blur },
+      replica: { url: "/fixture/text?variant=text-14&children=Don%27t%20have%20an%20account%3F" },
+      parts: [{ name: "Text", reference: "p.text-14-regular >> nth=0", replica: ".ui-text", ignore: ["width", "height"] }],
+    },
+    {
+      slug: "text",
+      state: "text-13",
+      reference: { url: login, setup: blur },
+      replica: { url: "/fixture/text?variant=text-13&tone=strong&children=Forgot%20password%3F" },
+      parts: [{ name: "Text", reference: "a.text-13-regular >> nth=0", replica: ".ui-text", ignore: ["width", "height", "display", "cursor"] }],
     },
   ],
 } satisfies StyleTargets;
