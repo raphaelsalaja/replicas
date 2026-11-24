@@ -38,16 +38,6 @@
       }
     }
 
-    &:focus {
-      --radio-ring-width: 2px;
-      --radio-ring: var(--color-kumo-focus);
-    }
-
-    &:focus-visible {
-      --radio-ring-width: 2px;
-      --radio-ring: var(--color-kumo-brand);
-    }
-
     &[data-checked] {
       background-color: var(--color-kumo-contrast);
     }

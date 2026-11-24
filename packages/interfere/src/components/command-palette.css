@@ -121,6 +121,7 @@
   }
 
   .ui-command-palette-group-label {
+    box-sizing: border-box;
     padding: 8px;
     color: var(--color-tertiary-foreground);
     font-size: var(--font-size-mini);

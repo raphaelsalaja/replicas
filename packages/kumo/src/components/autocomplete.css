@@ -18,6 +18,7 @@
 
     &::placeholder {
       color: var(--text-color-kumo-placeholder);
+      font-feature-settings: var(--font-features);
     }
 
     &:focus {

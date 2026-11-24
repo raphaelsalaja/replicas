@@ -59,6 +59,7 @@
   }
 
   .ui-pagination-button {
+    box-shadow: 0 0 0 0 var(--color-kumo-line);
     cursor: pointer;
     outline: none;
 
@@ -75,7 +76,7 @@
 
     &:focus-visible {
       border-color: color-mix(in oklab, var(--color-kumo-focus) 50%, transparent);
-      box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--color-kumo-focus) 50%, transparent);
+      box-shadow: 0 0 0 0 var(--color-kumo-brand);
     }
 
     &[aria-current="page"] {
@@ -85,7 +86,7 @@
     }
 
     &[data-direction] {
-      padding: 0;
+      padding: 0 12px;
     }
 
     &:disabled {

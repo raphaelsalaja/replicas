@@ -13,14 +13,14 @@
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
+    font-feature-settings: var(--font-features);
     line-height: 1.5;
     user-select: none;
     cursor: pointer;
     outline: none;
 
     &:focus-visible {
-      border-radius: 4px;
-      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+      outline: -webkit-focus-ring-color auto 1px;
     }
 
     &[data-disabled] {

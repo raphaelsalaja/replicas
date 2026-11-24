@@ -1,18 +1,18 @@
 [data-style="aave"] {
   .ui-separator {
     flex-shrink: 0;
-    border: 0 solid var(--border-1);
+    border: 0;
+    background-color: var(--border-0);
 
     &[data-orientation="horizontal"] {
       width: 100%;
-      height: 0;
-      border-bottom-width: 1px;
+      height: 1px;
     }
 
     &[data-orientation="vertical"] {
       align-self: stretch;
-      width: 0;
-      border-left-width: 1px;
+      width: 1px;
+      border-radius: 2px;
     }
   }
 }
