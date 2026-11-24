@@ -74,6 +74,29 @@ const panel = '[class*="5JMomq__panel"]';
 const link = (href: string) => `aside a[href="${href}"]`;
 const item = (name: string) => `.ui-settings-layout-nav-item:has-text("${name}")`;
 const iconSlot = ["padding-left"];
+const usernames = `${dashboard}/usernames/new`;
+const namespace: Step[] = [{ waitFor: "input#request\\.namespace" }, { wait: 600 }];
+const warning = '[role="dialog"] [class*="yIktlW__warning"]';
+const confirmation = '[role="dialog"] [class*="yIktlW__confirmation"]';
+const stack = ["row-gap", "column-gap", "flex-direction", "justify-content"];
+const ownerTitle = '[role="dialog"] [class*="yIktlW__info"] h5';
+const ownerText = '[role="dialog"] [class*="yIktlW__info"] p';
+const replicaAlert: Step[] = [{ click: ".ui-button" }, { waitFor: ".ui-alert-dialog-popup" }, { wait: 800 }];
+const replicaPopover: Step[] = [{ click: ".ui-button" }, { waitFor: ".ui-popover-popup" }, { wait: 600 }];
+const unit = "[data-lens-input-container]:has(input[type=number])";
+const unitInput = "input#request\\.rules\\.required\\.0\\.usernameLengthRule\\.minLength";
+const nameLabel = 'label:has(input#metadata\\.name) [class*="Kwz0aG__content"]';
+const flexText = ["display", "align-items", "row-gap", "column-gap"];
+const legendText = [
+  "height",
+  "padding-bottom",
+  "border-bottom-width",
+  "border-bottom-style",
+  "border-bottom-color",
+  "border-top-left-radius",
+  "border-top-right-radius",
+];
+const ruleBox = '[class*="CeIavG__isChild"]';
 
 export default {
   style: "lens",
@@ -529,6 +552,137 @@ export default {
         { name: "Head", reference: "th[data-lens-table-head]:nth-child(2)", replica: ".ui-table-head:nth-child(2)" },
         { name: "Cell", reference: "tbody td:nth-child(2)", replica: ".ui-table-cell:nth-child(2)" },
       ],
+    },
+    {
+      slug: "banner",
+      state: "warning",
+      themes,
+      reference: { url: detail, setup: owner },
+      replica: { url: "/fixture/banner?variant=warning" },
+      parts: [
+        { name: "Root", reference: warning, replica: ".ui-banner", ignore: ["height", ...stack] },
+        { name: "Description", reference: `${warning} [class*="yIktlW__description"]`, replica: ".ui-banner-description", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "banner",
+      state: "confirmation",
+      themes,
+      reference: { url: detail, setup: owner },
+      replica: { url: "/fixture/banner?variant=confirmation" },
+      parts: [
+        { name: "Root", reference: confirmation, replica: ".ui-banner", ignore: ["height", "flex-direction", "justify-content"] },
+        { name: "Description", reference: `${confirmation} [class*="yIktlW__description"]`, replica: ".ui-banner-description", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "alert-dialog",
+      state: "open",
+      themes,
+      reference: { url: detail, setup: owner },
+      replica: { url: "/fixture/alert-dialog", setup: replicaAlert },
+      parts: [
+        { name: "Popup", reference: '[role="dialog"]', replica: ".ui-alert-dialog-popup", ignore: ["height", "transform", ...padding] },
+        { name: "Title", reference: ownerTitle, replica: ".ui-alert-dialog-title", ignore: flexText },
+        { name: "Description", reference: ownerText, replica: ".ui-alert-dialog-description", ignore: ["height"] },
+        { name: "Backdrop", reference: '[class*="1Ux57a__overlay"]', replica: ".ui-alert-dialog-backdrop" },
+      ],
+    },
+    {
+      slug: "popover",
+      state: "open",
+      themes,
+      reference: { url: detail, setup: menu },
+      replica: { url: "/fixture/popover", setup: replicaPopover },
+      parts: [{ name: "Popup", reference: '[role="menu"]', replica: ".ui-popover-popup", ignore: ["height", "min-width", "max-width", ...padding, ...stack] }],
+    },
+    {
+      slug: "input-group",
+      state: "rest",
+      themes,
+      reference: { url: usernames, setup: namespace },
+      replica: { url: "/fixture/input-group?placeholder=Characters" },
+      parts: [
+        { name: "Root", reference: unit, replica: ".ui-input-group", ignore: [...padding, "row-gap", "column-gap", "overflow"] },
+        { name: "Input", reference: unitInput, replica: ".ui-input-group-input", ignore: [...padding, "display", "row-gap", "column-gap", "outline-color"] },
+        { name: "Addon", reference: `${unit} > div:has-text("Characters")`, replica: ".ui-input-group-addon", ignore: [...padding, "height", "justify-content"] },
+      ],
+    },
+    {
+      slug: "input-group",
+      state: "hover",
+      themes,
+      reference: { url: usernames, setup: namespace },
+      replica: { url: "/fixture/input-group?placeholder=Characters" },
+      force: ["hover"],
+      parts: [{ name: "Root", reference: unit, replica: ".ui-input-group", ignore: [...padding, "row-gap", "column-gap", "overflow"] }],
+    },
+    {
+      slug: "input-group",
+      state: "focus-visible",
+      themes,
+      reference: { url: usernames, setup: [...namespace, { tabTo: unitInput }, { wait: 300 }] },
+      replica: { url: "/fixture/input-group?placeholder=Characters", setup: [{ tabTo: ".ui-input-group-input" }, { wait: 300 }] },
+      parts: [{ name: "Root", reference: unit, replica: ".ui-input-group", ignore: [...padding, "row-gap", "column-gap", "overflow"] }],
+    },
+    {
+      slug: "field",
+      state: "rest",
+      themes,
+      reference: { url: create, setup: form },
+      replica: { url: "/fixture/field" },
+      parts: [{ name: "Label", reference: nameLabel, replica: ".ui-field-label", ignore: ["justify-content", ...flexText] }],
+    },
+    {
+      slug: "form",
+      state: "rest",
+      themes,
+      reference: { url: create, setup: form },
+      parts: [{ name: "Form", reference: '[class*="TFAyLW__inputs"]', replica: ".ui-form", ignore: ["height"] }],
+    },
+    {
+      slug: "fieldset",
+      state: "rest",
+      themes,
+      reference: { url: usernames, setup: namespace },
+      replica: { url: "/fixture/fieldset" },
+      parts: [
+        { name: "Fieldset", reference: `${ruleBox} >> nth=0`, replica: ".ui-fieldset", ignore: ["height"] },
+        { name: "Legend", reference: `${ruleBox} >> nth=0 >> [class*="CeIavG__header"]`, replica: ".ui-fieldset-legend", ignore: ["height", "font-weight", "line-height"] },
+        { name: "Legend Text", reference: `${ruleBox} >> nth=0 >> [class*="CeIavG__title"]`, replica: ".ui-fieldset-legend", ignore: legendText },
+      ],
+    },
+    {
+      slug: "text",
+      state: "title",
+      themes,
+      reference: { url: apps, setup: list },
+      replica: { url: "/fixture/text?variant=title&children=Apps" },
+      parts: [{ name: "Text", reference: '[class*="to4nYa__header"] h1', replica: ".ui-text" }],
+    },
+    {
+      slug: "text",
+      state: "heading",
+      themes,
+      reference: { url: detail, setup: owner },
+      replica: { url: "/fixture/text?variant=heading&children=Change%20Owner" },
+      parts: [{ name: "Text", reference: ownerTitle, replica: ".ui-text", ignore: flexText }],
+    },
+    {
+      slug: "text",
+      state: "body-secondary",
+      themes,
+      reference: { url: detail, setup: owner },
+      replica: { url: "/fixture/text?tone=secondary&children=Define%20the%20address%20who%20will%20be%20assigned%20ownership." },
+      parts: [{ name: "Text", reference: ownerText, replica: ".ui-text" }],
+    },
+    {
+      slug: "text",
+      state: "small-secondary",
+      themes,
+      reference: { url: create, setup: form },
+      replica: { url: "/fixture/text?variant=small&tone=secondary&children=Name" },
+      parts: [{ name: "Text", reference: nameLabel, replica: ".ui-text", ignore: flexText }],
     },
   ],
 } satisfies StyleTargets;

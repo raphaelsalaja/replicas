@@ -85,6 +85,7 @@
   --border-primary: rgb(13 13 13 / 0.053);
   --border-secondary: rgb(26 28 31 / 0.086);
   --border-tertiary: rgb(13 13 13 / 0.13);
+  --separator: rgb(26 28 31 / 0.052);
 
   --text-primary: rgb(26 28 31);
   --text-foreground: rgb(21 28 42);
@@ -428,6 +429,7 @@
   --border-primary: rgb(255 255 255 / 0.042);
   --border-secondary: rgb(255 255 255 / 0.084);
   --border-tertiary: rgb(255 255 255 / 0.156);
+  --separator: rgb(255 255 255 / 0.05);
 
   --text-primary: #ffffff;
   --text-foreground: #ffffff;

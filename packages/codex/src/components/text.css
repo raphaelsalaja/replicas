@@ -22,8 +22,8 @@
 
   .ui-text[data-variant="heading-app"] {
     font-size: var(--font-size-title1);
-    line-height: 34px;
-    letter-spacing: -0.025em;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
   }
 
   .ui-text[data-variant="heading-lg"] {

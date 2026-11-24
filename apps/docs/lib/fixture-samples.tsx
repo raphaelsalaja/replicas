@@ -2,6 +2,7 @@
 
 import { Button, Card, Input, Select, Settings, SettingsLayout, Switch, Toggle, ToggleGroup, Tooltip } from "@replicas/ui";
 import { type ReactNode, useId } from "react";
+import { samples } from "./samples";
 
 type Control =
   | { type: "input"; value?: string; placeholder?: string }
@@ -185,4 +186,5 @@ export const fixtureSamples: Record<string, (props: Record<string, string>) => R
       </ToggleGroup>
     );
   },
+  "data-table": (props) => samples["data-table"].render(props),
 };

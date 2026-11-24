@@ -71,6 +71,10 @@
     }
   }
 
+  .ui-data-table .ui-table-body .ui-table-row[data-selected] .ui-table-cell {
+    background-color: inherit;
+  }
+
   .ui-data-table .ui-table-body .ui-table-row[data-selected] {
     background-color: var(--button-secondary-bg);
 

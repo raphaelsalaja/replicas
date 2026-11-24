@@ -10,7 +10,7 @@
     display: block;
     width: 100%;
     min-width: 0;
-    min-height: calc(var(--textarea-height) + 40px);
+    min-height: calc(var(--textarea-height) + 64px);
     margin: 0;
     padding: calc((var(--textarea-height) - 16px) / 2) var(--textarea-gutter);
     border: 1px solid var(--input-ring);

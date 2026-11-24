@@ -68,8 +68,19 @@ const manage = 'main button:text-is("Manage")';
 const git = page("Git");
 const branchPrefix = 'main input[aria-label="Branch prefix"]';
 const commitInstructions = 'main textarea[aria-label="Commit instructions"]';
-const inputUrl = "/fixture/input?placeholder=codex%2F";
+const inputUrl = "/fixture/input?defaultValue=codex%2F&placeholder=codex%2F";
 const textareaUrl = "/fixture/textarea?placeholder=Add%20commit%20instructions";
+const browserTable: Step[] = [
+  ...page("Browser"),
+  { evaluate: "document.querySelectorAll('main table td').forEach((cell) => { const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT); while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) walker.currentNode.nodeValue = 'example.com'; })" },
+  { evaluate: "document.querySelector('main table').scrollIntoView({ block: 'center' })" },
+  { wait: 500 },
+];
+const tableParts = [
+  { name: "Head", reference: "main table th >> nth=1", replica: ".demo-stage >> nth=0 >> .ui-table-head >> nth=1", ignore: ["width", "height"] },
+  { name: "First cell", reference: "main table tbody tr >> nth=0 >> td >> nth=0", replica: ".demo-stage >> nth=0 >> .ui-table-body .ui-table-row >> nth=0 >> .ui-table-cell >> nth=0", ignore: ["width", "height"] },
+  { name: "Cell", reference: "main table tbody tr >> nth=0 >> td >> nth=1", replica: ".demo-stage >> nth=0 >> .ui-table-body .ui-table-row >> nth=0 >> .ui-table-cell >> nth=1", ignore: ["width", "height"] },
+];
 const navLink = 'button[aria-label="General"]';
 const navActive = "button[aria-current=page]";
 const selectParts = [
@@ -563,6 +574,30 @@ export default {
       reference: { setup: [...git, { tabTo: commitInstructions }, { wait: 400 }] },
       replica: { url: textareaUrl, setup: [{ tabTo: ".ui-textarea" }, { wait: 400 }] },
       parts: [{ name: "Textarea", reference: commitInstructions, replica: ".ui-textarea", ignore: ["width", "height"] }],
+    },
+    {
+      slug: "table",
+      themes,
+      state: "rest",
+      reference: { setup: browserTable },
+      replica: { url: "/components/table" },
+      parts: tableParts,
+    },
+    {
+      slug: "text",
+      themes,
+      state: "heading-app",
+      reference: { setup: account },
+      replica: { url: "/fixture/text?variant=heading-app&children=Account" },
+      parts: [{ name: "Text", reference: "h1.heading-xl", replica: ".ui-text" }],
+    },
+    {
+      slug: "label",
+      themes,
+      state: "rest",
+      reference: { setup: account },
+      replica: { url: "/fixture/label?children=Plan" },
+      parts: [{ name: "Label", reference: 'div:text-is("Plan")', replica: ".ui-label" }],
     },
   ],
 } satisfies StyleTargets;
