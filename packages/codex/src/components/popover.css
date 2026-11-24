@@ -11,10 +11,12 @@
     min-width: 240px;
     max-width: min(320px, var(--available-width));
     padding: 12px 14px;
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-menu);
     corner-shape: var(--corner-shape);
-    background-color: var(--surface-bg);
+    background-color: var(--menu-bg-translucent);
     box-shadow: var(--shadow-popover);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);

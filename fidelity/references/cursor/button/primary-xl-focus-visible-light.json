@@ -1,0 +1,77 @@
+{
+  "style": "cursor",
+  "slug": "button",
+  "state": "primary-xl-focus-visible",
+  "theme": "light",
+  "source": "Cursor for Mac",
+  "capturedAt": "2026-11-24T03:22:10.157Z",
+  "parts": {
+    "Button": {
+      "box": {
+        "width": 272,
+        "height": 32
+      },
+      "styles": {
+        "width": "272px",
+        "height": "32px",
+        "min-height": "auto",
+        "padding-top": "0px",
+        "padding-right": "12px",
+        "padding-bottom": "0px",
+        "padding-left": "12px",
+        "row-gap": "6px",
+        "column-gap": "6px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(0, 0, 0, 0)",
+        "border-right-color": "rgba(0, 0, 0, 0)",
+        "border-bottom-color": "rgba(0, 0, 0, 0)",
+        "border-left-color": "rgba(0, 0, 0, 0)",
+        "border-top-left-radius": "8px",
+        "border-top-right-radius": "8px",
+        "border-bottom-right-radius": "8px",
+        "border-bottom-left-radius": "8px",
+        "corner-shape": "round",
+        "outline-width": "0px",
+        "outline-style": "solid",
+        "outline-color": "rgba(22, 128, 243, 1)",
+        "outline-offset": "1px",
+        "box-shadow": "none",
+        "background-color": "rgba(22, 128, 243, 1)",
+        "background-image": "none",
+        "color": "rgba(255, 255, 255, 1)",
+        "font-size": "15px",
+        "font-weight": "500",
+        "font-style": "normal",
+        "line-height": "24px",
+        "letter-spacing": "-0.24px",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "opacity",
+        "transition-duration": "0.3s",
+        "transition-timing-function": "cubic-bezier(0.165, 0.84, 0.44, 1)",
+        "transition-delay": "0.5s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": true
+      },
+      "fonts": [
+        ".SF NS"
+      ]
+    }
+  }
+}

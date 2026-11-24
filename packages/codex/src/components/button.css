@@ -52,7 +52,7 @@
 
     &:focus-visible {
       outline: none;
-      box-shadow: 0 0 0 2px var(--focus-ring);
+      box-shadow: 0 0 0 0 var(--focus-ring-offset), 0 0 0 2px var(--focus-ring);
     }
 
     &[data-disabled]:not([data-loading]) {
