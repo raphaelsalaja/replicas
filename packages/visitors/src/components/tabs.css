@@ -47,9 +47,8 @@
     }
 
     &:focus-visible {
-      border-radius: var(--radius-2);
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
+      outline: 1px solid var(--blue-1);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-1) 50%, transparent);
     }
 
     &[data-disabled] {
@@ -122,6 +121,12 @@
 
       &[data-active] {
         background-color: var(--bg-a2);
+      }
+
+      &:focus-visible {
+        border-color: var(--focus-blue);
+        outline: 1px solid var(--focus-blue);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-blue) 30%, transparent);
       }
     }
   }

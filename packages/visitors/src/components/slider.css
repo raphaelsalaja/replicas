@@ -69,12 +69,6 @@
     transition-property: rotate, scale, transform, translate;
     transition-duration: var(--duration-thumb);
     transition-timing-function: var(--ease-out);
-
-    &:has(:focus-visible) {
-      box-shadow:
-        0 0 0 2px var(--purple-2),
-        var(--shadow-3);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

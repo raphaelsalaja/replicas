@@ -7,7 +7,6 @@
     padding: 8px;
     border: 1px solid var(--color-fill-quaternary);
     border-radius: var(--radius-12);
-    background-color: var(--color-bg-base);
     color: var(--text-primary);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
@@ -37,7 +36,9 @@
     text-align: start;
     cursor: pointer;
     outline: none;
-    transition: background-color var(--default-transition-duration) var(--ease-out);
+    transition-property: color, background-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--ease-out);
 
     @media (hover: hover) {
       &:hover {

@@ -7,6 +7,8 @@
     justify-content: center;
     width: 13px;
     height: 13px;
+    min-width: 13px;
+    min-height: 13px;
     margin: 0;
     padding: 0;
     border: 1.5px solid var(--color-fill-tertiary);

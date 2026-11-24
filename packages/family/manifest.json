@@ -19,5 +19,8 @@
   },
   "banner": {
     "variant": ["info", "success", "warning", "danger"]
+  },
+  "link": {
+    "variant": ["muted"]
   }
 }

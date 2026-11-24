@@ -8,6 +8,6 @@
     min-width: 200px;
     border-radius: var(--radius-control);
     translate: none;
-    transition-duration: var(--default-transition-duration);
+    transition: none;
   }
 }
