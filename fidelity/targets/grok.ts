@@ -21,7 +21,7 @@ const palette = "[role=dialog][data-analytics-name=command_menu]";
 const tooltip = "[role=presentation][data-side][data-open]:has(kbd) > *";
 const modelMenu = "[role=menu][aria-labelledby=model-select-trigger]";
 const inherited = ["color", "font-size", "font-weight", "line-height", "letter-spacing"];
-const thread = "https://grok.com/c/55703029-b377-4013-bd30-7414202a01bd";
+const thread = "https://grok.com/c/$GROK_CHAT";
 const reply: Step[] = [...ready, { waitFor: "table" }, { wait: 1000 }];
 const behavior: Step[] = [...settings, { click: `${dialog} [data-settings-tab=behavior]` }, { wait: 900 }];
 const dataControls: Step[] = [...settings, { click: `${dialog} [data-settings-tab=data]` }, { wait: 900 }];

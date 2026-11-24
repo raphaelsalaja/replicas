@@ -3,7 +3,7 @@
   "slug": "message",
   "state": "user",
   "theme": "light",
-  "source": "https://grok.com/c/55703029-b377-4013-bd30-7414202a01bd",
+  "source": "https://grok.com/c/$GROK_CHAT",
   "capturedAt": "2026-11-24T13:16:11.563Z",
   "parts": {
     "Bubble": {
