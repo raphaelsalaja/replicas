@@ -92,7 +92,9 @@ export async function fingerprint(
       : ((await nodeId(cdp, `${tagged}[data-fidelity-text], ${tagged} [data-fidelity-text]`)) ?? (await nodeId(cdp, tagged)));
     if (textId) {
       const { fonts: platform } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId: textId });
-      fonts = platform.sort((a, b) => b.glyphCount - a.glyphCount).map((font) => font.familyName);
+      fonts = platform
+        .sort((a, b) => b.glyphCount - a.glyphCount || Number(b.isCustomFont) - Number(a.isCustomFont))
+        .map((font) => font.familyName);
     }
 
     if (options.screenshot) await locator.screenshot({ path: options.screenshot, animations: "disabled", caret: "hide" });
