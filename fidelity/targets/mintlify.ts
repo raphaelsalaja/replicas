@@ -38,6 +38,19 @@ const copyPage = "#page-context-menu-button";
 const tables = "https://www.mintlify.com/docs/create/list-table";
 const table = "[role=region][aria-label='Scrollable table'] >> nth=0";
 const groupButton = ".ui-button-group > .ui-button >> nth=0";
+const openSearch: Step[] = [{ click: "#search-bar-entry" }, { waitFor: "[data-component-part=search-modal]" }, { wait: 800 }];
+const crumbs = "[data-search-item=item-breadcrumbs] >> nth=0";
+const learn = "nav[aria-label=Main] button[aria-haspopup=menu]";
+const workspace = ".ui-navigation-menu-trigger >> nth=0";
+const openLearn: Step[] = [...focus(learn), { press: "Enter" }, { waitFor: "[role=menu]" }, { wait: 500 }];
+const openWorkspace: Step[] = [...focus(workspace), { press: "Enter" }, { waitFor: ".ui-navigation-menu-popup" }, { wait: 500 }];
+const guides = "[role=menu] a >> nth=1";
+const workspaceLink = ".ui-navigation-menu-link >> nth=1";
+const tooltips = `${docs}/tooltips`;
+const tip = "button[data-base-ui-tooltip-trigger]:has(span.tooltip) >> nth=0";
+const tipContent = "[data-component-part=tooltip-content]";
+const openTip: Step[] = [{ hover: tip }, { waitFor: tipContent }, { wait: 600 }];
+const field = `fieldset[data-component-item=input]:has(${email})`;
 
 export default {
   style: "mintlify",
@@ -383,6 +396,97 @@ export default {
       parts: [
         { name: "Popup", reference: "[data-component-part=search-modal]", replica: ".ui-command-palette", ignore: ["height"] },
         { name: "Input", reference: "#search-input", replica: ".ui-command-palette-input" },
+      ],
+    },
+    {
+      slug: "breadcrumbs",
+      state: "rest",
+      reference: { url: accordions, setup: [...openSearch, ...type("#search-input", "tables"), { waitFor: crumbs }, { wait: 800 }] },
+      replica: {},
+      parts: [
+        { name: "List", reference: crumbs, replica: ".ui-breadcrumbs-list", ignore: ["height"] },
+        { name: "Crumb", reference: `${crumbs} >> [data-search-item=item-breadcrumb] >> nth=0`, replica: ".ui-breadcrumbs-link >> nth=0", ignore: ["height"] },
+        { name: "Separator", reference: `${crumbs} >> [data-search-item=item-breadcrumb-separator] >> nth=0`, replica: ".ui-breadcrumbs-separator svg >> nth=0" },
+      ],
+    },
+    {
+      slug: "navigation-menu",
+      state: "rest",
+      reference: { url: accordions },
+      replica: {},
+      parts: [
+        { name: "List", reference: "nav[aria-label=Main] ul >> nth=0", replica: ".ui-navigation-menu-list", ignore: ["height"] },
+        { name: "Trigger", reference: learn, replica: workspace },
+      ],
+    },
+    {
+      slug: "navigation-menu",
+      state: "hover",
+      reference: { url: accordions, setup: [{ hover: learn }, { wait: 300 }] },
+      replica: { setup: [{ hover: workspace }, { wait: 300 }] },
+      parts: [{ name: "Trigger", reference: learn, replica: workspace }],
+    },
+    {
+      slug: "navigation-menu",
+      state: "focus-visible",
+      reference: { url: accordions, setup: focus(learn) },
+      replica: { setup: focus(workspace) },
+      parts: [{ name: "Trigger", reference: learn, replica: workspace }],
+    },
+    {
+      slug: "navigation-menu",
+      state: "open",
+      reference: { url: accordions, setup: openLearn },
+      replica: { setup: openWorkspace },
+      parts: [
+        { name: "Trigger", reference: learn, replica: workspace, ignore: ["outline-width", "outline-style", "outline-color", "outline-offset"] },
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-navigation-menu-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "transition"] },
+        { name: "Content", reference: "[role=menu]", replica: ".ui-navigation-menu-content", ignore: ["height", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "background-color", "box-shadow", "transition", "transform"] },
+        { name: "Item", reference: guides, replica: workspaceLink, ignore: ["height", "row-gap", "column-gap"] },
+        { name: "Title", reference: `${guides} >> span >> nth=0`, replica: `${workspaceLink} >> .ui-navigation-menu-title`, ignore: ["height"] },
+        { name: "Description", reference: `${guides} >> span >> nth=1`, replica: `${workspaceLink} >> .ui-navigation-menu-description`, ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "navigation-menu",
+      state: "highlighted",
+      reference: { url: accordions, setup: [...openLearn, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { setup: [...openWorkspace, { press: "Tab" }, { wait: 300 }] },
+      parts: [{ name: "Item", reference: "[role=menu] a:focus", replica: ".ui-navigation-menu-link:focus", ignore: ["height", "row-gap", "column-gap"] }],
+    },
+    {
+      slug: "preview-card",
+      state: "rest",
+      reference: { url: tooltips },
+      replica: {},
+      parts: [{ name: "Trigger", reference: `${tip} >> span.tooltip`, replica: ".ui-preview-card-trigger", ignore: ["height", ...inherited, "letter-spacing"] }],
+    },
+    {
+      slug: "preview-card",
+      state: "open",
+      reference: { url: tooltips, setup: openTip },
+      replica: { setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 600 }] },
+      parts: [{ name: "Popup", reference: tipContent, replica: ".ui-preview-card-popup", ignore: ["height"] }],
+    },
+    {
+      slug: "popover",
+      state: "open",
+      reference: { url: tooltips, setup: openTip },
+      replica: { setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 600 }, { mouse: [4, 4] }] },
+      parts: [
+        { name: "Popup", reference: tipContent, replica: ".ui-popover-popup", ignore: ["height"] },
+        { name: "Title", reference: "[data-component-part=tooltip-headline]", replica: ".ui-popover-title", ignore: ["height"] },
+        { name: "Description", reference: "[data-component-part=tooltip-tip]", replica: ".ui-popover-description", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "field",
+      state: "rest",
+      reference: { url: login, setup: blur },
+      replica: {},
+      parts: [
+        { name: "Field", reference: field, replica: ".ui-field", ignore: ["height"] },
+        { name: "Label", reference: `${field} >> label`, replica: ".ui-field-label" },
       ],
     },
   ],

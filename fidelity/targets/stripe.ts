@@ -59,6 +59,34 @@ const layoutPage = `/fixture/settings-layout?spec=${spec({
 })}`;
 const layoutItem = (label: string) => `.ui-settings-layout-nav-item:text-is("${label}")`;
 const navReady: Step[] = [...consent, { waitFor: navLink("customers") }];
+const team = `${app}/settings/team`;
+const crumb = "[data-testid=breadcrumbs] a";
+const crumbReady: Step[] = [...consent, { waitFor: crumb }];
+const apikeys = `${app}/apikeys`;
+const keysCard = '.Card-root:has-text("Building a new Stripe integration")';
+const paymentMethods = `${app}/settings/payment_methods`;
+const pmRow = "table tbody tr >> nth=0";
+const pmCell = `${pmRow} >> td >> nth=1`;
+const branding = `${app}/settings/branding`;
+const toggleItem = (id: string) => `label.ToggleItem:has([data-testid=${id}-preview-toggle])`;
+const toggleFrame = (id: string) => `${toggleItem(id)} .PressableCore`;
+const toggleFill = (id: string) => `${toggleItem(id)} .ToggleItem-fill`;
+const toggleReady: Step[] = [...consent, { waitFor: toggleItem("embedded") }];
+const frameProps = ["height", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "background-color", "box-shadow", "outline-color", "outline-style", "outline-width", "outline-offset"];
+const paddings = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
+const textProps = [...inherited, "font-family", "letter-spacing", "transition", ...paddings];
+const createSheet = `${products}?source=product_list&create=product`;
+const sheet = "div[role=dialog]:has(textarea)";
+const sheetReady: Step[] = [...consent, { waitFor: `${sheet} textarea` }, { wait: 800 }];
+const description = `${sheet} textarea >> nth=0`;
+const help: Step[] = [
+  ...consent,
+  { click: "[data-testid=universal-help-toolbar-button]" },
+  { waitFor: "[data-testid=text-input-container]" },
+  { wait: 1500 },
+];
+const composer = "[data-testid=text-input-container]";
+const chip = "[data-testid=chat-option] >> nth=0";
 
 export default {
   style: "stripe",
@@ -353,6 +381,180 @@ export default {
         reference: [...settled, { click: "[data-testid=suggestion-input]" }],
         replica: [...settled, { click: "text=Open command menu" }],
       },
+    },
+    {
+      slug: "breadcrumbs",
+      themes,
+      state: "rest",
+      reference: { url: team, setup: crumbReady },
+      parts: [
+        { name: "Root", reference: "[data-testid=breadcrumbs]", replica: ".ui-breadcrumbs >> nth=0", ignore: ["height"] },
+        { name: "Link", reference: crumb, replica: ".ui-breadcrumbs-link >> nth=0" },
+      ],
+    },
+    {
+      slug: "breadcrumbs",
+      themes,
+      state: "hover",
+      reference: { url: team, setup: [...crumbReady, { hover: crumb }, { wait: 400 }] },
+      replica: { setup: [{ hover: ".ui-breadcrumbs-link >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Link", reference: crumb, replica: ".ui-breadcrumbs-link >> nth=0" }],
+    },
+    {
+      slug: "breadcrumbs",
+      themes,
+      state: "focus-visible",
+      reference: { url: team, setup: [...crumbReady, { tabTo: crumb }, { wait: 300 }] },
+      replica: { setup: [{ tabTo: ".ui-breadcrumbs-link >> nth=0" }, { wait: 300 }] },
+      parts: [{ name: "Link", reference: crumb, replica: ".ui-breadcrumbs-link >> nth=0" }],
+    },
+    {
+      slug: "card",
+      themes,
+      state: "rest",
+      reference: { url: apikeys, setup: [...consent, { waitFor: keysCard }] },
+      replica: { url: "/fixture/card" },
+      parts: [{ name: "Card", reference: keysCard, replica: ".ui-card", ignore: ["height", ...paddings, "row-gap", "column-gap", "display", "flex-direction"] }],
+    },
+    {
+      slug: "separator",
+      themes,
+      state: "rest",
+      reference: { url: radar, setup: [...consent, { waitFor: screeningRow }] },
+      replica: { url: "/fixture/separator" },
+      parts: [{ name: "Separator", reference: `${screening} >> span[role=separator]`, replica: ".ui-separator" }],
+    },
+    {
+      slug: "table",
+      themes,
+      state: "rest",
+      reference: { url: paymentMethods, setup: [...consent, { waitFor: pmRow }] },
+      parts: [
+        { name: "Table", reference: "table >> nth=0", replica: ".ui-table", ignore: ["height"] },
+        { name: "Header row", reference: "table thead tr >> nth=0", replica: ".ui-table-header .ui-table-row" },
+        { name: "Head", reference: "table thead th >> nth=1", replica: ".ui-table-head >> nth=0", ignore: paddings },
+        { name: "Head content", reference: "table thead th >> nth=1 >> [role=button]", replica: ".ui-table-head >> nth=0", ignore: ["height", ...frameProps.slice(1)] },
+        { name: "Row", reference: pmRow, replica: ".ui-table-body .ui-table-row" },
+        { name: "Cell", reference: pmCell, replica: ".ui-table-cell >> nth=0", ignore: paddings },
+        { name: "Cell content", reference: `${pmCell} >> a`, replica: ".ui-table-cell >> nth=0", ignore: ["height", ...frameProps.slice(1)] },
+      ],
+    },
+    {
+      slug: "toggle",
+      themes,
+      state: "rest",
+      reference: { url: branding, setup: toggleReady },
+      replica: { url: "/fixture/toggle?children=Embedded" },
+      parts: [
+        { name: "Frame", reference: toggleFrame("embedded"), replica: ".ui-toggle", ignore: textProps },
+        { name: "Fill", reference: toggleFill("embedded"), replica: ".ui-toggle", ignore: frameProps },
+      ],
+    },
+    {
+      slug: "toggle",
+      themes,
+      state: "pressed",
+      reference: { url: branding, setup: toggleReady },
+      replica: { url: "/fixture/toggle?children=Stripe-hosted&defaultPressed=true" },
+      parts: [
+        { name: "Frame", reference: toggleFrame("hosted"), replica: ".ui-toggle", ignore: textProps },
+        { name: "Fill", reference: toggleFill("hosted"), replica: ".ui-toggle", ignore: frameProps },
+      ],
+    },
+    {
+      slug: "toggle",
+      themes,
+      state: "hover",
+      reference: { url: branding, setup: [...toggleReady, { hover: toggleItem("embedded") }, { wait: 400 }] },
+      replica: { url: "/fixture/toggle?children=Embedded", setup: [{ hover: ".ui-toggle" }, { wait: 400 }] },
+      parts: [
+        { name: "Frame", reference: toggleFrame("embedded"), replica: ".ui-toggle", ignore: textProps },
+        { name: "Fill", reference: toggleFill("embedded"), replica: ".ui-toggle", ignore: frameProps },
+      ],
+    },
+    {
+      slug: "toggle",
+      themes,
+      state: "focus-visible",
+      reference: { url: branding, setup: [...toggleReady, { tabTo: "[data-testid=embedded-preview-toggle]" }, { wait: 300 }] },
+      replica: { url: "/fixture/toggle?children=Embedded", setup: [{ tabTo: ".ui-toggle" }, { wait: 300 }] },
+      parts: [{ name: "Frame", reference: toggleFrame("embedded"), replica: ".ui-toggle", ignore: textProps }],
+    },
+    {
+      slug: "toggle-group",
+      themes,
+      state: "rest",
+      reference: { url: branding, setup: toggleReady },
+      replica: { url: "/fixture/toggle-group?items=Stripe-hosted,Embedded&pressed=Stripe-hosted" },
+      parts: [{ name: "Group", reference: `div:has(> ${toggleItem("embedded")})`, replica: ".ui-toggle-group-group", ignore: ["height"] }],
+    },
+    {
+      slug: "drawer",
+      themes,
+      state: "open",
+      reference: { url: createSheet, setup: sheetReady },
+      replica: { setup: [{ click: "text=File details" }, { waitFor: ".ui-drawer-popup" }, { wait: 800 }] },
+      parts: [{ name: "Popup", reference: sheet, replica: ".ui-drawer-popup", ignore: ["height", "display", "flex-direction", ...paddings, "row-gap", "column-gap"] }],
+    },
+    {
+      slug: "textarea",
+      themes,
+      state: "rest",
+      reference: { url: createSheet, setup: sheetReady },
+      replica: { url: "/fixture/textarea?rows=3" },
+      parts: [{ name: "Textarea", reference: description, replica: ".ui-textarea" }],
+    },
+    {
+      slug: "textarea",
+      themes,
+      state: "focus-visible",
+      reference: { url: createSheet, setup: [...sheetReady, { tabTo: description }, { wait: 400 }] },
+      replica: { url: "/fixture/textarea?rows=3", setup: [{ tabTo: ".ui-textarea" }, { wait: 400 }] },
+      parts: [{ name: "Textarea", reference: description, replica: ".ui-textarea" }],
+    },
+    {
+      slug: "label",
+      themes,
+      state: "rest",
+      reference: { url: createSheet, setup: sheetReady },
+      replica: { url: "/fixture/label?children=Description" },
+      parts: [{ name: "Label", reference: `${sheet} label:has-text("Description") >> nth=0`, replica: ".ui-label", ignore: ["display", "align-items"] }],
+    },
+    {
+      slug: "prompt-input",
+      themes,
+      state: "rest",
+      reference: { url: products, setup: help },
+      parts: [
+        { name: "Composer", reference: composer, replica: ".ui-prompt-input >> nth=0", ignore: ["height"] },
+        { name: "Field", reference: "[data-testid=text-input]", replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "prompt-input",
+      themes,
+      state: "focus-visible",
+      reference: { url: products, setup: [...help, { tabTo: "[data-testid=text-input]" }, { wait: 500 }] },
+      replica: { setup: [{ tabTo: ".ui-prompt-input-textarea >> nth=0" }, { wait: 500 }] },
+      parts: [
+        { name: "Composer", reference: composer, replica: ".ui-prompt-input >> nth=0", ignore: ["height"] },
+        { name: "Field", reference: "[data-testid=text-input]", replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "suggestion",
+      themes,
+      state: "rest",
+      reference: { url: products, setup: help },
+      parts: [{ name: "Chip", reference: chip, replica: ".ui-suggestion >> nth=0" }],
+    },
+    {
+      slug: "suggestion",
+      themes,
+      state: "hover",
+      reference: { url: products, setup: [...help, { hover: chip }, { wait: 500 }] },
+      replica: { setup: [{ hover: ".ui-suggestion >> nth=0" }, { wait: 500 }] },
+      parts: [{ name: "Chip", reference: chip, replica: ".ui-suggestion >> nth=0" }],
     },
   ],
 } satisfies StyleTargets;

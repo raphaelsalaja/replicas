@@ -330,6 +330,13 @@ export default {
       ],
     },
     {
+      slug: "text",
+      state: "body",
+      reference: { url: connections, setup: [{ waitFor: disconnect }, { wait: 600 }] },
+      replica: { url: "/fixture/text?children=app.aave.com" },
+      parts: [{ name: "Text", reference: 'main li h2:text-is("app.aave.com")', replica: ".ui-text" }],
+    },
+    {
       slug: "tooltip",
       state: "open",
       reference: { url: connections, setup: [{ hover: disconnect }, { waitFor: "[data-radix-popper-content-wrapper]" }, { wait: 600 }, markTip] },

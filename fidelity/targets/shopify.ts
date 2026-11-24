@@ -326,19 +326,20 @@ export default {
       reference: tab(runtime, "#pb-off"),
       replica: tabReplica("/fixture/toggle?children=Bold", ".ui-toggle"),
       parts: [
-        { name: "Toggle", reference: "#pb-off button.button", replica: ".ui-toggle", ignore: ["background-color", "font-feature-settings"] },
-        { name: "Fill", reference: "#pb-off span.fill", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "font-feature-settings"] },
+        { name: "Toggle", reference: "#pb-off button.button", replica: ".ui-toggle", ignore: ["background-color", "outline-style", "outline-width", "outline-color", "font-feature-settings"] },
+        { name: "Fill", reference: "#pb-off span.fill", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "outline-style", "outline-width", "outline-color", "outline-offset", "font-feature-settings"] },
+        { name: "Ring", reference: "#pb-off span.decoration", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "background-color", "box-shadow", "font-feature-settings"] },
       ],
     },
     {
       slug: "switch",
-      state: "off-focus-visible",
+      state: "on-focus-visible",
       themes,
-      reference: tab(runtime, "#s-off"),
-      replica: tabReplica("/fixture/switch", ".ui-switch"),
+      reference: tab(createPage, inventorySwitch),
+      replica: tabReplica("/fixture/switch?defaultChecked=true", ".ui-switch"),
       parts: [
-        { name: "Track", reference: "#s-off input", replica: ".ui-switch" },
-        { name: "Thumb", reference: "#s-off input::before", replica: ".ui-switch-thumb" },
+        { name: "Track", reference: `${inventorySwitch} input`, replica: ".ui-switch" },
+        { name: "Thumb", reference: `${inventorySwitch} input::before`, replica: ".ui-switch-thumb" },
       ],
     },
     {

@@ -66,8 +66,6 @@ const tableHead = "[role=table] button[role=columnheader] >> nth=1 >> span";
 const tableRow = `${tableBody} [role=row] >> nth=0`;
 const tableCell = `${tableBody} [role=row] >> nth=0 >> [role=cell] >> nth=1`;
 const tipTrigger = 'button[aria-label="Protocol Deposits"]';
-const dialogTitle =
-  "document.getElementById(document.querySelector('[role=dialog]').getAttribute('aria-labelledby'))?.setAttribute('data-dialog-title', '')";
 
 export default {
   style: "aave",
@@ -343,19 +341,19 @@ export default {
     {
       slug: "dialog",
       state: "open",
-      reference: { url: watch, setup: [...dialog, { mouse: [4, 700] }, { evaluate: dialogTitle }] },
+      reference: { url: watch, setup: [...dialog, { mouse: [4, 700] }] },
       replica: { url: "/fixture/dialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }, { mouse: [4, 700] }] },
       parts: [
         { name: "Popup", reference: "[role=dialog]", replica: ".ui-dialog-popup", ignore: ["height"] },
-        { name: "Title", reference: "[data-dialog-title]", replica: ".ui-dialog-title" },
+        { name: "Title", reference: "[role=dialog] h3", replica: ".ui-dialog-title" },
       ],
     },
     {
       slug: "tooltip",
       state: "open",
       reference: { url: insights, setup: [...consent, { hover: tipTrigger }, { wait: 1200 }] },
-      replica: { url: "/fixture/tooltip?content=Protocol%20Deposits&children=Info", setup: [{ hover: "[data-base-ui-tooltip-trigger]" }, { wait: 1200 }] },
-      parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > div", replica: ".ui-tooltip-popup", ignore: ["width", "height"] }],
+      replica: { url: "/fixture/tooltip?content=Total%20value%20of%20assets%20deposited%20across%20all%20Aave%20protocol%20versions&children=Info", setup: [{ hover: "[data-base-ui-tooltip-trigger]" }, { wait: 1200 }] },
+      parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > div > div:first-child", replica: ".ui-tooltip-popup", ignore: ["width", "height"] }],
     },
   ],
 } satisfies StyleTargets;

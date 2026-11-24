@@ -37,7 +37,9 @@
       background-color: var(--color-tertiary-foreground);
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.5 6.25 8 9.75l3.5-3.5' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
         center / contain no-repeat;
-      transition: transform var(--duration-popup) var(--ease-in-out);
+      transition-property: transform, translate, scale, rotate;
+      transition-duration: var(--duration-popup);
+      transition-timing-function: var(--ease-in-out);
     }
 
     & svg {
@@ -73,7 +75,7 @@
         var(--s-default);
 
       &::after {
-        transform: rotate(180deg);
+        rotate: 180deg;
       }
     }
 

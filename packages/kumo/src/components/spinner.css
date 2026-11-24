@@ -13,6 +13,7 @@
     flex-shrink: 0;
     width: var(--spinner-size);
     height: var(--spinner-size);
+    fill: none;
     vertical-align: middle;
 
     &::before,

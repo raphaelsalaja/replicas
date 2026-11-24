@@ -1,7 +1,7 @@
 [data-style="codex"] {
   .ui-textarea {
     --textarea-height: var(--control-md);
-    --textarea-gutter: 12px;
+    --textarea-gutter: 10px;
     --textarea-radius: var(--radius-md);
     --textarea-font-size: var(--font-size-small);
     --input-ring: var(--input-border);
@@ -12,25 +12,20 @@
     min-width: 0;
     min-height: calc(var(--textarea-height) + 40px);
     margin: 0;
-    padding: calc((var(--textarea-height) - 18px) / 2) var(--textarea-gutter);
-    border: none;
+    padding: calc((var(--textarea-height) - 16px) / 2) var(--textarea-gutter);
+    border: 1px solid var(--input-ring);
     border-radius: var(--textarea-radius);
     background-color: var(--input-bg);
-    box-shadow: inset 0 0 0 1px var(--input-ring);
     color: var(--input-text);
     font-family: inherit;
     font-size: var(--textarea-font-size);
     font-weight: var(--font-weight-normal);
-    line-height: 18px;
-    resize: none;
+    line-height: var(--line-height-settings);
+    resize: vertical;
     outline: none;
-    transition:
-      box-shadow var(--transition-duration-basic) var(--transition-ease-basic),
-      background-color var(--transition-duration-basic) var(--transition-ease-basic),
-      color var(--transition-duration-basic) var(--transition-ease-basic);
 
     &::placeholder {
-      color: var(--text-tertiary);
+      color: var(--text-label);
     }
 
     @media (hover: hover) {

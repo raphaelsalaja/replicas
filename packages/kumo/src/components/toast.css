@@ -38,7 +38,7 @@
       0 0 0 1px var(--color-kumo-line),
       var(--shadow-lg);
     color: var(--text-color-kumo-default);
-    font-family: inherit;
+    font-family: var(--font-regular);
     cursor: default;
     user-select: none;
     transform-origin: bottom;

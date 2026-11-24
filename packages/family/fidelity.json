@@ -93,7 +93,7 @@
   "task": { "source": "concept", "from": "Family's sidebar ghost row, badge pills and the OTP loading shimmer" },
   "terminal": { "source": "concept", "from": "Family's dark overlay surface, badge pills with valid, danger and primary tints and the OTP caret blink" },
   "test-results": { "source": "concept", "from": "Family's list card, badge pills in the valid, danger and primary tints and the secondary surface" },
-  "text": { "source": "partial", "from": "Family's headings, body and muted text, read from the app CSS", "note": "No reference has been captured." },
+  "text": { "source": "measured", "from": "Connected Apps: an app name as body text (16px, 500, 19px line height), light and dark", "note": "The title, heading, paragraph and caption variants are read from the app CSS. The app's muted domain line under each name is 14px, 400, normal line height, which no replica variant matches, so it isn't compared." },
   "textarea": { "source": "measured", "from": "app.family.co/import, the recovery phrase field focused, light and dark", "note": "At rest in dark the app renders dark text on a dark field. The replica uses the readable input colour instead." },
   "toast": { "source": "partial", "from": "Family's toast, read from the app CSS and its enter animation", "note": "No reference has been captured. The bottom-centred pill and snappy spring come from the app." },
   "toggle": { "source": "derived", "from": "Family's tab highlight and secondary button" },

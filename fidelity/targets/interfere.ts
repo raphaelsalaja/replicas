@@ -16,6 +16,7 @@ const box = (label: string) => `main [role=checkbox][aria-labelledby=${label}-la
 const radio = (label: string) => `main [role=radio][aria-labelledby=${label}-label]`;
 const textarea = 'main textarea[placeholder="Medium"] >> nth=0';
 const select = "main [data-slot=select-trigger] >> nth=0";
+const freeze: Step = { evaluate: "document.getAnimations().filter((animation) => animation.timeline === document.timeline).forEach((animation) => { animation.pause(); animation.currentTime = 0; })" };
 const menuTrigger = "main [data-slot=menu-trigger] >> nth=0";
 const openMenu: Step[] = [{ click: menuTrigger }, { waitFor: "[role=menu]" }, { wait: 600 }, away, { wait: 200 }];
 const openReplicaMenu: Step[] = [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, away, { wait: 200 }];
@@ -282,8 +283,8 @@ export default {
     {
       slug: "skeleton",
       state: "line",
-      reference: page("skeleton"),
-      replica: { url: "/fixture/skeleton?variant=text&width=200px&height=16px" },
+      reference: page("skeleton", freeze),
+      replica: { url: "/fixture/skeleton?variant=text&width=200px&height=16px", setup: [freeze] },
       parts: [{ name: "Line", reference: "main [data-slot=skeleton].h-4", replica: ".ui-skeleton" }],
     },
     {
@@ -336,21 +337,30 @@ export default {
       state: "rest",
       reference: page("combobox", away),
       replica: { url: "/fixture/combobox", setup: [away] },
-      parts: [{ name: "Trigger", reference: "main [data-slot=combobox-trigger] >> nth=0", replica: ".ui-combobox-trigger" }],
+      parts: [
+        { name: "Trigger", reference: "main [data-slot=combobox-trigger] >> nth=0", replica: ".ui-combobox-trigger" },
+        { name: "Chevron", reference: "main [data-slot=combobox-trigger] >> nth=0 >> svg", replica: ".ui-combobox-trigger::after", ignore: ["background-color", "color"] },
+      ],
     },
     {
       slug: "combobox",
       state: "hover",
       reference: page("combobox", { hover: "main [data-slot=combobox-trigger] >> nth=0" }, { wait: 300 }),
       replica: { url: "/fixture/combobox", setup: [{ hover: ".ui-combobox-trigger" }, { wait: 300 }] },
-      parts: [{ name: "Trigger", reference: "main [data-slot=combobox-trigger] >> nth=0", replica: ".ui-combobox-trigger" }],
+      parts: [
+        { name: "Trigger", reference: "main [data-slot=combobox-trigger] >> nth=0", replica: ".ui-combobox-trigger" },
+        { name: "Chevron", reference: "main [data-slot=combobox-trigger] >> nth=0 >> svg", replica: ".ui-combobox-trigger::after", ignore: ["background-color", "color"] },
+      ],
     },
     {
       slug: "combobox",
       state: "focus-visible",
       reference: page("combobox", ...keyboard("main [data-slot=combobox-trigger] >> nth=0")),
       replica: { url: "/fixture/combobox", setup: keyboard(".ui-combobox-trigger") },
-      parts: [{ name: "Trigger", reference: "main [data-slot=combobox-trigger] >> nth=0", replica: ".ui-combobox-trigger" }],
+      parts: [
+        { name: "Trigger", reference: "main [data-slot=combobox-trigger] >> nth=0", replica: ".ui-combobox-trigger" },
+        { name: "Chevron", reference: "main [data-slot=combobox-trigger] >> nth=0 >> svg", replica: ".ui-combobox-trigger::after", ignore: ["background-color", "color"] },
+      ],
     },
     {
       slug: "label",
@@ -389,6 +399,27 @@ export default {
         { name: "Avatar", reference: "main [data-slot=avatar] >> nth=0", replica: ".ui-avatar" },
         { name: "Fallback", reference: "main [data-slot=avatar-fallback] >> nth=0", replica: ".ui-avatar-fallback" },
       ],
+    },
+    {
+      slug: "popover",
+      state: "open",
+      reference: page("popover", { click: "main [data-slot=popover-trigger]" }, { waitFor: "[data-slot=popover-content]" }, away, { wait: 600 }),
+      replica: { url: "/fixture/popover", setup: [{ click: ".ui-button" }, { waitFor: ".ui-popover-popup" }, away, { wait: 600 }] },
+      parts: [{ name: "Popup", reference: "[data-slot=popover-content]", replica: ".ui-popover-popup", ignore: ["width", "height"] }],
+    },
+    {
+      slug: "spinner",
+      state: "rest",
+      reference: page("spinner"),
+      replica: { url: "/fixture/spinner?size=16" },
+      parts: [{ name: "Spinner", reference: "main .ld-classic >> nth=1", replica: ".ui-spinner", compareWidth: true }],
+    },
+    {
+      slug: "text",
+      state: "rest",
+      reference: page("text"),
+      replica: { url: "/fixture/text?variant=body-base&children=Base%20body%20text" },
+      parts: [{ name: "Text", reference: "main p.text-body-base >> nth=0", replica: ".ui-text" }],
     },
   ],
 } satisfies StyleTargets;

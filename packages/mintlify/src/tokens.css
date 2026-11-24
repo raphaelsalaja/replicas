@@ -85,6 +85,7 @@
     var(--mint-shadow-border), var(--mint-shadow-inset);
   --mint-shadow-stronger: var(--mint-shadow-layer-4), var(--mint-shadow-strong);
   --mint-shadow-tooltip: 0 10px 16px -3px rgb(10 10 10 / 0.05), 0 3px 10px -2px rgb(10 10 10 / 0.02);
+  --mint-shadow-card: 0 10px 16px -3px rgb(10 10 10 / 0.05), 0 3px 10px -2px rgb(10 10 10 / 0.02);
 
   --mint-callout-note-bg: #eff6ff;
   --mint-callout-note-border: #bfdbfe;

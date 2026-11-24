@@ -93,6 +93,15 @@ const layoutPage = `/fixture/settings-layout?spec=${spec({
 })}`;
 const layoutItem = (label: string) => `.ui-settings-layout-nav-item:text-is("${label}")`;
 const settingsPage = `/fixture/settings?spec=${spec({ width: 753, sections })}`;
+const notifications = org("settings/notifications");
+const create = org("applications/create");
+const mcp = `${site}/mcp`;
+const slackSwitch = "main button[role=switch]";
+const timestamp = "main time >> nth=0";
+const hoverCard = "[data-radix-popper-content-wrapper] > div[data-side]";
+const terminalBlock = "div.overflow-clip.rounded-lg.border.border-weak.bg-weak >> nth=0";
+const emptyState = "main .text-center.gap-5";
+const hashed = ["color", "background-color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color"];
 
 export default {
   style: "laravel",
@@ -385,6 +394,110 @@ export default {
         { name: "Frame", reference: "[role=dialog] > div", replica: ".ui-dialog-popup", ignore: ["height", ...inherited] },
         { name: "Surface", reference: "[role=dialog] > div > div", replica: ".ui-dialog-popup::before", ignore: ["height", "background-color", ...inherited] },
       ],
+    },
+    {
+      slug: "kbd",
+      state: "rest",
+      themes: [...light],
+      reference: { url: overview, setup: masked() },
+      replica: { url: "/fixture/kbd?children=%E2%8C%98K" },
+      parts: [{ name: "Kbd", reference: 'kbd:has-text("⌘K")', replica: ".ui-kbd" }],
+    },
+    {
+      slug: "avatar",
+      state: "user",
+      themes: [...light],
+      reference: { url: overview, setup: masked() },
+      replica: { url: "/fixture/avatar?size=large" },
+      parts: [{ name: "Avatar", reference: "[data-test=user-avatar]", replica: ".ui-avatar", compareWidth: true }],
+    },
+    {
+      slug: "avatar",
+      state: "organization",
+      themes: [...light],
+      reference: { url: overview, setup: masked() },
+      replica: { url: "/fixture/avatar?size=small&shape=square" },
+      parts: [{ name: "Avatar", reference: "nav a span[data-slot=avatar] >> nth=0", replica: ".ui-avatar", compareWidth: true, ignore: hashed }],
+    },
+    {
+      slug: "empty",
+      state: "rest",
+      themes: [...light],
+      reference: { url: overview, setup: masked({ waitFor: emptyState }) },
+      replica: { url: "/fixture/empty" },
+      parts: [
+        { name: "Root", reference: emptyState, replica: ".ui-empty", ignore: ["height"] },
+        { name: "Title", reference: `${emptyState} .max-w-100 > * >> nth=0`, replica: ".ui-empty-title" },
+        { name: "Description", reference: `${emptyState} .max-w-100 > * >> nth=1`, replica: ".ui-empty-description", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "drawer",
+      state: "open",
+      themes: [...light],
+      reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 1200 }) },
+      replica: { setup: [{ click: "text=File details" }, { waitFor: ".ui-drawer-popup" }, { wait: 1200 }] },
+      parts: [{ name: "Popup", reference: slideover, replica: ".ui-drawer-popup", ignore: ["height", "display", "flex-direction", "row-gap", "column-gap", ...inherited] }],
+    },
+    {
+      slug: "preview-card",
+      state: "open",
+      themes: [...light],
+      reference: { url: create, setup: masked({ waitFor: timestamp }, { hover: timestamp }, { waitFor: hoverCard }, { wait: 800 }) },
+      replica: { setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 800 }] },
+      parts: [{ name: "Popup", reference: hoverCard, replica: ".ui-preview-card-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "display", "flex-direction"] }],
+    },
+    {
+      slug: "popover",
+      state: "open",
+      themes: [...light],
+      reference: { url: create, setup: masked({ waitFor: timestamp }, { hover: timestamp }, { waitFor: hoverCard }, { wait: 800 }) },
+      replica: { setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 800 }] },
+      parts: [{ name: "Popup", reference: hoverCard, replica: ".ui-popover-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "display", "flex-direction"] }],
+    },
+    {
+      slug: "terminal",
+      state: "rest",
+      themes: [...light],
+      reference: { url: mcp, setup: masked({ waitFor: terminalBlock }) },
+      parts: [
+        { name: "Frame", reference: terminalBlock, replica: ".ui-terminal >> nth=0", ignore: ["height"] },
+        { name: "Title", reference: `${terminalBlock} > p`, replica: ".ui-terminal-title >> nth=0", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "height"] },
+      ],
+    },
+    {
+      slug: "label",
+      state: "rest",
+      themes: [...light],
+      reference: { url: general, setup: masked({ waitFor: field }) },
+      replica: { url: "/fixture/label?children=Organization%20name" },
+      parts: [{ name: "Label", reference: `${field} label >> nth=0`, replica: ".ui-label", ignore: ["height", "display"] }],
+    },
+    {
+      slug: "field",
+      state: "rest",
+      themes: [...light],
+      reference: { url: general, setup: masked({ waitFor: field }) },
+      parts: [{ name: "Description", reference: `${field} p[data-slot=description] >> nth=0`, replica: ".ui-field-description >> nth=0", ignore: ["height"] }],
+    },
+    {
+      slug: "switch",
+      state: "off",
+      themes: [...light],
+      reference: { url: notifications, setup: masked({ waitFor: slackSwitch }) },
+      replica: { url: "/fixture/switch" },
+      parts: [
+        { name: "Track", reference: slackSwitch, replica: ".ui-switch", ignore: inherited },
+        { name: "Thumb", reference: `${slackSwitch} > span`, replica: ".ui-switch-thumb", ignore: inherited },
+      ],
+    },
+    {
+      slug: "switch",
+      state: "off-focus-visible",
+      themes: [...light],
+      reference: { url: notifications, setup: masked({ waitFor: slackSwitch }, { tabTo: slackSwitch }, { wait: 400 }) },
+      replica: { url: "/fixture/switch", setup: [{ tabTo: ".ui-switch" }, { wait: 400 }] },
+      parts: [{ name: "Track", reference: slackSwitch, replica: ".ui-switch", ignore: inherited }],
     },
   ],
 } satisfies StyleTargets;

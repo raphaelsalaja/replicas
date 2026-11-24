@@ -4,7 +4,7 @@
   "state": "line",
   "theme": "dark",
   "source": "https://design.interfere.com/skeleton",
-  "capturedAt": "2026-11-24T10:53:53.268Z",
+  "capturedAt": "2026-11-24T12:12:00.654Z",
   "parts": {
     "Line": {
       "box": {
@@ -55,7 +55,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
-        "opacity": "0.619206",
+        "opacity": "1",
         "transform": "none",
         "filter": "none",
         "backdrop-filter": "none",

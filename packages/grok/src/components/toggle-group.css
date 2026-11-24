@@ -15,6 +15,30 @@
     }
   }
 
+  .ui-toggle-group-group:not([data-variant="segmented"]) {
+    gap: var(--grok-space-2);
+
+    & > .ui-toggle {
+      background-color: var(--grok-bg-secondary);
+      color: var(--grok-text-primary);
+      font-size: var(--grok-font-size-chrome);
+      font-weight: var(--grok-font-weight-regular);
+      line-height: var(--grok-line-height-compact);
+      transition-property: background-color, color;
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled], [data-pressed]) {
+          background-color: var(--grok-bg-secondary-hover);
+        }
+      }
+
+      &[data-pressed] {
+        background-color: var(--grok-bg-primary);
+        color: var(--grok-text-on-primary);
+      }
+    }
+  }
+
   .ui-toggle-group-group[data-variant="segmented"] {
     gap: var(--grok-space-0-5);
     padding: var(--grok-space-0-5);

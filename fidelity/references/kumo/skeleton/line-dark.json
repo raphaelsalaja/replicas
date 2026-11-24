@@ -4,7 +4,7 @@
   "state": "line",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/skeleton-line",
-  "capturedAt": "2026-11-24T11:46:31.163Z",
+  "capturedAt": "2026-11-24T12:11:56.024Z",
   "parts": {
     "Line": {
       "box": {
@@ -116,7 +116,7 @@
           "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
           "font-variation-settings": "normal",
           "opacity": "1",
-          "transform": "matrix(1, 0, 0, 1, 170.291, 0)",
+          "transform": "none",
           "filter": "none",
           "backdrop-filter": "none",
           "transition-property": "all",

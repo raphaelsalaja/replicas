@@ -23,6 +23,7 @@ const general = page("General");
 const personalization = page("Personalization");
 const shortcuts = page("Keyboard shortcuts");
 const usage = page("Usage");
+const dataControls = page("Data controls");
 
 const row = (label: string) => `div[class*="@container/settings-row"]:has(div:text-is("${label}"))`;
 const details = 'section:has(div:text-is("Details"))';
@@ -55,8 +56,20 @@ const segmentParts = [
   { name: "Pressed", reference: segmentOn, replica: ".ui-toggle-group-group >> nth=0 >> .ui-toggle[data-pressed]", ignore: ["width"] },
   { name: "Item", reference: segmentOff, replica: ".ui-toggle-group-group >> nth=0 >> .ui-toggle:not([data-pressed]) >> nth=0", ignore: ["width"] },
 ];
+const language = 'main button[aria-haspopup=dialog]:has-text("Auto detect")';
+const languagePopup = "[data-radix-popper-content-wrapper] [role=dialog]";
+const languageOpen: Step[] = [{ click: language }, { waitFor: `${languagePopup} [role=listbox]` }, { wait: 600 }];
+const usageRail = 'button[aria-label="Usage"][data-size]';
+const tooltip = "div[role=tooltip][class*=Tooltip]";
+const codexDialog = "div.codex-dialog[role=dialog]";
+const dialogOpen: Step[] = [...dataControls, { click: 'main button[aria-haspopup=dialog]:text-is("Reset")' }, { waitFor: codexDialog }, { wait: 900 }];
 const kbd = 'main kbd:text-is("⌘N")';
 const manage = 'main button:text-is("Manage")';
+const git = page("Git");
+const branchPrefix = 'main input[aria-label="Branch prefix"]';
+const commitInstructions = 'main textarea[aria-label="Commit instructions"]';
+const inputUrl = "/fixture/input?placeholder=codex%2F";
+const textareaUrl = "/fixture/textarea?placeholder=Add%20commit%20instructions";
 const navLink = 'button[aria-label="General"]';
 const navActive = "button[aria-current=page]";
 const selectParts = [
@@ -94,6 +107,7 @@ const layoutSpec = fixture("settings-layout", {
 
 const radii = ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius"];
 const paddings = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
+const surfaceOnly = ["width", "height", ...paddings, "row-gap", "column-gap", "transition"];
 const textOnly = ["height", "min-height", ...paddings, ...radii, "background-color", "box-shadow", "outline-style", "outline-width", "outline-color", "outline-offset", "transition"];
 const boxOnly = ["color", "font-size", "font-weight", "line-height"];
 const trackOnly = [...radii, "background-color", "transition"];
@@ -432,6 +446,123 @@ export default {
       reference: { setup: usage },
       replica: { url: "/fixture/progress" },
       parts: [{ name: "Track", reference: "main progress", replica: ".ui-progress-track", ignore: ["width", "background-color"] }],
+    },
+    {
+      slug: "combobox",
+      themes,
+      state: "trigger",
+      reference: { setup: general },
+      parts: [{ name: "Trigger", reference: language, replica: ".ui-combobox-trigger", ignore: ["width"] }],
+    },
+    {
+      slug: "combobox",
+      themes,
+      state: "trigger-focus-visible",
+      reference: { setup: [...general, { tabTo: language }, { wait: 400 }] },
+      replica: { setup: [{ tabTo: ".ui-combobox-trigger" }, { wait: 400 }] },
+      parts: [{ name: "Trigger", reference: language, replica: ".ui-combobox-trigger", ignore: ["width"] }],
+    },
+    {
+      slug: "combobox",
+      themes,
+      state: "open-highlighted",
+      reference: { setup: [...general, ...languageOpen, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { setup: [{ click: ".ui-combobox-trigger" }, { waitFor: ".ui-combobox-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [
+        { name: "Popup", reference: languagePopup, replica: ".ui-combobox-popup", ignore: ["width", "height", "transition"] },
+        { name: "Input", reference: `${languagePopup} div:has(> input[role=combobox])`, replica: ".ui-combobox-input", ignore: ["width"] },
+        { name: "Highlighted", reference: `${languagePopup} [role=listbox] [role=option][aria-selected=true]`, replica: ".ui-combobox-item[data-highlighted]", ignore: ["width"] },
+        { name: "Item", reference: `${languagePopup} [role=listbox] [role=option][aria-selected=false] >> nth=0`, replica: ".ui-combobox-item:not([data-highlighted]) >> nth=0", ignore: ["width"] },
+      ],
+    },
+    {
+      slug: "popover",
+      themes,
+      state: "open",
+      reference: { setup: [...general, ...languageOpen] },
+      replica: { url: "/fixture/popover", setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 600 }] },
+      parts: [{ name: "Popup", reference: languagePopup, replica: ".ui-popover-popup", ignore: surfaceOnly }],
+    },
+    {
+      slug: "tooltip",
+      themes,
+      state: "open",
+      reference: { setup: [...general, { hover: usageRail }, { waitFor: tooltip }, { wait: 600 }] },
+      replica: { url: "/components/tooltip", setup: [{ hover: ".demo-stage >> nth=0 >> .ui-button >> nth=0" }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
+      parts: [{ name: "Popup", reference: tooltip, replica: ".ui-tooltip-popup", ignore: ["width", "transition"] }],
+    },
+    {
+      slug: "alert-dialog",
+      themes,
+      state: "open",
+      reference: { setup: dialogOpen },
+      replica: { url: "/fixture/alert-dialog", setup: [{ click: "text=Delete project" }, { waitFor: ".ui-alert-dialog-popup" }, { wait: 900 }] },
+      parts: [
+        { name: "Popup", reference: codexDialog, replica: ".ui-alert-dialog-popup", ignore: ["height"] },
+        { name: "Title", reference: `${codexDialog} h2`, replica: ".ui-alert-dialog-title", ignore: ["width"] },
+        { name: "Description", reference: `${codexDialog} p`, replica: ".ui-alert-dialog-description", ignore: ["width", "height"] },
+        { name: "Backdrop", reference: "div.codex-dialog-overlay", replica: ".ui-alert-dialog-backdrop", ignore: ["width", "height"] },
+      ],
+    },
+    {
+      slug: "dialog",
+      themes,
+      state: "open",
+      reference: { setup: dialogOpen },
+      replica: { url: "/fixture/dialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 900 }] },
+      parts: [
+        { name: "Popup", reference: codexDialog, replica: ".ui-dialog-popup", ignore: ["height"] },
+        { name: "Title", reference: `${codexDialog} h2`, replica: ".ui-dialog-title", ignore: ["width"] },
+        { name: "Backdrop", reference: "div.codex-dialog-overlay", replica: ".ui-dialog-backdrop", ignore: ["width", "height"] },
+      ],
+    },
+    {
+      slug: "input",
+      themes,
+      state: "rest",
+      reference: { setup: git },
+      replica: { url: inputUrl },
+      parts: [{ name: "Input", reference: branchPrefix, replica: ".ui-input", ignore: ["width"] }],
+    },
+    {
+      slug: "input",
+      themes,
+      state: "hover",
+      reference: { setup: [...git, { hover: branchPrefix }, { wait: 400 }] },
+      replica: { url: inputUrl, setup: [{ hover: ".ui-input" }, { wait: 400 }] },
+      parts: [{ name: "Input", reference: branchPrefix, replica: ".ui-input", ignore: ["width"] }],
+    },
+    {
+      slug: "input",
+      themes,
+      state: "focus-visible",
+      reference: { setup: [...git, { tabTo: branchPrefix }, { wait: 400 }] },
+      replica: { url: inputUrl, setup: [{ tabTo: ".ui-input" }, { wait: 400 }] },
+      parts: [{ name: "Input", reference: branchPrefix, replica: ".ui-input", ignore: ["width"] }],
+    },
+    {
+      slug: "textarea",
+      themes,
+      state: "rest",
+      reference: { setup: git },
+      replica: { url: textareaUrl },
+      parts: [{ name: "Textarea", reference: commitInstructions, replica: ".ui-textarea", ignore: ["width", "height"] }],
+    },
+    {
+      slug: "textarea",
+      themes,
+      state: "hover",
+      reference: { setup: [...git, { hover: commitInstructions }, { wait: 400 }] },
+      replica: { url: textareaUrl, setup: [{ hover: ".ui-textarea" }, { wait: 400 }] },
+      parts: [{ name: "Textarea", reference: commitInstructions, replica: ".ui-textarea", ignore: ["width", "height"] }],
+    },
+    {
+      slug: "textarea",
+      themes,
+      state: "focus-visible",
+      reference: { setup: [...git, { tabTo: commitInstructions }, { wait: 400 }] },
+      replica: { url: textareaUrl, setup: [{ tabTo: ".ui-textarea" }, { wait: 400 }] },
+      parts: [{ name: "Textarea", reference: commitInstructions, replica: ".ui-textarea", ignore: ["width", "height"] }],
     },
   ],
 } satisfies StyleTargets;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Card, Input, Select, Settings, SettingsLayout, Switch, Tooltip } from "@replicas/ui";
+import { Button, Card, Input, Select, Settings, SettingsLayout, Switch, Toggle, ToggleGroup, Tooltip } from "@replicas/ui";
 import { type ReactNode, useId } from "react";
 
 type Control =
@@ -173,4 +173,16 @@ export const fixtureSamples: Record<string, (props: Record<string, string>) => R
       <Button variant={variant}>{children}</Button>
     </Tooltip>
   ),
+  "toggle-group": ({ items = "List,Grid,Calendar", pressed, size = "medium", variant, multiple }) => {
+    const labels = items.split(",");
+    return (
+      <ToggleGroup multiple={multiple === "true"} defaultValue={(pressed ?? labels[0]).split(",")} aria-label="Options">
+        {labels.map((label) => (
+          <Toggle key={label} value={label} size={size} variant={variant}>
+            {label}
+          </Toggle>
+        ))}
+      </ToggleGroup>
+    );
+  },
 };

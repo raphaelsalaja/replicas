@@ -31,6 +31,7 @@ const handle = `${dialog} a[href^='https://x.com/']`;
 const handleLink = "/fixture/link?variant=muted&href=%23&children=%40acme";
 const pills = `${dialog} [role=group][aria-label='App categories']`;
 const codeCard = "[data-code-card] >> nth=0";
+const group = ".ui-toggle-group-group[data-variant=default] >> nth=0";
 const sending = `${dialog} section:has(> h3:text-is("Sending"))`;
 const voice = `${dialog} section:has(> h3:text-is("Voice"))`;
 const spec = (value: object) => encodeURIComponent(JSON.stringify(value));
@@ -86,7 +87,7 @@ export default {
   platform: "web",
   auth: true,
   login: "https://grok.com",
-  proprietaryFonts: ["X VF"],
+  proprietaryFonts: ["X VF", "X Mono VF"],
   theme: { mode: "media" },
   targets: [
     {
@@ -449,26 +450,25 @@ export default {
       slug: "toggle-group",
       state: "rest",
       reference: { url: home, setup: connectors },
-      replica: { url: "/fixture/toggle-group" },
       parts: [
-        { name: "Group", reference: pills, replica: ".ui-toggle-group-group" },
-        { name: "Pressed", reference: `${pills} [aria-pressed=true]`, replica: ".ui-toggle[data-pressed]" },
-        { name: "Item", reference: `${pills} [aria-pressed=false] >> nth=0`, replica: ".ui-toggle:not([data-pressed])" },
+        { name: "Group", reference: pills, replica: group },
+        { name: "Pressed", reference: `${pills} [aria-pressed=true]`, replica: `${group} >> .ui-toggle[data-pressed]` },
+        { name: "Item", reference: `${pills} [aria-pressed=false] >> nth=0`, replica: `${group} >> .ui-toggle:not([data-pressed])` },
       ],
     },
     {
       slug: "toggle-group",
       state: "item-hover",
       reference: { url: home, setup: [...connectors, { hover: `${pills} [aria-pressed=false] >> nth=0` }, { wait: 400 }] },
-      replica: { url: "/fixture/toggle-group", setup: [{ hover: ".ui-toggle:not([data-pressed])" }, { wait: 400 }] },
-      parts: [{ name: "Item", reference: `${pills} [aria-pressed=false] >> nth=0`, replica: ".ui-toggle:not([data-pressed])" }],
+      replica: { setup: [{ hover: `${group} >> .ui-toggle:not([data-pressed])` }, { wait: 400 }] },
+      parts: [{ name: "Item", reference: `${pills} [aria-pressed=false] >> nth=0`, replica: `${group} >> .ui-toggle:not([data-pressed])` }],
     },
     {
       slug: "toggle-group",
-      state: "item-focus-visible",
-      reference: { url: home, setup: [...connectors, { tabTo: `${pills} [aria-pressed=false] >> nth=0` }, { wait: 300 }] },
-      replica: { url: "/fixture/toggle-group", setup: [{ tabTo: ".ui-toggle:not([data-pressed])" }, { wait: 300 }] },
-      parts: [{ name: "Item", reference: `${pills} [aria-pressed=false] >> nth=0`, replica: ".ui-toggle:not([data-pressed])" }],
+      state: "pressed-focus-visible",
+      reference: { url: home, setup: [...connectors, { tabTo: `${pills} [aria-pressed=true]` }, { wait: 300 }] },
+      replica: { setup: [{ tabTo: `${group} >> .ui-toggle[data-pressed]` }, { wait: 300 }] },
+      parts: [{ name: "Pressed", reference: `${pills} [aria-pressed=true]`, replica: `${group} >> .ui-toggle[data-pressed]` }],
     },
     {
       slug: "code-block",

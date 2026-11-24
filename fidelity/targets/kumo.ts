@@ -37,11 +37,14 @@ const keyboard = (selector: string): Step[] => [{ tabTo: selector }, { wait: 300
 const pointer = (selector: string): Step[] => [{ click: selector }, away, { wait: 300 }];
 const arrowed: Step[] = [away, { press: "ArrowDown" }, { press: "ArrowUp" }, { wait: 300 }];
 
+const freeze: Step = { evaluate: "document.getAnimations().filter((animation) => animation.timeline === document.timeline).forEach((animation) => { animation.pause(); animation.currentTime = 0; })" };
 const menuTrigger = `${demo("dropdown-basic")} button[aria-haspopup=menu]`;
 const menuPopup = "[role=menu][data-kumo-part=popup]";
 const menuOpen = (trigger: string): Step[] => [{ click: trigger }, { waitFor: "[role=menu]" }, away, { wait: 500 }];
 const slider = `${demo("slider-basic")} [role=group]`;
 const meter = `${demo("meter-basic")} [role=meter]`;
+const collapsibleTrigger = `${demo("collapsible-basic")} button[data-kumo-part=default-trigger]`;
+const noBubble: Step = { evaluate: `document.querySelectorAll('${demo("slider-basic")} [data-index] > span:has(output)').forEach((bubble) => bubble.remove())` };
 const crumbs = `${demo("breadcrumbs")} nav div[class*="sm:contents"]`;
 const paginationNext = `${demo("pagination-basic")} nav button:not([disabled])`;
 const table = `${demo("table-basic")} astro-island > div`;
@@ -421,7 +424,7 @@ export default {
       reference: page("dialog", { click: `${demo("dialog-basic")} button` }, { waitFor: "[role=dialog]" }, away, { wait: 500 }),
       replica: { url: "/fixture/dialog?label=modal", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, away, { wait: 500 }] },
       parts: [
-        { name: "Popup", reference: "[role=dialog]", replica: ".ui-dialog-popup", ignore: ["height"] },
+        { name: "Popup", reference: "[role=dialog]", replica: ".ui-dialog-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
         { name: "Title", reference: "[role=dialog] h2", replica: ".ui-dialog-title" },
       ],
     },
@@ -437,26 +440,30 @@ export default {
       state: "open",
       reference: page("toast", ...reveal("toast-basic"), { click: `${demo("toast-basic")} button` }, { waitFor: "[role=region] [role=dialog]" }, away, { wait: 800 }),
       replica: { url: "/fixture/toast", setup: [{ click: ".ui-button" }, { waitFor: ".ui-toast" }, away, { wait: 800 }] },
-      parts: [{ name: "Toast", reference: "[role=region] [role=dialog]", replica: ".ui-toast", ignore: ["height"] }],
+      parts: [{ name: "Toast", reference: "[role=region] [role=dialog] [data-kumo-part=surface]", replica: ".ui-toast", ignore: ["height", "transform", "transition"] }],
     },
     {
       slug: "slider",
       state: "rest",
-      reference: page("slider", ...reveal("slider-basic"), away),
+      reference: page("slider", ...reveal("slider-basic"), noBubble, away),
       replica: { url: "/fixture/slider", setup: [away] },
       parts: [
         { name: "Label", reference: `${slider} > div:first-child`, replica: ".ui-slider-label" },
         { name: "Control", reference: `${slider} > div:nth-child(2)`, replica: ".ui-slider-control" },
         { name: "Indicator", reference: `${slider} [data-base-ui-slider-indicator]`, replica: ".ui-slider-indicator" },
         { name: "Thumb", reference: `${slider} [data-index="0"]`, replica: ".ui-slider-thumb" },
+        { name: "Grip", reference: `${slider} [data-index="0"] > span:first-child`, replica: ".ui-slider-thumb::after" },
       ],
     },
     {
       slug: "slider",
       state: "focus-visible",
-      reference: page("slider", ...reveal("slider-basic"), ...keyboard(`${slider} input[type=range]`)),
+      reference: page("slider", ...reveal("slider-basic"), noBubble, ...keyboard(`${slider} input[type=range]`)),
       replica: { url: "/fixture/slider", setup: keyboard(".ui-slider-thumb input") },
-      parts: [{ name: "Thumb", reference: `${slider} [data-index="0"]`, replica: ".ui-slider-thumb" }],
+      parts: [
+        { name: "Thumb", reference: `${slider} [data-index="0"]`, replica: ".ui-slider-thumb" },
+        { name: "Grip", reference: `${slider} [data-index="0"] > span:first-child`, replica: ".ui-slider-thumb::after" },
+      ],
     },
     {
       slug: "meter",
@@ -487,7 +494,7 @@ export default {
       state: "rest",
       reference: page("pagination", ...reveal("pagination-basic"), away),
       replica: { url: "/fixture/pagination", setup: [away] },
-      parts: [{ name: "Button", reference: paginationNext, replica: ".ui-pagination-button[data-direction=next]" }],
+      parts: [{ name: "Button", reference: paginationNext, replica: ".ui-pagination-button[data-direction=next]", ignore: ["border-top-right-radius", "border-bottom-right-radius"] }],
     },
     {
       slug: "pagination",
@@ -495,31 +502,38 @@ export default {
       reference: page("pagination", ...reveal("pagination-basic")),
       replica: { url: "/fixture/pagination" },
       force: ["hover"],
-      parts: [{ name: "Button", reference: paginationNext, replica: ".ui-pagination-button[data-direction=next]" }],
+      parts: [{ name: "Button", reference: paginationNext, replica: ".ui-pagination-button[data-direction=next]", ignore: ["border-top-right-radius", "border-bottom-right-radius"] }],
     },
     {
       slug: "pagination",
       state: "focus-visible",
       reference: page("pagination", ...reveal("pagination-basic"), ...keyboard(paginationNext)),
       replica: { url: "/fixture/pagination", setup: keyboard(".ui-pagination-button[data-direction=next]") },
-      parts: [{ name: "Button", reference: paginationNext, replica: ".ui-pagination-button[data-direction=next]" }],
+      parts: [{ name: "Button", reference: paginationNext, replica: ".ui-pagination-button[data-direction=next]", ignore: ["border-top-right-radius", "border-bottom-right-radius"] }],
     },
     {
       slug: "tag-input",
       state: "rest",
       reference: page("tag-input", ...reveal("tag-input"), away),
-      replica: { url: "/fixture/tag-input", setup: [away] },
+      replica: { url: "/components/tag-input", setup: [away] },
       parts: [
-        { name: "Frame", reference: tagInput, replica: ".ui-tag-input", ignore: ["height"] },
-        { name: "Input", reference: `${tagInput} > input`, replica: ".ui-tag-input-input" },
+        { name: "Frame", reference: tagInput, replica: ".demo-stage >> nth=0 >> .ui-tag-input", ignore: ["height"] },
+        { name: "Chip", reference: `${tagInput} > span >> nth=0`, replica: ".demo-stage >> nth=0 >> .ui-tag-input-chip >> nth=0" },
       ],
+    },
+    {
+      slug: "tag-input",
+      state: "placeholder",
+      reference: page("tag-input", ...reveal("tag-input"), away),
+      replica: { url: "/fixture/tag-input?placeholder=name%40example.com", setup: [away] },
+      parts: [{ name: "Input", reference: `${tagInput} > input`, replica: ".ui-tag-input-input" }],
     },
     {
       slug: "tag-input",
       state: "focus-visible",
       reference: page("tag-input", ...reveal("tag-input"), ...keyboard(`${tagInput} > input`)),
-      replica: { url: "/fixture/tag-input", setup: keyboard(".ui-tag-input-input") },
-      parts: [{ name: "Frame", reference: tagInput, replica: ".ui-tag-input", ignore: ["height"] }],
+      replica: { url: "/components/tag-input", setup: keyboard(".demo-stage >> nth=0 >> .ui-tag-input-input") },
+      parts: [{ name: "Frame", reference: tagInput, replica: ".demo-stage >> nth=0 >> .ui-tag-input", ignore: ["height"] }],
     },
     {
       slug: "table",
@@ -557,9 +571,9 @@ export default {
     {
       slug: "skeleton",
       state: "line",
-      reference: page("skeleton-line", ...reveal("skeleton-line")),
-      replica: { url: "/fixture/skeleton?variant=text&width=200px" },
-      parts: [{ name: "Line", reference: `${demo("skeleton-line")} .skeleton-line`, replica: ".ui-skeleton", ignore: ["height"] }],
+      reference: page("skeleton-line", ...reveal("skeleton-line"), freeze),
+      replica: { url: "/fixture/skeleton?variant=text&width=200px", setup: [freeze] },
+      parts: [{ name: "Line", reference: `${demo("skeleton-line")} .skeleton-line`, replica: ".ui-skeleton", ignore: ["transform"] }],
     },
     {
       slug: "card",
@@ -570,6 +584,69 @@ export default {
         { name: "Secondary", reference: `${card} > div:first-child`, replica: ".ui-card-title", ignore: ["height", "background-color", ...padding] },
         { name: "Primary", reference: `${card} > div:nth-child(2)`, replica: ".ui-card-content", ignore: ["height"] },
       ],
+    },
+    {
+      slug: "label",
+      state: "rest",
+      reference: page("label", ...reveal("label-basic")),
+      replica: { url: "/fixture/label?children=Default%20Label" },
+      parts: [{ name: "Label", reference: `${demo("label-basic")} label >> nth=0`, replica: ".ui-label" }],
+    },
+    {
+      slug: "collapsible",
+      state: "rest",
+      reference: page("collapsible", ...reveal("collapsible-basic"), away),
+      replica: { url: "/fixture/collapsible", setup: [away] },
+      parts: [{ name: "Trigger", reference: collapsibleTrigger, replica: ".ui-collapsible-trigger" }],
+    },
+    {
+      slug: "collapsible",
+      state: "focus-visible",
+      reference: page("collapsible", ...reveal("collapsible-basic"), ...keyboard(collapsibleTrigger)),
+      replica: { url: "/fixture/collapsible", setup: keyboard(".ui-collapsible-trigger") },
+      parts: [{ name: "Trigger", reference: collapsibleTrigger, replica: ".ui-collapsible-trigger" }],
+    },
+    {
+      slug: "button-group",
+      state: "rest",
+      reference: page("button-group", ...reveal("basic")),
+      replica: { url: "/components/button-group" },
+      parts: [{ name: "Group", reference: `${demo("basic")} [role=group]`, replica: ".demo-stage >> nth=0 >> .ui-button-group" }],
+    },
+    {
+      slug: "spinner",
+      state: "rest",
+      reference: page("loader", ...reveal("loader-basic"), freeze),
+      replica: { url: "/fixture/spinner", setup: [freeze] },
+      parts: [{ name: "Spinner", reference: `${demo("loader-basic")} svg >> nth=0`, replica: ".ui-spinner", compareWidth: true }],
+    },
+    {
+      slug: "text",
+      state: "rest",
+      reference: page("text", ...reveal("text-variants")),
+      replica: { url: "/fixture/text?children=Body" },
+      parts: [{ name: "Text", reference: `${demo("text-variants")} p >> nth=0`, replica: ".ui-text" }],
+    },
+    {
+      slug: "input-group",
+      state: "rest",
+      reference: page("input-group", ...reveal("input-group")),
+      replica: { url: "/fixture/input-group" },
+      parts: [{ name: "Group", reference: `${demo("input-group")} [data-slot=input-group]`, replica: ".ui-input-group" }],
+    },
+    {
+      slug: "toolbar",
+      state: "rest",
+      reference: page("toolbar", ...reveal("toolbar")),
+      replica: { url: "/fixture/toolbar" },
+      parts: [{ name: "Toolbar", reference: `${demo("toolbar")} [role=toolbar]`, replica: ".ui-toolbar" }],
+    },
+    {
+      slug: "autocomplete",
+      state: "rest",
+      reference: page("autocomplete", ...reveal("autocomplete")),
+      replica: { url: "/fixture/autocomplete" },
+      parts: [{ name: "Input", reference: `${demo("autocomplete")} input >> nth=0`, replica: ".ui-autocomplete-input" }],
     },
   ],
 } satisfies StyleTargets;

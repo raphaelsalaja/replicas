@@ -152,7 +152,8 @@
     color: var(--p-color-button-primary-text-critical);
 
     &:focus-visible {
-      outline-color: var(--p-color-border-critical);
+      background-color: var(--p-color-button-primary-bg-critical-hover);
+      box-shadow: var(--p-shadow-button-primary-critical-hover);
     }
 
     @media (hover: hover) {

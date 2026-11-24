@@ -104,9 +104,9 @@
   --surface-text-muted: rgb(13 13 13 / 0.517);
   --surface-highlight: rgb(26 28 31 / 0.06);
 
-  --dialog-bg: rgb(255 255 255 / 0.96);
+  --dialog-bg: rgb(255 255 255 / 0.9);
   --dialog-text: #0d0d0d;
-  --overlay: rgb(0 0 0 / 0.3);
+  --overlay: rgb(0 0 0 / 0.133);
 
   --accent: #0d0d0d;
   --accent-hover: #303030;
@@ -132,6 +132,8 @@
   --ghost-text: rgb(21 28 42 / 0.494);
   --ghost-text-hover: #0d0d0d;
   --ghost-bg-hover: rgb(26 28 31 / 0.055);
+  --surface-secondary: rgb(243 245 249);
+  --bar-track: rgb(26 28 31 / 0.1);
   --ghost-bg-active: rgb(13 13 13 / 0.12);
 
   --switch-bg: rgb(26 28 31 / 0.1);
@@ -162,14 +164,14 @@
   --danger-bg: rgb(250 66 62 / 0.16);
   --danger-bg-hover: rgb(250 66 62 / 0.3);
 
-  --input-bg: transparent;
-  --input-border: rgb(13 13 13 / 0.13);
-  --input-border-hover: rgb(13 13 13 / 0.25);
-  --input-border-focus: rgb(13 13 13 / 0.5);
+  --input-bg: var(--bg-elevated-control);
+  --input-border: rgb(26 28 31 / 0.13);
+  --input-border-hover: var(--input-border);
+  --input-border-focus: var(--focus-ring);
   --input-border-invalid: #e02e2a;
   --input-soft-bg: rgb(13 13 13 / 0.05);
   --input-soft-border-focus: rgb(13 13 13 / 0.2);
-  --input-text: #0d0d0d;
+  --input-text: rgb(26 28 31);
 
   --card-bg: rgb(255 255 255 / 0.96);
   --card-ring: rgb(13 13 13 / 0.087);
@@ -247,7 +249,7 @@
   --composer-submit-text: #ffffff;
   --attachment-remove-bg: #1a1c1f;
 
-  --tooltip-bg: #0d0d0d;
+  --tooltip-bg: rgb(26 28 31);
   --tooltip-text: #ffffff;
   --tooltip-border: rgb(255 255 255 / 0.05);
   --tooltip-shortcut-bg: rgb(255 255 255 / 0.25);
@@ -256,8 +258,8 @@
   --shadow-low: 0 1px 2px -1px rgb(0 0 0 / 0.08);
   --shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.08);
   --shadow-menu: 0 0 0 0.5px rgb(26 28 31 / 0.086), 0 0 0 0.5px rgb(26 28 31 / 0.086), 0 8px 16px -4px rgb(0 0 0 / 0.12);
-  --shadow-popover: 0 0 0 0.5px rgb(13 13 13 / 0.087), 0 8px 16px -4px rgb(0 0 0 / 0.12);
-  --shadow-dialog: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-popover: 0 0 0 0.5px rgb(26 28 31 / 0.086), 0 0 0 0.5px rgb(26 28 31 / 0.086), 0 8px 16px -4px rgb(0 0 0 / 0.12);
+  --shadow-dialog: 0 0 0 0.5px rgb(26 28 31 / 0.086), 0 4px 8px -2px rgb(0 0 0 / 0.1);
   --shadow-palette: 0 16px 32px -8px rgb(0 0 0 / 0.19);
   --shadow-tooltip: 0 8px 18px rgb(15 23 42 / 0.2);
   --shadow-card: 0 4px 16px rgb(0 0 0 / 0.05);
@@ -306,7 +308,7 @@
   --radius-3xl: calc(20px * var(--radius-scale));
   --radius-control: var(--radius-lg);
   --radius-menu: var(--radius-2xl);
-  --radius-dialog: var(--radius-xl);
+  --radius-dialog: calc(20px * var(--radius-scale));
   --radius-kbd: var(--radius-xs);
   --radius-rounded: 9999px;
   --radius-composer: 22px;
@@ -473,6 +475,8 @@
   --ghost-text: rgb(255 255 255 / 0.498);
   --ghost-text-hover: #ffffff;
   --ghost-bg-hover: rgb(255 255 255 / 0.078);
+  --surface-secondary: rgb(255 255 255 / 0.05);
+  --bar-track: var(--gray-400);
   --ghost-bg-active: rgb(255 255 255 / 0.16);
 
   --switch-bg: rgb(255 255 255 / 0.1);
