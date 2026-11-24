@@ -250,7 +250,7 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
   }
   const fontA = reference.fonts[0];
   const fontB = rebuild.fonts[0] ?? "none";
-  if (!pseudoPart && (fontA || rebuild.fonts.length))
+  if (!pseudoPart && !part.ignore?.includes("font-family") && (fontA || rebuild.fonts.length))
     values.push({
       property: `${part.name} Rendered Font`,
       reference: fontA ?? "not captured",

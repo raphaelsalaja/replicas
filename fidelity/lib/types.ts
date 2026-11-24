@@ -8,6 +8,7 @@ export type Step =
   | { hover: string }
   | { mouse: [number, number] }
   | { focus: string }
+  | { tabTo: string }
   | { press: string }
   | { wait: number }
   | { waitFor: string }

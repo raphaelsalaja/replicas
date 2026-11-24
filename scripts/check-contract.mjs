@@ -50,7 +50,44 @@ const sheets = {
   "tag-input": ["tag-input", "tag"],
   "toggle-group": ["toggle-group", "toggle"],
   textarea: ["textarea", "input"],
+  "context-menu": ["context-menu", "menu"],
 };
+
+const focusable = [
+  "accordion",
+  "autocomplete",
+  "breadcrumbs",
+  "button",
+  "checkbox",
+  "collapsible",
+  "combobox",
+  "command-palette",
+  "context-menu",
+  "file-tree",
+  "input",
+  "input-group",
+  "link",
+  "menu",
+  "menubar",
+  "model-selector",
+  "navigation-menu",
+  "number-field",
+  "otp-field",
+  "pagination",
+  "prompt-input",
+  "radio-group",
+  "select",
+  "settings-layout",
+  "slider",
+  "suggestion",
+  "switch",
+  "tabs",
+  "tag-input",
+  "textarea",
+  "toggle",
+  "toggle-group",
+];
+const focusRule = /:focus(-visible|-within)?\b|\[data-(focus-visible|focused|highlighted)\]/;
 
 const runtimeVars = new Set([
   "--accordion-panel-height",
@@ -211,6 +248,15 @@ for (const id of styles) {
       if (unruled.length > 1)
         warn(`manifest ${slug}.${prop} has no rules for ${unruled.map((value) => `"${value}"`).join(", ")}; only the default can rely on the base rule`);
     }
+  }
+
+  const sharedFocus = list(path.join(packages, id, "src"), ".css").some((file) => /:focus-visible/.test(read(path.join(packages, id, "src", file))));
+  if (!sharedFocus) {
+    const unfocused = focusable.filter((slug) => {
+      const sheet = (sheets[slug] ?? [slug]).map((name) => components[name] ?? "").join("\n");
+      return sheet && !focusRule.test(sheet);
+    });
+    if (unfocused.length) warn(`no keyboard focus rule in: ${unfocused.join(", ")}`);
   }
 
   const fidelityFile = path.join(packages, id, "fidelity.json");

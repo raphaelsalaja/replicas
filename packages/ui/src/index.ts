@@ -68,6 +68,8 @@ export { Reasoning } from "./reasoning";
 export { ScrollArea } from "./scroll-area";
 export { Select } from "./select";
 export { Separator } from "./separator";
+export { Settings } from "./settings";
+export { SettingsLayout } from "./settings-layout";
 export { Shimmer, type ShimmerProps } from "./shimmer";
 export { Shipment } from "./shipment";
 export { Skeleton, type SkeletonProps } from "./skeleton";

@@ -16,10 +16,27 @@ export async function run(page: Page, steps: Step[] = []) {
     else if ("hover" in step) await page.locator(step.hover).first().hover();
     else if ("mouse" in step) await page.mouse.move(...step.mouse);
     else if ("focus" in step) await page.locator(step.focus).first().focus();
+    else if ("tabTo" in step) await tabTo(page, step.tabTo);
     else if ("press" in step) await page.keyboard.press(step.press);
     else if ("wait" in step) await page.waitForTimeout(step.wait);
     else if ("waitFor" in step) await page.locator(step.waitFor).first().waitFor();
     else if ("evaluate" in step) await page.evaluate(step.evaluate);
+  }
+}
+
+async function tabTo(page: Page, selector: string) {
+  const target = page.locator(selector).first();
+  const focused = () =>
+    target.evaluate((el) => {
+      const active = document.activeElement;
+      return !!active && active !== document.body && (el === active || el.contains(active) || active.contains(el));
+    });
+  await target.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  for (let presses = 0; !(await focused()); presses++) {
+    if (presses === 40) throw new Error(`Tab never reached ${selector}`);
+    await page.keyboard.press("Tab");
   }
 }
 

@@ -2,12 +2,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { applyTheme, captureSide, matchDir, referenceFile, themesOf } from "./lib/capture.ts";
-import { styles } from "./targets/index.ts";
+import { loadStyle } from "./lib/load.ts";
 
-const [id, only] = process.argv.slice(2);
-const config = styles.find(({ style }) => style === id);
+const [id, only, state] = process.argv.slice(2);
+const config = await loadStyle(id);
 if (!config || config.platform !== "web") {
-  console.error("Usage: node fidelity/reference.ts <web style> [slug]\nCaptures references from the real app in headless Chromium.");
+  console.error("Usage: node fidelity/reference.ts <web style> [slug] [state]\nCaptures references from the real app in headless Chromium.");
   process.exit(1);
 }
 
@@ -23,6 +23,7 @@ let failed = 0;
 try {
   for (const target of config.targets) {
     if (only && target.slug !== only) continue;
+    if (state && target.state !== state) continue;
     for (const theme of themesOf(target)) {
       const options = { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 };
       const context = existsSync(profile)

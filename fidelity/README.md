@@ -49,6 +49,12 @@ pnpm fidelity:reference geist   # capture references from the real web app
 pnpm fidelity:check geist       # capture the replica and list every value that differs
 ```
 
+`fidelity:reference` and `fidelity:desktop` take an optional slug and state, such as `pnpm fidelity:reference geist button primary-focus-visible`, to recapture one target without rewriting the rest.
+
+## Focus states
+
+Reach keyboard focus with a `{ tabTo: selector }` setup step on both sides, not `force: ["focus-visible"]`. The step focuses the element, then presses Shift+Tab and Tab so the browser treats it as keyboard focus, and keeps pressing Tab until the element or something inside it has focus. Forcing the pseudo-class misses rings that an app draws from attributes its JavaScript sets on keyboard focus, and rings drawn on a wrapper through `:focus-within`. Map the part that paints the ring, which may be a wrapper or a pseudo-element. Where the real app shows no ring after a click, add a `focus-pointer` state that clicks the element instead.
+
 Both use the same headless Chromium. Capture references and the replica in the same browser: Chromium versions round 0.5px borders differently, which shifts heights by a pixel.
 
 ## How values are compared
