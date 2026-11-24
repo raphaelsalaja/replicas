@@ -1,0 +1,77 @@
+{
+  "style": "interfere",
+  "slug": "toast",
+  "state": "open",
+  "theme": "dark",
+  "source": "https://design.interfere.com/toast",
+  "capturedAt": "2026-11-24T14:17:07.248Z",
+  "parts": {
+    "Toast": {
+      "box": {
+        "width": 356,
+        "height": 50
+      },
+      "styles": {
+        "width": "356px",
+        "height": "50px",
+        "min-height": "0px",
+        "padding-top": "16px",
+        "padding-right": "16px",
+        "padding-bottom": "16px",
+        "padding-left": "16px",
+        "row-gap": "6px",
+        "column-gap": "6px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(51, 51, 51, 1)",
+        "border-right-color": "rgba(51, 51, 51, 1)",
+        "border-bottom-color": "rgba(51, 51, 51, 1)",
+        "border-left-color": "rgba(51, 51, 51, 1)",
+        "border-top-left-radius": "10px",
+        "border-top-right-radius": "10px",
+        "border-bottom-right-radius": "10px",
+        "border-bottom-left-radius": "10px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "0px",
+        "outline-style": "none",
+        "outline-color": "rgba(255, 255, 255, 0.929)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.071) 0px 0px 0px 1px",
+        "background-color": "rgba(11, 11, 11, 1)",
+        "background-image": "none",
+        "color": "rgba(255, 255, 255, 0.929)",
+        "font-size": "13px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "\"ss03\"",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "scale, transform, opacity, height, box-shadow",
+        "transition-duration": "0.15s, 0.4s, 0.4s, 0.4s, 0.2s",
+        "transition-timing-function": "ease-out, ease, ease, ease, ease",
+        "transition-delay": "0s, 0s, 0s, 0s, 0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        ".SF NS"
+      ]
+    }
+  }
+}

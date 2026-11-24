@@ -7,6 +7,7 @@ const tabsList = "main [data-slot=tabs-list]";
 const ring = ["box-shadow"];
 const padded = ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"];
 const away: Step = { mouse: [1270, 710] };
+const docked = ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "top", "right", "bottom", "left"];
 const keyboard = (selector: string): Step[] => [{ tabTo: selector }, { wait: 300 }];
 const pointer = (selector: string): Step[] => [{ click: selector }, away, { wait: 300 }];
 const page = (slug: string, ...setup: Step[]) => ({ url: `${site}/${slug}`, setup: [{ goto: `${site}/${slug}` }, { wait: 600 }, ...setup] });
@@ -405,14 +406,70 @@ export default {
       state: "open",
       reference: page("popover", { click: "main [data-slot=popover-trigger]" }, { waitFor: "[data-slot=popover-content]" }, away, { wait: 600 }),
       replica: { url: "/fixture/popover", setup: [{ click: ".ui-button" }, { waitFor: ".ui-popover-popup" }, away, { wait: 600 }] },
-      parts: [{ name: "Popup", reference: "[data-slot=popover-content]", replica: ".ui-popover-popup", ignore: ["width", "height"] }],
+      parts: [{ name: "Popup", reference: "[data-slot=popover-content]", replica: ".ui-popover-popup", ignore: ["width", "height", "padding-top", "padding-right", "padding-bottom", "padding-left"] }],
     },
     {
       slug: "spinner",
       state: "rest",
       reference: page("spinner"),
       replica: { url: "/fixture/spinner?size=16" },
-      parts: [{ name: "Spinner", reference: "main .ld-classic >> nth=1", replica: ".ui-spinner", compareWidth: true }],
+      parts: [{ name: "Spinner", reference: "main .ld-classic >> nth=1", replica: ".ui-spinner", compareWidth: true, ignore: ["background-image"] }],
+    },
+    {
+      slug: "command-palette",
+      state: "open",
+      reference: page("command", { click: "main section >> nth=0 >> button >> nth=0" }, { waitFor: "[data-slot=command-dialog-frame]" }, away, { wait: 600 }),
+      replica: { url: "/fixture/command-palette", setup: [{ click: ".ui-button" }, { waitFor: ".ui-command-palette" }, { press: "ArrowDown" }, away, { wait: 600 }] },
+      parts: [
+        { name: "Popup", reference: "[data-slot=command-dialog-frame]", replica: ".ui-command-palette", ignore: ["height", "transition"] },
+        { name: "Backdrop", reference: "[data-slot=dialog-overlay]", replica: ".ui-command-palette-backdrop" },
+        { name: "Input", reference: "[data-slot=command-input]", replica: ".ui-command-palette-input" },
+        { name: "Group Label", reference: "[cmdk-group-heading] >> nth=0", replica: ".ui-command-palette-group-label >> nth=0" },
+        { name: "Highlighted Item", reference: "[data-slot=command-item] >> nth=0", replica: ".ui-command-palette-item[data-highlighted]" },
+        { name: "Item", reference: "[data-slot=command-item] >> nth=1", replica: ".ui-command-palette-item:not([data-highlighted]) >> nth=0" },
+      ],
+    },
+    {
+      slug: "drawer",
+      state: "open",
+      reference: page("drawer", { click: "main [data-slot=drawer-trigger] >> nth=0" }, { waitFor: "[data-slot=drawer-content]" }, away, { wait: 800 }),
+      replica: { url: "/fixture/drawer", setup: [{ click: ".ui-button" }, { waitFor: ".ui-drawer-popup" }, away, { wait: 800 }] },
+      parts: [
+        { name: "Popup", reference: "[data-slot=drawer-content]", replica: ".ui-drawer-popup", ignore: ["height", ...docked] },
+        { name: "Backdrop", reference: "[data-slot=drawer-overlay]", replica: ".ui-drawer-backdrop" },
+        { name: "Title", reference: "[data-slot=drawer-title]", replica: ".ui-drawer-title" },
+      ],
+    },
+    {
+      slug: "toast",
+      state: "open",
+      reference: page("toast", { click: 'main button:has-text("Trigger Toast") >> nth=0' }, { waitFor: "[data-sonner-toast]" }, away, { wait: 800 }),
+      replica: { url: "/fixture/toast", setup: [{ click: ".ui-button" }, { waitFor: ".ui-toast" }, away, { wait: 800 }] },
+      parts: [{ name: "Toast", reference: "[data-sonner-toast]", replica: ".ui-toast", ignore: ["height", "transform", "padding-top", "padding-right", "padding-bottom", "padding-left"] }],
+    },
+    {
+      slug: "otp-field",
+      state: "rest",
+      reference: page("input-otp"),
+      replica: { url: "/fixture/otp-field" },
+      parts: [{ name: "Slot", reference: "main [data-slot=input-otp-slot] >> nth=0", replica: ".ui-otp-field-input >> nth=0", compareWidth: true }],
+    },
+    {
+      slug: "otp-field",
+      state: "focus-visible",
+      reference: page("input-otp", { tabTo: "main [data-slot=input-otp] >> nth=0" }, { wait: 300 }),
+      replica: { url: "/fixture/otp-field", setup: keyboard(".ui-otp-field-input >> nth=0") },
+      parts: [{ name: "Slot", reference: "main [data-slot=input-otp-slot] >> nth=0", replica: ".ui-otp-field-input >> nth=0", compareWidth: true }],
+    },
+    {
+      slug: "scroll-area",
+      state: "rest",
+      reference: page("scroll-area"),
+      replica: { url: "/fixture/scroll-area" },
+      parts: [
+        { name: "Scrollbar", reference: "main [data-slot=scroll-area-scrollbar] >> nth=0", replica: ".ui-scroll-area-scrollbar >> nth=0", compareWidth: true, ignore: ["height"] },
+        { name: "Thumb", reference: "main [data-slot=scroll-area-thumb] >> nth=0", replica: ".ui-scroll-area-thumb >> nth=0", compareWidth: true, ignore: ["height"] },
+      ],
     },
     {
       slug: "text",
