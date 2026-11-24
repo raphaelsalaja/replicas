@@ -22,7 +22,7 @@
   "code-block": { "source": "concept", "from": "Kumo's CodeHighlighted: subtle 13px code, faded line numbers and a copy button that shows on hover" },
   "collapsible": { "source": "measured", "from": "the basic Collapsible demo on kumo-ui.com/components/collapsible: trigger at rest and with keyboard focus" },
   "combobox": { "source": "measured", "from": "the combobox demo on kumo-ui.com/components/combobox, open with its popup and items" },
-  "command-palette": { "source": "partial", "from": "Kumo's Command Palette source", "note": "kumo-ui.com/components/command-palette has demos, but the palette opens inside a dialog and hasn't been compared side by side." },
+  "command-palette": { "source": "measured", "from": "kumo-ui.com/components/command-palette basic demo open, light and dark: popup, search row, input, group label, highlighted and resting items", "note": "The footer isn't compared: the replica fixture has none." },
   "confirmation": { "source": "concept", "from": "Kumo's Layer Card with a footer, the Playground's code box and Kumo's primary and secondary Buttons" },
   "connector": { "source": "concept", "from": "Kumo's Surface list rows, a Layer Card style icon tile and the dot Badge for the status", "note": "Kumo has no card like this; built from its primitives and not compared with a reference." },
   "context": { "source": "concept", "from": "Kumo's Popover surface and Meter, with a ghost Button trigger" },

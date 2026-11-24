@@ -32,12 +32,10 @@
     gap: 12px;
     width: 320px;
     max-width: var(--available-width);
-    padding: 12px;
-    border-radius: 16px;
-    background-color: var(--bg-4);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-    box-shadow: 0 1px 12px 0 var(--shadow-color-medium), 0 0 0 1px var(--shadow-stroke-1);
+    padding: 5px;
+    border-radius: 12px;
+    background-color: var(--hover-card-bg);
+    box-shadow: var(--hover-card-shadow);
     color: var(--fg-3);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
@@ -45,26 +43,25 @@
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform-origin: var(--transform-origin);
-    transition:
-      opacity var(--duration-hover-card) var(--ease-hover-card),
-      transform var(--duration-hover-card) var(--ease-hover-card);
+    animation: aave-hover-card-in var(--duration-hover-card) var(--ease-hover-card);
 
-    &[data-starting-style],
     &[data-ending-style] {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.95);
+      animation: aave-hover-card-out var(--duration-hover-card) var(--ease-hover-card) forwards;
     }
+  }
 
-    &[data-side="top"]:is([data-starting-style], [data-ending-style]) {
-      transform: translateY(10px) scale(0.95);
-    }
+}
 
-    &[data-side="right"]:is([data-starting-style], [data-ending-style]) {
-      transform: translateX(-10px) scale(0.95);
-    }
+@keyframes aave-hover-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
 
-    &[data-side="left"]:is([data-starting-style], [data-ending-style]) {
-      transform: translateX(10px) scale(0.95);
-    }
+@keyframes aave-hover-card-out {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
   }
 }

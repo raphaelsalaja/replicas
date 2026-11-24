@@ -54,7 +54,7 @@
     text-align: left;
     text-transform: uppercase;
     white-space: nowrap;
-    transition: color 0.1s;
+    transition: color 70ms;
 
     &[aria-sort] {
       cursor: pointer;
@@ -67,10 +67,6 @@
     }
   }
 
-  .ui-table-row {
-    transition: background-color 30ms;
-  }
-
   .ui-table-cell {
     box-sizing: border-box;
     height: var(--table-row-height);
@@ -79,7 +75,6 @@
     color: var(--fg-1);
     font-weight: var(--font-weight-medium);
     vertical-align: middle;
-    transition: background-color 30ms;
 
     &:first-child {
       border-radius: 8px 0 0 8px;

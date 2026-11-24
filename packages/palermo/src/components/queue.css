@@ -103,11 +103,9 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    min-height: 24px;
     margin: 0 6px;
     padding: 0 6px;
     border-radius: var(--radius-6);
-    transition: background-color var(--default-transition-duration) var(--ease-out);
 
     @media (hover: hover) {
       &:hover {

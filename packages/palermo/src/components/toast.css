@@ -40,12 +40,7 @@
         calc(var(--toast-swipe-movement-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
       )
       scale(var(--scale));
-    transition:
-      transform var(--duration-toast) var(--ease-toast),
-      scale var(--duration-toast) var(--ease-toast),
-      opacity var(--duration-toast) var(--ease-toast),
-      filter var(--duration-toast) var(--ease-toast),
-      height var(--duration-toast) var(--ease-toast);
+    transition: all var(--duration-toast) var(--ease-toast);
 
     &::after {
       content: "";

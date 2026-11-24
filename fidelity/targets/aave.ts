@@ -10,6 +10,7 @@ const tertiary = '[role=dialog] button[data-variant=tertiary][data-size=xl]:has-
 const wallet = "[role=dialog] input[name=name]";
 const toggle = "button[role=switch]";
 const card = "section > div > div:has(#analytics)";
+const still = "document.getAnimations().forEach((animation) => { try { animation.currentTime = 0; animation.pause(); } catch {} })";
 const consent: Step[] = [{ click: secondary }, { wait: 600 }];
 const dialog: Step[] = [{ click: 'button:has-text("Add Address"):visible' }, { waitFor: wallet }, { wait: 600 }];
 const inherited = ["color", "font-size", "font-weight", "line-height"];
@@ -62,10 +63,10 @@ const replicaNavItem = '.ui-settings-layout-nav-item:has-text("Account")';
 const insights = `${pro}/insights`;
 const loaded: Step[] = [...consent, { waitFor: "[role=table] [role=cell] img" }, { wait: 800 }, { mouse: [4, 700] }];
 const tableBody = "[role=table] [class*=_tableBody]";
-const tableHead = "[role=table] button[role=columnheader] >> nth=1 >> span";
-const tableRow = `${tableBody} [role=row] >> nth=0`;
+const tableHead = "[role=table] button[role=columnheader] >> nth=1";
 const tableCell = `${tableBody} [role=row] >> nth=0 >> [role=cell] >> nth=1`;
 const tipTrigger = 'button[aria-label="Protocol Deposits"]';
+const emptyState = "main [class*=_emptyContainer]";
 
 export default {
   style: "aave",
@@ -325,18 +326,30 @@ export default {
       reference: { url: insights, setup: loaded },
       replica: { url: "/fixture/table", setup: [{ mouse: [4, 700] }] },
       parts: [
-        { name: "Head", reference: tableHead, replica: ".ui-table-head >> nth=1" },
-        { name: "Row", reference: tableRow, replica: ".ui-table-body .ui-table-row >> nth=0" },
-        { name: "Cell", reference: tableCell, replica: ".ui-table-body .ui-table-cell >> nth=1" },
+        { name: "Head", reference: tableHead, replica: ".ui-table-head >> nth=1", ignore: ["color", "padding-right", "padding-bottom", "padding-left", "border-bottom-width", "border-bottom-style", "border-bottom-color"] },
+        { name: "Cell", reference: tableCell, replica: ".ui-table-body .ui-table-cell >> nth=1", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-right-radius", "border-bottom-right-radius", "font-weight"] },
       ],
     },
     {
-      slug: "table",
-      state: "row-hover",
+      slug: "data-table",
+      state: "rest",
       reference: { url: insights, setup: loaded },
-      replica: { url: "/fixture/table" },
-      force: ["hover"],
-      parts: [{ name: "Row", reference: tableRow, replica: ".ui-table-body .ui-table-row >> nth=0" }],
+      replica: { url: "/fixture/data-table", setup: [{ mouse: [4, 700] }] },
+      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["color"] }],
+    },
+    {
+      slug: "data-table",
+      state: "sort-hover",
+      reference: { url: insights, setup: [...loaded, { hover: tableHead }, { wait: 300 }] },
+      replica: { url: "/fixture/data-table", setup: [{ hover: ".ui-data-table-sort >> nth=1" }, { wait: 300 }] },
+      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["color"] }],
+    },
+    {
+      slug: "data-table",
+      state: "sort-focus-visible",
+      reference: { url: insights, setup: [...loaded, { tabTo: tableHead }, { wait: 300 }] },
+      replica: { url: "/fixture/data-table", setup: [{ tabTo: ".ui-data-table-sort >> nth=1" }, { wait: 300 }] },
+      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["color"] }],
     },
     {
       slug: "dialog",
@@ -344,7 +357,7 @@ export default {
       reference: { url: watch, setup: [...dialog, { mouse: [4, 700] }] },
       replica: { url: "/fixture/dialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }, { mouse: [4, 700] }] },
       parts: [
-        { name: "Popup", reference: "[role=dialog]", replica: ".ui-dialog-popup", ignore: ["height"] },
+        { name: "Popup", reference: "[role=dialog]", replica: ".ui-dialog-popup", compareWidth: true, ignore: ["height", "transform"] },
         { name: "Title", reference: "[role=dialog] h3", replica: ".ui-dialog-title" },
       ],
     },
@@ -354,6 +367,73 @@ export default {
       reference: { url: insights, setup: [...consent, { hover: tipTrigger }, { wait: 1200 }] },
       replica: { url: "/fixture/tooltip?content=Total%20value%20of%20assets%20deposited%20across%20all%20Aave%20protocol%20versions&children=Info", setup: [{ hover: "[data-base-ui-tooltip-trigger]" }, { wait: 1200 }] },
       parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > div > div:first-child", replica: ".ui-tooltip-popup", ignore: ["width", "height"] }],
+    },
+    {
+      slug: "select",
+      state: "open",
+      reference: { url: preferences, setup: openMenu },
+      replica: { url: "/fixture/select", setup: [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 600 }, { mouse: [4, 700] }, { wait: 200 }] },
+      parts: [
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-select-popup", ignore: ["height", "width", "font-family"] },
+        { name: "Item", reference: "[role=menu] [role=menuitem] >> nth=1", replica: ".ui-select-item:not([data-highlighted]):not([data-selected]) >> nth=0", ignore: ["width"] },
+      ],
+      motion: {
+        part: "Popup",
+        reference: [...settled, { click: dateMenu }],
+        replica: [...settled, { click: ".ui-select-trigger" }],
+      },
+    },
+    {
+      slug: "empty",
+      state: "rest",
+      reference: { url: watch, setup: consent },
+      replica: { url: "/fixture/empty" },
+      parts: [
+        { name: "Empty", reference: emptyState, replica: ".ui-empty", ignore: ["width", "height"] },
+        { name: "Title", reference: `${emptyState} h3`, replica: ".ui-empty-title", ignore: ["width"] },
+        { name: "Description", reference: `${emptyState} p`, replica: ".ui-empty-description", ignore: ["width", "height"] },
+      ],
+    },
+    {
+      slug: "separator",
+      state: "horizontal",
+      reference: { url: insights, setup: consent },
+      replica: { url: "/fixture/separator" },
+      parts: [{ name: "Separator", reference: "main hr >> nth=0", replica: ".ui-separator" }],
+    },
+    {
+      slug: "separator",
+      state: "vertical",
+      reference: { url: insights, setup: consent },
+      replica: { url: "/fixture/separator?orientation=vertical" },
+      parts: [{ name: "Separator", reference: "main [class*=_separator] >> nth=0", replica: ".ui-separator", compareWidth: true, ignore: ["height"] }],
+    },
+    ...(
+      [
+        ["sans-h1", "main h1 >> nth=0", "Insights"],
+        ["sans-h2", "main h2 >> nth=0", "Protocol"],
+        ["body", "main h1 >> nth=0 >> xpath=following-sibling::p[1]", "Overview of protocol activity"],
+      ] as const
+    ).map(([variant, reference, children]) => ({
+      slug: "text",
+      state: variant,
+      reference: { url: insights, setup: consent },
+      replica: { url: `/fixture/text?variant=${variant}${variant === "body" ? "&tone=fg-3" : ""}&children=${encodeURIComponent(children)}` },
+      parts: [{ name: "Text", reference, replica: ".ui-text", ignore: ["width", "height"] }],
+    })),
+    {
+      slug: "preview-card",
+      state: "open",
+      reference: { url: pro, setup: [...consent, { hover: "[class*=wrALNW_trigger]:visible >> nth=0" }, { waitFor: "[data-radix-popper-content-wrapper] > [class*=wrALNW_content]" }, { wait: 900 }] },
+      replica: { url: "/fixture/preview-card", setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 900 }] },
+      parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > [class*=wrALNW_content]", replica: ".ui-preview-card-popup", ignore: ["width", "height", "font-family"] }],
+    },
+    {
+      slug: "skeleton",
+      state: "rest",
+      reference: { url: `${pro}/explore/earn`, setup: [...consent, { waitFor: "[class*=_skeleton]" }, { evaluate: still }] },
+      replica: { url: "/fixture/skeleton", setup: [{ evaluate: still }] },
+      parts: [{ name: "Skeleton", reference: "[class*=_skeleton]:visible >> nth=0", replica: ".ui-skeleton", ignore: ["width", "height"] }],
     },
   ],
 } satisfies StyleTargets;

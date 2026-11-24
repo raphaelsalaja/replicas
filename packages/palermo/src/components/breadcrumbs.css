@@ -26,8 +26,7 @@
     align-items: center;
     gap: 4px;
     min-height: 28px;
-    padding: 0 8px;
-    border-radius: var(--radius-control);
+    padding: 0 6px;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-small);
@@ -41,6 +40,7 @@
   }
 
   .ui-breadcrumbs-link {
+    border-radius: var(--radius-control);
     color: var(--text-tertiary);
     text-decoration: none;
     cursor: pointer;
@@ -49,7 +49,6 @@
     @media (hover: hover) {
       &:hover {
         background-color: var(--color-control-hover-opacity);
-        color: var(--text-primary);
       }
     }
 

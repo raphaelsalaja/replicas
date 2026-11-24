@@ -21,7 +21,9 @@
     padding: 1px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--default-transition-duration) var(--default-transition-timing-function);
+    transition-property: color, background-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
 
     &[data-orientation="vertical"] {
       width: 10px;
@@ -50,7 +52,6 @@
     flex: 1;
     border-radius: var(--radius-rounded);
     background-color: var(--color-bg-quaternary);
-    transition: background-color var(--default-transition-duration) var(--default-transition-timing-function);
 
     &:hover,
     &:active {
