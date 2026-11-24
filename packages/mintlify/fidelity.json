@@ -72,6 +72,8 @@
   "scroll-area": { "source": "derived", "from": "the Mintlify dashboard's tokens" },
   "select": { "source": "partial", "from": "the Mintlify docs' language dropdown", "note": "No reference has been captured yet." },
   "separator": { "source": "partial", "from": "the Mintlify dashboard's divider code", "note": "No reference has been captured yet." },
+  "settings": { "source": "derived", "from": "the Mintlify dashboard's surface, stroke, text and shadow-weak tokens, its hairline divider and its destructive button", "note": "The dashboard's settings pages need a login, so nothing was measured there. The 8px card radius, the 60px rows, the 240px input, the section type and the surface-1 footer band are guesses." },
+  "settings-layout": { "source": "derived", "from": "the Mintlify dashboard's surface-0 and surface-2 tokens, shadow-weak and its 6px corner", "note": "The dashboard's settings pages need a login, so the 240px sidebar, 32px items, the raised active item, the group labels and the title size are guesses." },
   "shimmer": { "source": "partial", "from": "the Mintlify assistant's Searching shimmer", "note": "Read from the assistant's class strings and keyframes." },
   "shipment": { "source": "concept", "from": "the docs' Cards and the Steps connector", "note": "Mintlify has no order tracking. The track fills in primary green up to the current step; delayed turns it amber." },
   "skeleton": { "source": "partial", "from": "the Mintlify docs' loading pulse and dashboard tokens", "note": "Not checked side by side." },

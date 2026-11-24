@@ -343,6 +343,16 @@
     "source": "derived",
     "from": "Visitors' menu separator"
   },
+  "settings": {
+    "source": "concept",
+    "from": "Visitors' Card: the 16px superellipse surface with shadow-2, 16px padding, 14/20 fg-2 descriptions, 1px bg-3 dividers and the 48px footer with the action on the right",
+    "note": "The project settings at /<domain>/settings need a login and were not opened. The app's route code stacks one Card per setting, so rows inside a shared card, the 72px row minimum, 240px inputs and the red-text danger button are guesses."
+  },
+  "settings-layout": {
+    "source": "concept",
+    "from": "Visitors' settings route code: a 224px nav with no background or divider, 32px text-only items in fg-2, fg-3 on hover and fg-4 when active, beside the content in a centred 768px column, 48px from the top",
+    "note": "Read from the app's shipped route code, not a rendered page, because the settings need a login. The nav group labels, the 24px medium title and the framed root are guesses."
+  },
   "shimmer": {
     "source": "concept",
     "from": "Visitors' foreground greys and the skeleton's 2s pulse"

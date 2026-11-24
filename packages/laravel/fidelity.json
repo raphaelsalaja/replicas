@@ -72,6 +72,8 @@
   "scroll-area": { "source": "derived", "from": "the app's border and icon colour tokens" },
   "select": { "source": "measured", "from": "the billing period select on the usage page, at rest and open" },
   "separator": { "source": "derived", "from": "the app's weak border token" },
+  "settings": { "source": "partial", "from": "the organization General and Notifications settings pages", "note": "The grey section frame with its header, the white bordered inner card, the 24px rows and dividers, the label, hint and danger colours and the 260px input are measured in light. The column gap is narrowed from 80px to 48px so hints don't wrap at the demo's 640px width, the footer row is guessed, and dark comes from the theme tokens because the app ignored the dark color scheme." },
+  "settings-layout": { "source": "partial", "from": "the organization settings page shell and its side nav", "note": "The frame, nav width, 36px items, active and hover fills, the 56px top padding and the content width are measured. Cloud's nav has one 16px Settings title, so each group label reuses it with a smaller gap; the page title and description have no counterpart in Cloud and reuse that title and the section description type." },
   "shimmer": { "source": "concept", "from": "the app's Tailwind pulse, which it uses for loading text and skeletons", "note": "Cloud doesn't use a gradient shimmer, so the text pulses instead." },
   "shipment": { "source": "concept", "from": "the settings section card, the app's Tag and the onboarding step bar's 280ms fill" },
   "skeleton": { "source": "partial", "from": "the app's SkeletonText source and its pulse keyframe", "note": "No skeleton stayed on screen long enough to capture." },

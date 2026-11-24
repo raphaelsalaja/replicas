@@ -72,6 +72,8 @@
   "scroll-area": { "source": "partial", "from": "Geist's Scroller", "note": "The edge fade is a linear approximation of Geist's eased mask. No reference has been captured yet." },
   "select": { "source": "partial", "from": "Geist's Select trigger and Combobox list", "note": "The open list and the sizes are derived, since Geist's select is native." },
   "separator": { "source": "derived", "from": "Geist's hairline border tokens" },
+  "settings": { "source": "derived", "from": "Geist's Fieldset and card footer, label and copy type and the error button on vercel.com/geist", "note": "Vercel's dashboard settings need a login, so nothing was measured there. The row padding and height, the 260px input, the red ring on the danger group and the small Save button are guesses at how the dashboard's settings cards look." },
+  "settings-layout": { "source": "derived", "from": "Geist's menu items, label type, heading-32 and the background-200 page on vercel.com/geist", "note": "Vercel's dashboard settings need a login, so the sidebar's 240px width, 36px items, active tint, group labels and the 720px content column are guesses." },
   "shimmer": { "source": "partial", "from": "the AI Elements Shimmer", "note": "The gradient and timing are measured. The base colour is Geist's gray-900." },
   "shipment": { "source": "concept", "from": "Geist's Card (6px radius, border shadow), Status Dot and Progress", "note": "No reference shows a shipment. The status uses the Status Dot colour for data-status, and the step track fills in gray-1000 from --progress, or red-800 when delayed." },
   "skeleton": { "source": "partial", "from": "Geist's Skeleton", "note": "No reference has been captured yet." },

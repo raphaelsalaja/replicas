@@ -1,0 +1,109 @@
+[data-style="clerk"] {
+  .ui-settings {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    color: var(--clerk-foreground);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-settings-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-settings-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 16px;
+  }
+
+  .ui-settings-title {
+    margin: 0;
+    color: var(--clerk-foreground);
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-large);
+  }
+
+  .ui-settings-description {
+    margin: 0;
+    color: var(--clerk-muted-foreground);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-settings-group {
+    display: flex;
+    flex-direction: column;
+
+    &[data-variant="danger"] .ui-settings-control .ui-button {
+      --button-shadow: 0 0 #0000;
+      --button-fg: var(--clerk-danger);
+      --button-ring: 0 0 0 4px var(--clerk-danger-200);
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--clerk-danger-50);
+          color: var(--clerk-danger-hover);
+        }
+      }
+    }
+  }
+
+  .ui-settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-sizing: border-box;
+    padding: 16px 0;
+    border-top: 1px solid var(--clerk-neutral-100);
+  }
+
+  .ui-settings-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ui-settings-label {
+    color: var(--clerk-foreground);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-settings-hint {
+    margin: 0;
+    color: var(--clerk-muted-foreground);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-settings-control {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    .ui-input {
+      width: 240px;
+    }
+  }
+
+  .ui-settings-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--clerk-neutral-100);
+  }
+}

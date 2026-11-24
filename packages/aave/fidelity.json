@@ -72,6 +72,8 @@
   "scroll-area": { "source": "partial", "from": "Aave Pro's CSS and computed styles", "note": "No reference has been captured yet." },
   "select": { "source": "partial", "from": "Aave Pro's select popups, light and dark", "note": "No reference has been captured yet." },
   "separator": { "source": "partial", "from": "Aave Pro's dividers", "note": "No reference has been captured yet." },
+  "settings": { "source": "partial", "from": "Aave Pro's Preferences page, light and dark: section titles, card groups, hairline rows, label and hint type, quaternary pickers", "note": "Aave Pro's settings have no text fields, footer or danger zone. The input width, the footer band and the danger group, which reuses Aave's danger card with red button text, are derived." },
+  "settings-layout": { "source": "partial", "from": "Aave Pro's Preferences sidebar and page column, light and dark: 260px nav, uppercase group labels, 36px links with the selected wash, 24px title over a 610px column", "note": "The rounded outer frame, the shorter content padding for the fixed-height demo and the page description style are derived." },
   "shimmer": { "source": "concept", "from": "Aave Pro's pending shimmer mask on the transaction amount" },
   "shipment": { "source": "concept", "from": "Aave Pro's health factor bar and transaction status stepper", "note": "Aave Pro has no orders. The track is the 6px health bar with stepper nodes on it, and the current step pulses like a pending transaction." },
   "skeleton": { "source": "partial", "from": "Aave Pro's loading placeholders", "note": "No reference has been captured yet." },
