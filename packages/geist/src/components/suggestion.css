@@ -24,6 +24,7 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
+    font-feature-settings: "zero";
     line-height: 20px;
     white-space: nowrap;
     cursor: pointer;
@@ -39,7 +40,8 @@
 
     &:focus-visible {
       outline: none;
-      box-shadow: var(--ds-focus-ring);
+      background-color: var(--ds-gray-100);
+      box-shadow: var(--ds-focus-ring-tight);
     }
 
     @media (hover: hover) {

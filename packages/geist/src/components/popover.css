@@ -20,11 +20,6 @@
     line-height: 20px;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transition: opacity var(--ds-motion-popover-duration) var(--ds-motion-popover-timing);
-
-    &[data-ending-style] {
-      opacity: 0;
-    }
   }
 
   .ui-popover-title {

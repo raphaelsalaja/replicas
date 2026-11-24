@@ -19,8 +19,9 @@
     min-width: 0;
     margin: 0;
     padding: 12px;
-    border: 1px solid var(--clerk-chat-border);
-    border-radius: var(--clerk-radius-lg);
+    border: 0;
+    border-top: 1px solid var(--clerk-chat-border);
+    border-radius: 0;
     background-color: var(--clerk-chat-muted-bg);
     color: var(--clerk-chat-text);
     font-family: inherit;
@@ -42,7 +43,7 @@
     display: block;
     grid-column: 1;
     width: 100%;
-    min-height: 64px;
+    min-height: 40px;
     max-height: 160px;
     margin: 0;
     padding: 10px 12px;
@@ -59,7 +60,7 @@
     outline: none;
 
     &::placeholder {
-      color: var(--clerk-chat-subtle-text);
+      color: var(--clerk-chat-placeholder);
     }
 
     &:disabled {
@@ -137,6 +138,10 @@
     }
   }
 
+  .ui-prompt-input:has(.ui-prompt-input-textarea:placeholder-shown) .ui-prompt-input-submit {
+    opacity: 0.5;
+  }
+
   .ui-prompt-input-button[data-icon-only] {
     width: 28px;
     padding: 0;
@@ -182,9 +187,6 @@
     line-height: 20px;
     cursor: pointer;
     outline: 0;
-    transition-property: opacity, box-shadow;
-    transition-duration: var(--duration-chat-copy);
-    transition-timing-function: var(--ease-common);
 
     & svg {
       width: 16px;

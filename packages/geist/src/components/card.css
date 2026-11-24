@@ -29,8 +29,9 @@
   .ui-card-header {
     display: flex;
     flex-direction: column;
-    gap: 8px;
     padding: 20px 20px 0;
+    border-radius: var(--radius-control) var(--radius-control) 0 0;
+    background-color: var(--ds-background-100);
   }
 
   .ui-card-title {
@@ -43,6 +44,7 @@
 
   .ui-card-description {
     margin: 0;
+    padding: 8px 0 20px;
     color: var(--ds-gray-900);
   }
 
@@ -58,8 +60,9 @@
     gap: 8px;
     min-height: 56px;
     box-sizing: border-box;
-    padding: 12px 20px;
-    border-top: 1px solid var(--ds-gray-alpha-400);
+    padding: 12px 12px 12px 20px;
+    border-top: 1px solid var(--ds-gray-400);
+    border-radius: 0 0 var(--radius-control) var(--radius-control);
     background-color: var(--ds-background-200);
   }
 }

@@ -14,6 +14,7 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+    min-height: 107.5px;
     margin: 0;
     padding: 12px;
     border: 1px solid var(--ds-composer-border);

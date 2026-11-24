@@ -43,6 +43,22 @@ const signUp = ".cl-footerActionLink";
 const switchRoot = ".cl-switchRoot";
 const activeTab = "[role=tab][aria-selected=true]";
 const emailMenu = ".cl-profileSectionItem__emailAddresses .cl-menuButtonEllipsis";
+const docs = "https://clerk.com/docs/nextjs/getting-started/quickstart";
+const signUp2 = `${previews}/sign-up`;
+const tab = (selector: string) => [{ tabTo: selector }, { wait: 400 }];
+const over = (selector: string) => [{ hover: selector }, { wait: 400 }];
+const docsCrumb = "nav > ol[role=list] >> nth=0 >> li >> nth=0 >> a";
+const summary = "details#manual-steps > summary";
+const closeCollapsible = [{ click: ".ui-collapsible-trigger" }, { mouse: [4, 4] as [number, number] }, { wait: 500 }];
+const figure = "figure:has(pre) >> nth=0";
+const openSteps = [{ click: summary }, { wait: 600 }];
+const copyCode = `${figure} >> button[aria-label="Copy code to clipboard"]`;
+const searchButton = "button:has(> kbd) >> nth=0";
+const openSearch = [{ click: searchButton }, { waitFor: "section[role=dialog] input" }, { wait: 800 }];
+const openPalette = [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette" }, { wait: 800 }];
+const sdkList = "[role=listbox][aria-label=Suggestions]";
+const openSdk = [{ click: 'button[aria-label="Show suggestions"]' }, { waitFor: sdkList }, { wait: 600 }, { mouse: [4, 4] as [number, number] }];
+const replicaCombobox = [{ click: ".ui-combobox-trigger" }, { waitFor: ".ui-combobox-popup" }, { wait: 600 }, { mouse: [4, 4] as [number, number] }];
 const surface = ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "box-shadow", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius"];
 const navItem = ".cl-navbarButton__security";
 const replicaNavItem = ".ui-settings-layout-nav-item:not([data-active])";
@@ -442,6 +458,190 @@ export default {
       reference: { url: signIn },
       replica: { url: "/fixture/card?children=Sign%20in" },
       parts: [{ name: "Card", reference: ".cl-cardBox", replica: ".ui-card", ignore: ["height"] }],
+    },
+    {
+      slug: "breadcrumbs",
+      state: "rest",
+      reference: { url: docs },
+      parts: [
+        { name: "List", reference: "nav > ol[role=list] >> nth=0", replica: ".ui-breadcrumbs-list" },
+        { name: "Crumb", reference: docsCrumb, replica: ".ui-breadcrumbs-link >> nth=0", ignore: ["transition"] },
+        { name: "Separator", reference: "nav > ol[role=list] >> nth=0 >> li svg >> nth=0", replica: ".ui-breadcrumbs-separator svg >> nth=0", ignore: ["color", "background-color"] },
+      ],
+    },
+    {
+      slug: "breadcrumbs",
+      state: "hover",
+      reference: { url: docs, setup: over(docsCrumb) },
+      replica: { setup: over(".ui-breadcrumbs-link >> nth=0") },
+      parts: [{ name: "Crumb", reference: docsCrumb, replica: ".ui-breadcrumbs-link >> nth=0", ignore: ["transition"] }],
+    },
+    {
+      slug: "breadcrumbs",
+      state: "focus-visible",
+      reference: { url: docs, setup: tab(docsCrumb) },
+      replica: { setup: tab(".ui-breadcrumbs-link >> nth=0") },
+      parts: [{ name: "Crumb", reference: docsCrumb, replica: ".ui-breadcrumbs-link >> nth=0", ignore: ["transition"] }],
+    },
+    {
+      slug: "kbd",
+      state: "rest",
+      reference: { url: docs },
+      replica: { url: "/fixture/kbd?children=%E2%8C%98K" },
+      parts: [{ name: "Kbd", reference: `${searchButton} >> kbd >> nth=0`, replica: ".ui-kbd", ignore: ["font-family"] }],
+    },
+    {
+      slug: "collapsible",
+      state: "closed",
+      reference: { url: docs },
+      replica: { setup: closeCollapsible },
+      parts: [{ name: "Trigger", reference: summary, replica: ".ui-collapsible-trigger", ignore: ["width", "height", "transition"] }],
+    },
+    {
+      slug: "collapsible",
+      state: "hover",
+      reference: { url: docs, setup: over(summary) },
+      replica: { setup: [...closeCollapsible, ...over(".ui-collapsible-trigger")] },
+      parts: [{ name: "Trigger", reference: summary, replica: ".ui-collapsible-trigger", ignore: ["width", "height", "transition"] }],
+    },
+    {
+      slug: "collapsible",
+      state: "focus-visible",
+      reference: { url: docs, setup: tab(summary) },
+      replica: { setup: [...closeCollapsible, ...tab(".ui-collapsible-trigger")] },
+      parts: [{ name: "Trigger", reference: summary, replica: ".ui-collapsible-trigger", ignore: ["width", "height", "transition"] }],
+    },
+    {
+      slug: "collapsible",
+      state: "open",
+      reference: { url: docs, setup: [{ click: summary }, { mouse: [4, 4] }, { wait: 600 }] },
+      parts: [
+        { name: "Trigger", reference: summary, replica: ".ui-collapsible-trigger", ignore: ["width", "height", "transition"] },
+        { name: "Panel", reference: "details#manual-steps[open] > :not(summary) >> nth=0", replica: ".ui-collapsible-panel", ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "code-block",
+      state: "rest",
+      reference: { url: docs, setup: openSteps },
+      parts: [
+        { name: "Block", reference: figure, replica: ".ui-code-block", ignore: ["height", "font-family"] },
+        { name: "Content", reference: `${figure} >> pre`, replica: ".ui-code-block-content", ignore: ["height", "font-family"] },
+        { name: "Copy", reference: copyCode, replica: ".ui-code-block-copy", ignore: ["transition"] },
+      ],
+    },
+    {
+      slug: "code-block",
+      state: "copy-hover",
+      reference: { url: docs, setup: [...openSteps, ...over(copyCode)] },
+      replica: { setup: over(".ui-code-block-copy") },
+      parts: [{ name: "Copy", reference: copyCode, replica: ".ui-code-block-copy", ignore: ["transition"] }],
+    },
+    {
+      slug: "code-block",
+      state: "copy-focus-visible",
+      reference: { url: docs, setup: [...openSteps, { press: "Tab" }, { focus: copyCode }, { wait: 400 }] },
+      replica: { setup: [{ press: "Tab" }, { focus: ".ui-code-block-copy" }, { wait: 400 }] },
+      parts: [{ name: "Copy", reference: copyCode, replica: ".ui-code-block-copy", ignore: ["transition"] }],
+    },
+    {
+      slug: "command-palette",
+      state: "open",
+      reference: { url: docs, setup: openSearch },
+      replica: { setup: openPalette },
+      parts: [
+        { name: "Popup", reference: "div[data-rac]:has(> section[role=dialog])", replica: ".ui-command-palette", ignore: ["height"] },
+        { name: "Input", reference: "section[role=dialog] input", replica: ".ui-command-palette-input", ignore: ["height", "padding-left", "padding-right"] },
+      ],
+    },
+    {
+      slug: "combobox",
+      state: "open",
+      reference: { url: docs, setup: openSdk },
+      replica: { url: "/fixture/combobox", setup: replicaCombobox },
+      parts: [
+        { name: "Popup", reference: sdkList, replica: ".ui-combobox-popup", ignore: ["height"] },
+        { name: "Item", reference: `${sdkList} [role=option]:not([data-focused]) >> nth=0`, replica: ".ui-combobox-item:not([data-highlighted]) >> nth=0" },
+      ],
+    },
+    {
+      slug: "combobox",
+      state: "highlighted",
+      reference: { url: docs, setup: openSdk },
+      replica: { url: "/fixture/combobox", setup: [...replicaCombobox, { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [{ name: "Item", reference: `${sdkList} [role=option][data-focused]`, replica: ".ui-combobox-item[data-highlighted]", ignore: ["transition"] }],
+    },
+    {
+      slug: "label",
+      state: "rest",
+      reference: { url: signUp2 },
+      replica: { url: "/fixture/label?children=Email%20address" },
+      parts: [{ name: "Label", reference: ".cl-formFieldLabel >> nth=0", replica: ".ui-label" }],
+    },
+    {
+      slug: "field",
+      state: "rest",
+      reference: { url: signUp2 },
+      parts: [
+        { name: "Field", reference: ".cl-formField >> nth=0", replica: ".ui-field", ignore: ["height", "row-gap", "column-gap"] },
+        { name: "Label", reference: ".cl-formFieldLabel >> nth=0", replica: ".ui-field-label" },
+      ],
+    },
+    {
+      slug: "separator",
+      state: "rest",
+      reference: { url: signUp2 },
+      parts: [{ name: "Separator", reference: ".cl-dividerLine >> nth=0", replica: ".ui-separator[data-orientation=horizontal] >> nth=0" }],
+    },
+    {
+      slug: "form",
+      state: "rest",
+      reference: { url: signUp2 },
+      parts: [{ name: "Form", reference: ".cl-form >> nth=0", replica: ".ui-form", ignore: ["height"] }],
+    },
+    {
+      slug: "context-menu",
+      state: "open",
+      reference: { url: userProfile, setup: [{ click: emailMenu }, { waitFor: ".cl-menuList" }, { wait: 600 }, { mouse: [4, 4] }] },
+      replica: {
+        setup: [
+          { evaluate: `(() => { const t = document.querySelector(".ui-context-menu-trigger"); const r = t.getBoundingClientRect(); t.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.x + 10, clientY: r.y + 10, button: 2 })); })()` },
+          { waitFor: ".ui-menu-popup" },
+          { wait: 600 },
+        ],
+      },
+      parts: [
+        { name: "Popup", reference: ".cl-menuList", replica: ".ui-menu-popup", ignore: ["height"] },
+        { name: "Item", reference: ".cl-menuItem", replica: ".ui-menu-item >> nth=1", ignore: ["color"] },
+      ],
+    },
+    {
+      slug: "autocomplete",
+      state: "open",
+      reference: { url: docs, setup: openSdk },
+      replica: { setup: [{ click: ".ui-autocomplete-input" }, { press: "ArrowDown" }, { waitFor: ".ui-autocomplete-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
+      parts: [
+        { name: "Popup", reference: sdkList, replica: ".ui-autocomplete-popup", ignore: ["height"] },
+        { name: "Item", reference: `${sdkList} [role=option]:not([data-focused]) >> nth=0`, replica: ".ui-autocomplete-item:not([data-highlighted]) >> nth=0" },
+      ],
+    },
+    {
+      slug: "prompt-input",
+      state: "rest",
+      reference: { url: docs, setup: [{ click: 'button:text-is("Ask AI")' }, { waitFor: 'textarea[aria-label="Ask Clerk documentation"]' }, { wait: 800 }] },
+      parts: [
+        { name: "Composer", reference: 'form:has(> textarea[aria-label="Ask Clerk documentation"])', replica: ".ui-prompt-input >> nth=0", ignore: ["width", "height"] },
+        { name: "Textarea", reference: 'textarea[aria-label="Ask Clerk documentation"]', replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["width", "height"] },
+        { name: "Submit", reference: 'button[type=submit]:text-is("Ask")', replica: ".ui-prompt-input-submit >> nth=0" },
+        { name: "Submit label", reference: 'button[type=submit]:text-is("Ask")', replica: ".ui-prompt-input-submit >> nth=0::before", ignore: ["display", "width", "height", "min-width", "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "background-color", "box-shadow", "opacity", "cursor", "align-items", "justify-content", "transition"] },
+      ],
+    },
+    {
+      slug: "prompt-input",
+      state: "focus-visible",
+      reference: { url: docs, setup: [{ click: 'button:text-is("Ask AI")' }, { waitFor: 'textarea[aria-label="Ask Clerk documentation"]' }, { click: 'textarea[aria-label="Ask Clerk documentation"]' }, { wait: 600 }] },
+      replica: { setup: [{ click: ".ui-prompt-input-textarea >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Textarea", reference: 'textarea[aria-label="Ask Clerk documentation"]', replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["width", "height"] }],
     },
   ],
 } satisfies StyleTargets;

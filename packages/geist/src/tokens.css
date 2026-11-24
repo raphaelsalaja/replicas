@@ -6,7 +6,10 @@
 
   --ds-background-100: hsl(0 0% 100%);
   --ds-background-200: hsl(0 0% 98%);
+  --pill-bg: var(--ds-background-100);
+  --pill-text: hsl(0 0% 0%);
   --ds-background-300: hsl(0 0% 100%);
+  --ds-file-tree-text: #111;
 
   --ds-gray-100: hsl(0 0% 95%);
   --ds-gray-200: hsl(0 0% 92%);
@@ -115,6 +118,7 @@
 
   --ds-focus-color: var(--ds-blue-700);
   --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
+  --ds-focus-ring-tight: 0 0 0 1px var(--ds-background-100), 0 0 0 3px var(--ds-focus-color);
   --ds-focus-border: 0 0 0 1px var(--ds-gray-alpha-600), 0 0 0 4px rgb(0 0 0 / 0.16);
 
   --ds-shadow-xs: 0 1px 2px #0000000a;
@@ -386,7 +390,10 @@
 
   --ds-background-100: hsl(0 0% 4%);
   --ds-background-200: hsl(0 0% 0%);
+  --pill-bg: var(--ds-background-200);
+  --pill-text: hsl(0 0% 100%);
   --ds-background-300: oklch(18.2% 0 0);
+  --ds-file-tree-text: #fafafa;
 
   --ds-gray-100: hsl(0 0% 10%);
   --ds-gray-200: hsl(0 0% 12%);
