@@ -234,9 +234,9 @@
     "note": "The site line is a referrer row with its favicon, and the title underlines on hover like a bar list row."
   },
   "menu": {
-    "source": "measured",
+    "source": "partial",
     "from": "The Today period menu on the public demo dashboard (visitors.now/s/godly.website)",
-    "note": "Popup, item, separator and the open motion are checked in light and dark, with Escape to close, plus the hovered item and the item ArrowDown highlights. The real highlight is a separate element painted behind the item, so those two states compare the item without its fill; the crops show the same bg-3 grey."
+    "note": "Built differently, so it stays partial: popup, item, separator and the open motion are checked in light and dark, with Escape to close, plus the hovered item and the item ArrowDown highlights. The real highlight is a separate element painted behind the item, so those two states ignore the item's background-color; the crops show the same bg-3 grey."
   },
   "menubar": {
     "source": "concept",

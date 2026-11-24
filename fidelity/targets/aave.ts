@@ -435,5 +435,15 @@ export default {
       replica: { url: "/fixture/skeleton", setup: [{ evaluate: still }] },
       parts: [{ name: "Skeleton", reference: "[class*=_skeleton]:visible >> nth=0", replica: ".ui-skeleton", ignore: ["width", "height"] }],
     },
+    {
+      slug: "field",
+      state: "rest",
+      reference: { url: watch, setup: [...dialog, { mouse: [4, 700] }] },
+      replica: { url: "/fixture/field", setup: [{ mouse: [4, 700] }] },
+      parts: [
+        { name: "Field", reference: "[role=dialog] label[for=address]", replica: ".ui-field", ignore: ["height", "padding-bottom", "font-weight", "line-height"] },
+        { name: "Label", reference: "[role=dialog] label[for=address]", replica: ".ui-field-label", ignore: ["height", "padding-bottom", "flex-direction", "align-items"] },
+      ],
+    },
   ],
 } satisfies StyleTargets;

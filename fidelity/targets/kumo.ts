@@ -669,5 +669,26 @@ export default {
       replica: { url: "/fixture/command-palette", setup: [{ click: ".ui-button" }, { waitFor: ".ui-command-palette" }, away, { press: "ArrowDown" }, { wait: 400 }] },
       parts: [{ name: "Highlighted Item", reference: "[role=dialog] [role=option][data-highlighted]", replica: ".ui-command-palette-item[data-highlighted]", ignore: ["width"] }],
     },
+    {
+      slug: "fieldset",
+      state: "rest",
+      reference: page("checkbox", ...reveal("checkbox-group")),
+      replica: { url: "/fixture/fieldset" },
+      parts: [
+        { name: "Fieldset", reference: `${demo("checkbox-group")} fieldset >> nth=0`, replica: ".ui-fieldset", ignore: ["height"] },
+        { name: "Legend", reference: `${demo("checkbox-group")} fieldset > :first-child`, replica: ".ui-fieldset-legend" },
+      ],
+    },
+    {
+      slug: "data-table",
+      state: "rest",
+      reference: page("table", ...reveal("table-basic")),
+      replica: { url: "/fixture/data-table" },
+      parts: [
+        { name: "Container", reference: table, replica: ".ui-table-container", ignore: ["height"] },
+        { name: "Head", reference: `${table} th >> nth=0`, replica: ".ui-table-head >> nth=0" },
+        { name: "Cell", reference: `${table} td >> nth=0`, replica: ".ui-table-cell >> nth=0" },
+      ],
+    },
   ],
 } satisfies StyleTargets;
