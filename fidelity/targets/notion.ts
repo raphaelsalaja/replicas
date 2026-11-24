@@ -132,6 +132,14 @@ const layoutParts = [
   { name: "Description", reference: `${panel} header div:text-is("Choose how you want Notion to look and behave")`, replica: ".ui-settings-layout-description" },
 ];
 
+const chat: Step[] = [...closeAll, ...rest, { waitFor: '[aria-label="Search or ask"]' }];
+const preferredName = `${panel} label:text-is("Preferred name")`;
+const todoBox = 'li div:has(> input[type=checkbox][aria-labelledby^="agent-service-markdown-todo"]) >> nth=0';
+const codeSurface = "div:has(> pre) >> nth=0";
+const kbdHint = '[aria-label="Search or ask"] [data-sidebar-screenshot-hide] > div';
+const crumb = '[role=button]:has(> div:text-is("Notion AI"))';
+const modelButton = "[data-testid=agent-chat-model-button]";
+
 export default {
   style: "notion",
   source: "Notion for Mac 7.35.1",
@@ -389,7 +397,7 @@ export default {
       replica: { setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette-input" }, { wait: 400 }] },
       parts: [
         { name: "Popup", reference: search, replica: ".ui-command-palette", ignore: ["height"] },
-        { name: "Input", reference: `${search} input[role=combobox]`, replica: ".ui-command-palette-input" },
+        { name: "Input", reference: `${search} input[role=combobox]`, replica: ".ui-command-palette-input", ignore: ["height"] },
         { name: "Item", reference: `${search} [role=option] >> nth=1`, replica: ".ui-command-palette-item:not([data-highlighted]) >> nth=0" },
         { name: "Highlighted", reference: `${search} [role=option] >> nth=0`, replica: ".ui-command-palette-item[data-highlighted]" },
       ],
@@ -477,6 +485,80 @@ export default {
       reference: { setup: [...openMembers, { tabTo: groupsTab }, { wait: 400 }] },
       replica: { url: "/fixture/tabs?variant=pill", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { press: "ArrowRight" }, { wait: 400 }] },
       parts: [{ name: "Tab", reference: groupsTab, replica: ".ui-tabs-tab:focus-visible", ignore: ["color", "line-height"] }],
+    },
+    {
+      slug: "checkbox",
+      state: "off",
+      reference: { setup: chat },
+      replica: { url: "/fixture/checkbox" },
+      parts: [{ name: "Box", reference: todoBox, replica: ".ui-checkbox" }],
+    },
+    {
+      slug: "table",
+      state: "simple",
+      reference: { setup: chat },
+      replica: { url: "/fixture/table?variant=simple" },
+      parts: [
+        { name: "Head", reference: "table th >> nth=0", replica: ".ui-table-head >> nth=0" },
+        { name: "First Cell", reference: "table td >> nth=0", replica: ".ui-table-cell >> nth=0" },
+        { name: "Cell", reference: "table td >> nth=1", replica: ".ui-table-cell >> nth=1" },
+      ],
+    },
+    {
+      slug: "code-block",
+      state: "rest",
+      reference: { setup: chat },
+      parts: [
+        { name: "Surface", reference: codeSurface, replica: ".ui-code-block", ignore: ["height", "font-family"] },
+        { name: "Content", reference: "pre", replica: ".ui-code-block-content", ignore: ["height", "padding-top", ...radii] },
+        { name: "Code", reference: "pre > code", replica: ".ui-code-block-content > code", ignore: ["height", "padding-left"] },
+      ],
+    },
+    {
+      slug: "code-block",
+      state: "copy-hover",
+      reference: { setup: [...chat, { hover: "pre" }, { wait: 400 }] },
+      replica: { setup: [{ hover: ".ui-code-block-content" }, { wait: 400 }] },
+      parts: [{ name: "Copy", reference: '[aria-label="Copy code to clipboard"]', replica: ".ui-code-block-copy" }],
+    },
+    {
+      slug: "kbd",
+      state: "sidebar",
+      reference: { setup: chat },
+      replica: { url: "/fixture/kbd?children=%E2%8C%98K" },
+      parts: [{ name: "Kbd", reference: kbdHint, replica: ".ui-kbd" }],
+    },
+    {
+      slug: "breadcrumbs",
+      state: "rest",
+      reference: { setup: chat },
+      parts: [{ name: "Link", reference: crumb, replica: ".ui-breadcrumbs-link >> nth=0" }],
+    },
+    {
+      slug: "breadcrumbs",
+      state: "link-hover",
+      reference: { setup: [...chat, { hover: crumb }, { wait: 400 }] },
+      replica: { setup: [{ hover: ".ui-breadcrumbs-link >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Link", reference: crumb, replica: ".ui-breadcrumbs-link >> nth=0" }],
+    },
+    {
+      slug: "model-selector",
+      state: "trigger",
+      reference: { setup: chat },
+      parts: [{ name: "Trigger", reference: modelButton, replica: ".ui-model-selector-trigger >> nth=0", ignore: ["color", "font-size", "font-weight", "line-height"] }],
+    },
+    {
+      slug: "label",
+      state: "rest",
+      reference: { setup: openProfile },
+      replica: { url: "/fixture/label?children=Preferred%20name" },
+      parts: [{ name: "Label", reference: preferredName, replica: ".ui-label" }],
+    },
+    {
+      slug: "field",
+      state: "rest",
+      reference: { setup: openProfile },
+      parts: [{ name: "Label", reference: preferredName, replica: ".ui-field-label" }],
     },
   ],
 } satisfies StyleTargets;

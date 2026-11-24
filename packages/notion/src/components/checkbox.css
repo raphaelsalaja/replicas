@@ -9,14 +9,13 @@
     height: 16px;
     margin: 0;
     padding: 0;
-    border: 0;
+    border: 1px solid var(--ca-borStrTra);
     border-radius: 3px;
     background-color: transparent;
-    box-shadow: inset 0 0 0 1.5px var(--c-icoSec);
     color: var(--c-bluTexInvPri);
     cursor: pointer;
     outline: none;
-    transition: background var(--duration-highlight) var(--ease-highlight);
+    transition: background var(--duration-checkbox) var(--ease-checkbox);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
@@ -25,15 +24,13 @@
     }
 
     &:focus-visible {
-      box-shadow:
-        inset 0 0 0 1.5px var(--c-icoSec),
-        var(--c-focSha);
+      box-shadow: var(--c-focSha);
     }
 
     &[data-checked],
     &[data-indeterminate] {
+      border-color: transparent;
       background-color: var(--c-bluBacAccPri);
-      box-shadow: none;
     }
 
     &[data-disabled] {

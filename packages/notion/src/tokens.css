@@ -247,6 +247,7 @@
   --duration-drawer: 340ms;
   --duration-expand: 200ms;
   --duration-chevron: 150ms;
+  --duration-checkbox: 200ms;
   --duration-composer: 100ms;
   --duration-scroll-button: 150ms;
   --duration-shimmer-text: 1.68s;
@@ -254,6 +255,7 @@
   --ease-hover: ease-in-out;
   --ease-expand: ease-in-out;
   --ease-chevron: ease-in-out;
+  --ease-checkbox: ease-out;
   --ease-scroll-button: ease-out;
   --ease-highlight: ease-in;
   --ease-tooltip: ease-out;

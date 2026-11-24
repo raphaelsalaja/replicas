@@ -94,6 +94,12 @@
     box-shadow: var(--p-shadow-button-primary);
     color: var(--p-color-button-primary-text);
 
+    &:focus-visible {
+      background-color: var(--p-color-button-primary-bg-hover);
+      box-shadow: var(--p-shadow-button-primary-hover);
+      color: var(--p-color-button-primary-text-hover);
+    }
+
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
         background-color: var(--p-color-button-primary-bg-hover);

@@ -74,12 +74,13 @@
     & .ui-table-cell {
       padding: 7px 9px;
       border: 1px solid var(--c-borPri);
+      font-size: var(--font-size-mini);
     }
 
     & .ui-table-head {
-      background-color: var(--c-bacSec);
+      background-color: var(--cd-codBloBac);
       color: var(--c-texPri);
-      font-weight: var(--font-weight-semibold);
+      font-weight: var(--font-weight-medium);
     }
 
     & .ui-table-cell:first-child {

@@ -25,7 +25,11 @@
 
     &:focus-visible {
       outline: var(--p-border-width-050) solid var(--p-color-border-focus);
-      outline-offset: var(--p-space-025);
+      outline-offset: var(--p-space-050);
+
+      &:not([data-checked], [data-indeterminate]) {
+        background-color: var(--p-color-input-bg-surface-hover);
+      }
     }
 
     &[data-checked],

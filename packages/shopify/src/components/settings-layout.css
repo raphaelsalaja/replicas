@@ -82,6 +82,7 @@
       &::before {
         display: block;
         background-color: var(--settings-nav-bg-active);
+        box-shadow: var(--settings-nav-shadow-active);
       }
 
       & .ui-settings-layout-nav-icon {

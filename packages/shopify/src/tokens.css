@@ -508,6 +508,7 @@
   --settings-nav-label: #a6a6a6;
   --settings-nav-bg-focus: #1a1a1a;
   --settings-nav-bg-active: #222;
+  --settings-nav-shadow-active: inset 0 0 0 1px #ffffff05, inset 0 1px 1px #ffffff0f, inset 0 0 12px 1px #ffffff0f, 0 1px 2px #0000001a, 0 0 0 1px #0000001a;
   --settings-nav-focus: #97adff;
 }
 
@@ -716,6 +717,7 @@
   --settings-nav-label: #a6a6a6;
   --settings-nav-bg-focus: #141414;
   --settings-nav-bg-active: #1f1f1f;
+  --settings-nav-shadow-active: inset 0 0 0 1px #ffffff05, inset 0 1px 1px #ffffff0f, inset 0 0 12px 1px #ffffff0f, 0 1px 2px #0000001a, 0 0 0 1px #0000001a;
   --settings-nav-focus: #97adff;
 }
 

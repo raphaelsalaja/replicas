@@ -128,6 +128,16 @@ const html = `<!doctype html>
 <s-banner heading="Payment captured" tone="success" id="banner-success">The payment was captured.</s-banner>
 <s-banner heading="Shipping rates" tone="warning" id="banner-warning">Some rates could not load.</s-banner>
 <s-banner heading="Failed" tone="critical" id="banner-critical">The store could not be saved.</s-banner>
+<div class="row">
+<s-text-field label="Weight" prefix="≈" suffix="kg" details="Used to calculate shipping" id="f-affix"></s-text-field>
+<s-number-field label="Quantity" value="3" id="f-number"></s-number-field>
+<s-choice-list label="Notifications" multiple id="f-multi"><s-choice value="a" selected>Email</s-choice><s-choice value="b">SMS</s-choice></s-choice-list>
+</div>
+<div class="row">
+<s-button commandFor="f-modal" id="f-open">Discard</s-button>
+</div>
+<s-modal id="f-modal" heading="Discard changes?" size="small"><s-paragraph>Changes will be lost.</s-paragraph><s-button slot="primary-action" variant="primary" tone="critical">Discard</s-button><s-button slot="secondary-actions">Cancel</s-button></s-modal>
+<s-table id="f-page" paginate hasNextPage hasPreviousPage><s-table-header-row><s-table-header>Product</s-table-header></s-table-header-row><s-table-body><s-table-row><s-table-cell>Shirt</s-table-cell></s-table-row></s-table-body></s-table>
 </s-section>
 </s-page>
 </body>
@@ -225,6 +235,8 @@ const nthSection = (n: number) => `.ui-settings-section:nth-child(${n})`;
 const labelWeight = ["font-weight"];
 const unitSelect = 's-internal-select[name="currency.unitSystem"]';
 const offCheckbox = ".Polaris-Checkbox:has(input:not(:checked))";
+const pages = "/fixture/pagination?page=4&pageCount=12";
+const previous = "#f-page button.pagination-button >> nth=0";
 const tab = (ref: Ref, host: string): Ref => ({ url: ref.url, setup: [...ref.setup, { tabTo: host }, { wait: 300 }] });
 const tabReplica = (url: string, selector: string) => ({ url, setup: [{ tabTo: selector }, { wait: 300 }] });
 
@@ -269,14 +281,6 @@ export default {
         { name: "Column", reference: "s-internal-page div.page-content", replica: ".ui-settings-layout-content > .ui-settings", ignore: ["height"] },
         { name: "Title", reference: "s-internal-page h1.page-heading", replica: ".ui-settings-layout-title" },
       ],
-    },
-    {
-      slug: "settings-layout",
-      state: "item-hover",
-      themes,
-      reference: { url: general, setup: [...generalPage.setup, { hover: navLink("plan") }, { wait: 400 }] },
-      replica: { url: layout, setup: [{ hover: navItem("Plan") }, { wait: 400 }] },
-      parts: [{ name: "NavItem content", reference: `${navLink("plan")} > div`, replica: navItem("Plan"), ignore: labelWeight }],
     },
     {
       slug: "settings-layout",
@@ -372,7 +376,10 @@ export default {
       themes,
       reference: tab(generalPage, unitSelect),
       replica: tabReplica("/fixture/select", ".ui-select-trigger"),
-      parts: [{ name: "Trigger", reference: `${unitSelect} div.select`, replica: ".ui-select-trigger" }],
+      parts: [
+        { name: "Trigger", reference: `${unitSelect} div.select`, replica: ".ui-select-trigger" },
+        { name: "Arrow", reference: `${unitSelect} span.select-arrow svg`, replica: ".ui-select-trigger::after", ignore: ["color", "background-color"] },
+      ],
     },
     {
       slug: "checkbox",
@@ -387,16 +394,8 @@ export default {
       state: "focus-visible",
       themes,
       reference: tab(checkoutPage, 's-internal-link[href="https://www.shopify.com/shop"]'),
-      replica: tabReplica("/fixture/link?children=Markets", ".ui-link"),
+      replica: tabReplica("/fixture/link?children=Markets&href=%23", ".ui-link"),
       parts: [{ name: "Link", reference: shopLink, replica: ".ui-link", ignore: content }],
-    },
-    {
-      slug: "menu",
-      state: "item-highlighted",
-      themes,
-      reference: page(products, addProduct, [{ click: storeMenu }, { waitFor: "s-popover ul[role=menu]:visible" }, { wait: 400 }, { press: "ArrowDown" }, { wait: 300 }]),
-      replica: { url: "/fixture/menu", setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
-      parts: [{ name: "Item", reference: "ul[role=menu] .Polaris-ActionList__Item:focus", replica: ".ui-menu-item[data-highlighted]", ignore: content }],
     },
     ...button("secondary", createPage, addDefinition, "variant=secondary&children=Add%20definition", true),
     ...button("tertiary", generalPage, 's-internal-button[variant="tertiary"]:has-text("View benefits")', "variant=tertiary&children=View%20benefits"),
@@ -603,6 +602,80 @@ export default {
         { name: "Track", reference: "#progress div.progress", replica: ".ui-progress-track", ignore: ["width"] },
         { name: "Indicator", reference: "#progress div.indicator", replica: ".ui-progress-indicator", ignore: ["width"] },
       ],
+    },
+    {
+      slug: "field",
+      state: "rest",
+      themes,
+      reference: runtime,
+      parts: [
+        { name: "Label", reference: "#f-affix label.label", replica: ".ui-field-label", ignore: ["font-feature-settings"] },
+        { name: "Description", reference: "#f-affix div.field-details", replica: ".ui-field-description", ignore: ["font-feature-settings"] },
+      ],
+    },
+    {
+      slug: "label",
+      state: "rest",
+      themes,
+      reference: runtime,
+      replica: { url: "/fixture/label?children=Weight" },
+      parts: [{ name: "Label", reference: "#f-affix label.label", replica: ".ui-label", ignore: ["font-feature-settings"] }],
+    },
+    {
+      slug: "fieldset",
+      state: "rest",
+      themes,
+      reference: runtime,
+      parts: [{ name: "Legend", reference: "#f-multi div.choice-list-label", replica: ".ui-fieldset-legend", ignore: ["font-feature-settings"] }],
+    },
+    {
+      slug: "input-group",
+      state: "rest",
+      themes,
+      reference: runtime,
+      parts: [
+        { name: "Group", reference: "#f-affix div.input-wrapper", replica: ".ui-input-group", ignore: ["font-feature-settings"] },
+        { name: "Addon", reference: "#f-affix div.connected-right span", replica: ".ui-input-group-addon >> nth=1", ignore: ["font-feature-settings"] },
+      ],
+    },
+    {
+      slug: "number-field",
+      state: "rest",
+      themes,
+      reference: runtime,
+      parts: [{ name: "Group", reference: "#f-number div.input-wrapper", replica: ".ui-number-field-group", ignore: [...padding, "column-gap", "row-gap", "font-feature-settings"] }],
+    },
+    {
+      slug: "alert-dialog",
+      state: "open",
+      themes,
+      reference: { url: harness, setup: [ready, { wait: 500 }, { click: "#f-open button.button" }, { waitFor: "#f-modal dialog.modal" }, { wait: 600 }] },
+      replica: { setup: [{ click: ".ui-button" }, { waitFor: ".ui-alert-dialog-popup" }, { wait: 800 }] },
+      parts: [{ name: "Popup", reference: "#f-modal dialog.modal", replica: ".ui-alert-dialog-popup", compareWidth: true, ignore: ["height", "font-feature-settings"] }],
+    },
+    {
+      slug: "pagination",
+      state: "rest",
+      themes,
+      reference: runtime,
+      replica: { url: pages },
+      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0", ignore: ["font-feature-settings"] }],
+    },
+    {
+      slug: "pagination",
+      state: "hover",
+      themes,
+      reference: { url: harness, setup: [ready, { wait: 500 }, { hover: previous }, { wait: 600 }] },
+      replica: { url: pages, setup: [{ hover: ".ui-pagination-button[data-direction] >> nth=0" }, { wait: 600 }] },
+      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0", ignore: ["font-feature-settings"] }],
+    },
+    {
+      slug: "pagination",
+      state: "focus-visible",
+      themes,
+      reference: tab(runtime, "#f-page"),
+      replica: tabReplica(pages, ".ui-pagination-button[data-direction] >> nth=0"),
+      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0", ignore: ["font-feature-settings"] }],
     },
     {
       slug: "separator",

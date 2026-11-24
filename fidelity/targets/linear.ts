@@ -1,4 +1,4 @@
-import type { StyleTargets } from "../lib/types.ts";
+import type { Step, StyleTargets } from "../lib/types.ts";
 
 const app = "https://linear.app/$LINEAR_WORKSPACE";
 const preferences = `${app}/settings/account/preferences`;
@@ -9,6 +9,20 @@ const firstDay = '[id="general.firstDayOfWeek-control"]';
 const pointerCursors = '[id="interfaceAndTheme.pointerCursors-control"]';
 const emoticons = '[id="general.convertTextEmoticons-control"]';
 const inherited = ["color", "font-size", "font-weight", "line-height"];
+const login = "https://linear.app/login";
+const google = 'button:has-text("Continue with Google")';
+const emailButton = 'button[type=button]:has-text("Continue with email")';
+const emailInput = 'input[placeholder^="Enter your email"]';
+const signUp = 'a[href="/signup"]';
+type Page = { url: string; setup: Step[] };
+const loginPage: Page = { url: login, setup: [{ waitFor: google }, { wait: 400 }] };
+const emailPage: Page = { url: login, setup: [{ click: emailButton }, { waitFor: emailInput }, { wait: 400 }, { evaluate: "document.activeElement?.blur()" }, { mouse: [4, 4] }, { wait: 300 }] };
+const primaryLarge = "/fixture/button?variant=primary&size=large&children=Continue%20with%20Google";
+const secondaryLarge = "/fixture/button?variant=secondary&size=large&children=Continue%20with%20email";
+const fixture = (url: string, steps: Step[] = []): Page => ({ url, setup: steps });
+const largeInput = "/fixture/input?size=large&placeholder=Enter%20your%20email%20address%E2%80%A6";
+const tabbed = (side: Page, selector: string): Page => ({ url: side.url, setup: [...side.setup, { tabTo: selector }, { wait: 300 }] });
+const hovered = (side: Page, selector: string): Page => ({ url: side.url, setup: [...side.setup, { hover: selector }, { wait: 300 }] });
 
 export default {
   style: "linear",
@@ -190,6 +204,90 @@ export default {
       reference: { url: issues, setup: [{ hover: 'button[aria-label="Display options"]' }, { waitFor: "[role=tooltip]" }] },
       replica: { setup: [{ hover: "text=Search" }, { waitFor: ".ui-tooltip-popup" }] },
       parts: [{ name: "Popup", reference: "[role=tooltip]", replica: ".ui-tooltip-popup" }],
+    },
+    {
+      slug: "button",
+      state: "primary-large",
+      reference: loginPage,
+      replica: fixture(primaryLarge),
+      parts: [{ name: "Button", reference: google, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "primary-large-hover",
+      reference: hovered(loginPage, google),
+      replica: hovered(fixture(primaryLarge), ".ui-button"),
+      parts: [{ name: "Button", reference: google, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "primary-large-focus-visible",
+      reference: tabbed(loginPage, google),
+      replica: tabbed(fixture(primaryLarge), ".ui-button"),
+      parts: [{ name: "Button", reference: google, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "secondary-large",
+      reference: loginPage,
+      replica: fixture(secondaryLarge),
+      parts: [{ name: "Button", reference: emailButton, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "secondary-large-hover",
+      reference: hovered(loginPage, emailButton),
+      replica: hovered(fixture(secondaryLarge), ".ui-button"),
+      parts: [{ name: "Button", reference: emailButton, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "secondary-large-focus-visible",
+      reference: tabbed(loginPage, emailButton),
+      replica: tabbed(fixture(secondaryLarge), ".ui-button"),
+      parts: [{ name: "Button", reference: emailButton, replica: ".ui-button" }],
+    },
+    {
+      slug: "input",
+      state: "large",
+      reference: emailPage,
+      replica: fixture(largeInput),
+      parts: [{ name: "Input", reference: emailInput, replica: ".ui-input" }],
+    },
+    {
+      slug: "input",
+      state: "large-hover",
+      reference: hovered(emailPage, emailInput),
+      replica: hovered(fixture(largeInput), ".ui-input"),
+      parts: [{ name: "Input", reference: emailInput, replica: ".ui-input" }],
+    },
+    {
+      slug: "input",
+      state: "large-focus-visible",
+      reference: tabbed(emailPage, emailInput),
+      replica: tabbed(fixture(largeInput), ".ui-input"),
+      parts: [{ name: "Input", reference: emailInput, replica: ".ui-input" }],
+    },
+    {
+      slug: "link",
+      state: "rest",
+      reference: loginPage,
+      replica: fixture("/fixture/link?children=Sign%20up&href=%23"),
+      parts: [{ name: "Link", reference: signUp, replica: ".ui-link", ignore: ["height", "line-height"] }],
+    },
+    {
+      slug: "link",
+      state: "hover",
+      reference: hovered(loginPage, signUp),
+      replica: hovered(fixture("/fixture/link?children=Sign%20up&href=%23"), ".ui-link"),
+      parts: [{ name: "Link", reference: signUp, replica: ".ui-link", ignore: ["height", "line-height"] }],
+    },
+    {
+      slug: "link",
+      state: "focus-visible",
+      reference: tabbed(loginPage, signUp),
+      replica: tabbed(fixture("/fixture/link?children=Sign%20up&href=%23"), ".ui-link"),
+      parts: [{ name: "Link", reference: signUp, replica: ".ui-link", ignore: ["height", "line-height"] }],
     },
   ],
 } satisfies StyleTargets;
