@@ -28,6 +28,7 @@ const register = 'a:has-text("Register")';
 const registerFixture = "/fixture/link?href=%23&variant=accent&children=Register";
 const comparisonRow = "table tbody tr >> nth=0";
 const borderedTable = { evaluate: "document.querySelector('.demo-stage .ui-table')?.setAttribute('data-variant', 'bordered')" };
+const tipReveal = "[...document.querySelectorAll('[data-slot=tooltip-trigger]')].find((el) => el.checkVisibility())?.scrollIntoView({ block: 'center' })";
 const demoRow = ".demo-stage >> nth=0 >> .ui-table-body .ui-table-row >> nth=0";
 
 export default {
@@ -407,6 +408,51 @@ export default {
         { name: "Row Label", reference: `${comparisonRow} >> th`, replica: `${demoRow} >> .ui-table-cell >> nth=0`, ignore: ["width"] },
         { name: "Cell", reference: `${comparisonRow} >> td >> nth=1`, replica: `${demoRow} >> .ui-table-cell >> nth=1`, ignore: ["width", "text-align"] },
       ],
+    },
+    {
+      slug: "select",
+      state: "rest",
+      reference: page(demo),
+      replica: { url: "/fixture/select" },
+      parts: [{ name: "Trigger", reference: today, replica: ".ui-select-trigger", ignore: ["width", "column-gap", "row-gap"] }],
+    },
+    {
+      slug: "select",
+      state: "open",
+      reference: page(demo, { click: today }, { wait: 500 }),
+      replica: { url: "/fixture/select", setup: [{ click: ".ui-select-trigger" }, { wait: 500 }] },
+      parts: [
+        { name: "Popup", reference: menuPopup, replica: ".ui-select-popup", ignore: ["height", "width"] },
+        { name: "Item", reference: `${menuPopup} >> [data-slot=dropdown-menu-item] >> nth=1`, replica: ".ui-select-item:not([data-highlighted]):not([data-selected]) >> nth=0", ignore: ["width"] },
+      ],
+    },
+    {
+      slug: "separator",
+      state: "horizontal",
+      reference: page(demo, { click: today }, { wait: 500 }),
+      replica: { url: "/fixture/separator" },
+      parts: [{ name: "Separator", reference: `${menuPopup} >> [data-slot=dropdown-menu-separator] >> nth=0`, replica: ".ui-separator" }],
+    },
+    {
+      slug: "tooltip",
+      state: "open",
+      reference: page(site, { evaluate: tipReveal }, { wait: 400 }, { hover: "[data-slot=tooltip-trigger]:visible >> nth=0" }, { waitFor: "[data-slot=tooltip-content]" }, { wait: 600 }),
+      replica: { url: "/fixture/tooltip", setup: [{ hover: ".ui-button" }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
+      parts: [{ name: "Popup", reference: "[data-slot=tooltip-content]", replica: ".ui-tooltip-popup", ignore: ["width", "height"] }],
+    },
+    {
+      slug: "text",
+      state: "display",
+      reference: { url: site },
+      replica: { url: `/fixture/text?variant=display&children=${encodeURIComponent("Everything you need to understand your visitors")}` },
+      parts: [{ name: "Text", reference: "h2:visible >> nth=0", replica: ".ui-text", ignore: ["width", "height"] }],
+    },
+    {
+      slug: "text",
+      state: "title",
+      reference: { url: `${site}/docs` },
+      replica: { url: "/fixture/text?variant=title&children=Prerequisites" },
+      parts: [{ name: "Text", reference: "h2:visible >> nth=0", replica: ".ui-text", ignore: ["width", "height"] }],
     },
   ],
 } satisfies StyleTargets;

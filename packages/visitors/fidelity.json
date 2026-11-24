@@ -5,9 +5,9 @@
     "note": "Closed item, trigger, hover fill, the 3px fg-4 keyboard ring and no ring after a click are checked in light and dark. The open panel's 200ms ease-out height and the purple chevron's 90 to 270 degree turn come from the same component's classes."
   },
   "alert-dialog": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' dialog",
-    "note": "Visitors has no separate alert dialog. It reuses the dialog surface, title and description; the actions row is derived."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. Visitors has no separate alert dialog. It reuses the dialog surface, title and description; the actions row is derived."
   },
   "area-chart": {
     "source": "partial",
@@ -19,9 +19,9 @@
     "from": "Visitors' referrer badges, the avatar ring and the grey chevron buttons"
   },
   "autocomplete": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' input and dropdown menu surface",
-    "note": "No autocomplete in the product. The field is the measured input and the list is the measured menu surface and item."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. No autocomplete in the product. The field is the measured input and the list is the measured menu surface and item."
   },
   "avatar": {
     "source": "measured",
@@ -34,9 +34,9 @@
     "note": "Ghost lg and warning sm are checked in light and dark. The other variants and the md size come from the same component's variant map."
   },
   "banner": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' badge colours and card radius",
-    "note": "Visitors has no banner. Each tone uses the badge's alpha fill and colour on a 12px radius."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. Visitors has no banner. Each tone uses the badge's alpha fill and colour on a 12px radius."
   },
   "bar-chart": {
     "source": "partial",
@@ -49,9 +49,9 @@
     "note": "Row height, spacing, padding, the bg-a2 and bg-a3 fill, the 8px radius and the text are measured. The column header is derived from the card tabs, and the letter icons stand in for favicons."
   },
   "breadcrumbs": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' header nav links",
-    "note": "No breadcrumbs in the product; built from the nav link type and colours."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. No breadcrumbs in the product; built from the nav link type and colours."
   },
   "button": {
     "source": "measured",
@@ -59,9 +59,9 @@
     "note": "Surface, surface hover, primary, primary disabled, ghost, ghost xs, its hover and its disabled state are checked in light and dark, plus the keyboard ring (a 4px background gap and a 2px purple-2 ring) on surface, primary, ghost and ghost xs. Clicking any reachable button opens a menu or leaves the page, so no click-focus state is checked. Solid, outline, transparent, destructive and the icon size come from the same variant map."
   },
   "button-group": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' surface button",
-    "note": "No button group in the product; joins surface buttons with shared edges."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. No button group in the product; joins surface buttons with shared edges."
   },
   "calendar-event": {
     "source": "concept",
@@ -83,13 +83,14 @@
     "note": "One panel: the header title is the card title with two ghost icon buttons, the viewport keeps the fade mask, and the footer holds the composer and a 12px fg-1 disclaimer. The typing dots are fg-1 and bounce in turn, or sit still with reduced motion. The scroll button now sits in the viewport's grid row instead of being absolutely positioned."
   },
   "checkbox": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' switch and purple accent",
-    "note": "The product has no checkbox. A 16px box on the surface shadow, purple when checked."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. The product has no checkbox. A 16px box on the surface shadow, purple when checked."
   },
   "checkbox-group": {
-    "source": "derived",
-    "from": "Visitors' checkbox concept and label type"
+    "source": "concept",
+    "from": "Visitors' checkbox concept and label type",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "checkpoint": {
     "source": "concept",
@@ -101,19 +102,19 @@
     "note": "Syntax colours are measured from the docs install pages (/docs/installation/basic and /docs/installation/nextjs): keywords grey #6b7280, types and tags violet #7c3aed, functions orange #c2410c, strings and numbers teal #0d9488, comments #9ca3af. The docs only ship a light theme, so the dark colours are the lighter steps of the same hues."
   },
   "collapsible": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' accordion",
-    "note": "Uses the accordion's purple chevron and 200ms ease-out height on a slim trigger."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. Uses the accordion's purple chevron and 200ms ease-out height on a slim trigger."
   },
   "combobox": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' input and dropdown menu",
-    "note": "No combobox in the product. The field is the measured input; the list and the 8px purple selected dot come from the dropdown menu."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. No combobox in the product. The field is the measured input; the list and the 8px purple selected dot come from the dropdown menu."
   },
   "command-palette": {
     "source": "partial",
     "from": "Visitors' command component classes",
-    "note": "Read from the command component in the bundle; it isn't reachable on the public pages, so nothing was checked live."
+    "note": "Needs a session: it only renders in the dashboard behind a login, and none of the public pages (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register) shows one. Read from the command component in the bundle; it isn't reachable on the public pages, so nothing was checked live."
   },
   "confirmation": {
     "source": "concept",
@@ -129,24 +130,24 @@
     "from": "Visitors' ghost button, progress bar and dropdown menu surface"
   },
   "context-menu": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' dropdown menu",
-    "note": "No context menu in the product; it reuses the measured menu surface and items."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. No context menu in the product; it reuses the measured menu surface and items."
   },
   "data-table": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' table classes",
-    "note": "Sorting and selection are derived; the sort icon turns purple when active."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. Sorting and selection are derived; the sort icon turns purple when active."
   },
   "dialog": {
     "source": "partial",
     "from": "Visitors' shipped component classes for the dialog",
-    "note": "24px radius, shadow, 200ms fade and scale, overlay and padding are read from the component. No dialog opens on the public pages without saving something, so it wasn't checked live."
+    "note": "Needs a session: it only renders in the dashboard behind a login, and none of the public pages (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register) shows one. 24px radius, shadow, 200ms fade and scale, overlay and padding are read from the component. No dialog opens on the public pages without saving something, so it wasn't checked live."
   },
   "drawer": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' realtime panel and dialog",
-    "note": "No drawer in the product. 22px radius and padding follow the realtime panel; the slide uses the panel spring (0.4s, bounce 0.03)."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. No drawer in the product. 22px radius and padding follow the realtime panel; the slide uses the panel spring (0.4s, bounce 0.03)."
   },
   "email-draft": {
     "source": "concept",
@@ -156,15 +157,17 @@
   "empty": {
     "source": "partial",
     "from": "Visitors' shipped component classes for empty states",
-    "note": "Read from the empty state classes in the bundle; the demo dashboard shows no data but renders no empty state component."
+    "note": "Needs a session: it only renders in the dashboard behind a login, and none of the public pages (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register) shows one. Read from the empty state classes in the bundle; the demo dashboard shows no data but renders no empty state component."
   },
   "field": {
-    "source": "derived",
-    "from": "Visitors' label and input"
+    "source": "concept",
+    "from": "Visitors' label and input",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "fieldset": {
-    "source": "derived",
-    "from": "Visitors' label and card type"
+    "source": "concept",
+    "from": "Visitors' label and card type",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "file-tree": {
     "source": "concept",
@@ -181,8 +184,9 @@
     "note": "Times are stat card values. The route is the People chart's gradient line with a purple plane, the status is a comparison badge coloured by state, and the price sits in the card footer."
   },
   "form": {
-    "source": "derived",
-    "from": "Visitors' login form spacing"
+    "source": "concept",
+    "from": "Visitors' login form spacing",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "image-gallery": {
     "source": "concept",
@@ -200,18 +204,19 @@
     "note": "Rest, focus and keyboard focus are checked in light and dark; the purple-4 outline and purple-2 ring show on click and on keyboard focus alike. The sm size comes from the input component; the title and description role variants are derived."
   },
   "input-group": {
-    "source": "derived",
-    "from": "Visitors' input"
+    "source": "concept",
+    "from": "Visitors' input",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "kbd": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' badge type",
-    "note": "The product shows no keyboard hints."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. The product shows no keyboard hints."
   },
   "label": {
     "source": "partial",
     "from": "Visitors' shipped component classes for the label",
-    "note": "Type and colour are from the label component; required and optional markers are derived."
+    "note": "Needs a session: it only renders in the dashboard behind a login, and none of the public pages (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register) shows one. Type and colour are from the label component; required and optional markers are derived."
   },
   "line-chart": {
     "source": "partial",
@@ -234,9 +239,9 @@
     "note": "Popup, item, separator and the open motion are checked in light and dark, with Escape to close, plus the hovered item and the item ArrowDown highlights. The real highlight is a separate element painted behind the item, so those two states compare the item without its fill; the crops show the same bg-3 grey."
   },
   "menubar": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' header nav",
-    "note": "Triggers use the nav link type; the menus are the measured dropdown."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. Triggers use the nav link type; the menus are the measured dropdown."
   },
   "message": {
     "source": "concept",
@@ -244,8 +249,9 @@
     "note": "The timestamp closes the actions row in 12px medium fg-1, like the dashboard's secondary labels."
   },
   "meter": {
-    "source": "derived",
-    "from": "Visitors' progress"
+    "source": "concept",
+    "from": "Visitors' progress",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "model-selector": {
     "source": "concept",
@@ -253,21 +259,24 @@
     "note": "The muted detail after the name uses fg-2, as Visitors uses for secondary text. The provider icon is sized like the 16px referrer avatar; no demo renders it, so it is unchecked."
   },
   "navigation-menu": {
-    "source": "derived",
-    "from": "Visitors' header nav and dropdown menu"
+    "source": "concept",
+    "from": "Visitors' header nav and dropdown menu",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "number-field": {
-    "source": "derived",
-    "from": "Visitors' input and ghost button"
+    "source": "concept",
+    "from": "Visitors' input and ghost button",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "otp-field": {
     "source": "partial",
     "from": "Visitors' shipped component classes for the sign-in code field",
-    "note": "Slot size, borders, outer radius and the purple active outline are read from the component. It only appears after sending a sign-in email, so it wasn't checked live."
+    "note": "Needs a session: it only renders in the dashboard behind a login, and none of the public pages (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register) shows one. Slot size, borders, outer radius and the purple active outline are read from the component. It only appears after sending a sign-in email, so it wasn't checked live."
   },
   "pagination": {
-    "source": "derived",
-    "from": "Visitors' ghost and surface buttons"
+    "source": "concept",
+    "from": "Visitors' ghost and surface buttons",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "pie-chart": {
     "source": "concept",
@@ -286,11 +295,12 @@
   "popover": {
     "source": "partial",
     "from": "Visitors' dropdown menu surface",
-    "note": "The popover uses the same surface, radius and tw-animate motion as the measured menu; no popover opens on the public pages."
+    "note": "Needs a session: it only renders in the dashboard behind a login, and none of the public pages (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register) shows one. The popover uses the same surface, radius and tw-animate motion as the measured menu; no popover opens on the public pages."
   },
   "preview-card": {
-    "source": "derived",
-    "from": "Visitors' dropdown menu surface"
+    "source": "concept",
+    "from": "Visitors' dropdown menu surface",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "product-card": {
     "source": "concept",
@@ -300,7 +310,7 @@
   "progress": {
     "source": "partial",
     "from": "Visitors' shipped component classes for the progress bar",
-    "note": "Track, fill colours and the default, warning and destructive variants come from the component; it only shows on billing pages behind a login."
+    "note": "Needs a session: it only renders in the dashboard behind a login, and none of the public pages (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register) shows one. Track, fill colours and the default, warning and destructive variants come from the component; it only shows on billing pages behind a login."
   },
   "prompt-input": {
     "source": "concept",
@@ -322,26 +332,27 @@
     "note": "Only the track colour comes from the score ring. The rings, colours and rounding are derived."
   },
   "radio-group": {
-    "source": "derived",
-    "from": "Visitors' checkbox concept and purple accent"
+    "source": "concept",
+    "from": "Visitors' checkbox concept and purple accent",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "reasoning": {
     "source": "concept",
     "from": "Visitors' slim tabs colours and timing"
   },
   "scroll-area": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' alpha greys",
-    "note": "The product hides its scrollbars; the thumb uses bg-a3."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. The product hides its scrollbars; the thumb uses bg-a3."
   },
   "select": {
-    "source": "partial",
-    "from": "The Today dropdown trigger and menu on the public demo dashboard (visitors.now/s/godly.website)",
-    "note": "The trigger is the measured surface button and the list is the measured menu. The 8px purple selected dot comes from the menu's active item."
+    "source": "measured",
+    "from": "The Today dropdown trigger and menu on the public demo dashboard (visitors.now/s/godly.website), light and dark: trigger, popup and item",
+    "note": "Visitors' select is a dropdown menu, so the popup and items are compared against it. The 8px purple selected dot comes from the menu's active item."
   },
   "separator": {
-    "source": "derived",
-    "from": "Visitors' menu separator"
+    "source": "measured",
+    "from": "The Today menu separator on the /s/godly.website demo dashboard, light and dark"
   },
   "settings": {
     "source": "concept",
@@ -365,7 +376,7 @@
   "skeleton": {
     "source": "partial",
     "from": "Visitors' shipped component classes for the skeleton",
-    "note": "bg-4 fill and the 2s pulse come from the component; the text, circle and rect shapes are derived."
+    "note": "Needs a session: it only renders in the dashboard behind a login, and none of the public pages (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register) shows one. bg-4 fill and the 2s pulse come from the component; the text, circle and rect shapes are derived."
   },
   "slider": {
     "source": "measured",
@@ -377,14 +388,14 @@
     "from": "Visitors' realtime list: rows raised on a tinted well, with the bar list's hover underline"
   },
   "sparkline": {
-    "source": "derived",
+    "source": "concept",
     "from": "The dashboard header stats and the main area chart",
-    "note": "The label, change badge and fading line and fill follow the stats row and stock card. Visitors shows stats above one big chart, not as separate sparkline cards, so the card itself is derived."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. The label, change badge and fading line and fill follow the stats row and stock card. Visitors shows stats above one big chart, not as separate sparkline cards, so the card itself is derived."
   },
   "spinner": {
     "source": "partial",
     "from": "Visitors' shipped component classes for the spinner",
-    "note": "Sizes, border widths and the 1s spin come from the component."
+    "note": "Needs a session: it only renders in the dashboard behind a login, and none of the public pages (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register) shows one. Sizes, border widths and the 1s spin come from the component."
   },
   "stack-trace": {
     "source": "concept",
@@ -407,7 +418,7 @@
   "switch": {
     "source": "partial",
     "from": "Visitors' shipped component classes for the switch",
-    "note": "Size, colours and thumb shadow come from the component; it only shows in settings behind a login."
+    "note": "Needs a session: it only renders in the dashboard behind a login, and none of the public pages (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register) shows one. Size, colours and thumb shadow come from the component; it only shows in settings behind a login."
   },
   "table": {
     "source": "measured",
@@ -420,12 +431,14 @@
     "note": "Slim list, active and inactive tabs, the hover colour, the segmented list and the keyboard rings are checked in light and dark: a 1px blue-1 outline with a 3px blue-1 ring on slim tabs, and a 1px blue-500 outline with a 30% ring on segmented tabs. Neither shows a ring after a click. The real segmented pill is a separate indicator element, so the segmented focus states compare the tab without its fill. The lined variant comes from the same component."
   },
   "tag": {
-    "source": "derived",
-    "from": "Visitors' referrer badge"
+    "source": "concept",
+    "from": "Visitors' referrer badge",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "tag-input": {
-    "source": "derived",
-    "from": "Visitors' input and referrer badge"
+    "source": "concept",
+    "from": "Visitors' input and referrer badge",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "task": {
     "source": "concept",
@@ -441,41 +454,42 @@
     "from": "Visitors' dashboard card, the comparison badge colours, the ticker bar and the accordion rows"
   },
   "text": {
-    "source": "derived",
-    "from": "Visitors' type scale",
-    "note": "Sizes and weights come from the homepage, dashboard and docs; the variant names are derived."
+    "source": "partial",
+    "from": "The visitors.now homepage section heading and the /docs section heading, light and dark",
+    "note": "display and title are measured. heading, label, small, caption and the body style come from the same type scale but weren't compared: outside cards and buttons, the public pages have no paragraph or 16px heading to compare them with."
   },
   "textarea": {
-    "source": "derived",
-    "from": "Visitors' input"
+    "source": "concept",
+    "from": "Visitors' input",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "toast": {
-    "source": "derived",
+    "source": "concept",
     "from": "Visitors' card and panel spring",
-    "note": "The product has no toasts."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. The product has no toasts."
   },
   "toggle": {
-    "source": "partial",
+    "source": "concept",
     "from": "The homepage segmented tabs",
-    "note": "Height, padding and the active fill come from the measured segmented tab; the toggle fixture itself isn't in the check."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. Height, padding and the active fill come from the measured segmented tab."
   },
   "toggle-group": {
-    "source": "partial",
+    "source": "concept",
     "from": "The homepage segmented tabs list",
-    "note": "The group outline, padding and gap come from the measured segmented list."
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened. The group outline, padding and gap come from the measured segmented list."
   },
   "tool": {
     "source": "concept",
     "from": "Visitors' accordion item, its purple chevron and the docs code block's raised panel"
   },
   "toolbar": {
-    "source": "derived",
-    "from": "The realtime panel's bottom nav"
+    "source": "concept",
+    "from": "The realtime panel's bottom nav",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register); the dashboard behind a login needs a session and wasn't opened."
   },
   "tooltip": {
-    "source": "partial",
-    "from": "Visitors' shipped component classes for the tooltip",
-    "note": "Radius, padding, type and blur come from the component; no tooltip shows on the empty demo dashboard."
+    "source": "measured",
+    "from": "The feature tooltips on the visitors.now homepage, light and dark"
   },
   "voice-message": {
     "source": "concept",

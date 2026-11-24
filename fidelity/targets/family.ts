@@ -401,5 +401,29 @@ export default {
       replica: { url: "/components/dialog", setup: [{ click: "text=Remove member" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }] },
       parts: [{ name: "Popup", reference: '[role="dialog"]', replica: ".ui-dialog-popup", ignore: ["height", "transform", "top", "bottom", ...inherited] }],
     },
+    {
+      slug: "field",
+      state: "rest",
+      reference: { url: home, setup: editWallet },
+      replica: { url: "/fixture/field" },
+      parts: [{ name: "Label", reference: "label[for=wallet-name]", replica: ".ui-field-label", ignore: ["width"] }],
+    },
+    {
+      slug: "label",
+      state: "rest",
+      reference: { url: home, setup: editWallet },
+      replica: { url: "/fixture/label?children=Wallet%20Name" },
+      parts: [{ name: "Label", reference: "label[for=wallet-name]", replica: ".ui-label", ignore: ["width", "height", "padding-bottom"] }],
+    },
+    {
+      slug: "toast",
+      state: "open",
+      reference: { url: home, setup: [{ click: dots }, { waitFor: menu }, { wait: 300 }, { click: '[role="menuitem"]:has-text("Copy Address")' }, { waitFor: "[class*=__toast]" }, { wait: 900 }] },
+      replica: { url: "/fixture/toast", setup: [{ click: ".ui-button" }, { waitFor: ".ui-toast" }, { wait: 900 }] },
+      parts: [
+        { name: "Toast", reference: "[class*=__toast]", replica: ".ui-toast", ignore: ["width", "height", "transform", "transition", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
+        { name: "Title", reference: "[class*=__toast] p", replica: ".ui-toast-title", ignore: ["width"] },
+      ],
+    },
   ],
 } satisfies StyleTargets;
