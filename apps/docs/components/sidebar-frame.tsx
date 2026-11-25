@@ -5,7 +5,7 @@ import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "re
 import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
 import { revealCurrent, useDocsPath } from "./nav-link";
 import { Search, type SearchGroup } from "./search";
-import { StylePicker, ThemeSwitch } from "./style-switcher";
+import { GlobalViewSwitch, StylePicker, ThemeSwitch } from "./style-switcher";
 
 function Logo() {
   return (
@@ -54,33 +54,30 @@ export function SidebarFrame({ search, children }: { search: SearchGroup[]; chil
 
   return (
     <>
-      <header className="topbar">
+      <header className="header">
         <Logo />
-        <StylePicker />
-        <button type="button" className="icon-button" aria-label="Search" onClick={() => setSearching(true)}>
-          <SearchIcon />
-        </button>
-        <button type="button" className="icon-button" aria-label="Open Menu" aria-expanded={menu} onClick={openMenu}>
-          <MenuIcon />
-        </button>
+        <div className="header-actions">
+          <button type="button" className="search-trigger" onClick={() => setSearching(true)}>
+            Search <kbd>⌘K</kbd>
+          </button>
+          <StylePicker />
+          <div className="header-settings">
+            <GlobalViewSwitch />
+            <ThemeSwitch />
+          </div>
+          <button type="button" className="icon-button" aria-label="Search" onClick={() => setSearching(true)}>
+            <SearchIcon />
+          </button>
+          <button type="button" className="icon-button" aria-label="Open Menu" aria-expanded={menu} onClick={openMenu}>
+            <MenuIcon />
+          </button>
+        </div>
       </header>
 
       <aside className="sidebar">
-        <div className="sidebar-head">
-          <Logo />
-          <button type="button" className="search-trigger" onClick={() => setSearching(true)}>
-            <SearchIcon />
-            <span>Search</span>
-            <kbd>⌘K</kbd>
-          </button>
-          <StylePicker />
-        </div>
         <nav className="sidebar-scroll" aria-label="Main navigation">
           {children}
         </nav>
-        <div className="sidebar-foot">
-          <ThemeSwitch />
-        </div>
       </aside>
 
       <dialog ref={sheet} className="nav-sheet" aria-label="Menu" onClose={() => setMenu(false)} onClick={onSheetClick}>
@@ -97,6 +94,7 @@ export function SidebarFrame({ search, children }: { search: SearchGroup[]; chil
             </nav>
           )}
           <div className="nav-sheet-foot">
+            <GlobalViewSwitch />
             <ThemeSwitch />
           </div>
         </div>

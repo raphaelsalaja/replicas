@@ -29,12 +29,9 @@ export async function getNavigation(): Promise<NavSection[]> {
   ].filter(({ items }) => items.length);
 }
 
-export async function getNeighbours(href: string, compare = false) {
-  const pages = (await getNavigation())
-    .flatMap(({ items }) => items)
-    .filter((page) => !compare || page.href.startsWith("/components/"));
+export async function getNeighbours(href: string) {
+  const pages = (await getNavigation()).flatMap(({ items }) => items);
   const index = pages.findIndex((page) => page.href === href);
   if (index === -1) return {};
-  const at = (page?: NavItem) => page && (compare ? { ...page, href: `${page.href}/compare` } : page);
-  return { previous: at(pages[index - 1]), next: at(pages[index + 1]) };
+  return { previous: pages[index - 1], next: pages[index + 1] };
 }

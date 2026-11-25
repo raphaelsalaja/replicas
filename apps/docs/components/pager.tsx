@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { getNeighbours } from "@/lib/navigation";
 
-export async function Pager({ href, compare }: { href: string; compare?: boolean }) {
-  const { previous, next } = await getNeighbours(href, compare);
+export async function Pager({ href }: { href: string }) {
+  const { previous, next } = await getNeighbours(href);
   if (!previous && !next) return null;
 
   return (
