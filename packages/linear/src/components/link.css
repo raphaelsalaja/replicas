@@ -1,22 +1,16 @@
 [data-style="linear"] {
   .ui-link {
     display: inline;
-    border-radius: 2px;
     color: var(--text-secondary);
-    font-weight: var(--font-weight-medium);
-    text-decoration: underline;
-    text-decoration-color: color-mix(in lch, currentColor 35%, transparent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
+    font-weight: var(--font-weight-normal);
+    text-decoration: none;
     cursor: pointer;
-    transition:
-      color var(--speed-highlight-fade-out),
-      text-decoration-color var(--speed-highlight-fade-out);
+    transition: color var(--speed-highlight-fade-out);
 
     @media (hover: hover) {
       &:hover {
-        color: var(--text-primary);
-        text-decoration-color: currentColor;
+        color: var(--link-hover);
+        transition: none;
       }
     }
 

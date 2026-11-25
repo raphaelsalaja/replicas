@@ -30,7 +30,7 @@
 
   --accent: lch(53% 52.26 286.91);
   --accent-hover: lch(47% 50.26 286.91);
-  --accent-text: lch(100% 5 286.91);
+  --accent-text: lch(99.7% 0.5 286.91);
 
   --chip-bg: lch(100% 0 282);
   --chip-bg-hover: lch(95.886% 0 282);
@@ -65,6 +65,10 @@
   --input-border: lch(86.5% 0 282);
   --input-border-hover: lch(78.5% 0 282);
   --input-text: lch(10% 0 282);
+  --input-large-bg: lch(97.6% 0.5 285.28);
+  --input-large-border: lch(84.198% 0 282);
+  --input-large-border-hover: lch(75.881% 0 282);
+  --link-hover: lch(42.834% 1.176 285.395);
 
   --card-bg: lch(100% 0 282);
   --card-ring: lch(0% 0 0 / 0.088);
@@ -95,7 +99,7 @@
     lch(0% 0 0 / 0.08) 0 9px 48px 0, lch(0% 0 0 / 0.1) 0 6px 24px 0,
     lch(0% 0 0 / 0.04) 0 1px 1px 0;
 
-  --focus-ring: #5e69d1;
+  --focus-ring: var(--accent);
 
   --font-regular:
     "Inter Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -208,7 +212,7 @@
 
   --accent: lch(47.918% 59.303 288.421);
   --accent-hover: lch(52.418% 61.103 288.421);
-  --accent-text: lch(100% 5 288.421);
+  --accent-text: lch(99.7% 0.5 288.421);
 
   --chip-bg: lch(17.574% 1.589 272);
   --chip-bg-hover: lch(22.202% 1.975 272);
@@ -243,6 +247,10 @@
   --input-border: lch(31.01% 1.952 272.5);
   --input-border-hover: lch(30% 1.5 272);
   --input-text: lch(100% 0 272);
+  --input-large-bg: lch(5.375% 0.421 199.696);
+  --input-large-border: lch(27.05% 1.384 266.124);
+  --input-large-border-hover: lch(23.762% 6.371 265.902);
+  --link-hover: lch(77.668% 1.141 265.878);
 
   --card-bg: lch(9.345% 0.85 272);
   --card-ring: lch(100% 0 0 / 0.083);

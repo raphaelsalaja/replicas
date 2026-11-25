@@ -72,8 +72,9 @@
     padding: 10px 14px;
     border-radius: var(--radius-bubble);
     background-color: var(--ca-bacIntTra);
+    min-height: 40px;
     color: var(--c-texPri);
-    transition: background-color var(--duration-hover) var(--ease-hover);
+    transition: background-color var(--duration-hover);
 
     & > :is(p, ul, ol) {
       padding: 0;
@@ -140,6 +141,8 @@
     }
 
     &:focus-visible {
+      outline: 2px solid transparent;
+      background-color: var(--ca-bacIntTra);
       box-shadow: var(--c-focSha);
     }
 

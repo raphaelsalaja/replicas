@@ -130,6 +130,10 @@
     }
   }
 
+  .ui-button[data-variant="secondary"]:focus-visible {
+    outline-offset: 0;
+  }
+
   .ui-button[data-variant="tab"] {
     color: var(--text-tertiary);
 
