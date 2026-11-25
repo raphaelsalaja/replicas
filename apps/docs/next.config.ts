@@ -10,7 +10,10 @@ const config: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
-  redirects: async () => [{ source: "/compare/:slug", destination: "/components/:slug/compare", permanent: true }],
+  redirects: async () => [
+    { source: "/compare/:slug", destination: "/components/:slug", permanent: true },
+    { source: "/components/:slug/compare", destination: "/components/:slug", permanent: true },
+  ],
   rewrites: async () => [
     { source: page, has: [{ type: "query", key: "style", value: style }], destination: "/md/:style/:section/:slug" },
     { source: page, has: [{ type: "cookie", key: "style", value: style }], destination: "/md/:style/:section/:slug" },

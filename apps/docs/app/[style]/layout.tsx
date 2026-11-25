@@ -14,12 +14,15 @@ import "@replicas/shopify/fonts.css";
 import "@replicas/stripe/fonts.css";
 import "@replicas/visitors/fonts.css";
 import "../globals.css";
+import "../view.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Sidebar } from "@/components/sidebar";
 import { StyleProvider } from "@/components/style-provider";
 import { isStyleId, styleIds } from "@/lib/styles";
 import { themeScript } from "@/lib/theme";
+import { viewScript } from "@/lib/view";
 
 export const metadata: Metadata = {
   title: {
@@ -40,15 +43,18 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[st
     <html lang="en" data-style={style} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: viewScript }} />
       </head>
       <body>
         <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
-        <StyleProvider style={style}>
-          <div className="shell">
-            <Sidebar />
-            {children}
-          </div>
-        </StyleProvider>
+        <NuqsAdapter>
+          <StyleProvider style={style}>
+            <div className="shell">
+              <Sidebar />
+              {children}
+            </div>
+          </StyleProvider>
+        </NuqsAdapter>
       </body>
     </html>
   );

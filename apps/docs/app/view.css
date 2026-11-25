@@ -1,0 +1,16 @@
+:root[data-view="global"] {
+  --docs-bg: var(--bg-primary);
+  --docs-surface: var(--bg-sidebar);
+  --docs-raised: var(--surface-bg);
+  --docs-text: var(--text-primary);
+  --docs-muted: var(--text-tertiary);
+  --docs-border: var(--surface-border);
+  --docs-shadow: var(--shadow-menu);
+  --docs-font: var(--font-regular);
+  --docs-mono: var(--font-monospace);
+  --docs-radius-sm: var(--radius-control);
+  --docs-radius: var(--radius-control);
+  --docs-radius-lg: var(--radius-menu);
+  --docs-code-inline: var(--text-primary);
+  --docs-code-inline-bg: var(--ghost-bg-hover);
+}

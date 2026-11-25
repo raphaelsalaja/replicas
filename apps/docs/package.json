@@ -28,6 +28,7 @@
     "@replicas/ui": "workspace:*",
     "@replicas/visitors": "workspace:*",
     "next": "^16.4.6",
+    "nuqs": "^2.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-is": "^19.3.1",

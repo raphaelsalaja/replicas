@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/code-block";
 import { Demo } from "@/components/demo";
 import { Examples } from "@/components/examples";
 import { LazyDemo, LazyExample } from "@/components/lazy-demo";
-import { ComponentTabs, PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/page-header";
 import { Pager } from "@/components/pager";
 import { Toc } from "@/components/toc";
 import { getComponent, getComponents, getDemoCode, getExamples } from "@/lib/docs";
@@ -60,7 +60,6 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
             }
           />
         </PageHeader>
-        <ComponentTabs slug={slug} current="overview" />
 
         <Demo code={demoCode}>{demoCode ? <LazyDemo slug={slug} /> : undefined}</Demo>
 

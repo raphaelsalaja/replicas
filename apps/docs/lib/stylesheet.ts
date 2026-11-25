@@ -28,7 +28,7 @@ function blocks(css: string): string[] {
   return out;
 }
 
-// The docs nest one style inside another (home cards, compare), so each style stops at the next [data-style] below it.
+// The docs nest one style inside another (home cards), so each style stops at the next [data-style] below it.
 function scope(style: StyleId, css: string): string {
   const root = `[data-style="${style}"]`;
   const isGlobal = (block: string) => /^@(keyframes|font-face)/.test(block);
