@@ -6,7 +6,7 @@
     display: block;
     width: 100%;
     min-width: 0;
-    min-height: 80px;
+    height: calc(4 * 21px + 16px);
     margin: 0;
     padding: 8px 12px;
     border: 0;
@@ -24,6 +24,7 @@
 
     &::placeholder {
       color: var(--text-color-kumo-placeholder);
+      font-feature-settings: var(--font-features);
     }
 
     &:focus {

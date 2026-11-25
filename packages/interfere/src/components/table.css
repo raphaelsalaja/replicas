@@ -49,6 +49,7 @@
   }
 
   .ui-table-cell {
+    box-sizing: border-box;
     padding: 10px 12px;
     color: var(--color-primary-foreground);
     font-size: var(--font-size-small);

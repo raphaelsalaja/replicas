@@ -258,6 +258,8 @@
 
   --wght-regular: "wght" 460, "opsz" 15;
   --wght-medium: "wght" 550, "opsz" 17;
+  --weight-regular: 460;
+  --weight-medium: 550;
 
   --radius-control: 10px;
   --radius-menu: 12px;
@@ -391,6 +393,8 @@
 
   --wght-regular: "wght" 400, "opsz" 14;
   --wght-medium: "wght" 500, "opsz" 16;
+  --weight-regular: 400;
+  --weight-medium: 500;
 }
 
 @supports (color: color(display-p3 1 1 1)) {

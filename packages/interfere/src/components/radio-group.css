@@ -26,8 +26,10 @@
     border-radius: var(--radius-rounded);
     background-color: transparent;
     box-shadow: 0 0 0 1.5px var(--color-border-strong) inset;
-    transition-property: color, background-color, border-color;
-    transition-duration: var(--default-transition-duration);
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from,
+      --tw-gradient-via, --tw-gradient-to;
+    transition-duration: 150ms;
     transition-timing-function: var(--ease-out);
 
     &:not([data-disabled]) {
@@ -49,7 +51,8 @@
 
     &[data-checked] {
       background-color: var(--color-brand-solid);
-      box-shadow: 0 0 0 1.5px transparent inset;
+      box-shadow: none;
+      transition: none;
 
       @media (hover: hover) {
         &:hover {

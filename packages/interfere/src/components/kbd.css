@@ -17,7 +17,7 @@
     font-feature-settings: "ss02";
     font-size: var(--font-size-micro);
     font-weight: var(--font-weight-medium);
-    line-height: 1;
+    line-height: 16px;
     text-transform: uppercase;
     pointer-events: none;
     user-select: none;

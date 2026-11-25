@@ -21,14 +21,15 @@
     width: 260px;
     padding: 12px 14px;
     overflow-y: auto;
+    border-right: 1px solid var(--color-kumo-line);
     background-color: var(--color-kumo-base);
-    box-shadow: inset -1px 0 0 var(--color-kumo-line);
+    transition: width 0.25s cubic-bezier(0.77, 0, 0.175, 1);
   }
 
   .ui-settings-layout-nav-group {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    row-gap: 1px;
   }
 
   .ui-settings-layout-nav-label {
@@ -53,6 +54,7 @@
     align-items: center;
     gap: 10px;
     height: 34px;
+    min-height: 34px;
     padding: 0 12px;
     border-radius: 8px;
     color: var(--text-color-kumo-default);
@@ -63,6 +65,10 @@
     text-decoration: none;
     outline: none;
     cursor: pointer;
+    transition:
+      color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+      outline 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
     @media (hover: hover) {
       &:hover {
@@ -75,7 +81,8 @@
     }
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+      background-color: var(--color-kumo-tint);
+      color: var(--text-color-kumo-strong);
     }
   }
 

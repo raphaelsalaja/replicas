@@ -2,7 +2,6 @@
   .ui-link {
     --link-decoration-mix: 35%;
     display: inline;
-    border-radius: 2px;
     color: var(--text-color-kumo-link);
     text-decoration-line: underline;
     text-decoration-color: color-mix(in oklch, currentColor var(--link-decoration-mix), transparent);
@@ -10,7 +9,9 @@
     text-underline-offset: 0.15em;
     cursor: pointer;
     outline: none;
-    transition-property: color, text-decoration-color;
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from,
+      --tw-gradient-via, --tw-gradient-to;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-default);
 
@@ -19,7 +20,8 @@
     }
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--color-kumo-brand);
+      outline: -webkit-focus-ring-color auto 1px;
+      outline-offset: 1px;
     }
   }
 

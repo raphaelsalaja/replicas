@@ -21,7 +21,7 @@
     font-size: 13px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
-    line-height: 1.5;
+    line-height: calc(20 / 14);
   }
 
   .ui-meter-track {
@@ -37,7 +37,7 @@
   .ui-meter-indicator {
     height: 100%;
     border-radius: 9999px;
-    background-color: var(--color-kumo-brand);
+    background-image: linear-gradient(to right, var(--color-kumo-brand) 0%, var(--color-kumo-brand) 50%, var(--color-kumo-brand) 100%);
     transition: width var(--duration-meter) var(--ease-out);
   }
 
