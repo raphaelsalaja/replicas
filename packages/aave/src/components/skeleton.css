@@ -21,9 +21,7 @@
     width: 100%;
     height: 1.35em;
     height: 1lh;
-    padding-block: 0.2lh;
-    border-radius: 4px;
-    background-clip: content-box;
+    border-radius: 6px;
   }
 
   .ui-skeleton[data-variant="circle"] {

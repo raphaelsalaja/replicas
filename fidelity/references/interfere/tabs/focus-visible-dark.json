@@ -1,0 +1,77 @@
+{
+  "style": "interfere",
+  "slug": "tabs",
+  "state": "focus-visible",
+  "theme": "dark",
+  "source": "https://design.interfere.com/tabs",
+  "capturedAt": "2026-11-24T11:06:49.876Z",
+  "parts": {
+    "Tab": {
+      "box": {
+        "width": 79,
+        "height": 28
+      },
+      "styles": {
+        "width": "79px",
+        "height": "28px",
+        "min-height": "auto",
+        "padding-top": "0px",
+        "padding-right": "10px",
+        "padding-bottom": "0px",
+        "padding-left": "10px",
+        "row-gap": "6px",
+        "column-gap": "6px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(255, 255, 255, 0.929)",
+        "border-right-color": "rgba(255, 255, 255, 0.929)",
+        "border-bottom-color": "rgba(255, 255, 255, 0.929)",
+        "border-left-color": "rgba(255, 255, 255, 0.929)",
+        "border-top-left-radius": "6px",
+        "border-top-right-radius": "6px",
+        "border-bottom-right-radius": "6px",
+        "border-bottom-left-radius": "6px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "rgba(0, 144, 255, 1)",
+        "outline-offset": "-1px",
+        "box-shadow": "none",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "color": "rgba(255, 255, 255, 0.929)",
+        "font-size": "13px",
+        "font-weight": "500",
+        "font-style": "normal",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "\"ss03\"",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "transition-duration": "0.2s",
+        "transition-timing-function": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ]
+    }
+  }
+}

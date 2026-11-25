@@ -24,6 +24,8 @@
     }
 
     &:focus-visible {
+      outline: 1px solid transparent;
+      outline-offset: 1px;
       box-shadow: var(--shadow-focus);
     }
 

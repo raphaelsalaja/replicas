@@ -12,6 +12,7 @@
     font-family: var(--font-regular);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-normal);
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     line-height: 16px;
     -webkit-font-smoothing: antialiased;
     transform-origin: var(--transform-origin);

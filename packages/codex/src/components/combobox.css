@@ -1,6 +1,6 @@
 [data-style="codex"] {
   .ui-combobox-trigger {
-    --combobox-bg: var(--bg-primary);
+    --combobox-bg: var(--bg-elevated-control);
 
     box-sizing: border-box;
     display: inline-flex;
@@ -8,7 +8,7 @@
     gap: 4px;
     height: var(--control-sm);
     margin: 0;
-    padding: 0 6px 0 8px;
+    padding: 0 12px;
     border: 1px solid var(--border-secondary);
     border-radius: var(--radius-lg);
     corner-shape: var(--corner-shape);
@@ -21,7 +21,6 @@
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
-    transition: background-color var(--transition-duration-basic) var(--ease-basic);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
@@ -35,7 +34,7 @@
 
     &:focus-visible {
       outline: none;
-      box-shadow: 0 0 0 2px var(--focus-ring);
+      box-shadow: 0 0 0 0 var(--focus-ring-offset), 0 0 0 2px var(--focus-ring);
     }
 
     &[data-disabled] {
@@ -59,15 +58,18 @@
     box-sizing: border-box;
     min-width: max(220px, var(--anchor-width));
     max-width: var(--available-width);
+    padding: 4px;
     overflow: hidden;
     border-radius: var(--radius-menu);
     corner-shape: var(--corner-shape);
-    background-color: var(--surface-bg);
+    background-color: var(--menu-bg-translucent);
     box-shadow: var(--shadow-menu);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    line-height: 18px;
+    line-height: var(--line-height-settings);
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform-origin: var(--transform-origin);
@@ -91,17 +93,16 @@
     box-sizing: border-box;
     display: block;
     width: 100%;
-    height: 36px;
-    margin: 0;
-    padding: 0 12px;
+    margin: 0 0 4px;
+    padding: 5px 8px;
     border: 0;
-    border-bottom: 1px solid var(--surface-divider);
     border-radius: 0;
     background-color: transparent;
     color: var(--surface-text-strong);
     font-family: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-settings);
     outline: none;
 
     &::placeholder {
@@ -112,7 +113,7 @@
   .ui-combobox-list {
     box-sizing: border-box;
     max-height: min(300px, calc(var(--available-height) - 36px));
-    padding: 4px 0;
+    padding: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding-block: 4px;
@@ -128,7 +129,6 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    margin: 0 4px;
     padding: 5px 8px;
     border-radius: var(--radius-xl);
     corner-shape: var(--corner-shape);
@@ -140,10 +140,6 @@
     &[data-highlighted] {
       background-color: var(--surface-highlight);
       color: var(--surface-text-strong);
-    }
-
-    &[data-selected] .ui-combobox-label {
-      font-weight: var(--font-weight-semibold);
     }
 
     &[data-disabled] {

@@ -36,6 +36,8 @@
 
     &:focus {
       --focus-shadow: var(--shadow-focus);
+
+      outline: 1px solid transparent;
     }
 
     &:is([data-invalid], [aria-invalid="true"]) {
@@ -67,6 +69,8 @@
 
     &:focus {
       --focus-shadow: 0 0 0 0 transparent;
+
+      outline: none;
     }
   }
 

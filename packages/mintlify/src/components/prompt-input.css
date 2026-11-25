@@ -52,6 +52,7 @@
     color: var(--assistant-input-text);
     font-family: inherit;
     font-size: var(--font-size-small);
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     line-height: 20px;
     resize: none;
     field-sizing: content;

@@ -124,6 +124,10 @@
   .ui-button:is([data-variant="secondary"], [data-variant="outline"]) {
     --button-shadow: var(--clerk-shadow-outline-ring);
 
+    &:focus-visible {
+      background-color: var(--clerk-neutral-50);
+    }
+
     @media (hover: hover) {
       &:hover {
         background-color: var(--clerk-neutral-50);

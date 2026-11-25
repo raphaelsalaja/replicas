@@ -70,6 +70,12 @@
       background-color: var(--color-background-offset);
     }
 
+    &[data-highlighted]:focus-visible {
+      outline: 1px solid transparent;
+      background-color: transparent;
+      box-shadow: var(--shadow-focus);
+    }
+
     &[data-disabled] {
       color: var(--color-text-form-disabled);
       cursor: default;

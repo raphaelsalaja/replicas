@@ -26,11 +26,6 @@
       inset: -8px -12px;
     }
 
-    &:focus {
-      --checkbox-ring-width: 2px;
-      --checkbox-ring: var(--color-kumo-focus);
-    }
-
     &:focus-visible {
       --checkbox-ring-width: 2px;
       --checkbox-ring: var(--color-kumo-brand);

@@ -16,7 +16,6 @@
 
     &:focus-visible {
       outline: none;
-      box-shadow: var(--ds-focus-ring);
     }
 
     &[data-checked] {

@@ -21,15 +21,20 @@
     box-sizing: border-box;
     position: fixed;
     top: 10vh;
-    left: 50%;
+    right: 0;
+    left: 0;
     display: flex;
     flex-direction: column;
     width: 100%;
     max-width: 672px;
     max-height: 60vh;
+    margin: 0 auto;
     overflow: hidden;
     border-radius: 8px;
-    background-color: var(--color-kumo-elevated);
+    background-color: var(--color-kumo-base);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      0 1px 2px 0 rgb(0 0 0 / 0.05);
     color: var(--text-color-kumo-default);
     font-family: var(--font-regular);
     font-size: 14px;
@@ -38,7 +43,6 @@
     letter-spacing: var(--letter-spacing);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform: translateX(-50%);
     transition-property: scale, opacity;
     transition-duration: var(--duration-popup);
     transition-timing-function: var(--ease-default);
@@ -51,6 +55,7 @@
   }
 
   .ui-command-palette-input-group {
+    box-sizing: border-box;
     display: flex;
     flex-shrink: 0;
     align-items: center;
@@ -59,7 +64,7 @@
     background-color: var(--color-kumo-base);
 
     &:focus-within {
-      box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+      box-shadow: 0 0 0 2px var(--color-kumo-brand);
     }
   }
 
@@ -86,6 +91,7 @@
 
     &::placeholder {
       color: var(--text-color-kumo-placeholder);
+      font-feature-settings: var(--font-features);
     }
   }
 
@@ -112,6 +118,7 @@
   }
 
   .ui-command-palette-group-label {
+    box-sizing: border-box;
     margin-bottom: 8px;
     padding: 4px 8px 0;
     color: var(--text-color-kumo-subtle);
@@ -134,7 +141,9 @@
     cursor: pointer;
     user-select: none;
     outline: none;
-    transition-property: color, background-color;
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from,
+      --tw-gradient-via, --tw-gradient-to;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-default);
 

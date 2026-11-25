@@ -61,10 +61,6 @@
     transition:
       background-color var(--duration-composer),
       box-shadow var(--duration-composer);
-
-    &:focus-within {
-      --composer-ring: var(--color-border-composer-focus);
-    }
   }
 
   .ui-prompt-input-attachments {
@@ -95,7 +91,7 @@
     outline: none;
 
     &::placeholder {
-      color: var(--color-text-form-placeholder);
+      color: var(--color-text);
       opacity: 1;
     }
   }

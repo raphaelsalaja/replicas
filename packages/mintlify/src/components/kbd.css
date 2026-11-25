@@ -6,15 +6,19 @@
     justify-content: center;
     min-width: 20px;
     height: 20px;
-    padding: 0 4px;
-    border: 1px solid var(--mint-stroke-base);
-    border-radius: 4px;
-    background-color: var(--mint-surface-1);
-    color: var(--mint-text-weak);
+    padding: 2px 6px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--bg-primary);
+    color: var(--mint-gray-600);
     font-family: var(--font-regular);
     font-size: 12px;
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     line-height: 16px;
     white-space: nowrap;
+  }
+
+  &[data-theme="dark"] .ui-kbd {
+    color: var(--mint-gray-400);
   }
 }

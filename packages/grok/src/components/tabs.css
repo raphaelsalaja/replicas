@@ -104,6 +104,11 @@
         color: var(--grok-text-primary);
       }
 
+      &:focus-visible {
+        outline-offset: -1px;
+        color: var(--grok-text-primary);
+      }
+
       & svg {
         width: var(--grok-icon-size-lg);
         height: var(--grok-icon-size-lg);

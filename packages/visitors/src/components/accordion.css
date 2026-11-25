@@ -54,7 +54,7 @@
     transition: all var(--duration-fast) var(--ease-in-out);
 
     &:focus-visible {
-      box-shadow: 0 0 0 3px var(--purple-2);
+      box-shadow: 0 0 0 3px var(--fg-4);
     }
 
     &[data-disabled] {

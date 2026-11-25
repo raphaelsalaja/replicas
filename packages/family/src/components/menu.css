@@ -59,6 +59,13 @@
       transition-duration: 0s;
     }
 
+    &[data-highlighted]:focus-visible {
+      outline: 0.125rem solid var(--focus-color);
+      background: var(--menu-background);
+      color: inherit;
+      transition-duration: var(--duration-item);
+    }
+
     &[data-disabled] {
       opacity: 0.4;
       pointer-events: none;

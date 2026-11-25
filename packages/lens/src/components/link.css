@@ -26,19 +26,23 @@
     display: inline-flex;
     align-items: center;
     column-gap: 8px;
+    border-radius: 0;
     color: var(--lens-text-secondary);
     font-size: 14px;
     font-weight: 400;
     line-height: 20px;
     letter-spacing: var(--lens-tracking-12);
     text-decoration: none;
-    transition: transform var(--duration-popup);
+    transition: none;
 
     @media (hover: hover) {
       &:hover {
         color: var(--lens-text-secondary);
-        transform: translate(2px);
       }
+    }
+
+    &:focus-visible {
+      box-shadow: none;
     }
   }
 

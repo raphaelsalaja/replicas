@@ -41,13 +41,23 @@
 
     &[data-orientation="horizontal"][data-active] {
       margin-bottom: -1px;
-      border-bottom: 1px solid;
+      border-bottom: 1px solid var(--clerk-primary);
     }
 
     &[data-orientation="vertical"] {
       margin-left: -1px;
       padding: 6px 12px;
       border-left: 1px solid transparent;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--clerk-primary-hover);
+      }
+    }
+
+    &:focus {
+      transition-duration: var(--duration-focus-ring);
     }
 
     &:focus-visible {
@@ -57,6 +67,12 @@
     &[data-active] {
       color: var(--clerk-primary);
       border-color: var(--clerk-primary);
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--clerk-primary-hover);
+        }
+      }
     }
 
     &[data-disabled] {

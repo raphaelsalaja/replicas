@@ -500,6 +500,16 @@
   --duration-sidekick-popover: var(--p-motion-duration-200);
   --duration-sidekick-popover-exit: var(--p-motion-duration-150);
   --duration-sidekick-shimmer: 1.5s;
+
+  --settings-frame-bg: #0a0a0a;
+  --settings-nav-text: #dcdcdc;
+  --settings-nav-text-active: #fcfcfc;
+  --settings-nav-icon: #8c8c8c;
+  --settings-nav-label: #a6a6a6;
+  --settings-nav-bg-focus: #1a1a1a;
+  --settings-nav-bg-active: #222;
+  --settings-nav-shadow-active: inset 0 0 0 1px #ffffff05, inset 0 1px 1px #ffffff0f, inset 0 0 12px 1px #ffffff0f, 0 1px 2px #0000001a, 0 0 0 1px #0000001a;
+  --settings-nav-focus: #97adff;
 }
 
 [data-style="shopify"] :where(button, input, select, textarea) {
@@ -699,6 +709,16 @@
   --p-color-code-text-string: #a8d8ff;
   --p-color-code-text-number: #a8d8ff;
   --p-color-code-text-comment: #aaa;
+
+  --settings-frame-bg: #000;
+  --settings-nav-text: #dcdcdc;
+  --settings-nav-text-active: #fcfcfc;
+  --settings-nav-icon: #8c8c8c;
+  --settings-nav-label: #a6a6a6;
+  --settings-nav-bg-focus: #141414;
+  --settings-nav-bg-active: #1f1f1f;
+  --settings-nav-shadow-active: inset 0 0 0 1px #ffffff05, inset 0 1px 1px #ffffff0f, inset 0 0 12px 1px #ffffff0f, 0 1px 2px #0000001a, 0 0 0 1px #0000001a;
+  --settings-nav-focus: #97adff;
 }
 
 [data-style="shopify"] .ui-tooltip-popup {

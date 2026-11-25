@@ -27,13 +27,10 @@
     font: inherit;
     letter-spacing: inherit;
     cursor: pointer;
-    transition-property: color;
-    transition-duration: var(--grok-duration-fast);
-    transition-timing-function: var(--grok-ease-standard);
 
     &:focus-visible {
       outline: 1px solid var(--grok-border-focus-primary);
-      outline-offset: 2px;
+      outline-offset: 0;
     }
 
     @media (hover: hover) {

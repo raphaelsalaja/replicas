@@ -1,0 +1,77 @@
+{
+  "style": "family",
+  "slug": "tooltip",
+  "state": "open",
+  "theme": "dark",
+  "source": "https://app.family.co/connections",
+  "capturedAt": "2026-11-24T11:45:58.955Z",
+  "parts": {
+    "Popup": {
+      "box": {
+        "width": 106.72,
+        "height": 42.41
+      },
+      "styles": {
+        "width": "106.719px",
+        "height": "42.4062px",
+        "min-height": "0px",
+        "padding-top": "12px",
+        "padding-right": "16px",
+        "padding-bottom": "12px",
+        "padding-left": "16px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "none",
+        "border-right-style": "none",
+        "border-bottom-style": "none",
+        "border-left-style": "none",
+        "border-top-color": "rgba(255, 255, 255, 1)",
+        "border-right-color": "rgba(255, 255, 255, 1)",
+        "border-bottom-color": "rgba(255, 255, 255, 1)",
+        "border-left-color": "rgba(255, 255, 255, 1)",
+        "border-top-left-radius": "14px",
+        "border-top-right-radius": "14px",
+        "border-bottom-right-radius": "14px",
+        "border-bottom-left-radius": "14px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "0px",
+        "outline-style": "none",
+        "outline-color": "rgba(255, 255, 255, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0.141) 0px 4px 15px 0px",
+        "background-color": "rgba(0, 0, 0, 1)",
+        "background-image": "none",
+        "color": "rgba(255, 255, 255, 1)",
+        "font-size": "14px",
+        "font-weight": "500",
+        "font-style": "normal",
+        "line-height": "18.4px",
+        "letter-spacing": "-0.09008px",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": true
+      },
+      "fonts": [
+        "Inter Variable"
+      ]
+    }
+  }
+}

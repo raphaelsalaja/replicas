@@ -3,13 +3,14 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium, type Page } from "@playwright/test";
 import { applyTheme, captureSide, matchDir, referenceFile, themesOf } from "./lib/capture.ts";
-import { styles } from "./targets/index.ts";
+import { loadStyle } from "./lib/load.ts";
 
-const id = process.argv[2];
-const config = styles.find(({ style }) => style === id);
+const [id, only, state] = process.argv.slice(2);
+const config = await loadStyle(id);
 if (!config?.desktop) {
+  const { styles } = await import("./targets/index.ts");
   const desktop = styles.filter(({ desktop }) => desktop).map(({ style }) => style);
-  console.error(`Usage: pnpm fidelity:desktop <style>\nDesktop styles with targets: ${desktop.join(", ") || "none yet"}`);
+  console.error(`Usage: pnpm fidelity:desktop <style> [slug] [state]\nDesktop styles with targets: ${desktop.join(", ") || "none yet"}`);
   process.exit(1);
 }
 
@@ -55,6 +56,8 @@ try {
   console.log(`Connected to ${app}: ${page.url()}\nThis instance uses its own profile in ${path.relative(process.cwd(), profile)}. Sign in there once if a target needs it.`);
 
   for (const target of config.targets) {
+    if (only && target.slug !== only) continue;
+    if (state && target.state !== state) continue;
     for (const theme of themesOf(target)) {
       const label = `${target.slug} ${target.state} ${theme}`;
       try {

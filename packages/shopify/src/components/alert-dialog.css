@@ -25,7 +25,7 @@
     flex-direction: column;
     gap: var(--p-space-100);
     width: min(380px, calc(100vw - 32px));
-    padding: var(--p-space-400) var(--p-space-500);
+    padding: 0;
     border-radius: var(--p-border-radius-dialog);
     corner-shape: var(--p-border-radius-corner-shape);
     background-color: var(--p-color-bg-surface);
@@ -38,9 +38,12 @@
     outline: none;
     will-change: opacity, transform;
     transition:
+      box-shadow 2s var(--p-motion-ease),
+      display var(--duration-modal) var(--ease-out-emphasized),
+      filter var(--duration-modal) var(--ease-out-emphasized),
       opacity var(--duration-modal) var(--ease-out-emphasized),
-      transform var(--duration-modal) var(--ease-out-emphasized),
-      filter var(--duration-modal) var(--ease-out-emphasized);
+      overlay var(--duration-modal) var(--ease-out-emphasized),
+      transform var(--duration-modal) var(--ease-out-emphasized);
 
     &[data-starting-style],
     &[data-ending-style] {

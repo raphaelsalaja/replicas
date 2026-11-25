@@ -32,6 +32,9 @@
     }
 
     &:focus-visible {
+      outline: 2px solid transparent;
+      outline-offset: 0;
+      background-color: var(--ca-bacIntTra);
       box-shadow: var(--c-focSha);
     }
 
@@ -111,6 +114,12 @@
 
     &[data-highlighted] {
       background-color: var(--ca-bacIntTra);
+    }
+
+    &[data-highlighted]:focus-visible {
+      outline: 2px solid transparent;
+      outline-offset: 0;
+      box-shadow: var(--c-focSha);
     }
 
     &[data-disabled] {

@@ -7,6 +7,7 @@
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-normal);
     line-height: 19.5px;
+    text-transform: capitalize;
     cursor: default;
   }
 

@@ -51,5 +51,21 @@ export default {
       force: ["hover"],
       parts: [{ name: "Button", reference: secondary, replica: ".ui-button", ignore }],
     },
+    {
+      slug: "button",
+      themes,
+      state: "primary-xl-focus-visible",
+      reference: { setup: [{ waitFor: primary }, { tabTo: primary }, { wait: 400 }] },
+      replica: { url: "/fixture/button?variant=primary&size=xl&children=Log%20In", setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
+      parts: [{ name: "Button", reference: primary, replica: ".ui-button", ignore }],
+    },
+    {
+      slug: "button",
+      themes,
+      state: "secondary-xl-focus-visible",
+      reference: { setup: [{ waitFor: secondary }, { tabTo: secondary }, { wait: 400 }] },
+      replica: { url: "/fixture/button?variant=secondary&size=xl&children=Sign%20Up", setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
+      parts: [{ name: "Button", reference: secondary, replica: ".ui-button", ignore }],
+    },
   ],
 } satisfies StyleTargets;

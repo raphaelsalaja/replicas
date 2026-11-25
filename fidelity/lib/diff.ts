@@ -83,10 +83,13 @@ const TRANSITION = ["transition-property", "transition-duration", "transition-ti
 const hiddenBorder = (styles: Styles, side: string) =>
   zero(styles[`border-${side}-width`]) || styles[`border-${side}-style`] === "none" || rgba(styles[`border-${side}-color`])[3] === 0;
 const hiddenOutline = (styles: Styles) => styles["outline-style"] === "none" || zero(styles["outline-width"]);
+const focusRing = (styles: Styles) =>
+  styles["outline-style"] === "auto" && /^rgba\((0, 95, 204|153, 200, 255|16, 16, 16|238, 238, 238), 1\)$/.test(styles["outline-color"] ?? "");
 
 function irrelevant(property: string, reference: Styles, rebuild: Styles) {
   const side = property.match(/^border-(top|right|bottom|left)-(width|color|style)$/)?.[1];
   if (side) return hiddenBorder(reference, side) && hiddenBorder(rebuild, side);
+  if (property === "outline-color" && focusRing(reference) && focusRing(rebuild)) return true;
   if (/^outline-(color|width|offset|style)$/.test(property)) return hiddenOutline(reference) && hiddenOutline(rebuild);
   return false;
 }
@@ -250,7 +253,7 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
   }
   const fontA = reference.fonts[0];
   const fontB = rebuild.fonts[0] ?? "none";
-  if (!pseudoPart && (fontA || rebuild.fonts.length))
+  if (!pseudoPart && !part.ignore?.includes("font-family") && (fontA || rebuild.fonts.length))
     values.push({
       property: `${part.name} Rendered Font`,
       reference: fontA ?? "not captured",

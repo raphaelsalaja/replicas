@@ -21,7 +21,7 @@
     &:focus-visible {
       outline: none;
       box-shadow: var(--ds-focus-ring);
-      transition: none;
+      transition-property: none;
     }
 
     & svg {
@@ -88,9 +88,7 @@
     }
 
     &:focus-visible {
-      box-shadow:
-        0 0 0 1px var(--chip-ring),
-        var(--ds-focus-ring);
+      box-shadow: var(--ds-focus-ring);
     }
   }
 

@@ -2,6 +2,7 @@
   .ui-breadcrumbs {
     font-family: inherit;
     font-size: var(--font-size-mini);
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     line-height: 16px;
   }
 
@@ -23,7 +24,6 @@
 
   .ui-breadcrumbs-link {
     overflow: hidden;
-    border-radius: 2px;
     color: var(--mint-gray-500);
     font-weight: var(--font-weight-normal);
     text-decoration: none;

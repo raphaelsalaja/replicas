@@ -143,7 +143,8 @@
     outline: none;
 
     &::placeholder {
-      color: var(--text-color-kumo-placeholder);
+      color: color-mix(in srgb, var(--text-color-kumo-default) 50%, transparent);
+      line-height: normal;
     }
   }
 }

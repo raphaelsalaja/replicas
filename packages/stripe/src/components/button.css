@@ -58,6 +58,8 @@
 
     &:focus-visible {
       --focus-shadow: var(--shadow-focus);
+
+      outline: 1px solid transparent;
     }
 
     &[data-disabled] {

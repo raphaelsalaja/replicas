@@ -30,8 +30,12 @@
     }
   }
 
-  .ui-spinner:is([data-size="16"], [data-size="medium"]) {
+  .ui-spinner[data-size="16"] {
     --spinner-size: 16px;
+  }
+
+  .ui-spinner[data-size="medium"] {
+    --spinner-size: 20px;
   }
 
   .ui-spinner:is([data-size="24"], [data-size="large"]) {

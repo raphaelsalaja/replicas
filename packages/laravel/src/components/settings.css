@@ -1,0 +1,117 @@
+[data-style="laravel"] {
+  .ui-settings {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: var(--text-color-default);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-settings-section {
+    display: block;
+    padding: 4px;
+    border-radius: var(--radius-xl);
+    background-color: var(--background-color-weak);
+    box-shadow: var(--shadow-inner);
+
+    &:has(> .ui-settings-group[data-variant="danger"]) .ui-settings-title {
+      color: var(--text-color-danger);
+    }
+  }
+
+  .ui-settings-header {
+    display: block;
+    padding: 16px 24px;
+  }
+
+  .ui-settings-title {
+    margin: 0;
+    color: var(--text-color-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+
+    &:has(+ .ui-settings-description) {
+      margin-bottom: 4px;
+    }
+  }
+
+  .ui-settings-description {
+    margin: 0;
+    color: var(--text-color-default);
+    font-size: var(--text-xs);
+    line-height: calc(var(--text-xs) * var(--text-xs--line-height));
+  }
+
+  .ui-settings-group {
+    display: block;
+    border-radius: var(--radius-lg);
+    background-color: var(--background-color-default);
+    box-shadow: var(--shadow-xs-with-border);
+
+    &[data-variant="danger"] .ui-settings-control .ui-button {
+      --btn-icon: var(--text-color-icon-danger);
+
+      color: var(--text-color-danger);
+    }
+  }
+
+  .ui-settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px 80px;
+    box-sizing: border-box;
+    padding: 24px;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--border-color-default);
+    }
+  }
+
+  .ui-settings-text {
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-settings-label {
+    display: block;
+    color: var(--text-color-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+  }
+
+  .ui-settings-hint {
+    max-width: 490px;
+    margin: 4px 0 0;
+    color: var(--text-color-weak);
+    font-size: var(--text-xs);
+    line-height: calc(var(--text-xs) * var(--text-xs--line-height));
+  }
+
+  .ui-settings-control {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+
+    .ui-input {
+      width: 260px;
+    }
+  }
+
+  .ui-settings-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color-default);
+  }
+}

@@ -68,6 +68,10 @@
       color: var(--lens-text-menu-primary);
     }
 
+    &[data-highlighted]:focus-visible:not(:hover) {
+      background: transparent;
+    }
+
     &[data-variant="danger"] {
       color: var(--lens-text-menu-destructive);
 

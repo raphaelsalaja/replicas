@@ -59,10 +59,7 @@
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform-origin: var(--transform-origin);
-    transition:
-      opacity var(--duration-fast) var(--ease-popup),
-      scale var(--duration-fast) var(--ease-popup),
-      translate var(--duration-fast) var(--ease-popup);
+    transition: all var(--duration-fast) var(--ease-popup);
 
     &[data-starting-style],
     &[data-ending-style] {

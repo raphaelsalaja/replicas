@@ -26,13 +26,15 @@ for (const config of selected()) {
         const shot = path.join(matchDir, "fidelity/shots", config.style, target.slug, `${name}.png`);
         await applyTheme(page, config, theme, "replica");
         const rebuild = await captureSide(page, config, target, theme, "replica", shot);
-        const system = (font = "") => process.platform !== "darwin" && /^(\.SF |SF |Menlo$|Geeza Pro$)/.test(font);
+        const offMac = process.platform !== "darwin";
+        const system = (font = "") => offMac && /^(\.SF |SF |Menlo$|Geeza Pro$|Lucida Grande$)/.test(font);
         const foreign = (value: Value) =>
-          !!config.proprietaryFonts?.includes(value.reference) ||
-          (process.platform !== "darwin" && config.platform === "desktop") ||
-          system(value.reference);
+          !!config.proprietaryFonts?.includes(value.reference) || (offMac && config.platform === "desktop") || system(value.reference);
+        const substituted =
+          offMac && Object.values(reference.parts).some((part) => config.proprietaryFonts?.includes(part?.fonts[0] ?? ""));
         const metric = (value: Value) =>
-          value.property.endsWith(" ::placeholder Height") && system(reference.parts[value.property.replace(/ ::placeholder Height$/, "")]?.fonts[0]);
+          (value.property.endsWith(" Height") && substituted) ||
+          (value.property.endsWith(" ::placeholder Height") && system(reference.parts[value.property.replace(/ ::placeholder Height$/, "")]?.fonts[0]));
         const values = compare(target, reference, rebuild).map((value) =>
           (value.property.endsWith(" Rendered Font") && foreign(value)) || metric(value) ? { ...value, status: "Not Verified" as const } : value,
         );

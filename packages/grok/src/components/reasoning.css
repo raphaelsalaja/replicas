@@ -37,14 +37,10 @@
     letter-spacing: inherit;
     text-align: left;
     cursor: pointer;
-    transition-property: color;
-    transition-duration: var(--grok-duration-fast);
-    transition-timing-function: var(--grok-ease-standard);
 
     &:focus-visible {
-      border-radius: var(--grok-radius-xs);
       outline: 1px solid var(--grok-border-focus-primary);
-      outline-offset: 2px;
+      outline-offset: 0;
     }
 
     @media (hover: hover) {

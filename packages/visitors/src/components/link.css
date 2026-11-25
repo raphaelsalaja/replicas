@@ -1,7 +1,6 @@
 [data-style="visitors"] {
   .ui-link {
     display: inline;
-    border-radius: var(--radius-1);
     color: var(--fg-3);
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--letter-spacing);
@@ -16,8 +15,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
+      outline-color: var(--focus-link);
     }
   }
 
@@ -39,12 +37,15 @@
   }
 
   .ui-link:is([data-variant="accent"], [data-variant="primary"]) {
-    color: var(--purple-4);
+    color: var(--sky-4);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    transition-property: var(--transition-colors);
 
     @media (hover: hover) {
       &:hover {
-        color: var(--purple-4);
-        opacity: 0.9;
+        color: var(--sky-3);
       }
     }
   }

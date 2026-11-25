@@ -15,3 +15,11 @@
   font-display: swap;
   src: url("https://rsms.me/inter/font-files/InterVariable-Italic.woff2?v=4.1") format("woff2");
 }
+
+@font-face {
+  font-family: "Paper Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/gh/paper-design/paper-mono@1.000/fonts/webfonts/PaperMono%5Bwght%5D.woff2") format("woff2");
+}

@@ -119,6 +119,7 @@
   --cursor-height-md: 24px;
   --cursor-height-lg: 28px;
   --cursor-height-xl: 32px;
+  --cursor-radius-xl: 12px;
 
   --bg-primary: var(--cursor-pane);
   --bg-secondary: var(--cursor-chrome);
@@ -314,6 +315,7 @@
   --cursor-height-md: 24px;
   --cursor-height-lg: 28px;
   --cursor-height-xl: 32px;
+  --cursor-radius-xl: 12px;
 
   --bg-primary: var(--cursor-pane);
   --bg-secondary: var(--cursor-chrome);

@@ -12,7 +12,7 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
-    line-height: 18px;
+    line-height: var(--line-height-settings);
   }
 
   .ui-table-caption {
@@ -25,42 +25,52 @@
   }
 
   .ui-table-head {
-    height: 40px;
-    padding: 0 12px;
+    padding: 12px 8px;
+    border-top: 1px solid var(--border-secondary);
     border-bottom: 1px solid var(--border-secondary);
-    color: var(--text-secondary);
+    background-color: var(--bg-primary);
+    color: var(--codex-description);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
     text-align: left;
     white-space: nowrap;
-  }
 
-  .ui-table-row {
-    transition: background-color var(--transition-duration-basic) var(--ease-basic);
-  }
+    &:first-child {
+      padding-inline: 12px;
+      border-left: 1px solid var(--border-secondary);
+      border-top-left-radius: var(--radius-2xl);
+    }
 
-  .ui-table-body .ui-table-row {
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--bg-hover);
-      }
+    &:last-child {
+      border-right: 1px solid var(--border-secondary);
+      border-top-right-radius: var(--radius-2xl);
     }
   }
 
   .ui-table-cell {
-    height: 48px;
-    padding: 0 12px;
-    border-bottom: 1px solid var(--border-primary);
-    color: var(--text-secondary);
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border-secondary);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     vertical-align: middle;
 
     &:first-child {
-      color: var(--text-primary);
-      font-weight: var(--font-weight-medium);
+      padding-inline: 12px;
+      border-left: 1px solid var(--border-secondary);
+    }
+
+    &:last-child {
+      border-right: 1px solid var(--border-secondary);
     }
   }
 
   .ui-table-body .ui-table-row:last-child .ui-table-cell {
-    border-bottom: 0;
+    &:first-child {
+      border-bottom-left-radius: var(--radius-2xl);
+    }
+
+    &:last-child {
+      border-bottom-right-radius: var(--radius-2xl);
+    }
   }
 }

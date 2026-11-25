@@ -16,14 +16,15 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     line-height: 16px;
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
+      outline: 1px auto var(--focus-ring);
+      outline-offset: 0;
     }
 
     @media (hover: hover) {
@@ -50,7 +51,7 @@
   }
 
   &[data-theme="dark"] .ui-toggle {
-    color: var(--mint-gray-500);
+    color: var(--mint-gray-600);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-pressed]) {

@@ -1,5 +1,6 @@
 import { aiExtras } from "./ai-extras";
 import { chartExtras } from "./chart-extras";
+import { settingsExtras } from "./settings-extras";
 
 export type Prop = { name: string; type: string; default?: string; description: string };
 export type Part = { name: string; description?: string; props: Prop[]; attributes?: Prop[] };
@@ -436,6 +437,7 @@ export const extras: Record<string, Extra> = {
   },
   ...aiExtras,
   ...chartExtras,
+  ...settingsExtras,
 };
 
 export const addedProps: Record<string, Record<string, Prop[]>> = {

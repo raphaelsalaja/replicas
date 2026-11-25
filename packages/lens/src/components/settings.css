@@ -1,0 +1,115 @@
+[data-style="lens"] {
+  .ui-settings {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    color: var(--lens-text-secondary);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-14);
+  }
+
+  .ui-settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ui-settings-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ui-settings-title {
+    margin: 0;
+    color: var(--lens-blackberry-black);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    letter-spacing: var(--lens-tracking-14);
+  }
+
+  .ui-settings-description {
+    margin: 0;
+    color: var(--lens-text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-14);
+  }
+
+  .ui-settings-group {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--lens-stroke);
+    border-radius: 10px;
+    background: var(--lens-background-primary);
+
+    &[data-variant="danger"] .ui-settings-control .ui-button {
+      color: var(--lens-text-menu-destructive);
+    }
+  }
+
+  .ui-settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    box-sizing: border-box;
+    padding: 12px 16px;
+
+    & + .ui-settings-row {
+      border-top: 1px solid var(--lens-stroke);
+    }
+  }
+
+  .ui-settings-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-settings-label {
+    color: var(--lens-blackberry-black);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    letter-spacing: var(--lens-tracking-14);
+  }
+
+  .ui-settings-hint {
+    margin: 0;
+    color: var(--lens-text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-14);
+  }
+
+  .ui-settings-control {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    .ui-input {
+      width: 240px;
+    }
+  }
+
+  .ui-settings-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--lens-stroke);
+    background: var(--lens-background-tertiary);
+  }
+}

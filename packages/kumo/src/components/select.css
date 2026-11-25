@@ -37,6 +37,12 @@
         center / contain no-repeat;
     }
 
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--color-kumo-tint);
+      }
+    }
+
     &:focus {
       box-shadow:
         0 0 0 1px color-mix(in oklab, var(--color-kumo-focus) 50%, transparent),
@@ -138,6 +144,7 @@
   }
 
   .ui-select-item {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;

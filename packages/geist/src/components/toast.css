@@ -25,7 +25,7 @@
     width: 100%;
     height: var(--height);
     border-radius: var(--radius-menu);
-    background-color: var(--ds-background-100);
+    background-color: var(--geist-background);
     box-shadow: var(--ds-shadow-toast);
     color: var(--ds-gray-1000);
     font-family: var(--font-regular);
@@ -98,7 +98,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 15px 16px 16px;
+    padding: 16px;
     overflow: hidden;
     transition: opacity var(--duration-toast) var(--ease-toast);
 

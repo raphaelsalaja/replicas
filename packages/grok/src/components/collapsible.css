@@ -8,7 +8,6 @@
     margin: 0;
     padding: 0;
     border: none;
-    border-radius: var(--grok-radius-xs);
     background-color: transparent;
     color: var(--grok-text-chrome);
     font-family: inherit;
@@ -18,9 +17,6 @@
     letter-spacing: var(--grok-letter-spacing-body);
     user-select: none;
     cursor: pointer;
-    transition-property: color;
-    transition-duration: var(--grok-duration-fast);
-    transition-timing-function: var(--grok-ease-standard);
 
     &:focus-visible {
       outline: 1px solid var(--grok-border-focus-primary);

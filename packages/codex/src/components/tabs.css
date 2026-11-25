@@ -1,9 +1,9 @@
 [data-style="codex"] {
   .ui-tabs-list {
-    --tab-height: var(--control-sm);
+    --tab-height: auto;
     --tab-gutter: 8px;
     --tab-font-size: var(--font-size-small);
-    --tab-line-height: 18px;
+    --tab-line-height: var(--line-height-settings);
 
     position: relative;
     box-sizing: border-box;
@@ -26,44 +26,34 @@
     gap: 4px;
     height: var(--tab-height);
     margin: 0;
-    padding: 0 var(--tab-gutter);
-    border: 1px solid transparent;
-    border-radius: var(--radius-lg);
+    padding: 4px var(--tab-gutter);
+    border: 0;
+    border-radius: var(--radius-md);
     corner-shape: var(--corner-shape);
     background-color: transparent;
-    color: var(--text-tertiary);
+    color: var(--text-label);
     font-family: inherit;
     font-size: var(--tab-font-size);
-    font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-medium);
     line-height: var(--tab-line-height);
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
-    transition:
-      background-color var(--transition-duration-basic) var(--ease-basic),
-      color var(--transition-duration-basic) var(--ease-basic),
-      box-shadow var(--transition-duration-basic) var(--ease-basic);
 
     &:focus-visible {
       outline: none;
-      box-shadow: 0 0 0 2px var(--focus-ring);
+      box-shadow: 0 0 0 0 var(--focus-ring-offset), 0 0 0 2px var(--focus-ring);
     }
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-active]) {
-        background-color: var(--ghost-bg-hover);
+        background-color: var(--surface-secondary);
       }
     }
 
     &[data-active] {
-      background-color: var(--button-secondary-bg);
+      background-color: var(--surface-secondary);
       color: var(--text-primary);
-
-      @media (hover: hover) {
-        &:hover {
-          background-color: var(--button-secondary-bg-hover);
-        }
-      }
     }
 
     &[data-disabled] {
@@ -83,6 +73,8 @@
   }
 
   .ui-tabs-list[data-variant="inset"] {
+    --tab-height: var(--control-sm);
+
     display: inline-flex;
     padding: 2px;
     border-radius: calc(var(--radius-lg) + 2px);
@@ -91,7 +83,10 @@
 
     & .ui-tabs-tab {
       height: calc(var(--tab-height) - 4px);
+      padding-block: 0;
+      border-radius: var(--radius-lg);
       color: var(--text-secondary);
+      font-weight: var(--font-weight-normal);
 
       @media (hover: hover) {
         &:hover:not([data-disabled], [data-active]) {

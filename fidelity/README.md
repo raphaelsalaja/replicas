@@ -38,7 +38,8 @@ Each run starts a separate instance of the app with remote debugging on, using i
 - Codex reads its login from `~/.codex`, so it opens signed in.
 - Neither app follows an emulated colour scheme, so desktop targets are light only. Dark needs a theme switch inside the app.
 - The references are captured on macOS, and CI runs on Linux, which can't render the system font. So CI marks the rendered font of desktop targets, and of any web reference rendered in a macOS system font such as SF or Menlo, as not verified and still compares every other value. `pnpm fidelity:check` on a Mac compares the font too.
-- A font the replica can't ship, such as Grok's X VF, goes in the style's `proprietaryFonts`. Its rendered font is not verified on any platform.
+- A font the replica can't ship, such as Grok's X VF, goes in the style's `proprietaryFonts`. Its rendered font is not verified on any platform. The replica falls back to the system font, so text can wrap differently on Linux and CI marks heights in those targets as not verified.
+- An `outline: auto` focus ring draws in the platform's own colour, so its colour isn't compared when both sides use it.
 
 ## Working locally
 
@@ -48,6 +49,12 @@ With the docs running on port 3000:
 pnpm fidelity:reference geist   # capture references from the real web app
 pnpm fidelity:check geist       # capture the replica and list every value that differs
 ```
+
+`fidelity:reference` and `fidelity:desktop` take an optional slug and state, such as `pnpm fidelity:reference geist button primary-focus-visible`, to recapture one target without rewriting the rest.
+
+## Focus states
+
+Reach keyboard focus with a `{ tabTo: selector }` setup step on both sides, not `force: ["focus-visible"]`. The step focuses the element, then presses Shift+Tab and Tab so the browser treats it as keyboard focus, and keeps pressing Tab until the element or something inside it has focus. Forcing the pseudo-class misses rings that an app draws from attributes its JavaScript sets on keyboard focus, and rings drawn on a wrapper through `:focus-within`. Map the part that paints the ring, which may be a wrapper or a pseudo-element. Where the real app shows no ring after a click, add a `focus-pointer` state that clicks the element instead.
 
 Both use the same headless Chromium. Capture references and the replica in the same browser: Chromium versions round 0.5px borders differently, which shifts heights by a pixel.
 

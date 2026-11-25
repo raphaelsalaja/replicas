@@ -1,0 +1,135 @@
+[data-style="aave"] {
+  .ui-settings {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    color: var(--fg-3);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 135%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui-settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .ui-settings-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ui-settings-title {
+    margin: 0;
+    color: var(--fg-1);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: 120%;
+  }
+
+  .ui-settings-description {
+    margin: 0;
+    color: var(--fg-3);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 135%;
+  }
+
+  .ui-settings-group {
+    --settings-group-background: var(--elevated-0);
+    --settings-group-border: var(--shadow-stroke-1);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 20px;
+    border-radius: var(--card-radius);
+    background: var(--settings-group-background);
+    box-shadow:
+      0 2px 4px 0 var(--shadow-color-low),
+      0 0 0 1px var(--settings-group-border);
+
+    &[data-variant="danger"] {
+      --settings-group-border: color-mix(in srgb, var(--red-1) 30%, transparent);
+      --settings-group-background: var(--elevated-0)
+        radial-gradient(
+          104.49% 138.43% at 98.22% 0%,
+          color-mix(in srgb, var(--red-1) 6%, transparent) 0%,
+          transparent 100%
+        );
+    }
+
+    &[data-variant="danger"] .ui-settings-control .ui-button {
+      --button-color: var(--danger-text);
+      --button-background-hover: var(--danger-bg-hover);
+    }
+  }
+
+  .ui-settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-sizing: border-box;
+    padding: 0.91rem 0;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--border-0);
+    }
+  }
+
+  .ui-settings-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .ui-settings-label {
+    color: var(--fg-1);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 18px;
+  }
+
+  .ui-settings-hint {
+    margin: 0;
+    color: var(--fg-3);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 135%;
+  }
+
+  .ui-settings-control {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    .ui-input {
+      width: 240px;
+    }
+
+    .ui-select-trigger {
+      --select-background: var(--button-bg-4);
+      --select-background-hover: var(--button-hover-3);
+      --select-shadow: none;
+
+      gap: 6px;
+    }
+  }
+
+  .ui-settings-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0.91rem 0;
+    border-top: 1px solid var(--border-0);
+  }
+}

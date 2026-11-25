@@ -45,6 +45,12 @@
       background-color: var(--ca-bacIntTra);
     }
 
+    &[data-highlighted]:focus-visible {
+      outline: 2px solid transparent;
+      outline-offset: 0;
+      box-shadow: var(--c-focSha);
+    }
+
     &[data-disabled] {
       color: var(--c-texDis);
       cursor: default;

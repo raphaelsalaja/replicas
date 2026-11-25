@@ -13,6 +13,7 @@
     font-family: inherit;
     font-size: var(--font-size-small);
     line-height: 20px;
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     letter-spacing: -0.2px;
     text-align: left;
   }
@@ -27,22 +28,24 @@
   }
 
   .ui-table-header {
-    border-bottom: 1px solid var(--mint-gray-200);
+    border-bottom: 1px solid var(--mint-table-header-border);
   }
 
   .ui-table-body .ui-table-row {
-    border-bottom: 1px solid var(--mint-gray-100);
+    border-bottom: 1px solid var(--mint-table-row-border);
   }
 
   .ui-table-head {
+    box-sizing: border-box;
     padding: 0 8px 8px;
-    color: var(--mint-gray-900);
+    color: var(--mint-table-head);
     font-weight: var(--font-weight-semibold);
     text-align: left;
     vertical-align: bottom;
   }
 
   .ui-table-cell {
+    box-sizing: border-box;
     padding: 8px;
     vertical-align: baseline;
 
@@ -64,18 +67,6 @@
   &[data-theme="dark"] {
     & .ui-table {
       color: var(--mint-gray-400);
-    }
-
-    & .ui-table-head {
-      color: var(--mint-gray-200);
-    }
-
-    & .ui-table-header {
-      border-bottom-color: var(--border-secondary);
-    }
-
-    & .ui-table-body .ui-table-row {
-      border-bottom-color: var(--mint-special-grey);
     }
   }
 }

@@ -148,6 +148,11 @@
       background-color: var(--grok-bg-hover);
     }
 
+    &:focus-visible {
+      outline: 1px solid var(--grok-border-focus-primary);
+      outline-offset: 0;
+    }
+
     &[data-disabled] {
       color: var(--grok-text-tertiary);
       cursor: default;

@@ -34,6 +34,9 @@
     }
 
     &:focus-visible {
+      outline: 2px solid transparent;
+      outline-offset: 0;
+      background-color: var(--ca-bacIntTra);
       box-shadow: var(--c-focSha);
     }
 
@@ -85,6 +88,10 @@
       }
     }
 
+    &:focus-visible:not([data-disabled]) {
+      background-color: var(--c-bluButHovBac);
+    }
+
     &:active:not([data-disabled]) {
       background-color: var(--c-bluButPreBac);
     }
@@ -114,6 +121,10 @@
         background-color: var(--ca-bluBacTerTra);
       }
     }
+
+    &:focus-visible:not([data-disabled]) {
+      background-color: var(--ca-bluBacTerTra);
+    }
   }
 
   .ui-button[data-variant="danger"] {
@@ -124,6 +135,10 @@
       &:hover:not([data-disabled]) {
         background-color: var(--ca-redBacSecHov);
       }
+    }
+
+    &:focus-visible:not([data-disabled]) {
+      background-color: var(--ca-redBacSecHov);
     }
   }
 

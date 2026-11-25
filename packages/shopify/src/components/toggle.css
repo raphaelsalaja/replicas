@@ -40,6 +40,10 @@
       outline-offset: var(--p-space-025);
     }
 
+    &:focus-visible:not([data-disabled], [data-pressed]) {
+      background-color: var(--p-color-button-bg-fill-hover);
+    }
+
     &[data-pressed] {
       background-color: var(--p-color-button-bg-fill-active);
       box-shadow: var(--p-shadow-button-inset);

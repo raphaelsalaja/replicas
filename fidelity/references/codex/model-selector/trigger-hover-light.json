@@ -1,0 +1,77 @@
+{
+  "style": "codex",
+  "slug": "model-selector",
+  "state": "trigger-hover",
+  "theme": "light",
+  "source": "Codex for Mac",
+  "capturedAt": "2026-11-24T14:28:25.145Z",
+  "parts": {
+    "Trigger": {
+      "box": {
+        "width": 123.82,
+        "height": 28
+      },
+      "styles": {
+        "width": "123.82px",
+        "height": "28px",
+        "min-height": "0px",
+        "padding-top": "0px",
+        "padding-right": "8px",
+        "padding-bottom": "0px",
+        "padding-left": "8px",
+        "row-gap": "4px",
+        "column-gap": "4px",
+        "border-top-width": "1px",
+        "border-right-width": "1px",
+        "border-bottom-width": "1px",
+        "border-left-width": "1px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(0, 0, 0, 0)",
+        "border-right-color": "rgba(0, 0, 0, 0)",
+        "border-bottom-color": "rgba(0, 0, 0, 0)",
+        "border-left-color": "rgba(0, 0, 0, 0)",
+        "border-top-left-radius": "9999px",
+        "border-top-right-radius": "9999px",
+        "border-bottom-right-radius": "9999px",
+        "border-bottom-left-radius": "9999px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(21, 28, 42, 0.518)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(26, 28, 31, 0.059)",
+        "background-image": "none",
+        "color": "rgba(21, 28, 42, 0.518)",
+        "font-size": "13px",
+        "font-weight": "430",
+        "font-style": "normal",
+        "line-height": "18px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        ".SF NS"
+      ]
+    }
+  }
+}
