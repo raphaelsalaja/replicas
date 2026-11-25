@@ -29,6 +29,12 @@
     line-height: 20px;
     letter-spacing: -0.001em;
 
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: color-mix(in srgb, var(--mint-inverse) 2%, var(--mint-surface-1));
+      }
+    }
+
     &:focus-visible {
       box-shadow: var(--mint-shadow-weak-focus);
     }

@@ -3,7 +3,6 @@
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    border-radius: 4px;
     color: var(--ds-gray-900);
     font-size: inherit;
     text-decoration: none;
@@ -16,8 +15,8 @@
     }
 
     &:focus-visible {
-      outline: none;
-      box-shadow: var(--ds-focus-ring);
+      outline: 2px solid var(--ds-focus-color);
+      outline-offset: 4px;
     }
   }
 

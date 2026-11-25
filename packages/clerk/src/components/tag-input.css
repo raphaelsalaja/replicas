@@ -11,7 +11,7 @@
     color: var(--clerk-input-foreground);
     font-family: inherit;
     cursor: text;
-    transition-property: background-color, color, opacity, box-shadow;
+    transition-property: background-color, background, border-color, color, fill, stroke, opacity, box-shadow, transform;
     transition-timing-function: ease;
     transition-duration: var(--duration-focus-ring);
 
@@ -113,7 +113,8 @@
     font-weight: var(--font-weight-normal);
     line-height: 20px;
     letter-spacing: normal;
-    outline: 0;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
 
     &::placeholder {
       color: var(--clerk-muted-foreground);

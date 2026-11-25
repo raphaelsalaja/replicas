@@ -1,16 +1,16 @@
 [data-style="clerk"] {
   .ui-breadcrumbs {
     font-family: inherit;
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-mini);
     font-weight: var(--font-weight-normal);
-    line-height: var(--line-height-small);
+    line-height: 20px;
   }
 
   .ui-breadcrumbs-list {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 0 12px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -19,24 +19,25 @@
   .ui-breadcrumbs-item {
     display: inline-flex;
     align-items: center;
+    gap: 0 12px;
     min-width: 0;
   }
 
   .ui-breadcrumbs-link {
-    border-radius: var(--clerk-radius-sm);
-    color: var(--clerk-muted-foreground);
+    color: var(--clerk-docs-crumb);
     text-decoration: none;
     outline: 0;
-    transition: color var(--duration-controls);
+    transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
     @media (hover: hover) {
       &:hover {
-        color: var(--clerk-foreground);
+        color: var(--clerk-docs-crumb-hover);
       }
     }
 
     &:focus-visible {
-      box-shadow: var(--clerk-ring);
+      outline: 2px solid var(--clerk-docs-crumb-hover);
+      outline-offset: 2px;
     }
   }
 
@@ -49,8 +50,8 @@
     color: var(--clerk-neutral-400);
 
     & svg {
-      width: 16px;
-      height: 16px;
+      width: 10px;
+      height: 20px;
     }
   }
 }

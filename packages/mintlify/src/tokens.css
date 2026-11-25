@@ -34,7 +34,7 @@
   --mint-brand-base: #16433c;
   --mint-brand-weak: #c8f4e9;
   --mint-brand-focus: #4cbba5;
-  --mint-brand-halo: #ddf9f2;
+  --mint-brand-halo: #c8f4e9;
   --mint-on-brand: #f9fefd;
 
   --mint-surface-0: var(--mint-grey-2);
@@ -44,6 +44,7 @@
   --mint-sunken-1: var(--mint-grey-3);
   --mint-sunken-2: var(--mint-grey-4);
   --mint-inverse: #111111;
+  --mint-canvas: #ffffff;
   --mint-on-inverse: var(--mint-grey-1);
   --mint-on-color: var(--mint-grey-1);
   --mint-hover-base: rgb(0 0 0 / 0.02);
@@ -74,7 +75,7 @@
   --mint-shadow-layer-4: 0 16px 8px -4px rgb(0 0 0 / 0.02);
   --mint-shadow-weak: var(--mint-shadow-layer-1), var(--mint-shadow-border), var(--mint-shadow-inset);
   --mint-shadow-weak-focus:
-    0 0 0 1px var(--mint-brand-focus), 0 0 0 3px var(--mint-brand-halo), var(--mint-shadow-layer-1),
+    0 0 0 1px var(--mint-brand-focus), 0 0 0 2px var(--mint-brand-halo), var(--mint-shadow-layer-1),
     var(--mint-shadow-inset);
   --mint-shadow-weak-destructive:
     0 0 0 1px var(--mint-destructive-stroke), 0 0 0 3px var(--mint-destructive-halo),
@@ -84,6 +85,7 @@
     var(--mint-shadow-border), var(--mint-shadow-inset);
   --mint-shadow-stronger: var(--mint-shadow-layer-4), var(--mint-shadow-strong);
   --mint-shadow-tooltip: 0 10px 16px -3px rgb(10 10 10 / 0.05), 0 3px 10px -2px rgb(10 10 10 / 0.02);
+  --mint-shadow-card: 0 10px 16px -3px rgb(10 10 10 / 0.05), 0 3px 10px -2px rgb(10 10 10 / 0.02);
 
   --mint-callout-note-bg: #eff6ff;
   --mint-callout-note-border: #bfdbfe;
@@ -100,6 +102,9 @@
   --mint-callout-danger-bg: #fef2f2;
   --mint-callout-danger-border: #fecaca;
   --mint-callout-danger-text: #991b1b;
+  --mint-table-head: oklch(0.21 0.034 264.665);
+  --mint-table-header-border: var(--mint-gray-200);
+  --mint-table-row-border: var(--mint-gray-100);
 
   --bg-primary: #ffffff;
   --bg-secondary: var(--mint-gray-50);
@@ -123,6 +128,9 @@
   --surface-text-strong: var(--mint-gray-950);
   --surface-text-muted: var(--mint-gray-500);
   --surface-highlight: rgb(80 83 81 / 0.05);
+  --expandable-hover-bg: rgb(243 246 244 / 0.5);
+  --expandable-icon: #a1a1aa;
+  --expandable-divider: var(--mint-gray-100);
 
   --dialog-bg: #ffffff;
   --dialog-text: var(--mint-gray-800);
@@ -305,6 +313,7 @@
   --assistant-tag-text: var(--mint-gray-600);
   --assistant-accent: var(--mint-primary);
   --assistant-accent-hover: brightness(0.75);
+  --assistant-accent-hover-color: var(--mint-primary);
   --assistant-send: var(--mint-primary);
   --assistant-send-disabled: rgb(22 110 63 / 0.3);
   --assistant-pressed-text: #ffffff;
@@ -350,6 +359,10 @@
 
   --tree-text: var(--mint-gray-700);
   --tree-guide: #e5e5e5;
+  --scroll-area-track: #fafafa;
+  --scroll-area-docs-thumb: #d4d4d4;
+  --tree-hover-bg: #f5f5f5;
+  --tree-focus-ring: var(--mint-primary);
   --tree-highlight: #2563eb;
   --tree-highlight-bg: color-mix(in oklab, var(--tree-highlight) 15%, white);
   --tree-highlight-bg-hover: color-mix(in oklab, var(--tree-highlight) 25%, white);
@@ -385,8 +398,8 @@
 
   --mint-brand-base: color(display-p3 0.104 0.275 0.264);
   --mint-brand-weak: color(display-p3 0.104 0.275 0.264);
-  --mint-brand-focus: color(display-p3 0.258 0.49 0.441);
-  --mint-brand-halo: color(display-p3 0.154 0.332 0.313 / 0.5);
+  --mint-brand-focus: #105650;
+  --mint-brand-halo: #092c2b;
   --mint-on-brand: #eeeeee;
 
   --mint-surface-0: var(--mint-grey-2);
@@ -396,6 +409,7 @@
   --mint-sunken-1: var(--mint-grey-1);
   --mint-sunken-2: #000000;
   --mint-inverse: #fcfcfc;
+  --mint-canvas: #000000;
   --mint-on-inverse: #202020;
   --mint-on-color: #eeeeee;
   --mint-hover-base: rgb(255 255 255 / 0.02);
@@ -434,6 +448,9 @@
   --mint-callout-danger-bg: rgb(220 38 38 / 0.2);
   --mint-callout-danger-border: #7f1d1d;
   --mint-callout-danger-text: #fca5a5;
+  --mint-table-head: #ffffff;
+  --mint-table-header-border: rgb(63 65 64 / 0.5);
+  --mint-table-row-border: rgb(38 40 39 / 0.5);
 
   --bg-primary: rgb(10 13 13);
   --bg-secondary: var(--mint-gray-900);
@@ -457,6 +474,8 @@
   --surface-text-strong: #ffffff;
   --surface-text-muted: var(--mint-gray-400);
   --surface-highlight: rgb(223 225 224 / 0.05);
+  --expandable-hover-bg: rgb(255 255 255 / 0.05);
+  --expandable-divider: rgb(255 255 255 / 0.1);
 
   --dialog-bg: rgb(10 13 13);
   --dialog-text: var(--mint-gray-300);
@@ -567,6 +586,7 @@
   --assistant-tag-text: var(--mint-gray-300);
   --assistant-accent: var(--mint-primary-light);
   --assistant-accent-hover: brightness(1.35);
+  --assistant-accent-hover-color: var(--mint-primary);
   --assistant-send: var(--mint-primary-dark);
   --assistant-send-disabled: rgb(22 110 63 / 0.3);
   --assistant-pressed-text: var(--mint-gray-950);
@@ -612,6 +632,9 @@
 
   --tree-text: var(--mint-gray-400);
   --tree-guide: #262626;
+  --scroll-area-track: #262626;
+  --scroll-area-docs-thumb: #525252;
+  --tree-hover-bg: #171717;
   --tree-highlight: #2563eb;
   --tree-highlight-bg: color-mix(in oklab, var(--tree-highlight) 45%, black);
   --tree-highlight-bg-hover: color-mix(in oklab, var(--tree-highlight) 70%, black);
@@ -625,4 +648,9 @@
   --assistant-surface: rgb(10 13 13);
   --assistant-skipped: var(--mint-gray-700);
   --assistant-typing: #71717a;
+
+  @media (color-gamut: p3) {
+    --mint-brand-focus: color(display-p3 0.258 0.49 0.441);
+    --mint-brand-halo: color(display-p3 0.154 0.332 0.313 / 0.5);
+  }
 }

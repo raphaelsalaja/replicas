@@ -4,6 +4,7 @@
     text-decoration: underline dotted 2px;
     text-decoration-color: var(--mint-gray-400);
     text-underline-offset: 4px;
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     cursor: help;
     outline: none;
 
@@ -37,23 +38,14 @@
     border: 1px solid var(--mint-gray-200);
     border-radius: 12px;
     background-color: var(--surface-bg);
-    box-shadow: var(--mint-shadow-tooltip);
+    box-shadow: var(--mint-shadow-card);
     color: var(--mint-gray-600);
     font-family: var(--font-regular);
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     font-size: var(--font-size-mini);
     line-height: 16px;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform-origin: var(--transform-origin);
-    transition:
-      scale var(--duration-menu) var(--ease-out),
-      opacity var(--duration-menu) var(--ease-out);
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-      scale: 0.95;
-    }
   }
 
   &[data-theme="dark"] .ui-preview-card-popup {

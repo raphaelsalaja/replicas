@@ -40,6 +40,9 @@
     -webkit-font-smoothing: antialiased;
     outline: none;
     pointer-events: auto;
+    transition-property: transform, translate, scale, rotate;
+    transition-duration: 0.1s;
+    transition-timing-function: var(--ease-in-out);
     animation: geist-command-palette-scale-in var(--ds-motion-overlay-duration) var(--ds-motion-overlay-timing);
 
     &[data-ending-style] {
@@ -78,6 +81,7 @@
 
     &::placeholder {
       color: var(--ds-gray-700);
+      font-feature-settings: "rlig", "calt" 0, "ss11";
     }
   }
 

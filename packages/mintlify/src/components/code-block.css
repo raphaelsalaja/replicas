@@ -14,10 +14,13 @@
   }
 
   .ui-code-block-header {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 4px 10px 4px 16px;
+    border-radius: 14px 14px 0 0;
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
   }
 
   .ui-code-block-title {
@@ -53,7 +56,6 @@
     color: var(--codegroup-icon);
     cursor: pointer;
     outline: none;
-    transition: color var(--duration-short) var(--ease-in-out);
 
     & svg {
       width: 16px;
@@ -61,8 +63,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: -2px;
+      outline: 1px auto var(--focus-ring);
     }
 
     @media (hover: hover) {
@@ -92,6 +93,7 @@
     outline: none;
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) transparent;
+    transition: height 0.3s var(--ease-in-out);
 
     &:focus-visible {
       box-shadow: inset 0 0 0 2px var(--focus-ring);
@@ -153,9 +155,4 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ui-code-block-copy {
-      transition: none;
-    }
-  }
 }

@@ -18,7 +18,6 @@
     line-height: 20px;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transition: opacity var(--default-transition-duration) var(--ease-in-out);
 
     &[data-side="bottom"] {
       translate: 0 6px;

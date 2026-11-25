@@ -25,6 +25,10 @@
     }
   }
 
+  .ui-breadcrumbs-item:has(.ui-breadcrumbs-page) {
+    color: var(--ds-gray-1000);
+  }
+
   .ui-breadcrumbs-link {
     border-radius: 4px;
     color: inherit;

@@ -18,9 +18,8 @@
     transition: background-color var(--duration-slow);
 
     &:focus-visible {
-      box-shadow:
-        0 0 0 1px rgb(0 0 0 / 0.06) inset,
-        var(--clerk-ring);
+      box-shadow: var(--clerk-ring);
+      transition-property: background-color, background, border-color, color, fill, stroke, opacity, box-shadow, transform;
     }
 
     &[data-checked] {

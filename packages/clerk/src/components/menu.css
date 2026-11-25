@@ -59,7 +59,6 @@
     align-items: center;
     justify-content: flex-start;
     box-sizing: border-box;
-    min-height: 26px;
     padding: 4px 12px;
     border-radius: var(--clerk-radius-sm);
     color: var(--clerk-neutral-600);
@@ -68,7 +67,7 @@
     cursor: pointer;
     user-select: none;
     outline: none;
-    transition-property: background-color, color;
+    transition-property: background-color, background, border-color, color, fill, stroke, opacity, box-shadow, transform;
     transition-duration: var(--duration-controls);
 
     &[data-highlighted] {

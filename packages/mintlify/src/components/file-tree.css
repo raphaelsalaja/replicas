@@ -8,6 +8,7 @@
     font-size: var(--font-size-small);
     line-height: 20px;
     letter-spacing: -0.1px;
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -25,7 +26,7 @@
     width: 100%;
     height: 28px;
     margin: 0;
-    padding: 4px 6px 4px 0;
+    padding: 4px 6px;
     border: none;
     border-radius: 0;
     background-color: transparent;
@@ -35,15 +36,15 @@
     text-align: start;
     cursor: pointer;
     outline: none;
-    transition: color var(--duration-short) var(--ease-in-out);
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
+      outline: 2px solid var(--tree-focus-ring);
       outline-offset: -2px;
     }
 
     @media (hover: hover) {
       &:hover {
+        background-color: var(--tree-hover-bg);
         color: var(--assistant-text-strong);
       }
     }
@@ -169,7 +170,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-file-tree-row,
     .ui-file-tree-children {
       transition: none;
     }

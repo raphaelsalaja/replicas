@@ -5,7 +5,6 @@
     min-height: 0;
     overflow: hidden;
     border-radius: var(--clerk-radius-xl);
-    background: var(--clerk-muted);
     box-shadow: var(--clerk-shadow-popover);
     color: var(--clerk-foreground);
     font-family: inherit;
@@ -23,6 +22,7 @@
     margin-right: -8px;
     padding: 24px 20px 16px 12px;
     overflow-y: auto;
+    background: var(--clerk-muted);
   }
 
   .ui-settings-layout-nav-group {
@@ -45,6 +45,7 @@
     align-items: center;
     gap: 12px;
     height: 32px;
+    min-height: 32px;
     padding: 6px 12px;
     border-radius: var(--clerk-radius-md);
     color: var(--clerk-muted-foreground);
@@ -54,7 +55,7 @@
     text-decoration: none;
     outline: none;
     cursor: pointer;
-    transition-property: background-color, color, box-shadow;
+    transition-property: background-color, background, border-color, color, fill, stroke, opacity, box-shadow, transform;
     transition-duration: var(--duration-controls);
 
     @media (hover: hover) {
@@ -70,7 +71,6 @@
 
     &:focus-visible {
       background-color: var(--clerk-neutral-50);
-      box-shadow: var(--clerk-ring);
     }
   }
 
@@ -91,7 +91,7 @@
     gap: 32px;
     min-width: 0;
     margin: -1px -1px -1px 0;
-    padding: 28px 32px;
+    padding: 28px 24px 28px 32px;
     overflow-y: auto;
     border-radius: var(--clerk-radius-lg);
     background-color: var(--clerk-background);
