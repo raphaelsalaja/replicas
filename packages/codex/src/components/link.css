@@ -4,15 +4,11 @@
     --link-color-hover: var(--link-text-hover);
 
     display: inline;
-    border-radius: var(--radius-2xs);
     color: var(--link-color);
     font-weight: inherit;
     text-decoration: none;
     text-underline-offset: 0.1em;
     cursor: pointer;
-    transition:
-      color var(--transition-duration-basic) var(--ease-basic),
-      text-decoration-color var(--transition-duration-basic) var(--ease-basic);
 
     @media (hover: hover) {
       &:hover {
@@ -21,7 +17,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
+      outline: 1px auto var(--link-focus-ring);
       outline-offset: 1px;
     }
   }

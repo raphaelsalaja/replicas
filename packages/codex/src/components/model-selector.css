@@ -21,7 +21,6 @@
     white-space: nowrap;
     user-select: none;
     cursor: default;
-    transition: background-color var(--duration-basic) var(--ease-basic);
 
     &:hover,
     &[data-popup-open] {
@@ -29,8 +28,8 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: -2px;
+      outline: none;
+      box-shadow: 0 0 0 0 var(--focus-ring-offset), 0 0 0 2px var(--focus-ring);
     }
   }
 
@@ -78,8 +77,8 @@
     font-weight: var(--font-weight-normal);
     line-height: 18.57px;
     outline: none;
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     transform-origin: var(--transform-origin);
     transition:
       opacity var(--duration-menu-enter) var(--cubic-enter),
