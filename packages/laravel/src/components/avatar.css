@@ -3,7 +3,6 @@
     --avatar-size: 24px;
     --avatar-text: #29b008;
     --avatar-bg: #f2fbf1;
-    --avatar-border: #d9f1d8;
 
     position: relative;
     box-sizing: border-box;
@@ -15,7 +14,6 @@
     height: var(--avatar-size);
     overflow: hidden;
     vertical-align: middle;
-    border: 1px solid var(--avatar-border);
     border-radius: var(--radius-rounded);
     background-color: var(--avatar-bg);
     color: var(--avatar-text);
@@ -29,7 +27,6 @@
   &[data-theme="dark"] .ui-avatar {
     --avatar-text: var(--jade-dark-11);
     --avatar-bg: var(--jade-dark-2);
-    --avatar-border: var(--jade-dark-alpha-4);
   }
 
   .ui-avatar:is([data-size="20"], [data-size="small"]) {

@@ -21,8 +21,9 @@
     display: flex;
     align-items: center;
     gap: var(--grok-space-2);
-    min-height: var(--grok-control-height-lg);
+    height: var(--grok-control-height-lg);
     padding: var(--grok-space-1) var(--grok-space-1) var(--grok-space-1) var(--grok-space-3);
+    background-color: var(--grok-bg-elevated);
   }
 
   .ui-terminal-title {

@@ -12,7 +12,6 @@
     font-family: inherit;
     font-size: var(--font-label-medium);
     font-weight: var(--font-weight-normal);
-    font-variant-numeric: tabular-nums;
     line-height: var(--line-height-medium);
   }
 
@@ -25,9 +24,20 @@
     text-align: left;
   }
 
+  .ui-table-head,
+  .ui-table-cell {
+    font-feature-settings: "tnum";
+
+    &::before {
+      content: "\200b";
+      display: inline-block;
+      width: 0;
+    }
+  }
+
   .ui-table-head {
-    padding: 4px 8px;
-    box-shadow: inset 0 -1px 0 0 var(--color-border);
+    padding: 8px 12px 8px 0;
+    box-shadow: inset 0 -1px 0 0 var(--color-border-subdued);
     color: var(--color-text);
     font-size: var(--font-label-small);
     font-weight: var(--font-weight-bold);
@@ -36,11 +46,9 @@
     white-space: nowrap;
   }
 
-  .ui-table-row {
-    transition: background-color var(--duration-medium) var(--ease-action);
-  }
-
   .ui-table-body .ui-table-row {
+    height: 48px;
+
     @media (hover: hover) {
       &:hover {
         background-color: var(--color-background-offset);
@@ -49,8 +57,7 @@
   }
 
   .ui-table-cell {
-    min-height: 20px;
-    padding: 8px;
+    padding: 8px 12px 8px 0;
     box-shadow: inset 0 -1px 0 0 var(--color-border-subdued);
     vertical-align: middle;
   }
