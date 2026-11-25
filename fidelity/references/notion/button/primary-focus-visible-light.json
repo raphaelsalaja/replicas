@@ -1,0 +1,77 @@
+{
+  "style": "notion",
+  "slug": "button",
+  "state": "primary-focus-visible",
+  "theme": "light",
+  "source": "Notion for Mac 7.35.1",
+  "capturedAt": "2026-11-24T03:10:34.920Z",
+  "parts": {
+    "Button": {
+      "box": {
+        "width": 99.88,
+        "height": 28
+      },
+      "styles": {
+        "width": "99.875px",
+        "height": "28px",
+        "min-height": "auto",
+        "padding-top": "0px",
+        "padding-right": "8px",
+        "padding-bottom": "0px",
+        "padding-left": "8px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "none",
+        "border-right-style": "none",
+        "border-bottom-style": "none",
+        "border-left-style": "none",
+        "border-top-color": "rgba(243, 249, 253, 1)",
+        "border-right-color": "rgba(243, 249, 253, 1)",
+        "border-bottom-color": "rgba(243, 249, 253, 1)",
+        "border-left-color": "rgba(243, 249, 253, 1)",
+        "border-top-left-radius": "6px",
+        "border-top-right-radius": "6px",
+        "border-bottom-right-radius": "6px",
+        "border-bottom-left-radius": "6px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "2px",
+        "outline-style": "solid",
+        "outline-color": "rgba(0, 0, 0, 0)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(248, 248, 247, 1) 0px 0px 0px 2px, rgba(35, 131, 226, 1) 0px 0px 0px 4px, rgba(255, 255, 255, 0.251) 0px 0px 0px 6px",
+        "background-color": "rgba(31, 118, 204, 1)",
+        "background-image": "none",
+        "color": "rgba(243, 249, 253, 1)",
+        "font-size": "14px",
+        "font-weight": "500",
+        "font-style": "normal",
+        "line-height": "16.8px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "background",
+        "transition-duration": "0.1s",
+        "transition-timing-function": "ease-in-out",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": true
+      },
+      "fonts": [
+        ".SF NS"
+      ]
+    }
+  }
+}

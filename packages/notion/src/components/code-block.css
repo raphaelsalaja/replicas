@@ -64,12 +64,12 @@
     padding: 0;
     border: none;
     border-radius: var(--radius-control);
-    background-color: var(--c-bacEle);
+    background-color: var(--c-bacPri);
     box-shadow: var(--c-shaOutMd);
     color: var(--c-icoSec);
     cursor: pointer;
     outline: none;
-    transition: background var(--duration-highlight) var(--ease-highlight);
+    transition: background var(--duration-hover) var(--ease-hover);
 
     & svg {
       width: 16px;
@@ -101,7 +101,7 @@
     box-sizing: border-box;
     max-height: 360px;
     margin: 0;
-    padding: 12px;
+    padding: 12px 0;
     overflow: auto;
     color: var(--c-texPri);
     font-family: var(--font-monospace);
@@ -115,6 +115,8 @@
     }
 
     & code {
+      display: block;
+      padding: 0 12px;
       font: inherit;
     }
   }
@@ -128,12 +130,9 @@
     overflow-wrap: anywhere;
   }
 
-  .ui-code-block-content[data-line-numbers] {
+  .ui-code-block-content[data-line-numbers] code {
     padding-left: 0;
-
-    & code {
-      counter-reset: line;
-    }
+    counter-reset: line;
   }
 
   .ui-code-block-line {

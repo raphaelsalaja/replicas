@@ -128,6 +128,16 @@ const html = `<!doctype html>
 <s-banner heading="Payment captured" tone="success" id="banner-success">The payment was captured.</s-banner>
 <s-banner heading="Shipping rates" tone="warning" id="banner-warning">Some rates could not load.</s-banner>
 <s-banner heading="Failed" tone="critical" id="banner-critical">The store could not be saved.</s-banner>
+<div class="row">
+<s-text-field label="Weight" prefix="≈" suffix="kg" details="Used to calculate shipping" id="f-affix"></s-text-field>
+<s-number-field label="Quantity" value="3" id="f-number"></s-number-field>
+<s-choice-list label="Notifications" multiple id="f-multi"><s-choice value="a" selected>Email</s-choice><s-choice value="b">SMS</s-choice></s-choice-list>
+</div>
+<div class="row">
+<s-button commandFor="f-modal" id="f-open">Discard</s-button>
+</div>
+<s-modal id="f-modal" heading="Discard changes?" size="small"><s-paragraph>Changes will be lost.</s-paragraph><s-button slot="primary-action" variant="primary" tone="critical">Discard</s-button><s-button slot="secondary-actions">Cancel</s-button></s-modal>
+<s-table id="f-page" paginate hasNextPage hasPreviousPage><s-table-header-row><s-table-header>Product</s-table-header></s-table-header-row><s-table-body><s-table-row><s-table-cell>Shirt</s-table-cell></s-table-row></s-table-body></s-table>
 </s-section>
 </s-page>
 </body>
@@ -196,6 +206,40 @@ const customersPage = page(customers, `${addCustomer} button.button:visible`);
 const checkoutPage = page(checkout, `${contactChoice} input.radio`);
 const notificationsPage = page(notifications, 's-internal-banner[tone="info"] div.banner');
 
+const spec = (value: unknown) => encodeURIComponent(JSON.stringify(value));
+const sections = [
+  {
+    title: "Business details",
+    description: "Business entity used for financial products, markets, apps, and taxes in this shop",
+    rows: [{ label: "Store - entity", hint: "Ireland" }],
+  },
+  {
+    title: "Store contact details",
+    rows: [
+      { label: "Store", hint: "owner@example.com · No phone number" },
+      { label: "Store address", hint: "Ireland" },
+    ],
+  },
+  { title: "Store defaults", rows: [{ label: "Currency display", hint: "To manage the currencies customers see, go to Markets" }] },
+];
+const settings = `/fixture/settings?spec=${spec({ width: 784, sections })}`;
+const layout = `/fixture/settings-layout?spec=${spec({
+  height: 720,
+  title: "My Store",
+  nav: [{ items: ["General", "Plan", "Billing", "Users", "Payments", "Checkout"].map((label) => ({ label, active: label === "General" || undefined })) }],
+  sections: sections.slice(0, 1),
+})}`;
+const navLink = (path: string) => `nav[aria-label="Shop settings menu"] a[href$="/settings/${path}"]`;
+const navItem = (name: string) => `.ui-settings-layout-nav-item:has-text("${name}")`;
+const nthSection = (n: number) => `.ui-settings-section:nth-child(${n})`;
+const labelWeight = ["font-weight"];
+const unitSelect = 's-internal-select[name="currency.unitSystem"]';
+const offCheckbox = ".Polaris-Checkbox:has(input:not(:checked))";
+const pages = "/fixture/pagination?page=4&pageCount=12";
+const previous = "#f-page button.pagination-button >> nth=0";
+const tab = (ref: Ref, host: string): Ref => ({ url: ref.url, setup: [...ref.setup, { tabTo: host }, { wait: 300 }] });
+const tabReplica = (url: string, selector: string) => ({ url, setup: [{ tabTo: selector }, { wait: 300 }] });
+
 export default {
   style: "shopify",
   source: `Shopify admin (${admin})`,
@@ -205,7 +249,154 @@ export default {
   env: ["SHOPIFY_STORE"],
   theme: { mode: "media" },
   targets: [
+    {
+      slug: "settings",
+      state: "rest",
+      themes,
+      reference: generalPage,
+      replica: { url: settings },
+      parts: [
+        { name: "Header", reference: "#business-details div.header-inline-start", replica: `${nthSection(1)} .ui-settings-header` },
+        { name: "Title", reference: "#business-details h2.heading", replica: `${nthSection(1)} .ui-settings-title` },
+        { name: "Description", reference: "#business-details div.section-subheading", replica: `${nthSection(1)} .ui-settings-description` },
+        { name: "Group", reference: "#store-details section.level-2", replica: `${nthSection(2)} .ui-settings-group` },
+        { name: "Row", reference: '#store-details [role="listitem"]:last-child [class*="SettingsItem__wrapper"]', replica: `${nthSection(2)} .ui-settings-row:last-child` },
+        { name: "First row", reference: '#store-details [role="listitem"]:first-child [class*="SettingsItem__wrapper"]', replica: `${nthSection(2)} .ui-settings-row:first-child` },
+        { name: "Single row", reference: '#currency [role="listitem"] [class*="SettingsItem__wrapper"]', replica: `${nthSection(3)} .ui-settings-row` },
+        { name: "Divider", reference: '#store-details [class*="_ListDivider"] hr', replica: `${nthSection(2)} .ui-settings-row:last-child::before` },
+        { name: "Label", reference: '#currency [role="listitem"] span.Polaris-Text--root', replica: `${nthSection(3)} .ui-settings-label` },
+        { name: "Hint", reference: '#currency [class*="SettingsItem__Subtitle"]', replica: `${nthSection(3)} .ui-settings-hint`, ignore: ["height"] },
+      ],
+    },
+    {
+      slug: "settings-layout",
+      state: "rest",
+      themes,
+      reference: generalPage,
+      replica: { url: layout },
+      parts: [
+        { name: "Nav", reference: 'nav[aria-label="Shop settings menu"]', replica: ".ui-settings-layout-nav", ignore: ["height", "padding-top", "padding-bottom"] },
+        { name: "NavItem content", reference: `${navLink("plan")} > div`, replica: navItem("Plan"), ignore: labelWeight },
+        { name: "Panel", reference: "main#AppFrameMain", replica: ".ui-settings-layout-content", ignore: ["height", ...padding, "transition"] },
+        { name: "Column", reference: "s-internal-page div.page-content", replica: ".ui-settings-layout-content > .ui-settings", ignore: ["height"] },
+        { name: "Title", reference: "s-internal-page h1.page-heading", replica: ".ui-settings-layout-title" },
+      ],
+    },
+    {
+      slug: "settings-layout",
+      state: "item-focus-visible",
+      themes,
+      reference: { url: general, setup: [...generalPage.setup, { tabTo: navLink("plan") }, { wait: 300 }] },
+      replica: { url: layout, setup: [{ tabTo: navItem("Plan") }, { wait: 300 }] },
+      parts: [{ name: "NavItem content", reference: `${navLink("plan")} > div`, replica: navItem("Plan"), ignore: labelWeight }],
+    },
+    {
+      slug: "settings-layout",
+      state: "item-active",
+      themes,
+      reference: generalPage,
+      replica: { url: layout },
+      parts: [{ name: "NavItem content", reference: `${navLink("general")} > div`, replica: navItem("General"), ignore: labelWeight }],
+    },
     ...button("primary", customersPage, addCustomer, "variant=primary&children=Add%20customer"),
+    {
+      slug: "button",
+      state: "primary-focus-visible",
+      themes,
+      reference: tab(customersPage, addCustomer),
+      replica: tabReplica("/fixture/button?variant=primary&children=Add%20customer", ".ui-button"),
+      parts: [{ name: "Button", reference: `${addCustomer} :is(a, button).button:visible`, replica: ".ui-button" }],
+    },
+    {
+      slug: "button",
+      state: "primary-focus-pointer",
+      themes,
+      reference: { url: harness, setup: [ready, { wait: 500 }, { click: "#b-primary button.button" }, { mouse: [4, 4] }, { wait: 400 }] },
+      replica: { url: "/fixture/button?variant=primary&children=Save", setup: [{ click: ".ui-button" }, { mouse: [4, 4] }, { wait: 400 }] },
+      parts: [{ name: "Button", reference: "#b-primary button.button", replica: ".ui-button", ignore: ["font-feature-settings"] }],
+    },
+    {
+      slug: "button",
+      state: "critical-focus-visible",
+      themes,
+      reference: tab(runtime, "#b-critical"),
+      replica: tabReplica("/fixture/button?variant=critical&children=Delete", ".ui-button"),
+      parts: [{ name: "Button", reference: "#b-critical button.button", replica: ".ui-button", ignore: ["font-feature-settings"] }],
+    },
+    {
+      slug: "toggle",
+      state: "off-focus-visible",
+      themes,
+      reference: tab(runtime, "#pb-off"),
+      replica: tabReplica("/fixture/toggle?children=Bold", ".ui-toggle"),
+      parts: [
+        { name: "Toggle", reference: "#pb-off button.button", replica: ".ui-toggle", ignore: ["background-color", "outline-style", "outline-width", "outline-color", "font-feature-settings"] },
+        { name: "Fill", reference: "#pb-off span.fill", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "outline-style", "outline-width", "outline-color", "outline-offset", "font-feature-settings"] },
+        { name: "Ring", reference: "#pb-off span.decoration", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "background-color", "box-shadow", "font-feature-settings"] },
+      ],
+    },
+    {
+      slug: "switch",
+      state: "on-focus-visible",
+      themes,
+      reference: tab(createPage, inventorySwitch),
+      replica: tabReplica("/fixture/switch?defaultChecked=true", ".ui-switch"),
+      parts: [
+        { name: "Track", reference: `${inventorySwitch} input`, replica: ".ui-switch" },
+        { name: "Thumb", reference: `${inventorySwitch} input::before`, replica: ".ui-switch-thumb" },
+      ],
+    },
+    {
+      slug: "radio-group",
+      state: "focus-visible",
+      themes,
+      reference: tab(runtime, "#radio"),
+      replica: tabReplica("/fixture/radio-group", ".ui-radio-group-item[data-checked]"),
+      parts: [{ name: "Checked", reference: "#radio input.radio:checked", replica: ".ui-radio-group-item[data-checked]" }],
+    },
+    {
+      slug: "textarea",
+      state: "focus-visible",
+      themes,
+      reference: tab(runtime, "#f-area"),
+      replica: tabReplica("/fixture/textarea?placeholder=Describe&rows=3", ".ui-textarea"),
+      parts: [{ name: "Textarea", reference: "#f-area div.input-wrapper", replica: ".ui-textarea", ignore: ["height", "padding-top", "padding-bottom"] }],
+    },
+    {
+      slug: "input",
+      state: "focus-visible",
+      themes,
+      reference: tab(createPage, 's-internal-text-field[name="title"]'),
+      replica: tabReplica("/fixture/input?placeholder=Short%20sleeve%20t-shirt", ".ui-input"),
+      parts: [{ name: "Input", reference: title, replica: ".ui-input" }],
+    },
+    {
+      slug: "select",
+      state: "focus-visible",
+      themes,
+      reference: tab(generalPage, unitSelect),
+      replica: tabReplica("/fixture/select", ".ui-select-trigger"),
+      parts: [
+        { name: "Trigger", reference: `${unitSelect} div.select`, replica: ".ui-select-trigger" },
+        { name: "Arrow", reference: `${unitSelect} span.select-arrow svg`, replica: ".ui-select-trigger::after", ignore: ["color", "background-color"] },
+      ],
+    },
+    {
+      slug: "checkbox",
+      state: "off-focus-visible",
+      themes,
+      reference: tab(generalPage, `${offCheckbox} input`),
+      replica: tabReplica("/fixture/checkbox", ".ui-checkbox"),
+      parts: [{ name: "Checkbox", reference: `${offCheckbox} .Polaris-Checkbox__Backdrop`, replica: ".ui-checkbox" }],
+    },
+    {
+      slug: "link",
+      state: "focus-visible",
+      themes,
+      reference: tab(checkoutPage, 's-internal-link[href="https://www.shopify.com/shop"]'),
+      replica: tabReplica("/fixture/link?children=Markets&href=%23", ".ui-link"),
+      parts: [{ name: "Link", reference: shopLink, replica: ".ui-link", ignore: content }],
+    },
     ...button("secondary", createPage, addDefinition, "variant=secondary&children=Add%20definition", true),
     ...button("tertiary", generalPage, 's-internal-button[variant="tertiary"]:has-text("View benefits")', "variant=tertiary&children=View%20benefits"),
     ...button("critical", runtime, "#b-critical", "variant=critical&children=Delete"),
@@ -411,6 +602,80 @@ export default {
         { name: "Track", reference: "#progress div.progress", replica: ".ui-progress-track", ignore: ["width"] },
         { name: "Indicator", reference: "#progress div.indicator", replica: ".ui-progress-indicator", ignore: ["width"] },
       ],
+    },
+    {
+      slug: "field",
+      state: "rest",
+      themes,
+      reference: runtime,
+      parts: [
+        { name: "Label", reference: "#f-affix label.label", replica: ".ui-field-label", ignore: ["font-feature-settings"] },
+        { name: "Description", reference: "#f-affix div.field-details", replica: ".ui-field-description", ignore: ["font-feature-settings"] },
+      ],
+    },
+    {
+      slug: "label",
+      state: "rest",
+      themes,
+      reference: runtime,
+      replica: { url: "/fixture/label?children=Weight" },
+      parts: [{ name: "Label", reference: "#f-affix label.label", replica: ".ui-label", ignore: ["font-feature-settings"] }],
+    },
+    {
+      slug: "fieldset",
+      state: "rest",
+      themes,
+      reference: runtime,
+      parts: [{ name: "Legend", reference: "#f-multi div.choice-list-label", replica: ".ui-fieldset-legend", ignore: ["font-feature-settings"] }],
+    },
+    {
+      slug: "input-group",
+      state: "rest",
+      themes,
+      reference: runtime,
+      parts: [
+        { name: "Group", reference: "#f-affix div.input-wrapper", replica: ".ui-input-group", ignore: ["font-feature-settings"] },
+        { name: "Addon", reference: "#f-affix div.connected-right span", replica: ".ui-input-group-addon >> nth=1", ignore: ["font-feature-settings"] },
+      ],
+    },
+    {
+      slug: "number-field",
+      state: "rest",
+      themes,
+      reference: runtime,
+      parts: [{ name: "Group", reference: "#f-number div.input-wrapper", replica: ".ui-number-field-group", ignore: [...padding, "column-gap", "row-gap", "font-feature-settings"] }],
+    },
+    {
+      slug: "alert-dialog",
+      state: "open",
+      themes,
+      reference: { url: harness, setup: [ready, { wait: 500 }, { click: "#f-open button.button" }, { waitFor: "#f-modal dialog.modal" }, { wait: 600 }] },
+      replica: { setup: [{ click: ".ui-button" }, { waitFor: ".ui-alert-dialog-popup" }, { wait: 800 }] },
+      parts: [{ name: "Popup", reference: "#f-modal dialog.modal", replica: ".ui-alert-dialog-popup", compareWidth: true, ignore: ["height", "font-feature-settings"] }],
+    },
+    {
+      slug: "pagination",
+      state: "rest",
+      themes,
+      reference: runtime,
+      replica: { url: pages },
+      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0", ignore: ["font-feature-settings"] }],
+    },
+    {
+      slug: "pagination",
+      state: "hover",
+      themes,
+      reference: { url: harness, setup: [ready, { wait: 500 }, { hover: previous }, { wait: 600 }] },
+      replica: { url: pages, setup: [{ hover: ".ui-pagination-button[data-direction] >> nth=0" }, { wait: 600 }] },
+      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0", ignore: ["font-feature-settings"] }],
+    },
+    {
+      slug: "pagination",
+      state: "focus-visible",
+      themes,
+      reference: tab(runtime, "#f-page"),
+      replica: tabReplica(pages, ".ui-pagination-button[data-direction] >> nth=0"),
+      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0", ignore: ["font-feature-settings"] }],
     },
     {
       slug: "separator",

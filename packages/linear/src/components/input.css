@@ -68,7 +68,20 @@
 
     &[data-size="large"] {
       height: 44px;
+      padding: 12px;
+      border-color: var(--input-large-border);
       border-radius: 10px;
+      background-color: var(--input-large-bg);
+
+      &::placeholder {
+        color: var(--text-quaternary);
+      }
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled], :focus-visible) {
+          border-color: var(--input-large-border-hover);
+        }
+      }
     }
 
     &[data-size="xlarge"] {

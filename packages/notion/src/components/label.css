@@ -3,11 +3,11 @@
     display: inline-flex;
     align-items: baseline;
     gap: 4px;
-    color: var(--c-texPri);
+    color: var(--c-texSec);
     font-family: inherit;
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
-    line-height: 20px;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
   }
 
   .ui-label-required {

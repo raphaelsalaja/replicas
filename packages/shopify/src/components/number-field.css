@@ -26,15 +26,13 @@
     display: inline-flex;
     align-items: center;
     gap: var(--p-space-100);
+    height: var(--p-height-800);
     min-height: 30px;
     padding: 0 5px;
     border-radius: var(--p-border-radius-control);
     corner-shape: var(--p-border-radius-corner-shape);
     background-color: var(--p-color-input-bg-surface);
     box-shadow: var(--p-shadow-input);
-    transition:
-      background-color var(--p-motion-duration-200) var(--p-motion-ease-out),
-      box-shadow var(--p-motion-duration-200) var(--p-motion-ease-out);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {

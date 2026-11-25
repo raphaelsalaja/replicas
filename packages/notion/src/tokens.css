@@ -92,7 +92,7 @@
   --c-shaOutScr: 0px 24px 48px 0px #1919193d, 0px 4px 12px 0px #19191924, 0px 0px 0px 1px #2a1c0012;
   --c-shaTip: 0px 4px 12px -2px #00000014, inset 0px 0px 0px 1px #ffffff0d;
   --c-avaBoxSha: 0 2px 4px #0f0f0f1a;
-  --c-focSha: #2383e291 0px 0px 0px 1px inset, #2383e259 0px 0px 0px 2px;
+  --c-focSha: #f8f8f7 0px 0px 0px 2px, #2383e2 0px 0px 0px 4px, #ffffff40 0px 0px 0px 6px;
   --c-inpBluFocRin: 0px 0px 0px 1px #2383e2 inset, 0px 0px 0px 1px #2383e2;
   --c-inpRedFocRin: 0px 0px 0px 1px #cd3c3a inset, 0px 0px 0px 1px #cd3c3a;
 
@@ -247,6 +247,7 @@
   --duration-drawer: 340ms;
   --duration-expand: 200ms;
   --duration-chevron: 150ms;
+  --duration-checkbox: 200ms;
   --duration-composer: 100ms;
   --duration-scroll-button: 150ms;
   --duration-shimmer-text: 1.68s;
@@ -254,6 +255,7 @@
   --ease-hover: ease-in-out;
   --ease-expand: ease-in-out;
   --ease-chevron: ease-in-out;
+  --ease-checkbox: ease-out;
   --ease-scroll-button: ease-out;
   --ease-highlight: ease-in;
   --ease-tooltip: ease-out;
@@ -351,6 +353,7 @@
   --c-shaOutLg: 0px 0px 0px 1px #383836, 0px 14px 28px -6px #19191933, 0px 2px 4px -1px #1919191e;
   --c-shaOutScr: 0px 0px 0px 1px #383836, 0px 24px 48px 0px #191919a3, 0px 4px 12px 0px #1919198f;
   --c-avaBoxSha: 0 2px 4px #0f0f0f33;
+  --c-focSha: #191919 0px 0px 0px 2px, #2383e2 0px 0px 0px 4px, #191919 0px 0px 0px 6px;
 
   --c-priBla: #fff;
   --c-whi: #000;

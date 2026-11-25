@@ -51,28 +51,35 @@
     }
 
     &[data-direction] {
+      min-height: var(--p-height-700);
       padding: var(--p-space-100);
-      background-color: var(--p-color-button-bg-fill);
+      background-color: transparent;
       color: var(--p-color-icon);
+      transition:
+        background-color var(--duration-button) var(--ease-out-emphasized),
+        box-shadow var(--duration-button) var(--ease-out-emphasized),
+        transform var(--duration-button) var(--ease-out-emphasized);
 
       @media (hover: hover) {
         &:hover:not(:disabled) {
-          background-color: var(--p-color-button-bg-fill-hover);
+          background-color: var(--p-color-bg-fill-transparent-hover);
         }
       }
 
       &:active:not(:disabled) {
-        background-color: var(--p-color-button-bg-fill-active);
+        background-color: var(--p-color-bg-fill-transparent-active);
+      }
+
+      &:focus-visible {
+        outline: 1px auto -webkit-focus-ring-color;
+        outline-offset: 0;
+        background-color: var(--p-color-bg-fill-transparent-hover);
       }
     }
 
     &:disabled {
       color: var(--p-color-icon-disabled);
       cursor: default;
-
-      &[data-direction] {
-        background-color: var(--p-color-bg-fill-disabled);
-      }
     }
 
     & svg {

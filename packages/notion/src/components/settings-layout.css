@@ -5,7 +5,7 @@
     min-height: 0;
     overflow: hidden;
     border-radius: var(--radius-dialog);
-    background-color: var(--c-bacPri);
+    background-color: var(--c-bacEle);
     box-shadow: var(--c-shaOutScr);
     color: var(--c-texPri);
     font-family: inherit;
@@ -32,6 +32,7 @@
   }
 
   .ui-settings-layout-nav-label {
+    box-sizing: border-box;
     padding: 6px 8px;
     color: var(--c-texTer);
     font-size: var(--font-size-mini);
@@ -69,6 +70,9 @@
     }
 
     &:focus-visible {
+      outline: 2px solid transparent;
+      outline-offset: 0;
+      background-color: var(--ca-bacIntTra);
       box-shadow: var(--c-focSha);
     }
   }
