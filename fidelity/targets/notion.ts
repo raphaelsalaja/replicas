@@ -140,6 +140,24 @@ const kbdHint = '[aria-label="Search or ask"] [data-sidebar-screenshot-hide] > d
 const crumb = '[role=button]:has(> div:text-is("Notion AI"))';
 const modelButton = "[data-testid=agent-chat-model-button]";
 
+const bubble = 'div[style*="min-width: 40px; min-height: 40px"] >> nth=0';
+const copyResponse = '[aria-label="Copy response"] >> nth=0';
+const copyTip = '[role=dialog]:text-is("Copy response")';
+const worked = 'div[style*="color: var(--c-texSec)"]:text-is("Worked for 14s")';
+const workedRow = 'div[style*="min-height: 20px; gap: 6px"]:has(div:text-is("Worked for 14s")) >> nth=-1';
+const firstStep = 'div[style*="color: var(--c-texSec)"]:text-is("Searching for Notion templates")';
+const openWorked: Step[] = [
+  ...chat,
+  { evaluate: `(() => { const has = [...document.querySelectorAll("div")].some((d) => d.textContent.trim() === "Searching for Notion templates"); if (!has) [...document.querySelectorAll("div")].find((d) => d.textContent.trim() === "Worked for 14s" && d.getAttribute("style")?.includes("--c-texSec"))?.click(); })()` },
+  { waitFor: firstStep },
+  { wait: 600 },
+  { mouse: [20, 900] },
+];
+const citation = 'a[aria-label^="Citation:"] >> nth=-1';
+const composerBox = "[data-content-editable-leaf=true][role=textbox] >> nth=-1";
+const composer = 'div[style*="border-radius: 16px"]:has([data-content-editable-leaf=true][role=textbox]) >> nth=-1';
+const chatCited: Step[] = [...chat, { waitFor: citation }, { wait: 400 }];
+
 export default {
   style: "notion",
   source: "Notion for Mac 7.35.1",
@@ -559,6 +577,90 @@ export default {
       state: "rest",
       reference: { setup: openProfile },
       parts: [{ name: "Label", reference: preferredName, replica: ".ui-field-label" }],
+    },
+    {
+      slug: "message",
+      state: "user",
+      reference: { setup: chat },
+      replica: { url: "/fixture/message" },
+      parts: [{ name: "Bubble", reference: bubble, replica: '.ui-message[data-from="user"] .ui-message-content', ignore: ["height", "font-size", "line-height"] }],
+    },
+    {
+      slug: "message",
+      state: "action",
+      reference: { setup: chat },
+      replica: { url: "/fixture/message" },
+      parts: [{ name: "Action", reference: copyResponse, replica: ".ui-message-action >> nth=0" }],
+    },
+    {
+      slug: "message",
+      state: "action-hover",
+      reference: { setup: [...chat, { hover: copyResponse }, { wait: 500 }] },
+      replica: { url: "/fixture/message", setup: [{ hover: ".ui-message-action >> nth=0" }, { wait: 500 }] },
+      parts: [{ name: "Action", reference: copyResponse, replica: ".ui-message-action >> nth=0" }],
+    },
+    {
+      slug: "message",
+      state: "action-focus-visible",
+      reference: { setup: [...chat, { tabTo: copyResponse }, { wait: 400 }] },
+      replica: { url: "/fixture/message", setup: [{ tabTo: ".ui-message-action >> nth=0" }, { wait: 400 }] },
+      parts: [{ name: "Action", reference: copyResponse, replica: ".ui-message-action >> nth=0" }],
+    },
+    {
+      slug: "tooltip",
+      state: "action",
+      reference: { setup: [...chat, { hover: copyResponse }, { waitFor: copyTip }, { wait: 400 }] },
+      replica: { setup: [{ hover: '.demo-stage .ui-button:text-is("Search")' }, { waitFor: ".ui-tooltip-popup" }, { wait: 400 }] },
+      parts: [{ name: "Popup", reference: copyTip, replica: ".ui-tooltip-popup", ignore: ["transition"] }],
+    },
+    {
+      slug: "reasoning",
+      state: "rest",
+      reference: { setup: chat },
+      replica: { url: "/fixture/reasoning" },
+      parts: [
+        { name: "Trigger", reference: workedRow, replica: ".ui-reasoning-trigger" },
+        { name: "Title", reference: worked, replica: ".ui-reasoning-title" },
+      ],
+    },
+    {
+      slug: "chain-of-thought",
+      state: "open",
+      reference: { setup: openWorked },
+      replica: { url: "/fixture/chain-of-thought" },
+      parts: [
+        { name: "Title", reference: worked, replica: ".ui-chain-of-thought-title" },
+        { name: "Step Label", reference: firstStep, replica: ".ui-chain-of-thought-step-label >> nth=0" },
+      ],
+    },
+    {
+      slug: "inline-citation",
+      state: "rest",
+      reference: { setup: chatCited },
+      replica: { url: "/fixture/inline-citation" },
+      parts: [{ name: "Icon", reference: `${citation} >> img`, replica: ".ui-inline-citation-trigger :is(svg, img) >> nth=0" }],
+    },
+    {
+      slug: "prompt-input",
+      state: "rest",
+      reference: { setup: chat },
+      replica: { url: "/fixture/prompt-input" },
+      parts: [
+        { name: "Surface", reference: composer, replica: ".ui-prompt-input", ignore: ["height", "font-family"] },
+        { name: "Textarea", reference: composerBox, replica: ".ui-prompt-input-textarea", ignore: ["padding-top"] },
+        { name: "Placeholder", reference: `${composerBox}::after`, replica: ".ui-prompt-input-textarea", ignore: ["height", "min-height", "padding-top", "padding-right", "padding-left"] },
+      ],
+    },
+    {
+      slug: "prompt-input",
+      state: "focus-visible",
+      reference: { setup: [...chat, { tabTo: composerBox }, { wait: 400 }] },
+      replica: { url: "/fixture/prompt-input", setup: [{ tabTo: ".ui-prompt-input-textarea" }, { wait: 400 }] },
+      parts: [
+        { name: "Surface", reference: composer, replica: ".ui-prompt-input", ignore: ["height", "font-family"] },
+        { name: "Textarea", reference: composerBox, replica: ".ui-prompt-input-textarea", ignore: ["padding-top"] },
+        { name: "Placeholder", reference: `${composerBox}::after`, replica: ".ui-prompt-input-textarea", ignore: ["height", "min-height", "padding-top", "padding-right", "padding-left"] },
+      ],
     },
   ],
 } satisfies StyleTargets;
