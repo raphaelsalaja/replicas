@@ -51,6 +51,7 @@
   }
 
   .ui-table-cell {
+    box-sizing: border-box;
     padding: 8px;
     vertical-align: top;
 
@@ -64,6 +65,9 @@
   }
 
   .ui-table[data-variant="bordered"] {
+    font-size: var(--font-size-regular);
+    line-height: 24px;
+
     & .ui-table-row {
       border-bottom-color: var(--bg-4);
     }
@@ -71,6 +75,16 @@
     & .ui-table-head,
     & .ui-table-cell {
       padding: 16px;
+    }
+
+    & .ui-table-cell {
+      color: var(--fg-4);
+      vertical-align: middle;
+    }
+
+    & .ui-table-cell:first-child {
+      padding-left: 0;
+      color: var(--fg-3);
     }
   }
 }

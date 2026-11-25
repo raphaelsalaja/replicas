@@ -1,0 +1,77 @@
+{
+  "style": "visitors",
+  "slug": "tooltip",
+  "state": "open",
+  "theme": "dark",
+  "source": "https://visitors.now",
+  "capturedAt": "2026-11-24T15:08:23.456Z",
+  "parts": {
+    "Popup": {
+      "box": {
+        "width": 77.11,
+        "height": 24
+      },
+      "styles": {
+        "width": "77.1094px",
+        "height": "24px",
+        "min-height": "0px",
+        "padding-top": "4px",
+        "padding-right": "8px",
+        "padding-bottom": "4px",
+        "padding-left": "8px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(187, 188, 195, 1)",
+        "border-right-color": "rgba(187, 188, 195, 1)",
+        "border-bottom-color": "rgba(187, 188, 195, 1)",
+        "border-left-color": "rgba(187, 188, 195, 1)",
+        "border-top-left-radius": "6px",
+        "border-top-right-radius": "6px",
+        "border-bottom-right-radius": "6px",
+        "border-bottom-left-radius": "6px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(187, 188, 195, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.078) 0px 1px 1px 0px, rgba(0, 0, 0, 0.051) 0px 0px 0px 1px",
+        "background-color": "rgba(20, 20, 31, 1)",
+        "background-image": "none",
+        "color": "rgba(187, 188, 195, 1)",
+        "font-size": "12px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "16px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "blur(12px)",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Open Runde"
+      ]
+    }
+  }
+}

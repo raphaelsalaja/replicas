@@ -12,6 +12,7 @@
     justify-content: center;
     min-width: 24px;
     height: 24px;
+    min-height: 24px;
     margin: 0;
     padding: 0 6px;
     border: none;
@@ -58,7 +59,7 @@
   }
 
   .ui-pagination-button[data-direction] {
-    padding: 5px;
+    padding: 0 5px;
 
     @media (hover: hover) {
       &:hover:not(:disabled) {

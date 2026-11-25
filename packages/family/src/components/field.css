@@ -2,11 +2,11 @@
   .ui-field {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
     min-width: 0;
   }
 
   .ui-field-label {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -15,6 +15,7 @@
     font-weight: var(--font-weight-normal);
     line-height: 1.1875rem;
     letter-spacing: var(--letter-spacing-regular);
+    padding-bottom: 0.5rem;
     user-select: none;
 
     & svg {
@@ -28,11 +29,12 @@
   }
 
   .ui-field-item .ui-field-label {
+    padding-bottom: 0;
     color: var(--body-color);
   }
 
   .ui-field-description {
-    margin: 0;
+    margin: 0.5rem 0 0;
     color: var(--body-color-muted);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
@@ -40,6 +42,7 @@
   }
 
   .ui-field-error {
+    margin: 0.5rem 0 0;
     color: var(--danger);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
@@ -53,6 +56,7 @@
     gap: 0.25rem;
 
     & .ui-field-description {
+      margin-top: 0;
       padding-left: 1.875rem;
     }
   }

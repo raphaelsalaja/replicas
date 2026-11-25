@@ -42,6 +42,9 @@
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform: translateX(var(--drawer-swipe-movement-x, 0px));
+    transition:
+      scale var(--duration-fade) var(--ease-out),
+      translate var(--duration-fade) var(--ease-out);
     animation: palermo-drawer-in var(--duration-drawer) var(--ease-drawer) forwards;
 
     &[data-ending-style] {
@@ -59,10 +62,10 @@
 
   .ui-drawer-title {
     margin: 0;
-    color: var(--surface-text-strong);
-    font-size: var(--font-size-regular);
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-regular);
+    line-height: var(--line-height-small);
   }
 }
 

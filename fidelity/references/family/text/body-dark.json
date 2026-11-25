@@ -1,0 +1,77 @@
+{
+  "style": "family",
+  "slug": "text",
+  "state": "body",
+  "theme": "dark",
+  "source": "https://app.family.co/connections",
+  "capturedAt": "2026-11-24T12:26:17.028Z",
+  "parts": {
+    "Text": {
+      "box": {
+        "width": 104.72,
+        "height": 19
+      },
+      "styles": {
+        "width": "104.719px",
+        "height": "19px",
+        "min-height": "auto",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "none",
+        "border-right-style": "none",
+        "border-bottom-style": "none",
+        "border-left-style": "none",
+        "border-top-color": "rgba(255, 255, 255, 1)",
+        "border-right-color": "rgba(255, 255, 255, 1)",
+        "border-bottom-color": "rgba(255, 255, 255, 1)",
+        "border-left-color": "rgba(255, 255, 255, 1)",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "0px",
+        "outline-style": "none",
+        "outline-color": "rgba(255, 255, 255, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "color": "rgba(255, 255, 255, 1)",
+        "font-size": "16px",
+        "font-weight": "500",
+        "font-style": "normal",
+        "line-height": "19px",
+        "letter-spacing": "-0.18px",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": true
+      },
+      "fonts": [
+        "Inter Variable"
+      ]
+    }
+  }
+}

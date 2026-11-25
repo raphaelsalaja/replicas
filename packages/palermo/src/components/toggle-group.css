@@ -17,10 +17,7 @@
     }
 
     & > .ui-toggle {
-      transition:
-        background-color var(--duration-smooth) var(--ease-smooth),
-        box-shadow var(--duration-smooth) var(--ease-smooth),
-        color var(--duration-smooth) var(--ease-smooth);
+      transition: color var(--duration-smooth) var(--ease-smooth);
     }
 
     & > .ui-toggle[data-size="small"] {
