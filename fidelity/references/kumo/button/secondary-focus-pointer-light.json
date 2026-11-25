@@ -4,15 +4,15 @@
   "state": "secondary-focus-pointer",
   "theme": "light",
   "source": "https://kumo-ui.com/components/button",
-  "capturedAt": "2026-11-24T03:57:55.604Z",
+  "capturedAt": "2026-11-25T05:09:13.473Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 96.52,
+        "width": 95,
         "height": 36
       },
       "styles": {
-        "width": "96.5156px",
+        "width": "95px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",

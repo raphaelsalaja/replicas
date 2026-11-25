@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://design.interfere.com/toast",
-  "capturedAt": "2026-11-24T14:17:07.248Z",
+  "capturedAt": "2026-11-25T05:12:56.914Z",
   "parts": {
     "Toast": {
       "box": {
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

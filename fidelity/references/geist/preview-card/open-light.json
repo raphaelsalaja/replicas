@@ -4,15 +4,15 @@
   "state": "open",
   "theme": "light",
   "source": "https://vercel.com/geist/context-card",
-  "capturedAt": "2026-11-24T15:41:28.072Z",
+  "capturedAt": "2026-11-25T05:15:13.735Z",
   "parts": {
     "Card": {
       "box": {
-        "width": 310.33,
+        "width": 317,
         "height": 50
       },
       "styles": {
-        "width": "310.328px",
+        "width": "317px",
         "height": "50px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -56,7 +56,7 @@
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
         "opacity": "1",
-        "transform": "matrix(1, 0, 0, 1, 297.461, 350)",
+        "transform": "matrix(1, 0, 0, 1, 294.5, 350)",
         "filter": "none",
         "backdrop-filter": "none",
         "transition-property": "none",
@@ -75,11 +75,11 @@
     },
     "Content": {
       "box": {
-        "width": 308.33,
+        "width": 315,
         "height": 48
       },
       "styles": {
-        "width": "308.328px",
+        "width": "315px",
         "height": "48px",
         "min-height": "0px",
         "padding-top": "12px",

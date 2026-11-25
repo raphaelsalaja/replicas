@@ -4,7 +4,7 @@
   "state": "item-hover",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/user-profile",
-  "capturedAt": "2026-11-24T02:00:36.998Z",
+  "capturedAt": "2026-11-25T05:08:57.641Z",
   "parts": {
     "NavItem": {
       "box": {
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://vercel.com/geist/tabs",
-  "capturedAt": "2026-11-24T03:05:50.257Z",
+  "capturedAt": "2026-11-25T05:10:44.878Z",
   "parts": {
     "Active": {
       "box": {
-        "width": 41.03,
+        "width": 41,
         "height": 50
       },
       "styles": {
-        "width": "41.0312px",
+        "width": "41px",
         "height": "50px",
         "min-height": "auto",
         "padding-top": "14px",
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "0px",
         "outline-style": "solid",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(10, 10, 10, 1) 0px 0px 0px 2px, rgba(82, 168, 255, 1) 0px 0px 0px 4px",
         "background-color": "rgba(0, 0, 0, 0)",

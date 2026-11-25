@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/toggle-group",
-  "capturedAt": "2026-11-24T03:46:47.390Z",
+  "capturedAt": "2026-11-25T05:10:03.029Z",
   "parts": {
     "Group": {
       "box": {
-        "width": 218.83,
+        "width": 215,
         "height": 28
       },
       "styles": {
-        "width": "218.828px",
+        "width": "215px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -75,11 +75,11 @@
     },
     "Item": {
       "box": {
-        "width": 71.06,
+        "width": 71,
         "height": 28
       },
       "styles": {
-        "width": "71.0625px",
+        "width": "71px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",

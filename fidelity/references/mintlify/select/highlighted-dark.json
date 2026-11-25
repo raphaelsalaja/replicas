@@ -4,15 +4,15 @@
   "state": "highlighted",
   "theme": "dark",
   "source": "https://www.mintlify.com/docs/components/accordions",
-  "capturedAt": "2026-11-24T03:40:53.229Z",
+  "capturedAt": "2026-11-25T05:12:21.502Z",
   "parts": {
     "Item": {
       "box": {
-        "width": 98.56,
+        "width": 99,
         "height": 36
       },
       "styles": {
-        "width": "98.5625px",
+        "width": "99px",
         "height": "36px",
         "min-height": "0px",
         "padding-top": "8px",

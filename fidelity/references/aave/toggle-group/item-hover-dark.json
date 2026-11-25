@@ -4,15 +4,15 @@
   "state": "item-hover",
   "theme": "dark",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T02:17:53.081Z",
+  "capturedAt": "2026-11-25T05:12:05.081Z",
   "parts": {
     "Item": {
       "box": {
-        "width": 77.94,
+        "width": 79,
         "height": 30
       },
       "styles": {
-        "width": "77.9375px",
+        "width": "79px",
         "height": "30px",
         "min-height": "auto",
         "padding-top": "0px",

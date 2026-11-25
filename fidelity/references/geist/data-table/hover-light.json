@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "light",
   "source": "https://vercel.com/geist/table",
-  "capturedAt": "2026-11-24T13:27:50.631Z",
+  "capturedAt": "2026-11-25T05:15:08.968Z",
   "parts": {
     "Cell": {
       "box": {
-        "width": 276.14,
+        "width": 276.64,
         "height": 40
       },
       "styles": {
-        "width": "276.141px",
+        "width": "276.641px",
         "height": "40px",
         "min-height": "0px",
         "padding-top": "10px",

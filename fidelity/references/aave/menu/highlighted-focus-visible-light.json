@@ -4,15 +4,15 @@
   "state": "highlighted-focus-visible",
   "theme": "light",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T03:12:58.671Z",
+  "capturedAt": "2026-11-25T05:12:31.768Z",
   "parts": {
     "Item": {
       "box": {
-        "width": 292.38,
+        "width": 299,
         "height": 28
       },
       "styles": {
-        "width": "292.375px",
+        "width": "299px",
         "height": "28px",
         "min-height": "0px",
         "padding-top": "6px",
@@ -72,7 +72,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "292.375px",
+          "width": "299px",
           "height": "28px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -136,11 +136,11 @@
     },
     "Label": {
       "box": {
-        "width": 280.38,
+        "width": 287,
         "height": 16
       },
       "styles": {
-        "width": "280.375px",
+        "width": "287px",
         "height": "16px",
         "min-height": "auto",
         "padding-top": "0px",

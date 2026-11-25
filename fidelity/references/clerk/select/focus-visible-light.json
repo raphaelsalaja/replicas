@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/organization-profile",
-  "capturedAt": "2026-11-24T02:24:21.370Z",
+  "capturedAt": "2026-11-25T05:11:18.215Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

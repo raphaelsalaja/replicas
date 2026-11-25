@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/pagination",
-  "capturedAt": "2026-11-24T10:57:56.098Z",
+  "capturedAt": "2026-11-25T05:13:12.414Z",
   "parts": {
     "Button": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(-21, 90, 235, 1) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(15, 15, 15, 1)",

@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://kumo-ui.com/components/checkbox",
-  "capturedAt": "2026-11-24T16:04:00.698Z",
+  "capturedAt": "2026-11-25T05:15:04.096Z",
   "parts": {
     "Fieldset": {
       "box": {
-        "width": 256.41,
+        "width": 264,
         "height": 149.88
       },
       "styles": {
-        "width": "256.406px",
+        "width": "264px",
         "height": "149.875px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -75,11 +75,11 @@
     },
     "Legend": {
       "box": {
-        "width": 256.41,
+        "width": 264,
         "height": 21
       },
       "styles": {
-        "width": "256.406px",
+        "width": "264px",
         "height": "21px",
         "min-height": "auto",
         "padding-top": "0px",

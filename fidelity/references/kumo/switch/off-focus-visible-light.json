@@ -4,7 +4,7 @@
   "state": "off-focus-visible",
   "theme": "light",
   "source": "https://kumo-ui.com/components/switch",
-  "capturedAt": "2026-11-24T03:58:12.304Z",
+  "capturedAt": "2026-11-25T05:09:31.188Z",
   "parts": {
     "Track": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(2)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(5, 109, 255, 1) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(229, 229, 229, 1)",

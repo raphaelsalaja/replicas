@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/input-area",
-  "capturedAt": "2026-11-24T03:59:03.931Z",
+  "capturedAt": "2026-11-25T05:10:30.305Z",
   "parts": {
     "Textarea": {
       "box": {
-        "width": 199,
+        "width": 219,
         "height": 79
       },
       "styles": {
-        "width": "199px",
+        "width": "219px",
         "height": "79px",
         "min-height": "auto",
         "padding-top": "8px",
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(233, 233, 233, 0.5) 0px 0px 0px 1.5px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(23, 23, 23, 1)",
@@ -72,7 +72,7 @@
           "right": "auto",
           "bottom": "auto",
           "left": "auto",
-          "width": "175px",
+          "width": "195px",
           "height": "21px",
           "min-height": "0px",
           "padding-top": "0px",

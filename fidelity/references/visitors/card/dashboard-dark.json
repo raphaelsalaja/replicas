@@ -4,7 +4,7 @@
   "state": "dashboard",
   "theme": "dark",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-23T00:00:51.929Z",
+  "capturedAt": "2026-11-25T05:19:24.162Z",
   "parts": {
     "Card": {
       "box": {
@@ -142,11 +142,11 @@
     },
     "Title": {
       "box": {
-        "width": 176.03,
+        "width": 178.09,
         "height": 16
       },
       "styles": {
-        "width": "176.031px",
+        "width": "178.094px",
         "height": "16px",
         "min-height": "auto",
         "padding-top": "0px",

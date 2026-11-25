@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://kumo-ui.com/components/button-group",
-  "capturedAt": "2026-11-24T12:30:03.695Z",
+  "capturedAt": "2026-11-25T05:14:18.643Z",
   "parts": {
     "Group": {
       "box": {
-        "width": 105.77,
+        "width": 106,
         "height": 36
       },
       "styles": {
-        "width": "105.766px",
+        "width": "106px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",

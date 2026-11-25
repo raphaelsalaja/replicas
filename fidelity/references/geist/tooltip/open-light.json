@@ -4,15 +4,15 @@
   "state": "open",
   "theme": "light",
   "source": "https://vercel.com/geist/tooltip",
-  "capturedAt": "2026-11-24T03:30:31.193Z",
+  "capturedAt": "2026-11-25T05:11:29.402Z",
   "parts": {
     "Popup": {
       "box": {
-        "width": 247.02,
+        "width": 248,
         "height": 28.89
       },
       "styles": {
-        "width": "247.016px",
+        "width": "248px",
         "height": "28.8906px",
         "min-height": "0px",
         "padding-top": "6px",
@@ -56,7 +56,7 @@
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
         "opacity": "1",
-        "transform": "matrix(1, 0, 0, 1, -109.508, -38.8906)",
+        "transform": "matrix(1, 0, 0, 1, -110, -38.8906)",
         "filter": "none",
         "backdrop-filter": "none",
         "transition-property": "all",
@@ -72,7 +72,7 @@
           "right": "0px",
           "bottom": "-10px",
           "left": "0px",
-          "width": "247.016px",
+          "width": "248px",
           "height": "10px",
           "min-height": "0px",
           "padding-top": "0px",

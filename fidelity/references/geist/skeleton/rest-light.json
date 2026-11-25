@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/skeleton",
-  "capturedAt": "2026-11-24T03:06:58.108Z",
+  "capturedAt": "2026-11-25T05:12:01.028Z",
   "parts": {
     "Skeleton": {
       "box": {
@@ -116,7 +116,7 @@
           "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
           "font-variation-settings": "normal",
           "opacity": "1",
-          "transform": "matrix(1, 0, 0, 1, -75.4195, 0)",
+          "transform": "matrix(1, 0, 0, 1, -11.7035, 0)",
           "filter": "none",
           "backdrop-filter": "none",
           "transition-property": "all",

@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://vercel.com/geist/command-menu",
-  "capturedAt": "2026-11-24T13:03:05.788Z",
+  "capturedAt": "2026-11-25T05:13:52.583Z",
   "parts": {
     "Popup": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Input": {
       "box": {
-        "width": 568.33,
+        "width": 568,
         "height": 28
       },
       "styles": {
-        "width": "568.328px",
+        "width": "568px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -107,7 +107,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
@@ -139,7 +139,7 @@
           "right": "auto",
           "bottom": "auto",
           "left": "auto",
-          "width": "568.328px",
+          "width": "568px",
           "height": "23px",
           "min-height": "0px",
           "padding-top": "0px",

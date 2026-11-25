@@ -4,7 +4,7 @@
   "state": "highlighted-focus-visible",
   "theme": "light",
   "source": "https://kumo-ui.com/components/select",
-  "capturedAt": "2026-11-24T11:52:40.933Z",
+  "capturedAt": "2026-11-25T05:11:54.000Z",
   "parts": {
     "Highlighted": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(5, 109, 255, 1) 0px 0px 0px 2px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(245, 245, 245, 1)",

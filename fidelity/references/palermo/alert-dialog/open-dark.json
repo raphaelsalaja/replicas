@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/confirm-dialog",
-  "capturedAt": "2026-11-24T04:03:45.240Z",
+  "capturedAt": "2026-11-25T05:10:57.706Z",
   "parts": {
     "Popup": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Title": {
       "box": {
-        "width": 129.09,
+        "width": 136,
         "height": 20
       },
       "styles": {
-        "width": "129.094px",
+        "width": "136px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

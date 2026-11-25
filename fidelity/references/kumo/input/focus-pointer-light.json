@@ -4,15 +4,15 @@
   "state": "focus-pointer",
   "theme": "light",
   "source": "https://kumo-ui.com/components/input",
-  "capturedAt": "2026-11-24T03:58:07.472Z",
+  "capturedAt": "2026-11-25T05:09:26.123Z",
   "parts": {
     "Input": {
       "box": {
-        "width": 190,
+        "width": 234,
         "height": 36
       },
       "styles": {
-        "width": "190px",
+        "width": "234px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(11, 11, 11, 0.5) 0px 0px 0px 1.5px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(255, 255, 255, 1)",
@@ -72,7 +72,7 @@
           "right": "auto",
           "bottom": "auto",
           "left": "auto",
-          "width": "166px",
+          "width": "210px",
           "height": "17px",
           "min-height": "0px",
           "padding-top": "0px",

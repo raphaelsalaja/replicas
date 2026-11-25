@@ -4,15 +4,15 @@
   "state": "open",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/tooltip",
-  "capturedAt": "2026-11-24T11:57:44.267Z",
+  "capturedAt": "2026-11-25T05:12:22.947Z",
   "parts": {
     "Popup": {
       "box": {
-        "width": 44.42,
+        "width": 44.53,
         "height": 30.56
       },
       "styles": {
-        "width": "44.4219px",
+        "width": "44.5312px",
         "height": "30.5625px",
         "min-height": "0px",
         "padding-top": "6px",

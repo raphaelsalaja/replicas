@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/text-shimmer",
-  "capturedAt": "2026-11-24T14:55:03.244Z",
+  "capturedAt": "2026-11-25T05:11:51.515Z",
   "parts": {
     "Shimmer": {
       "box": {
-        "width": 174.98,
+        "width": 176,
         "height": 28
       },
       "styles": {
-        "width": "174.984px",
+        "width": "176px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "4px",

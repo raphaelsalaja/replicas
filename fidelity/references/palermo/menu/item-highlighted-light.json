@@ -4,7 +4,7 @@
   "state": "item-highlighted",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/dropdown-menu",
-  "capturedAt": "2026-11-24T04:03:20.624Z",
+  "capturedAt": "2026-11-25T05:10:31.669Z",
   "parts": {
     "Item": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
         "background-color": "rgba(245, 245, 245, 1)",

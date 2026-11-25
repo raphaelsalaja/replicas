@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://vercel.com/geist/fieldset",
-  "capturedAt": "2026-11-24T12:59:55.261Z",
+  "capturedAt": "2026-11-25T05:12:32.427Z",
   "parts": {
     "Card": {
       "box": {
@@ -142,11 +142,11 @@
     },
     "Title": {
       "box": {
-        "width": 160.03,
+        "width": 161.61,
         "height": 26
       },
       "styles": {
-        "width": "160.031px",
+        "width": "161.609px",
         "height": "26px",
         "min-height": "0px",
         "padding-top": "0px",

@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/empty",
-  "capturedAt": "2026-11-24T11:06:01.294Z",
+  "capturedAt": "2026-11-25T05:13:47.372Z",
   "parts": {
     "Empty": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Title": {
       "box": {
-        "width": 159.84,
+        "width": 159,
         "height": 28
       },
       "styles": {
-        "width": "159.844px",
+        "width": "159px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -142,11 +142,11 @@
     },
     "Description": {
       "box": {
-        "width": 425.16,
+        "width": 419,
         "height": 21
       },
       "styles": {
-        "width": "425.156px",
+        "width": "419px",
         "height": "21px",
         "min-height": "auto",
         "padding-top": "0px",

@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/tabs",
-  "capturedAt": "2026-11-24T03:58:24.988Z",
+  "capturedAt": "2026-11-25T05:09:45.254Z",
   "parts": {
     "Active": {
       "box": {
-        "width": 54.27,
+        "width": 55,
         "height": 32
       },
       "styles": {
-        "width": "54.2656px",
+        "width": "55px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(-21, 90, 235, 1) 0px 0px 0px 2px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(0, 0, 0, 0)",

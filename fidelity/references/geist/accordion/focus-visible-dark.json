@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://vercel.com/geist/collapse",
-  "capturedAt": "2026-11-24T03:06:27.029Z",
+  "capturedAt": "2026-11-25T05:11:27.029Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 114, 245, 1) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(0, 0, 0, 0)",

@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/sign-up",
-  "capturedAt": "2026-11-24T13:53:34.864Z",
+  "capturedAt": "2026-11-25T05:15:15.321Z",
   "parts": {
     "Separator": {
       "box": {
-        "width": 138.75,
+        "width": 138.34,
         "height": 1
       },
       "styles": {
-        "width": "138.75px",
+        "width": "138.344px",
         "height": "1px",
         "min-height": "auto",
         "padding-top": "0px",

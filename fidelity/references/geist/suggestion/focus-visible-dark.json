@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://v0.app/",
-  "capturedAt": "2026-11-24T13:42:00.596Z",
+  "capturedAt": "2026-11-25T05:15:59.767Z",
   "parts": {
     "Suggestion": {
       "box": {
-        "width": 138.27,
+        "width": 132.81,
         "height": 32
       },
       "styles": {
-        "width": "138.266px",
+        "width": "132.812px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(10, 10, 10, 1) 0px 0px 0px 1px, rgba(82, 169, 255, 1) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(26, 26, 26, 1)",
@@ -70,7 +70,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "Liberation Sans"
       ]
     }
   }

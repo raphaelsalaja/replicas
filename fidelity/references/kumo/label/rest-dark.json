@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/label",
-  "capturedAt": "2026-11-24T12:28:33.853Z",
+  "capturedAt": "2026-11-25T05:14:04.226Z",
   "parts": {
     "Label": {
       "box": {
-        "width": 180.2,
+        "width": 179,
         "height": 21
       },
       "styles": {
-        "width": "180.203px",
+        "width": "179px",
         "height": "21px",
         "min-height": "auto",
         "padding-top": "0px",

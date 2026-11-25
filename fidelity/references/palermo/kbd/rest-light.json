@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/kbd",
-  "capturedAt": "2026-11-24T03:46:52.532Z",
+  "capturedAt": "2026-11-25T05:10:08.402Z",
   "parts": {
     "Kbd": {
       "box": {
-        "width": 30.02,
+        "width": 30.14,
         "height": 18
       },
       "styles": {
-        "width": "30.0156px",
+        "width": "30.1406px",
         "height": "18px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -70,7 +70,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

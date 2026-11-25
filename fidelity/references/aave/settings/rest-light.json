@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T02:10:41.237Z",
+  "capturedAt": "2026-11-25T05:08:36.426Z",
   "parts": {
     "Root": {
       "box": {
@@ -142,11 +142,11 @@
     },
     "Title": {
       "box": {
-        "width": 93.23,
+        "width": 94,
         "height": 19.19
       },
       "styles": {
-        "width": "93.2344px",
+        "width": "94px",
         "height": "19.1875px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -477,11 +477,11 @@
     },
     "Text": {
       "box": {
-        "width": 236.64,
+        "width": 242,
         "height": 42.98
       },
       "styles": {
-        "width": "236.641px",
+        "width": "242px",
         "height": "42.9844px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -544,11 +544,11 @@
     },
     "Label": {
       "box": {
-        "width": 236.64,
+        "width": 242,
         "height": 18
       },
       "styles": {
-        "width": "236.641px",
+        "width": "242px",
         "height": "18px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -611,11 +611,11 @@
     },
     "Hint": {
       "box": {
-        "width": 236.64,
+        "width": 242,
         "height": 18.91
       },
       "styles": {
-        "width": "236.641px",
+        "width": "242px",
         "height": "18.9062px",
         "min-height": "auto",
         "padding-top": "0px",

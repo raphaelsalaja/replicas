@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/sign-up",
-  "capturedAt": "2026-11-24T13:53:28.514Z",
+  "capturedAt": "2026-11-25T05:15:08.071Z",
   "parts": {
     "Label": {
       "box": {
-        "width": 86.23,
+        "width": 91.28,
         "height": 17.98
       },
       "styles": {
-        "width": "86.2344px",
+        "width": "91.2812px",
         "height": "17.9844px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -70,7 +70,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

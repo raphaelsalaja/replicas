@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "light",
   "source": "https://kumo-ui.com/components/collapsible",
-  "capturedAt": "2026-11-24T12:28:42.465Z",
+  "capturedAt": "2026-11-25T05:14:12.877Z",
   "parts": {
     "Trigger": {
       "box": {
-        "width": 119.56,
+        "width": 120,
         "height": 21
       },
       "styles": {
-        "width": "119.562px",
+        "width": "120px",
         "height": "21px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "auto",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(0, 0, 0, 0)",

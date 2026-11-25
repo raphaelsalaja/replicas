@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://www.mintlify.com/docs/components/accordions",
-  "capturedAt": "2026-11-24T12:06:10.262Z",
+  "capturedAt": "2026-11-25T05:14:16.639Z",
   "parts": {
     "Trigger": {
       "box": {
-        "width": 86.5,
+        "width": 85.27,
         "height": 36
       },
       "styles": {
-        "width": "86.5px",
+        "width": "85.2656px",
         "height": "36px",
         "min-height": "0px",
         "padding-top": "0px",

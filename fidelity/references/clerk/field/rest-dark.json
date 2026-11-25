@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/sign-up",
-  "capturedAt": "2026-11-24T13:53:33.150Z",
+  "capturedAt": "2026-11-25T05:15:13.405Z",
   "parts": {
     "Field": {
       "box": {
@@ -70,16 +70,16 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     },
     "Label": {
       "box": {
-        "width": 86.23,
+        "width": 91.28,
         "height": 17.98
       },
       "styles": {
-        "width": "86.2344px",
+        "width": "91.2812px",
         "height": "17.9844px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -137,7 +137,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

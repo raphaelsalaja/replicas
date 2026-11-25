@@ -4,15 +4,15 @@
   "state": "open",
   "theme": "dark",
   "source": "https://design.interfere.com/popover",
-  "capturedAt": "2026-11-24T12:55:06.602Z",
+  "capturedAt": "2026-11-25T05:12:31.256Z",
   "parts": {
     "Popup": {
       "box": {
-        "width": 224,
+        "width": 226,
         "height": 197.5
       },
       "styles": {
-        "width": "224px",
+        "width": "226px",
         "height": "197.5px",
         "min-height": "0px",
         "padding-top": "0px",

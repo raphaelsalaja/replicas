@@ -4,15 +4,15 @@
   "state": "green",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/pill-tag",
-  "capturedAt": "2026-11-24T04:15:24.857Z",
+  "capturedAt": "2026-11-25T05:11:17.146Z",
   "parts": {
     "Tag": {
       "box": {
-        "width": 61.64,
+        "width": 64,
         "height": 20
       },
       "styles": {
-        "width": "61.6406px",
+        "width": "64px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "2px",
@@ -75,11 +75,11 @@
     },
     "Label": {
       "box": {
-        "width": 61.64,
+        "width": 64,
         "height": 20
       },
       "styles": {
-        "width": "61.6406px",
+        "width": "64px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "2px",

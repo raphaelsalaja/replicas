@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/note",
-  "capturedAt": "2026-11-24T13:26:53.503Z",
+  "capturedAt": "2026-11-25T05:12:34.431Z",
   "parts": {
     "Banner": {
       "box": {
@@ -140,11 +140,11 @@
     },
     "Description": {
       "box": {
-        "width": 672.17,
+        "width": 670,
         "height": 20
       },
       "styles": {
-        "width": "672.172px",
+        "width": "670px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

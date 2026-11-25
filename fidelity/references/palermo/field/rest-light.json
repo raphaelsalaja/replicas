@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/input",
-  "capturedAt": "2026-11-24T14:55:40.202Z",
+  "capturedAt": "2026-11-25T05:12:29.400Z",
   "parts": {
     "Field": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Label": {
       "box": {
-        "width": 74.59,
+        "width": 75,
         "height": 18
       },
       "styles": {
-        "width": "74.5938px",
+        "width": "75px",
         "height": "18px",
         "min-height": "auto",
         "padding-top": "0px",

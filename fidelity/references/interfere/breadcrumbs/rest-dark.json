@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://design.interfere.com/breadcrumb",
-  "capturedAt": "2026-11-24T10:53:58.705Z",
+  "capturedAt": "2026-11-25T05:11:18.896Z",
   "parts": {
     "List": {
       "box": {
-        "width": 253,
+        "width": 252,
         "height": 28
       },
       "styles": {
-        "width": "253px",
+        "width": "252px",
         "height": "28px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -75,11 +75,11 @@
     },
     "Link": {
       "box": {
-        "width": 52.72,
+        "width": 52,
         "height": 28
       },
       "styles": {
-        "width": "52.7188px",
+        "width": "52px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "4px",
@@ -207,11 +207,11 @@
     },
     "Page": {
       "box": {
-        "width": 104.63,
+        "width": 104,
         "height": 28
       },
       "styles": {
-        "width": "104.625px",
+        "width": "104px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "4px",

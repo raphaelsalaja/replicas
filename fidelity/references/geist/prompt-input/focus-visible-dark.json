@@ -4,16 +4,16 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://v0.app/",
-  "capturedAt": "2026-11-24T13:41:40.004Z",
+  "capturedAt": "2026-11-25T05:15:38.079Z",
   "parts": {
     "Frame": {
       "box": {
         "width": 690,
-        "height": 108
+        "height": 110
       },
       "styles": {
         "width": "690px",
-        "height": "108px",
+        "height": "110px",
         "min-height": "107.5px",
         "padding-top": "12px",
         "padding-right": "12px",
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "Liberation Sans"
       ]
     },
     "Textarea": {
@@ -107,7 +107,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",

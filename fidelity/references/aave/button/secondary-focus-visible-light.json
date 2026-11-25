@@ -4,15 +4,15 @@
   "state": "secondary-focus-visible",
   "theme": "light",
   "source": "https://pro.aave.com",
-  "capturedAt": "2026-11-24T02:17:07.762Z",
+  "capturedAt": "2026-11-25T05:11:09.473Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 83.3,
+        "width": 85,
         "height": 36
       },
       "styles": {
-        "width": "83.2969px",
+        "width": "85px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -72,7 +72,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "83.2969px",
+          "width": "85px",
           "height": "36px",
           "min-height": "0px",
           "padding-top": "0px",

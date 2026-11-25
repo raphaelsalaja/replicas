@@ -4,15 +4,15 @@
   "state": "heading-20",
   "theme": "dark",
   "source": "https://vercel.com/geist/typography",
-  "capturedAt": "2026-11-24T13:57:10.370Z",
+  "capturedAt": "2026-11-25T05:16:45.649Z",
   "parts": {
     "Text": {
       "box": {
-        "width": 525.52,
+        "width": 521.14,
         "height": 26
       },
       "styles": {
-        "width": "525.516px",
+        "width": "521.141px",
         "height": "26px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -70,7 +70,6 @@
         "text": true
       },
       "fonts": [
-        "Geist",
         "Geist"
       ]
     }

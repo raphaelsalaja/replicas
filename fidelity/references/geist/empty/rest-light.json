@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/empty-state",
-  "capturedAt": "2026-11-24T03:07:07.577Z",
+  "capturedAt": "2026-11-25T05:12:11.254Z",
   "parts": {
     "Frame": {
       "box": {
@@ -140,11 +140,11 @@
     },
     "Title": {
       "box": {
-        "width": 30.77,
+        "width": 31.41,
         "height": 24
       },
       "styles": {
-        "width": "30.7656px",
+        "width": "31.4062px",
         "height": "24px",
         "min-height": "auto",
         "padding-top": "0px",

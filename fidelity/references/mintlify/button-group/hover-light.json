@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "light",
   "source": "https://www.mintlify.com/docs/components/accordions",
-  "capturedAt": "2026-11-24T11:13:16.210Z",
+  "capturedAt": "2026-11-25T05:13:22.958Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 121.55,
+        "width": 122,
         "height": 34
       },
       "styles": {
-        "width": "121.547px",
+        "width": "122px",
         "height": "34px",
         "min-height": "auto",
         "padding-top": "6px",

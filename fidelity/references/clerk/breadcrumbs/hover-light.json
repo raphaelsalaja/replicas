@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "light",
   "source": "https://clerk.com/docs/nextjs/getting-started/quickstart",
-  "capturedAt": "2026-11-24T13:48:39.346Z",
+  "capturedAt": "2026-11-25T05:12:17.519Z",
   "parts": {
     "Crumb": {
       "box": {
-        "width": 39.38,
+        "width": 39,
         "height": 20
       },
       "styles": {
-        "width": "39.375px",
+        "width": "39px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

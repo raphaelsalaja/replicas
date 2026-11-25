@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://pro.aave.com/explore/earn",
-  "capturedAt": "2026-11-24T15:19:23.575Z",
+  "capturedAt": "2026-11-25T05:16:13.502Z",
   "parts": {
     "Skeleton": {
       "box": {
@@ -55,7 +55,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
-        "opacity": "0.999317",
+        "opacity": "0.997254",
         "transform": "none",
         "filter": "none",
         "backdrop-filter": "none",

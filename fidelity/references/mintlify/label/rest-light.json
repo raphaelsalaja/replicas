@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://app.mintlify.com/login",
-  "capturedAt": "2026-11-24T03:39:54.048Z",
+  "capturedAt": "2026-11-25T05:10:27.949Z",
   "parts": {
     "Label": {
       "box": {
-        "width": 100.39,
+        "width": 98.8,
         "height": 20
       },
       "styles": {
-        "width": "100.391px",
+        "width": "98.7969px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

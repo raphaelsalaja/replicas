@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/switch",
-  "capturedAt": "2026-11-24T03:36:40.569Z",
+  "capturedAt": "2026-11-25T05:10:46.815Z",
   "parts": {
     "Group": {
       "box": {
-        "width": 148.5,
+        "width": 150,
         "height": 36
       },
       "styles": {
-        "width": "148.5px",
+        "width": "150px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "4px",
@@ -75,11 +75,11 @@
     },
     "Pressed": {
       "box": {
-        "width": 70.38,
+        "width": 70,
         "height": 28
       },
       "styles": {
-        "width": "70.375px",
+        "width": "70px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -142,11 +142,11 @@
     },
     "Item": {
       "box": {
-        "width": 70.13,
+        "width": 72,
         "height": 28
       },
       "styles": {
-        "width": "70.125px",
+        "width": "72px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",

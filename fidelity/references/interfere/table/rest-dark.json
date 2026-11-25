@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://design.interfere.com/table",
-  "capturedAt": "2026-11-24T10:53:49.117Z",
+  "capturedAt": "2026-11-25T05:11:08.694Z",
   "parts": {
     "HeaderRow": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Head": {
       "box": {
-        "width": 201.34,
+        "width": 200.33,
         "height": 36
       },
       "styles": {
-        "width": "201.344px",
+        "width": "200.328px",
         "height": "36px",
         "min-height": "0px",
         "padding-top": "8px",
@@ -142,11 +142,11 @@
     },
     "Cell": {
       "box": {
-        "width": 201.34,
+        "width": 200.33,
         "height": 41
       },
       "styles": {
-        "width": "201.344px",
+        "width": "200.328px",
         "height": "41px",
         "min-height": "0px",
         "padding-top": "10px",

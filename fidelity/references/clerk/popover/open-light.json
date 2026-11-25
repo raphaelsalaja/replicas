@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/user-button",
-  "capturedAt": "2026-11-24T02:39:03.779Z",
+  "capturedAt": "2026-11-25T05:11:28.536Z",
   "parts": {
     "Popup": {
       "box": {
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     },
     "Surface": {
@@ -137,7 +137,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

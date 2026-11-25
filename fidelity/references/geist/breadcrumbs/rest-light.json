@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/breadcrumbs",
-  "capturedAt": "2026-11-24T13:27:33.329Z",
+  "capturedAt": "2026-11-25T05:14:51.249Z",
   "parts": {
     "List": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Crumb": {
       "box": {
-        "width": 59.7,
+        "width": 60,
         "height": 20
       },
       "styles": {
-        "width": "59.7031px",
+        "width": "60px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -142,11 +142,11 @@
     },
     "Current": {
       "box": {
-        "width": 91.69,
+        "width": 91,
         "height": 20
       },
       "styles": {
-        "width": "91.6875px",
+        "width": "91px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

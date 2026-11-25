@@ -4,15 +4,15 @@
   "state": "secondary",
   "theme": "dark",
   "source": "https://design.interfere.com/button",
-  "capturedAt": "2026-11-24T11:06:10.248Z",
+  "capturedAt": "2026-11-25T05:08:45.758Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 87.34,
+        "width": 88,
         "height": 28
       },
       "styles": {
-        "width": "87.3438px",
+        "width": "88px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",

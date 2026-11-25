@@ -4,11 +4,11 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://app.mintlify.com/login",
-  "capturedAt": "2026-11-24T11:20:04.354Z",
+  "capturedAt": "2026-11-25T05:10:25.052Z",
   "parts": {
     "Link": {
       "box": {
-        "width": 74.52,
+        "width": 78.86,
         "height": 22.59
       },
       "styles": {
@@ -75,7 +75,7 @@
     },
     "Underline": {
       "box": {
-        "width": 74.52,
+        "width": 78.86,
         "height": 20.33
       },
       "styles": {

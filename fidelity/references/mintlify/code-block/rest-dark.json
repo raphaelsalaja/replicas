@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://www.mintlify.com/docs/organize/navigation",
-  "capturedAt": "2026-11-24T14:09:01.144Z",
+  "capturedAt": "2026-11-25T05:15:31.465Z",
   "parts": {
     "Block": {
       "box": {
@@ -142,11 +142,11 @@
     },
     "Title": {
       "box": {
-        "width": 175.53,
+        "width": 173.02,
         "height": 24
       },
       "styles": {
-        "width": "175.531px",
+        "width": "173.016px",
         "height": "24px",
         "min-height": "auto",
         "padding-top": "0px",

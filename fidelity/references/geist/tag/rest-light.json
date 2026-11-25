@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/badge",
-  "capturedAt": "2026-11-24T15:41:20.547Z",
+  "capturedAt": "2026-11-25T05:15:01.967Z",
   "parts": {
     "Tag": {
       "box": {
-        "width": 55.11,
+        "width": 55,
         "height": 24
       },
       "styles": {
-        "width": "55.1094px",
+        "width": "55px",
         "height": "24px",
         "min-height": "auto",
         "padding-top": "2px",

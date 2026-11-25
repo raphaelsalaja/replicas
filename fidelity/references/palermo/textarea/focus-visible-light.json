@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/textarea",
-  "capturedAt": "2026-11-24T03:46:42.429Z",
+  "capturedAt": "2026-11-25T05:09:57.906Z",
   "parts": {
     "Textarea": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.02) 0px 1px 2px 0px, rgba(0, 0, 0, 0.02) 0px 2px 4px 0px, rgba(0, 0, 0, 0.051) 0px 0px 0px 1px, rgba(235, 235, 235, 1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.051) 0px 0px 0px 3px",
         "background-color": "rgba(255, 255, 255, 1)",

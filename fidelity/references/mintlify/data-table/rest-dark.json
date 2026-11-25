@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://www.mintlify.com/docs/create/list-table",
-  "capturedAt": "2026-11-24T13:36:01.054Z",
+  "capturedAt": "2026-11-25T05:16:51.113Z",
   "parts": {
     "Head": {
       "box": {
-        "width": 411.94,
+        "width": 409.55,
         "height": 28.5
       },
       "styles": {
-        "width": "411.938px",
+        "width": "409.547px",
         "height": "28.5px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -75,11 +75,11 @@
     },
     "Cell": {
       "box": {
-        "width": 411.94,
+        "width": 409.55,
         "height": 37
       },
       "styles": {
-        "width": "411.938px",
+        "width": "409.547px",
         "height": "37px",
         "min-height": "0px",
         "padding-top": "8.00001px",

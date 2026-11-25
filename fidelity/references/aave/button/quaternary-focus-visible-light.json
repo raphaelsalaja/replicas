@@ -4,15 +4,15 @@
   "state": "quaternary-focus-visible",
   "theme": "light",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T02:17:14.866Z",
+  "capturedAt": "2026-11-25T05:11:19.817Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 181.22,
+        "width": 184,
         "height": 36
       },
       "styles": {
-        "width": "181.219px",
+        "width": "184px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -72,7 +72,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "181.219px",
+          "width": "184px",
           "height": "36px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -135,11 +135,11 @@
     },
     "Trigger": {
       "box": {
-        "width": 181.22,
+        "width": 184,
         "height": 36
       },
       "styles": {
-        "width": "181.219px",
+        "width": "184px",
         "height": "36px",
         "min-height": "0px",
         "padding-top": "0px",

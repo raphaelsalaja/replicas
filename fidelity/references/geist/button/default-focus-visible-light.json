@@ -4,15 +4,15 @@
   "state": "default-focus-visible",
   "theme": "light",
   "source": "https://vercel.com/geist/button",
-  "capturedAt": "2026-11-24T03:04:02.313Z",
+  "capturedAt": "2026-11-25T05:09:04.615Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 78.59,
+        "width": 80,
         "height": 36
       },
       "styles": {
-        "width": "78.5938px",
+        "width": "80px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 1) 0px 0px 0px 2px, rgba(0, 114, 245, 1) 0px 0px 0px 4px",
         "background-color": "rgba(23, 23, 23, 1)",

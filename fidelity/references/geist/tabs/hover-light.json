@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "light",
   "source": "https://vercel.com/geist/tabs",
-  "capturedAt": "2026-11-24T03:05:43.391Z",
+  "capturedAt": "2026-11-25T05:10:38.777Z",
   "parts": {
     "Tab": {
       "box": {
-        "width": 50.75,
+        "width": 50,
         "height": 50
       },
       "styles": {
-        "width": "50.75px",
+        "width": "50px",
         "height": "50px",
         "min-height": "auto",
         "padding-top": "14px",

@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/collapsible",
-  "capturedAt": "2026-11-24T14:54:53.644Z",
+  "capturedAt": "2026-11-25T05:11:42.883Z",
   "parts": {
     "Trigger": {
       "box": {
-        "width": 133.42,
+        "width": 134,
         "height": 26
       },
       "styles": {
-        "width": "133.422px",
+        "width": "134px",
         "height": "26px",
         "min-height": "auto",
         "padding-top": "4px",
