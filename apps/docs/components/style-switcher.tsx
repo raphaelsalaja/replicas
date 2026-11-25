@@ -1,7 +1,8 @@
 "use client";
 
 import { Menu } from "@base-ui/react/menu";
-import { styleIds, styles } from "@/lib/styles";
+import { Switch } from "@base-ui/react/switch";
+import { type StyleId, styleIds, styles } from "@/lib/styles";
 import type { ThemeChoice } from "@/lib/theme";
 import { CheckIcon, ChevronDownIcon } from "./icons";
 import { useDocsPath } from "./nav-link";
@@ -12,6 +13,14 @@ const host = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
 export function StylePicker() {
   const { style } = useStyle();
   const path = useDocsPath();
+
+  const choose = (id: StyleId) => {
+    if (id === style) return;
+    document.cookie = `style=${id}; path=/; max-age=31536000; samesite=lax`;
+    const next = path || "/";
+    if (window.location.pathname === next) window.location.reload();
+    else window.location.assign(next);
+  };
 
   return (
     <Menu.Root>
@@ -24,16 +33,16 @@ export function StylePicker() {
         <Menu.Positioner className="menu-positioner" sideOffset={6} align="start" collisionPadding={8}>
           <Menu.Popup className="menu style-menu">
             {styleIds.map((id) => (
-              <Menu.LinkItem
+              <Menu.Item
                 key={id}
-                href={`/${id}${path}`}
                 className="menu-item"
                 aria-current={id === style ? "true" : undefined}
+                onClick={() => choose(id)}
               >
                 <span className="menu-item-label">{styles[id].name}</span>
                 <span className="menu-item-hint">{host(styles[id].url)}</span>
                 {id === style && <CheckIcon />}
-              </Menu.LinkItem>
+              </Menu.Item>
             ))}
           </Menu.Popup>
         </Menu.Positioner>
@@ -47,6 +56,23 @@ const choices: { value: ThemeChoice; label: string }[] = [
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
 ];
+
+export function GlobalViewSwitch() {
+  const { view, setView } = useStyle();
+
+  return (
+    <label className="view-switch">
+      <Switch.Root
+        className="view-switch-track"
+        checked={view === "global"}
+        onCheckedChange={(checked) => setView(checked ? "global" : "base")}
+      >
+        <Switch.Thumb className="view-switch-thumb" />
+      </Switch.Root>
+      Global View
+    </label>
+  );
+}
 
 export function ThemeSwitch() {
   const { themeChoice, setThemeChoice } = useStyle();
