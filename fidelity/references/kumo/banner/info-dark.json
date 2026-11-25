@@ -4,7 +4,7 @@
   "state": "info",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/banner",
-  "capturedAt": "2026-11-24T10:58:18.094Z",
+  "capturedAt": "2026-11-25T05:13:41.627Z",
   "parts": {
     "Banner": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Title": {
       "box": {
-        "width": 197.89,
+        "width": 202,
         "height": 19.25
       },
       "styles": {
-        "width": "197.891px",
+        "width": "202px",
         "height": "19.25px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -142,11 +142,11 @@
     },
     "Description": {
       "box": {
-        "width": 197.89,
+        "width": 202,
         "height": 17.88
       },
       "styles": {
-        "width": "197.891px",
+        "width": "202px",
         "height": "17.875px",
         "min-height": "auto",
         "padding-top": "0px",

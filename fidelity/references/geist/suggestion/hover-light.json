@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "light",
   "source": "https://v0.app/",
-  "capturedAt": "2026-11-24T13:41:50.487Z",
+  "capturedAt": "2026-11-25T05:15:48.718Z",
   "parts": {
     "Suggestion": {
       "box": {
-        "width": 138.27,
+        "width": 132.81,
         "height": 32
       },
       "styles": {
-        "width": "138.266px",
+        "width": "132.812px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -70,7 +70,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "Liberation Sans"
       ]
     }
   }

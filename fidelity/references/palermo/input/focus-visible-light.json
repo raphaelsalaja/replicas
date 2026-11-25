@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/input",
-  "capturedAt": "2026-11-24T03:44:49.819Z",
+  "capturedAt": "2026-11-25T05:09:25.289Z",
   "parts": {
     "Field": {
       "box": {
@@ -105,7 +105,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",

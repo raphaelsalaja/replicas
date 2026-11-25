@@ -4,15 +4,15 @@
   "state": "open",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/user-profile",
-  "capturedAt": "2026-11-24T02:24:28.310Z",
+  "capturedAt": "2026-11-25T05:11:25.958Z",
   "parts": {
     "Popup": {
       "box": {
-        "width": 113.63,
+        "width": 120.75,
         "height": 29.98
       },
       "styles": {
-        "width": "113.625px",
+        "width": "120.75px",
         "height": "29.9844px",
         "min-height": "0px",
         "padding-top": "2px",
@@ -70,16 +70,16 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     },
     "Item": {
       "box": {
-        "width": 109.63,
+        "width": 116.75,
         "height": 25.98
       },
       "styles": {
-        "width": "109.625px",
+        "width": "116.75px",
         "height": "25.9844px",
         "min-height": "auto",
         "padding-top": "4px",
@@ -139,7 +139,7 @@
           "right": "-4px",
           "bottom": "-1px",
           "left": "-4px",
-          "width": "117.625px",
+          "width": "124.75px",
           "height": "27.9844px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -197,7 +197,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

@@ -4,7 +4,7 @@
   "state": "active-focus-pointer",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/user-profile",
-  "capturedAt": "2026-11-24T02:00:46.699Z",
+  "capturedAt": "2026-11-25T05:09:09.401Z",
   "parts": {
     "Active": {
       "box": {
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

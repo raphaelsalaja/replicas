@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/sign-in",
-  "capturedAt": "2026-11-24T02:39:44.921Z",
+  "capturedAt": "2026-11-25T05:11:56.124Z",
   "parts": {
     "Card": {
       "box": {
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

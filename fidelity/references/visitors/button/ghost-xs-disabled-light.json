@@ -4,15 +4,15 @@
   "state": "ghost-xs-disabled",
   "theme": "light",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-22T23:58:56.356Z",
+  "capturedAt": "2026-11-25T05:09:15.998Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 100.59,
+        "width": 101.48,
         "height": 24
       },
       "styles": {
-        "width": "100.594px",
+        "width": "101.484px",
         "height": "24px",
         "min-height": "0px",
         "padding-top": "0px",

@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/code-block",
-  "capturedAt": "2026-11-24T13:27:04.165Z",
+  "capturedAt": "2026-11-25T05:14:05.411Z",
   "parts": {
     "Block": {
       "box": {
@@ -142,11 +142,11 @@
     },
     "Title": {
       "box": {
-        "width": 51.39,
+        "width": 51,
         "height": 16
       },
       "styles": {
-        "width": "51.3906px",
+        "width": "51px",
         "height": "16px",
         "min-height": "auto",
         "padding-top": "0px",

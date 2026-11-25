@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://design.interfere.com/label",
-  "capturedAt": "2026-11-24T10:54:45.936Z",
+  "capturedAt": "2026-11-25T05:12:04.329Z",
   "parts": {
     "Label": {
       "box": {
-        "width": 178.38,
+        "width": 178,
         "height": 20
       },
       "styles": {
-        "width": "178.375px",
+        "width": "178px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

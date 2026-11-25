@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://www.mintlify.com/docs/components/tree",
-  "capturedAt": "2026-11-24T13:35:34.444Z",
+  "capturedAt": "2026-11-25T05:15:57.750Z",
   "parts": {
     "Tree": {
       "box": {
@@ -142,11 +142,11 @@
     },
     "Name": {
       "box": {
-        "width": 32.34,
+        "width": 32.61,
         "height": 20
       },
       "styles": {
-        "width": "32.3438px",
+        "width": "32.6094px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

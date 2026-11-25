@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/user-profile",
-  "capturedAt": "2026-11-24T02:05:33.074Z",
+  "capturedAt": "2026-11-25T05:08:40.558Z",
   "parts": {
     "Row": {
       "box": {
@@ -70,16 +70,16 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     },
     "Label": {
       "box": {
-        "width": 40.03,
+        "width": 40.42,
         "height": 17.98
       },
       "styles": {
-        "width": "40.0312px",
+        "width": "40.4219px",
         "height": "17.9844px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -137,16 +137,16 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     },
     "Hint": {
       "box": {
-        "width": 134.19,
+        "width": 148.77,
         "height": 17.98
       },
       "styles": {
-        "width": "134.188px",
+        "width": "148.766px",
         "height": "17.9844px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -204,7 +204,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     },
     "Title": {
@@ -271,7 +271,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     },
     "Group": {
@@ -338,7 +338,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

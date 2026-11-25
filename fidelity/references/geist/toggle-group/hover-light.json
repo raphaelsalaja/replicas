@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "light",
   "source": "https://vercel.com/geist/switch",
-  "capturedAt": "2026-11-24T03:36:43.653Z",
+  "capturedAt": "2026-11-25T05:10:50.392Z",
   "parts": {
     "Item": {
       "box": {
-        "width": 70.13,
+        "width": 72,
         "height": 28
       },
       "styles": {
-        "width": "70.125px",
+        "width": "72px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",

@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/collapsible",
-  "capturedAt": "2026-11-24T12:28:39.566Z",
+  "capturedAt": "2026-11-25T05:14:09.859Z",
   "parts": {
     "Trigger": {
       "box": {
-        "width": 119.56,
+        "width": 120,
         "height": 21
       },
       "styles": {
-        "width": "119.562px",
+        "width": "120px",
         "height": "21px",
         "min-height": "0px",
         "padding-top": "0px",

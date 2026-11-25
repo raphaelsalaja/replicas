@@ -4,7 +4,7 @@
   "state": "thumb-focus-visible",
   "theme": "dark",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-24T02:34:50.849Z",
+  "capturedAt": "2026-11-25T05:33:10.099Z",
   "parts": {
     "Thumb": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.059) 0px 1px 3px 0px, rgba(0, 0, 0, 0.059) 0px 8px 16px 0px, rgba(0, 0, 0, 0.02) 0px 0px 0px 1px",
         "background-color": "rgba(20, 20, 31, 1)",

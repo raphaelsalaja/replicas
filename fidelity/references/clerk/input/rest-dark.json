@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/sign-in",
-  "capturedAt": "2026-11-24T02:39:33.278Z",
+  "capturedAt": "2026-11-25T05:09:28.801Z",
   "parts": {
     "Input": {
       "box": {
@@ -73,7 +73,7 @@
           "bottom": "auto",
           "left": "auto",
           "width": "298px",
-          "height": "16px",
+          "height": "15px",
           "min-height": "0px",
           "padding-top": "0px",
           "padding-right": "0px",
@@ -130,7 +130,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

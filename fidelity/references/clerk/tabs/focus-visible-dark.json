@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/organization-profile",
-  "capturedAt": "2026-11-24T02:23:55.403Z",
+  "capturedAt": "2026-11-25T05:10:48.282Z",
   "parts": {
     "Active": {
       "box": {
-        "width": 59.84,
+        "width": 62.25,
         "height": 38.98
       },
       "styles": {
-        "width": "59.8438px",
+        "width": "62.25px",
         "height": "38.9844px",
         "min-height": "auto",
         "padding-top": "10px",
@@ -70,7 +70,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

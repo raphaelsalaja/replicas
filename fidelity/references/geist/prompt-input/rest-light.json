@@ -4,16 +4,16 @@
   "state": "rest",
   "theme": "light",
   "source": "https://v0.app/",
-  "capturedAt": "2026-11-24T16:17:18.251Z",
+  "capturedAt": "2026-11-25T05:15:25.346Z",
   "parts": {
     "Frame": {
       "box": {
         "width": 690,
-        "height": 108
+        "height": 110
       },
       "styles": {
         "width": "690px",
-        "height": "108px",
+        "height": "110px",
         "min-height": "107.5px",
         "padding-top": "12px",
         "padding-right": "12px",
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "Liberation Sans"
       ]
     },
     "Textarea": {

@@ -4,15 +4,15 @@
   "state": "slim-focus-pointer",
   "theme": "light",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-24T02:20:43.572Z",
+  "capturedAt": "2026-11-25T05:28:14.953Z",
   "parts": {
     "Active": {
       "box": {
-        "width": 50,
+        "width": 48.77,
         "height": 20
       },
       "styles": {
-        "width": "50px",
+        "width": "48.7656px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

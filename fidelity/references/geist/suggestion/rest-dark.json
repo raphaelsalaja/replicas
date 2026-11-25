@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://v0.app/",
-  "capturedAt": "2026-11-24T13:41:45.655Z",
+  "capturedAt": "2026-11-25T05:15:45.167Z",
   "parts": {
     "Suggestion": {
       "box": {
-        "width": 138.27,
+        "width": 132.81,
         "height": 32
       },
       "styles": {
-        "width": "138.266px",
+        "width": "132.812px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -70,7 +70,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "Liberation Sans"
       ]
     }
   }

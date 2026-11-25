@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/split-button",
-  "capturedAt": "2026-11-24T04:15:40.619Z",
+  "capturedAt": "2026-11-25T05:11:12.650Z",
   "parts": {
     "Group": {
       "box": {
-        "width": 105.39,
+        "width": 107,
         "height": 28
       },
       "styles": {
-        "width": "105.391px",
+        "width": "107px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",

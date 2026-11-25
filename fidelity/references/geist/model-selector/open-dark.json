@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://v0.app/",
-  "capturedAt": "2026-11-24T13:42:23.709Z",
+  "capturedAt": "2026-11-25T05:16:39.682Z",
   "parts": {
     "Popup": {
       "box": {
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "Liberation Sans"
       ]
     },
     "Item": {
@@ -137,7 +137,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "Liberation Sans"
       ]
     }
   }

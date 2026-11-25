@@ -4,11 +4,11 @@
   "state": "required",
   "theme": "dark",
   "source": "https://www.mintlify.com/docs/components/fields",
-  "capturedAt": "2026-11-24T03:40:21.058Z",
+  "capturedAt": "2026-11-25T05:11:18.861Z",
   "parts": {
     "Tag": {
       "box": {
-        "width": 72.58,
+        "width": 70.41,
         "height": 18
       },
       "styles": {

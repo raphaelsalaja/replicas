@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/organization-profile",
-  "capturedAt": "2026-11-24T02:24:02.114Z",
+  "capturedAt": "2026-11-25T05:10:55.610Z",
   "parts": {
     "Frame": {
       "box": {
@@ -138,7 +138,7 @@
           "bottom": "auto",
           "left": "auto",
           "width": "521px",
-          "height": "16px",
+          "height": "15px",
           "min-height": "0px",
           "padding-top": "0px",
           "padding-right": "0px",
@@ -195,7 +195,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

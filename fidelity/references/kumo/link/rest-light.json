@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://kumo-ui.com/components/link",
-  "capturedAt": "2026-11-24T03:59:05.995Z",
+  "capturedAt": "2026-11-25T05:10:32.371Z",
   "parts": {
     "Link": {
       "box": {
-        "width": 117.47,
+        "width": 115.63,
         "height": 21
       },
       "styles": {
-        "width": "117.469px",
+        "width": "115.625px",
         "height": "21px",
         "min-height": "auto",
         "padding-top": "0px",

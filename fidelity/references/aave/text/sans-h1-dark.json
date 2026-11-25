@@ -4,15 +4,15 @@
   "state": "sans-h1",
   "theme": "dark",
   "source": "https://pro.aave.com/insights",
-  "capturedAt": "2026-11-24T14:59:27.887Z",
+  "capturedAt": "2026-11-25T05:15:13.581Z",
   "parts": {
     "Text": {
       "box": {
-        "width": 575.14,
+        "width": 573,
         "height": 33.59
       },
       "styles": {
-        "width": "575.141px",
+        "width": "573px",
         "height": "33.5938px",
         "min-height": "auto",
         "padding-top": "0px",

@@ -4,7 +4,7 @@
   "state": "trigger-focus-visible",
   "theme": "light",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-24T02:31:56.258Z",
+  "capturedAt": "2026-11-25T05:30:46.271Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(24, 25, 37, 1) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(0, 0, 0, 0)",

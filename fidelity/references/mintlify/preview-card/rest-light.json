@@ -4,11 +4,11 @@
   "state": "rest",
   "theme": "light",
   "source": "https://www.mintlify.com/docs/components/tooltips",
-  "capturedAt": "2026-11-24T12:08:52.076Z",
+  "capturedAt": "2026-11-25T05:14:39.186Z",
   "parts": {
     "Trigger": {
       "box": {
-        "width": 24.78,
+        "width": 24.41,
         "height": 20
       },
       "styles": {

@@ -4,15 +4,15 @@
   "state": "segmented-focus-visible",
   "theme": "dark",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-24T02:29:30.683Z",
+  "capturedAt": "2026-11-25T05:29:01.421Z",
   "parts": {
     "Tab": {
       "box": {
-        "width": 84.34,
+        "width": 82.77,
         "height": 32
       },
       "styles": {
-        "width": "84.3438px",
+        "width": "82.7656px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",

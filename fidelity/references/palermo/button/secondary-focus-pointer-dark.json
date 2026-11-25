@@ -4,15 +4,15 @@
   "state": "secondary-focus-pointer",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/button",
-  "capturedAt": "2026-11-24T03:44:47.301Z",
+  "capturedAt": "2026-11-25T05:09:23.290Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 83.34,
+        "width": 84,
         "height": 28
       },
       "styles": {
-        "width": "83.3438px",
+        "width": "84px",
         "height": "28px",
         "min-height": "28px",
         "padding-top": "0px",

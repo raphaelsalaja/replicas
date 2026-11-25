@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/breadcrumb",
-  "capturedAt": "2026-11-24T14:54:31.835Z",
+  "capturedAt": "2026-11-25T05:11:21.793Z",
   "parts": {
     "Link": {
       "box": {
-        "width": 66.7,
+        "width": 67,
         "height": 28
       },
       "styles": {
-        "width": "66.7031px",
+        "width": "67px",
         "height": "28px",
         "min-height": "28px",
         "padding-top": "0px",
@@ -140,11 +140,11 @@
     },
     "Page": {
       "box": {
-        "width": 165.36,
+        "width": 164,
         "height": 28
       },
       "styles": {
-        "width": "165.359px",
+        "width": "164px",
         "height": "28px",
         "min-height": "28px",
         "padding-top": "0px",

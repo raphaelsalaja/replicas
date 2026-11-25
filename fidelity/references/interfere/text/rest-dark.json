@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://design.interfere.com/text",
-  "capturedAt": "2026-11-24T12:55:36.085Z",
+  "capturedAt": "2026-11-25T05:13:17.476Z",
   "parts": {
     "Text": {
       "box": {
-        "width": 105.31,
+        "width": 105,
         "height": 24
       },
       "styles": {
-        "width": "105.312px",
+        "width": "105px",
         "height": "24px",
         "min-height": "auto",
         "padding-top": "0px",

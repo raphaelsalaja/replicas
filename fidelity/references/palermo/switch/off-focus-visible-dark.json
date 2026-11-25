@@ -4,7 +4,7 @@
   "state": "off-focus-visible",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/switch",
-  "capturedAt": "2026-11-24T04:15:21.660Z",
+  "capturedAt": "2026-11-25T05:09:34.105Z",
   "parts": {
     "Track": {
       "box": {
@@ -40,10 +40,10 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(214, 213, 212, 0.122) 0px 0px 0px 3px",
-        "background-color": "rgba(35, 34, 33, 1)",
+        "background-color": "rgba(90, 88, 85, 1)",
         "background-image": "none",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "16px",

@@ -4,7 +4,7 @@
   "state": "highlighted",
   "theme": "light",
   "source": "https://vercel.com/geist/context-menu",
-  "capturedAt": "2026-11-24T13:01:23.152Z",
+  "capturedAt": "2026-11-25T05:13:44.754Z",
   "parts": {
     "Item": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0.051)",

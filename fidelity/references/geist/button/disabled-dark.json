@@ -4,15 +4,15 @@
   "state": "disabled",
   "theme": "dark",
   "source": "https://vercel.com/geist/button",
-  "capturedAt": "2026-11-24T03:04:16.312Z",
+  "capturedAt": "2026-11-25T05:09:17.050Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 70.59,
+        "width": 72,
         "height": 32
       },
       "styles": {
-        "width": "70.5938px",
+        "width": "72px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",

@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T02:17:43.387Z",
+  "capturedAt": "2026-11-25T05:11:53.548Z",
   "parts": {
     "Group": {
       "box": {
-        "width": 204.77,
+        "width": 208,
         "height": 36
       },
       "styles": {
-        "width": "204.766px",
+        "width": "208px",
         "height": "36px",
         "min-height": "0px",
         "padding-top": "3px",
@@ -76,11 +76,11 @@
     },
     "Item": {
       "box": {
-        "width": 77.94,
+        "width": 79,
         "height": 30
       },
       "styles": {
-        "width": "77.9375px",
+        "width": "79px",
         "height": "30px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -144,11 +144,11 @@
     },
     "Selected": {
       "box": {
-        "width": 61.31,
+        "width": 63,
         "height": 30
       },
       "styles": {
-        "width": "61.3125px",
+        "width": "63px",
         "height": "30px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -211,11 +211,11 @@
     },
     "Highlight": {
       "box": {
-        "width": 61,
+        "width": 63,
         "height": 30
       },
       "styles": {
-        "width": "61px",
+        "width": "63px",
         "height": "30px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -259,7 +259,7 @@
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
         "opacity": "1",
-        "transform": "matrix(1, 0, 0, 1, 81, 3)",
+        "transform": "matrix(1, 0, 0, 1, 82, 3)",
         "filter": "none",
         "backdrop-filter": "none",
         "transition-property": "all",

@@ -4,15 +4,15 @@
   "state": "open",
   "theme": "light",
   "source": "https://design.interfere.com/tooltip",
-  "capturedAt": "2026-11-24T10:54:10.449Z",
+  "capturedAt": "2026-11-25T05:11:27.864Z",
   "parts": {
     "Popup": {
       "box": {
-        "width": 98.63,
+        "width": 103,
         "height": 28
       },
       "styles": {
-        "width": "98.625px",
+        "width": "103px",
         "height": "28px",
         "min-height": "0px",
         "padding-top": "6px",

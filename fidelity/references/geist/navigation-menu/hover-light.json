@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "light",
   "source": "https://vercel.com/",
-  "capturedAt": "2026-11-24T13:27:15.035Z",
+  "capturedAt": "2026-11-25T05:14:28.689Z",
   "parts": {
     "Trigger": {
       "box": {
-        "width": 94.33,
+        "width": 94,
         "height": 32
       },
       "styles": {
-        "width": "94.3281px",
+        "width": "94px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "6px",

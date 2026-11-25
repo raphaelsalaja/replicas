@@ -4,15 +4,15 @@
   "state": "open",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/tooltip",
-  "capturedAt": "2026-11-24T04:03:25.489Z",
+  "capturedAt": "2026-11-25T05:10:36.405Z",
   "parts": {
     "Popup": {
       "box": {
-        "width": 73.77,
+        "width": 73,
         "height": 30
       },
       "styles": {
-        "width": "73.7656px",
+        "width": "73px",
         "height": "30px",
         "min-height": "0px",
         "padding-top": "6px",

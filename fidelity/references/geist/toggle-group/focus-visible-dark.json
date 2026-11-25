@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://vercel.com/geist/switch",
-  "capturedAt": "2026-11-24T03:36:48.818Z",
+  "capturedAt": "2026-11-25T05:10:56.844Z",
   "parts": {
     "Pressed": {
       "box": {
-        "width": 70.38,
+        "width": 70,
         "height": 28
       },
       "styles": {
-        "width": "70.375px",
+        "width": "70px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",

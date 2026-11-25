@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://kumo-ui.com/components/breadcrumbs",
-  "capturedAt": "2026-11-24T10:57:36.107Z",
+  "capturedAt": "2026-11-25T05:12:51.416Z",
   "parts": {
     "List": {
       "box": {
@@ -73,11 +73,11 @@
     },
     "Link": {
       "box": {
-        "width": 39.23,
+        "width": 38,
         "height": 21
       },
       "styles": {
-        "width": "39.2344px",
+        "width": "38px",
         "height": "21px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -205,11 +205,11 @@
     },
     "Page": {
       "box": {
-        "width": 89.86,
+        "width": 89,
         "height": 21
       },
       "styles": {
-        "width": "89.8594px",
+        "width": "89px",
         "height": "21px",
         "min-height": "auto",
         "padding-top": "0px",

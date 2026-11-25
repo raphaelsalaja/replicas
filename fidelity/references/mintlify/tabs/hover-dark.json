@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "dark",
   "source": "https://www.mintlify.com/docs/components/tabs",
-  "capturedAt": "2026-11-24T03:40:24.918Z",
+  "capturedAt": "2026-11-25T05:11:26.295Z",
   "parts": {
     "Tab": {
       "box": {
-        "width": 96.69,
+        "width": 98.02,
         "height": 47
       },
       "styles": {
-        "width": "96.6875px",
+        "width": "98.0156px",
         "height": "47px",
         "min-height": "0px",
         "padding-top": "12px",

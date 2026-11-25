@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://v0.app/",
-  "capturedAt": "2026-11-24T13:42:03.601Z",
+  "capturedAt": "2026-11-25T05:16:02.649Z",
   "parts": {
     "Trigger": {
       "box": {
-        "width": 106.55,
+        "width": 103.91,
         "height": 28
       },
       "styles": {
-        "width": "106.547px",
+        "width": "103.906px",
         "height": "28px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "Liberation Sans"
       ]
     }
   }

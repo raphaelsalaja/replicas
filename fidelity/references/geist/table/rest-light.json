@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/table",
-  "capturedAt": "2026-11-24T03:30:39.205Z",
+  "capturedAt": "2026-11-25T05:12:07.834Z",
   "parts": {
     "Head": {
       "box": {
-        "width": 259.98,
+        "width": 258.69,
         "height": 36
       },
       "styles": {
-        "width": "259.984px",
+        "width": "258.688px",
         "height": "36px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -75,11 +75,11 @@
     },
     "Cell": {
       "box": {
-        "width": 259.98,
+        "width": 258.69,
         "height": 40
       },
       "styles": {
-        "width": "259.984px",
+        "width": "258.688px",
         "height": "40px",
         "min-height": "0px",
         "padding-top": "10px",

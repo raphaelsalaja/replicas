@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://pro.aave.com/watch-address",
-  "capturedAt": "2026-11-24T14:59:09.126Z",
+  "capturedAt": "2026-11-25T05:14:34.786Z",
   "parts": {
     "Empty": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Title": {
       "box": {
-        "width": 153.55,
+        "width": 163,
         "height": 18
       },
       "styles": {
-        "width": "153.547px",
+        "width": "163px",
         "height": "18px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -142,11 +142,11 @@
     },
     "Description": {
       "box": {
-        "width": 378.75,
+        "width": 373,
         "height": 18.89
       },
       "styles": {
-        "width": "378.75px",
+        "width": "373px",
         "height": "18.8906px",
         "min-height": "auto",
         "padding-top": "0px",

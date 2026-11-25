@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/table",
-  "capturedAt": "2026-11-24T10:58:12.868Z",
+  "capturedAt": "2026-11-25T05:13:35.659Z",
   "parts": {
     "Container": {
       "box": {
-        "width": 380.81,
+        "width": 379,
         "height": 181
       },
       "styles": {
-        "width": "380.812px",
+        "width": "379px",
         "height": "181px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -75,11 +75,11 @@
     },
     "Head": {
       "box": {
-        "width": 164.86,
+        "width": 165,
         "height": 45.5
       },
       "styles": {
-        "width": "164.859px",
+        "width": "165px",
         "height": "45.5px",
         "min-height": "0px",
         "padding-top": "12px",
@@ -142,11 +142,11 @@
     },
     "Cell": {
       "box": {
-        "width": 164.86,
+        "width": 165,
         "height": 45.5
       },
       "styles": {
-        "width": "164.859px",
+        "width": "165px",
         "height": "45.5px",
         "min-height": "0px",
         "padding-top": "12px",

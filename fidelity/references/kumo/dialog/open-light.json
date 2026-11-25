@@ -4,16 +4,16 @@
   "state": "open",
   "theme": "light",
   "source": "https://kumo-ui.com/components/dialog",
-  "capturedAt": "2026-11-24T11:53:00.091Z",
+  "capturedAt": "2026-11-25T05:12:11.808Z",
   "parts": {
     "Popup": {
       "box": {
         "width": 384,
-        "height": 188
+        "height": 212
       },
       "styles": {
         "width": "384px",
-        "height": "188px",
+        "height": "212px",
         "min-height": "0px",
         "padding-top": "32px",
         "padding-right": "32px",
@@ -75,11 +75,11 @@
     },
     "Title": {
       "box": {
-        "width": 127.19,
+        "width": 126.25,
         "height": 32
       },
       "styles": {
-        "width": "127.188px",
+        "width": "126.25px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",

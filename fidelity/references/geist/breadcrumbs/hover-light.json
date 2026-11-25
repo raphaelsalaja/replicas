@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "light",
   "source": "https://vercel.com/geist/breadcrumbs",
-  "capturedAt": "2026-11-24T13:27:37.031Z",
+  "capturedAt": "2026-11-25T05:14:54.951Z",
   "parts": {
     "Crumb": {
       "box": {
-        "width": 59.7,
+        "width": 60,
         "height": 20
       },
       "styles": {
-        "width": "59.7031px",
+        "width": "60px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

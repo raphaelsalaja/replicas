@@ -4,15 +4,15 @@
   "state": "primary-focus-visible",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/button",
-  "capturedAt": "2026-11-24T03:44:39.955Z",
+  "capturedAt": "2026-11-25T05:09:15.958Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 64.39,
+        "width": 63,
         "height": 28
       },
       "styles": {
-        "width": "64.3906px",
+        "width": "63px",
         "height": "28px",
         "min-height": "28px",
         "padding-top": "0px",

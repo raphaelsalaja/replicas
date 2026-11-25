@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/empty-state",
-  "capturedAt": "2026-11-24T13:26:40.242Z",
+  "capturedAt": "2026-11-25T05:12:18.042Z",
   "parts": {
     "Link": {
       "box": {
-        "width": 90.13,
+        "width": 89,
         "height": 20
       },
       "styles": {
-        "width": "90.125px",
+        "width": "89px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

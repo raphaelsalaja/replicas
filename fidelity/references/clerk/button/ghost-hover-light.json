@@ -4,15 +4,15 @@
   "state": "ghost-hover",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/organization-profile",
-  "capturedAt": "2026-11-24T02:23:15.536Z",
+  "capturedAt": "2026-11-25T05:10:03.388Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 66.5,
+        "width": 68.05,
         "height": 31.98
       },
       "styles": {
-        "width": "66.5px",
+        "width": "68.0469px",
         "height": "31.9844px",
         "min-height": "auto",
         "padding-top": "7px",
@@ -70,7 +70,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

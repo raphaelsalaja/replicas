@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/tag-input",
-  "capturedAt": "2026-11-24T12:11:50.894Z",
+  "capturedAt": "2026-11-25T05:13:29.451Z",
   "parts": {
     "Frame": {
       "box": {
-        "width": 359.11,
+        "width": 403,
         "height": 37
       },
       "styles": {
-        "width": "359.109px",
+        "width": "403px",
         "height": "37px",
         "min-height": "36px",
         "padding-top": "6px",

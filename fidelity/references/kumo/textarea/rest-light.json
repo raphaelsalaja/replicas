@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://kumo-ui.com/components/input-area",
-  "capturedAt": "2026-11-24T03:58:55.257Z",
+  "capturedAt": "2026-11-25T05:10:21.306Z",
   "parts": {
     "Textarea": {
       "box": {
-        "width": 199,
+        "width": 219,
         "height": 79
       },
       "styles": {
-        "width": "199px",
+        "width": "219px",
         "height": "79px",
         "min-height": "auto",
         "padding-top": "8px",
@@ -72,7 +72,7 @@
           "right": "auto",
           "bottom": "auto",
           "left": "auto",
-          "width": "175px",
+          "width": "195px",
           "height": "21px",
           "min-height": "0px",
           "padding-top": "0px",

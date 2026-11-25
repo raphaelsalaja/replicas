@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://www.mintlify.com/docs/components/accordions",
-  "capturedAt": "2026-11-24T12:10:00.006Z",
+  "capturedAt": "2026-11-25T05:13:54.329Z",
   "parts": {
     "List": {
       "box": {
-        "width": 267.3,
+        "width": 270,
         "height": 16
       },
       "styles": {
-        "width": "267.297px",
+        "width": "270px",
         "height": "16px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -75,11 +75,11 @@
     },
     "Crumb": {
       "box": {
-        "width": 86.25,
+        "width": 87,
         "height": 16
       },
       "styles": {
-        "width": "86.25px",
+        "width": "87px",
         "height": "16px",
         "min-height": "auto",
         "padding-top": "0px",

@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://clerk.com/docs/nextjs/getting-started/quickstart",
-  "capturedAt": "2026-11-24T13:48:56.903Z",
+  "capturedAt": "2026-11-25T05:12:36.996Z",
   "parts": {
     "Crumb": {
       "box": {
-        "width": 39.38,
+        "width": 39,
         "height": 20
       },
       "styles": {
-        "width": "39.375px",
+        "width": "39px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",

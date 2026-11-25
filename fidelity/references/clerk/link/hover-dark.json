@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/sign-in",
-  "capturedAt": "2026-11-24T02:23:36.744Z",
+  "capturedAt": "2026-11-25T05:10:27.055Z",
   "parts": {
     "Link": {
       "box": {
-        "width": 46.59,
+        "width": 48.98,
         "height": 17.98
       },
       "styles": {
-        "width": "46.5938px",
+        "width": "48.9844px",
         "height": "17.9844px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -70,7 +70,7 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

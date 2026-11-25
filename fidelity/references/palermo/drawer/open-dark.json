@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/drawer",
-  "capturedAt": "2026-11-24T14:55:19.728Z",
+  "capturedAt": "2026-11-25T05:12:07.450Z",
   "parts": {
     "Popup": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Title": {
       "box": {
-        "width": 141.72,
+        "width": 141,
         "height": 18
       },
       "styles": {
-        "width": "141.719px",
+        "width": "141px",
         "height": "18px",
         "min-height": "auto",
         "padding-top": "0px",

@@ -4,15 +4,15 @@
   "state": "open",
   "theme": "dark",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T15:13:22.813Z",
+  "capturedAt": "2026-11-25T05:14:27.337Z",
   "parts": {
     "Popup": {
       "box": {
-        "width": 302.38,
+        "width": 309,
         "height": 94
       },
       "styles": {
-        "width": "302.375px",
+        "width": "309px",
         "height": "94px",
         "min-height": "0px",
         "padding-top": "5px",
@@ -76,11 +76,11 @@
     },
     "Item": {
       "box": {
-        "width": 292.38,
+        "width": 299,
         "height": 28
       },
       "styles": {
-        "width": "292.375px",
+        "width": "299px",
         "height": "28px",
         "min-height": "0px",
         "padding-top": "6px",
@@ -140,7 +140,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "292.375px",
+          "width": "299px",
           "height": "28px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -214,16 +214,16 @@
     },
     {
       "property": "opacity (sampled)",
-      "duration": 965,
-      "delay": 3,
+      "duration": 985,
+      "delay": 21,
       "easing": "sampled",
       "from": "1",
       "to": "1"
     },
     {
       "property": "scale (sampled)",
-      "duration": 965,
-      "delay": 3,
+      "duration": 985,
+      "delay": 21,
       "easing": "sampled",
       "from": "1",
       "to": "1"

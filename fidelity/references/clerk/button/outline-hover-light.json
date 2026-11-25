@@ -4,7 +4,7 @@
   "state": "outline-hover",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/sign-in",
-  "capturedAt": "2026-11-24T02:39:27.199Z",
+  "capturedAt": "2026-11-25T05:09:23.603Z",
   "parts": {
     "Button": {
       "box": {
@@ -70,7 +70,7 @@
         "text": false
       },
       "fonts": [
-        ".SF NS"
+        "DejaVu Sans"
       ]
     }
   }

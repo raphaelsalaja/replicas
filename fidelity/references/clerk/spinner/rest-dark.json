@@ -4,12 +4,12 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/organization-profile",
-  "capturedAt": "2026-11-24T02:24:44.619Z",
+  "capturedAt": "2026-11-25T05:11:41.303Z",
   "parts": {
     "Spinner": {
       "box": {
-        "width": 22.63,
-        "height": 22.63
+        "width": 21.86,
+        "height": 21.86
       },
       "styles": {
         "width": "16px",
@@ -56,7 +56,7 @@
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
         "opacity": "1",
-        "transform": "matrix(0.707618, 0.706596, -0.706596, 0.707618, 0, 0)",
+        "transform": "matrix(-0.500485, 0.865745, -0.865745, -0.500485, 0, 0)",
         "filter": "none",
         "backdrop-filter": "none",
         "transition-property": "all",

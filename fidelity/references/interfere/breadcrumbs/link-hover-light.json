@@ -4,15 +4,15 @@
   "state": "link-hover",
   "theme": "light",
   "source": "https://design.interfere.com/breadcrumb",
-  "capturedAt": "2026-11-24T10:54:00.677Z",
+  "capturedAt": "2026-11-25T05:11:21.443Z",
   "parts": {
     "Link": {
       "box": {
-        "width": 52.72,
+        "width": 52,
         "height": 28
       },
       "styles": {
-        "width": "52.7188px",
+        "width": "52px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "4px",

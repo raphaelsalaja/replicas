@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://clerk.com/docs/nextjs/getting-started/quickstart",
-  "capturedAt": "2026-11-24T14:09:39.446Z",
+  "capturedAt": "2026-11-25T05:12:49.067Z",
   "parts": {
     "Kbd": {
       "box": {
-        "width": 26.84,
+        "width": 36,
         "height": 18
       },
       "styles": {
-        "width": "26.8438px",
+        "width": "36px",
         "height": "18px",
         "min-height": "auto",
         "padding-top": "1px",
@@ -70,7 +70,6 @@
         "text": false
       },
       "fonts": [
-        "Lucida Grande",
         ""
       ]
     }

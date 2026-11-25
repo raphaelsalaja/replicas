@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/meter",
-  "capturedAt": "2026-11-24T10:57:33.114Z",
+  "capturedAt": "2026-11-25T05:12:48.512Z",
   "parts": {
     "Label": {
       "box": {
-        "width": 75.47,
+        "width": 75,
         "height": 16
       },
       "styles": {
-        "width": "75.4688px",
+        "width": "75px",
         "height": "16px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -75,11 +75,11 @@
     },
     "Value": {
       "box": {
-        "width": 29.77,
+        "width": 29,
         "height": 18.56
       },
       "styles": {
-        "width": "29.7656px",
+        "width": "29px",
         "height": "18.5625px",
         "min-height": "auto",
         "padding-top": "0px",

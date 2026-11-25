@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/file-tree",
-  "capturedAt": "2026-11-24T13:00:37.971Z",
+  "capturedAt": "2026-11-25T05:13:11.274Z",
   "parts": {
     "Folder": {
       "box": {
@@ -75,11 +75,11 @@
     },
     "Name": {
       "box": {
-        "width": 23.41,
+        "width": 24,
         "height": 28
       },
       "styles": {
-        "width": "23.4062px",
+        "width": "24px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",

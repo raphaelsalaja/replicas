@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "light",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T02:17:56.472Z",
+  "capturedAt": "2026-11-25T05:12:09.178Z",
   "parts": {
     "Group": {
       "box": {
-        "width": 204.77,
+        "width": 208,
         "height": 36
       },
       "styles": {
-        "width": "204.766px",
+        "width": "208px",
         "height": "36px",
         "min-height": "0px",
         "padding-top": "3px",
@@ -76,11 +76,11 @@
     },
     "Selected": {
       "box": {
-        "width": 61.31,
+        "width": 63,
         "height": 30
       },
       "styles": {
-        "width": "61.3125px",
+        "width": "63px",
         "height": "30px",
         "min-height": "auto",
         "padding-top": "0px",

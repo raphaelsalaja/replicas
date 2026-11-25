@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "light",
   "source": "https://clerk.com/docs/nextjs/getting-started/quickstart",
-  "capturedAt": "2026-11-24T13:50:09.026Z",
+  "capturedAt": "2026-11-25T05:13:34.116Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -76,11 +76,11 @@
     "Panel": {
       "box": {
         "width": 694,
-        "height": 4686
+        "height": 4714
       },
       "styles": {
         "width": "694px",
-        "height": "4686px",
+        "height": "4714px",
         "min-height": "0px",
         "padding-top": "0px",
         "padding-right": "0px",

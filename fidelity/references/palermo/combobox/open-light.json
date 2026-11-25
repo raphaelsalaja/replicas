@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/combobox",
-  "capturedAt": "2026-11-24T14:55:31.828Z",
+  "capturedAt": "2026-11-25T05:12:20.480Z",
   "parts": {
     "Popup": {
       "box": {
@@ -107,7 +107,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",

@@ -4,15 +4,15 @@
   "state": "secondary-focus-visible",
   "theme": "light",
   "source": "https://kumo-ui.com/components/button",
-  "capturedAt": "2026-11-24T03:57:50.801Z",
+  "capturedAt": "2026-11-25T05:09:08.041Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 96.52,
+        "width": 95,
         "height": 36
       },
       "styles": {
-        "width": "96.5156px",
+        "width": "95px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(5, 109, 255, 1) 0px 0px 0px 2px, rgba(0, 0, 0, 0.051) 0px 1px 2px 0px",
         "background-color": "rgba(255, 255, 255, 1)",
