@@ -4,15 +4,15 @@
   "state": "ghost-lg",
   "theme": "light",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-23T00:00:57.681Z",
+  "capturedAt": "2026-11-25T05:19:51.177Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 73.64,
+        "width": 72.45,
         "height": 24
       },
       "styles": {
-        "width": "73.6406px",
+        "width": "72.4531px",
         "height": "24px",
         "min-height": "auto",
         "padding-top": "0px",

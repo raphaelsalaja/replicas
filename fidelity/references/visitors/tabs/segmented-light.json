@@ -4,15 +4,15 @@
   "state": "segmented",
   "theme": "light",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-23T00:00:37.965Z",
+  "capturedAt": "2026-11-25T05:18:31.851Z",
   "parts": {
     "List": {
       "box": {
-        "width": 206.75,
+        "width": 205.59,
         "height": 42
       },
       "styles": {
-        "width": "206.75px",
+        "width": "205.594px",
         "height": "42px",
         "min-height": "auto",
         "padding-top": "4px",
@@ -75,11 +75,11 @@
     },
     "Tab": {
       "box": {
-        "width": 108.41,
+        "width": 108.83,
         "height": 32
       },
       "styles": {
-        "width": "108.406px",
+        "width": "108.828px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",
