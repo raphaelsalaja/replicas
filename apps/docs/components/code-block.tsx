@@ -31,7 +31,7 @@ export function CodeBlock({ code, className, plain, fold }: CodeBlockProps) {
       </pre>
       {foldable && (
         <button type="button" className="code-fold" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? "Hide Code" : "Show Code"}
+          <span className="code-fold-pill">{open ? "Hide code" : "Show code"}</span>
         </button>
       )}
     </div>

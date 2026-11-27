@@ -24,8 +24,7 @@ export function StylePicker() {
 
   return (
     <Menu.Root>
-      <Menu.Trigger className="style-picker">
-        <span className="style-picker-label">Style</span>
+      <Menu.Trigger className="style-picker" aria-label={`Style: ${styles[style].name}`}>
         <span className="style-picker-value">{styles[style].name}</span>
         <ChevronDownIcon />
       </Menu.Trigger>

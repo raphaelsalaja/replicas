@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { isStyleId } from "@/lib/styles";
-import { ChevronRightIcon } from "./icons";
 
 export function useDocsPath() {
   const pathname = usePathname();
@@ -27,34 +26,14 @@ export function NavLink({ href, children }: { href: string; children: ReactNode 
   const ref = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    if (active) revealCurrent(ref.current?.closest<HTMLElement>(".sidebar-scroll") ?? null);
+    if (!active) return;
+    const frame = requestAnimationFrame(() => revealCurrent(ref.current?.closest<HTMLElement>(".sidebar-scroll") ?? null));
+    return () => cancelAnimationFrame(frame);
   }, [active]);
 
   return (
     <Link ref={ref} href={href} className="nav-link" aria-current={active ? "page" : undefined}>
       {children}
     </Link>
-  );
-}
-
-export function NavGroup({ title, hrefs, children }: { title: string; hrefs: string[]; children: ReactNode }) {
-  const path = useDocsPath();
-  const current = hrefs.some((href) => isCurrent(path, href));
-  const [initial] = useState(current);
-  const ref = useRef<HTMLDetailsElement>(null);
-
-  useLayoutEffect(() => {
-    if (current && ref.current) ref.current.open = true;
-  }, [current]);
-
-  return (
-    <details ref={ref} className="nav-group" open={initial}>
-      <summary className="nav-label">
-        <span className="nav-label-text">{title}</span>
-        <span className="nav-count">{hrefs.length}</span>
-        <ChevronRightIcon />
-      </summary>
-      <div className="nav-items">{children}</div>
-    </details>
   );
 }

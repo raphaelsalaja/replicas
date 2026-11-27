@@ -22,21 +22,21 @@ type PageActionsProps = {
 
 export function PageActions({ page, task, text, origin, copyLabel = "Copy Markdown", links = [] }: PageActionsProps) {
   const { style } = useStyle();
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
   const url = `${page}.md?style=${style}`;
   const instruction = task.replace("{app}", styles[style].name);
   const prompt = encodeURIComponent(text).length <= LIMIT ? text : `${instruction} Follow the spec at ${origin}${url}`;
 
-  const copy = async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+  const copy = async (value: string, label: string) => {
+    await navigator.clipboard.writeText(value);
+    setCopied(label);
+    setTimeout(() => setCopied(null), 1500);
   };
 
   return (
     <div className="split-button">
-      <button type="button" className="button" onClick={copy}>
-        {copied ? "Copied" : copyLabel}
+      <button type="button" className="button" onClick={() => copy(text, "Copied")}>
+        {copied ?? copyLabel}
       </button>
       <Menu.Root>
         <Menu.Trigger className="button" aria-label="More Actions">
@@ -45,6 +45,9 @@ export function PageActions({ page, task, text, origin, copyLabel = "Copy Markdo
         <Menu.Portal>
           <Menu.Positioner className="menu-positioner" sideOffset={6} align="end" collisionPadding={8}>
             <Menu.Popup className="menu">
+              <Menu.Item className="menu-item" onClick={() => copy(`${window.location.origin}/${style}${page}`, "Link Copied")}>
+                Copy Link
+              </Menu.Item>
               <Menu.LinkItem className="menu-item" href={cursorLink(prompt)}>
                 Open in Cursor
               </Menu.LinkItem>

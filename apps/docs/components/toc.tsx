@@ -26,9 +26,9 @@ export function Toc({
 
   return (
     <aside className="toc" aria-label="On This Page">
-      <p className="toc-label" aria-hidden>
-        On This Page
-      </p>
+      <a href="#top" onClick={(event) => (event.preventDefault(), window.scrollTo({ top: 0 }))}>
+        (Top)
+      </a>
       {entries.map(({ id, title, children }) => (
         <div key={id} className="toc-group">
           <a href={`#${id}`}>{title}</a>

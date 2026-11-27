@@ -9,7 +9,7 @@ import { GlobalViewSwitch, StylePicker, ThemeSwitch } from "./style-switcher";
 
 function Logo() {
   return (
-    <Link href="/" className="logo" translate="no">
+    <Link href="/" className="logo" translate="no" aria-label="Replicas">
       Replicas
     </Link>
   );
@@ -55,16 +55,14 @@ export function SidebarFrame({ search, children }: { search: SearchGroup[]; chil
   return (
     <>
       <header className="header">
-        <Logo />
+        <div className="header-start">
+          <Logo />
+          <StylePicker />
+        </div>
         <div className="header-actions">
           <button type="button" className="search-trigger" onClick={() => setSearching(true)}>
             Search <kbd>⌘K</kbd>
           </button>
-          <StylePicker />
-          <div className="header-settings">
-            <GlobalViewSwitch />
-            <ThemeSwitch />
-          </div>
           <button type="button" className="icon-button" aria-label="Search" onClick={() => setSearching(true)}>
             <SearchIcon />
           </button>
@@ -77,6 +75,11 @@ export function SidebarFrame({ search, children }: { search: SearchGroup[]; chil
       <aside className="sidebar">
         <nav className="sidebar-scroll" aria-label="Main navigation">
           {children}
+          <div className="nav-section sidebar-settings">
+            <div className="nav-heading">Preferences</div>
+            <GlobalViewSwitch />
+            <ThemeSwitch />
+          </div>
         </nav>
       </aside>
 

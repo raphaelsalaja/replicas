@@ -34,14 +34,6 @@ export function ChevronDownIcon() {
   );
 }
 
-export function ChevronRightIcon() {
-  return (
-    <svg {...icon}>
-      <path d="M6.5 4.5L10 8L6.5 11.5" {...stroke} />
-    </svg>
-  );
-}
-
 export function CheckIcon() {
   return (
     <svg {...icon}>
