@@ -39,7 +39,7 @@
       box-shadow: inset 0 0 0 2px var(--purple-2);
     }
 
-    &[data-panel-open]:has(+ * .ui-plan-description) {
+    &[data-open]:has(+ * .ui-plan-description) {
       padding-bottom: 10px;
     }
   }
@@ -95,7 +95,7 @@
       margin-left: auto;
     }
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(270deg);
     }
   }

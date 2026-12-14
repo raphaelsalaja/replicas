@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--overlay-drawer);
-    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    opacity: var(--drawer-dim);
     transition: opacity var(--duration-fade) var(--ease-fade);
 
     &[data-starting-style],
@@ -41,7 +41,6 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform: translateX(var(--drawer-swipe-movement-x, 0px));
     transition:
       scale var(--duration-fade) var(--ease-out),
       translate var(--duration-fade) var(--ease-out);

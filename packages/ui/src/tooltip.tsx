@@ -1,29 +1,29 @@
-import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
+"use client";
+
+import { Tooltip as SdkTooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import type { ReactElement, ReactNode } from "react";
 import { Kbd } from "./kbd";
-import { usePortalContainer } from "./portal";
+import { usePopupContainer } from "./popup";
 
-export const TooltipProvider = BaseTooltip.Provider;
+export function TooltipProvider({ children }: { children: ReactNode }) {
+  return children;
+}
 
 type TooltipProps = {
   children: ReactElement;
   content: ReactNode;
   shortcut?: string;
-  side?: BaseTooltip.Positioner.Props["side"];
+  side?: "top" | "bottom" | "left" | "right";
 };
 
 export function Tooltip({ children, content, shortcut, side = "bottom" }: TooltipProps) {
   return (
-    <BaseTooltip.Root>
-      <BaseTooltip.Trigger render={children} />
-      <BaseTooltip.Portal container={usePortalContainer()}>
-        <BaseTooltip.Positioner side={side} sideOffset={8}>
-          <BaseTooltip.Popup className="ui-tooltip-popup">
-            <span className="ui-tooltip-label">{content}</span>
-            {shortcut ? <Kbd>{shortcut}</Kbd> : null}
-          </BaseTooltip.Popup>
-        </BaseTooltip.Positioner>
-      </BaseTooltip.Portal>
-    </BaseTooltip.Root>
+    <SdkTooltip container={usePopupContainer()}>
+      <TooltipTrigger render={children} />
+      <TooltipContent className="ui-tooltip-popup" side={side} sideOffset={8}>
+        <span className="ui-tooltip-label">{content}</span>
+        {shortcut ? <Kbd>{shortcut}</Kbd> : null}
+      </TooltipContent>
+    </SdkTooltip>
   );
 }

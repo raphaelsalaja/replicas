@@ -65,12 +65,25 @@ export type StyleTargets = {
 
 export type Box = { width: number; height: number };
 
+export type Mark = {
+  kind: "text" | "icon" | "box";
+  tag: string;
+  text?: string;
+  lines?: number;
+  x: number | null;
+  y: number | null;
+  width: number;
+  height: number;
+  styles: Record<string, string>;
+};
+
 export type Fingerprint = {
   box: Box;
   styles: Record<string, string>;
   pseudo: Record<string, Record<string, string>>;
   layout?: { children: number; text: boolean };
   fonts: string[];
+  marks?: Mark[];
 };
 
 export type Animation = {

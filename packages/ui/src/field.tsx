@@ -1,26 +1,31 @@
-import { Field as BaseField } from "@base-ui/react/field";
+import { Field as SdkField, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/react/field";
+import type { ComponentProps } from "react";
 import { Input } from "./input";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Root({ className, ...props }: Omit<BaseField.Root.Props, "className"> & { className?: string }) {
-  return <BaseField.Root className={join("ui-field", className)} {...props} />;
+function Root({
+  className,
+  validationMode: _validationMode,
+  ...props
+}: Omit<ComponentProps<typeof SdkField>, "className"> & { className?: string; validationMode?: string }) {
+  return <SdkField className={join("ui-field", className)} {...props} />;
 }
 
-function Label({ className, ...props }: Omit<BaseField.Label.Props, "className"> & { className?: string }) {
-  return <BaseField.Label className={join("ui-field-label", className)} {...props} />;
+function Label({ className, ...props }: Omit<ComponentProps<typeof FieldLabel>, "className"> & { className?: string }) {
+  return <FieldLabel className={join("ui-field-label", className)} {...props} />;
 }
 
-function Description({ className, ...props }: Omit<BaseField.Description.Props, "className"> & { className?: string }) {
-  return <BaseField.Description className={join("ui-field-description", className)} {...props} />;
+function Description({ className, ...props }: Omit<ComponentProps<typeof FieldDescription>, "className"> & { className?: string }) {
+  return <FieldDescription className={join("ui-field-description", className)} {...props} />;
 }
 
-function FieldError({ className, ...props }: Omit<BaseField.Error.Props, "className"> & { className?: string }) {
-  return <BaseField.Error className={join("ui-field-error", className)} {...props} />;
+function Error({ className, ...props }: Omit<ComponentProps<typeof FieldError>, "className"> & { className?: string }) {
+  return <FieldError className={join("ui-field-error", className)} {...props} />;
 }
 
-function Item({ className, ...props }: Omit<BaseField.Item.Props, "className"> & { className?: string }) {
-  return <BaseField.Item className={join("ui-field-item", className)} {...props} />;
+function Item({ className, ...props }: ComponentProps<"div">) {
+  return <div className={join("ui-field-item", className)} {...props} />;
 }
 
 export const Field = {
@@ -28,7 +33,6 @@ export const Field = {
   Label,
   Control: Input,
   Description,
-  Error: FieldError,
+  Error,
   Item,
-  Validity: BaseField.Validity,
 };

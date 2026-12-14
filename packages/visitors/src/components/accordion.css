@@ -81,7 +81,7 @@
       stroke-width: 2;
     }
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: translateY(2px) rotate(270deg);
     }
   }

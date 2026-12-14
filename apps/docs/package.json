@@ -7,7 +7,6 @@
     "start": "next start"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
     "@replicas/aave": "workspace:*",
     "@replicas/clerk": "workspace:*",
     "@replicas/codex": "workspace:*",
@@ -27,6 +26,8 @@
     "@replicas/stripe": "workspace:*",
     "@replicas/ui": "workspace:*",
     "@replicas/visitors": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.17",
+    "@ui-sdk/react": "0.1.0-beta.17",
     "next": "^16.4.6",
     "nuqs": "^2.10.3",
     "react": "^19.3.1",

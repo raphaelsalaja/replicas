@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: color-mix(in srgb, var(--clerk-background) 28%, transparent);
-    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    opacity: var(--drawer-dim);
     transition: opacity var(--duration-drawer) var(--ease-bezier);
 
     &[data-starting-style],
@@ -41,7 +41,6 @@
     line-height: var(--line-height-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform: translate3d(var(--drawer-swipe-movement-x, 0px), 0, 0);
     transition: transform var(--duration-drawer) var(--ease-bezier);
     will-change: transform;
 

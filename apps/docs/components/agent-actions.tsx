@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "@base-ui/react/menu";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
 import { useState } from "react";
 import { styles } from "@/lib/styles";
 import { CodeBlock } from "./code-block";
@@ -35,34 +35,30 @@ export function PageActions({ page, task, text, origin, copyLabel = "Copy Markdo
 
   return (
     <div className="split-button">
-      <button type="button" className="button" onClick={() => copy(text, "Copied")}>
+      <button type="button" className="ui-button docs-button" data-variant="secondary" data-size="medium" onClick={() => copy(text, "Copied")}>
         {copied ?? copyLabel}
       </button>
-      <Menu.Root>
-        <Menu.Trigger className="button" aria-label="More Actions">
+      <Menu>
+        <MenuTrigger className="ui-button docs-button" data-variant="secondary" data-size="medium" aria-label="More Actions">
           <ChevronDownIcon />
-        </Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Positioner className="menu-positioner" sideOffset={6} align="end" collisionPadding={8}>
-            <Menu.Popup className="menu">
-              <Menu.Item className="menu-item" onClick={() => copy(`${window.location.origin}/${style}${page}`, "Link Copied")}>
-                Copy Link
-              </Menu.Item>
-              <Menu.LinkItem className="menu-item" href={cursorLink(prompt)}>
-                Open in Cursor
-              </Menu.LinkItem>
-              <Menu.LinkItem className="menu-item" href={url} target="_blank" rel="noreferrer">
-                View as Markdown
-              </Menu.LinkItem>
-              {links.map(({ href, label }) => (
-                <Menu.LinkItem key={href} className="menu-item" href={href} target="_blank" rel="noreferrer">
-                  {label}
-                </Menu.LinkItem>
-              ))}
-            </Menu.Popup>
-          </Menu.Positioner>
-        </Menu.Portal>
-      </Menu.Root>
+        </MenuTrigger>
+        <MenuContent className="ui-menu-popup menu" sideOffset={6} align="end">
+          <MenuItem className="ui-menu-item menu-item" onClick={() => copy(`${window.location.origin}/${style}${page}`, "Link Copied")}>
+            Copy Link
+          </MenuItem>
+          <MenuItem className="ui-menu-item menu-item" render={<a href={cursorLink(prompt)} />}>
+            Open in Cursor
+          </MenuItem>
+          <MenuItem className="ui-menu-item menu-item" render={<a href={url} target="_blank" rel="noreferrer" />}>
+            View as Markdown
+          </MenuItem>
+          {links.map(({ href, label }) => (
+            <MenuItem key={href} className="ui-menu-item menu-item" render={<a href={href} target="_blank" rel="noreferrer" />}>
+              {label}
+            </MenuItem>
+          ))}
+        </MenuContent>
+      </Menu>
     </div>
   );
 }
@@ -78,13 +74,19 @@ export function SkillInstall({ origin }: { origin: string }) {
         Each style is also a skill that teaches your agent the whole look: brand, tokens and a recipe for every
         component. Install the {styles[style].name} skill into a project with:
       </p>
-      <CodeBlock code={`mkdir -p .cursor/skills/${name}\ncurl -fsSL ${url} -o .cursor/skills/${name}/SKILL.md`} plain />
+      <CodeBlock
+        title="Terminal"
+        code={`mkdir -p .cursor/skills/${name}\ncurl -fsSL ${url} -o .cursor/skills/${name}/SKILL.md`}
+        plain
+      />
       <div className="agent-actions">
-        <a className="button" href={`/skills/${style}/SKILL.md`} download="SKILL.md">
+        <a className="ui-button docs-button" data-variant="secondary" data-size="medium" href={`/skills/${style}/SKILL.md`} download="SKILL.md">
           Download SKILL.md
         </a>
         <a
-          className="button"
+          className="ui-button docs-button"
+          data-variant="secondary"
+          data-size="medium"
           href={cursorLink(`Install the ${styles[style].name} style skill: save ${url} to .cursor/skills/${name}/SKILL.md.`)}
         >
           Open in Cursor

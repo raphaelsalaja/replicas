@@ -140,7 +140,7 @@
     transition-duration: var(--grok-duration-fast);
     transition-timing-function: var(--grok-ease-standard);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

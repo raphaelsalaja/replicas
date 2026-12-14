@@ -60,7 +60,7 @@
       transform: scale(0.97);
     }
 
-    &[data-panel-open] {
+    &[data-open] {
       color: var(--body-color);
     }
 
@@ -107,7 +107,7 @@
     color: var(--icon-color);
     transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }
@@ -174,7 +174,7 @@
       background: var(--input-background-secondary);
     }
 
-    [data-panel-open] + .ui-chain-of-thought-content > & {
+    [data-open] + .ui-chain-of-thought-content > & {
       animation: family-chain-of-thought-step-enter var(--duration-spring-snappy) var(--ease-spring-snappy) both;
     }
 
@@ -297,7 +297,7 @@
       transition: none;
     }
 
-    [data-panel-open] + .ui-chain-of-thought-content > .ui-chain-of-thought-step {
+    [data-open] + .ui-chain-of-thought-content > .ui-chain-of-thought-step {
       animation: none;
     }
 

@@ -4,7 +4,7 @@
     transition: background-color var(--duration-fast) var(--ease-default);
   }
 
-  .ui-inline-citation-text:has(+ .ui-inline-citation-trigger:is(:hover, [data-popup-open])) {
+  .ui-inline-citation-text:has(+ .ui-inline-citation-trigger:is(:hover, [data-open])) {
     background-color: var(--color-kumo-info-tint);
   }
 
@@ -23,7 +23,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       color: color-mix(in oklab, var(--text-color-kumo-link) 70%, transparent);
     }
 

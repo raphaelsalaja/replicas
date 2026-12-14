@@ -31,7 +31,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       box-shadow: var(--shadow-surface-hover);
     }
 
@@ -69,7 +69,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--ghost-fill-hover);
       box-shadow: none;
     }

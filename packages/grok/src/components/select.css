@@ -41,7 +41,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--grok-bg-hover);
     }
 
@@ -79,7 +79,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: color-mix(in oklab, var(--grok-text-primary) 10%, transparent);
     }
   }

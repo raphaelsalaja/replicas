@@ -63,7 +63,7 @@
 
     &:hover,
     &[data-highlighted],
-    &[data-popup-open] {
+    &[data-open] {
       background: var(--lens-blackberry-black-a03);
       color: var(--lens-text-menu-primary);
     }

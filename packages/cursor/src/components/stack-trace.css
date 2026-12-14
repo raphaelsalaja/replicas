@@ -42,7 +42,7 @@
       }
     }
 
-    &[data-panel-open] .ui-stack-trace-chevron {
+    &[data-open] .ui-stack-trace-chevron {
       opacity: 1;
       transform: rotate(90deg);
     }

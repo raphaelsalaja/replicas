@@ -5,7 +5,7 @@ import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "re
 import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
 import { revealCurrent, useDocsPath } from "./nav-link";
 import { Search, type SearchGroup } from "./search";
-import { GlobalViewSwitch, StylePicker, ThemeSwitch } from "./style-switcher";
+import { StylePicker, ThemeSwitch } from "./style-switcher";
 
 function Logo() {
   return (
@@ -15,7 +15,18 @@ function Logo() {
   );
 }
 
-export function SidebarFrame({ search, children }: { search: SearchGroup[]; children: ReactNode }) {
+type SidebarFrameProps = { search: SearchGroup[]; primary: ReactNode; children: ReactNode };
+
+function Preferences() {
+  return (
+    <div className="sidebar-settings">
+      <div className="nav-heading">Preferences</div>
+      <ThemeSwitch />
+    </div>
+  );
+}
+
+export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
   const [menu, setMenu] = useState(false);
   const [searching, setSearching] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
@@ -55,31 +66,31 @@ export function SidebarFrame({ search, children }: { search: SearchGroup[]; chil
   return (
     <>
       <header className="header">
-        <div className="header-start">
-          <Logo />
-          <StylePicker />
-        </div>
-        <div className="header-actions">
-          <button type="button" className="search-trigger" onClick={() => setSearching(true)}>
-            Search <kbd>⌘K</kbd>
-          </button>
-          <button type="button" className="icon-button" aria-label="Search" onClick={() => setSearching(true)}>
-            <SearchIcon />
-          </button>
-          <button type="button" className="icon-button" aria-label="Open Menu" aria-expanded={menu} onClick={openMenu}>
-            <MenuIcon />
-          </button>
-        </div>
+        <button type="button" className="icon-button" aria-label="Open Menu" aria-expanded={menu} onClick={openMenu}>
+          <MenuIcon />
+        </button>
+        <Logo />
+        <button type="button" className="icon-button" aria-label="Search" onClick={() => setSearching(true)}>
+          <SearchIcon />
+        </button>
       </header>
 
       <aside className="sidebar">
+        <div className="sidebar-top">
+          <div className="sidebar-brand">
+            <Logo />
+          </div>
+          <button type="button" className="ui-button docs-button search-trigger" data-variant="secondary" data-size="medium" onClick={() => setSearching(true)}>
+            <SearchIcon />
+            <span className="search-trigger-label">Search documentation</span>
+            <kbd className="ui-kbd">⌘K</kbd>
+          </button>
+          <StylePicker />
+          <nav aria-label="Overview">{primary}</nav>
+        </div>
         <nav className="sidebar-scroll" aria-label="Main navigation">
           {children}
-          <div className="nav-section sidebar-settings">
-            <div className="nav-heading">Preferences</div>
-            <GlobalViewSwitch />
-            <ThemeSwitch />
-          </div>
+          <Preferences />
         </nav>
       </aside>
 
@@ -93,11 +104,12 @@ export function SidebarFrame({ search, children }: { search: SearchGroup[]; chil
           </div>
           {menu && (
             <nav className="nav-sheet-body" aria-label="Main navigation">
+              <StylePicker />
+              {primary}
               {children}
             </nav>
           )}
           <div className="nav-sheet-foot">
-            <GlobalViewSwitch />
             <ThemeSwitch />
           </div>
         </div>

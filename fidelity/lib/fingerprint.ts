@@ -1,5 +1,5 @@
 import type { CDPSession, Page } from "@playwright/test";
-import { PROPERTIES, PSEUDO_PROPERTIES, probe, settle, startMotion, stopMotion } from "./probe.ts";
+import { marks, PROPERTIES, PSEUDO_PROPERTIES, probe, settle, startMotion, stopMotion } from "./probe.ts";
 import type { Animation, Fingerprint, Part, PseudoState, Step } from "./types.ts";
 
 const expand = (value: string) =>
@@ -57,7 +57,7 @@ export async function fingerprint(
   page: Page,
   part: Part,
   side: Side,
-  options: { force?: PseudoState[]; screenshot?: string } = {},
+  options: { force?: PseudoState[]; screenshot?: string; marks?: boolean } = {},
 ): Promise<Fingerprint | null> {
   const [, selector, pseudoElement] = part[side].match(/^(.*?)(::before|::after)?$/) ?? [];
   const locator = page.locator(selector).first();
@@ -97,8 +97,9 @@ export async function fingerprint(
         .map((font) => font.familyName);
     }
 
+    const painted = options.marks && !pseudoElement ? await locator.evaluate(marks) : undefined;
     if (options.screenshot) await locator.screenshot({ path: options.screenshot, animations: "disabled", caret: "hide" });
-    return { ...read, fonts };
+    return { ...read, fonts, ...(painted ? { marks: painted } : {}) };
   } finally {
     if (options.force?.length) {
       const id = await nodeId(cdp, tagged).catch(() => undefined);

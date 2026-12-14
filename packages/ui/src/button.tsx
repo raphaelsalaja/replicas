@@ -1,12 +1,14 @@
-import { Button as BaseButton } from "@base-ui/react/button";
+import { Button as SdkButton } from "@ui-sdk/react/button";
+import type { ComponentProps, ReactNode } from "react";
 import { join } from "./utils";
 
-export type ButtonProps = Omit<BaseButton.Props, "className"> & {
+export type ButtonProps = Omit<ComponentProps<typeof SdkButton>, "className"> & {
   className?: string;
   variant?: string;
   size?: string;
   iconOnly?: boolean;
   loading?: boolean;
+  nativeButton?: boolean;
 };
 
 export function Button({
@@ -16,11 +18,12 @@ export function Button({
   iconOnly = false,
   loading = false,
   disabled,
+  nativeButton: _nativeButton,
   children,
   ...props
 }: ButtonProps) {
   return (
-    <BaseButton
+    <SdkButton
       className={join("ui-button", className)}
       data-variant={variant}
       data-size={size}
@@ -32,7 +35,7 @@ export function Button({
       {...props}
     >
       {loading ? <span className="ui-button-spinner" aria-hidden /> : null}
-      {children}
-    </BaseButton>
+      {children as ReactNode}
+    </SdkButton>
   );
 }

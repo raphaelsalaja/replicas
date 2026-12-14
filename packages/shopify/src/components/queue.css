@@ -71,7 +71,7 @@
     transform: rotate(90deg);
     transition: transform var(--duration-sidekick-chevron) var(--p-motion-ease);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(-90deg);
     }
   }

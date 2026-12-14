@@ -71,7 +71,7 @@
     }
   }
 
-  .ui-file-tree-folder-trigger[data-panel-open] .ui-file-tree-chevron {
+  .ui-file-tree-folder-trigger[data-open] .ui-file-tree-chevron {
     rotate: 90deg;
   }
 

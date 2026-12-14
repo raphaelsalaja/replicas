@@ -34,7 +34,7 @@
       padding-right: 7px;
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--cursor-bg-tertiary);
     }
 

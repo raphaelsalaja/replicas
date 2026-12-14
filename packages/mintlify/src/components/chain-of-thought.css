@@ -91,7 +91,7 @@
     transition: rotate var(--duration-accordion) var(--ease-in-out);
   }
 
-  .ui-chain-of-thought-trigger[data-panel-open] .ui-chain-of-thought-chevron {
+  .ui-chain-of-thought-trigger[data-open] .ui-chain-of-thought-chevron {
     rotate: 90deg;
   }
 

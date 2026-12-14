@@ -36,7 +36,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--grok-bg-active);
       color: var(--grok-text-primary);
     }

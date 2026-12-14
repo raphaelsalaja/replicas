@@ -183,7 +183,7 @@
       color: var(--text-color-icon-alpha-pressed);
     }
 
-    &:is([data-popup-open], [aria-expanded="true"]):not([data-disabled]) {
+    &:is([data-open], [aria-expanded="true"]):not([data-disabled]) {
       background-color: var(--background-color-default);
       box-shadow: var(--shadow-xs-selected);
     }

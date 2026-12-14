@@ -1,16 +1,14 @@
-import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
+import { FieldLegend, FieldSet } from "@ui-sdk/react/field";
+import type { ComponentProps } from "react";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Root({ className, ...props }: Omit<BaseFieldset.Root.Props, "className"> & { className?: string }) {
-  return <BaseFieldset.Root className={join("ui-fieldset", className)} {...props} />;
+function Root({ className, ...props }: Omit<ComponentProps<typeof FieldSet>, "className"> & { className?: string }) {
+  return <FieldSet className={join("ui-fieldset", className)} {...props} />;
 }
 
-function Legend({ className, ...props }: Omit<BaseFieldset.Legend.Props, "className"> & { className?: string }) {
-  return <BaseFieldset.Legend className={join("ui-fieldset-legend", className)} {...props} />;
+function Legend({ className, ...props }: Omit<ComponentProps<typeof FieldLegend>, "className"> & { className?: string }) {
+  return <FieldLegend className={join("ui-fieldset-legend", className)} {...props} />;
 }
 
-export const Fieldset = {
-  Root,
-  Legend,
-};
+export const Fieldset = { Root, Legend };

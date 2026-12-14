@@ -1,5 +1,4 @@
-import { Radio as BaseRadio } from "@base-ui/react/radio";
-import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
+import { Radio, RadioGroup as SdkRadioGroup, RadioIndicator } from "@ui-sdk/react/radio";
 import type { ComponentProps, ReactNode } from "react";
 import { join } from "./utils";
 
@@ -23,24 +22,24 @@ function Description({ className, ...props }: ComponentProps<"p">) {
   return <p className={join("ui-question-description", className)} {...props} />;
 }
 
-function Options<Value>({ className, ...props }: Omit<BaseRadioGroup.Props<Value>, "className"> & { className?: string }) {
-  return <BaseRadioGroup className={join("ui-question-options", className)} {...props} />;
+function Options({ className, ...props }: Omit<ComponentProps<typeof SdkRadioGroup>, "className"> & { className?: string }) {
+  return <SdkRadioGroup className={join("ui-question-options", className)} {...props} />;
 }
 
-type OptionProps<Value> = Omit<BaseRadio.Root.Props<Value>, "className"> & {
+type OptionProps = Omit<ComponentProps<typeof Radio>, "className"> & {
   className?: string;
   description?: ReactNode;
   shortcut?: ReactNode;
 };
 
-function Option<Value>({ className, description, shortcut, children, ...props }: OptionProps<Value>) {
+function Option({ className, description, shortcut, children, ...props }: OptionProps) {
   return (
     <label className={join("ui-question-option", className)}>
-      <BaseRadio.Root className="ui-question-radio" {...props}>
-        <BaseRadio.Indicator className="ui-question-indicator" />
-      </BaseRadio.Root>
+      <Radio className="ui-question-radio" {...props}>
+        <RadioIndicator className="ui-question-indicator" />
+      </Radio>
       <span className="ui-question-option-body">
-        <span className="ui-question-option-label">{children}</span>
+        <span className="ui-question-option-label">{children as ReactNode}</span>
         {description ? <span className="ui-question-option-description">{description}</span> : null}
       </span>
       {shortcut ? <kbd className="ui-question-shortcut">{shortcut}</kbd> : null}

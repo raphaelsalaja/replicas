@@ -1,19 +1,19 @@
-import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import type { ComponentProps, ReactNode } from "react";
 import { join } from "./utils";
 
-function Root({ className, ...props }: Omit<BaseCollapsible.Root.Props, "className"> & { className?: string }) {
-  return <BaseCollapsible.Root className={join("ui-stack-trace", className)} {...props} />;
+function Root({ className, ...props }: Omit<ComponentProps<typeof Collapsible>, "className"> & { className?: string }) {
+  return <Collapsible className={join("ui-stack-trace", className)} {...props} />;
 }
 
-type TriggerProps = Omit<BaseCollapsible.Trigger.Props, "className"> & {
+type TriggerProps = Omit<ComponentProps<typeof CollapsibleTrigger>, "className"> & {
   className?: string;
   icon?: ReactNode;
 };
 
 function Trigger({ className, icon, children, ...props }: TriggerProps) {
   return (
-    <BaseCollapsible.Trigger className={join("ui-stack-trace-trigger", className)} {...props}>
+    <CollapsibleTrigger className={join("ui-stack-trace-trigger", className)} {...props}>
       <span className="ui-stack-trace-icon" aria-hidden>
         {icon ?? (
           <svg viewBox="0 0 16 16" fill="none">
@@ -22,16 +22,16 @@ function Trigger({ className, icon, children, ...props }: TriggerProps) {
           </svg>
         )}
       </span>
-      <span className="ui-stack-trace-title">{children}</span>
+      <span className="ui-stack-trace-title">{children as ReactNode}</span>
       <svg className="ui-stack-trace-chevron" viewBox="0 0 16 16" fill="none" aria-hidden>
         <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-    </BaseCollapsible.Trigger>
+    </CollapsibleTrigger>
   );
 }
 
-function Content({ className, ...props }: Omit<BaseCollapsible.Panel.Props, "className"> & { className?: string }) {
-  return <BaseCollapsible.Panel className={join("ui-stack-trace-content", className)} {...props} />;
+function Content({ className, ...props }: Omit<ComponentProps<typeof CollapsiblePanel>, "className"> & { className?: string }) {
+  return <CollapsiblePanel className={join("ui-stack-trace-content", className)} {...props} />;
 }
 
 type ErrorProps = ComponentProps<"p"> & { type?: ReactNode };

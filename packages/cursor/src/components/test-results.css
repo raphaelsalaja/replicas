@@ -124,7 +124,7 @@
       box-shadow: inset 0 0 0 1px var(--focus-ring);
     }
 
-    &[data-panel-open] .ui-test-results-chevron {
+    &[data-open] .ui-test-results-chevron {
       transform: rotate(90deg);
     }
   }

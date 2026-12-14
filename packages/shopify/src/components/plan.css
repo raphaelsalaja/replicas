@@ -49,7 +49,7 @@
       background-color var(--p-motion-duration-150) ease-out,
       padding-bottom var(--p-motion-duration-400) cubic-bezier(.4, 0, .2, 1);
 
-    &[data-panel-open] {
+    &[data-open] {
       padding-block-end: var(--p-space-100);
     }
 
@@ -59,7 +59,7 @@
     }
 
     @media (hover: hover) {
-      &:not([data-panel-open]):hover {
+      &:not([data-open]):hover {
         background-color: var(--p-color-bg-surface-hover);
       }
     }
@@ -109,7 +109,7 @@
     transform: rotate(90deg);
     transition: transform var(--duration-sidekick-chevron) var(--p-motion-ease);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(-90deg);
     }
   }

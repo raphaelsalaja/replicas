@@ -1,4 +1,4 @@
-import { Button as BaseButton } from "@base-ui/react/button";
+import { Button as SdkButton } from "@ui-sdk/react/button";
 import type { ComponentProps, ReactNode } from "react";
 import { join } from "./utils";
 
@@ -6,18 +6,18 @@ function List({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-suggestion-list", className)} {...props} />;
 }
 
-type ItemProps = Omit<BaseButton.Props, "className"> & { className?: string; icon?: ReactNode };
+type ItemProps = Omit<ComponentProps<typeof SdkButton>, "className"> & { className?: string; icon?: ReactNode };
 
 function Item({ className, icon, children, ...props }: ItemProps) {
   return (
-    <BaseButton className={join("ui-suggestion", className)} {...props}>
+    <SdkButton className={join("ui-suggestion", className)} {...props}>
       {icon ? (
         <span className="ui-suggestion-icon" aria-hidden>
           {icon}
         </span>
       ) : null}
-      {children}
-    </BaseButton>
+      {children as ReactNode}
+    </SdkButton>
   );
 }
 

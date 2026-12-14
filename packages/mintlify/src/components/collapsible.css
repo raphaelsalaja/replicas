@@ -23,7 +23,7 @@
       outline: none;
     }
 
-    &[data-panel-open] {
+    &[data-open] {
       border-radius: 12px 12px 0 0;
     }
 
@@ -64,7 +64,7 @@
       display: none;
     }
 
-    [data-panel-open] > & {
+    [data-open] > & {
       rotate: 90deg;
       transition-duration: var(--duration-chevron-open);
     }

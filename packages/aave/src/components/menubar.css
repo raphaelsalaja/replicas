@@ -38,7 +38,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--bg-4);
       color: var(--fg-1);
       font-variation-settings: var(--wght-medium);

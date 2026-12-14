@@ -1,5 +1,24 @@
-import { Form as BaseForm } from "@base-ui/react/form";
+import type { ComponentProps, FormEvent } from "react";
 
-export function Form({ className, ...props }: Omit<BaseForm.Props, "className"> & { className?: string }) {
-  return <BaseForm className={className ? `${"ui-form"} ${className}` : "ui-form"} {...props} />;
+type FormProps = Omit<ComponentProps<"form">, "onSubmit"> & {
+  className?: string;
+  onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
+  onFormSubmit?: (values: Record<string, FormDataEntryValue>) => void;
+};
+
+export function Form({ className, onSubmit, onFormSubmit, ...props }: FormProps) {
+  return (
+    <form
+      className={className ? `ui-form ${className}` : "ui-form"}
+      onSubmit={(event) => {
+        onSubmit?.(event);
+        if (event.defaultPrevented) return;
+        const form = event.currentTarget;
+        if (!form.checkValidity()) return;
+        event.preventDefault();
+        onFormSubmit?.(Object.fromEntries(new FormData(form)));
+      }}
+      {...props}
+    />
+  );
 }

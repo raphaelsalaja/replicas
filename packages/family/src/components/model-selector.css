@@ -49,7 +49,7 @@
       }
     }
 
-    &[data-popup-open]::before {
+    &[data-open]::before {
       opacity: 1;
       transform: none;
     }
@@ -95,7 +95,7 @@
     transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
   }
 
-  .ui-model-selector-trigger[data-popup-open] .ui-model-selector-chevron {
+  .ui-model-selector-trigger[data-open] .ui-model-selector-chevron {
     transform: rotate(180deg);
   }
 

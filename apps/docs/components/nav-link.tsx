@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { isStyleId } from "@/lib/styles";
+import { ChevronRightIcon } from "./icons";
 
 export function useDocsPath() {
   const pathname = usePathname();
@@ -21,7 +22,7 @@ export function revealCurrent(container: HTMLElement | null) {
   if (top < box.top + 64 || bottom > box.bottom - 64) container.scrollTop += top - box.top - box.height / 2;
 }
 
-export function NavLink({ href, children }: { href: string; children: ReactNode }) {
+export function NavLink({ href, icon, children }: { href: string; icon?: ReactNode; children: ReactNode }) {
   const active = isCurrent(useDocsPath(), href);
   const ref = useRef<HTMLAnchorElement>(null);
 
@@ -33,7 +34,28 @@ export function NavLink({ href, children }: { href: string; children: ReactNode 
 
   return (
     <Link ref={ref} href={href} className="nav-link" aria-current={active ? "page" : undefined}>
+      {icon}
       {children}
     </Link>
+  );
+}
+
+export function NavGroup({ title, hrefs, children }: { title: string; hrefs: string[]; children: ReactNode }) {
+  const path = useDocsPath();
+  const current = hrefs.some((href) => isCurrent(path, href));
+  const [open, setOpen] = useState(current);
+
+  useEffect(() => {
+    if (current) setOpen(true);
+  }, [current]);
+
+  return (
+    <li className="nav-group">
+      <button type="button" className="nav-group-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {title}
+        <ChevronRightIcon />
+      </button>
+      {open && <ul className="nav-sublist">{children}</ul>}
+    </li>
   );
 }

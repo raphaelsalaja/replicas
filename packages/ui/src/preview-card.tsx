@@ -1,31 +1,32 @@
-import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
-import { usePortalContainer } from "./portal";
+"use client";
+
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui-sdk/react/hover-card";
+import type { ComponentProps } from "react";
+import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Trigger({ className, ...props }: Omit<BasePreviewCard.Trigger.Props, "className"> & { className?: string }) {
-  return <BasePreviewCard.Trigger className={join("ui-preview-card-trigger", className)} {...props} />;
+function Root(props: ComponentProps<typeof HoverCard>) {
+  return <HoverCard container={usePopupContainer()} {...props} />;
 }
 
-type PopupProps = Omit<BasePreviewCard.Popup.Props, "className"> & {
+function Trigger({ className, ...props }: Omit<ComponentProps<typeof HoverCardTrigger>, "className"> & { className?: string }) {
+  return <HoverCardTrigger className={join("ui-preview-card-trigger", className)} {...props} />;
+}
+
+type PopupProps = Omit<ComponentProps<typeof HoverCardContent>, "className"> & {
   className?: string;
-  side?: BasePreviewCard.Positioner.Props["side"];
-  align?: BasePreviewCard.Positioner.Props["align"];
+  side?: ComponentProps<typeof HoverCardContent>["side"];
+  align?: ComponentProps<typeof HoverCardContent>["align"];
   sideOffset?: number;
 };
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 8, ...props }: PopupProps) {
-  return (
-    <BasePreviewCard.Portal container={usePortalContainer()}>
-      <BasePreviewCard.Positioner className="ui-preview-card-positioner" side={side} align={align} sideOffset={sideOffset}>
-        <BasePreviewCard.Popup className={join("ui-preview-card-popup", className)} {...props} />
-      </BasePreviewCard.Positioner>
-    </BasePreviewCard.Portal>
-  );
+  return <HoverCardContent className={join("ui-preview-card-popup", className)} side={side} align={align} sideOffset={sideOffset} {...props} />;
 }
 
 export const PreviewCard = {
-  Root: BasePreviewCard.Root,
+  Root,
   Trigger,
   Popup,
 };

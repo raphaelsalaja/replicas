@@ -83,11 +83,11 @@
       rotate var(--duration-collapse) var(--ease-collapse);
   }
 
-  .ui-reasoning-trigger:is(:hover, :focus-visible, [data-panel-open]) .ui-reasoning-chevron {
+  .ui-reasoning-trigger:is(:hover, :focus-visible, [data-open]) .ui-reasoning-chevron {
     opacity: 1;
   }
 
-  .ui-reasoning-trigger[data-panel-open] .ui-reasoning-chevron {
+  .ui-reasoning-trigger[data-open] .ui-reasoning-chevron {
     rotate: 90deg;
   }
 

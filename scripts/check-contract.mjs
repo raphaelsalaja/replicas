@@ -12,7 +12,7 @@ const matches = (text, regex) => [...text.matchAll(regex)].map((match) => match[
 const styles = readdirSync(packages).filter((id) => id !== "ui" && existsSync(path.join(packages, id, "src/tokens.css")));
 const slugs = list(path.join(packages, "ui/src"), ".tsx")
   .map((file) => file.slice(0, -4))
-  .filter((slug) => slug !== "portal");
+  .filter((slug) => slug !== "portal" && slug !== "items");
 
 const props = {
   button: ["variant", "size"],
@@ -102,6 +102,8 @@ const runtimeVars = new Set([
   "--popup-height",
   "--positioner-width",
   "--positioner-height",
+  "--viewport-width",
+  "--viewport-height",
   "--active-tab-width",
   "--active-tab-height",
   "--active-tab-left",

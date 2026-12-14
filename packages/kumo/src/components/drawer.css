@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--color-kumo-recessed);
-    opacity: calc(0.8 * (1 - var(--drawer-swipe-progress, 0)));
+    opacity: var(--drawer-dim);
     transition: opacity var(--duration-sheet) var(--ease-sheet);
 
     &[data-starting-style],
@@ -49,7 +49,6 @@
     letter-spacing: var(--letter-spacing);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform: translate3d(var(--drawer-swipe-movement-x, 0px), 0, 0);
     transition: transform var(--duration-sheet) var(--ease-sheet);
     will-change: transform;
 

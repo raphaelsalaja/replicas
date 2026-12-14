@@ -40,7 +40,7 @@
       }
     }
 
-    &[data-panel-open] .ui-plan-chevron {
+    &[data-open] .ui-plan-chevron {
       transform: rotate(90deg);
     }
   }

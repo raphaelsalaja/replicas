@@ -41,7 +41,7 @@
       }
     }
 
-    &[data-panel-open] {
+    &[data-open] {
       border-bottom-right-radius: 0;
       border-bottom-left-radius: 0;
     }
@@ -73,7 +73,7 @@
     opacity: 0.7;
     transition: transform var(--duration-slow) var(--ease-out);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

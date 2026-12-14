@@ -35,7 +35,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--chip-bg-hover);
       box-shadow:
         0 0 0 0.5px var(--chip-ring-hover),
@@ -98,7 +98,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--button-secondary-bg-hover);
       box-shadow: none;
     }

@@ -1,30 +1,40 @@
-import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
+"use client";
+
+import {
+  ScrollArea as SdkScrollArea,
+  ScrollAreaContent,
+  ScrollAreaCorner,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+} from "@ui-sdk/react/scroll-area";
+import type { ComponentProps } from "react";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Root({ className, ...props }: Omit<BaseScrollArea.Root.Props, "className"> & { className?: string }) {
-  return <BaseScrollArea.Root className={join("ui-scroll-area", className)} {...props} />;
+function Root({ className, ...props }: Omit<ComponentProps<typeof SdkScrollArea>, "className"> & { className?: string }) {
+  return <SdkScrollArea className={join("ui-scroll-area", className)} {...props} />;
 }
 
-function Viewport({ className, ...props }: Omit<BaseScrollArea.Viewport.Props, "className"> & { className?: string }) {
-  return <BaseScrollArea.Viewport className={join("ui-scroll-area-viewport", className)} {...props} />;
+function Viewport({ className, ...props }: Omit<ComponentProps<typeof ScrollAreaViewport>, "className"> & { className?: string }) {
+  return <ScrollAreaViewport className={join("ui-scroll-area-viewport", className)} {...props} />;
 }
 
 function Scrollbar({
   className,
   ...props
-}: Omit<BaseScrollArea.Scrollbar.Props, "className" | "children"> & { className?: string }) {
+}: Omit<ComponentProps<typeof ScrollAreaScrollbar>, "className" | "children"> & { className?: string }) {
   return (
-    <BaseScrollArea.Scrollbar className={join("ui-scroll-area-scrollbar", className)} {...props}>
-      <BaseScrollArea.Thumb className="ui-scroll-area-thumb" />
-    </BaseScrollArea.Scrollbar>
+    <ScrollAreaScrollbar className={join("ui-scroll-area-scrollbar", className)} {...props}>
+      <ScrollAreaThumb className="ui-scroll-area-thumb" />
+    </ScrollAreaScrollbar>
   );
 }
 
 export const ScrollArea = {
   Root,
   Viewport,
-  Content: BaseScrollArea.Content,
+  Content: ScrollAreaContent,
   Scrollbar,
-  Corner: BaseScrollArea.Corner,
+  Corner: ScrollAreaCorner,
 };

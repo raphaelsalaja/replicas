@@ -30,7 +30,7 @@ const intro = (style: StyleId) =>
   `Measured from the running ${styles[style].name} app (${host(styles[style].url)}). Keep every value exact. Map the tokens onto the project's own theme variables instead of hard-coding them.`;
 
 export async function componentMarkdown(style: StyleId, slug: string, origin: string) {
-  const [{ title, subtitle, source }, css, structure, demo, { tokens, resolved }, fidelity] = await Promise.all([
+  const [{ title, subtitle }, css, structure, demo, { tokens, resolved }, fidelity] = await Promise.all([
     getComponent(slug),
     read(style, "src", "components", `${slug}.css`),
     read("ui", "src", `${slug}.tsx`),
@@ -41,10 +41,7 @@ export async function componentMarkdown(style: StyleId, slug: string, origin: st
   const { name } = styles[style];
   const used = new Set(css?.match(/var\(--[\w-]+/g)?.map((match) => match.slice(4)));
   const variants = axes(style, slug);
-  const behaviour =
-    source === "base-ui"
-      ? `Use the project's own component library for behaviour, or [Base UI](https://base-ui.com/react/components/${slug}) if it has none.`
-      : "Use the project's own component library for behaviour, or Base UI primitives if it has none.";
+  const behaviour = `Use the project's own component library for behaviour. Its behaviour comes from [ui-sdk](https://ui-sdk.dev/docs).`;
 
   return [
     `# ${name} ${title}`,
@@ -60,7 +57,7 @@ export async function componentMarkdown(style: StyleId, slug: string, origin: st
           fence("css", css),
         ].join("\n\n")
       : `## CSS\n\n${name} has no ${title} of its own, so build it from the tokens above.`,
-    structure && ["## Structure", "How Replicas assembles it on Base UI.", fence("tsx", structure)].join("\n\n"),
+    structure && ["## Structure", "How Replicas assembles it on ui-sdk.", fence("tsx", structure)].join("\n\n"),
     demo && ["## Example", fence("tsx", demo)].join("\n\n"),
     `## Foundations\n\nThe rest of the ${name} style, as a skill: ${origin}/skills/${style}/SKILL.md`,
   ]
@@ -159,7 +156,7 @@ export async function skillMarkdown(style: StyleId, origin: string) {
       [
         "1. Add the tokens below to the project's theme, light and dark.",
         "2. Before building a component, fetch its recipe from the list at the end and follow its CSS exactly.",
-        "3. Use the project's own component library for behaviour, or Base UI if it has none.",
+        "3. Use the project's own component library for behaviour. Its behaviour comes from ui-sdk.",
         `4. For the full brand, colour, type, radius, shadow and motion tables, fetch ${markdownUrl(origin, "/foundations/brand", style)} and the other foundations pages listed in ${origin}/llms.txt.`,
       ].join("\n"),
     ].join("\n\n"),

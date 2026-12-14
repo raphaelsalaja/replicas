@@ -31,7 +31,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       box-shadow: var(--shadow-surface-hover);
     }
 

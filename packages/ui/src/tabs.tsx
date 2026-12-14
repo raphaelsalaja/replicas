@@ -1,4 +1,5 @@
-import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import { Tabs as SdkTabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
+import type { ComponentProps } from "react";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -7,20 +8,20 @@ function List({
   variant,
   size,
   ...props
-}: Omit<BaseTabs.List.Props, "className"> & { className?: string; variant?: string; size?: string }) {
-  return <BaseTabs.List className={join("ui-tabs-list", className)} data-variant={variant} data-size={size} {...props} />;
+}: Omit<ComponentProps<typeof TabsList>, "className"> & { className?: string; variant?: string; size?: string }) {
+  return <TabsList className={join("ui-tabs-list", className)} data-variant={variant} data-size={size} {...props} />;
 }
 
-function Tab({ className, ...props }: Omit<BaseTabs.Tab.Props, "className"> & { className?: string }) {
-  return <BaseTabs.Tab className={join("ui-tabs-tab", className)} {...props} />;
+function Tab({ className, ...props }: Omit<ComponentProps<typeof TabsTab>, "className"> & { className?: string }) {
+  return <TabsTab className={join("ui-tabs-tab", className)} {...props} />;
 }
 
-function Panel({ className, ...props }: Omit<BaseTabs.Panel.Props, "className"> & { className?: string }) {
-  return <BaseTabs.Panel className={join("ui-tabs-panel", className)} {...props} />;
+function Panel({ className, ...props }: Omit<ComponentProps<typeof TabsPanel>, "className"> & { className?: string }) {
+  return <TabsPanel className={join("ui-tabs-panel", className)} {...props} />;
 }
 
 export const Tabs = {
-  Root: BaseTabs.Root,
+  Root: SdkTabs,
   List,
   Tab,
   Panel,

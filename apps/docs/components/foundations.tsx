@@ -435,7 +435,7 @@ export function FoundationView({
   return (
     <>
       <main className="content foundation">
-        <PageHeader title={title} subtitle={subtitle}>
+        <PageHeader crumbs={["Foundations"]} title={title} subtitle={subtitle}>
           <PageActions
             page={`/foundations/${slug}`}
             task={`Use {app}'s ${title.toLowerCase()} in this project.`}

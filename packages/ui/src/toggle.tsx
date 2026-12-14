@@ -1,7 +1,8 @@
-import { Toggle as BaseToggle } from "@base-ui/react/toggle";
+import { Toggle as SdkToggle } from "@ui-sdk/react/toggle";
+import type { ComponentProps } from "react";
 import { join } from "./utils";
 
-export type ToggleProps = Omit<BaseToggle.Props, "className"> & {
+export type ToggleProps = Omit<ComponentProps<typeof SdkToggle>, "className"> & {
   className?: string;
   variant?: string;
   size?: string;
@@ -10,7 +11,7 @@ export type ToggleProps = Omit<BaseToggle.Props, "className"> & {
 
 export function Toggle({ className, variant, size = "medium", iconOnly = false, ...props }: ToggleProps) {
   return (
-    <BaseToggle
+    <SdkToggle
       className={join("ui-toggle", className)}
       data-variant={variant}
       data-size={size}

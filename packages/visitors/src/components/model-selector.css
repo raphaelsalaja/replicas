@@ -85,7 +85,7 @@
     color: var(--fg-2);
     transition: transform var(--duration-fast) var(--ease-in-out);
 
-    [data-popup-open] > & {
+    [data-open] > & {
       transform: rotate(180deg);
     }
   }

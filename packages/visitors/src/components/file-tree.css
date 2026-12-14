@@ -78,7 +78,7 @@
     color: var(--fg-1);
     transition: transform var(--duration-accordion) var(--ease-in-out);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }
@@ -93,7 +93,7 @@
       height: 16px;
     }
 
-    [data-panel-open] > & {
+    [data-open] > & {
       color: var(--purple-4);
     }
   }

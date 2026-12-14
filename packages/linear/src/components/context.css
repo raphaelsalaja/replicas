@@ -28,7 +28,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--bg-hover);
       color: var(--text-secondary);
     }

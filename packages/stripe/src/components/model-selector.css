@@ -34,7 +34,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-background-offset);
       color: var(--color-text);
     }

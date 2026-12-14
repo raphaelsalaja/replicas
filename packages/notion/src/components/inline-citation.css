@@ -3,7 +3,7 @@
     border-radius: 2px;
     transition: background var(--duration-hover) var(--ease-highlight);
 
-    &:has(+ .ui-inline-citation-trigger[data-popup-open]) {
+    &:has(+ .ui-inline-citation-trigger[data-open]) {
       background-color: var(--ca-citHov);
     }
   }
@@ -57,7 +57,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       border-color: var(--ca-citBorHov);
       background-color: var(--ca-citHov);
     }

@@ -28,7 +28,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       --combobox-bg: var(--ghost-bg-hover);
     }
 

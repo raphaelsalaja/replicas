@@ -72,7 +72,7 @@
     transition-timing-function: var(--grok-ease-standard);
   }
 
-  .ui-sources-trigger[data-panel-open] .ui-sources-chevron {
+  .ui-sources-trigger[data-open] .ui-sources-chevron {
     transform: rotate(90deg);
   }
 

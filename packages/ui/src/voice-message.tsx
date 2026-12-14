@@ -1,4 +1,4 @@
-import { Button as BaseButton } from "@base-ui/react/button";
+import { Button as SdkButton } from "@ui-sdk/react/button";
 import type { ComponentProps, CSSProperties } from "react";
 import { join } from "./utils";
 
@@ -6,11 +6,11 @@ function Root({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-voice-message", className)} {...props} />;
 }
 
-type PlayProps = Omit<BaseButton.Props, "className"> & { className?: string; playing?: boolean };
+type PlayProps = Omit<ComponentProps<typeof SdkButton>, "className"> & { className?: string; playing?: boolean };
 
 function Play({ className, playing = false, ...props }: PlayProps) {
   return (
-    <BaseButton
+    <SdkButton
       className={join("ui-voice-message-play", className)}
       aria-label={playing ? "Pause" : "Play"}
       data-playing={playing || undefined}
@@ -26,7 +26,7 @@ function Play({ className, playing = false, ...props }: PlayProps) {
           <path d="M5 3.4v9.2a.6.6 0 0 0 .9.52l7.6-4.6a.6.6 0 0 0 0-1.04l-7.6-4.6A.6.6 0 0 0 5 3.4z" />
         </svg>
       )}
-    </BaseButton>
+    </SdkButton>
   );
 }
 
@@ -48,8 +48,8 @@ function Waveform({ className, bars, progress = 0, ...props }: WaveformProps) {
   );
 }
 
-function Speed({ className, ...props }: Omit<BaseButton.Props, "className"> & { className?: string }) {
-  return <BaseButton className={join("ui-voice-message-speed", className)} {...props} />;
+function Speed({ className, ...props }: Omit<ComponentProps<typeof SdkButton>, "className"> & { className?: string }) {
+  return <SdkButton className={join("ui-voice-message-speed", className)} {...props} />;
 }
 
 function Duration({ className, ...props }: ComponentProps<"span">) {

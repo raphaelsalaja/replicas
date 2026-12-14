@@ -79,7 +79,7 @@
       }
     }
 
-    &:is([data-popup-open], [data-pressed]) {
+    &:is([data-open], [data-pressed]) {
       color: var(--body-color);
 
       &::before {

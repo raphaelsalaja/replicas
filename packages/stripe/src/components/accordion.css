@@ -67,7 +67,7 @@
     color: var(--color-icon);
     transition: transform var(--duration-medium) var(--ease-default);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

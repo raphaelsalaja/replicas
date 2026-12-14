@@ -63,7 +63,7 @@
     transform: rotate(-90deg);
     transition: transform var(--duration-icon);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: none;
     }
   }

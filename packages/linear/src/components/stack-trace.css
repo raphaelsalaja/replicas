@@ -76,7 +76,7 @@
       display: none;
     }
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

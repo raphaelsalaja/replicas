@@ -65,7 +65,7 @@
     }
 
     &[data-highlighted]::before,
-    &[data-popup-open]::before {
+    &[data-open]::before {
       opacity: 1;
       transform: scale(1);
     }

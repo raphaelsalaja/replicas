@@ -1,25 +1,26 @@
-import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
+"use client";
+
+import { Menu as SdkMenu, MenuContent, MenuContextTrigger } from "@ui-sdk/react/menu";
+import type { ComponentProps } from "react";
 import { Menu } from "./menu";
-import { usePortalContainer } from "./portal";
+import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Trigger({ className, ...props }: Omit<BaseContextMenu.Trigger.Props, "className"> & { className?: string }) {
-  return <BaseContextMenu.Trigger className={join("ui-context-menu-trigger", className)} {...props} />;
+function Root(props: ComponentProps<typeof SdkMenu>) {
+  return <SdkMenu container={usePopupContainer()} {...props} />;
 }
 
-function Popup({ className, ...props }: Omit<BaseContextMenu.Popup.Props, "className"> & { className?: string }) {
-  return (
-    <BaseContextMenu.Portal container={usePortalContainer()}>
-      <BaseContextMenu.Positioner className="ui-menu-positioner">
-        <BaseContextMenu.Popup className={join("ui-menu-popup", className)} {...props} />
-      </BaseContextMenu.Positioner>
-    </BaseContextMenu.Portal>
-  );
+function Trigger({ className, ...props }: Omit<ComponentProps<typeof MenuContextTrigger>, "className"> & { className?: string }) {
+  return <MenuContextTrigger className={join("ui-context-menu-trigger", className)} {...props} />;
+}
+
+function Popup({ className, ...props }: Omit<ComponentProps<typeof MenuContent>, "className"> & { className?: string }) {
+  return <MenuContent className={join("ui-menu-popup", className)} {...props} />;
 }
 
 export const ContextMenu = {
-  Root: BaseContextMenu.Root,
+  Root,
   Trigger,
   Popup,
   Item: Menu.Item,

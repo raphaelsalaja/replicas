@@ -1,26 +1,33 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { addedProps, extras, type Part, type Prop } from "./extras";
+import { extras, type Part } from "./extras";
 
-const dir = path.join(process.cwd(), "node_modules/@base-ui/react/docs/react/components");
+const uiSrc = path.join(process.cwd(), "../../packages/ui/src");
+const sdkDocs = path.join(process.cwd(), "node_modules/@ui-sdk/react/docs/components");
+const skipped = new Set(["portal.tsx", "utils.tsx", "items.tsx", "popup.tsx"]);
 
 export type ComponentDoc = {
   slug: string;
   title: string;
   subtitle: string;
-  source: "base-ui" | "replicas";
+  source: "replicas";
+  docs?: string;
 };
 
-function frontmatter(md: string) {
-  return {
-    title: md.match(/^title: (.+)$/m)?.[1] ?? "",
-    subtitle: md.match(/^subtitle: (.+)$/m)?.[1] ?? "",
-  };
+const titleCase = (slug: string) =>
+  slug
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+
+async function fromSdk(slug: string) {
+  const file = path.join(sdkDocs, `${slug}.md`);
+  const md = await readFile(file, "utf8").catch(() => "");
+  if (!md) return undefined;
+  const title = md.match(/^# (.+)$/m)?.[1] ?? titleCase(slug);
+  const subtitle = md.split("\n").find((line) => line.trim() && !line.startsWith("#") && !line.startsWith("```"))?.trim() ?? "";
+  return { title, subtitle, docs: `https://ui-sdk.dev/docs/components/${slug}` };
 }
-
-const read = (slug: string) => readFile(path.join(dir, `${slug}.md`), "utf8");
-
-const isBase = async (slug: string) => (await readdir(dir)).includes(`${slug}.md`);
 
 let components: Promise<ComponentDoc[]> | undefined;
 
@@ -30,77 +37,23 @@ export const getComponents = () => {
 };
 
 async function loadComponents(): Promise<ComponentDoc[]> {
-  const files = (await readdir(dir)).filter((file) => file.endsWith(".md"));
-  const base = await Promise.all(
+  const files = (await readdir(uiSrc)).filter((file) => file.endsWith(".tsx") && !skipped.has(file));
+  const docs = await Promise.all(
     files.map(async (file) => {
-      const slug = file.slice(0, -3);
-      return { slug, ...frontmatter(await read(slug)), source: "base-ui" as const };
+      const slug = file.slice(0, -4);
+      const extra = extras[slug];
+      if (extra) return { slug, title: extra.title, subtitle: extra.subtitle, source: "replicas" as const };
+      const sdk = await fromSdk(slug);
+      return {
+        slug,
+        title: sdk?.title ?? titleCase(slug),
+        subtitle: sdk?.subtitle ?? "",
+        docs: sdk?.docs,
+        source: "replicas" as const,
+      };
     }),
   );
-  const added = Object.entries(extras).map(([slug, { title, subtitle }]) => ({
-    slug,
-    title,
-    subtitle,
-    source: "replicas" as const,
-  }));
-  return [...base, ...added].sort((a, b) => a.title.localeCompare(b.title));
-}
-
-const cell = (value: string) =>
-  value
-    .trim()
-    .replace(/&#xA;/g, " ")
-    .replace(/\\\|/g, "|")
-    .replace(/^`(.*)`$/, "$1");
-
-function table(block: string): Prop[] {
-  return block
-    .split("\n")
-    .filter((line) => line.startsWith("|"))
-    .slice(2)
-    .map((line) => {
-      const cells = line
-        .slice(1, -1)
-        .split(/(?<!\\)\|/)
-        .map(cell);
-      return cells.length === 4
-        ? { name: cells[0], type: cells[1], default: cells[2] === "-" ? undefined : cells[2], description: cells[3] }
-        : { name: cells[0], type: cells[1], description: cells[2] };
-    });
-}
-
-const tableAfter = (section: string, heading: string) => {
-  const start = section.indexOf(heading);
-  if (start === -1) return undefined;
-  const rest = section.slice(start + heading.length).replace(/^\s+/, "");
-  const end = rest.search(/\n(?!\|)/);
-  return table(end === -1 ? rest : rest.slice(0, end));
-};
-
-function api(md: string, slug: string): Part[] {
-  const reference = md.split(/^## API reference$/m)[1];
-  if (!reference) return [];
-  return reference
-    .split(/^### /m)
-    .slice(1)
-    .flatMap((section) => {
-      const name = section.slice(0, section.indexOf("\n")).trim();
-      const props = tableAfter(section, `**${name} Props:**`);
-      if (!props) return [];
-      const description = section
-        .slice(section.indexOf("\n"), section.indexOf("**"))
-        .trim()
-        .replace(/\s*\n\s*/g, " ");
-      const added = addedProps[slug]?.[name] ?? [];
-      return [
-        {
-          name,
-          description: description || undefined,
-          props: [...added, ...props.filter((prop) => !added.some(({ name }) => name === prop.name))],
-          attributes: tableAfter(section, `**${name} Data Attributes:**`),
-        },
-      ];
-    });
+  return docs.sort((a, b) => a.title.localeCompare(b.title));
 }
 
 export type ComponentPageDoc = ComponentDoc & { anatomy?: string; parts: Part[] };
@@ -108,21 +61,14 @@ export type ComponentPageDoc = ComponentDoc & { anatomy?: string; parts: Part[] 
 export async function getComponent(slug: string): Promise<ComponentPageDoc> {
   const extra = extras[slug];
   if (extra) return { slug, source: "replicas", ...extra };
-
-  if (!(await isBase(slug))) throw new Error(`Unknown component: ${slug}`);
-  const md = await read(slug);
-  return {
-    slug,
-    source: "base-ui",
-    ...frontmatter(md),
-    anatomy: md.match(/## Anatomy[\s\S]*?```jsx[^\n]*\n([\s\S]*?)```/)?.[1].trim(),
-    parts: api(md, slug),
-  };
+  const listed = (await getComponents()).find((component) => component.slug === slug);
+  if (!listed) throw new Error(`Unknown component: ${slug}`);
+  return { ...listed, parts: [] };
 }
 
 export type ExampleDoc = { name: string; title: string; code: string; feature?: string };
 
-const titleCase = (name: string) => name.replace(/(?<=[a-z0-9])(?=[A-Z])/g, " ");
+const spaced = (name: string) => name.replace(/(?<=[a-z0-9])(?=[A-Z])/g, " ");
 
 export async function getExamples(slug: string): Promise<ExampleDoc[]> {
   const source = await readFile(path.join(process.cwd(), "examples", `${slug}.tsx`), "utf8").catch(() => "");
@@ -136,7 +82,7 @@ export async function getExamples(slug: string): Promise<ExampleDoc[]> {
     .slice(1)
     .map((chunk) => {
       const name = chunk.match(/^export function (\w+)/)?.[1] ?? "";
-      return { name, title: titleCase(name), code: chunk.trim().replace(/^export /, ""), feature: features[name] };
+      return { name, title: spaced(name), code: chunk.trim().replace(/^export /, ""), feature: features[name] };
     });
 }
 

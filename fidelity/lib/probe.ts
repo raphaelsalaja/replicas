@@ -218,3 +218,159 @@ export function stopMotion(selector: string) {
   }
   return out.sort((a, b) => a.property.localeCompare(b.property));
 }
+
+// Everything a part paints, flattened so wrappers that paint nothing don't count: each text run,
+// each icon (svg, img, or a pseudo-element drawn with an image or mask) and each box that has a
+// fill, border or shadow, placed relative to the part's own top-left corner.
+export function marks(el: Element) {
+  const sample = document.createElement("i");
+  sample.style.cssText = "position:fixed;visibility:hidden;pointer-events:none";
+  document.documentElement.append(sample);
+  const toRgba = (color: string) => {
+    sample.style.color = "";
+    sample.style.color = `color-mix(in srgb, ${color} 100%, transparent)`;
+    const out = getComputedStyle(sample).color;
+    const srgb = out.match(/color\(srgb ([-\d.e]+) ([-\d.e]+) ([-\d.e]+)(?: \/ ([\d.e]+))?\)/);
+    if (srgb) {
+      const [r, g, b] = srgb.slice(1, 4).map((v) => Math.round(Number(v) * 255));
+      const a = srgb[4] === undefined ? 1 : Number(srgb[4]);
+      return a === 0 ? "rgba(0, 0, 0, 0)" : `rgba(${r}, ${g}, ${b}, ${Math.round(a * 1000) / 1000})`;
+    }
+    const rgb = out.match(/rgba?\(([\d.]+),? ([\d.]+),? ([\d.]+)(?:,? \/? ?([\d.]+))?\)/);
+    if (!rgb) return color;
+    const a = rgb[4] === undefined ? 1 : Number(rgb[4]);
+    return a === 0 ? "rgba(0, 0, 0, 0)" : `rgba(${rgb[1]}, ${rgb[2]}, ${rgb[3]}, ${a})`;
+  };
+  const normalize = (value: string) =>
+    value.replace(/\b(?:rgba?|hsla?|hwb|lch|oklch|lab|oklab|color)\([^()]*\)/g, (color) => toRgba(color));
+  const pick = (style: CSSStyleDeclaration, names: string[]) =>
+    Object.fromEntries(names.map((name) => [name, normalize(style.getPropertyValue(name))]));
+
+  const sides = ["top", "right", "bottom", "left"];
+  const TEXT = ["color", "font-size", "font-weight", "font-style", "line-height", "letter-spacing", "text-transform", "text-decoration-line"];
+  const BOX = [
+    "background-color",
+    "background-image",
+    "box-shadow",
+    "opacity",
+    ...sides.flatMap((side) => [`border-${side}-width`, `border-${side}-style`, `border-${side}-color`]),
+    "border-top-left-radius",
+    "border-top-right-radius",
+    "border-bottom-right-radius",
+    "border-bottom-left-radius",
+  ];
+  const ICON = ["color", "fill", "stroke", "stroke-width", "opacity", "background-color"];
+  const alpha = (value: string) => Number(toRgba(value).match(/rgba\([\d.]+, [\d.]+, [\d.]+, ([\d.]+)\)/)?.[1] ?? 0);
+  const paints = (style: CSSStyleDeclaration) =>
+    alpha(style.backgroundColor) > 0 ||
+    style.backgroundImage !== "none" ||
+    (style.boxShadow !== "none" && alpha(style.boxShadow.match(/rgba?\([^)]*\)|color\([^)]*\)/)?.[0] ?? "") > 0) ||
+    sides.some(
+      (side) =>
+        parseFloat(style.getPropertyValue(`border-${side}-width`)) > 0 &&
+        style.getPropertyValue(`border-${side}-style`) !== "none" &&
+        alpha(style.getPropertyValue(`border-${side}-color`)) > 0,
+    );
+
+  const origin = el.getBoundingClientRect();
+  const round = (n: number) => Math.round(n * 100) / 100;
+  const place = (rect: DOMRect) => ({
+    x: round(rect.left - origin.left),
+    y: round(rect.top - origin.top),
+    width: round(rect.width),
+    height: round(rect.height),
+  });
+  const visible = (node: Element) => node.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  type Mark = {
+    kind: "text" | "icon" | "box";
+    tag: string;
+    text?: string;
+    lines?: number;
+    x: number | null;
+    y: number | null;
+    width: number;
+    height: number;
+    styles: Record<string, string>;
+  };
+  const out: Mark[] = [];
+
+  const pseudos = (node: Element) => {
+    for (const name of ["::before", "::after"]) {
+      const style = getComputedStyle(node, name);
+      if (style.content === "none" || style.content === "normal" || style.display === "none") continue;
+      const width = parseFloat(style.width);
+      const height = parseFloat(style.height);
+      if (!(width > 0 && height > 0)) continue;
+      const drawn = style.maskImage !== "none" || style.webkitMaskImage !== "none" || /url\(/.test(style.content);
+      if (!drawn && !paints(style)) continue;
+      // A layer that covers the whole element is part of that element's own fill, which the part diff folds in.
+      if (style.position === "absolute" && ["top", "right", "bottom", "left"].every((side) => style.getPropertyValue(side) === "0px")) continue;
+      out.push({
+        kind: drawn ? "icon" : "box",
+        tag: `${node.tagName.toLowerCase()}${name}`,
+        x: null,
+        y: null,
+        width: round(width),
+        height: round(height),
+        styles: pick(style, drawn ? ICON : BOX),
+      });
+    }
+  };
+
+  const walk = (node: Element) => {
+    for (const child of node.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const text = (child.textContent ?? "").replace(/\s+/g, " ").trim();
+        const parent = child.parentElement;
+        if (!text || !parent || !visible(parent)) continue;
+        const range = document.createRange();
+        range.selectNodeContents(child);
+        const rect = range.getBoundingClientRect();
+        if (rect.width * rect.height < 2) continue;
+        const lines = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
+        out.push({ kind: "text", tag: parent.tagName.toLowerCase(), text, lines, ...place(rect), styles: pick(getComputedStyle(parent), TEXT) });
+        continue;
+      }
+      if (!(child instanceof Element) || !visible(child)) continue;
+      const rect = child.getBoundingClientRect();
+      const style = getComputedStyle(child);
+      const tag = child.tagName.toLowerCase();
+      if (tag === "img") {
+        if (rect.width > 0 && rect.height > 0) out.push({ kind: "icon", tag, ...place(rect), styles: pick(style, ICON) });
+        continue;
+      }
+      if (tag === "svg") {
+        // An icon's box is often larger than what it draws, so place the shapes that paint, not the svg.
+        const painted = (value: string) => value !== "none" && (/url\(/.test(value) || alpha(value) > 0);
+        const shapes = [...child.querySelectorAll("path, circle, ellipse, rect, line, polyline, polygon, use, text")].filter((shape) => {
+          const inner = getComputedStyle(shape);
+          return (
+            inner.display !== "none" &&
+            inner.visibility !== "hidden" &&
+            (painted(inner.fill) || (painted(inner.stroke) && parseFloat(inner.strokeWidth) > 0))
+          );
+        });
+        if (!shapes.length) continue;
+        const boxes = shapes.map((shape) => shape.getBoundingClientRect());
+        const left = Math.min(...boxes.map((b) => b.left));
+        const top = Math.min(...boxes.map((b) => b.top));
+        const drawn = new DOMRect(left, top, Math.max(...boxes.map((b) => b.right)) - left, Math.max(...boxes.map((b) => b.bottom)) - top);
+        if (drawn.width * drawn.height === 0 && drawn.width + drawn.height === 0) continue;
+        const inner = getComputedStyle(shapes[0]);
+        const styles = pick(style, ["opacity"]);
+        styles.fill = normalize(inner.fill);
+        styles.stroke = normalize(inner.stroke);
+        styles["stroke-width"] = inner.strokeWidth;
+        out.push({ kind: "icon", tag, ...place(drawn), styles });
+        continue;
+      }
+      if (child instanceof SVGElement) continue;
+      if (rect.width > 0 && rect.height > 0 && paints(style)) out.push({ kind: "box", tag, ...place(rect), styles: pick(style, BOX) });
+      pseudos(child);
+      walk(child);
+    }
+  };
+  walk(el);
+  sample.remove();
+  return out;
+}

@@ -5,7 +5,7 @@ import { fingerprint, motion, open, run, type Side } from "./fingerprint.ts";
 import type { Capture, StyleTargets, Target, Theme } from "./types.ts";
 
 export const root = path.resolve(import.meta.dirname, "../..");
-export const referencesDir = path.join(root, "fidelity/references");
+export const referencesDir = process.env.FIDELITY_REFERENCES ? path.resolve(process.env.FIDELITY_REFERENCES) : path.join(root, "fidelity/references");
 export const matchDir = path.join(root, ".match");
 export const resultsDir = path.join(matchDir, "fidelity/results");
 
@@ -57,6 +57,7 @@ export async function captureSide(
     parts[part.name] = await fingerprint(page, part, side, {
       force: index === 0 ? target.force : undefined,
       screenshot: index === 0 ? screenshot : undefined,
+      marks: index === 0,
     });
   }
 

@@ -44,7 +44,7 @@
     transform: rotate(-90deg);
     transition: transform var(--speed-quick) ease-in-out;
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: none;
     }
   }

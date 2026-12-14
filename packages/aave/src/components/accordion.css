@@ -67,7 +67,7 @@
     transform-origin: 50%;
     transition: all 0.2s;
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

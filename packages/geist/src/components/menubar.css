@@ -34,7 +34,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--ds-gray-alpha-200);
       color: var(--ds-gray-1000);
     }

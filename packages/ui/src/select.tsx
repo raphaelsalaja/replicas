@@ -1,86 +1,78 @@
-import { Select as BaseSelect } from "@base-ui/react/select";
-import type { ReactNode } from "react";
-import { usePortalContainer } from "./portal";
+"use client";
+
+import {
+  Select as SdkSelect,
+  SelectContent,
+  SelectItem,
+  SelectItemIndicator,
+  SelectItemText,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+  type SelectProps,
+} from "@ui-sdk/react/select";
+import type { ComponentProps, ReactNode } from "react";
+import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
+
+function Root<T = string>(props: SelectProps<T>) {
+  return <SdkSelect container={usePopupContainer()} {...props} />;
+}
 
 function Trigger({
   className,
   variant,
   size,
   ...props
-}: Omit<BaseSelect.Trigger.Props, "className"> & { className?: string; variant?: string; size?: string }) {
+}: Omit<ComponentProps<typeof SelectTrigger>, "className"> & { className?: string; variant?: string; size?: string }) {
+  return <SelectTrigger className={join("ui-select-trigger", className)} data-variant={variant} data-size={size} {...props} />;
+}
+
+type PopupProps = Omit<ComponentProps<typeof SelectContent>, "className"> & { className?: string };
+
+function Popup({ className, side = "bottom", align = "start", sideOffset = 4, alignItemWithTrigger = false, children, ...props }: PopupProps) {
   return (
-    <BaseSelect.Trigger
-      className={join("ui-select-trigger", className)}
-      data-variant={variant}
-      data-size={size}
+    <SelectContent
+      className={join("ui-select-popup", className)}
+      side={side}
+      align={align}
+      sideOffset={sideOffset}
+      alignItemWithTrigger={alignItemWithTrigger}
       {...props}
-    />
+    >
+      <div className="ui-select-list">{children as ReactNode}</div>
+    </SelectContent>
   );
 }
 
-type PopupProps = Omit<BaseSelect.Popup.Props, "className"> & {
-  className?: string;
-  side?: BaseSelect.Positioner.Props["side"];
-  align?: BaseSelect.Positioner.Props["align"];
-  sideOffset?: number;
-  alignItemWithTrigger?: boolean;
-};
-
-function Popup({
-  className,
-  side = "bottom",
-  align = "start",
-  sideOffset = 4,
-  alignItemWithTrigger = false,
-  children,
-  ...props
-}: PopupProps) {
-  return (
-    <BaseSelect.Portal container={usePortalContainer()}>
-      <BaseSelect.Positioner
-        className="ui-select-positioner"
-        side={side}
-        align={align}
-        sideOffset={sideOffset}
-        alignItemWithTrigger={alignItemWithTrigger}
-      >
-        <BaseSelect.Popup className={join("ui-select-popup", className)} {...props}>
-          <BaseSelect.List className="ui-select-list">{children}</BaseSelect.List>
-        </BaseSelect.Popup>
-      </BaseSelect.Positioner>
-    </BaseSelect.Portal>
-  );
-}
-
-type ItemProps = Omit<BaseSelect.Item.Props, "className"> & {
+type ItemProps = Omit<ComponentProps<typeof SelectItem>, "className"> & {
   className?: string;
   shortcut?: ReactNode;
 };
 
 function Item({ className, shortcut, children, ...props }: ItemProps) {
   return (
-    <BaseSelect.Item className={join("ui-select-item", className)} {...props}>
-      <BaseSelect.ItemText className="ui-select-label">{children}</BaseSelect.ItemText>
-      <BaseSelect.ItemIndicator className="ui-select-indicator">
+    <SelectItem className={join("ui-select-item", className)} {...props}>
+      <SelectItemText className="ui-select-label">{children as ReactNode}</SelectItemText>
+      <SelectItemIndicator className="ui-select-indicator">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden>
           <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-      </BaseSelect.ItemIndicator>
+      </SelectItemIndicator>
       {shortcut !== undefined ? <span className="ui-select-shortcut">{shortcut}</span> : null}
-    </BaseSelect.Item>
+    </SelectItem>
   );
 }
 
-function Separator({ className, ...props }: Omit<BaseSelect.Separator.Props, "className"> & { className?: string }) {
-  return <BaseSelect.Separator className={join("ui-select-separator", className)} {...props} />;
+function Separator({ className, ...props }: Omit<ComponentProps<typeof SelectSeparator>, "className"> & { className?: string }) {
+  return <SelectSeparator className={join("ui-select-separator", className)} {...props} />;
 }
 
 export const Select = {
-  Root: BaseSelect.Root,
+  Root,
   Trigger,
-  Value: BaseSelect.Value,
+  Value: SelectValue,
   Popup,
   Item,
   Separator,

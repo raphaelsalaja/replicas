@@ -78,7 +78,7 @@
     }
 
     &:active:not([data-disabled]),
-    &[data-popup-open],
+    &[data-open],
     &[data-pressed] {
       background-color: var(--grok-bg-active);
       color: var(--grok-text-primary);

@@ -30,7 +30,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-bg-tertiary);
       color: var(--text-primary);
     }
@@ -74,7 +74,7 @@
     color: var(--text-tertiary);
     transition: rotate var(--default-transition-duration) var(--ease-in-out);
 
-    [data-popup-open] > & {
+    [data-open] > & {
       rotate: 180deg;
     }
   }

@@ -21,7 +21,7 @@
     transition: background-color var(--duration-basic) var(--ease-basic);
 
     &:hover,
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--ghost-bg-hover);
     }
 

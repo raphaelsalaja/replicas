@@ -65,3 +65,6 @@ export const componentGroups = [
     ],
   },
 ];
+
+export const componentGroupOf = (slug: string) =>
+  componentGroups.find(({ slugs }) => slugs.includes(slug))?.title ?? "Other";

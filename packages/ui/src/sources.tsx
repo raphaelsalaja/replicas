@@ -1,30 +1,30 @@
-import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import type { ComponentProps, ReactNode } from "react";
 import { join } from "./utils";
 
-function Root({ className, ...props }: Omit<BaseCollapsible.Root.Props, "className"> & { className?: string }) {
-  return <BaseCollapsible.Root className={join("ui-sources", className)} {...props} />;
+function Root({ className, ...props }: Omit<ComponentProps<typeof Collapsible>, "className"> & { className?: string }) {
+  return <Collapsible className={join("ui-sources", className)} {...props} />;
 }
 
-type TriggerProps = Omit<BaseCollapsible.Trigger.Props, "className"> & {
+type TriggerProps = Omit<ComponentProps<typeof CollapsibleTrigger>, "className"> & {
   className?: string;
   icon?: ReactNode;
 };
 
 function Trigger({ className, icon, children, ...props }: TriggerProps) {
   return (
-    <BaseCollapsible.Trigger className={join("ui-sources-trigger", className)} {...props}>
+    <CollapsibleTrigger className={join("ui-sources-trigger", className)} {...props}>
       {icon ? <span className="ui-sources-icon" aria-hidden>{icon}</span> : null}
-      <span className="ui-sources-title">{children}</span>
+      <span className="ui-sources-title">{children as ReactNode}</span>
       <svg className="ui-sources-chevron" viewBox="0 0 16 16" fill="none" aria-hidden>
         <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-    </BaseCollapsible.Trigger>
+    </CollapsibleTrigger>
   );
 }
 
-function Content({ className, ...props }: Omit<BaseCollapsible.Panel.Props, "className"> & { className?: string }) {
-  return <BaseCollapsible.Panel className={join("ui-sources-content", className)} {...props} />;
+function Content({ className, ...props }: Omit<ComponentProps<typeof CollapsiblePanel>, "className"> & { className?: string }) {
+  return <CollapsiblePanel className={join("ui-sources-content", className)} {...props} />;
 }
 
 type SourceProps = Omit<ComponentProps<"a">, "title"> & {

@@ -55,7 +55,7 @@
     color: var(--c-icoSec);
     transition: transform var(--duration-chevron) var(--ease-chevron);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

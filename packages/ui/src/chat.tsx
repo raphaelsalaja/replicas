@@ -1,4 +1,4 @@
-import { Button as BaseButton } from "@base-ui/react/button";
+import { Button as SdkButton } from "@ui-sdk/react/button";
 import {
   type ComponentProps,
   createContext,
@@ -72,11 +72,11 @@ function Viewport({ className, children, onScroll, ...props }: ComponentProps<"d
   );
 }
 
-function ScrollButton({ className, children, ...props }: Omit<BaseButton.Props, "className"> & { className?: string }) {
+function ScrollButton({ className, children, ...props }: Omit<ComponentProps<typeof SdkButton>, "className"> & { className?: string }) {
   const { viewport, atBottom } = useChat();
   if (atBottom) return null;
   return (
-    <BaseButton
+    <SdkButton
       className={join("ui-chat-scroll-button", className)}
       aria-label="Scroll to latest message"
       onClick={() => viewport.current?.scrollTo({ top: viewport.current.scrollHeight, behavior: "smooth" })}
@@ -87,7 +87,7 @@ function ScrollButton({ className, children, ...props }: Omit<BaseButton.Props, 
           <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
-    </BaseButton>
+    </SdkButton>
   );
 }
 

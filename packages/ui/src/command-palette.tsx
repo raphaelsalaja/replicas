@@ -1,91 +1,143 @@
-import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
-import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import type { ComponentProps, ReactNode } from "react";
-import { usePortalContainer } from "./portal";
+"use client";
+
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandGroupLabel,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@ui-sdk/react/command";
+import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTrigger } from "@ui-sdk/react/dialog";
+import { createContext, type ComponentProps, type ReactNode, use } from "react";
+import { usePopupContainer } from "./popup";
 import { join } from "./utils";
 
-type PopupProps = Omit<BaseAutocomplete.Root.Props<unknown>, "open" | "inline" | "children"> & {
+const Groups = createContext<readonly { value?: string; items?: readonly unknown[] }[]>([]);
+const GroupItems = createContext<readonly unknown[]>([]);
+
+function Root(props: ComponentProps<typeof Dialog>) {
+  return <Dialog container={usePopupContainer()} {...props} />;
+}
+
+type PopupProps = {
   className?: string;
   label?: string;
+  items?: readonly { value?: string; items?: readonly unknown[] }[];
   children?: ReactNode;
 };
 
-function Popup({ className, label = "Command palette", children, ...props }: PopupProps) {
+function Popup({ className, label = "Command palette", items = [], children }: PopupProps) {
   return (
-    <BaseDialog.Portal container={usePortalContainer()}>
-      <BaseDialog.Backdrop className="ui-command-palette-backdrop" />
-      <BaseDialog.Viewport className="ui-command-palette-viewport">
-        <BaseDialog.Popup className={join("ui-command-palette", className)} aria-label={label}>
-          <BaseAutocomplete.Root open inline autoHighlight="always" keepHighlight {...props}>
-            {children}
-          </BaseAutocomplete.Root>
-        </BaseDialog.Popup>
-      </BaseDialog.Viewport>
-    </BaseDialog.Portal>
+    <>
+      <DialogBackdrop className="ui-command-palette-backdrop" />
+      <DialogContent className={join("ui-command-palette", className)} aria-label={label}>
+        <Groups value={items}>
+          <Command>{children}</Command>
+        </Groups>
+      </DialogContent>
+    </>
   );
 }
 
-function Input({ className, ...props }: Omit<BaseAutocomplete.Input.Props, "className"> & { className?: string }) {
+function Input({ className, ...props }: Omit<ComponentProps<typeof CommandInput>, "className"> & { className?: string }) {
   return (
-    <BaseAutocomplete.InputGroup className="ui-command-palette-input-group">
+    <div className="ui-command-palette-input-group">
       <svg className="ui-command-palette-search" viewBox="0 0 16 16" fill="none" aria-hidden>
         <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.5" />
         <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
-      <BaseAutocomplete.Input className={join("ui-command-palette-input", className)} {...props} />
-    </BaseAutocomplete.InputGroup>
+      <CommandInput className={join("ui-command-palette-input", className)} {...props} />
+    </div>
   );
 }
 
-function List({ className, ...props }: Omit<BaseAutocomplete.List.Props, "className"> & { className?: string }) {
-  return <BaseAutocomplete.List className={join("ui-command-palette-list", className)} {...props} />;
-}
-
-function Group({ className, ...props }: Omit<BaseAutocomplete.Group.Props, "className"> & { className?: string }) {
-  return <BaseAutocomplete.Group className={join("ui-command-palette-group", className)} {...props} />;
-}
-
-function GroupLabel({
+function List({
   className,
+  children,
   ...props
-}: Omit<BaseAutocomplete.GroupLabel.Props, "className"> & { className?: string }) {
-  return <BaseAutocomplete.GroupLabel className={join("ui-command-palette-group-label", className)} {...props} />;
+}: Omit<ComponentProps<typeof CommandList>, "className" | "children"> & {
+  className?: string;
+  children?: ReactNode | ((group: any) => ReactNode);
+}) {
+  const groups = use(Groups);
+  return (
+    <CommandList className={join("ui-command-palette-list", className)} {...props}>
+      {typeof children === "function" ? groups.map((group) => children(group)) : children}
+    </CommandList>
+  );
 }
 
-type ItemProps = Omit<BaseAutocomplete.Item.Props, "className"> & {
+function Group({
+  className,
+  items = [],
+  children,
+  ...props
+}: Omit<ComponentProps<typeof CommandGroup>, "className"> & {
   className?: string;
+  items?: readonly unknown[];
+}) {
+  return (
+    <CommandGroup className={join("ui-command-palette-group", className)} {...props}>
+      <GroupItems value={items}>{children as ReactNode}</GroupItems>
+    </CommandGroup>
+  );
+}
+
+function GroupLabel({ className, ...props }: Omit<ComponentProps<typeof CommandGroupLabel>, "className"> & { className?: string }) {
+  return <CommandGroupLabel className={join("ui-command-palette-group-label", className)} {...props} />;
+}
+
+type ItemValue = { value?: string; label?: string };
+
+type ItemProps = Omit<ComponentProps<typeof CommandItem>, "className" | "value"> & {
+  className?: string;
+  value?: string | ItemValue;
   icon?: ReactNode;
   shortcut?: ReactNode;
 };
 
-function Item({ className, icon, shortcut, children, ...props }: ItemProps) {
+function Item({ className, icon, shortcut, value, children, ...props }: ItemProps) {
+  const item = typeof value === "object" && value ? value : undefined;
   return (
-    <BaseAutocomplete.Item className={join("ui-command-palette-item", className)} {...props}>
+    <CommandItem
+      className={join("ui-command-palette-item", className)}
+      value={item?.value ?? (typeof value === "string" ? value : undefined)}
+      label={item?.label}
+      {...props}
+    >
       {icon !== undefined ? <span className="ui-command-palette-icon">{icon}</span> : null}
-      <span className="ui-command-palette-label">{children}</span>
+      <span className="ui-command-palette-label">{children as ReactNode}</span>
       {shortcut !== undefined ? <span className="ui-command-palette-shortcut">{shortcut}</span> : null}
-    </BaseAutocomplete.Item>
+    </CommandItem>
   );
 }
 
-function Empty({ className, ...props }: Omit<BaseAutocomplete.Empty.Props, "className"> & { className?: string }) {
-  return <BaseAutocomplete.Empty className={join("ui-command-palette-empty", className)} {...props} />;
+function Empty({ className, ...props }: Omit<ComponentProps<typeof CommandEmpty>, "className"> & { className?: string }) {
+  return <CommandEmpty className={join("ui-command-palette-empty", className)} {...props} />;
 }
 
 function Footer({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-command-palette-footer", className)} {...props} />;
 }
 
+function Collection({ children }: { children?: ReactNode | ((item: any) => ReactNode) }) {
+  const items = use(GroupItems);
+  if (typeof children !== "function") return children;
+  return items.map((item) => children(item));
+}
+
 export const CommandPalette = {
-  Root: BaseDialog.Root,
-  Trigger: BaseDialog.Trigger,
-  Close: BaseDialog.Close,
+  Root,
+  Trigger: DialogTrigger,
+  Close: DialogClose,
   Popup,
   Input,
   List,
   Group,
   GroupLabel,
-  Collection: BaseAutocomplete.Collection,
+  Collection,
   Item,
   Empty,
   Footer,

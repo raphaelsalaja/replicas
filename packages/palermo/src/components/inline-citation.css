@@ -7,7 +7,7 @@
     transition: text-decoration-color var(--default-transition-duration) var(--ease-out);
   }
 
-  .ui-inline-citation-text:has(+ .ui-inline-citation-trigger[data-popup-open]),
+  .ui-inline-citation-text:has(+ .ui-inline-citation-trigger[data-open]),
   .ui-inline-citation-text:has(+ .ui-inline-citation-trigger:hover) {
     text-decoration-color: var(--text-secondary);
   }
@@ -41,7 +41,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-fill-quaternary);
       color: var(--text-primary);
     }

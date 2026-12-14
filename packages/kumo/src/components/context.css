@@ -31,7 +31,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-kumo-tint);
       color: var(--text-color-kumo-default);
     }

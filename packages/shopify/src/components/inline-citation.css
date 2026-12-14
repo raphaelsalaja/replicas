@@ -36,7 +36,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--p-color-bg-fill-secondary-hover);
     }
   }

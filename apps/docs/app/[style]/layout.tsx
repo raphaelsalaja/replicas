@@ -19,10 +19,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Sidebar } from "@/components/sidebar";
+import { SiteFooter } from "@/components/site-footer";
 import { StyleProvider } from "@/components/style-provider";
 import { isStyleId, styleIds } from "@/lib/styles";
 import { themeScript } from "@/lib/theme";
-import { viewScript } from "@/lib/view";
 
 export const metadata: Metadata = {
   title: {
@@ -43,7 +43,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[st
     <html lang="en" data-style={style} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script dangerouslySetInnerHTML={{ __html: viewScript }} />
       </head>
       <body>
         <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
@@ -51,7 +50,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[st
           <StyleProvider style={style}>
             <div className="shell">
               <Sidebar />
-              {children}
+              <div className="page">{children}</div>
+              <SiteFooter />
             </div>
           </StyleProvider>
         </NuqsAdapter>

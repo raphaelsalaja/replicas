@@ -30,7 +30,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background: var(--lens-background-quaternary);
       color: var(--lens-docs-heading);
     }
@@ -56,7 +56,7 @@
     color: var(--lens-text-tertiary);
     transition: color var(--duration-short);
 
-    [data-popup-open] > & {
+    [data-open] > & {
       color: var(--lens-docs-muted);
     }
 
@@ -74,7 +74,7 @@
     color: var(--lens-docs-muted);
     transition: transform var(--duration-short) var(--ease-snappy);
 
-    [data-popup-open] > & {
+    [data-open] > & {
       transform: rotate(180deg);
     }
   }

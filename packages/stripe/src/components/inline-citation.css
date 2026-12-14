@@ -23,7 +23,7 @@
       box-shadow: var(--shadow-focus);
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       color: var(--color-text);
     }
   }

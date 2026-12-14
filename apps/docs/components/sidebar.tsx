@@ -1,9 +1,12 @@
 import { getComponents } from "@/lib/docs";
 import { getNavigation, overview } from "@/lib/navigation";
 import { styles } from "@/lib/styles";
-import { NavLink } from "./nav-link";
+import { BookIcon, GridIcon } from "./icons";
+import { NavGroup, NavLink } from "./nav-link";
 import type { SearchGroup } from "./search";
 import { SidebarFrame } from "./sidebar-frame";
+
+const overviewIcons: Record<string, React.ReactNode> = { "/": <GridIcon />, "/overview/quick-start": <BookIcon /> };
 
 export async function Sidebar() {
   const [sections, components] = await Promise.all([getNavigation(), getComponents()]);
@@ -23,19 +26,33 @@ export async function Sidebar() {
   ];
 
   return (
-    <SidebarFrame search={search}>
-      {sections.map(({ title, items }) => (
-        <div key={title} className="nav-section">
-          <div className="nav-heading">{title}</div>
-          <ul className="nav-list">
-            {items.map(({ href, label }) => (
-              <li key={href}>
-                <NavLink href={href}>{label}</NavLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+    <SidebarFrame
+      search={search}
+      primary={
+        <ul className="nav-list nav-primary">
+          {overview.map(({ href, label }) => (
+            <li key={href}>
+              <NavLink href={href} icon={overviewIcons[href]}>
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      }
+    >
+      <ul className="nav-list nav-groups">
+        {sections
+          .filter(({ title }) => title !== "Overview")
+          .map(({ title, items }) => (
+            <NavGroup key={title} title={title} hrefs={items.map(({ href }) => href)}>
+              {items.map(({ href, label }) => (
+                <li key={href}>
+                  <NavLink href={href}>{label}</NavLink>
+                </li>
+              ))}
+            </NavGroup>
+          ))}
+      </ul>
     </SidebarFrame>
   );
 }

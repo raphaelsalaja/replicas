@@ -1,42 +1,33 @@
-import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
+"use client";
+
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui-sdk/react/hover-card";
 import type { ComponentProps, ReactNode } from "react";
-import { usePortalContainer } from "./portal";
+import { usePopupContainer } from "./popup";
 import { join } from "./utils";
 
 function Text({ className, ...props }: ComponentProps<"span">) {
   return <span className={join("ui-inline-citation-text", className)} {...props} />;
 }
 
-type TriggerProps = Omit<BasePreviewCard.Trigger.Props, "className"> & { className?: string; icon?: ReactNode };
+type TriggerProps = Omit<ComponentProps<typeof HoverCardTrigger>, "className"> & { className?: string; icon?: ReactNode };
 
-function Trigger({ className, delay = 100, icon, children, ...props }: TriggerProps) {
+function Trigger({ className, icon, children, ...props }: TriggerProps) {
   return (
-    <BasePreviewCard.Trigger className={join("ui-inline-citation-trigger", className)} delay={delay} {...props}>
+    <HoverCardTrigger className={join("ui-inline-citation-trigger", className)} {...props}>
       {icon ? (
         <span className="ui-inline-citation-trigger-icon" aria-hidden>
           {icon}
         </span>
       ) : null}
-      {children}
-    </BasePreviewCard.Trigger>
+      {children as ReactNode}
+    </HoverCardTrigger>
   );
 }
 
-type PopupProps = Omit<BasePreviewCard.Popup.Props, "className"> & {
-  className?: string;
-  side?: BasePreviewCard.Positioner.Props["side"];
-  align?: BasePreviewCard.Positioner.Props["align"];
-  sideOffset?: number;
-};
+type PopupProps = Omit<ComponentProps<typeof HoverCardContent>, "className"> & { className?: string };
 
 function Popup({ className, side = "top", align = "center", sideOffset = 6, ...props }: PopupProps) {
-  return (
-    <BasePreviewCard.Portal container={usePortalContainer()}>
-      <BasePreviewCard.Positioner className="ui-inline-citation-positioner" side={side} align={align} sideOffset={sideOffset}>
-        <BasePreviewCard.Popup className={join("ui-inline-citation-popup", className)} {...props} />
-      </BasePreviewCard.Positioner>
-    </BasePreviewCard.Portal>
-  );
+  return <HoverCardContent className={join("ui-inline-citation-popup", className)} side={side} align={align} sideOffset={sideOffset} {...props} />;
 }
 
 type SourceProps = Omit<ComponentProps<"div">, "title"> & {
@@ -65,8 +56,12 @@ function Quote({ className, ...props }: ComponentProps<"blockquote">) {
   return <blockquote className={join("ui-inline-citation-quote", className)} {...props} />;
 }
 
+function Root(props: ComponentProps<typeof HoverCard>) {
+  return <HoverCard container={usePopupContainer()} delay={100} {...props} />;
+}
+
 export const InlineCitation = {
-  Root: BasePreviewCard.Root,
+  Root,
   Text,
   Trigger,
   Popup,

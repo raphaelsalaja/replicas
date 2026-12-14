@@ -1,4 +1,5 @@
-import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
+import { ToggleGroup as SdkToggleGroup } from "@ui-sdk/react/toggle";
+import type { ComponentProps } from "react";
 import { join } from "./utils";
 
 export function ToggleGroup({
@@ -6,13 +7,8 @@ export function ToggleGroup({
   variant,
   size,
   ...props
-}: Omit<BaseToggleGroup.Props, "className"> & { className?: string; variant?: string; size?: string }) {
+}: Omit<ComponentProps<typeof SdkToggleGroup>, "className"> & { className?: string; variant?: string; size?: string }) {
   return (
-    <BaseToggleGroup
-      className={join("ui-toggle-group-group", className)}
-      data-variant={variant}
-      data-size={size}
-      {...props}
-    />
+    <SdkToggleGroup className={join("ui-toggle-group-group", className)} data-variant={variant} data-size={size} {...props} />
   );
 }

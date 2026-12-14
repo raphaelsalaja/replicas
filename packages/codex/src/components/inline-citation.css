@@ -3,7 +3,7 @@
     transition: background-color var(--duration-basic) var(--ease-basic);
   }
 
-  .ui-inline-citation-text:has(+ .ui-inline-citation-trigger:is(:hover, [data-popup-open])) {
+  .ui-inline-citation-text:has(+ .ui-inline-citation-trigger:is(:hover, [data-open])) {
     border-radius: var(--radius-xs);
     background-color: var(--ghost-bg-hover);
   }
@@ -17,7 +17,7 @@
     transition: color var(--duration-basic) var(--ease-basic);
 
     &:hover,
-    &[data-popup-open] {
+    &[data-open] {
       color: var(--citation-text-hover);
     }
 

@@ -61,7 +61,7 @@
     }
   }
 
-  .ui-task-trigger[data-panel-open] .ui-task-chevron {
+  .ui-task-trigger[data-open] .ui-task-chevron {
     rotate: 90deg;
   }
 

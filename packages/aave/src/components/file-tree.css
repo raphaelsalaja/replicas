@@ -76,7 +76,7 @@
     color: var(--fg-4);
     transition: transform var(--duration-chevron) ease;
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

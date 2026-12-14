@@ -22,7 +22,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       color: var(--text-primary);
     }
 

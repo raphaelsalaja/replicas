@@ -1,53 +1,67 @@
-import { Menu as BaseMenu } from "@base-ui/react/menu";
+"use client";
+
+import { Menu as SdkMenu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@ui-sdk/react/menu";
 import type { ComponentProps, ReactNode } from "react";
-import { usePortalContainer } from "./portal";
+import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-type PopupProps = Omit<BaseMenu.Popup.Props, "className"> & {
+function Root(props: ComponentProps<typeof SdkMenu>) {
+  return <SdkMenu container={usePopupContainer()} {...props} />;
+}
+
+type PopupProps = Omit<ComponentProps<typeof MenuContent>, "className"> & {
   className?: string;
-  side?: BaseMenu.Positioner.Props["side"];
-  align?: BaseMenu.Positioner.Props["align"];
+  side?: ComponentProps<typeof MenuContent>["side"];
+  align?: ComponentProps<typeof MenuContent>["align"];
   sideOffset?: number;
 };
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 4, ...props }: PopupProps) {
-  return (
-    <BaseMenu.Portal container={usePortalContainer()}>
-      <BaseMenu.Positioner className="ui-menu-positioner" side={side} align={align} sideOffset={sideOffset}>
-        <BaseMenu.Popup className={join("ui-menu-popup", className)} {...props} />
-      </BaseMenu.Positioner>
-    </BaseMenu.Portal>
-  );
+  return <MenuContent className={join("ui-menu-popup", className)} side={side} align={align} sideOffset={sideOffset} {...props} />;
 }
 
-type ItemProps = Omit<BaseMenu.Item.Props, "className"> & {
+type ItemProps = Omit<ComponentProps<typeof MenuItem>, "className" | "shortcut"> & {
   className?: string;
   shortcut?: ReactNode;
 };
 
 function Item({ className, shortcut, children, ...props }: ItemProps) {
   return (
-    <BaseMenu.Item className={join("ui-menu-item", className)} {...props}>
-      <span className="ui-menu-label">{children}</span>
+    <MenuItem className={join("ui-menu-item", className)} {...props}>
+      <span className="ui-menu-label">{children as ReactNode}</span>
       {shortcut ? <span className="ui-menu-shortcut">{shortcut}</span> : null}
-    </BaseMenu.Item>
+    </MenuItem>
   );
 }
 
-function Separator({ className, ...props }: Omit<BaseMenu.Separator.Props, "className"> & { className?: string }) {
-  return <BaseMenu.Separator className={join("ui-menu-separator", className)} {...props} />;
+function Separator({ className, ...props }: Omit<ComponentProps<typeof MenuSeparator>, "className"> & { className?: string }) {
+  return <MenuSeparator className={join("ui-menu-separator", className)} {...props} />;
 }
 
 function Shortcut({ className, ...props }: ComponentProps<"kbd">) {
   return <kbd className={join("ui-menu-key", className)} {...props} />;
 }
 
+function LinkItem({
+  className,
+  href,
+  children,
+  ...props
+}: Omit<ComponentProps<typeof MenuItem>, "className" | "shortcut"> & { className?: string; href: string }) {
+  return (
+    <MenuItem className={join("ui-menu-item", className)} render={<a href={href} />} {...props}>
+      <span className="ui-menu-label">{children as ReactNode}</span>
+    </MenuItem>
+  );
+}
+
 export const Menu = {
-  Root: BaseMenu.Root,
-  Trigger: BaseMenu.Trigger,
+  Root,
+  Trigger: MenuTrigger,
   Popup,
   Item,
+  LinkItem,
   Separator,
   Shortcut,
 };

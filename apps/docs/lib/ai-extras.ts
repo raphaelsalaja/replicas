@@ -11,7 +11,7 @@ const collapsible = (element = "<div>"): Prop[] => [
   { name: "open", type: "boolean", description: "Open state when controlled." },
   { name: "onOpenChange", type: "(open: boolean) => void", description: `Called when the ${element} opens or closes.` },
 ];
-const panelOpen: Prop = { name: "data-panel-open", type: "-", description: "Present on the trigger while the content is open." };
+const panelOpen: Prop = { name: "data-open", type: "-", description: "Present on the trigger while the content is open." };
 const plain = (name: string, element: string, extra: Prop[] = []) => ({ name, description: `Renders a ${element} element.`, props: [...extra, className] });
 
 const trace = (title: string, subtitle: string, slug: string, extras: { name: string; description: string; props: Prop[]; attributes?: Prop[] }[], anatomy: string): Extra => ({
@@ -19,7 +19,7 @@ const trace = (title: string, subtitle: string, slug: string, extras: { name: st
   subtitle,
   anatomy,
   parts: [
-    { name: "Root", description: "A Base UI collapsible.", props: [...collapsible(slug), runStatus, className], attributes: [{ name: "data-status", type: "string", description: "The status passed in." }] },
+    { name: "Root", description: "A ui-sdk collapsible.", props: [...collapsible(slug), runStatus, className], attributes: [{ name: "data-status", type: "string", description: "The status passed in." }] },
     { name: "Trigger", description: "The row that opens and closes the detail: icon, title, description and a chevron.", props: [icon, description, children, className], attributes: [panelOpen] },
     { name: "Content", description: "The detail, shown while open.", props: [className] },
     ...extras,
@@ -44,7 +44,7 @@ export const aiExtras: Record<string, Extra> = {
       plain("Info", "<span>"),
       plain("Name", "<span>"),
       plain("Meta", "<span>"),
-      { name: "Remove", description: "A Base UI button with a cross.", props: [{ name: "label", type: "string", default: "'Remove attachment'", description: "Accessible label." }, className] },
+      { name: "Remove", description: "A ui-sdk button with a cross.", props: [{ name: "label", type: "string", default: "'Remove attachment'", description: "Accessible label." }, className] },
     ],
   },
   "chain-of-thought": trace(
@@ -89,7 +89,7 @@ export const aiExtras: Record<string, Extra> = {
       { name: "Header", description: "Renders a <div> for the title and header buttons.", props: [className] },
       plain("Title", "<h2>"),
       { name: "Viewport", description: "Renders the scrolling <div>. It follows new content while scrolled to the bottom, and stops once the reader scrolls up.", props: [children, className] },
-      { name: "ScrollButton", description: "A Base UI button that scrolls to the newest message. It only renders while the reader is scrolled up.", props: [children, className] },
+      { name: "ScrollButton", description: "A ui-sdk button that scrolls to the newest message. It only renders while the reader is scrolled up.", props: [children, className] },
       { name: "Typing", description: "Renders three dots with role status while the agent is preparing a reply.", props: [className] },
       { name: "Footer", description: "Renders a <div> that docks the composer to the bottom of the thread.", props: [className] },
       { name: "Disclaimer", description: "Renders a <p> for the note under the composer.", props: [className] },
@@ -110,7 +110,7 @@ export const aiExtras: Record<string, Extra> = {
       { name: "Root", description: "Renders a <div> that draws the divider.", props: [className] },
       { name: "Icon", description: "Renders a <span> with a bookmark by default.", props: [children, className] },
       plain("Label", "<span>"),
-      { name: "Trigger", description: "A Base UI button that restores the conversation to this point.", props: [{ name: "onClick", type: "() => void", description: "Restores the checkpoint." }, children, className] },
+      { name: "Trigger", description: "A ui-sdk button that restores the conversation to this point.", props: [{ name: "onClick", type: "() => void", description: "Restores the checkpoint." }, children, className] },
     ],
   },
   "code-block": {
@@ -130,7 +130,7 @@ export const aiExtras: Record<string, Extra> = {
       plain("Header", "<div>"),
       plain("Title", "<span>"),
       plain("Actions", "<div>"),
-      { name: "Copy", description: "A Base UI button that copies the code and shows a check for two seconds.", props: [{ name: "value", type: "string", description: "The text to copy." }, className], attributes: [{ name: "data-copied", type: "-", description: "Present for two seconds after copying." }] },
+      { name: "Copy", description: "A ui-sdk button that copies the code and shows a check for two seconds.", props: [{ name: "value", type: "string", description: "The text to copy." }, className], attributes: [{ name: "data-copied", type: "-", description: "Present for two seconds after copying." }] },
       {
         name: "Content",
         description: "Renders a focusable <pre> with a <code> inside.",
@@ -181,7 +181,7 @@ export const aiExtras: Record<string, Extra> = {
   </Context.Popup>
 </Context.Root>`,
     parts: [
-      { name: "Root", description: "A Base UI preview card. Opens on hover and focus.", props: [] },
+      { name: "Root", description: "A ui-sdk preview card. Opens on hover and focus.", props: [] },
       {
         name: "Trigger",
         description: "A button with a ring meter and the percentage used.",
@@ -211,7 +211,7 @@ export const aiExtras: Record<string, Extra> = {
 </FileTree.Root>`,
     parts: [
       plain("Root", "<div>"),
-      { name: "Folder", description: "A Base UI collapsible with a chevron, folder icon and name. Nest folders and files inside.", props: [{ name: "name", type: "ReactNode", description: "Folder name." }, { name: "icon", type: "ReactNode", description: "Replaces the folder icon." }, ...collapsible("folder"), className], attributes: [panelOpen] },
+      { name: "Folder", description: "A collapsible with a chevron, folder icon and name. Nest folders and files inside.", props: [{ name: "name", type: "ReactNode", description: "Folder name." }, { name: "icon", type: "ReactNode", description: "Replaces the folder icon." }, ...collapsible("folder"), className], attributes: [panelOpen] },
       {
         name: "File",
         description: "Renders a <button> for one file.",
@@ -241,7 +241,7 @@ export const aiExtras: Record<string, Extra> = {
   </InlineCitation.Popup>
 </InlineCitation.Root>`,
     parts: [
-      { name: "Root", description: "A Base UI preview card.", props: [] },
+      { name: "Root", description: "A ui-sdk preview card.", props: [] },
       { name: "Text", description: "Renders a <span> around the cited words.", props: [className] },
       { name: "Trigger", description: "Renders an <a> chip, usually the hostname.", props: [{ name: "href", type: "string", description: "The source." }, { name: "icon", type: "ReactNode", description: "A favicon or file icon before the text." }, { name: "delay", type: "number", default: "100", description: "Milliseconds before the card opens." }, children, className] },
       { name: "Popup", description: "The card, portalled above the chip.", props: [{ name: "side", type: "Side", default: "'top'", description: "Side to open on." }, className] },
@@ -276,7 +276,7 @@ export const aiExtras: Record<string, Extra> = {
       { name: "Root", description: "Renders a <div> element.", props: [{ name: "from", type: "'user' | 'assistant'", default: "'assistant'", description: "Who wrote it. Exposed as data-from." }, className] },
       { name: "Content", description: "Renders a <div>. A bubble on the person's turn, plain text on the agent's.", props: [className] },
       { name: "Actions", description: "Renders a <div> for the action buttons.", props: [className] },
-      { name: "Action", description: "A Base UI icon button.", props: [{ name: "label", type: "string", description: "Accessible label." }, { name: "pressed", type: "boolean", description: "For toggles such as Good response. Sets aria-pressed." }, children, className], attributes: [{ name: "data-pressed", type: "-", description: "Present while pressed." }] },
+      { name: "Action", description: "A ui-sdk icon button.", props: [{ name: "label", type: "string", description: "Accessible label." }, { name: "pressed", type: "boolean", description: "For toggles such as Good response. Sets aria-pressed." }, children, className], attributes: [{ name: "data-pressed", type: "-", description: "Present while pressed." }] },
       { name: "Timestamp", description: "Renders a <time> for when the message was sent.", props: [{ name: "dateTime", type: "string", description: "Machine-readable time." }, children, className] },
     ],
   },
@@ -296,7 +296,7 @@ export const aiExtras: Record<string, Extra> = {
   </ModelSelector.Popup>
 </ModelSelector.Root>`,
     parts: [
-      { name: "Root", description: "A Base UI menu.", props: [] },
+      { name: "Root", description: "A ui-sdk menu.", props: [] },
       {
         name: "Trigger",
         description: "The menu button, with a chevron.",
@@ -383,7 +383,7 @@ export const aiExtras: Record<string, Extra> = {
       plain("Footer", "<div>"),
       { name: "Tools", description: "Renders a <div> for the leading buttons and menus, such as attach and permissions.", props: [className] },
       { name: "Actions", description: "Renders a <div> for the trailing controls before the send button, such as context, the model and dictation.", props: [className] },
-      { name: "Button", description: "A Base UI button for tools such as attach, search or dictation.", props: [{ name: "iconOnly", type: "boolean", default: "false", description: "Square button that holds a single icon." }, children, className] },
+      { name: "Button", description: "A ui-sdk button for tools such as attach, search or dictation.", props: [{ name: "iconOnly", type: "boolean", default: "false", description: "Square button that holds a single icon." }, children, className] },
       {
         name: "Submit",
         description: "The send button, with a send and a voice icon. While the reply streams it becomes a stop button.",
@@ -411,7 +411,7 @@ export const aiExtras: Record<string, Extra> = {
 </Queue.Root>`,
     parts: [
       plain("Root", "<div>"),
-      { name: "Section", description: "A Base UI collapsible.", props: [...collapsible("section"), className] },
+      { name: "Section", description: "A ui-sdk collapsible.", props: [...collapsible("section"), className] },
       { name: "SectionTrigger", description: "The section heading, with a chevron and a count.", props: [{ name: "count", type: "ReactNode", description: "How many items the section holds." }, children, className], attributes: [panelOpen] },
       plain("SectionContent", "<div>"),
       plain("List", "<ul>"),
@@ -444,7 +444,7 @@ export const aiExtras: Record<string, Extra> = {
   </Sources.Content>
 </Sources.Root>`,
     parts: [
-      { name: "Root", description: "A Base UI collapsible.", props: [...collapsible("list"), className] },
+      { name: "Root", description: "A ui-sdk collapsible.", props: [...collapsible("list"), className] },
       { name: "Trigger", description: "The summary row with a chevron.", props: [icon, children, className], attributes: [panelOpen] },
       plain("Content", "<div>"),
       {
@@ -467,7 +467,7 @@ export const aiExtras: Record<string, Extra> = {
   </StackTrace.Content>
 </StackTrace.Root>`,
     parts: [
-      { name: "Root", description: "A Base UI collapsible.", props: [...collapsible("trace"), className] },
+      { name: "Root", description: "A ui-sdk collapsible.", props: [...collapsible("trace"), className] },
       { name: "Trigger", description: "The error summary with an error icon and a chevron.", props: [icon, children, className], attributes: [panelOpen] },
       plain("Content", "<div>"),
       { name: "Error", description: "Renders a <p> with the error type and the full message.", props: [{ name: "type", type: "ReactNode", description: "Error class, such as TypeError." }, children, className] },
@@ -515,7 +515,7 @@ export const aiExtras: Record<string, Extra> = {
 </Suggestion.List>`,
     parts: [
       { name: "List", description: "Renders a <div> that scrolls sideways when the suggestions don't fit.", props: [className] },
-      { name: "Item", description: "A Base UI button.", props: [{ name: "icon", type: "ReactNode", description: "Leading icon." }, { name: "onClick", type: "() => void", description: "Sends the suggestion." }, children, className] },
+      { name: "Item", description: "A ui-sdk button.", props: [{ name: "icon", type: "ReactNode", description: "Leading icon." }, { name: "onClick", type: "() => void", description: "Sends the suggestion." }, children, className] },
     ],
   },
   task: trace(
@@ -556,7 +556,7 @@ export const aiExtras: Record<string, Extra> = {
       { name: "Command", description: "Renders a <code> with a $ prompt before the command.", props: [children, className] },
       { name: "Status", description: "Renders a <span> for the exit code or duration.", props: [className] },
       plain("Actions", "<div>"),
-      { name: "Copy", description: "A Base UI button that copies the output and shows a check for two seconds.", props: [{ name: "value", type: "string", description: "The text to copy." }, className], attributes: [{ name: "data-copied", type: "-", description: "Present for two seconds after copying." }] },
+      { name: "Copy", description: "A ui-sdk button that copies the output and shows a check for two seconds.", props: [{ name: "value", type: "string", description: "The text to copy." }, className], attributes: [{ name: "data-copied", type: "-", description: "Present for two seconds after copying." }] },
       { name: "Output", description: "Renders a focusable, scrolling <pre>.", props: [className] },
     ],
   },
@@ -589,7 +589,7 @@ export const aiExtras: Record<string, Extra> = {
       plain("Duration", "<span>"),
       { name: "Progress", description: "A bar split by outcome.", props: [{ name: "passed", type: "number", description: "Passed tests." }, { name: "failed", type: "number", default: "0", description: "Failed tests." }, { name: "skipped", type: "number", default: "0", description: "Skipped tests." }, className] },
       plain("Suites", "<div>"),
-      { name: "Suite", description: "A Base UI collapsible for one file.", props: [{ name: "status", type: "'passed' | 'failed' | 'skipped' | 'running'", description: "Overall outcome." }, ...collapsible("suite"), className] },
+      { name: "Suite", description: "A ui-sdk collapsible for one file.", props: [{ name: "status", type: "'passed' | 'failed' | 'skipped' | 'running'", description: "Overall outcome." }, ...collapsible("suite"), className] },
       { name: "SuiteTrigger", description: "The suite name with a chevron and its stats.", props: [{ name: "stats", type: "ReactNode", description: "Counts for the suite." }, children, className], attributes: [panelOpen] },
       plain("SuiteContent", "<div>"),
       { name: "Test", description: "Renders a <div> with an outcome icon, the name and the duration.", props: [{ name: "status", type: "'passed' | 'failed' | 'skipped' | 'running'", description: "Outcome." }, { name: "duration", type: "ReactNode", description: "How long it took." }, children, className] },
@@ -790,7 +790,7 @@ export const aiExtras: Record<string, Extra> = {
       plain("Root", "<div>"),
       {
         name: "Item",
-        description: "A Base UI button holding one image.",
+        description: "A ui-sdk button holding one image.",
         props: [
           { name: "src", type: "string", description: "Image address." },
           { name: "alt", type: "string", description: "Alternative text." },
@@ -906,10 +906,10 @@ export const aiExtras: Record<string, Extra> = {
       plain("Title", "<p>"),
       { name: "Step", description: "Renders a <span> for the position, such as 1 of 2.", props: [className] },
       plain("Description", "<p>"),
-      { name: "Options", description: "A Base UI radio group.", props: [{ name: "value", type: "string", description: "Selected option." }, { name: "onValueChange", type: "(value: string) => void", description: "Called with the new option." }, className] },
+      { name: "Options", description: "A ui-sdk radio group.", props: [{ name: "value", type: "string", description: "Selected option." }, { name: "onValueChange", type: "(value: string) => void", description: "Called with the new option." }, className] },
       {
         name: "Option",
-        description: "A label holding a Base UI radio, the option and its description.",
+        description: "A label holding a ui-sdk radio, the option and its description.",
         props: [
           { name: "value", type: "string", description: "The option's value." },
           description,
@@ -1017,7 +1017,7 @@ export const aiExtras: Record<string, Extra> = {
 </VoiceMessage.Root>`,
     parts: [
       plain("Root", "<div>"),
-      { name: "Play", description: "A Base UI button that shows play or pause.", props: [{ name: "playing", type: "boolean", default: "false", description: "Whether it's playing. Exposed as data-playing." }, className] },
+      { name: "Play", description: "A ui-sdk button that shows play or pause.", props: [{ name: "playing", type: "boolean", default: "false", description: "Whether it's playing. Exposed as data-playing." }, className] },
       {
         name: "Waveform",
         description: "Renders a <div> of bars. Each bar's height is set as --bar-height, from 0 to 1.",
@@ -1027,7 +1027,7 @@ export const aiExtras: Record<string, Extra> = {
           className,
         ],
       },
-      { name: "Speed", description: "A Base UI button for the playback speed.", props: [children, className] },
+      { name: "Speed", description: "A ui-sdk button for the playback speed.", props: [children, className] },
       plain("Duration", "<span>"),
     ],
   },

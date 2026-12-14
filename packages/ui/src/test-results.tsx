@@ -1,4 +1,4 @@
-import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import type { ComponentProps, ReactNode } from "react";
 import { join } from "./utils";
 
@@ -48,31 +48,31 @@ function Suites({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-test-results-suites", className)} {...props} />;
 }
 
-type SuiteProps = Omit<BaseCollapsible.Root.Props, "className"> & { className?: string; status?: Status };
+type SuiteProps = Omit<ComponentProps<typeof Collapsible>, "className"> & { className?: string; status?: Status };
 
 function Suite({ className, status, ...props }: SuiteProps) {
-  return <BaseCollapsible.Root className={join("ui-test-results-suite", className)} data-status={status} {...props} />;
+  return <Collapsible className={join("ui-test-results-suite", className)} data-status={status} {...props} />;
 }
 
-type SuiteTriggerProps = Omit<BaseCollapsible.Trigger.Props, "className"> & {
+type SuiteTriggerProps = Omit<ComponentProps<typeof CollapsibleTrigger>, "className"> & {
   className?: string;
   stats?: ReactNode;
 };
 
 function SuiteTrigger({ className, stats, children, ...props }: SuiteTriggerProps) {
   return (
-    <BaseCollapsible.Trigger className={join("ui-test-results-suite-trigger", className)} {...props}>
+    <CollapsibleTrigger className={join("ui-test-results-suite-trigger", className)} {...props}>
       <svg className="ui-test-results-chevron" viewBox="0 0 16 16" fill="none" aria-hidden>
         <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="ui-test-results-suite-name">{children}</span>
+      <span className="ui-test-results-suite-name">{children as ReactNode}</span>
       {stats ? <span className="ui-test-results-suite-stats">{stats}</span> : null}
-    </BaseCollapsible.Trigger>
+    </CollapsibleTrigger>
   );
 }
 
-function SuiteContent({ className, ...props }: Omit<BaseCollapsible.Panel.Props, "className"> & { className?: string }) {
-  return <BaseCollapsible.Panel className={join("ui-test-results-suite-content", className)} {...props} />;
+function SuiteContent({ className, ...props }: Omit<ComponentProps<typeof CollapsiblePanel>, "className"> & { className?: string }) {
+  return <CollapsiblePanel className={join("ui-test-results-suite-content", className)} {...props} />;
 }
 
 const indicators: Record<Status, ReactNode> = {

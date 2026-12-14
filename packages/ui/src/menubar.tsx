@@ -1,20 +1,28 @@
-import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { Menubar as BaseMenubar } from "@base-ui/react/menubar";
+"use client";
+
+import { Menu as SdkMenu, MenuTrigger } from "@ui-sdk/react/menu";
+import { Menubar as SdkMenubar } from "@ui-sdk/react/menubar";
+import type { ComponentProps } from "react";
 import { Menu } from "./menu";
+import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Root({ className, ...props }: Omit<BaseMenubar.Props, "className"> & { className?: string }) {
-  return <BaseMenubar className={join("ui-menubar", className)} {...props} />;
+function Root({ className, ...props }: Omit<ComponentProps<typeof SdkMenubar>, "className"> & { className?: string }) {
+  return <SdkMenubar className={join("ui-menubar", className)} {...props} />;
 }
 
-function Trigger({ className, ...props }: Omit<BaseMenu.Trigger.Props, "className"> & { className?: string }) {
-  return <BaseMenu.Trigger className={join("ui-menubar-trigger", className)} {...props} />;
+function MenuRoot(props: ComponentProps<typeof SdkMenu>) {
+  return <SdkMenu container={usePopupContainer()} {...props} />;
+}
+
+function Trigger({ className, ...props }: Omit<ComponentProps<typeof MenuTrigger>, "className"> & { className?: string }) {
+  return <MenuTrigger className={join("ui-menubar-trigger", className)} {...props} />;
 }
 
 export const Menubar = {
   Root,
-  Menu: BaseMenu.Root,
+  Menu: MenuRoot,
   Trigger,
   Popup: Menu.Popup,
   Item: Menu.Item,

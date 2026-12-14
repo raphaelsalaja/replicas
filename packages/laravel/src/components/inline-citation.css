@@ -3,7 +3,7 @@
     border-radius: 2px;
     transition: background-color var(--default-transition-duration) var(--ease-in-out);
 
-    &:has(+ .ui-inline-citation-trigger[data-popup-open]),
+    &:has(+ .ui-inline-citation-trigger[data-open]),
     &:has(+ .ui-inline-citation-trigger:hover) {
       background-color: var(--background-color-brand-weaker);
       box-shadow: 0 0 0 2px var(--background-color-brand-weaker);
@@ -34,7 +34,7 @@
     transition-timing-function: var(--ease-in-out);
 
     &:hover,
-    &[data-popup-open] {
+    &[data-open] {
       border-color: var(--border-color-brand-weak);
       background-color: var(--background-color-brand-weak);
       color: var(--text-color-brand);
@@ -58,7 +58,7 @@
     }
   }
 
-  .ui-inline-citation-trigger:is(:hover, [data-popup-open]) .ui-inline-citation-trigger-icon {
+  .ui-inline-citation-trigger:is(:hover, [data-open]) .ui-inline-citation-trigger-icon {
     color: var(--text-color-icon-brand);
   }
 

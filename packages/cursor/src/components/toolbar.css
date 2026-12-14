@@ -63,7 +63,7 @@
       }
     }
 
-    &[data-popup-open],
+    &[data-open],
     &[data-pressed] {
       background-color: var(--cursor-bg-tertiary);
       color: var(--text-primary);

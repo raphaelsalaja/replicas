@@ -4,7 +4,7 @@
     inset: 0;
     z-index: 999;
     background: var(--overlay);
-    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    opacity: var(--drawer-dim);
     transition: opacity var(--duration-popover) var(--ease-popover);
 
     &[data-starting-style],
@@ -41,7 +41,6 @@
     color: var(--dialog-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-regular);
-    transform: translateX(var(--drawer-swipe-movement-x, 0px));
     transition: transform var(--duration-sheet-enter) var(--ease-popover);
 
     &[data-starting-style],

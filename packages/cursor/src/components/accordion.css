@@ -47,7 +47,7 @@
       }
     }
 
-    &[data-panel-open] {
+    &[data-open] {
       color: var(--text-primary);
     }
 
@@ -73,12 +73,12 @@
       transform var(--cursor-duration-slow) var(--ease-sharp),
       color var(--cursor-duration-fast) var(--ease);
 
-    [data-panel-open] > &,
+    [data-open] > &,
     .ui-accordion-trigger:hover > & {
       color: var(--cursor-icon-secondary);
     }
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

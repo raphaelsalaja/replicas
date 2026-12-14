@@ -126,9 +126,8 @@ export function DataTable<T extends RowData>({
                     <Table.Head key={header.id} className="ui-data-table-select">
                       <Checkbox
                         aria-label="Select all rows"
-                        checked={table.getIsAllPageRowsSelected()}
-                        indeterminate={table.getIsSomePageRowsSelected()}
-                        onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked)}
+                        checked={table.getIsSomePageRowsSelected() ? "indeterminate" : table.getIsAllPageRowsSelected()}
+                        onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked === true)}
                       />
                     </Table.Head>
                   );
@@ -186,7 +185,7 @@ export function DataTable<T extends RowData>({
                         <Checkbox
                           aria-label="Select row"
                           checked={row.getIsSelected()}
-                          onCheckedChange={(checked) => row.toggleSelected(checked)}
+                          onCheckedChange={(checked) => row.toggleSelected(checked === true)}
                         />
                       </Table.Cell>
                     );

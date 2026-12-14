@@ -19,9 +19,9 @@
     --peek: 12px;
     --scale: calc(max(0, 1 - (var(--toast-index) * 0.1)));
     --shrink: calc(1 - var(--scale));
-    --height: var(--toast-frontmost-height, var(--toast-height));
+    --height: var(--toast-front-height, var(--toast-height));
     --offset-y: calc(
-      var(--toast-offset-y) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-movement-y)
+      var(--toast-offset) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-y)
     );
     box-sizing: border-box;
     position: absolute;
@@ -42,9 +42,9 @@
     cursor: default;
     user-select: none;
     transform-origin: bottom;
-    transform: translateX(var(--toast-swipe-movement-x))
+    transform: translateX(var(--toast-swipe-x))
       translateY(
-        calc(var(--toast-swipe-movement-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
+        calc(var(--toast-swipe-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
       )
       scale(var(--scale));
     transition:
@@ -63,7 +63,7 @@
 
     &[data-expanded] {
       height: var(--toast-height);
-      transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--offset-y));
+      transform: translateX(var(--toast-swipe-x)) translateY(var(--offset-y));
     }
 
     &[data-starting-style] {
@@ -82,19 +82,19 @@
       }
 
       &[data-swipe-direction="down"] {
-        transform: translateY(calc(var(--toast-swipe-movement-y) + 150%));
+        transform: translateY(calc(var(--toast-swipe-y) + 150%));
       }
 
       &[data-swipe-direction="up"] {
-        transform: translateY(calc(var(--toast-swipe-movement-y) - 150%));
+        transform: translateY(calc(var(--toast-swipe-y) - 150%));
       }
 
       &[data-swipe-direction="right"] {
-        transform: translateX(calc(var(--toast-swipe-movement-x) + 150%)) translateY(var(--offset-y));
+        transform: translateX(calc(var(--toast-swipe-x) + 150%)) translateY(var(--offset-y));
       }
 
       &[data-swipe-direction="left"] {
-        transform: translateX(calc(var(--toast-swipe-movement-x) - 150%)) translateY(var(--offset-y));
+        transform: translateX(calc(var(--toast-swipe-x) - 150%)) translateY(var(--offset-y));
       }
     }
 
