@@ -1,0 +1,20 @@
+/* ui-sdk renders popups as [popover] and switches, checkboxes and radios as <button>, which bring browser defaults the style never drew. These zero-specificity resets put them back to plain elements; every component rule still wins. */
+[data-style="lens"] {
+  :where([popover]) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    overflow: visible;
+  }
+
+  :where(button[data-slot="switch"], button[data-slot="checkbox"], button[data-slot="radio"]) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+}

@@ -121,11 +121,11 @@ export default {
       replica: { url: "/fixture/tabs" },
       parts: [
         { name: "List", reference: "[data-slot=tabs-list] >> nth=0", replica: ".ui-tabs-list" },
-        { name: "Active", reference: "[data-slot=tabs-trigger][data-active] >> nth=0", replica: ".ui-tabs-tab[data-active]" },
+        { name: "Active", reference: "[data-slot=tabs-trigger][data-active] >> nth=0", replica: ".ui-tabs-tab[data-selected]" },
         {
           name: "Inactive",
           reference: "[data-slot=tabs-trigger]:not([data-active]) >> nth=0",
-          replica: ".ui-tabs-tab:not([data-active])",
+          replica: ".ui-tabs-tab:not([data-selected])",
         },
       ],
     },
@@ -139,7 +139,7 @@ export default {
         {
           name: "Inactive",
           reference: "[data-slot=tabs-trigger]:not([data-active]) >> nth=0",
-          replica: ".ui-tabs-tab:not([data-active])",
+          replica: ".ui-tabs-tab:not([data-selected])",
         },
       ],
     },
@@ -153,7 +153,7 @@ export default {
         {
           name: "Tab",
           reference: "[data-slot=marketing-tabs-list] >> nth=0 >> [data-slot=marketing-tabs-trigger]:not([data-active]) >> nth=0",
-          replica: ".ui-tabs-tab:not([data-active])",
+          replica: ".ui-tabs-tab:not([data-selected])",
           ignore: ["padding-right"],
         },
       ],
@@ -320,8 +320,8 @@ export default {
       slug: "tabs",
       state: "slim-focus-visible",
       reference: page(demo, { tabTo: "[data-slot=tabs-trigger][data-active] >> nth=0" }, ...focused),
-      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, ...focused] },
-      parts: [{ name: "Active", reference: "[data-slot=tabs-trigger][data-active] >> nth=0", replica: ".ui-tabs-tab[data-active]" }],
+      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, ...focused] },
+      parts: [{ name: "Active", reference: "[data-slot=tabs-trigger][data-active] >> nth=0", replica: ".ui-tabs-tab[data-selected]" }],
     },
     {
       slug: "tabs",

@@ -203,8 +203,8 @@ export default {
       slug: "tabs",
       state: "focus-visible",
       reference: { url: importer, setup: [{ tabTo: '[role="tab"][data-state="active"]' }, { wait: 300 }] },
-      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { wait: 300 }] },
-      parts: [{ name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-active]", ignore: ["background-color", "box-shadow"] }],
+      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { wait: 300 }] },
+      parts: [{ name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-selected]", ignore: ["background-color", "box-shadow"] }],
     },
     {
       slug: "input",
@@ -283,8 +283,8 @@ export default {
       replica: { url: "/fixture/tabs" },
       parts: [
         { name: "List", reference: '[role="tablist"]', replica: ".ui-tabs-list", ignore: ["height"] },
-        { name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-active]", ignore: ["background-color", "box-shadow"] },
-        { name: "Tab", reference: '[role="tab"][data-state="inactive"]', replica: ".ui-tabs-tab:not([data-active])" },
+        { name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-selected]", ignore: ["background-color", "box-shadow"] },
+        { name: "Tab", reference: '[role="tab"][data-state="inactive"]', replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {

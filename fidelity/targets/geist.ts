@@ -163,8 +163,8 @@ export default {
       reference: { url: `${geist}/tabs` },
       replica: { url: "/fixture/tabs" },
       parts: [
-        { name: "Active", reference: `${tabs} [role=tab][aria-selected=true]`, replica: ".ui-tabs-tab[data-active]" },
-        { name: "Tab", reference: `${tabs} [role=tab][aria-selected=false]`, replica: ".ui-tabs-tab:not([data-active])" },
+        { name: "Active", reference: `${tabs} [role=tab][aria-selected=true]`, replica: ".ui-tabs-tab[data-selected]" },
+        { name: "Tab", reference: `${tabs} [role=tab][aria-selected=false]`, replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {
@@ -363,15 +363,15 @@ export default {
       slug: "tabs",
       state: "hover",
       reference: { url: `${geist}/tabs`, setup: hover(`${tabs} [role=tab][aria-selected=false]`) },
-      replica: { url: "/fixture/tabs", setup: hover(".ui-tabs-tab:not([data-active])") },
-      parts: [{ name: "Tab", reference: `${tabs} [role=tab][aria-selected=false]`, replica: ".ui-tabs-tab:not([data-active])" }],
+      replica: { url: "/fixture/tabs", setup: hover(".ui-tabs-tab:not([data-selected])") },
+      parts: [{ name: "Tab", reference: `${tabs} [role=tab][aria-selected=false]`, replica: ".ui-tabs-tab:not([data-selected])" }],
     },
     {
       slug: "tabs",
       state: "focus-visible",
       reference: { url: `${geist}/tabs`, setup: focus(`${tabs} [role=tab][aria-selected=true]`) },
-      replica: { url: "/fixture/tabs", setup: focus(".ui-tabs-tab[data-active]") },
-      parts: [{ name: "Active", reference: `${tabs} [role=tab][aria-selected=true]`, replica: ".ui-tabs-tab[data-active]" }],
+      replica: { url: "/fixture/tabs", setup: focus(".ui-tabs-tab[data-selected]") },
+      parts: [{ name: "Active", reference: `${tabs} [role=tab][aria-selected=true]`, replica: ".ui-tabs-tab[data-selected]" }],
     },
     {
       slug: "toggle-group",

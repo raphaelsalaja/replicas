@@ -124,8 +124,8 @@ export default {
       replica: { url: "/fixture/tabs" },
       parts: [
         { name: "List", reference: tabs, replica: ".ui-tabs-list" },
-        { name: "Active", reference: `${tabs} [data-component-part=tab-button][data-active=true]`, replica: ".ui-tabs-tab[data-active]" },
-        { name: "Tab", reference: `${tabs} [data-component-part=tab-button][data-active=false]`, replica: ".ui-tabs-tab:not([data-active])" },
+        { name: "Active", reference: `${tabs} [data-component-part=tab-button][data-active=true]`, replica: ".ui-tabs-tab[data-selected]" },
+        { name: "Tab", reference: `${tabs} [data-component-part=tab-button][data-active=false]`, replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {
@@ -274,8 +274,8 @@ export default {
       slug: "tabs",
       state: "hover",
       reference: { url: `${docs}/tabs`, setup: [{ hover: `${tabs} [data-component-part=tab-button][data-active=false] >> nth=0` }, { wait: 300 }] },
-      replica: { url: "/fixture/tabs", setup: [{ hover: ".ui-tabs-tab:not([data-active]) >> nth=0" }, { wait: 300 }] },
-      parts: [{ name: "Tab", reference: `${tabs} [data-component-part=tab-button][data-active=false] >> nth=0`, replica: ".ui-tabs-tab:not([data-active]) >> nth=0" }],
+      replica: { url: "/fixture/tabs", setup: [{ hover: ".ui-tabs-tab:not([data-selected]) >> nth=0" }, { wait: 300 }] },
+      parts: [{ name: "Tab", reference: `${tabs} [data-component-part=tab-button][data-active=false] >> nth=0`, replica: ".ui-tabs-tab:not([data-selected]) >> nth=0" }],
     },
     {
       slug: "menu",

@@ -48,6 +48,7 @@ const label = (props: Props) => {
 const fruits = [
   { label: "Apple", value: "apple" },
   { label: "Banana", value: "banana" },
+  { label: "Cherry", value: "cherry" },
 ];
 
 type Row = { id: string; status: string };

@@ -279,8 +279,8 @@ export default {
       slug: "tabs",
       state: "nav-focus-visible",
       reference: { url: home, setup: [...settings, { tabTo: `${dialog} [data-settings-tab][aria-current=true]` }, { wait: 300 }] },
-      replica: { url: "/fixture/tabs?variant=nav", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { wait: 300 }] },
-      parts: [{ name: "Active", reference: `${dialog} [data-settings-tab][aria-current=true]`, replica: ".ui-tabs-tab[data-active]" }],
+      replica: { url: "/fixture/tabs?variant=nav", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { wait: 300 }] },
+      parts: [{ name: "Active", reference: `${dialog} [data-settings-tab][aria-current=true]`, replica: ".ui-tabs-tab[data-selected]" }],
     },
     {
       slug: "menu",
@@ -349,8 +349,8 @@ export default {
       reference: { url: home, setup: settings },
       replica: { url: "/fixture/tabs?variant=nav" },
       parts: [
-        { name: "Active", reference: `${dialog} [data-settings-tab][aria-current=true]`, replica: ".ui-tabs-tab[data-active]" },
-        { name: "Tab", reference: `${dialog} [data-settings-tab]:not([aria-current])`, replica: ".ui-tabs-tab:not([data-active])" },
+        { name: "Active", reference: `${dialog} [data-settings-tab][aria-current=true]`, replica: ".ui-tabs-tab[data-selected]" },
+        { name: "Tab", reference: `${dialog} [data-settings-tab]:not([aria-current])`, replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {

@@ -336,9 +336,9 @@ export default {
       reference: { setup: openShare },
       replica: { url: "/fixture/tabs" },
       parts: [
-        { name: "Active", reference: `${sharePopup} [role=tab][aria-selected=true]`, replica: ".ui-tabs-tab[data-active]" },
-        { name: "Tab", reference: `${sharePopup} [role=tab][aria-selected=false]`, replica: ".ui-tabs-tab:not([data-active])" },
-        { name: "Indicator", reference: `${sharePopup} [role=tab][aria-selected=true] + div`, replica: ".ui-tabs-tab[data-active]::after" },
+        { name: "Active", reference: `${sharePopup} [role=tab][aria-selected=true]`, replica: ".ui-tabs-tab[data-selected]" },
+        { name: "Tab", reference: `${sharePopup} [role=tab][aria-selected=false]`, replica: ".ui-tabs-tab:not([data-selected])" },
+        { name: "Indicator", reference: `${sharePopup} [role=tab][aria-selected=true] + div`, replica: ".ui-tabs-tab[data-selected]::after" },
       ],
     },
     {
@@ -347,7 +347,7 @@ export default {
       reference: { setup: openShare },
       replica: { url: "/fixture/tabs" },
       force: ["hover"],
-      parts: [{ name: "Tab", reference: `${sharePopup} [role=tab][aria-selected=false]`, replica: ".ui-tabs-tab:not([data-active])" }],
+      parts: [{ name: "Tab", reference: `${sharePopup} [role=tab][aria-selected=false]`, replica: ".ui-tabs-tab:not([data-selected])" }],
     },
     {
       slug: "badge",
@@ -491,17 +491,17 @@ export default {
       reference: { setup: openMembers },
       replica: { url: "/fixture/tabs?variant=pill" },
       parts: [
-        { name: "Active", reference: activeTab, replica: ".ui-tabs-tab[data-active]", ignore: ["line-height"] },
-        { name: "Active Text", reference: `${activeTab} > div`, replica: ".ui-tabs-tab[data-active]", ignore: tabText },
-        { name: "Tab", reference: groupsTab, replica: ".ui-tabs-tab:not([data-active]) >> nth=0", ignore: ["color", "line-height"] },
-        { name: "Tab Text", reference: `${groupsTab} > div`, replica: ".ui-tabs-tab:not([data-active]) >> nth=0", ignore: tabText },
+        { name: "Active", reference: activeTab, replica: ".ui-tabs-tab[data-selected]", ignore: ["line-height"] },
+        { name: "Active Text", reference: `${activeTab} > div`, replica: ".ui-tabs-tab[data-selected]", ignore: tabText },
+        { name: "Tab", reference: groupsTab, replica: ".ui-tabs-tab:not([data-selected]) >> nth=0", ignore: ["color", "line-height"] },
+        { name: "Tab Text", reference: `${groupsTab} > div`, replica: ".ui-tabs-tab:not([data-selected]) >> nth=0", ignore: tabText },
       ],
     },
     {
       slug: "tabs",
       state: "pill-focus-visible",
       reference: { setup: [...openMembers, { tabTo: groupsTab }, { wait: 400 }] },
-      replica: { url: "/fixture/tabs?variant=pill", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { press: "ArrowRight" }, { wait: 400 }] },
+      replica: { url: "/fixture/tabs?variant=pill", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { press: "ArrowRight" }, { wait: 400 }] },
       parts: [{ name: "Tab", reference: groupsTab, replica: ".ui-tabs-tab:focus-visible", ignore: ["color", "line-height"] }],
     },
     {

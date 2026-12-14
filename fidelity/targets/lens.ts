@@ -227,10 +227,10 @@ export default {
       state: "focus-visible",
       themes,
       reference: { url: detail, setup: [...ready, { tabTo: active }, { wait: 300 }] },
-      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { wait: 300 }] },
+      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { wait: 300 }] },
       parts: [
-        { name: "Active", reference: active, replica: ".ui-tabs-tab[data-active]", ignore: ["content"] },
-        { name: "Underline", reference: `${active} [class*="UlixXW__underline"]`, replica: ".ui-tabs-tab[data-active]::after" },
+        { name: "Active", reference: active, replica: ".ui-tabs-tab[data-selected]", ignore: ["content"] },
+        { name: "Underline", reference: `${active} [class*="UlixXW__underline"]`, replica: ".ui-tabs-tab[data-selected]::after" },
       ],
     },
     {
@@ -395,10 +395,10 @@ export default {
       replica: { url: "/fixture/tabs" },
       parts: [
         { name: "List", reference: '[role="tablist"]', replica: ".ui-tabs-list", ignore: ["box-shadow", "height"] },
-        { name: "Active", reference: active, replica: ".ui-tabs-tab[data-active]", ignore: ["content"] },
-        { name: "Active spacer", reference: `${active}::before`, replica: ".ui-tabs-tab[data-active]::before", ignore: ["content"] },
-        { name: "Underline", reference: `${active} [class*="UlixXW__underline"]`, replica: ".ui-tabs-tab[data-active]::after" },
-        { name: "Inactive", reference: inactive, replica: ".ui-tabs-tab:not([data-active])", ignore: ["content"] },
+        { name: "Active", reference: active, replica: ".ui-tabs-tab[data-selected]", ignore: ["content"] },
+        { name: "Active spacer", reference: `${active}::before`, replica: ".ui-tabs-tab[data-selected]::before", ignore: ["content"] },
+        { name: "Underline", reference: `${active} [class*="UlixXW__underline"]`, replica: ".ui-tabs-tab[data-selected]::after" },
+        { name: "Inactive", reference: inactive, replica: ".ui-tabs-tab:not([data-selected])", ignore: ["content"] },
       ],
     },
     {
@@ -408,7 +408,7 @@ export default {
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/tabs" },
       force: ["hover"],
-      parts: [{ name: "Inactive", reference: inactive, replica: ".ui-tabs-tab:not([data-active])", ignore: ["content"] }],
+      parts: [{ name: "Inactive", reference: inactive, replica: ".ui-tabs-tab:not([data-selected])", ignore: ["content"] }],
     },
     {
       slug: "switch",

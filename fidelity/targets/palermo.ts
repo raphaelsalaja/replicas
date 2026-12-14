@@ -132,8 +132,8 @@ export default {
       replica: { url: "/fixture/tabs" },
       parts: [
         { name: "List", reference: review, replica: ".ui-tabs-list" },
-        { name: "Active", reference: `${review} [role=tab][data-state=active]`, replica: ".ui-tabs-tab[data-active]" },
-        { name: "Tab", reference: `${review} [role=tab][data-state=inactive]`, replica: ".ui-tabs-tab:not([data-active])" },
+        { name: "Active", reference: `${review} [role=tab][data-state=active]`, replica: ".ui-tabs-tab[data-selected]" },
+        { name: "Tab", reference: `${review} [role=tab][data-state=inactive]`, replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {
@@ -207,8 +207,8 @@ export default {
       slug: "tabs",
       state: "focus-visible",
       reference: { url: `${docs}/tabs`, setup: [{ tabTo: `${review} [role=tab][data-state=active]` }, ...focused] },
-      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, ...focused] },
-      parts: [{ name: "Active", reference: `${review} [role=tab][data-state=active]`, replica: ".ui-tabs-tab[data-active]" }],
+      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, ...focused] },
+      parts: [{ name: "Active", reference: `${review} [role=tab][data-state=active]`, replica: ".ui-tabs-tab[data-selected]" }],
     },
     {
       slug: "tabs",

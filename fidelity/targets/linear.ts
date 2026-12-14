@@ -117,8 +117,8 @@ export default {
       state: "rest",
       reference: { url: issues },
       parts: [
-        { name: "Active", reference: 'a[href$="/my-issues/assigned"][data-disabled][data-active=true]', replica: ".ui-tabs-tab[data-active]" },
-        { name: "Tab", reference: 'a[href$="/my-issues/created"][data-disabled]', replica: ".ui-tabs-tab:not([data-active])" },
+        { name: "Active", reference: 'a[href$="/my-issues/assigned"][data-disabled][data-active=true]', replica: ".ui-tabs-tab[data-selected]" },
+        { name: "Tab", reference: 'a[href$="/my-issues/created"][data-disabled]', replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {
