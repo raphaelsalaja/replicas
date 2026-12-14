@@ -87,7 +87,8 @@ const focusable = [
   "toggle",
   "toggle-group",
 ];
-const focusRule = /:focus(-visible|-within)?\b|\[data-(focus-visible|focused|highlighted)\]/;
+// ui-sdk OTP slots are divs over one hidden input, so the focused slot is the one marked data-active.
+const focusRule = /:focus(-visible|-within)?\b|\[data-(focus-visible|focused|highlighted|active)\]/;
 
 const runtimeVars = new Set([
   "--accordion-panel-height",
