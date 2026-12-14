@@ -364,7 +364,7 @@ export default {
       slug: "tooltip",
       state: "open",
       reference: { url: home, setup: [...ready, { hover: search }, { waitFor: tooltip }, { wait: 500 }] },
-      replica: { setup: [{ hover: "button[data-base-ui-tooltip-trigger]:has-text('Search')" }, { waitFor: ".ui-tooltip-popup" }, { wait: 500 }] },
+      replica: { setup: [{ hover: ".ui-button:has-text('Search')" }, { waitFor: ".ui-tooltip-popup" }, { wait: 500 }] },
       parts: [{ name: "Popup", reference: tooltip, replica: ".ui-tooltip-popup" }],
     },
     {

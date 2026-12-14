@@ -365,7 +365,7 @@ export default {
       slug: "tooltip",
       state: "open",
       reference: { url: insights, setup: [...consent, { hover: tipTrigger }, { wait: 1200 }] },
-      replica: { url: "/fixture/tooltip?content=Total%20value%20of%20assets%20deposited%20across%20all%20Aave%20protocol%20versions&children=Info", setup: [{ hover: "[data-base-ui-tooltip-trigger]" }, { wait: 1200 }] },
+      replica: { url: "/fixture/tooltip?content=Total%20value%20of%20assets%20deposited%20across%20all%20Aave%20protocol%20versions&children=Info", setup: [{ hover: ".demo-stage .ui-button" }, { wait: 1200 }] },
       parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > div > div:first-child", replica: ".ui-tooltip-popup", ignore: ["width", "height"] }],
     },
     {
