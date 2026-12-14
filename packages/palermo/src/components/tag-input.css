@@ -71,12 +71,12 @@
     outline: none;
     cursor: default;
 
-    &:is([data-highlighted], :focus-visible) {
+    &:focus-visible {
       background-color: var(--color-fill-tertiary);
     }
   }
 
-  &[data-theme="dark"] .ui-tag-input-chip:is([data-highlighted], :focus-visible) {
+  &[data-theme="dark"] .ui-tag-input-chip:focus-visible {
     background-color: var(--color-control-selected);
   }
 

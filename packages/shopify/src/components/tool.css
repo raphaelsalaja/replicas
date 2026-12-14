@@ -39,7 +39,7 @@
       }
     }
 
-    &:has(> [data-panel-open]) {
+    &:has(> [data-open]) {
       box-shadow: var(--sidekick-card-shadow-expanded);
     }
   }
@@ -125,7 +125,7 @@
     transform: rotate(90deg);
     transition: transform var(--duration-sidekick-chevron) var(--p-motion-ease);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(-90deg);
     }
   }

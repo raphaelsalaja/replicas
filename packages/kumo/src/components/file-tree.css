@@ -65,7 +65,7 @@
     opacity: 0.4;
     transition: transform var(--duration-popup) var(--ease-default);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

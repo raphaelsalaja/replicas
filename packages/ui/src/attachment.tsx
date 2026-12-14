@@ -1,4 +1,4 @@
-import { Button as BaseButton } from "@base-ui/react/button";
+import { Button as SdkButton } from "@ui-sdk/react/button";
 import type { ComponentProps } from "react";
 import { join } from "./utils";
 
@@ -50,13 +50,13 @@ function Remove({
   className,
   label = "Remove attachment",
   ...props
-}: Omit<BaseButton.Props, "className"> & { className?: string; label?: string }) {
+}: Omit<ComponentProps<typeof SdkButton>, "className"> & { className?: string; label?: string }) {
   return (
-    <BaseButton className={join("ui-attachment-remove", className)} aria-label={label} {...props}>
+    <SdkButton className={join("ui-attachment-remove", className)} aria-label={label} {...props}>
       <svg viewBox="0 0 16 16" fill="none" aria-hidden>
         <path d="M5 5l6 6M11 5l-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
-    </BaseButton>
+    </SdkButton>
   );
 }
 

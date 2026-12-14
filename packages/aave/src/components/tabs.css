@@ -52,12 +52,12 @@
     }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], [data-active]) {
+      &:hover:not([data-disabled], [data-selected]) {
         color: var(--fg-2);
       }
     }
 
-    &[data-active] {
+    &[data-selected] {
       color: var(--fg-1);
 
       &::after {
@@ -97,7 +97,7 @@
       color 0.2s,
       font-variation-settings 0.2s;
 
-    &[data-active] {
+    &[data-selected] {
       font-variation-settings: "wght" 500, "opsz" 16;
       font-weight: var(--font-weight-medium);
     }
@@ -134,7 +134,7 @@
         background-color: var(--bg-1);
       }
 
-      &[data-active] {
+      &[data-selected] {
         color: var(--fg-1);
       }
     }

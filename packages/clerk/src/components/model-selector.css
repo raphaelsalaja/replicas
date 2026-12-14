@@ -41,7 +41,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       color: var(--clerk-chat-text);
     }
 
@@ -81,7 +81,7 @@
     color: var(--clerk-chat-subtle-text);
     transition: transform var(--duration-fast) var(--ease-common);
 
-    [data-popup-open] > & {
+    [data-open] > & {
       transform: rotate(180deg);
     }
   }

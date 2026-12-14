@@ -45,7 +45,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--clerk-chat-ghost-hover);
       color: var(--clerk-chat-text);
     }

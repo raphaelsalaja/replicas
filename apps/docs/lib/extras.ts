@@ -248,7 +248,7 @@ export const extras: Record<string, Extra> = {
     parts: [
       { name: "Root", description: "Renders a <div> that draws the field border.", props: [size(), className] },
       { name: "Addon", description: "Renders a <span> before or after the input.", props: [className] },
-      { name: "Input", description: "A Base UI input without its own border.", props: [{ name: "placeholder", type: "string", description: "Placeholder text." }, className] },
+      { name: "Input", description: "A ui-sdk input without its own border.", props: [{ name: "placeholder", type: "string", description: "Placeholder text." }, className] },
     ],
   },
   kbd: {
@@ -392,7 +392,7 @@ export const extras: Record<string, Extra> = {
     parts: [
       {
         name: "TagInput",
-        description: "A multiple-selection Base UI combobox with chips inside the field.",
+        description: "A multiple-selection ui-sdk combobox with chips inside the field.",
         props: [
           { name: "items", type: "string[]", description: "Values to choose from." },
           { name: "value", type: "string[]", description: "Selected values when controlled." },

@@ -82,7 +82,7 @@
     color: var(--mint-gray-600);
     transition: transform var(--duration-accordion) var(--ease-in-out);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

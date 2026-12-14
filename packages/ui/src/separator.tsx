@@ -1,5 +1,6 @@
-import { Separator as BaseSeparator } from "@base-ui/react/separator";
+import { Separator as SdkSeparator } from "@ui-sdk/react/separator";
+import type { ComponentProps } from "react";
 
-export function Separator({ className, ...props }: Omit<BaseSeparator.Props, "className"> & { className?: string }) {
-  return <BaseSeparator className={className ? `${"ui-separator"} ${className}` : "ui-separator"} {...props} />;
+export function Separator({ className, ...props }: Omit<ComponentProps<typeof SdkSeparator>, "className"> & { className?: string }) {
+  return <SdkSeparator className={className ? `ui-separator ${className}` : "ui-separator"} {...props} />;
 }

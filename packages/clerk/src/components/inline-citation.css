@@ -17,7 +17,7 @@
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
 
-    &:has(+ .ui-inline-citation-trigger:is([data-popup-open], :hover)) {
+    &:has(+ .ui-inline-citation-trigger:is([data-open], :hover)) {
       background-color: var(--clerk-neutral-100);
     }
   }
@@ -63,7 +63,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--clerk-chat-pill-bg);
     }
   }

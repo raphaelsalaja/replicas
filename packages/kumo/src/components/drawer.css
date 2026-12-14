@@ -2,8 +2,8 @@
   .ui-drawer-backdrop {
     position: fixed;
     inset: 0;
-    background-color: var(--color-kumo-recessed);
-    opacity: calc(0.8 * (1 - var(--drawer-swipe-progress, 0)));
+    /* ui-sdk drives the backdrop's opacity, so the 0.8 dim lives in the colour. */
+    background-color: color-mix(in srgb, var(--color-kumo-recessed) 80%, transparent);
     transition: opacity var(--duration-sheet) var(--ease-sheet);
 
     &[data-starting-style],
@@ -15,7 +15,7 @@
       transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms);
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
     }
   }
@@ -49,7 +49,6 @@
     letter-spacing: var(--letter-spacing);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform: translate3d(var(--drawer-swipe-movement-x, 0px), 0, 0);
     transition: transform var(--duration-sheet) var(--ease-sheet);
     will-change: transform;
 
@@ -62,7 +61,7 @@
       transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms);
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

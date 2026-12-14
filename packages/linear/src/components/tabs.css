@@ -54,14 +54,14 @@
     }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], [data-active]) {
+      &:hover:not([data-disabled], [data-selected]) {
         background-color: var(--bg-hover);
         color: var(--text-secondary);
         transition-duration: var(--speed-highlight-fade-in);
       }
     }
 
-    &[data-active] {
+    &[data-selected] {
       background-color: var(--button-tab-active);
       color: var(--text-primary);
 

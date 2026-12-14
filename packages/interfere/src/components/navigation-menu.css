@@ -46,7 +46,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-transparent-hover);
       color: var(--color-primary-foreground);
     }
@@ -65,8 +65,8 @@
   .ui-navigation-menu-positioner {
     box-sizing: border-box;
     z-index: 50;
-    width: var(--positioner-width);
-    height: var(--positioner-height);
+    width: var(--viewport-width);
+    height: var(--viewport-height);
     max-width: var(--available-width);
     outline: none;
     transition-property: top, left, right, bottom;
@@ -114,8 +114,8 @@
   .ui-navigation-menu-popup {
     box-sizing: border-box;
     position: relative;
-    width: var(--popup-width);
-    height: var(--popup-height);
+    width: var(--viewport-width);
+    height: var(--viewport-height);
     border-radius: var(--radius-menu);
     background-color: var(--surface-bg);
     box-shadow: var(--shadow-menu);
@@ -177,7 +177,7 @@
       background-color: var(--color-transparent-hover);
     }
 
-    &[data-active] {
+    &[data-current] {
       background-color: var(--color-component);
     }
   }

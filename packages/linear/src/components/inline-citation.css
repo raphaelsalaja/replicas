@@ -4,7 +4,7 @@
     transition: background-color var(--speed-highlight-fade-out);
   }
 
-  .ui-inline-citation-text:has(+ .ui-inline-citation-trigger[data-popup-open]),
+  .ui-inline-citation-text:has(+ .ui-inline-citation-trigger[data-open]),
   .ui-inline-citation-text:has(+ .ui-inline-citation-trigger:hover) {
     background-color: color-mix(in lch, var(--accent) 12%, transparent);
     transition-duration: var(--speed-highlight-fade-in);
@@ -42,7 +42,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--bg-hover);
       color: var(--text-primary);
     }

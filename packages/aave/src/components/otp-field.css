@@ -23,6 +23,7 @@
     box-shadow: 0 0 0 1px var(--input-ring);
     color: var(--fg-1);
     caret-color: var(--primary);
+    --otp-caret: var(--primary);
     font-family: var(--font-regular);
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-medium);
@@ -39,7 +40,7 @@
       }
     }
 
-    &:focus-visible {
+    &[data-active] {
       --input-ring: var(--input-border-hover);
 
       background-color: var(--bg-2);

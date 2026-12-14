@@ -49,7 +49,7 @@
       }
     }
 
-    &[data-panel-open] {
+    &[data-open] {
       color: var(--grok-text-primary);
     }
   }
@@ -86,7 +86,7 @@
     transition-timing-function: var(--grok-ease-standard);
   }
 
-  .ui-chain-of-thought-trigger[data-panel-open] .ui-chain-of-thought-chevron {
+  .ui-chain-of-thought-trigger[data-open] .ui-chain-of-thought-chevron {
     transform: rotate(90deg);
   }
 

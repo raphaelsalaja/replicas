@@ -69,7 +69,6 @@
     outline: none;
     cursor: default;
 
-    &[data-highlighted],
     &:focus-visible {
       border-color: var(--cursor-stroke-primary);
       background-color: var(--cursor-bg-tertiary);

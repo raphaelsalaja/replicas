@@ -203,8 +203,8 @@ export default {
       slug: "tabs",
       state: "focus-visible",
       reference: { url: importer, setup: [{ tabTo: '[role="tab"][data-state="active"]' }, { wait: 300 }] },
-      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { wait: 300 }] },
-      parts: [{ name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-active]", ignore: ["background-color", "box-shadow"] }],
+      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { wait: 300 }] },
+      parts: [{ name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-selected]", ignore: ["background-color", "box-shadow"] }],
     },
     {
       slug: "input",
@@ -220,7 +220,7 @@ export default {
       slug: "menu",
       state: "item-highlighted",
       reference: { url: home, setup: [{ click: dots }, { waitFor: menu }, { mouse: [4, 4] }, { wait: 300 }, { press: "ArrowDown" }, { wait: 300 }] },
-      replica: { url: "/components/menu", setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { mouse: [4, 4] }, { wait: 300 }, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { url: "/fixture/menu?page", setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { mouse: [4, 4] }, { wait: 300 }, { press: "ArrowDown" }, { wait: 300 }] },
       parts: [
         {
           name: "Item",
@@ -283,8 +283,8 @@ export default {
       replica: { url: "/fixture/tabs" },
       parts: [
         { name: "List", reference: '[role="tablist"]', replica: ".ui-tabs-list", ignore: ["height"] },
-        { name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-active]", ignore: ["background-color", "box-shadow"] },
-        { name: "Tab", reference: '[role="tab"][data-state="inactive"]', replica: ".ui-tabs-tab:not([data-active])" },
+        { name: "Active", reference: '[role="tab"][data-state="active"]', replica: ".ui-tabs-tab[data-selected]", ignore: ["background-color", "box-shadow"] },
+        { name: "Tab", reference: '[role="tab"][data-state="inactive"]', replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {
@@ -383,7 +383,7 @@ export default {
       slug: "menu",
       state: "open",
       reference: { url: home, setup: [{ click: dots }, { waitFor: menu }, { mouse: [4, 4] }, { wait: 400 }] },
-      replica: { url: "/components/menu", setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { mouse: [4, 4] }, { wait: 400 }] },
+      replica: { url: "/fixture/menu?page", setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { mouse: [4, 4] }, { wait: 400 }] },
       parts: [
         { name: "Popup", reference: menu, replica: ".ui-menu-popup", ignore: ["height", "width"] },
         { name: "Item", reference: `${menu} [role="menuitem"]:not([data-highlighted]) > :is(a, button)`, replica: ".ui-menu-item:not([data-highlighted])", ignore: ["width"] },
@@ -398,7 +398,7 @@ export default {
       slug: "dialog",
       state: "open",
       reference: { url: home, setup: editWallet },
-      replica: { url: "/components/dialog", setup: [{ click: "text=Remove member" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }] },
+      replica: { url: "/fixture/dialog?page", setup: [{ click: "text=Remove member" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }] },
       parts: [{ name: "Popup", reference: '[role="dialog"]', replica: ".ui-dialog-popup", ignore: ["height", "transform", "top", "bottom", ...inherited] }],
     },
     {

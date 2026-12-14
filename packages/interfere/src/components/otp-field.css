@@ -22,6 +22,7 @@
     box-shadow: 0 0 0 1px var(--color-border-default) inset;
     color: var(--color-primary-foreground);
     caret-color: var(--color-brand-foreground);
+    --otp-caret: var(--color-brand-foreground);
     font-family: var(--font-regular);
     font-feature-settings: var(--font-features);
     font-size: var(--font-size-large);
@@ -34,7 +35,7 @@
     transition-duration: var(--default-transition-duration);
     transition-timing-function: var(--ease-in-out);
 
-    &:focus-visible {
+    &[data-active] {
       background-color: var(--color-brand-subtle);
       box-shadow: 0 0 0 1px var(--color-brand-border-focus) inset;
       color: var(--color-brand-foreground);
@@ -46,7 +47,7 @@
       box-shadow: 0 0 0 1px var(--color-danger-border-default) inset;
       color: var(--color-on-danger-subtle-foreground);
 
-      &:focus-visible {
+      &[data-active] {
         background-color: var(--color-danger-subtle-hover);
         box-shadow:
           0 0 0 1.5px var(--color-danger-border-default) inset,

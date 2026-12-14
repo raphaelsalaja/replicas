@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import path from "node:path";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
-import type { Animation, Capture, Fingerprint, Part, Result, Target, Value } from "./types.ts";
+import type { Animation, Capture, Fingerprint, Mark, Part, Result, Target, Value } from "./types.ts";
 
 export const title = (value: string) =>
   value
@@ -166,7 +166,7 @@ const family = (font: string) =>
     ? "San Francisco"
     : font.replace(/ (Thin|Extra ?Light|Light|Regular|Medium|Semi ?Bold|Bold|Extra ?Bold|Black|Variable)$/i, "");
 
-type Context = { folded?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: number; snap?: { width: number; height: number } };
+type Context = { folded?: string[]; merged?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: number; snap?: { width: number; height: number } };
 
 function snapOf(reference: Styles, rebuild: Styles) {
   const side = (edge: string) => {
@@ -179,7 +179,7 @@ function snapOf(reference: Styles, rebuild: Styles) {
 
 function compareStyles(label: string, part: Part, reference: Styles, rebuild: Styles, context: Context = {}) {
   const values: Value[] = [];
-  const skip = new Set([...(part.ignore ?? []), ...(context.folded ?? []), ...TRANSITION]);
+  const skip = new Set([...(part.ignore ?? []), ...(context.folded ?? []), ...(context.merged ?? []), ...TRANSITION]);
   if (!part.compareWidth) skip.add("width");
   if (context.text === false) for (const property of TEXT) skip.add(property);
   if (context.children !== undefined && context.children <= 1) skip.add("row-gap").add("column-gap");
@@ -219,7 +219,31 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
   const folded = layered ? ["background-color", "box-shadow"] : [];
   const pill = Math.min(reference.box.width, reference.box.height, rebuild.box.width, rebuild.box.height) / 2 || undefined;
   const snap = snapOf(reference.styles, rebuild.styles);
-  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, text, children, transitions: !animated, pill, snap });
+  // An empty box that paints only a fill looks the same whether its strength is in opacity or in the fill's
+  // alpha (ui-sdk owns a drawer backdrop's opacity, so its dim moves into the colour). Compare the product.
+  const flat = (fingerprint: Fingerprint) =>
+    children === 0 &&
+    text === false &&
+    shadowOf(fingerprint.styles["box-shadow"]) === "none" &&
+    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(fingerprint.styles, side));
+  const faded =
+    !layered &&
+    flat(reference) &&
+    flat(rebuild) &&
+    reference.styles.opacity !== undefined &&
+    reference.styles.opacity !== rebuild.styles.opacity &&
+    !part.ignore?.some((property) => property === "opacity" || property === "background-color");
+  const merged = faded ? ["opacity", "background-color"] : [];
+  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, merged, text, children, transitions: !animated, pill, snap });
+  if (faded) {
+    const effective = (styles: Styles) => {
+      const [r, g, b, a] = rgba(styles["background-color"]);
+      return `rgba(${r}, ${g}, ${b}, ${Math.round(a * Number(styles.opacity ?? 1) * 1000) / 1000})`;
+    };
+    const a = effective(reference.styles);
+    const b = effective(rebuild.styles);
+    values.push({ property: `${part.name} Fill`, reference: a, rebuild: b, status: same("background-color", a, b) ? "Match" : "Differs" });
+  }
   if (layered) {
     const a = paint(reference);
     const b = paint(rebuild);
@@ -251,6 +275,7 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
       }),
     );
   }
+  if (reference.marks && rebuild.marks && !part.ignore?.includes("marks")) values.push(...compareMarks(part, reference.marks, rebuild.marks));
   const fontA = reference.fonts[0];
   const fontB = rebuild.fonts[0] ?? "none";
   if (!pseudoPart && !part.ignore?.includes("font-family") && (fontA || rebuild.fonts.length))
@@ -260,6 +285,70 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
       rebuild: fontB,
       status: !fontA ? "Not Verified" : family(fontA) === family(fontB) ? "Match" : "Differs",
     });
+  return values;
+}
+
+const markName = (mark: Mark, index: number) =>
+  mark.kind === "text" ? `Text "${(mark.text ?? "").slice(0, 24)}"` : `${title(mark.kind)} ${index + 1} (${mark.tag})`;
+
+// A radius of at least half the box draws a pill, whether it is written as 9999px or 50%.
+const pill = (value: string, mark: Mark) => {
+  const half = Math.min(mark.width, mark.height) / 2;
+  const radius = value.endsWith("%") ? (parseFloat(value) / 100) * half * 2 : parseFloat(value);
+  return half > 0 && radius >= half - 0.5;
+};
+
+// How far apart two marks are, used only to decide which replica mark stands for which reference mark.
+function distance(a: Mark, b: Mark) {
+  const placed = a.x !== null && b.x !== null && a.y !== null && b.y !== null;
+  const offset = placed ? Math.abs(a.x! - b.x!) + Math.abs(a.y! - b.y!) : 0;
+  const text = a.kind === "text" && a.text !== b.text ? 1000 : 0;
+  return offset + Math.abs(a.width - b.width) + Math.abs(a.height - b.height) + text;
+}
+
+// Every text run, icon and painted box inside the part, paired by kind and nearest position, so the
+// DOM nesting can differ freely while anything that shows on screen is compared value by value.
+function compareMarks(part: Part, reference: Mark[], rebuild: Mark[]): Value[] {
+  const values: Value[] = [];
+  const remaining = [...rebuild];
+  const counts: Record<string, number> = {};
+  const px = (n: number | null) => (n === null ? "" : `${n}px`);
+  for (const a of reference) {
+    const index = counts[a.kind] ?? 0;
+    counts[a.kind] = index + 1;
+    const label = `${part.name} › ${markName(a, index)}`;
+    let best = -1;
+    for (let i = 0; i < remaining.length; i++)
+      if (remaining[i].kind === a.kind && (best === -1 || distance(a, remaining[i]) < distance(a, remaining[best]))) best = i;
+    if (best === -1) {
+      values.push({ property: label, reference: "present", rebuild: "absent", status: "Differs" });
+      continue;
+    }
+    const b = remaining.splice(best, 1)[0];
+    const row = (property: string, x: string, y: string, compare = property) =>
+      values.push({ property: `${label} ${property}`, reference: x, rebuild: y, status: same(compare, x, y) ? "Match" : "Differs" });
+    const sameText = a.kind !== "text" || a.text === b.text;
+    if (!sameText) values.push({ property: `${label} Text`, reference: a.text ?? "", rebuild: b.text ?? "", status: "Differs" });
+    if (a.x !== null && b.x !== null) row("X", px(a.x), px(b.x), "x");
+    if (a.y !== null && b.y !== null) row("Y", px(a.y), px(b.y), "y");
+    if (sameText) row("Width", px(a.width), px(b.width), "width");
+    row("Height", px(a.height), px(b.height), "height");
+    if (a.kind === "text" && sameText && a.lines !== b.lines)
+      values.push({ property: `${label} Lines`, reference: String(a.lines), rebuild: String(b.lines), status: "Differs" });
+    for (const property of Object.keys(a.styles)) {
+      const x = a.styles[property] ?? "";
+      const y = b.styles[property] ?? "";
+      if (property === "box-shadow") row(title(property), shadowOf(x), shadowOf(y), property);
+      else if (irrelevant(property, a.styles, b.styles)) continue;
+      else if (/radius$/.test(property) && pill(x, a) && pill(y, b)) continue;
+      else row(title(property), x, y, property);
+    }
+  }
+  for (const b of remaining) {
+    const index = counts[b.kind] ?? 0;
+    counts[b.kind] = index + 1;
+    values.push({ property: `${part.name} › ${markName(b, index)}`, reference: "absent", rebuild: "present", status: "Differs" });
+  }
   return values;
 }
 

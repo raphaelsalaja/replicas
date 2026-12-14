@@ -19,10 +19,11 @@ export default async function Home({ params }: PageProps<"/[style]">) {
       ))}
       <main className="content home" data-wide>
         <PageHeader
+          crumbs={["Overview"]}
           title="Replicas"
           subtitle="Interface styles rebuilt from real apps, written for agents. Pick one to browse its components."
         >
-          <Link className="button" href="/overview/quick-start">
+          <Link className="ui-button docs-button" data-variant="secondary" data-size="medium" href="/overview/quick-start">
             Quick Start
           </Link>
         </PageHeader>

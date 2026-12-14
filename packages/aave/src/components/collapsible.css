@@ -43,7 +43,7 @@
     transform: rotate(-90deg);
     transition: transform 0.2s;
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: none;
     }
   }

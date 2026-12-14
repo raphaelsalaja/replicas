@@ -41,7 +41,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--grok-bg-secondary-hover);
       color: var(--grok-text-primary);
     }

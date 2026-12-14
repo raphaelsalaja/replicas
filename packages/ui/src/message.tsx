@@ -1,4 +1,4 @@
-import { Button as BaseButton } from "@base-ui/react/button";
+import { Button as SdkButton } from "@ui-sdk/react/button";
 import type { ComponentProps } from "react";
 import { join } from "./utils";
 
@@ -18,7 +18,7 @@ function Actions({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-message-actions", className)} {...props} />;
 }
 
-type ActionProps = Omit<BaseButton.Props, "className"> & {
+type ActionProps = Omit<ComponentProps<typeof SdkButton>, "className"> & {
   className?: string;
   label: string;
   pressed?: boolean;
@@ -26,7 +26,7 @@ type ActionProps = Omit<BaseButton.Props, "className"> & {
 
 function Action({ className, label, pressed, ...props }: ActionProps) {
   return (
-    <BaseButton
+    <SdkButton
       className={join("ui-message-action", className)}
       aria-label={label}
       aria-pressed={pressed}

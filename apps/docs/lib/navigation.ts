@@ -1,14 +1,10 @@
 import { componentGroups } from "./component-groups";
 import { type ComponentDoc, getComponents } from "./docs";
 import { foundationPages } from "./foundation-pages";
+import { type NavItem, overview } from "./navigation-items";
 
-export type NavItem = { href: string; label: string };
+export { type NavItem, overview };
 export type NavSection = { title: string; items: NavItem[] };
-
-export const overview: NavItem[] = [
-  { href: "/", label: "Styles" },
-  { href: "/overview/quick-start", label: "Quick Start" },
-];
 
 const link = ({ slug, title }: ComponentDoc): NavItem => ({ href: `/components/${slug}`, label: title });
 

@@ -33,7 +33,7 @@
       box-shadow: var(--shadow-xs-selected);
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--background-color-default);
       box-shadow: var(--shadow-xs-selected);
       color: var(--text-color-strong);

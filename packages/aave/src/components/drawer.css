@@ -5,7 +5,7 @@
     background-color: var(--overlay-scrim);
     -webkit-backdrop-filter: blur(0.5rem);
     backdrop-filter: blur(0.5rem);
-    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    opacity: var(--drawer-dim);
     transition: opacity var(--duration-smooth) var(--ease-smooth);
 
     &[data-starting-style],
@@ -13,7 +13,7 @@
       opacity: 0;
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
     }
   }
@@ -44,7 +44,6 @@
     line-height: 1.35;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform: translateX(var(--drawer-swipe-movement-x, 0px));
     transition: transform var(--duration-smooth) var(--ease-smooth);
 
     &[data-starting-style],
@@ -52,7 +51,7 @@
       transform: translateX(calc(100% + 16px));
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

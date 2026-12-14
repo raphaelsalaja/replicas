@@ -35,7 +35,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--p-color-bg-fill-transparent-active);
       color: var(--p-color-text);
     }

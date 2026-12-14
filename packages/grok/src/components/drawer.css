@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--grok-bg-scrim);
-    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    opacity: var(--drawer-dim);
     transition-property: opacity;
     transition-duration: 0.3s;
     transition-timing-function: var(--grok-ease-spring);
@@ -13,7 +13,7 @@
       opacity: 0;
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
     }
   }
@@ -44,7 +44,6 @@
     line-height: var(--grok-line-height-body);
     letter-spacing: var(--grok-letter-spacing-body);
     outline: none;
-    transform: translateX(var(--drawer-swipe-movement-x, 0px));
     transition-property: transform;
     transition-duration: 0.3s;
     transition-timing-function: var(--grok-ease-spring);
@@ -54,7 +53,7 @@
       transform: translateX(calc(100% + var(--grok-space-2)));
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

@@ -64,7 +64,7 @@
       }
     }
 
-    &:is([data-popup-open], [data-pressed]) {
+    &:is([data-open], [data-pressed]) {
       background-color: var(--surface-highlight);
       color: var(--mint-gray-900);
     }
@@ -90,7 +90,7 @@
       }
     }
 
-    &:is([data-popup-open], [data-pressed]) {
+    &:is([data-open], [data-pressed]) {
       color: var(--mint-gray-200);
     }
   }

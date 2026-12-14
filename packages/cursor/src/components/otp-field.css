@@ -20,6 +20,7 @@
     background-color: var(--cursor-bg-input);
     color: var(--text-primary);
     caret-color: var(--cursor-accent);
+    --otp-caret: var(--cursor-accent);
     font-family: inherit;
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-medium);
@@ -28,7 +29,7 @@
     outline: none;
     transition: border-color var(--cursor-duration-normal) var(--ease);
 
-    &:focus {
+    &[data-active] {
       border-color: var(--cursor-stroke-primary);
     }
   }

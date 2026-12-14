@@ -7,6 +7,7 @@ import { LazyDemo, LazyExample } from "@/components/lazy-demo";
 import { PageHeader } from "@/components/page-header";
 import { Pager } from "@/components/pager";
 import { Toc } from "@/components/toc";
+import { componentGroupOf } from "@/lib/component-groups";
 import { getComponent, getComponents, getDemoCode, getExamples } from "@/lib/docs";
 import { describeFidelity, getFidelity } from "@/lib/fidelity";
 import { anchor, hasFeature } from "@/lib/manifests";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/[style]/component
 export default async function ComponentPage({ params }: PageProps<"/[style]/components/[slug]">) {
   const { slug, style: id } = await params;
   const style = id as StyleId;
-  const [{ title, subtitle, source }, demoCode, examples, prompt, fidelity] = await Promise.all([
+  const [{ title, subtitle, docs }, demoCode, examples, prompt, fidelity] = await Promise.all([
     getComponent(slug),
     getDemoCode(slug),
     getExamples(slug),
@@ -48,16 +49,19 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
   return (
     <>
       <main className="content">
-        <PageHeader title={title} subtitle={subtitle} note={fidelity && describeFidelity(fidelity)}>
+        <PageHeader
+          title={title}
+          subtitle={subtitle}
+          note={fidelity && describeFidelity(fidelity)}
+          crumbs={["Components", componentGroupOf(slug)]}
+        >
           <PageActions
             page={`/components/${slug}`}
             task={`Build a ${title} in this project that looks and behaves like {app}'s.`}
             text={prompt}
             origin={siteUrl}
             copyLabel="Copy Prompt"
-            links={
-              source === "base-ui" ? [{ href: `https://base-ui.com/react/components/${slug}`, label: "Base UI Docs" }] : []
-            }
+            links={docs ? [{ href: docs, label: "ui-sdk Docs" }] : []}
           />
         </PageHeader>
 
@@ -70,10 +74,15 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
           Copy Prompt hands your agent everything it needs to build the {title} in the {name} style: the measured
           tokens, the CSS and the structure.
         </p>
-        <details className="prompt-preview">
-          <summary>Show Prompt</summary>
-          <CodeBlock code={prompt} className="prompt-block" plain />
-        </details>
+        <CodeBlock
+          code={prompt}
+          className="prompt-block"
+          title={`${title} in ${name}`}
+          copyLabel="Copy prompt"
+          foldLabels={["Expand prompt", "Collapse prompt"]}
+          plain
+          fold
+        />
 
         <Pager href={`/components/${slug}`} />
       </main>

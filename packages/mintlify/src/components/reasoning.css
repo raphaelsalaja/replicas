@@ -91,7 +91,7 @@
     transition: rotate var(--duration-accordion) var(--ease-in-out);
   }
 
-  .ui-reasoning-trigger[data-panel-open] .ui-reasoning-chevron {
+  .ui-reasoning-trigger[data-open] .ui-reasoning-chevron {
     rotate: 90deg;
   }
 

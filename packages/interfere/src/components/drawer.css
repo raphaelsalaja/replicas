@@ -4,7 +4,7 @@
     inset: 0;
     z-index: 50;
     background-color: var(--overlay);
-    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    opacity: var(--drawer-dim);
     animation: interfere-drawer-fade-in var(--duration-drawer) var(--ease-drawer);
 
     &[data-ending-style] {
@@ -42,7 +42,6 @@
     line-height: 20px;
     outline: none;
     pointer-events: auto;
-    transform: translateX(var(--drawer-swipe-movement-x, 0px));
     transition: transform var(--duration-drawer) var(--ease-drawer);
 
     &::after {
@@ -60,7 +59,7 @@
       transform: translateX(100%);
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

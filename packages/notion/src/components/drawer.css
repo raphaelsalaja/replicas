@@ -27,7 +27,6 @@
     font-size: var(--font-size-small);
     line-height: 20px;
     outline: none;
-    transform: translateX(var(--drawer-swipe-movement-x, 0px));
     transition: transform var(--duration-drawer) var(--ease-out-expo);
 
     &[data-starting-style],
@@ -35,7 +34,7 @@
       transform: translateX(100%);
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { Examples } from "@/components/examples";
 import { Fixture } from "@/components/fixture";
+import { LazyDemo, LazyExample } from "@/components/lazy-demo";
 import { StyleScope } from "@/components/style-scope";
-import { getComponents } from "@/lib/docs";
+import { getComponents, getExamples } from "@/lib/docs";
+import { anchor, hasFeature } from "@/lib/manifests";
 import type { StyleId } from "@/lib/styles";
 
 export const dynamicParams = false;
@@ -12,12 +15,31 @@ export async function generateStaticParams() {
   return (await getComponents()).map(({ slug }) => ({ slug }));
 }
 
+// ?page renders what the component page shows (the demo, then every example) without the docs chrome,
+// header actions or code blocks, so replica selectors only ever match the component itself.
 export default async function FixturePage({ params, searchParams }: PageProps<"/[style]/fixture/[slug]">) {
   const [{ slug, style }, query] = await Promise.all([params, searchParams]);
-  const props = Object.fromEntries(Object.entries(query).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
+  const { page, ...rest } = query;
+  const props = Object.fromEntries(Object.entries(rest).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
+
+  if (page !== undefined) {
+    const statics = (await getExamples(slug))
+      .filter(({ feature }) => !feature || hasFeature(style as StyleId, slug, feature))
+      .map(({ name, title, code }) => ({ id: anchor(title), title, code, node: <LazyExample slug={slug} name={name} /> }));
+    return (
+      <main className="fixture" data-page="">
+        <div className="example" id="demo">
+          <div className="demo-stage">
+            <LazyDemo slug={slug} />
+          </div>
+        </div>
+        <Examples slug={slug} statics={statics} code={false} />
+      </main>
+    );
+  }
 
   return (
-    <main className="content">
+    <main className="fixture">
       <StyleScope style={style as StyleId}>
         <Fixture slug={slug} props={props} />
       </StyleScope>

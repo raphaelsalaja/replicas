@@ -568,9 +568,9 @@ export default {
       reference: productsPage,
       replica: { url: "/fixture/tabs" },
       parts: [
-        { name: "Active", reference: "button#all.Polaris-Tabs__Tab--active", replica: ".ui-tabs-tab[data-active]", ignore: [...content, "background-color", "color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "font-size", "font-weight", "line-height", "letter-spacing"] },
-        { name: "Ring", reference: "button#all.Polaris-Tabs__Tab--active::after", replica: ".ui-tabs-tab[data-active]::after", ignore: ["color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "font-size", "font-weight", "line-height", "letter-spacing"] },
-        { name: "Label", reference: "button#all span.Polaris-Text--root", replica: ".ui-tabs-tab[data-active]", ignore: [...content, ...inner, ...radius, "background-color", "color", "display", "align-items", "justify-content", "cursor", "position"] },
+        { name: "Active", reference: "button#all.Polaris-Tabs__Tab--active", replica: ".ui-tabs-tab[data-selected]", ignore: [...content, "background-color", "color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "font-size", "font-weight", "line-height", "letter-spacing"] },
+        { name: "Ring", reference: "button#all.Polaris-Tabs__Tab--active::after", replica: ".ui-tabs-tab[data-selected]::after", ignore: ["color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "font-size", "font-weight", "line-height", "letter-spacing"] },
+        { name: "Label", reference: "button#all span.Polaris-Text--root", replica: ".ui-tabs-tab[data-selected]", ignore: [...content, ...inner, ...radius, "background-color", "color", "display", "align-items", "justify-content", "cursor", "position"] },
       ],
     },
     {

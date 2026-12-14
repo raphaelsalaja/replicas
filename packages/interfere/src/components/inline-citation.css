@@ -36,7 +36,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-component-hover);
       color: var(--color-primary-foreground);
     }

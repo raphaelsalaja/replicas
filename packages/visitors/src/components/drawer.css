@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--overlay);
-    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    opacity: var(--drawer-dim);
     transition: opacity var(--duration-dialog) var(--ease-in-out);
 
     &[data-starting-style],
@@ -11,7 +11,7 @@
       opacity: 0;
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
     }
   }
@@ -44,7 +44,6 @@
     letter-spacing: var(--letter-spacing);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform: translateX(var(--drawer-swipe-movement-x, 0px));
     transition: transform var(--duration-spring-sheet) var(--ease-spring-sheet);
 
     &[data-starting-style],
@@ -52,7 +51,7 @@
       transform: translateX(calc(100% + 8px));
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

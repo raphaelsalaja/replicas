@@ -29,7 +29,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--assistant-hover);
       color: var(--assistant-icon-hover);
     }
@@ -63,7 +63,7 @@
     transition: rotate var(--duration-short) var(--ease-in-out);
   }
 
-  .ui-model-selector-trigger[data-popup-open] .ui-model-selector-chevron {
+  .ui-model-selector-trigger[data-open] .ui-model-selector-chevron {
     rotate: 180deg;
   }
 

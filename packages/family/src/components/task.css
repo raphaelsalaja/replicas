@@ -60,7 +60,7 @@
       transform: scale(0.97);
     }
 
-    &[data-panel-open] {
+    &[data-open] {
       color: var(--body-color);
     }
 
@@ -107,7 +107,7 @@
     color: var(--icon-color);
     transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }
@@ -165,7 +165,7 @@
     line-height: 1.375rem;
     letter-spacing: var(--letter-spacing-small);
 
-    [data-panel-open] + .ui-task-content > & {
+    [data-open] + .ui-task-content > & {
       animation: family-task-item-enter var(--duration-spring-snappy) var(--ease-spring-snappy) both;
     }
 
@@ -233,7 +233,7 @@
       transition: none;
     }
 
-    [data-panel-open] + .ui-task-content > .ui-task-item {
+    [data-open] + .ui-task-content > .ui-task-item {
       animation: none;
     }
 

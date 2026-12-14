@@ -50,7 +50,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--bg-a2);
       color: var(--fg-4);
     }

@@ -3,7 +3,7 @@
     border-radius: 2px;
     transition: background-color var(--default-transition-duration) var(--ease-in-out);
 
-    &:has(+ .ui-inline-citation-trigger[data-popup-open]) {
+    &:has(+ .ui-inline-citation-trigger[data-open]) {
       background-color: var(--ds-gray-alpha-200);
     }
 
@@ -58,7 +58,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--ds-gray-200);
     }
   }

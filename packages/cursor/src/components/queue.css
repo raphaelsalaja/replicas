@@ -51,7 +51,7 @@
       }
     }
 
-    &[data-panel-open] .ui-queue-chevron {
+    &[data-open] .ui-queue-chevron {
       transform: rotate(90deg);
     }
   }

@@ -47,7 +47,7 @@
     rotate: -90deg;
     transition: rotate var(--duration-normal) var(--ease-in-out);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       rotate: none;
     }
   }

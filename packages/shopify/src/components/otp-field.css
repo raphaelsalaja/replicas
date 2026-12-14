@@ -18,6 +18,7 @@
     box-shadow: var(--p-shadow-input);
     color: var(--p-color-text);
     caret-color: var(--p-color-text);
+    --otp-caret: var(--p-color-text);
     font-family: var(--p-font-family-sans);
     font-size: var(--p-font-size-heading-large);
     font-weight: var(--p-font-weight-medium);
@@ -29,12 +30,12 @@
       box-shadow var(--p-motion-duration-200) var(--p-motion-ease-out);
 
     @media (hover: hover) {
-      &:hover:not(:disabled, :focus) {
+      &:hover:not([data-disabled], [data-active]) {
         background-color: var(--p-color-input-bg-surface-hover);
       }
     }
 
-    &:focus {
+    &[data-active] {
       box-shadow: var(--p-shadow-input-focus);
     }
 
@@ -42,13 +43,13 @@
       box-shadow: var(--p-shadow-input-error);
     }
 
-    &:disabled {
+    &[data-disabled] {
       box-shadow: var(--p-shadow-input-disabled);
       color: var(--p-color-text-disabled);
     }
   }
 
-  &[data-theme="dark"] .ui-otp-field-input:not(:focus, :disabled, [aria-invalid="true"]) {
+  &[data-theme="dark"] .ui-otp-field-input:not([data-active], [data-disabled], [aria-invalid="true"]) {
     box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-input-border);
   }
 

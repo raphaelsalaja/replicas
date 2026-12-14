@@ -54,7 +54,7 @@
       }
     }
 
-    &[data-panel-open] {
+    &[data-open] {
       color: var(--grok-text-primary);
     }
   }
@@ -96,7 +96,7 @@
     transition-timing-function: var(--grok-ease-standard);
   }
 
-  .ui-subagent-trigger[data-panel-open] .ui-subagent-chevron {
+  .ui-subagent-trigger[data-open] .ui-subagent-chevron {
     transform: rotate(90deg);
   }
 

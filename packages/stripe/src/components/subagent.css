@@ -99,7 +99,7 @@
     }
   }
 
-  .ui-subagent-trigger[data-panel-open] .ui-subagent-chevron {
+  .ui-subagent-trigger[data-open] .ui-subagent-chevron {
     rotate: 90deg;
   }
 

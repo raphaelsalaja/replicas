@@ -60,7 +60,7 @@
       transform: scale(0.97);
     }
 
-    &[data-panel-open] {
+    &[data-open] {
       color: var(--body-color);
     }
 
@@ -107,7 +107,7 @@
     color: var(--icon-color);
     transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

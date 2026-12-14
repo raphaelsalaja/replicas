@@ -40,7 +40,7 @@
       }
     }
 
-    &[data-panel-open] .ui-subagent-chevron {
+    &[data-open] .ui-subagent-chevron {
       opacity: 1;
       transform: rotate(90deg);
     }

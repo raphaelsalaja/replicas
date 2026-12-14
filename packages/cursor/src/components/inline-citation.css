@@ -3,7 +3,7 @@
     border-radius: 3px;
     transition: background-color var(--cursor-duration-fast) var(--ease);
 
-    &:has(+ .ui-inline-citation-trigger:is(:hover, [data-popup-open])) {
+    &:has(+ .ui-inline-citation-trigger:is(:hover, [data-open])) {
       background-color: var(--cursor-bg-tertiary);
     }
   }
@@ -36,7 +36,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--cursor-bg-secondary);
       color: var(--text-primary);
     }

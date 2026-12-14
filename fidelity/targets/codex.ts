@@ -55,8 +55,8 @@ const segmentOn = `${segments} button[aria-pressed=true]`;
 const segmentOff = `${segments} button[aria-pressed=false] >> nth=0`;
 const tabsParts = [
   { name: "List", reference: "main [role=tablist]", replica: ".ui-tabs-list", ignore: ["width", "height"] },
-  { name: "Active", reference: tabActive, replica: ".ui-tabs-tab[data-active]", ignore: ["width"] },
-  { name: "Tab", reference: tabIdle, replica: ".ui-tabs-tab:not([data-active]) >> nth=0", ignore: ["width"] },
+  { name: "Active", reference: tabActive, replica: ".ui-tabs-tab[data-selected]", ignore: ["width"] },
+  { name: "Tab", reference: tabIdle, replica: ".ui-tabs-tab:not([data-selected]) >> nth=0", ignore: ["width"] },
 ];
 const segmentParts = [
   { name: "Group", reference: segments, replica: ".ui-toggle-group-group >> nth=0", ignore: ["width", "height"] },
@@ -423,7 +423,7 @@ export default {
       themes,
       state: "tab-hover",
       reference: { setup: [...usage, { hover: tabIdle }, { wait: 400 }] },
-      replica: { url: "/fixture/tabs", setup: [{ hover: ".ui-tabs-tab:not([data-active]) >> nth=0" }, { wait: 400 }] },
+      replica: { url: "/fixture/tabs", setup: [{ hover: ".ui-tabs-tab:not([data-selected]) >> nth=0" }, { wait: 400 }] },
       parts: [tabsParts[2]],
     },
     {
@@ -431,7 +431,7 @@ export default {
       themes,
       state: "focus-visible",
       reference: { setup: [...usage, { tabTo: tabActive }, { wait: 400 }] },
-      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { wait: 400 }] },
+      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { wait: 400 }] },
       parts: [tabsParts[1]],
     },
     {
@@ -439,7 +439,7 @@ export default {
       themes,
       state: "focus-pointer",
       reference: { setup: [...usage, { click: tabActive }, { wait: 400 }, { mouse: [1600, 1000] }, { wait: 300 }] },
-      replica: { url: "/fixture/tabs", setup: [{ click: ".ui-tabs-tab[data-active]" }, { mouse: [1270, 10] }, { wait: 400 }] },
+      replica: { url: "/fixture/tabs", setup: [{ click: ".ui-tabs-tab[data-selected]" }, { mouse: [1270, 10] }, { wait: 400 }] },
       parts: [tabsParts[1]],
     },
     {
@@ -514,7 +514,7 @@ export default {
       themes,
       state: "open",
       reference: { setup: [...general, { hover: usageRail }, { waitFor: tooltip }, { wait: 600 }] },
-      replica: { url: "/components/tooltip", setup: [{ hover: ".demo-stage >> nth=0 >> .ui-button >> nth=0" }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
+      replica: { url: "/fixture/tooltip?page", setup: [{ hover: ".demo-stage >> nth=0 >> .ui-button >> nth=0" }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
       parts: [{ name: "Popup", reference: tooltip, replica: ".ui-tooltip-popup", ignore: ["width", "transition"] }],
     },
     {
@@ -595,7 +595,7 @@ export default {
       themes,
       state: "rest",
       reference: { setup: browserTable },
-      replica: { url: "/components/table" },
+      replica: { url: "/fixture/table?page" },
       parts: tableParts,
     },
     {

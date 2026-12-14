@@ -2,8 +2,8 @@
   .ui-drawer-backdrop {
     position: fixed;
     inset: 0;
-    background-color: var(--ds-sheet-overlay);
-    opacity: calc(0.8 * (1 - var(--drawer-swipe-progress, 0)));
+    /* ui-sdk drives the backdrop's opacity, so the 0.8 dim lives in the colour. */
+    background-color: color-mix(in srgb, var(--ds-sheet-overlay) 80%, transparent);
     transition: all 0.3s ease;
 
     &[data-starting-style],
@@ -11,7 +11,7 @@
       opacity: 0;
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
     }
   }
@@ -41,7 +41,6 @@
     line-height: 20px;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform: translateX(var(--drawer-swipe-movement-x, 0px));
     transition:
       opacity var(--duration-normal) var(--ease-in-out),
       transform var(--duration-normal) var(--ease-in-out);
@@ -52,10 +51,9 @@
 
     &[data-ending-style] {
       opacity: 0;
-      transform: translateX(calc(var(--drawer-swipe-movement-x, 0px) + 10%));
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

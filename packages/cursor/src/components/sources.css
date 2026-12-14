@@ -41,7 +41,7 @@
       }
     }
 
-    &[data-panel-open] .ui-sources-chevron {
+    &[data-open] .ui-sources-chevron {
       opacity: 1;
       transform: rotate(90deg);
     }

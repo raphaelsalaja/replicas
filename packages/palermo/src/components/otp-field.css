@@ -21,6 +21,7 @@
     box-shadow: var(--shadow-low);
     color: var(--text-primary);
     caret-color: var(--accent);
+    --otp-caret: var(--accent);
     font-family: inherit;
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-medium);
@@ -30,12 +31,12 @@
     outline: none;
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], :focus-visible) {
+      &:hover:not([data-disabled], [data-active]) {
         background-color: var(--color-control-hover);
       }
     }
 
-    &:focus-visible {
+    &[data-active] {
       box-shadow: var(--shadow-low-focus);
     }
 
@@ -48,7 +49,7 @@
     background-color: var(--color-bg-secondary);
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], :focus-visible) {
+      &:hover:not([data-disabled], [data-active]) {
         background-color: var(--color-control-bg);
       }
     }

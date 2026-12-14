@@ -64,7 +64,7 @@
     flex-shrink: 0;
     transition: transform var(--duration-chevron) ease;
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

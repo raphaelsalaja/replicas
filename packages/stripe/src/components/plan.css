@@ -89,7 +89,7 @@
     }
   }
 
-  .ui-plan-trigger[data-panel-open] .ui-plan-chevron {
+  .ui-plan-trigger[data-open] .ui-plan-chevron {
     rotate: 90deg;
   }
 

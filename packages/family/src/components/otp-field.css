@@ -27,6 +27,7 @@
     box-shadow: inset 0 0 0 1px var(--otp-ring);
     color: var(--input-color);
     caret-color: #37373733;
+    --otp-caret: #37373733;
     font-family: inherit;
     font-size: 1.1875rem;
     font-weight: var(--font-weight-semibold);
@@ -41,8 +42,7 @@
       color: var(--input-placeholder);
     }
 
-    &:focus,
-    &:focus-visible {
+    &[data-active] {
       --otp-ring: var(--primary);
 
       z-index: 1;

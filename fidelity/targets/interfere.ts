@@ -92,8 +92,8 @@ export default {
       replica: { url: "/fixture/tabs" },
       parts: [
         { name: "List", reference: tabsList, replica: ".ui-tabs-list" },
-        { name: "Indicator", reference: `${tabsList} > [data-slot=tabs-indicator]::after`, replica: ".ui-tabs-tab[data-active]::after" },
-        { name: "Tab", reference: `${tabsList} > [role=tab]:not([data-active])`, replica: ".ui-tabs-tab:not([data-active])" },
+        { name: "Indicator", reference: `${tabsList} > [data-slot=tabs-indicator]::after`, replica: ".ui-tabs-tab[data-selected]::after" },
+        { name: "Tab", reference: `${tabsList} > [role=tab]:not([data-active])`, replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {
@@ -149,8 +149,8 @@ export default {
       slug: "tabs",
       state: "focus-visible",
       reference: page("tabs", ...keyboard(`${tabsList} > [role=tab][data-active]`)),
-      replica: { url: "/fixture/tabs", setup: keyboard(".ui-tabs-tab[data-active]") },
-      parts: [{ name: "Tab", reference: `${tabsList} > [role=tab][data-active]`, replica: ".ui-tabs-tab[data-active]", ignore: ["background-color"] }],
+      replica: { url: "/fixture/tabs", setup: keyboard(".ui-tabs-tab[data-selected]") },
+      parts: [{ name: "Tab", reference: `${tabsList} > [role=tab][data-active]`, replica: ".ui-tabs-tab[data-selected]", ignore: ["background-color"] }],
     },
     {
       slug: "checkbox",
@@ -458,7 +458,7 @@ export default {
       slug: "otp-field",
       state: "focus-visible",
       reference: page("input-otp", { tabTo: "main [data-slot=input-otp] >> nth=0" }, { wait: 300 }),
-      replica: { url: "/fixture/otp-field", setup: keyboard(".ui-otp-field-input >> nth=0") },
+      replica: { url: "/fixture/otp-field", setup: keyboard(".ui-otp-field input") },
       parts: [{ name: "Slot", reference: "main [data-slot=input-otp-slot] >> nth=0", replica: ".ui-otp-field-input >> nth=0", compareWidth: true }],
     },
     {

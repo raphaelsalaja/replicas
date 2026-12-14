@@ -48,7 +48,7 @@
       }
     }
 
-    &[data-panel-open] {
+    &[data-open] {
       color: var(--lens-docs-heading);
     }
 
@@ -93,7 +93,7 @@
     color: var(--lens-docs-muted);
     transition: transform var(--duration-short) var(--ease-snappy);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

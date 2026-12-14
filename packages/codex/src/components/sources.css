@@ -67,11 +67,11 @@
       rotate var(--duration-collapse) var(--ease-collapse);
   }
 
-  .ui-sources-trigger:is(:hover, :focus-visible, [data-panel-open]) .ui-sources-chevron {
+  .ui-sources-trigger:is(:hover, :focus-visible, [data-open]) .ui-sources-chevron {
     opacity: 1;
   }
 
-  .ui-sources-trigger[data-panel-open] .ui-sources-chevron {
+  .ui-sources-trigger[data-open] .ui-sources-chevron {
     rotate: 90deg;
   }
 

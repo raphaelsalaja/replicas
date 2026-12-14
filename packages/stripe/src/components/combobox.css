@@ -50,7 +50,7 @@
       }
     }
 
-    &[data-popup-open],
+    &[data-open],
     &:focus-visible {
       --focus-shadow: var(--shadow-focus);
     }

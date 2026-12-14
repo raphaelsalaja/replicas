@@ -37,7 +37,7 @@
       background-color: var(--clerk-neutral-50);
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--clerk-neutral-100);
       color: var(--clerk-primary);
     }

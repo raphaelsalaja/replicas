@@ -1,4 +1,5 @@
-import { Meter as BaseMeter } from "@base-ui/react/meter";
+import { Meter as SdkMeter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from "@ui-sdk/react/meter";
+import type { ComponentProps } from "react";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -7,23 +8,23 @@ function Root({
   variant,
   size,
   ...props
-}: Omit<BaseMeter.Root.Props, "className"> & { className?: string; variant?: string; size?: string }) {
-  return <BaseMeter.Root className={join("ui-meter", className)} data-variant={variant} data-size={size} {...props} />;
+}: Omit<ComponentProps<typeof SdkMeter>, "className"> & { className?: string; variant?: string; size?: string }) {
+  return <SdkMeter className={join("ui-meter", className)} data-variant={variant} data-size={size} {...props} />;
 }
 
-function Label({ className, ...props }: Omit<BaseMeter.Label.Props, "className"> & { className?: string }) {
-  return <BaseMeter.Label className={join("ui-meter-label", className)} {...props} />;
+function Label({ className, ...props }: Omit<ComponentProps<typeof MeterLabel>, "className"> & { className?: string }) {
+  return <MeterLabel className={join("ui-meter-label", className)} {...props} />;
 }
 
-function Value({ className, ...props }: Omit<BaseMeter.Value.Props, "className"> & { className?: string }) {
-  return <BaseMeter.Value className={join("ui-meter-value", className)} {...props} />;
+function Value({ className, ...props }: Omit<ComponentProps<typeof MeterValue>, "className"> & { className?: string }) {
+  return <MeterValue className={join("ui-meter-value", className)} {...props} />;
 }
 
-function Track({ className, ...props }: Omit<BaseMeter.Track.Props, "className"> & { className?: string }) {
+function Track({ className, ...props }: Omit<ComponentProps<typeof MeterTrack>, "className"> & { className?: string }) {
   return (
-    <BaseMeter.Track className={join("ui-meter-track", className)} {...props}>
-      <BaseMeter.Indicator className="ui-meter-indicator" />
-    </BaseMeter.Track>
+    <MeterTrack className={join("ui-meter-track", className)} {...props}>
+      <MeterIndicator className="ui-meter-indicator" />
+    </MeterTrack>
   );
 }
 

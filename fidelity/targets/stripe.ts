@@ -228,16 +228,16 @@ export default {
       themes,
       state: "focus-visible",
       reference: { url: products, setup: [...consent, { waitFor: productsTab }, { tabTo: productsTab }, { wait: 300 }] },
-      replica: { setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { wait: 300 }] },
-      parts: [{ name: "Active", reference: productsTab, replica: ".ui-tabs-tab[data-active]", ignore: ["margin-left"] }],
+      replica: { setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { wait: 300 }] },
+      parts: [{ name: "Active", reference: productsTab, replica: ".ui-tabs-tab[data-selected]", ignore: ["margin-left"] }],
     },
     {
       slug: "tabs",
       themes,
       state: "focus-pointer",
       reference: { url: products, setup: [...consent, { waitFor: productsTab }, { click: productsTab }, { wait: 600 }] },
-      replica: { setup: [{ click: ".ui-tabs-tab[data-active]" }, { wait: 600 }] },
-      parts: [{ name: "Active", reference: productsTab, replica: ".ui-tabs-tab[data-active]", ignore: ["margin-left"] }],
+      replica: { setup: [{ click: ".ui-tabs-tab[data-selected]" }, { wait: 600 }] },
+      parts: [{ name: "Active", reference: productsTab, replica: ".ui-tabs-tab[data-selected]", ignore: ["margin-left"] }],
     },
     {
       slug: "link",
@@ -299,8 +299,8 @@ export default {
       state: "rest",
       reference: { url: products, setup: [...consent, { waitFor: '[data-testid="secondary-nav-tab-products.allProducts"]' }] },
       parts: [
-        { name: "Active", reference: '[data-testid="secondary-nav-tab-products.allProducts"]', replica: ".ui-tabs-tab[data-active]", ignore: ["margin-left"] },
-        { name: "Tab", reference: '[data-testid="secondary-nav-tab-products.features"]', replica: ".ui-tabs-tab:not([data-active])" },
+        { name: "Active", reference: '[data-testid="secondary-nav-tab-products.allProducts"]', replica: ".ui-tabs-tab[data-selected]", ignore: ["margin-left"] },
+        { name: "Tab", reference: '[data-testid="secondary-nav-tab-products.features"]', replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {

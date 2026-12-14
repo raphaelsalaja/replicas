@@ -43,7 +43,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--grok-bg-active);
       color: var(--grok-text-primary);
     }
@@ -60,8 +60,8 @@
 
   .ui-navigation-menu-positioner {
     box-sizing: border-box;
-    width: var(--positioner-width);
-    height: var(--positioner-height);
+    width: var(--viewport-width);
+    height: var(--viewport-height);
     max-width: var(--available-width);
     outline: none;
 
@@ -102,8 +102,8 @@
   .ui-navigation-menu-popup {
     box-sizing: border-box;
     position: relative;
-    width: var(--popup-width);
-    height: var(--popup-height);
+    width: var(--viewport-width);
+    height: var(--viewport-height);
     border: 1px solid var(--grok-border-secondary);
     border-radius: var(--grok-radius-overlay);
     background-color: var(--grok-bg-elevated);
@@ -168,7 +168,7 @@
       background-color: var(--grok-bg-hover);
     }
 
-    &[data-active] {
+    &[data-current] {
       background-color: var(--grok-bg-active);
     }
   }

@@ -1,4 +1,4 @@
-import { Button as BaseButton } from "@base-ui/react/button";
+import { Button as SdkButton } from "@ui-sdk/react/button";
 import type { ComponentProps } from "react";
 import { join } from "./utils";
 
@@ -52,13 +52,13 @@ function Actions({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-prompt-input-actions", className)} {...props} />;
 }
 
-type ButtonProps = Omit<BaseButton.Props, "className"> & { className?: string; iconOnly?: boolean };
+type ButtonProps = Omit<ComponentProps<typeof SdkButton>, "className"> & { className?: string; iconOnly?: boolean };
 
 function Button({ className, iconOnly = false, ...props }: ButtonProps) {
-  return <BaseButton className={join("ui-prompt-input-button", className)} data-icon-only={iconOnly || undefined} {...props} />;
+  return <SdkButton className={join("ui-prompt-input-button", className)} data-icon-only={iconOnly || undefined} {...props} />;
 }
 
-type SubmitProps = Omit<BaseButton.Props, "className"> & {
+type SubmitProps = Omit<ComponentProps<typeof SdkButton>, "className"> & {
   className?: string;
   status?: "ready" | "submitted" | "streaming" | "error";
   empty?: boolean;
@@ -67,7 +67,7 @@ type SubmitProps = Omit<BaseButton.Props, "className"> & {
 function Submit({ className, status = "ready", empty = false, children, ...props }: SubmitProps) {
   const streaming = status === "streaming" || status === "submitted";
   return (
-    <BaseButton
+    <SdkButton
       className={join("ui-prompt-input-submit", className)}
       type={streaming ? "button" : "submit"}
       aria-label={streaming ? "Stop" : "Send"}
@@ -90,7 +90,7 @@ function Submit({ className, status = "ready", empty = false, children, ...props
             </svg>
           </>
         ))}
-    </BaseButton>
+    </SdkButton>
   );
 }
 

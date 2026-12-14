@@ -57,7 +57,7 @@
       background-color: var(--color-background-form-pressed);
     }
 
-    &[data-popup-open],
+    &[data-open],
     &:focus-visible {
       --focus-shadow: var(--shadow-focus);
     }

@@ -62,7 +62,7 @@
     }
   }
 
-  .ui-sources-trigger[data-panel-open] .ui-sources-chevron {
+  .ui-sources-trigger[data-open] .ui-sources-chevron {
     rotate: 90deg;
   }
 

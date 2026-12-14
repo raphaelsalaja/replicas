@@ -3,7 +3,7 @@
     border-radius: 4px;
     transition: background-color var(--duration-short);
 
-    &:has(+ .ui-inline-citation-trigger[data-popup-open]) {
+    &:has(+ .ui-inline-citation-trigger[data-open]) {
       background: var(--lens-code-highlight);
     }
   }
@@ -37,7 +37,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background: var(--lens-blackberry-black);
       color: var(--lens-white);
     }

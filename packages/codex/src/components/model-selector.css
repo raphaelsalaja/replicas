@@ -23,7 +23,7 @@
     cursor: default;
 
     &:hover,
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--ghost-bg-hover);
     }
 

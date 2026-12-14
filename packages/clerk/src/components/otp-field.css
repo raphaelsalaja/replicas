@@ -21,6 +21,7 @@
     box-shadow: var(--clerk-shadow-input);
     color: var(--clerk-input-foreground);
     caret-color: var(--clerk-input-foreground);
+    --otp-caret: var(--clerk-input-foreground);
     font-family: inherit;
     font-size: var(--font-size-large);
     font-weight: var(--font-weight-bold);
@@ -38,7 +39,7 @@
       }
     }
 
-    &:focus-visible {
+    &[data-active] {
       box-shadow: var(--clerk-shadow-input-focus);
     }
 
@@ -46,7 +47,7 @@
       box-shadow: var(--clerk-shadow-input-invalid);
     }
 
-    &[data-invalid]:focus-visible {
+    &[data-invalid][data-active] {
       box-shadow: var(--clerk-shadow-input-invalid-focus);
     }
 

@@ -217,8 +217,8 @@ export default {
       reference: { url: `${previews}/organization-profile`, setup: members },
       replica: { url: "/fixture/tabs" },
       parts: [
-        { name: "Active", reference: "[role=tab][aria-selected=true]", replica: ".ui-tabs-tab[data-active]" },
-        { name: "Tab", reference: "[role=tab][aria-selected=false]", replica: ".ui-tabs-tab:not([data-active])" },
+        { name: "Active", reference: "[role=tab][aria-selected=true]", replica: ".ui-tabs-tab[data-selected]" },
+        { name: "Tab", reference: "[role=tab][aria-selected=false]", replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {
@@ -329,21 +329,21 @@ export default {
       reference: { url: orgProfile, setup: members },
       replica: { url: "/fixture/tabs" },
       force: ["hover"],
-      parts: [{ name: "Tab", reference: "[role=tab][aria-selected=false]", replica: ".ui-tabs-tab:not([data-active])" }],
+      parts: [{ name: "Tab", reference: "[role=tab][aria-selected=false]", replica: ".ui-tabs-tab:not([data-selected])" }],
     },
     {
       slug: "tabs",
       state: "focus-visible",
       reference: { url: orgProfile, setup: [...members, { tabTo: activeTab }, { wait: 300 }] },
-      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-active]" }, { wait: 300 }] },
-      parts: [{ name: "Active", reference: activeTab, replica: ".ui-tabs-tab[data-active]" }],
+      replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { wait: 300 }] },
+      parts: [{ name: "Active", reference: activeTab, replica: ".ui-tabs-tab[data-selected]" }],
     },
     {
       slug: "tabs",
       state: "focus-pointer",
       reference: { url: orgProfile, setup: [...members, { click: activeTab }, { wait: 300 }] },
-      replica: { url: "/fixture/tabs", setup: [{ click: ".ui-tabs-tab[data-active]" }, { wait: 300 }] },
-      parts: [{ name: "Active", reference: activeTab, replica: ".ui-tabs-tab[data-active]" }],
+      replica: { url: "/fixture/tabs", setup: [{ click: ".ui-tabs-tab[data-selected]" }, { wait: 300 }] },
+      parts: [{ name: "Active", reference: activeTab, replica: ".ui-tabs-tab[data-selected]" }],
     },
     {
       slug: "tag-input",

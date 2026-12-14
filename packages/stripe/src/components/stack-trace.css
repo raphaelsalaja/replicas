@@ -72,7 +72,7 @@
     }
   }
 
-  .ui-stack-trace-trigger[data-panel-open] .ui-stack-trace-chevron {
+  .ui-stack-trace-trigger[data-open] .ui-stack-trace-chevron {
     rotate: 90deg;
   }
 

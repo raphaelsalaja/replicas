@@ -183,7 +183,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-image: linear-gradient(
         var(--button-hover-3),
         var(--button-hover-3)

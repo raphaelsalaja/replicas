@@ -70,8 +70,7 @@
     white-space: nowrap;
     outline: none;
 
-    &:focus-visible,
-    &[data-highlighted] {
+    &:focus-visible {
       border-color: var(--color-border-form-accent);
       color: var(--color-text);
     }

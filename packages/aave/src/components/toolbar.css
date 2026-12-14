@@ -71,7 +71,7 @@
       }
     }
 
-    &:is([data-popup-open], [data-pressed], [aria-pressed="true"]) {
+    &:is([data-open], [data-pressed], [aria-pressed="true"]) {
       border-color: var(--border-1);
       background: var(--bg-3);
       color: var(--fg-1);

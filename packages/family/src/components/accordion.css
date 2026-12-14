@@ -94,7 +94,7 @@
     color: var(--icon-color-tertiary);
     transition: transform var(--duration-control);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

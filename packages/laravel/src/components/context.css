@@ -24,7 +24,7 @@
     transition-timing-function: var(--ease-in-out);
 
     &:hover,
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--background-color-hovered);
       box-shadow: var(--shadow-xs-hovered);
       color: var(--text-color-strong);

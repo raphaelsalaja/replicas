@@ -28,7 +28,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-control-hover);
       color: var(--text-primary);
     }
@@ -191,7 +191,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-control-bg);
     }
   }

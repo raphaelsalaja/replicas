@@ -39,7 +39,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-kumo-tint);
     }
 
@@ -56,8 +56,8 @@
 
   .ui-navigation-menu-positioner {
     box-sizing: border-box;
-    width: var(--positioner-width);
-    height: var(--positioner-height);
+    width: var(--viewport-width);
+    height: var(--viewport-height);
     max-width: var(--available-width);
     outline: none;
 
@@ -98,8 +98,8 @@
   .ui-navigation-menu-popup {
     box-sizing: border-box;
     position: relative;
-    width: var(--popup-width);
-    height: var(--popup-height);
+    width: var(--viewport-width);
+    height: var(--viewport-height);
     border-radius: 8px;
     background-color: var(--color-kumo-control);
     box-shadow:
@@ -169,7 +169,7 @@
       box-shadow: 0 0 0 2px var(--color-kumo-brand);
     }
 
-    &[data-active] {
+    &[data-current] {
       background-color: var(--color-kumo-tint);
     }
   }

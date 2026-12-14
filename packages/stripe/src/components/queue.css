@@ -59,7 +59,7 @@
     }
   }
 
-  .ui-queue-section-trigger[data-panel-open] .ui-queue-chevron {
+  .ui-queue-section-trigger[data-open] .ui-queue-chevron {
     rotate: 90deg;
   }
 

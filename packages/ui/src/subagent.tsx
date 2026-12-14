@@ -1,17 +1,17 @@
-import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import type { ComponentProps, ReactNode } from "react";
 import { join } from "./utils";
 
-type RootProps = Omit<BaseCollapsible.Root.Props, "className"> & {
+type RootProps = Omit<ComponentProps<typeof Collapsible>, "className"> & {
   className?: string;
   status?: string;
 };
 
 function Root({ className, status, ...props }: RootProps) {
-  return <BaseCollapsible.Root className={join("ui-subagent", className)} data-status={status} {...props} />;
+  return <Collapsible className={join("ui-subagent", className)} data-status={status} {...props} />;
 }
 
-type TriggerProps = Omit<BaseCollapsible.Trigger.Props, "className"> & {
+type TriggerProps = Omit<ComponentProps<typeof CollapsibleTrigger>, "className"> & {
   className?: string;
   icon?: ReactNode;
   description?: ReactNode;
@@ -19,19 +19,19 @@ type TriggerProps = Omit<BaseCollapsible.Trigger.Props, "className"> & {
 
 function Trigger({ className, icon, description, children, ...props }: TriggerProps) {
   return (
-    <BaseCollapsible.Trigger className={join("ui-subagent-trigger", className)} {...props}>
+    <CollapsibleTrigger className={join("ui-subagent-trigger", className)} {...props}>
       {icon ? <span className="ui-subagent-icon" aria-hidden>{icon}</span> : null}
-      <span className="ui-subagent-title">{children}</span>
+      <span className="ui-subagent-title">{children as ReactNode}</span>
       {description ? <span className="ui-subagent-description">{description}</span> : null}
       <svg className="ui-subagent-chevron" viewBox="0 0 16 16" fill="none" aria-hidden>
         <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-    </BaseCollapsible.Trigger>
+    </CollapsibleTrigger>
   );
 }
 
-function Content({ className, ...props }: Omit<BaseCollapsible.Panel.Props, "className"> & { className?: string }) {
-  return <BaseCollapsible.Panel className={join("ui-subagent-content", className)} {...props} />;
+function Content({ className, ...props }: Omit<ComponentProps<typeof CollapsiblePanel>, "className"> & { className?: string }) {
+  return <CollapsiblePanel className={join("ui-subagent-content", className)} {...props} />;
 }
 
 function Prompt({ className, ...props }: ComponentProps<"p">) {

@@ -48,7 +48,7 @@
       border-bottom-right-radius: 8px;
     }
 
-    &[data-popup-open],
+    &[data-open],
     &[aria-pressed="true"] {
       z-index: 2;
       background-color: var(--color-kumo-base);

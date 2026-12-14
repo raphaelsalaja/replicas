@@ -1,4 +1,4 @@
-import { Button as BaseButton } from "@base-ui/react/button";
+import { Button as SdkButton } from "@ui-sdk/react/button";
 import type { ComponentProps } from "react";
 import { join } from "./utils";
 
@@ -22,8 +22,8 @@ function Label({ className, ...props }: ComponentProps<"span">) {
   return <span className={join("ui-checkpoint-label", className)} {...props} />;
 }
 
-function Trigger({ className, ...props }: Omit<BaseButton.Props, "className"> & { className?: string }) {
-  return <BaseButton className={join("ui-checkpoint-trigger", className)} {...props} />;
+function Trigger({ className, ...props }: Omit<ComponentProps<typeof SdkButton>, "className"> & { className?: string }) {
+  return <SdkButton className={join("ui-checkpoint-trigger", className)} {...props} />;
 }
 
 export const Checkpoint = {

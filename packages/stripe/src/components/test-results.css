@@ -150,7 +150,7 @@
     }
   }
 
-  .ui-test-results-suite-trigger[data-panel-open] .ui-test-results-chevron {
+  .ui-test-results-suite-trigger[data-open] .ui-test-results-chevron {
     rotate: 90deg;
   }
 

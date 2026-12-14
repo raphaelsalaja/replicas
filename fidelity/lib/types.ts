@@ -43,6 +43,8 @@ export type Target = {
   parts: Part[];
   motion?: Motion;
   themes?: Theme[];
+  /** Keep the replica's own text instead of borrowing the reference's before capture. */
+  keepText?: boolean;
 };
 
 export type ThemeSwitch =
@@ -65,12 +67,25 @@ export type StyleTargets = {
 
 export type Box = { width: number; height: number };
 
+export type Mark = {
+  kind: "text" | "icon" | "box";
+  tag: string;
+  text?: string;
+  lines?: number;
+  x: number | null;
+  y: number | null;
+  width: number;
+  height: number;
+  styles: Record<string, string>;
+};
+
 export type Fingerprint = {
   box: Box;
   styles: Record<string, string>;
   pseudo: Record<string, Record<string, string>>;
   layout?: { children: number; text: boolean };
   fonts: string[];
+  marks?: Mark[];
 };
 
 export type Animation = {
@@ -91,6 +106,7 @@ export type Capture = {
   capturedAt: string;
   parts: Record<string, Fingerprint | null>;
   motion?: Animation[];
+  borrowed?: { borrowed: boolean; replica: number; reference: number };
 };
 
 export type Status = "Match" | "Differs" | "Not Verified";

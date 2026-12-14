@@ -29,7 +29,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--ghost-fill-hover);
     }
 

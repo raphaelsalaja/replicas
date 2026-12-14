@@ -67,7 +67,7 @@
         var(--s-default);
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-component-on-container-subtle-hover);
       box-shadow:
         0 0 0 0.5px var(--color-brand-border-focus) inset,
@@ -116,7 +116,7 @@
     box-shadow: none;
 
     &:hover,
-    &[data-popup-open] {
+    &[data-open] {
       background-color: transparent;
       box-shadow: none;
     }

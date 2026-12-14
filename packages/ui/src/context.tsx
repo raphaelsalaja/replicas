@@ -1,23 +1,24 @@
-import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
+"use client";
+
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui-sdk/react/hover-card";
 import type { ComponentProps, ReactNode } from "react";
-import { usePortalContainer } from "./portal";
+import { usePopupContainer } from "./popup";
 import { join } from "./utils";
 
 const percent = (value: number, max: number) => Math.min(100, Math.max(0, max > 0 ? (value / max) * 100 : 0));
 
-type TriggerProps = Omit<BasePreviewCard.Trigger.Props, "className"> & {
+type TriggerProps = Omit<ComponentProps<typeof HoverCardTrigger>, "className" | "value"> & {
   className?: string;
   value: number;
   max: number;
 };
 
-function Trigger({ className, value, max, delay = 100, children, ...props }: TriggerProps) {
+function Trigger({ className, value, max, children, ...props }: TriggerProps) {
   const used = percent(value, max);
   return (
-    <BasePreviewCard.Trigger
+    <HoverCardTrigger
       className={join("ui-context-trigger", className)}
       render={<button type="button" />}
-      delay={delay}
       aria-label={`${Math.round(used)}% of context used`}
       {...props}
     >
@@ -34,26 +35,15 @@ function Trigger({ className, value, max, delay = 100, children, ...props }: Tri
           transform="rotate(-90 8 8)"
         />
       </svg>
-      {children ?? <span className="ui-context-percent">{Math.round(used)}%</span>}
-    </BasePreviewCard.Trigger>
+      {(children as ReactNode) ?? <span className="ui-context-percent">{Math.round(used)}%</span>}
+    </HoverCardTrigger>
   );
 }
 
-type PopupProps = Omit<BasePreviewCard.Popup.Props, "className"> & {
-  className?: string;
-  side?: BasePreviewCard.Positioner.Props["side"];
-  align?: BasePreviewCard.Positioner.Props["align"];
-  sideOffset?: number;
-};
+type PopupProps = Omit<ComponentProps<typeof HoverCardContent>, "className"> & { className?: string };
 
 function Popup({ className, side = "top", align = "end", sideOffset = 8, ...props }: PopupProps) {
-  return (
-    <BasePreviewCard.Portal container={usePortalContainer()}>
-      <BasePreviewCard.Positioner className="ui-context-positioner" side={side} align={align} sideOffset={sideOffset}>
-        <BasePreviewCard.Popup className={join("ui-context-popup", className)} {...props} />
-      </BasePreviewCard.Positioner>
-    </BasePreviewCard.Portal>
-  );
+  return <HoverCardContent className={join("ui-context-popup", className)} side={side} align={align} sideOffset={sideOffset} {...props} />;
 }
 
 type HeaderProps = Omit<ComponentProps<"div">, "title"> & { title?: ReactNode; value: ReactNode };
@@ -94,8 +84,12 @@ function Footer({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-context-footer", className)} {...props} />;
 }
 
+function Root(props: ComponentProps<typeof HoverCard>) {
+  return <HoverCard container={usePopupContainer()} delay={100} {...props} />;
+}
+
 export const Context = {
-  Root: BasePreviewCard.Root,
+  Root,
   Trigger,
   Popup,
   Header,

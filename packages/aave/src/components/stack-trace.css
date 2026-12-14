@@ -78,7 +78,7 @@
       transform var(--duration-chevron) ease,
       color var(--duration-chevron) ease;
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

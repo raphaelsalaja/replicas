@@ -1,4 +1,5 @@
-import { Progress as BaseProgress } from "@base-ui/react/progress";
+import { Progress as SdkProgress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@ui-sdk/react/progress";
+import type { ComponentProps, ReactNode } from "react";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -7,23 +8,36 @@ function Root({
   variant,
   size,
   ...props
-}: Omit<BaseProgress.Root.Props, "className"> & { className?: string; variant?: string; size?: string }) {
-  return <BaseProgress.Root className={join("ui-progress", className)} data-variant={variant} data-size={size} {...props} />;
+}: Omit<ComponentProps<typeof SdkProgress>, "className"> & { className?: string; variant?: string; size?: string }) {
+  return <SdkProgress className={join("ui-progress", className)} data-variant={variant} data-size={size} {...props} />;
 }
 
-function Label({ className, ...props }: Omit<BaseProgress.Label.Props, "className"> & { className?: string }) {
-  return <BaseProgress.Label className={join("ui-progress-label", className)} {...props} />;
+function Label({ className, ...props }: Omit<ComponentProps<typeof ProgressLabel>, "className"> & { className?: string }) {
+  return <ProgressLabel className={join("ui-progress-label", className)} {...props} />;
 }
 
-function Value({ className, ...props }: Omit<BaseProgress.Value.Props, "className"> & { className?: string }) {
-  return <BaseProgress.Value className={join("ui-progress-value", className)} {...props} />;
-}
-
-function Track({ className, ...props }: Omit<BaseProgress.Track.Props, "className"> & { className?: string }) {
+function Value({
+  className,
+  children,
+  ...props
+}: Omit<ComponentProps<typeof ProgressValue>, "className" | "children"> & {
+  className?: string;
+  children?: ReactNode | ((formatted: string, value: number | null) => ReactNode);
+}) {
   return (
-    <BaseProgress.Track className={join("ui-progress-track", className)} {...props}>
-      <BaseProgress.Indicator className="ui-progress-indicator" />
-    </BaseProgress.Track>
+    <ProgressValue className={join("ui-progress-value", className)} {...props}>
+      {typeof children === "function"
+        ? (state: { text: string; value: number | null }) => children(state.text, state.value)
+        : children}
+    </ProgressValue>
+  );
+}
+
+function Track({ className, ...props }: Omit<ComponentProps<typeof ProgressTrack>, "className"> & { className?: string }) {
+  return (
+    <ProgressTrack className={join("ui-progress-track", className)} {...props}>
+      <ProgressIndicator className="ui-progress-indicator" />
+    </ProgressTrack>
   );
 }
 

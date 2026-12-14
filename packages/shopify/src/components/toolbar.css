@@ -72,7 +72,7 @@
       transform: scale(0.97);
     }
 
-    &[data-popup-open],
+    &[data-open],
     &[data-pressed] {
       background-color: var(--p-color-bg-fill-transparent-selected);
     }

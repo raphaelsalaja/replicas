@@ -35,7 +35,7 @@
     }
 
     &:active:not([data-disabled]),
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--p-color-bg-fill-transparent-active);
     }
 

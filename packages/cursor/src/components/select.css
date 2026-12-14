@@ -34,7 +34,7 @@
       padding-right: 7px;
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--cursor-bg-tertiary);
     }
 
@@ -87,7 +87,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--cursor-bg-secondary);
     }
   }
@@ -103,7 +103,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--cursor-bg-tertiary);
       color: var(--text-primary);
     }

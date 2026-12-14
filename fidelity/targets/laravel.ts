@@ -307,9 +307,9 @@ export default {
       reference: { url: overview, setup: masked() },
       replica: { url: "/fixture/tabs" },
       parts: [
-        { name: "Active", reference: `${tabs} a[aria-current=page]`, replica: ".ui-tabs-tab[data-active]", ignore: ["padding-bottom"] },
-        { name: "Tab", reference: `${tabs} a:not([aria-current])`, replica: ".ui-tabs-tab:not([data-active])", ignore: ["padding-bottom"] },
-        { name: "Indicator", reference: `${tabs} > span[aria-hidden]`, replica: ".ui-tabs-tab[data-active]::after", compareWidth: false, ignore: inherited },
+        { name: "Active", reference: `${tabs} a[aria-current=page]`, replica: ".ui-tabs-tab[data-selected]", ignore: ["padding-bottom"] },
+        { name: "Tab", reference: `${tabs} a:not([aria-current])`, replica: ".ui-tabs-tab:not([data-selected])", ignore: ["padding-bottom"] },
+        { name: "Indicator", reference: `${tabs} > span[aria-hidden]`, replica: ".ui-tabs-tab[data-selected]::after", compareWidth: false, ignore: inherited },
       ],
     },
     {

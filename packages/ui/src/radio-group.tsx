@@ -1,17 +1,17 @@
-import { Radio as BaseRadio } from "@base-ui/react/radio";
-import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
+import { Radio, RadioGroup as SdkRadioGroup, RadioIndicator } from "@ui-sdk/react/radio";
+import type { ComponentProps } from "react";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Root<Value>({ className, ...props }: Omit<BaseRadioGroup.Props<Value>, "className"> & { className?: string }) {
-  return <BaseRadioGroup className={join("ui-radio-group", className)} {...props} />;
+function Root({ className, ...props }: Omit<ComponentProps<typeof SdkRadioGroup>, "className"> & { className?: string }) {
+  return <SdkRadioGroup className={join("ui-radio-group", className)} {...props} />;
 }
 
-function Item<Value>({ className, ...props }: Omit<BaseRadio.Root.Props<Value>, "className"> & { className?: string }) {
+function Item({ className, ...props }: Omit<ComponentProps<typeof Radio>, "className"> & { className?: string }) {
   return (
-    <BaseRadio.Root className={join("ui-radio-group-item", className)} {...props}>
-      <BaseRadio.Indicator className="ui-radio-group-indicator" />
-    </BaseRadio.Root>
+    <Radio className={join("ui-radio-group-item", className)} {...props}>
+      <RadioIndicator className="ui-radio-group-indicator" />
+    </Radio>
   );
 }
 

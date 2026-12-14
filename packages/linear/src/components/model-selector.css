@@ -38,7 +38,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--button-secondary-bg-hover);
       color: var(--text-primary);
     }

@@ -20,6 +20,7 @@
     background-color: var(--background-color-default);
     color: var(--text-color-strong);
     caret-color: var(--text-color-brand);
+    --otp-caret: var(--text-color-brand);
     font-family: var(--font-mono);
     font-size: var(--text-base);
     font-weight: var(--font-weight-medium);
@@ -31,7 +32,7 @@
       border-color: var(--border-color-hovered);
     }
 
-    &:focus {
+    &[data-active] {
       border-color: var(--border-color-brand);
       background-color: var(--background-color-brand-weaker);
       box-shadow: 0 0 0 3px var(--border-color-brand-weak);

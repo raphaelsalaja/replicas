@@ -114,7 +114,7 @@
       }
     }
 
-    &[data-popup-open],
+    &[data-open],
     &[aria-pressed="true"] {
       background-color: var(--color-kumo-tint);
       color: var(--text-color-kumo-default);

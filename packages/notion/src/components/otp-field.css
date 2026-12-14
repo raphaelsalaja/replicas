@@ -21,6 +21,7 @@
     box-shadow: 0 0 0 1px var(--ca-borPriTra);
     color: var(--c-texPri);
     caret-color: var(--c-texPri);
+    --otp-caret: var(--c-texPri);
     font-family: inherit;
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-medium);
@@ -28,7 +29,7 @@
     text-align: center;
     outline: none;
 
-    &:focus-visible {
+    &[data-active] {
       box-shadow: var(--c-inpBluFocRin);
     }
   }

@@ -31,7 +31,7 @@
       }
     }
 
-    &[data-popup-open],
+    &[data-open],
     &:focus-visible {
       box-shadow: var(--p-shadow-input-focus);
       outline: none;
@@ -51,7 +51,7 @@
     }
   }
 
-  &[data-theme="dark"] .ui-combobox-trigger:not([data-popup-open], :focus-visible, [data-disabled]) {
+  &[data-theme="dark"] .ui-combobox-trigger:not([data-open], :focus-visible, [data-disabled]) {
     box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-input-border);
   }
 

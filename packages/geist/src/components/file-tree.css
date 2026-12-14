@@ -64,7 +64,7 @@
     color: var(--ds-gray-900);
     transition: rotate var(--default-transition-duration) var(--ease-in-out);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       rotate: 90deg;
     }
   }
@@ -84,7 +84,7 @@
     color: var(--ds-blue-700);
   }
 
-  .ui-file-tree-folder-trigger[data-panel-open] .ui-file-tree-icon {
+  .ui-file-tree-folder-trigger[data-open] .ui-file-tree-icon {
     & svg {
       display: none;
     }

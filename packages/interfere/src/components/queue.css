@@ -61,7 +61,7 @@
     padding: 4px;
     color: var(--color-tertiary-foreground);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       rotate: 90deg;
     }
   }

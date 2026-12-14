@@ -1,4 +1,4 @@
-import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import type { ComponentProps, ReactNode } from "react";
 import { join } from "./utils";
 
@@ -6,29 +6,29 @@ function Root({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-queue", className)} {...props} />;
 }
 
-function Section({ className, ...props }: Omit<BaseCollapsible.Root.Props, "className"> & { className?: string }) {
-  return <BaseCollapsible.Root className={join("ui-queue-section", className)} {...props} />;
+function Section({ className, ...props }: Omit<ComponentProps<typeof Collapsible>, "className"> & { className?: string }) {
+  return <Collapsible className={join("ui-queue-section", className)} {...props} />;
 }
 
-type TriggerProps = Omit<BaseCollapsible.Trigger.Props, "className"> & {
+type TriggerProps = Omit<ComponentProps<typeof CollapsibleTrigger>, "className"> & {
   className?: string;
   count?: ReactNode;
 };
 
 function SectionTrigger({ className, count, children, ...props }: TriggerProps) {
   return (
-    <BaseCollapsible.Trigger className={join("ui-queue-section-trigger", className)} {...props}>
+    <CollapsibleTrigger className={join("ui-queue-section-trigger", className)} {...props}>
       <svg className="ui-queue-chevron" viewBox="0 0 16 16" fill="none" aria-hidden>
         <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="ui-queue-section-label">{children}</span>
+      <span className="ui-queue-section-label">{children as ReactNode}</span>
       {count !== undefined ? <span className="ui-queue-section-count">{count}</span> : null}
-    </BaseCollapsible.Trigger>
+    </CollapsibleTrigger>
   );
 }
 
-function SectionContent({ className, ...props }: Omit<BaseCollapsible.Panel.Props, "className"> & { className?: string }) {
-  return <BaseCollapsible.Panel className={join("ui-queue-section-content", className)} {...props} />;
+function SectionContent({ className, ...props }: Omit<ComponentProps<typeof CollapsiblePanel>, "className"> & { className?: string }) {
+  return <CollapsiblePanel className={join("ui-queue-section-content", className)} {...props} />;
 }
 
 function List({ className, ...props }: ComponentProps<"ul">) {

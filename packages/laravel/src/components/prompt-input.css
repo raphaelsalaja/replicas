@@ -142,7 +142,7 @@
       color: var(--text-color-default);
       font-size: var(--text-xs);
 
-      &:is(:hover:not([data-disabled]), [data-popup-open]) {
+      &:is(:hover:not([data-disabled]), [data-open]) {
         color: var(--text-color-strong);
       }
     }

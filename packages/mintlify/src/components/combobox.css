@@ -25,7 +25,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--surface-highlight);
     }
 

@@ -53,7 +53,7 @@
     color: var(--icon-color);
     transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       transform: rotate(90deg);
     }
   }

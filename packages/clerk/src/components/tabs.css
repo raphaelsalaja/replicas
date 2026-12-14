@@ -39,7 +39,7 @@
     transition-property: background-color, background, border-color, color, fill, stroke, opacity, box-shadow, transform;
     transition-duration: var(--duration-controls);
 
-    &[data-orientation="horizontal"][data-active] {
+    &[data-orientation="horizontal"][data-selected] {
       margin-bottom: -1px;
       border-bottom: 1px solid var(--clerk-primary);
     }
@@ -64,7 +64,7 @@
       box-shadow: var(--clerk-ring);
     }
 
-    &[data-active] {
+    &[data-selected] {
       color: var(--clerk-primary);
       border-color: var(--clerk-primary);
 

@@ -1,5 +1,15 @@
-import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import { Combobox } from "./combobox";
+"use client";
+
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChipRemove,
+  ComboboxChips,
+  ComboboxInput,
+  ComboboxValue,
+} from "@ui-sdk/react/combobox";
+import { Combobox as ComboboxParts } from "./combobox";
+import { ItemsProvider } from "./items";
 import { join } from "./utils";
 
 export type TagInputProps = {
@@ -26,50 +36,53 @@ export function TagInput({
   "aria-label": ariaLabel,
 }: TagInputProps) {
   return (
-    <BaseCombobox.Root
+    <ItemsProvider items={items}>
+    <Combobox
       items={items}
       multiple
       value={value}
       defaultValue={defaultValue}
       onValueChange={onValueChange ? (next) => onValueChange(next as string[]) : undefined}
     >
-      <BaseCombobox.InputGroup className={join("ui-tag-input", className)} data-size={size}>
-        <BaseCombobox.Value>
-          {(selected: string[]) => (
-            <BaseCombobox.Chips className="ui-tag-input-chips" aria-label={selected.length > 0 ? "Selected" : undefined}>
-              {selected.map((item) => (
-                <BaseCombobox.Chip
-                  key={item}
-                  className="ui-tag-input-chip"
-                  aria-description="Press Backspace or Delete to remove"
-                >
-                  <span className="ui-tag-input-chip-label">{item}</span>
-                  <BaseCombobox.ChipRemove className="ui-tag-input-chip-remove" aria-label={`Remove ${item}`}>
-                    <svg viewBox="0 0 16 16" fill="none" aria-hidden>
-                      <path d="M5 5l6 6m0-6l-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                    </svg>
-                  </BaseCombobox.ChipRemove>
-                </BaseCombobox.Chip>
-              ))}
-              <BaseCombobox.Input
-                className="ui-tag-input-input"
-                aria-label={ariaLabel}
-                placeholder={selected.length > 0 ? "" : placeholder}
-              />
-            </BaseCombobox.Chips>
+      <div className={join("ui-tag-input", className)} data-size={size}>
+      <ComboboxChips className="ui-tag-input-chips">
+        <ComboboxValue>
+          {(state) => {
+            const selected = Array.isArray(state.value) ? state.value : [];
+            return (
+            <>
+            {selected.map((item, index) => {
+              const value = String(item);
+              const label = state.labels[index] ?? value;
+              return (
+              <ComboboxChip key={value} className="ui-tag-input-chip" value={item} aria-description="Press Backspace or Delete to remove">
+                <span className="ui-tag-input-chip-label">{label}</span>
+                <ComboboxChipRemove className="ui-tag-input-chip-remove" aria-label={`Remove ${label}`}>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden>
+                    <path d="M5 5l6 6m0-6l-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                </ComboboxChipRemove>
+              </ComboboxChip>
+              );
+            })}
+            <ComboboxInput className="ui-tag-input-input" aria-label={ariaLabel} placeholder={selected.length > 0 ? "" : placeholder} />
+            </>
+            );
+          }}
+        </ComboboxValue>
+      </ComboboxChips>
+      </div>
+      <ComboboxParts.Popup>
+        <ComboboxParts.Empty>{emptyLabel}</ComboboxParts.Empty>
+        <ComboboxParts.List>
+          {(item) => (
+            <ComboboxParts.Item key={String(item)} value={String(item)}>
+              {String(item)}
+            </ComboboxParts.Item>
           )}
-        </BaseCombobox.Value>
-      </BaseCombobox.InputGroup>
-      <Combobox.Popup>
-        <Combobox.Empty>{emptyLabel}</Combobox.Empty>
-        <Combobox.List>
-          {(item: string) => (
-            <Combobox.Item key={item} value={item}>
-              {item}
-            </Combobox.Item>
-          )}
-        </Combobox.List>
-      </Combobox.Popup>
-    </BaseCombobox.Root>
+        </ComboboxParts.List>
+      </ComboboxParts.Popup>
+    </Combobox>
+    </ItemsProvider>
   );
 }

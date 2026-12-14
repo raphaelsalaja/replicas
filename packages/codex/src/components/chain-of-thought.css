@@ -90,11 +90,11 @@
       rotate var(--duration-collapse) var(--ease-collapse);
   }
 
-  .ui-chain-of-thought-trigger:is(:hover, :focus-visible, [data-panel-open]) .ui-chain-of-thought-chevron {
+  .ui-chain-of-thought-trigger:is(:hover, :focus-visible, [data-open]) .ui-chain-of-thought-chevron {
     opacity: 1;
   }
 
-  .ui-chain-of-thought-trigger[data-panel-open] .ui-chain-of-thought-chevron {
+  .ui-chain-of-thought-trigger[data-open] .ui-chain-of-thought-chevron {
     rotate: 90deg;
   }
 

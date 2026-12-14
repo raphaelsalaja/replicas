@@ -91,11 +91,11 @@
       rotate var(--duration-collapse) var(--ease-collapse);
   }
 
-  .ui-subagent-trigger:is(:hover, :focus-visible, [data-panel-open]) .ui-subagent-chevron {
+  .ui-subagent-trigger:is(:hover, :focus-visible, [data-open]) .ui-subagent-chevron {
     opacity: 1;
   }
 
-  .ui-subagent-trigger[data-panel-open] .ui-subagent-chevron {
+  .ui-subagent-trigger[data-open] .ui-subagent-chevron {
     rotate: 90deg;
   }
 

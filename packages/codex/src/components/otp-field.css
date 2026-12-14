@@ -24,6 +24,7 @@
     box-shadow: inset 0 0 0 1px var(--otp-ring);
     color: var(--input-text);
     caret-color: var(--text-primary);
+    --otp-caret: var(--text-primary);
     font-family: inherit;
     font-size: var(--font-size-large);
     font-weight: var(--font-weight-medium);
@@ -33,12 +34,12 @@
     transition: box-shadow var(--transition-duration-basic) var(--ease-basic);
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], :focus-visible) {
+      &:hover:not([data-disabled], [data-active]) {
         --otp-ring: var(--input-border-hover);
       }
     }
 
-    &:focus-visible {
+    &[data-active] {
       --otp-ring: var(--input-border-focus);
     }
 

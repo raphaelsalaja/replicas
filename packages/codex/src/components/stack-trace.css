@@ -67,11 +67,11 @@
       rotate var(--duration-collapse) var(--ease-collapse);
   }
 
-  .ui-stack-trace-trigger:is(:hover, :focus-visible, [data-panel-open]) .ui-stack-trace-chevron {
+  .ui-stack-trace-trigger:is(:hover, :focus-visible, [data-open]) .ui-stack-trace-chevron {
     opacity: 1;
   }
 
-  .ui-stack-trace-trigger[data-panel-open] .ui-stack-trace-chevron {
+  .ui-stack-trace-trigger[data-open] .ui-stack-trace-chevron {
     rotate: 90deg;
   }
 

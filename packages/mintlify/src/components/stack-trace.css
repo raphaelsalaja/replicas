@@ -31,7 +31,7 @@
     outline: none;
     transition: padding-bottom var(--duration-accordion) var(--ease-in-out);
 
-    &[data-panel-open] {
+    &[data-open] {
       padding-bottom: 2px;
     }
 
@@ -80,7 +80,7 @@
     }
   }
 
-  .ui-stack-trace-trigger[data-panel-open] .ui-stack-trace-chevron {
+  .ui-stack-trace-trigger[data-open] .ui-stack-trace-chevron {
     rotate: 90deg;
   }
 

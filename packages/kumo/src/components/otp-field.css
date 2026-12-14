@@ -21,6 +21,7 @@
     box-shadow: 0 0 0 1px var(--color-kumo-line);
     color: var(--text-color-kumo-default);
     caret-color: var(--color-kumo-brand);
+    --otp-caret: var(--color-kumo-brand);
     font-family: inherit;
     font-size: 16px;
     font-weight: 500;
@@ -28,7 +29,7 @@
     text-align: center;
     outline: none;
 
-    &:focus {
+    &[data-active] {
       box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--color-kumo-focus) 50%, transparent);
     }
 

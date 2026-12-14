@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--overlay);
-    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    opacity: var(--drawer-dim);
     transition: opacity var(--duration-backdrop);
 
     &[data-starting-style],
@@ -15,7 +15,7 @@
       transition-duration: var(--duration-100);
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
     }
   }
@@ -50,7 +50,6 @@
     line-height: var(--p-font-line-height-body-medium);
     letter-spacing: var(--p-font-letter-spacing-body-medium);
     outline: none;
-    transform: translateX(var(--drawer-swipe-movement-x, 0px));
     transition: transform var(--duration-300) var(--ease-out-emphasized);
 
     &[data-starting-style],
@@ -58,7 +57,7 @@
       transform: translateX(calc(100% + var(--p-space-200)));
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

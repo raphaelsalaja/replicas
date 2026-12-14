@@ -140,7 +140,7 @@
     color: var(--text-tertiary);
     transition: rotate var(--default-transition-duration) var(--ease-in-out);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       rotate: 90deg;
     }
 

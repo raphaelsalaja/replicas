@@ -1,52 +1,86 @@
 "use client";
 
-import { Menu } from "@base-ui/react/menu";
-import { Switch } from "@base-ui/react/switch";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
+import { Toggle, ToggleGroup } from "@replicas/ui";
+import { useId } from "react";
 import { type StyleId, styleIds, styles } from "@/lib/styles";
+import { styleTiles } from "./style-tiles";
 import type { ThemeChoice } from "@/lib/theme";
-import { CheckIcon, ChevronDownIcon } from "./icons";
+import { CheckIcon, ChevronUpDownIcon } from "./icons";
 import { useDocsPath } from "./nav-link";
 import { useStyle } from "./style-provider";
 
-const host = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
+// An image, so the selected style's button and menu rules for svg icons never reach into the tile.
+export function StyleIcon({ id }: { id: StyleId }) {
+  return <img className="style-icon" src={`data:image/svg+xml,${encodeURIComponent(styleTiles[id])}`} alt="" />;
+}
+
+export const switchStyle = (id: StyleId, path: string) => {
+  document.cookie = `style=${id}; path=/; max-age=31536000; samesite=lax`;
+  const next = path || "/";
+  if (window.location.pathname === next) window.location.reload();
+  else window.location.assign(next);
+};
 
 export function StylePicker() {
   const { style } = useStyle();
   const path = useDocsPath();
-
-  const choose = (id: StyleId) => {
-    if (id === style) return;
-    document.cookie = `style=${id}; path=/; max-age=31536000; samesite=lax`;
-    const next = path || "/";
-    if (window.location.pathname === next) window.location.reload();
-    else window.location.assign(next);
-  };
+  const id = useId();
 
   return (
-    <Menu.Root>
-      <Menu.Trigger className="style-picker" aria-label={`Style: ${styles[style].name}`}>
-        <span className="style-picker-value">{styles[style].name}</span>
-        <ChevronDownIcon />
-      </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Positioner className="menu-positioner" sideOffset={6} align="start" collisionPadding={8}>
-          <Menu.Popup className="menu style-menu">
-            {styleIds.map((id) => (
-              <Menu.Item
-                key={id}
-                className="menu-item"
-                aria-current={id === style ? "true" : undefined}
-                onClick={() => choose(id)}
-              >
-                <span className="menu-item-label">{styles[id].name}</span>
-                <span className="menu-item-hint">{host(styles[id].url)}</span>
-                {id === style && <CheckIcon />}
-              </Menu.Item>
-            ))}
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
+    <div className="style-select">
+      <span className="style-select-label" id={`${id}-label`}>
+        Select your style
+      </span>
+      <Menu>
+        <MenuTrigger className="ui-button docs-button style-picker" data-variant="secondary" data-size="medium" aria-labelledby={`${id}-label ${id}-value`}>
+          <StyleIcon id={style} />
+          <span className="style-picker-value" id={`${id}-value`}>
+            {styles[style].name}
+          </span>
+          <ChevronUpDownIcon />
+        </MenuTrigger>
+        <MenuContent className="ui-menu-popup menu style-menu" sideOffset={6} align="start">
+          {styleIds.map((option) => (
+            <MenuItem
+              key={option}
+              className="ui-menu-item menu-item"
+              aria-current={option === style ? "true" : undefined}
+              onClick={() => option !== style && switchStyle(option, path)}
+            >
+              <StyleIcon id={option} />
+              <span className="ui-menu-label menu-item-label">{styles[option].name}</span>
+              {option === style && <CheckIcon />}
+            </MenuItem>
+          ))}
+        </MenuContent>
+      </Menu>
+    </div>
+  );
+}
+
+export function OtherStyles() {
+  const { style } = useStyle();
+  const path = useDocsPath();
+
+  return (
+    <div className="other-styles">
+      <span className="other-styles-title">Available in other styles</span>
+      <div className="other-styles-grid">
+        {styleIds.map((id) => (
+          <a
+            key={id}
+            href={`/${id}${path === "/" ? "" : path}`}
+            className="other-style"
+            title={styles[id].name}
+            aria-label={styles[id].name}
+            aria-current={id === style ? "true" : undefined}
+          >
+            <StyleIcon id={id} />
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -56,33 +90,21 @@ const choices: { value: ThemeChoice; label: string }[] = [
   { value: "dark", label: "Dark" },
 ];
 
-export function GlobalViewSwitch() {
-  const { view, setView } = useStyle();
-
-  return (
-    <label className="view-switch">
-      <Switch.Root
-        className="view-switch-track"
-        checked={view === "global"}
-        onCheckedChange={(checked) => setView(checked ? "global" : "base")}
-      >
-        <Switch.Thumb className="view-switch-thumb" />
-      </Switch.Root>
-      Global View
-    </label>
-  );
-}
-
 export function ThemeSwitch() {
   const { themeChoice, setThemeChoice } = useStyle();
 
   return (
-    <div className="theme-switch" role="group" aria-label="Theme">
+    <ToggleGroup
+      className="theme-switch"
+      aria-label="Theme"
+      value={[themeChoice]}
+      onValueChange={(value: string[]) => value[0] && setThemeChoice(value[0] as ThemeChoice)}
+    >
       {choices.map(({ value, label }) => (
-        <button key={value} type="button" aria-pressed={themeChoice === value} onClick={() => setThemeChoice(value)}>
+        <Toggle key={value} size="small" value={value}>
           {label}
-        </button>
+        </Toggle>
       ))}
-    </div>
+    </ToggleGroup>
   );
 }

@@ -66,7 +66,7 @@
     color: var(--ds-gray-1000);
     transition: rotate var(--duration-normal) var(--ease-in-out);
 
-    [data-panel-open] > & {
+    [data-open] > & {
       rotate: 90deg;
     }
   }

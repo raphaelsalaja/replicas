@@ -1,32 +1,47 @@
-import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
-import { usePortalContainer } from "./portal";
+"use client";
+
+import {
+  AlertDialog as SdkAlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@ui-sdk/react/alert-dialog";
+import type { ComponentProps } from "react";
+import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Popup({ className, ...props }: Omit<BaseAlertDialog.Popup.Props, "className"> & { className?: string }) {
+function Root(props: ComponentProps<typeof SdkAlertDialog>) {
+  return <SdkAlertDialog container={usePopupContainer()} {...props} />;
+}
+
+function Popup({ className, ...props }: Omit<ComponentProps<typeof AlertDialogContent>, "className"> & { className?: string }) {
   return (
-    <BaseAlertDialog.Portal container={usePortalContainer()}>
-      <BaseAlertDialog.Backdrop className="ui-alert-dialog-backdrop" />
-      <BaseAlertDialog.Popup className={join("ui-alert-dialog-popup", className)} {...props} />
-    </BaseAlertDialog.Portal>
+    <>
+      <AlertDialogBackdrop className="ui-alert-dialog-backdrop" />
+      <AlertDialogContent className={join("ui-alert-dialog-popup", className)} {...props} />
+    </>
   );
 }
 
-function Title({ className, ...props }: Omit<BaseAlertDialog.Title.Props, "className"> & { className?: string }) {
-  return <BaseAlertDialog.Title className={join("ui-alert-dialog-title", className)} {...props} />;
+function Title({ className, ...props }: Omit<ComponentProps<typeof AlertDialogTitle>, "className"> & { className?: string }) {
+  return <AlertDialogTitle className={join("ui-alert-dialog-title", className)} {...props} />;
 }
 
 function Description({
   className,
   ...props
-}: Omit<BaseAlertDialog.Description.Props, "className"> & { className?: string }) {
-  return <BaseAlertDialog.Description className={join("ui-alert-dialog-description", className)} {...props} />;
+}: Omit<ComponentProps<typeof AlertDialogDescription>, "className"> & { className?: string }) {
+  return <AlertDialogDescription className={join("ui-alert-dialog-description", className)} {...props} />;
 }
 
 export const AlertDialog = {
-  Root: BaseAlertDialog.Root,
-  Trigger: BaseAlertDialog.Trigger,
-  Close: BaseAlertDialog.Close,
+  Root,
+  Trigger: AlertDialogTrigger,
+  Close: AlertDialogClose,
   Popup,
   Title,
   Description,

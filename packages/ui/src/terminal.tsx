@@ -1,4 +1,4 @@
-import { Button as BaseButton } from "@base-ui/react/button";
+import { Button as SdkButton } from "@ui-sdk/react/button";
 import type { ComponentProps } from "react";
 import { join, useCopy } from "./utils";
 
@@ -33,18 +33,18 @@ function Actions({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-terminal-actions", className)} {...props} />;
 }
 
-type CopyProps = Omit<BaseButton.Props, "className" | "value"> & { className?: string; value: string };
+type CopyProps = Omit<ComponentProps<typeof SdkButton>, "className" | "value"> & { className?: string; value: string };
 
 function Copy({ className, value, onClick, ...props }: CopyProps) {
   const { copied, copy } = useCopy(value);
 
   return (
-    <BaseButton
+    <SdkButton
       className={join("ui-terminal-copy", className)}
       aria-label={copied ? "Copied" : "Copy output"}
       data-copied={copied || undefined}
-      onClick={(event) => {
-        onClick?.(event);
+      onClick={(event, details) => {
+        onClick?.(event, details);
         copy();
       }}
       {...props}
@@ -59,7 +59,7 @@ function Copy({ className, value, onClick, ...props }: CopyProps) {
           <path d="M10.5 3.5V3a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h.5" stroke="currentColor" strokeWidth="1.25" />
         </svg>
       )}
-    </BaseButton>
+    </SdkButton>
   );
 }
 

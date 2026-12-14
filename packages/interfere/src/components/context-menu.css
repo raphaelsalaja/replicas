@@ -4,7 +4,7 @@
     user-select: none;
   }
 
-  .ui-menu-positioner[style*="position: fixed"] > .ui-menu-popup {
+  .ui-menu-popup.ui-context-menu-popup[popover] {
     transition: none;
 
     &[data-ending-style] {

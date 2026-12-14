@@ -63,7 +63,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--button-hover-bg);
       color: var(--button-hover-fg);
     }

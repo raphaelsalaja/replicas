@@ -1,4 +1,4 @@
-import { Button as BaseButton } from "@base-ui/react/button";
+import { Button as SdkButton } from "@ui-sdk/react/button";
 import type { ComponentProps, ReactNode } from "react";
 import { join } from "./utils";
 
@@ -6,7 +6,7 @@ function Root({ className, ...props }: ComponentProps<"div">) {
   return <div className={join("ui-image-gallery", className)} {...props} />;
 }
 
-type ItemProps = Omit<BaseButton.Props, "className" | "children"> & {
+type ItemProps = Omit<ComponentProps<typeof SdkButton>, "className" | "children"> & {
   className?: string;
   src: string;
   alt: string;
@@ -16,11 +16,11 @@ type ItemProps = Omit<BaseButton.Props, "className" | "children"> & {
 
 function Item({ className, src, alt, source, more, ...props }: ItemProps) {
   return (
-    <BaseButton className={join("ui-image-gallery-item", className)} data-more={more ? true : undefined} {...props}>
+    <SdkButton className={join("ui-image-gallery-item", className)} data-more={more ? true : undefined} {...props}>
       <img src={src} alt={alt} />
       {source ? <span className="ui-image-gallery-source">{source}</span> : null}
       {more ? <span className="ui-image-gallery-more">+{more}</span> : null}
-    </BaseButton>
+    </SdkButton>
   );
 }
 

@@ -61,7 +61,7 @@
     }
 
     &[data-highlighted],
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--color-kumo-tint);
     }
 

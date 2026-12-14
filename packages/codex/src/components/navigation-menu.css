@@ -40,7 +40,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: var(--ghost-bg-hover);
     }
 
@@ -56,8 +56,8 @@
 
   .ui-navigation-menu-positioner {
     box-sizing: border-box;
-    width: var(--positioner-width);
-    height: var(--positioner-height);
+    width: var(--viewport-width);
+    height: var(--viewport-height);
     max-width: var(--available-width);
     outline: none;
     transition:
@@ -101,8 +101,8 @@
   .ui-navigation-menu-popup {
     box-sizing: border-box;
     position: relative;
-    width: var(--popup-width);
-    height: var(--popup-height);
+    width: var(--viewport-width);
+    height: var(--viewport-height);
     border-radius: var(--radius-3xl);
     corner-shape: var(--corner-shape);
     background-color: var(--surface-bg);
@@ -176,7 +176,7 @@
       color: var(--surface-text-strong);
     }
 
-    &[data-active] {
+    &[data-current] {
       color: var(--surface-text-strong);
     }
   }

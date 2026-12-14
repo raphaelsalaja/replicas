@@ -46,12 +46,12 @@
     }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], [data-active]) {
+      &:hover:not([data-disabled], [data-selected]) {
         background-color: var(--surface-secondary);
       }
     }
 
-    &[data-active] {
+    &[data-selected] {
       background-color: var(--surface-secondary);
       color: var(--text-primary);
     }
@@ -89,13 +89,13 @@
       font-weight: var(--font-weight-normal);
 
       @media (hover: hover) {
-        &:hover:not([data-disabled], [data-active]) {
+        &:hover:not([data-disabled], [data-selected]) {
           background-color: transparent;
           color: var(--text-primary);
         }
       }
 
-      &[data-active] {
+      &[data-selected] {
         background-color: var(--bg-primary);
         box-shadow: var(--shadow-low), var(--shadow-hairline);
         color: var(--text-primary);
@@ -109,7 +109,7 @@
     }
   }
 
-  &[data-theme="dark"] .ui-tabs-list[data-variant="inset"] .ui-tabs-tab[data-active] {
+  &[data-theme="dark"] .ui-tabs-list[data-variant="inset"] .ui-tabs-tab[data-selected] {
     background-color: var(--bg-control);
   }
 

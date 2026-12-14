@@ -90,11 +90,11 @@
       rotate var(--duration-collapse) var(--ease-collapse);
   }
 
-  .ui-task-trigger:is(:hover, :focus-visible, [data-panel-open]) .ui-task-chevron {
+  .ui-task-trigger:is(:hover, :focus-visible, [data-open]) .ui-task-chevron {
     opacity: 1;
   }
 
-  .ui-task-trigger[data-panel-open] .ui-task-chevron {
+  .ui-task-trigger[data-open] .ui-task-chevron {
     rotate: 90deg;
   }
 
