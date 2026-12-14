@@ -58,7 +58,7 @@
         width var(--duration-tabs) var(--ease-in-out);
     }
 
-    &:hover:not([data-disabled], [data-active]) {
+    &:hover:not([data-disabled], [data-selected]) {
       color: var(--text-color-default);
 
       &::before {
@@ -70,7 +70,7 @@
       box-shadow: var(--shadow-xs-selected);
     }
 
-    &[data-active] {
+    &[data-selected] {
       color: var(--text-color-strong);
 
       &::after {
@@ -110,7 +110,7 @@
       box-shadow: var(--shadow-xs-selected);
     }
 
-    &[data-active] {
+    &[data-selected] {
       background-color: var(--background-color-hovered);
       color: var(--text-color-strong);
       font-weight: var(--font-weight-medium);
@@ -137,7 +137,7 @@
         display: none;
       }
 
-      &:hover:not([data-disabled], [data-active]) {
+      &:hover:not([data-disabled], [data-selected]) {
         color: var(--text-color-strong);
       }
 
@@ -145,7 +145,7 @@
         box-shadow: var(--shadow-xs-selected);
       }
 
-      &[data-active] {
+      &[data-selected] {
         border-color: var(--border-color-default);
         background-color: var(--background-color-default);
         box-shadow: var(--shadow-xs);

@@ -60,7 +60,7 @@
       background-color: var(--p-color-bg-fill-transparent-selected);
     }
 
-    &[data-active] {
+    &[data-selected] {
       background-color: var(--p-color-bg-fill-transparent-selected);
       color: var(--p-color-text);
     }
@@ -70,7 +70,7 @@
       cursor: default;
     }
 
-    &[data-active][data-disabled] {
+    &[data-selected][data-disabled] {
       background-color: var(--p-color-bg-surface-disabled);
     }
 

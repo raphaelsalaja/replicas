@@ -167,7 +167,7 @@
     }
 
     &:focus-visible,
-    &[data-active] {
+    &[data-current] {
       background: var(--lens-blackberry-black-a03);
       color: var(--lens-text-menu-primary);
     }

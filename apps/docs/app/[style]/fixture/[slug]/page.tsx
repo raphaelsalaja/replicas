@@ -17,7 +17,7 @@ export default async function FixturePage({ params, searchParams }: PageProps<"/
   const props = Object.fromEntries(Object.entries(query).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
 
   return (
-    <main className="content">
+    <main className="fixture">
       <StyleScope style={style as StyleId}>
         <Fixture slug={slug} props={props} />
       </StyleScope>

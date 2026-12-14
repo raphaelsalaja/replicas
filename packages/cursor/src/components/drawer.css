@@ -15,7 +15,7 @@
       transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--cursor-duration-slow));
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
     }
   }
@@ -58,7 +58,7 @@
       transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--cursor-duration-drawer));
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

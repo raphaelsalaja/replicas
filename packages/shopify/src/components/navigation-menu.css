@@ -182,7 +182,7 @@
       background-color: var(--p-color-bg-surface-hover);
     }
 
-    &[data-active] {
+    &[data-current] {
       background-color: var(--p-color-bg-surface-selected);
       font-weight: var(--p-font-weight-medium);
     }

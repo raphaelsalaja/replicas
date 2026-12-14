@@ -11,7 +11,7 @@
       opacity: 0;
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
     }
   }
@@ -51,7 +51,7 @@
       transform: translateX(calc(100% + 8px));
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

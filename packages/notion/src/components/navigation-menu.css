@@ -164,7 +164,7 @@
       background-color: var(--ca-bacIntTra);
     }
 
-    &[data-active] {
+    &[data-current] {
       color: var(--c-texPri);
     }
   }

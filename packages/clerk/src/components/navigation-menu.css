@@ -169,7 +169,7 @@
       color: var(--clerk-neutral-700);
     }
 
-    &[data-active] {
+    &[data-current] {
       color: var(--clerk-primary);
     }
   }

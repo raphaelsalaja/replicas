@@ -47,12 +47,12 @@
     }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], [data-active]) {
+      &:hover:not([data-disabled], [data-selected]) {
         border-bottom-color: var(--mint-gray-300);
       }
     }
 
-    &[data-active] {
+    &[data-selected] {
       border-bottom-color: currentColor;
       color: var(--mint-primary);
     }
@@ -75,12 +75,12 @@
     border-bottom: 0;
     border-left: 1px solid transparent;
 
-    &[data-active] {
+    &[data-selected] {
       border-left-color: currentColor;
     }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], [data-active]) {
+      &:hover:not([data-disabled], [data-selected]) {
         border-left-color: var(--mint-gray-300);
       }
     }
@@ -103,13 +103,13 @@
       letter-spacing: -0.35px;
 
       @media (hover: hover) {
-        &:hover:not([data-disabled], [data-active]) {
+        &:hover:not([data-disabled], [data-selected]) {
           background-color: var(--bg-hover);
           color: var(--mint-gray-900);
         }
       }
 
-      &[data-active] {
+      &[data-selected] {
         background-color: var(--bg-hover);
         color: var(--mint-gray-950);
       }
@@ -135,12 +135,12 @@
       color: var(--mint-gray-200);
 
       @media (hover: hover) {
-        &:hover:not([data-disabled], [data-active]) {
+        &:hover:not([data-disabled], [data-selected]) {
           border-color: var(--mint-gray-700);
         }
       }
 
-      &[data-active] {
+      &[data-selected] {
         color: var(--mint-primary-light);
       }
     }
@@ -149,12 +149,12 @@
       color: var(--mint-gray-400);
 
       @media (hover: hover) {
-        &:hover:not([data-disabled], [data-active]) {
+        &:hover:not([data-disabled], [data-selected]) {
           color: var(--mint-gray-200);
         }
       }
 
-      &[data-active] {
+      &[data-selected] {
         color: var(--text-primary);
       }
     }

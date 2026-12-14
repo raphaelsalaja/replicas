@@ -61,7 +61,7 @@
       box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
     }
 
-    &[data-active] {
+    &[data-selected] {
       background-color: var(--color-kumo-base);
       box-shadow:
         0 0 0 1px var(--color-kumo-line),
@@ -69,7 +69,7 @@
       color: var(--text-color-kumo-default);
     }
 
-    &[data-active]:focus-visible {
+    &[data-selected]:focus-visible {
       box-shadow:
         inset 0 0 0 2px var(--color-kumo-brand),
         var(--shadow-sm);
@@ -122,7 +122,7 @@
         box-shadow: 0 0 0 2px var(--color-kumo-brand);
       }
 
-      &[data-active] {
+      &[data-selected] {
         background-color: transparent;
         box-shadow: none;
 

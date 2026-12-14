@@ -175,7 +175,7 @@
       background-color: var(--color-background-offset);
     }
 
-    &[data-active] {
+    &[data-current] {
       color: var(--color-text-action-primary);
     }
   }

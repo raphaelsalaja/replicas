@@ -61,7 +61,7 @@
       box-shadow: var(--c-focSha);
     }
 
-    &[data-active] {
+    &[data-selected] {
       color: var(--c-texPri);
 
       &::after {
@@ -92,7 +92,7 @@
       content: none;
     }
 
-    &[data-active] {
+    &[data-selected] {
       background-color: var(--ca-bacIntTra);
       color: var(--c-texPri);
     }
@@ -117,7 +117,7 @@
         content: none;
       }
 
-      &[data-active] {
+      &[data-selected] {
         background-color: var(--ca-bacIntTra);
         color: var(--c-texPri);
       }

@@ -18,8 +18,6 @@ import "../view.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
-import { Sidebar } from "@/components/sidebar";
-import { SiteFooter } from "@/components/site-footer";
 import { StyleProvider } from "@/components/style-provider";
 import { isStyleId, styleIds } from "@/lib/styles";
 import { themeScript } from "@/lib/theme";
@@ -48,11 +46,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[st
         <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
         <NuqsAdapter>
           <StyleProvider style={style}>
-            <div className="shell">
-              <Sidebar />
-              <div className="page">{children}</div>
-              <SiteFooter />
-            </div>
+            {children}
           </StyleProvider>
         </NuqsAdapter>
       </body>

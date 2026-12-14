@@ -89,7 +89,7 @@
       }
     }
 
-    &[data-active] {
+    &[data-selected] {
       color: var(--color-text);
       anchor-name: --stripe-active-tab;
     }

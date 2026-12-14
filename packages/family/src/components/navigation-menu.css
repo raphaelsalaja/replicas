@@ -191,7 +191,7 @@
       background: var(--overlay-selection-background);
     }
 
-    &[data-active] {
+    &[data-current] {
       color: var(--overlay-selection-color);
     }
   }

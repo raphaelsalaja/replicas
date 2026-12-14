@@ -16,7 +16,7 @@
       transition-timing-function: var(--cubic-exit);
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
     }
   }
@@ -60,7 +60,7 @@
       transition-timing-function: var(--cubic-exit);
     }
 
-    &[data-swiping] {
+    &[data-dragging] {
       transition-duration: 0s;
       user-select: none;
     }

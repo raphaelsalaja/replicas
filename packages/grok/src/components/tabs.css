@@ -48,7 +48,7 @@
       }
     }
 
-    &[data-active] {
+    &[data-selected] {
       background-color: var(--grok-bg-active);
       color: var(--grok-text-primary);
     }
@@ -94,12 +94,12 @@
       transition-property: background-color, color, opacity;
 
       @media (hover: hover) {
-        &:hover:not([data-disabled], [data-active]) {
+        &:hover:not([data-disabled], [data-selected]) {
           background-color: var(--grok-bg-hover);
         }
       }
 
-      &[data-active] {
+      &[data-selected] {
         background-color: var(--grok-bg-active);
         color: var(--grok-text-primary);
       }

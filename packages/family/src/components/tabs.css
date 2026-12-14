@@ -43,7 +43,7 @@
       transition: opacity var(--duration-icon);
     }
 
-    &[data-active] {
+    &[data-selected] {
       color: var(--body-color);
 
       &::before {

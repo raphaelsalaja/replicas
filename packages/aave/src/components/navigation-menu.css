@@ -190,7 +190,7 @@
       transform: scale(1);
     }
 
-    &[data-active] {
+    &[data-current] {
       color: var(--fg-1);
     }
   }

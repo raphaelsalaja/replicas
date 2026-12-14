@@ -177,7 +177,7 @@
       background-color: var(--color-transparent-hover);
     }
 
-    &[data-active] {
+    &[data-current] {
       background-color: var(--color-component);
     }
   }

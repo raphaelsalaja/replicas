@@ -71,7 +71,7 @@
       color: var(--lens-text-primary);
     }
 
-    &[data-active] {
+    &[data-selected] {
       color: var(--lens-text-primary);
       font-variation-settings: "wght" 500;
 
@@ -103,7 +103,7 @@
       display: none;
     }
 
-    &[data-active] {
+    &[data-selected] {
       background: var(--lens-stroke);
     }
   }

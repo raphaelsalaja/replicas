@@ -175,7 +175,7 @@
       background-color: var(--surface-highlight);
     }
 
-    &[data-active] {
+    &[data-current] {
       background-color: var(--color-control-selected);
     }
   }

@@ -177,7 +177,7 @@
       outline-offset: 1px;
     }
 
-    &[data-active] .ui-navigation-menu-title {
+    &[data-current] .ui-navigation-menu-title {
       color: var(--accent);
     }
   }

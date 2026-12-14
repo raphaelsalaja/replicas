@@ -188,7 +188,7 @@
       }
     }
 
-    &[data-active] {
+    &[data-current] {
       color: var(--surface-text-strong);
     }
   }

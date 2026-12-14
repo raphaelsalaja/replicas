@@ -176,7 +176,7 @@
       color: var(--surface-text-strong);
     }
 
-    &[data-active] {
+    &[data-current] {
       color: var(--surface-text-strong);
     }
   }
