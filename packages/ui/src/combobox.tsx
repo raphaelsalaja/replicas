@@ -14,7 +14,7 @@ import {
   type ComboboxProps,
 } from "@ui-sdk/react/combobox";
 import { type ComponentProps, createContext, type ReactNode, type Ref, use, useCallback, useEffect, useState } from "react";
-import { ItemsProvider, ListItems } from "./items";
+import { ItemsProvider, useListChildren } from "./items";
 import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
@@ -35,13 +35,25 @@ const merge =
     }
   };
 
-function Root<T = string>({ items, children, onOpenChangeComplete, ...props }: ComboboxProps<T>) {
+function Root<T = string>({ items, children, onOpenChangeComplete, onOpenChange, onQueryChange, ...props }: ComboboxProps<T>) {
   const [trigger, setTrigger] = useState<HTMLElement | null>(null);
   const [inside, setInside] = useState(false);
+  // A search field inside the popup starts empty on every open, rather than holding the chosen label.
+  const [search, setSearch] = useState("");
+  const searching = inside && props.query === undefined;
   return (
     <SdkCombobox
       container={usePopupContainer()}
       items={items}
+      {...(searching ? { query: search } : {})}
+      onQueryChange={(query, details) => {
+        setSearch(query);
+        onQueryChange?.(query, details);
+      }}
+      onOpenChange={(open, details) => {
+        if (open) setSearch("");
+        onOpenChange?.(open, details);
+      }}
       onOpenChangeComplete={(open: boolean) => {
         if (!open && inside) trigger?.focus();
         onOpenChangeComplete?.(open);
@@ -103,7 +115,7 @@ function List({
 }) {
   return (
     <ComboboxList className={join("ui-combobox-list", className)} {...props}>
-      <ListItems>{children}</ListItems>
+      {useListChildren(children)}
     </ComboboxList>
   );
 }

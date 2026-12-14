@@ -22,6 +22,7 @@
     box-shadow: var(--lens-ring-field);
     color: var(--lens-text-primary);
     caret-color: var(--lens-blackberry-black);
+    --otp-caret: var(--lens-blackberry-black);
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
@@ -31,12 +32,12 @@
     transition: all var(--duration-popup) ease-out;
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], :focus-visible) {
+      &:hover:not([data-disabled], [data-active]) {
         box-shadow: var(--lens-ring-field-hover);
       }
     }
 
-    &:focus-visible {
+    &[data-active] {
       box-shadow: var(--lens-ring-field-focus);
     }
   }

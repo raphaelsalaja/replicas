@@ -458,7 +458,7 @@ export default {
       slug: "otp-field",
       state: "focus-visible",
       reference: page("input-otp", { tabTo: "main [data-slot=input-otp] >> nth=0" }, { wait: 300 }),
-      replica: { url: "/fixture/otp-field", setup: keyboard(".ui-otp-field-input >> nth=0") },
+      replica: { url: "/fixture/otp-field", setup: keyboard(".ui-otp-field input") },
       parts: [{ name: "Slot", reference: "main [data-slot=input-otp-slot] >> nth=0", replica: ".ui-otp-field-input >> nth=0", compareWidth: true }],
     },
     {

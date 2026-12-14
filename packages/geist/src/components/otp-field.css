@@ -21,6 +21,7 @@
     box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
     color: var(--ds-foreground);
     caret-color: var(--ds-focus-color);
+    --otp-caret: var(--ds-focus-color);
     font-family: var(--font-monospace);
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-medium);
@@ -30,12 +31,12 @@
     transition: box-shadow var(--default-transition-duration) var(--ease-in-out);
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], :focus-visible) {
+      &:hover:not([data-disabled], [data-active]) {
         box-shadow: 0 0 0 1px var(--ds-gray-alpha-500);
       }
     }
 
-    &:focus-visible {
+    &[data-active] {
       box-shadow: var(--ds-focus-border);
     }
 

@@ -24,6 +24,7 @@
     background-color: var(--background);
     color: var(--fg-4);
     caret-color: var(--purple-4);
+    --otp-caret: var(--purple-4);
     font-family: var(--font-regular);
     font-size: var(--font-size-title3);
     font-weight: var(--font-weight-normal);
@@ -47,7 +48,7 @@
       border-bottom-right-radius: var(--radius-4);
     }
 
-    &:focus {
+    &[data-active] {
       z-index: 10;
       outline-color: var(--purple-4);
     }
@@ -56,7 +57,7 @@
       border-color: var(--red-4);
     }
 
-    &:disabled {
+    &[data-disabled] {
       cursor: not-allowed;
     }
   }

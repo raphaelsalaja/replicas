@@ -20,6 +20,7 @@
     background-color: var(--grok-bg-quaternary);
     color: var(--grok-text-primary);
     caret-color: var(--grok-text-primary);
+    --otp-caret: var(--grok-text-primary);
     font-family: inherit;
     font-size: var(--grok-font-size-title-small);
     font-weight: var(--grok-font-weight-medium);
@@ -30,11 +31,11 @@
     transition-duration: var(--grok-duration-fast);
     transition-timing-function: var(--grok-ease-standard);
 
-    &:focus {
+    &[data-active] {
       border-color: color-mix(in oklab, var(--grok-border-secondary), var(--grok-border-primary));
     }
 
-    &:focus-visible {
+    &[data-active] {
       outline: 1px solid var(--grok-border-focus-primary);
       outline-offset: 0;
     }

@@ -10,7 +10,7 @@ import {
   AutocompleteSeparator,
 } from "@ui-sdk/react/autocomplete";
 import type { ComponentProps, ReactNode } from "react";
-import { ItemsProvider, ListItems } from "./items";
+import { ItemsProvider, useListChildren } from "./items";
 import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
@@ -45,7 +45,7 @@ function List({
 }) {
   return (
     <AutocompleteList className={join("ui-autocomplete-list", className)} {...props}>
-      <ListItems>{children}</ListItems>
+      {useListChildren(children)}
     </AutocompleteList>
   );
 }

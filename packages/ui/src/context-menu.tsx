@@ -16,7 +16,7 @@ function Trigger({ className, ...props }: Omit<ComponentProps<typeof MenuContext
 }
 
 function Popup({ className, ...props }: Omit<ComponentProps<typeof MenuContent>, "className"> & { className?: string }) {
-  return <MenuContent className={join("ui-menu-popup", className)} {...props} />;
+  return <MenuContent className={join("ui-menu-popup ui-context-menu-popup", className)} {...props} />;
 }
 
 export const ContextMenu = {

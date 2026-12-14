@@ -1,3 +1,9 @@
+@keyframes clerk-otp-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* ui-sdk renders popups as [popover], a fieldset's legend as <legend>, and switches, checkboxes and radios as <button>, which bring browser defaults the style never drew. These zero-specificity resets put them back to plain elements; every component rule still wins. */
 [data-style="clerk"] {
   :where([popover]) {
@@ -27,5 +33,24 @@
   /* ui-sdk sets only the indicator's width inline, so it needs the track's height. */
   :where(.ui-meter-indicator, .ui-progress-indicator) {
     height: inherit;
+  }
+
+  /* ui-sdk draws OTP slots as divs over one hidden input: centre the character and draw the caret the input hides as a child, like input-otp does. */
+  :where(.ui-otp-field-input) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :where(.ui-otp-field-caret) {
+    width: 1px;
+    height: 1.1em;
+    background-color: var(--otp-caret, currentColor);
+    animation: clerk-otp-caret 1s steps(1) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 }

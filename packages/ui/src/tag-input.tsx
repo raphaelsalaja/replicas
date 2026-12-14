@@ -44,10 +44,14 @@ export function TagInput({
       defaultValue={defaultValue}
       onValueChange={onValueChange ? (next) => onValueChange(next as string[]) : undefined}
     >
-      <ComboboxChips className={join("ui-tag-input", className)} data-size={size}>
+      <div className={join("ui-tag-input", className)} data-size={size}>
+      <ComboboxChips className="ui-tag-input-chips">
         <ComboboxValue>
-          {(state) =>
-            (Array.isArray(state.value) ? state.value : []).map((item, index) => {
+          {(state) => {
+            const selected = Array.isArray(state.value) ? state.value : [];
+            return (
+            <>
+            {selected.map((item, index) => {
               const value = String(item);
               const label = state.labels[index] ?? value;
               return (
@@ -60,11 +64,14 @@ export function TagInput({
                 </ComboboxChipRemove>
               </ComboboxChip>
               );
-            })
-          }
+            })}
+            <ComboboxInput className="ui-tag-input-input" aria-label={ariaLabel} placeholder={selected.length > 0 ? "" : placeholder} />
+            </>
+            );
+          }}
         </ComboboxValue>
-        <ComboboxInput className="ui-tag-input-input" aria-label={ariaLabel} placeholder={placeholder} />
       </ComboboxChips>
+      </div>
       <ComboboxParts.Popup>
         <ComboboxParts.Empty>{emptyLabel}</ComboboxParts.Empty>
         <ComboboxParts.List>

@@ -26,9 +26,10 @@
     line-height: 24px;
     text-align: center;
     caret-color: var(--mint-text-strong);
+    --otp-caret: var(--mint-text-strong);
     outline: none;
 
-    &:focus-visible {
+    &[data-active] {
       box-shadow: var(--mint-shadow-weak-focus);
     }
 
