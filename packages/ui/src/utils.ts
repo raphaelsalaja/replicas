@@ -11,5 +11,5 @@ export function useCopy(value: string) {
     return () => clearTimeout(timer);
   }, [copied]);
 
-  return { copied, copy: () => navigator.clipboard.writeText(value).then(() => setCopied(true)) };
+  return { copied, copy: () => navigator.clipboard.writeText(value).then(() => setCopied(true), () => {}) };
 }
