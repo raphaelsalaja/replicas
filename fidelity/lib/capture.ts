@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import type { Page } from "@playwright/test";
-import { fingerprint, motion, open, run, type Side } from "./fingerprint.ts";
+import { borrow, fingerprint, motion, open, run, type Side } from "./fingerprint.ts";
 import type { Capture, StyleTargets, Target, Theme } from "./types.ts";
 
 export const root = path.resolve(import.meta.dirname, "../..");
@@ -36,6 +36,7 @@ export async function captureSide(
   theme: Theme,
   side: Side,
   screenshot: string,
+  reference?: Capture,
 ): Promise<Capture> {
   const spec = side === "reference" ? target.reference : (target.replica ?? {});
   const url = side === "reference" ? spec.url : (spec.url ?? `/components/${target.slug}`);
@@ -50,6 +51,10 @@ export async function captureSide(
   }
   await page.evaluate(() => document.fonts.ready);
   await run(page, spec.setup);
+
+  const lead = target.parts[0];
+  const texts = reference?.parts[lead.name]?.marks?.filter((mark) => mark.kind === "text").map((mark) => mark.text ?? "");
+  const borrowed = side === "replica" && texts && !target.keepText ? await borrow(page, lead.replica, texts) : undefined;
 
   mkdirSync(path.dirname(screenshot), { recursive: true });
   const parts: Capture["parts"] = {};
@@ -76,5 +81,6 @@ export async function captureSide(
     capturedAt: new Date().toISOString(),
     parts,
     ...(animations ? { motion: animations } : {}),
+    ...(borrowed ? { borrowed } : {}),
   };
 }

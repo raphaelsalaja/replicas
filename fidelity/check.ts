@@ -56,7 +56,8 @@ if (file) {
         await applyTheme(page, config, theme, "replica");
         const shot = path.join(matchDir, "fidelity/shots", config.style, target.slug, `${fileOf(target, theme)}.png`);
         try {
-          report(target, theme, await captureSide(page, config, target, theme, "replica", shot));
+          const reference: Capture = JSON.parse(readFileSync(referenceFile(config.style, target, theme, "json"), "utf8"));
+          report(target, theme, await captureSide(page, config, target, theme, "replica", shot, reference));
         } catch (error) {
           differs++;
           console.log(`${target.slug} ${target.state} ${theme}: ${(error as Error).message.split("\n")[0]}`);

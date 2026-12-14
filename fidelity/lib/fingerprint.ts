@@ -1,5 +1,5 @@
 import type { CDPSession, Page } from "@playwright/test";
-import { marks, PROPERTIES, PSEUDO_PROPERTIES, probe, settle, startMotion, stopMotion } from "./probe.ts";
+import { borrowText, marks, PROPERTIES, PSEUDO_PROPERTIES, probe, settle, startMotion, stopMotion } from "./probe.ts";
 import type { Animation, Fingerprint, Part, PseudoState, Step } from "./types.ts";
 
 const expand = (value: string) =>
@@ -118,4 +118,16 @@ export async function motion(page: Page, selector: string, trigger: Step[]): Pro
   await run(page, trigger);
   await page.waitForTimeout(1200);
   return page.evaluate(stopMotion, selector);
+}
+
+export async function borrow(page: Page, selector: string, texts: string[]) {
+  const locator = page.locator(selector.replace(/::(before|after)$/, "")).first();
+  try {
+    await locator.waitFor({ state: "visible", timeout: 10_000 });
+  } catch {
+    return undefined;
+  }
+  const result = await locator.evaluate(borrowText, texts);
+  if (result.borrowed) await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  return result;
 }

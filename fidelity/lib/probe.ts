@@ -281,6 +281,16 @@ export function marks(el: Element) {
     height: round(rect.height),
   });
   const visible = (node: Element) => node.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  // Text clipped to a pixel for screen readers (sr-only, visually hidden) paints nothing.
+  const hidden = (node: Element) => {
+    for (let at: Element | null = node; at && at !== el.parentElement; at = at.parentElement) {
+      const style = getComputedStyle(at);
+      const rect = at.getBoundingClientRect();
+      if (style.clip === "rect(0px, 0px, 0px, 0px)" || /inset\(50%\)/.test(style.clipPath)) return true;
+      if ((rect.width <= 1 || rect.height <= 1) && style.overflow !== "visible") return true;
+    }
+    return false;
+  };
   type Mark = {
     kind: "text" | "icon" | "box";
     tag: string;
@@ -322,7 +332,7 @@ export function marks(el: Element) {
       if (child.nodeType === Node.TEXT_NODE) {
         const text = (child.textContent ?? "").replace(/\s+/g, " ").trim();
         const parent = child.parentElement;
-        if (!text || !parent || !visible(parent)) continue;
+        if (!text || !parent || !visible(parent) || hidden(parent)) continue;
         const range = document.createRange();
         range.selectNodeContents(child);
         const rect = range.getBoundingClientRect();
@@ -373,4 +383,36 @@ export function marks(el: Element) {
   walk(el);
   sample.remove();
   return out;
+}
+
+// Puts the reference's text into the replica, run for run in document order, so text-driven sizes line up
+// and only styling is left to compare. Does nothing when the two sides hold a different number of runs.
+export function borrowText(el: Element, texts: string[]) {
+  const hidden = (node: Element) => {
+    for (let at: Element | null = node; at && at !== el.parentElement; at = at.parentElement) {
+      const style = getComputedStyle(at);
+      const rect = at.getBoundingClientRect();
+      if (style.clip === "rect(0px, 0px, 0px, 0px)" || /inset\(50%\)/.test(style.clipPath)) return true;
+      if ((rect.width <= 1 || rect.height <= 1) && style.overflow !== "visible") return true;
+    }
+    return false;
+  };
+  const runs: Text[] = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+    const parent = node.parentElement;
+    if (!node.textContent?.trim() || !parent || parent.closest("svg")) continue;
+    if (!parent.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || hidden(parent)) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const rect = range.getBoundingClientRect();
+    if (rect.width * rect.height < 2) continue;
+    runs.push(node);
+  }
+  if (runs.length !== texts.length) return { borrowed: false, replica: runs.length, reference: texts.length };
+  runs.forEach((node, i) => {
+    const [, lead, , trail] = (node.textContent ?? "").match(/^(\s*)([\s\S]*?)(\s*)$/) ?? [];
+    node.textContent = `${lead ?? ""}${texts[i]}${trail ?? ""}`;
+  });
+  return { borrowed: true, replica: runs.length, reference: texts.length };
 }

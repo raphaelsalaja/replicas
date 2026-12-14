@@ -25,7 +25,7 @@ for (const config of selected()) {
         const reference: Capture = JSON.parse(readFileSync(json, "utf8"));
         const shot = path.join(matchDir, "fidelity/shots", config.style, target.slug, `${name}.png`);
         await applyTheme(page, config, theme, "replica");
-        const rebuild = await captureSide(page, config, target, theme, "replica", shot);
+        const rebuild = await captureSide(page, config, target, theme, "replica", shot, reference);
         const offMac = process.platform !== "darwin";
         const system = (font = "") => offMac && /^(\.SF |SF |Menlo$|Geeza Pro$|Lucida Grande$)/.test(font);
         const foreign = (value: Value) =>

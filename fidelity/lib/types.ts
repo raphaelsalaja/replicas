@@ -43,6 +43,8 @@ export type Target = {
   parts: Part[];
   motion?: Motion;
   themes?: Theme[];
+  /** Keep the replica's own text instead of borrowing the reference's before capture. */
+  keepText?: boolean;
 };
 
 export type ThemeSwitch =
@@ -104,6 +106,7 @@ export type Capture = {
   capturedAt: string;
   parts: Record<string, Fingerprint | null>;
   motion?: Animation[];
+  borrowed?: { borrowed: boolean; replica: number; reference: number };
 };
 
 export type Status = "Match" | "Differs" | "Not Verified";
