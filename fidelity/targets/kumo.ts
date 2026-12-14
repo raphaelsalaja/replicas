@@ -514,7 +514,7 @@ export default {
       slug: "tag-input",
       state: "rest",
       reference: page("tag-input", ...reveal("tag-input"), away),
-      replica: { url: "/components/tag-input", setup: [away] },
+      replica: { url: "/fixture/tag-input?page", setup: [away] },
       parts: [
         { name: "Frame", reference: tagInput, replica: ".demo-stage >> nth=0 >> .ui-tag-input", ignore: ["height"] },
         { name: "Chip", reference: `${tagInput} > span >> nth=0`, replica: ".demo-stage >> nth=0 >> .ui-tag-input-chip >> nth=0" },
@@ -531,7 +531,7 @@ export default {
       slug: "tag-input",
       state: "focus-visible",
       reference: page("tag-input", ...reveal("tag-input"), ...keyboard(`${tagInput} > input`)),
-      replica: { url: "/components/tag-input", setup: keyboard(".demo-stage >> nth=0 >> .ui-tag-input-input") },
+      replica: { url: "/fixture/tag-input?page", setup: keyboard(".demo-stage >> nth=0 >> .ui-tag-input-input") },
       parts: [{ name: "Frame", reference: tagInput, replica: ".demo-stage >> nth=0 >> .ui-tag-input", ignore: ["height"] }],
     },
     {
@@ -609,7 +609,7 @@ export default {
       slug: "button-group",
       state: "rest",
       reference: page("button-group", ...reveal("basic")),
-      replica: { url: "/components/button-group" },
+      replica: { url: "/fixture/button-group?page" },
       parts: [{ name: "Group", reference: `${demo("basic")} [role=group]`, replica: ".demo-stage >> nth=0 >> .ui-button-group" }],
     },
     {

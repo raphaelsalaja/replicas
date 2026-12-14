@@ -271,7 +271,7 @@ export default {
       slug: "toggle-group",
       state: "rest",
       reference: { url: `${docs}/toggle-group` },
-      replica: { url: "/components/toggle-group", setup: [regularGroup] },
+      replica: { url: "/fixture/toggle-group?page", setup: [regularGroup] },
       parts: [
         { name: "Group", reference: group, replica: `${stage} >> .ui-toggle-group-group`, ignore: ["width"] },
         { name: "Item", reference: `${group} >> button[data-state=off] >> nth=0`, replica: `${stage} >> .ui-toggle:not([data-pressed]) >> nth=0`, ignore: ["width"] },
@@ -281,7 +281,7 @@ export default {
       slug: "toggle-group",
       state: "item-focus-visible",
       reference: { url: `${docs}/toggle-group`, setup: [{ tabTo: `${group} >> button[data-state=on]` }, ...focused] },
-      replica: { url: "/components/toggle-group", setup: [regularGroup, { tabTo: `${stage} >> .ui-toggle[data-pressed]` }, ...focused] },
+      replica: { url: "/fixture/toggle-group?page", setup: [regularGroup, { tabTo: `${stage} >> .ui-toggle[data-pressed]` }, ...focused] },
       parts: [
         { name: "Item", reference: `${group} >> button[data-state=on]`, replica: `${stage} >> .ui-toggle[data-pressed]`, ignore: ["width", "background-color", "box-shadow"] },
       ],
@@ -361,7 +361,7 @@ export default {
       slug: "tooltip",
       state: "open",
       reference: { url: `${docs}/tooltip`, setup: [{ hover: `${preview} button >> nth=0` }, { waitFor: tooltip }, { wait: 500 }] },
-      replica: { url: "/components/tooltip", setup: [{ hover: `${stage} >> .ui-button >> nth=0` }, { waitFor: ".ui-tooltip-popup" }, { wait: 500 }] },
+      replica: { url: "/fixture/tooltip?page", setup: [{ hover: `${stage} >> .ui-button >> nth=0` }, { waitFor: ".ui-tooltip-popup" }, { wait: 500 }] },
       parts: [{ name: "Popup", reference: tooltip, replica: ".ui-tooltip-popup", ignore: ["width"] }],
     },
     {
@@ -386,7 +386,7 @@ export default {
       slug: "dialog",
       state: "open",
       reference: { url: `${docs}/dialog`, setup: [{ click: `${preview} button:has-text("New report")` }, { waitFor: "[role=dialog]" }, { wait: 600 }] },
-      replica: { url: "/components/dialog", setup: [{ click: `${stage} >> .ui-button >> nth=0` }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }] },
+      replica: { url: "/fixture/dialog?page", setup: [{ click: `${stage} >> .ui-button >> nth=0` }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }] },
       parts: [
         { name: "Popup", reference: "[role=dialog]", replica: ".ui-dialog-popup", ignore: ["height"] },
         { name: "Title", reference: "[role=dialog] h2", replica: ".ui-dialog-title", ignore: ["width"] },
@@ -407,7 +407,7 @@ export default {
       slug: "table",
       state: "rest",
       reference: { url: `${docs}/table` },
-      replica: { url: "/components/table" },
+      replica: { url: "/fixture/table?page" },
       parts: [
         { name: "Head", reference: `${preview} th >> nth=0`, replica: `${stage} >> .ui-table-head >> nth=0`, ignore: ["width"] },
         { name: "Row", reference: `${preview} tbody tr >> nth=0`, replica: `${stage} >> .ui-table-body .ui-table-row >> nth=0`, ignore: ["width"] },
@@ -447,7 +447,7 @@ export default {
       slug: "button-group",
       state: "rest",
       reference: { url: `${docs}/split-button` },
-      replica: { url: "/components/button-group" },
+      replica: { url: "/fixture/button-group?page" },
       parts: [{ name: "Group", reference: `${preview} div.flex.rounded-8.shadow-low >> nth=0`, replica: `${stage} >> .ui-button-group`, ignore: ["width"] }],
     },
     {
@@ -668,7 +668,7 @@ export default {
       slug: "checkbox-group",
       state: "rest",
       reference: { url: `${docs}/checkbox` },
-      replica: { url: "/components/checkbox-group" },
+      replica: { url: "/fixture/checkbox-group?page" },
       parts: [{ name: "Group", reference: `${preview} div.flex.flex-col.gap-1.pl-5 >> nth=0`, replica: `${stage} >> .ui-checkbox-group-group`, ignore: ["width", "height", "padding-left"] }],
     },
     ...(

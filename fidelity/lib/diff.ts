@@ -166,7 +166,7 @@ const family = (font: string) =>
     ? "San Francisco"
     : font.replace(/ (Thin|Extra ?Light|Light|Regular|Medium|Semi ?Bold|Bold|Extra ?Bold|Black|Variable)$/i, "");
 
-type Context = { folded?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: number; snap?: { width: number; height: number } };
+type Context = { folded?: string[]; merged?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: number; snap?: { width: number; height: number } };
 
 function snapOf(reference: Styles, rebuild: Styles) {
   const side = (edge: string) => {
@@ -179,7 +179,7 @@ function snapOf(reference: Styles, rebuild: Styles) {
 
 function compareStyles(label: string, part: Part, reference: Styles, rebuild: Styles, context: Context = {}) {
   const values: Value[] = [];
-  const skip = new Set([...(part.ignore ?? []), ...(context.folded ?? []), ...TRANSITION]);
+  const skip = new Set([...(part.ignore ?? []), ...(context.folded ?? []), ...(context.merged ?? []), ...TRANSITION]);
   if (!part.compareWidth) skip.add("width");
   if (context.text === false) for (const property of TEXT) skip.add(property);
   if (context.children !== undefined && context.children <= 1) skip.add("row-gap").add("column-gap");
@@ -219,7 +219,31 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
   const folded = layered ? ["background-color", "box-shadow"] : [];
   const pill = Math.min(reference.box.width, reference.box.height, rebuild.box.width, rebuild.box.height) / 2 || undefined;
   const snap = snapOf(reference.styles, rebuild.styles);
-  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, text, children, transitions: !animated, pill, snap });
+  // An empty box that paints only a fill looks the same whether its strength is in opacity or in the fill's
+  // alpha (ui-sdk owns a drawer backdrop's opacity, so its dim moves into the colour). Compare the product.
+  const flat = (fingerprint: Fingerprint) =>
+    children === 0 &&
+    text === false &&
+    shadowOf(fingerprint.styles["box-shadow"]) === "none" &&
+    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(fingerprint.styles, side));
+  const faded =
+    !layered &&
+    flat(reference) &&
+    flat(rebuild) &&
+    reference.styles.opacity !== undefined &&
+    reference.styles.opacity !== rebuild.styles.opacity &&
+    !part.ignore?.some((property) => property === "opacity" || property === "background-color");
+  const merged = faded ? ["opacity", "background-color"] : [];
+  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, merged, text, children, transitions: !animated, pill, snap });
+  if (faded) {
+    const effective = (styles: Styles) => {
+      const [r, g, b, a] = rgba(styles["background-color"]);
+      return `rgba(${r}, ${g}, ${b}, ${Math.round(a * Number(styles.opacity ?? 1) * 1000) / 1000})`;
+    };
+    const a = effective(reference.styles);
+    const b = effective(rebuild.styles);
+    values.push({ property: `${part.name} Fill`, reference: a, rebuild: b, status: same("background-color", a, b) ? "Match" : "Differs" });
+  }
   if (layered) {
     const a = paint(reference);
     const b = paint(rebuild);

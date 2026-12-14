@@ -2,8 +2,8 @@
   .ui-drawer-backdrop {
     position: fixed;
     inset: 0;
-    background-color: var(--ds-sheet-overlay);
-    opacity: var(--drawer-dim);
+    /* ui-sdk drives the backdrop's opacity, so the 0.8 dim lives in the colour. */
+    background-color: color-mix(in srgb, var(--ds-sheet-overlay) 80%, transparent);
     transition: all 0.3s ease;
 
     &[data-starting-style],

@@ -514,7 +514,7 @@ export default {
       themes,
       state: "open",
       reference: { setup: [...general, { hover: usageRail }, { waitFor: tooltip }, { wait: 600 }] },
-      replica: { url: "/components/tooltip", setup: [{ hover: ".demo-stage >> nth=0 >> .ui-button >> nth=0" }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
+      replica: { url: "/fixture/tooltip?page", setup: [{ hover: ".demo-stage >> nth=0 >> .ui-button >> nth=0" }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
       parts: [{ name: "Popup", reference: tooltip, replica: ".ui-tooltip-popup", ignore: ["width", "transition"] }],
     },
     {
@@ -595,7 +595,7 @@ export default {
       themes,
       state: "rest",
       reference: { setup: browserTable },
-      replica: { url: "/components/table" },
+      replica: { url: "/fixture/table?page" },
       parts: tableParts,
     },
     {

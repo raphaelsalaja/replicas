@@ -45,7 +45,7 @@ const noBackLink: Step = { evaluate: "document.querySelector('aside header').sty
 const appearance = 'main section:has(h4:text-is("Appearance"))';
 const themeGroup = 'li:has(strong:text-is("Theme")) [role=group]';
 const toggleDemo = {
-  url: "/components/toggle-group",
+  url: "/fixture/toggle-group?page",
   setup: [
     { evaluate: "document.querySelector('.ui-toggle-group-group').dataset.variant = 'card'" },
     { click: ".ui-toggle-group-group >> nth=0 >> .ui-toggle >> nth=1" },

@@ -401,7 +401,7 @@ export default {
       slug: "table",
       state: "bordered",
       reference: page(site, ...reveal("table")),
-      replica: { url: "/components/table", setup: [borderedTable] },
+      replica: { url: "/fixture/table?page", setup: [borderedTable] },
       parts: [
         { name: "Row", reference: comparisonRow, replica: demoRow, ignore: ["width"] },
         { name: "Row Label", reference: `${comparisonRow} >> th`, replica: `${demoRow} >> .ui-table-cell >> nth=0`, ignore: ["width"] },
