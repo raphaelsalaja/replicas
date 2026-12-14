@@ -62,7 +62,6 @@
       }
     }
 
-    &[data-highlighted],
     &:focus-visible {
       background-color: var(--clerk-neutral-100);
     }
@@ -94,7 +93,7 @@
       height: 16px;
     }
 
-    .ui-tag-input-chip:is(:hover, [data-highlighted]) > & {
+    .ui-tag-input-chip:is(:hover, :focus-visible) > & {
       color: var(--clerk-danger);
     }
   }

@@ -57,8 +57,7 @@
     white-space: nowrap;
     outline: none;
 
-    &:focus-visible,
-    &[data-highlighted] {
+    &:focus-visible {
       border-color: var(--border-color-brand);
       color: var(--text-color-strong);
     }

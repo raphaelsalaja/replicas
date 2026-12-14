@@ -10,11 +10,11 @@
     border-radius: inherit;
     outline: none;
 
-    &[data-has-overflow-y] {
+    &[data-overflow-y] {
       overscroll-behavior-y: contain;
     }
 
-    &[data-has-overflow-x] {
+    &[data-overflow-x] {
       overscroll-behavior-x: contain;
     }
 

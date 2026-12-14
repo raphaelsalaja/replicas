@@ -81,7 +81,6 @@
     outline: none;
     cursor: default;
 
-    &[data-highlighted],
     &:focus-visible {
       background-color: var(--color-transparent-hover);
       color: var(--color-primary-foreground);

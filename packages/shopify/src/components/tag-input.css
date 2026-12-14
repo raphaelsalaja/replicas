@@ -61,8 +61,7 @@
     white-space: nowrap;
     outline: none;
 
-    &:focus-visible,
-    &[data-highlighted] {
+    &:focus-visible {
       background-color: var(--p-color-bg-fill-transparent-selected);
       color: var(--p-color-text);
     }

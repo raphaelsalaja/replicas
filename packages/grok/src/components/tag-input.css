@@ -56,8 +56,7 @@
     white-space: nowrap;
     outline: none;
 
-    &:focus-visible,
-    &[data-highlighted] {
+    &:focus-visible {
       background-color: var(--grok-bg-secondary-active);
     }
 

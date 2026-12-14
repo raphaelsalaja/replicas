@@ -56,8 +56,7 @@
       opacity var(--duration-control),
       box-shadow var(--duration-control);
 
-    &:focus-visible,
-    &[data-highlighted] {
+    &:focus-visible {
       box-shadow: inset 0 0 0 2px var(--primary);
     }
   }

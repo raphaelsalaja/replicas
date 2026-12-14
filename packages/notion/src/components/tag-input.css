@@ -50,8 +50,7 @@
     white-space: nowrap;
     outline: none;
 
-    &:focus-visible,
-    &[data-highlighted] {
+    &:focus-visible {
       box-shadow: var(--c-focSha);
     }
 

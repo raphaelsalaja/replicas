@@ -71,8 +71,7 @@
     white-space: nowrap;
     outline: none;
 
-    &:focus-visible,
-    &[data-highlighted] {
+    &:focus-visible {
       box-shadow: 0 0 0 2px var(--focus-ring);
     }
 

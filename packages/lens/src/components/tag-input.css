@@ -62,8 +62,7 @@
     white-space: nowrap;
     transition: all var(--duration-short);
 
-    &:focus-visible,
-    &[data-highlighted] {
+    &:focus-visible {
       background: var(--lens-blackberry-black-a05);
       color: var(--lens-text-primary);
     }
