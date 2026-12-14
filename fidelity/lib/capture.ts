@@ -39,7 +39,7 @@ export async function captureSide(
   reference?: Capture,
 ): Promise<Capture> {
   const spec = side === "reference" ? target.reference : (target.replica ?? {});
-  const url = side === "reference" ? spec.url : (spec.url ?? `/components/${target.slug}`);
+  const url = side === "reference" ? spec.url : (spec.url ?? `/fixture/${target.slug}?page`);
 
   if (url) await open(page, side === "replica" ? `/${config.style}${url.startsWith("/") ? url : `/${url}`}` : url);
   if (side === "replica") {

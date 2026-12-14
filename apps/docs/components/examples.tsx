@@ -27,7 +27,7 @@ export const exampleIndex = (style: StyleId, slug: string, statics: ExampleEntry
   ...statics,
 ];
 
-export function Examples({ slug, statics }: { slug: string; statics: StaticExample[] }) {
+export function Examples({ slug, statics, code: showCode = true }: { slug: string; statics: StaticExample[]; code?: boolean }) {
   const { style } = useStyle();
   const sections = [...sampleSections(style, slug), ...statics.map((example) => ({ ...example, stack: false }))];
   if (sections.length === 0) return null;
@@ -42,7 +42,7 @@ export function Examples({ slug, statics }: { slug: string; statics: StaticExamp
             <div className="demo-stage" data-stack={stack || undefined}>
               {node}
             </div>
-            <CodeBlock code={code} className="example-code" fold />
+            {showCode ? <CodeBlock code={code} className="example-code" fold /> : null}
           </div>
         </section>
       ))}

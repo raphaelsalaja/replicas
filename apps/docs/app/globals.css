@@ -694,6 +694,7 @@ html:has(.nav-sheet[open]) {
 
 /* Fidelity fixtures render one component with no docs chrome, in a 48rem column like the old docs content. */
 .fixture {
+  box-sizing: content-box;
   width: 48rem;
   min-height: 100dvh;
   padding: 64px 48px 96px;
