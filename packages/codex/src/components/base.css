@@ -4,53 +4,55 @@
   }
 }
 
-/* ui-sdk renders popups as [popover], a fieldset's legend as <legend>, and switches, checkboxes and radios as <button>, which bring browser defaults the style never drew. These zero-specificity resets put them back to plain elements; every component rule still wins. */
-[data-style="codex"] {
-  :where([popover]) {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    overflow: visible;
-  }
+/* ui-sdk renders popups as [popover], a fieldset's legend as <legend>, and switches, checkboxes and radios as <button>, which bring browser defaults the style never drew. These resets put them back to plain elements. They sit in a cascade layer, so every unlayered rule wins over them, the components' and the docs' alike. */
+@layer replicas-base {
+  [data-style="codex"] {
+    :where([popover]) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      overflow: visible;
+    }
 
-  :where(button[data-slot="switch"], button[data-slot="checkbox"], button[data-slot="radio"]) {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-  }
+    :where(button[data-slot="switch"], button[data-slot="checkbox"], button[data-slot="radio"]) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+    }
 
-  /* A floated legend is laid out like any other child instead of on the fieldset's border. */
-  :where(fieldset > legend) {
-    float: left;
-    padding: 0;
-  }
+    /* A floated legend is laid out like any other child instead of on the fieldset's border. */
+    :where(fieldset > legend) {
+      float: left;
+      padding: 0;
+    }
 
-  /* ui-sdk sets only the indicator's width inline, so it needs the track's height. */
-  :where(.ui-meter-indicator, .ui-progress-indicator) {
-    height: inherit;
-  }
+    /* ui-sdk sets only the indicator's width inline, so it needs the track's height. */
+    :where(.ui-meter-indicator, .ui-progress-indicator) {
+      height: inherit;
+    }
 
-  /* ui-sdk draws OTP slots as divs over one hidden input: centre the character and draw the caret the input hides as a child, like input-otp does. */
-  :where(.ui-otp-field-input) {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
+    /* ui-sdk draws OTP slots as divs over one hidden input: centre the character and draw the caret the input hides as a child, like input-otp does. */
+    :where(.ui-otp-field-input) {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-  :where(.ui-otp-field-caret) {
-    width: 1px;
-    height: 1.1em;
-    background-color: var(--otp-caret, currentColor);
-    animation: codex-otp-caret 1s steps(1) infinite;
+    :where(.ui-otp-field-caret) {
+      width: 1px;
+      height: 1.1em;
+      background-color: var(--otp-caret, currentColor);
+      animation: codex-otp-caret 1s steps(1) infinite;
 
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
   }
 }

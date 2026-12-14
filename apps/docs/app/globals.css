@@ -628,7 +628,15 @@ html:has(.nav-sheet[open]) {
   transform: translateX(-50%);
 }
 
+.search-command {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .search-input {
+  box-sizing: border-box;
+  width: 100%;
   flex-shrink: 0;
   height: 48px;
   padding: 0 16px;
@@ -646,6 +654,8 @@ html:has(.nav-sheet[open]) {
 }
 
 .search-list {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 6px;

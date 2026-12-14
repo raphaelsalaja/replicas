@@ -18,7 +18,7 @@ export function Search({ groups, open, onOpenChange }: SearchProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogBackdrop className="search-backdrop" />
       <DialogContent className="search" aria-label="Search">
-        <Command>
+        <Command className="search-command">
           <CommandInput className="search-input" placeholder="Search components, foundations and styles" />
           <CommandEmpty className="search-empty">No results</CommandEmpty>
           <CommandList className="search-list">
