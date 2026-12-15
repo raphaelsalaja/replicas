@@ -1,6 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const browser = { ...devices["Desktop Chrome"], deviceScaleFactor: 2 };
+// Linux rounds every letter's width to a whole pixel unless hinting is off; macOS, where references are captured, never does.
+const browser = {
+  ...devices["Desktop Chrome"],
+  deviceScaleFactor: 2,
+  launchOptions: { args: ["--font-render-hinting=none"] },
+};
 
 export default defineConfig({
   outputDir: ".match/visual-results",
