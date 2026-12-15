@@ -19,6 +19,8 @@ export type Part = {
   reference: string;
   replica: string;
   compareWidth?: boolean;
+  /** Where to look for text, icons and boxes when the part's own element doesn't hold them, such as the wrapper around a native select and its chevron. */
+  frame?: { reference?: string; replica?: string };
   ignore?: string[];
 };
 
@@ -77,6 +79,12 @@ export type Mark = {
   width: number;
   height: number;
   styles: Record<string, string>;
+  /** Boxes only: the colour already showing underneath, so a clear box and one filled to match its surface read the same. */
+  behind?: string;
+  /** Icons only: the svg source, so a replica can copy the exact shape. */
+  svg?: string;
+  /** Icons only: how much ink falls in each cell of a 12x12 grid over the drawn bounds, 0 to 9. */
+  shape?: string;
 };
 
 export type Fingerprint = {
@@ -85,6 +93,8 @@ export type Fingerprint = {
   pseudo: Record<string, Record<string, string>>;
   layout?: { children: number; text: boolean };
   fonts: string[];
+  /** The page colour the component stands on. The replica is put on the same one before it is measured. */
+  ground?: string;
   marks?: Mark[];
 };
 
@@ -120,5 +130,5 @@ export type Result = {
   theme: Theme;
   status: "pass" | "differs" | "missing";
   values: Value[];
-  pixels?: { ratio: number; size: string };
+  pixels?: { ratio: number; size: string; patches?: { count: number; from: number[]; to: number[] } };
 };

@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://vercel.com/geist/toast",
-  "capturedAt": "2026-11-24T03:06:46.752Z",
+  "capturedAt": "2026-12-15T15:17:52.075Z",
   "parts": {
     "Toast": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.141) 0px 0px 0px 1px, rgba(0, 0, 0, 0.02) 0px 1px 1px 0px, rgba(0, 0, 0, 0.039) 0px 4px 8px -4px, rgba(0, 0, 0, 0.059) 0px 16px 24px -8px",
         "background-color": "rgba(0, 0, 0, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(0, 0, 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "The Evil Rabbit jumped over the fence.",
+          "lines": 1,
+          "x": 16,
+          "y": 21.5,
+          "width": 243.67,
+          "height": 18,
+          "styles": {
+            "color": "rgba(237, 237, 237, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "21px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 382,
+          "y": 25,
+          "width": 12,
+          "height": 12,
+          "styles": {
+            "ink": "rgba(237, 237, 237, 1)",
+            "opacity": "1"
+          },
+          "shape": "550000000055595000000595059500005950005950059500000595595000000059950000000059950000000595595000005950059500059500005950595000000595550000000055",
+          "svg": "<svg viewBox=\"0 0 16 16\" data-slot=\"geist-icon\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><path d=\"M3 1.94 1.94 3l5 5-5 5L3 14.06l5-5 5 5L14.06 13l-5-5 5-5L13 1.94l-5 5z\" style=\"fill: rgb(237, 237, 237); stroke: none; fill-rule: evenodd; clip-rule: evenodd;\"/></svg>"
+        }
       ]
     }
   }

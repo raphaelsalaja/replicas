@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "light",
   "source": "https://vercel.com/geist/context-menu",
-  "capturedAt": "2026-11-24T13:01:18.940Z",
+  "capturedAt": "2026-12-15T15:18:11.504Z",
   "parts": {
     "Popup": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0.078) 0px 0px 0px 1px, rgba(0, 0, 0, 0.02) 0px 1px 1px 0px, rgba(0, 0, 0, 0.039) 0px 4px 8px -4px, rgba(0, 0, 0, 0.059) 0px 16px 24px -8px, rgba(250, 250, 250, 1) 0px 0px 0px 1px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,101 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Item one",
+          "lines": 1,
+          "x": 14,
+          "y": 15,
+          "width": 55.69,
+          "height": 18,
+          "styles": {
+            "color": "rgba(23, 23, 23, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Item Two",
+          "lines": 1,
+          "x": 14,
+          "y": 51,
+          "width": 58.14,
+          "height": 18,
+          "styles": {
+            "color": "rgba(23, 23, 23, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Item Three",
+          "lines": 1,
+          "x": 14,
+          "y": 87,
+          "width": 67.45,
+          "height": 18,
+          "styles": {
+            "color": "rgba(23, 23, 23, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Item Four",
+          "lines": 1,
+          "x": 14,
+          "y": 123,
+          "width": 61.06,
+          "height": 18,
+          "styles": {
+            "color": "rgba(23, 23, 23, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Item": {
@@ -112,6 +210,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -122,6 +222,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

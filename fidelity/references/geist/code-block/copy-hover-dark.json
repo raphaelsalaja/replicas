@@ -4,7 +4,7 @@
   "state": "copy-hover",
   "theme": "dark",
   "source": "https://vercel.com/geist/code-block",
-  "capturedAt": "2026-11-24T13:02:06.028Z",
+  "capturedAt": "2026-12-15T15:18:18.063Z",
   "parts": {
     "Copy": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 0.09)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(161, 161, 161, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,24 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(0, 0, 0)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 7,
+          "y": 6.5,
+          "width": 14,
+          "height": 15,
+          "styles": {
+            "ink": "rgba(161, 161, 161, 1)",
+            "opacity": "1"
+          },
+          "shape": "699999920000932222760000920000000000920027877873920076433458920075000039920075000039953075000039477075000039000075000039000076222249000038999995",
+          "svg": "<svg viewBox=\"0 0 16 16\" data-slot=\"geist-icon\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><path d=\"M8.25 2c.14 0 .25.11.25.25V3H10v-.75C10 1.28 9.22.5 8.25.5h-5.5C1.78.5 1 1.28 1 2.25v7.5c0 .97.78 1.75 1.75 1.75H4.5V10H2.75a.25.25 0 0 1-.25-.25v-7.5c0-.14.11-.25.25-.25zm5 4c.14 0 .25.11.25.25v7.5q-.02.23-.25.25h-5.5a.25.25 0 0 1-.25-.25v-7.5c0-.14.11-.25.25-.25zm0 9.5c.97 0 1.75-.78 1.75-1.75v-7.5c0-.97-.78-1.75-1.75-1.75h-5.5C6.78 4.5 6 5.28 6 6.25v7.5c0 .97.78 1.75 1.75 1.75z\" style=\"fill: rgb(161, 161, 161); stroke: none; fill-rule: evenodd; clip-rule: evenodd;\"/></svg>"
+        }
+      ]
     }
   }
 }

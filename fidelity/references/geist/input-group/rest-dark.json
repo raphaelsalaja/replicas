@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://vercel.com/geist/search-input",
-  "capturedAt": "2026-11-24T13:00:20.090Z",
+  "capturedAt": "2026-12-15T15:18:02.204Z",
   "parts": {
     "Group": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.141) 0px 0px 0px 1px",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,47 @@
         "children": 2,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(10, 10, 10)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "input",
+          "text": "Enter some text...",
+          "lines": 1,
+          "x": 38,
+          "y": 9,
+          "width": 110.43,
+          "height": 18,
+          "styles": {
+            "color": "rgba(143, 143, 143, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 12,
+          "y": 11,
+          "width": 13.63,
+          "height": 13.63,
+          "styles": {
+            "ink": "rgba(143, 143, 143, 1)",
+            "opacity": "1"
+          },
+          "shape": "004899740000068311485000481000018300830000004700910000002900910000002800740000005700381000028300058422589300003799633930000000000393000000000035",
+          "svg": "<svg viewBox=\"0 0 16 16\" data-slot=\"geist-icon\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><path d=\"M6.5 1.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10m5.1 9.04a6.5 6.5 0 1 0-1.06 1.06l3.96 3.96 1.06-1.06z\" style=\"fill: rgb(143, 143, 143); stroke: none; fill-rule: evenodd; clip-rule: evenodd;\"/></svg>"
+        }
+      ]
     },
     "Input": {
       "box": {
@@ -110,6 +153,8 @@
         "box-shadow": "none",
         "background-color": "rgba(10, 10, 10, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -120,6 +165,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -170,6 +216,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(143, 143, 143, 1)",
           "font-size": "14px",
           "font-weight": "400",
@@ -180,6 +228,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -237,6 +286,8 @@
         "box-shadow": "none",
         "background-color": "rgba(10, 10, 10, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(143, 143, 143, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -247,6 +298,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

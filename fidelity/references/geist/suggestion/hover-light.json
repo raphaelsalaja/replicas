@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "light",
   "source": "https://v0.app/",
-  "capturedAt": "2026-11-24T13:41:50.487Z",
+  "capturedAt": "2026-12-15T15:18:38.963Z",
   "parts": {
     "Suggestion": {
       "box": {
-        "width": 138.27,
+        "width": 137.17,
         "height": 32
       },
       "styles": {
-        "width": "138.266px",
+        "width": "137.172px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(242, 242, 242, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"zero\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -70,7 +73,47 @@
         "text": true
       },
       "fonts": [
-        ".SF NS"
+        "Geist"
+      ],
+      "ground": "rgb(250, 250, 250)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 13,
+          "y": 10,
+          "width": 16,
+          "height": 12,
+          "styles": {
+            "ink": "rgba(23, 23, 23, 1)",
+            "opacity": "1"
+          },
+          "shape": "998998998998995554554698987100001888927700007828911860078128910294592028910038930028910004400028910000000028910000000028864554554577398998998982",
+          "svg": "<svg viewBox=\"0 0 16 16\" data-slot=\"geist-icon\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><path d=\"M13.26 3.5H2.74L8 8.01zM1.5 4.42v7.08a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V4.42L8.49 9.57 8 9.99l-.49-.42zM0 2h16v9.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 11.5V2\" style=\"fill: rgb(23, 23, 23); stroke: none; fill-rule: evenodd; clip-rule: evenodd;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Contact Form",
+          "lines": 1,
+          "x": 35,
+          "y": 7,
+          "width": 89.17,
+          "height": 18,
+          "styles": {
+            "color": "rgba(23, 23, 23, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"zero\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

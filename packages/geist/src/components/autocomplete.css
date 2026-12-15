@@ -4,10 +4,13 @@
     width: 240px;
     height: 36px;
     margin: 0;
-    padding: 0 12px;
+    padding: 0 36px 0 40px;
     border: none;
     border-radius: var(--radius-control);
-    background-color: var(--ds-background-100);
+    --chevron: var(--geist-icon-chevron-down-gray);
+    background:
+      var(--geist-icon-search) 13px 50% / 14px no-repeat,
+      var(--ds-background-100) var(--chevron) calc(100% - 12px) 50% / 14px no-repeat;
     box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
     color: var(--ds-foreground);
     font-family: inherit;
@@ -32,6 +35,7 @@
     }
 
     &:focus-visible {
+      --chevron: var(--geist-icon-chevron-up-gray);
       box-shadow: var(--ds-focus-border);
     }
 

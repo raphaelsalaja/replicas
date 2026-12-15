@@ -4,7 +4,7 @@
   "state": "hover",
   "theme": "light",
   "source": "https://vercel.com/geist/radio",
-  "capturedAt": "2026-11-24T03:30:42.754Z",
+  "capturedAt": "2026-12-15T15:17:36.969Z",
   "parts": {
     "Unchecked": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(235, 235, 235, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(77, 77, 77, 1)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(23, 23, 23, 1)",
           "font-size": "13px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -129,7 +135,9 @@
         "children": 0,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(255, 255, 255)",
+      "marks": []
     },
     "Dot": {
       "box": {
@@ -170,6 +178,8 @@
         "box-shadow": "none",
         "background-color": "rgba(23, 23, 23, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -180,6 +190,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

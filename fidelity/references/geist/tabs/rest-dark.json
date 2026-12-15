@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://vercel.com/geist/tabs",
-  "capturedAt": "2026-11-25T05:08:58.678Z",
+  "capturedAt": "2026-12-15T15:17:23.475Z",
   "parts": {
     "Active": {
       "box": {
-        "width": 41,
+        "width": 41.03,
         "height": 50
       },
       "styles": {
-        "width": "41px",
+        "width": "41.0312px",
         "height": "50px",
         "min-height": "auto",
         "padding-top": "14px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,15 +74,41 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(10, 10, 10)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Apple",
+          "lines": 1,
+          "x": 2,
+          "y": 15,
+          "width": 37.03,
+          "height": 18,
+          "styles": {
+            "color": "rgba(237, 237, 237, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Tab": {
       "box": {
-        "width": 50,
+        "width": 50.75,
         "height": 50
       },
       "styles": {
-        "width": "50px",
+        "width": "50.75px",
         "height": "50px",
         "min-height": "auto",
         "padding-top": "14px",
@@ -112,6 +141,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(161, 161, 161, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -122,6 +153,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

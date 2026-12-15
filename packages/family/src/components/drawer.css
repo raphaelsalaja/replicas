@@ -17,21 +17,12 @@
     }
   }
 
-  .ui-drawer-viewport {
-    box-sizing: border-box;
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    display: flex;
-    justify-content: flex-end;
-    padding: 1rem;
-  }
-
   .ui-drawer-popup {
     box-sizing: border-box;
     width: 25rem;
-    max-width: 100%;
-    height: 100%;
+    max-width: calc(100% - 2 * 1rem);
+    height: calc(100% - 2 * 1rem);
+    margin: 1rem;
     overflow-y: auto;
     overscroll-behavior: contain;
     border-radius: var(--radius-dialog);

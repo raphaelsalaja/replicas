@@ -25,6 +25,11 @@
       font: inherit;
     }
 
+    /* Browsers reset these on controls, and font: inherit does too. */
+    :where(button, input, textarea, select) {
+      font-feature-settings: inherit;
+    }
+
     /* A floated legend is laid out like any other child instead of on the fieldset's border. */
     :where(fieldset > legend) {
       float: left;

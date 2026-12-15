@@ -40,12 +40,16 @@ function Title({ className, ...props }: Omit<ComponentProps<typeof DrawerTitle>,
   return <DrawerTitle className={join("ui-drawer-title", className)} {...props} />;
 }
 
+function Description({ className, ...props }: Omit<ComponentProps<typeof DrawerDescription>, "className"> & { className?: string }) {
+  return <DrawerDescription className={join("ui-drawer-description", className)} {...props} />;
+}
+
 export const Drawer = {
   Root,
   Trigger: DrawerTrigger,
   Close: DrawerClose,
   Content: SheetContent,
-  Description: DrawerDescription,
+  Description,
   Popup,
   Title,
 };

@@ -3,11 +3,8 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    gap: 1px;
     min-width: 0;
-    padding: 8px;
-    border: 1px solid var(--ds-gray-alpha-400);
-    border-radius: 10px;
-    background-color: var(--ds-background-100);
     color: var(--ds-gray-1000);
     font-family: var(--font-monospace);
     font-size: var(--font-size-small);
@@ -24,11 +21,10 @@
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 4px;
-    width: 100%;
+    gap: 8px;
     height: 28px;
-    margin: 0;
-    padding: 4px 8px;
+    margin: 0 -8px;
+    padding: 4px 8px 4px calc(var(--indent, 0px) + 8px);
     border: none;
     border-radius: var(--radius-kbd);
     background-color: transparent;
@@ -50,7 +46,18 @@
   }
 
   .ui-file-tree-file {
-    padding: 0 13px 0 28px;
+    margin: 0 0 0 calc(var(--indent, 0px) - 8px);
+    padding: 0 13px 0 8px;
+
+    & .ui-file-tree-name {
+      padding: 3px 0;
+      line-height: 13px;
+    }
+
+    & .ui-file-tree-icon {
+      mask-position: 100% 50%;
+      mask-size: 14px;
+    }
   }
 
   .ui-file-tree-file[data-selected] {
@@ -58,44 +65,28 @@
   }
 
   .ui-file-tree-chevron {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    color: var(--ds-gray-900);
-    transition: rotate var(--default-transition-duration) var(--ease-in-out);
-
-    [data-open] > & {
-      rotate: 90deg;
-    }
+    display: none;
   }
 
   .ui-file-tree-icon {
     display: flex;
     flex-shrink: 0;
-    color: var(--ds-gray-900);
+    width: 16px;
+    height: 16px;
+    background-color: var(--ds-gray-900);
+    mask: var(--geist-icon-file) center / contain no-repeat;
 
     & svg {
-      width: 16px;
-      height: 16px;
+      display: none;
     }
   }
 
   .ui-file-tree-folder-trigger .ui-file-tree-icon {
-    color: var(--ds-blue-700);
+    mask-image: var(--geist-icon-folder);
   }
 
   .ui-file-tree-folder-trigger[data-open] .ui-file-tree-icon {
-    & svg {
-      display: none;
-    }
-
-    &::before {
-      content: "";
-      width: 16px;
-      height: 16px;
-      background-color: currentColor;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 11.5v-7A1.5 1.5 0 0 1 3.5 3h2.6l1.4 1.5h4A1.5 1.5 0 0 1 13 6v1'/%3E%3Cpath d='M2 11.5 3.6 7.9A1.5 1.5 0 0 1 5 7h8.6a.9.9 0 0 1 .83 1.25l-1.4 3.55A1.8 1.8 0 0 1 11.4 13H3.5A1.5 1.5 0 0 1 2 11.5z'/%3E%3C/svg%3E") center / contain no-repeat;
-    }
+    mask-image: var(--geist-icon-folder-open);
   }
 
   .ui-file-tree-name {
@@ -145,14 +136,15 @@
   }
 
   .ui-file-tree-children {
+    --indent: 23px;
     box-sizing: border-box;
+    position: relative;
     display: flex;
     flex-direction: column;
     height: var(--collapsible-panel-height);
-    margin-left: 16px;
-    padding-left: 8px;
+    margin: 0 -8px;
+    padding: 0 8px;
     overflow: hidden;
-    border-left: 1px solid var(--ds-gray-alpha-400);
     transition:
       height var(--default-transition-duration) var(--ease-in-out),
       opacity var(--default-transition-duration) var(--ease-in-out);
@@ -162,10 +154,36 @@
       height: 0;
       opacity: 0;
     }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--indent) - 7.5px);
+      width: 1px;
+      background-color: var(--ds-gray-400);
+      pointer-events: none;
+    }
+
+    & & {
+      --indent: 46px;
+    }
+
+    & & & {
+      --indent: 69px;
+    }
+
+    & & & & {
+      --indent: 92px;
+    }
+
+    & & & & & {
+      --indent: 115px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-file-tree-chevron,
     .ui-file-tree-children {
       transition: none;
     }

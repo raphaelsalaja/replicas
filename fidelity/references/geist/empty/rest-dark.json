@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://vercel.com/geist/empty-state",
-  "capturedAt": "2026-11-24T03:07:08.966Z",
+  "capturedAt": "2026-12-15T15:17:56.250Z",
   "parts": {
     "Frame": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(10, 10, 10, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,102 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(10, 10, 10)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "div",
+          "x": 379,
+          "y": 49,
+          "width": 54,
+          "height": 54,
+          "styles": {
+            "background-color": "rgba(10, 10, 10, 1)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "1px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(255, 255, 255, 0.141)",
+            "border-right-width": "1px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(255, 255, 255, 0.141)",
+            "border-bottom-width": "1px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(255, 255, 255, 0.141)",
+            "border-left-width": "1px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(255, 255, 255, 0.141)",
+            "border-top-left-radius": "8px",
+            "border-top-right-radius": "8px",
+            "border-bottom-right-radius": "8px",
+            "border-bottom-left-radius": "8px"
+          },
+          "behind": "rgba(10, 10, 10, 1)"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 394,
+          "y": 62,
+          "width": 24,
+          "height": 28,
+          "styles": {
+            "ink": "rgba(161, 161, 161, 1)",
+            "opacity": "1"
+          },
+          "shape": "000000000059000000000059000000000049000000000059000005500059000007700049000007700059310007700059940007700049950007700059950007700059940007700049",
+          "svg": "<svg viewBox=\"0 0 16 16\" data-slot=\"geist-icon\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><path d=\"M12.5 1H14v14h-1.5zM7.25 6h1.5v9h-1.5zM3.5 10H2v5h1.5z\" style=\"fill: rgb(161, 161, 161); stroke: none; fill-rule: evenodd; clip-rule: evenodd;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Title",
+          "lines": 1,
+          "x": 390.61,
+          "y": 128,
+          "width": 30.77,
+          "height": 21,
+          "styles": {
+            "color": "rgba(237, 237, 237, 1)",
+            "font-size": "16px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "A message conveying the state of the product.",
+          "lines": 1,
+          "x": 257.52,
+          "y": 160,
+          "width": 296.97,
+          "height": 18,
+          "styles": {
+            "color": "rgba(161, 161, 161, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Icon": {
@@ -112,6 +211,8 @@
         "box-shadow": "none",
         "background-color": "rgba(10, 10, 10, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(161, 161, 161, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -122,6 +223,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -177,6 +279,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "16px",
         "font-weight": "500",
@@ -187,6 +291,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

@@ -274,6 +274,9 @@
   --color-fill-primary: #f5f4f2;
   --color-fill-primary-hover: #ecebe9;
   --color-fill-secondary: #75736f;
+  --switch-bg: var(--color-fill-tertiary);
+  --switch-bg-hover: var(--color-fill-secondary);
+  --switch-thumb: var(--color-fill-primary);
   --color-fill-tertiary: #5a5855;
   --color-fill-quaternary: #232221;
   --color-fill-quinary: #2b2a28;

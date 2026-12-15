@@ -30,7 +30,7 @@
     z-index: calc(1000 - var(--toast-index));
     width: 100%;
     height: var(--height);
-    padding: 16px;
+    padding: 12px 16px;
     border-radius: 12px;
     background-color: var(--color-kumo-base);
     background-clip: padding-box;

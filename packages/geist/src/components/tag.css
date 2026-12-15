@@ -14,6 +14,7 @@
     font-size: var(--font-size-micro);
     font-weight: var(--font-weight-medium);
     line-height: 24px;
+    font-variant-numeric: tabular-nums;
     text-transform: capitalize;
     white-space: nowrap;
 

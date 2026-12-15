@@ -4,7 +4,7 @@
   "state": "error",
   "theme": "light",
   "source": "https://vercel.com/geist/error",
-  "capturedAt": "2026-11-24T13:27:00.335Z",
+  "capturedAt": "2026-12-15T15:18:05.162Z",
   "parts": {
     "Error": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(203, 42, 47, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 0,
+          "y": 2,
+          "width": 16,
+          "height": 16,
+          "styles": {
+            "ink": "rgba(203, 42, 47, 1)",
+            "opacity": "1"
+          },
+          "shape": "001899997100028511115810184001100571850005500067910005500029910005500028910003300029910003300029750005500066185000000681018622226810001798996100",
+          "svg": "<svg viewBox=\"0 0 16 16\" data-slot=\"geist-icon\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><path d=\"M10.9 0a1 1 0 0 1 .7.3l4.1 4.1.07.07a1 1 0 0 1 .23.63v5.8a1 1 0 0 1-.3.7l-4.1 4.1a1 1 0 0 1-.7.3H5a1 1 0 0 1-.53-.23l-.08-.06-4.1-4.1A1 1 0 0 1 0 10.9V5.1a1 1 0 0 1 .3-.7L4.4.3A1 1 0 0 1 5 0h5.9M1.5 5.3v5.4l3.8 3.8h5.4l3.8-3.8V5.3l-3.8-3.8H5.3zM8 10a1 1 0 1 1 0 2 1 1 0 0 1 0-2m.75-1.25h-1.5v-5h1.5z\" style=\"fill: rgb(203, 42, 47); stroke: none;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "This email address is already in use.",
+          "lines": 1,
+          "x": 24,
+          "y": 1,
+          "width": 227.66,
+          "height": 18,
+          "styles": {
+            "color": "rgba(203, 42, 47, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Icon": {
@@ -112,6 +155,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(203, 42, 47, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -122,6 +167,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

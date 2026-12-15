@@ -24,6 +24,16 @@ export function LazyDemo({ slug }: { slug: string }) {
   );
 }
 
+// The exact content a style's reference shows, so the fidelity check compares like with like.
+export function LazySpecimen({ style, name }: { style: string; name: string }) {
+  const Component = load(`${style}:${name}`, () => import(`../specimens/${style}.tsx`), `${name}Specimen`);
+  return (
+    <Suspense>
+      <Component />
+    </Suspense>
+  );
+}
+
 export function LazyExample({ slug, name }: { slug: string; name: string }) {
   const Component = load(`${slug}#${name}`, () => import(`../examples/${slug}.tsx`), name);
   return (

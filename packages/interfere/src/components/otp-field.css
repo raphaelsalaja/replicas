@@ -31,13 +31,12 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
     outline: none;
-    transition-property: color, background-color, box-shadow;
-    transition-duration: var(--default-transition-duration);
-    transition-timing-function: var(--ease-in-out);
 
     &[data-active] {
       background-color: var(--color-brand-subtle);
-      box-shadow: 0 0 0 1px var(--color-brand-border-focus) inset;
+      box-shadow:
+        0 0 0 1.5px var(--color-brand-border-focus) inset,
+        0 0 0 1.5px var(--color-brand-border-subtle);
       color: var(--color-brand-foreground);
     }
 

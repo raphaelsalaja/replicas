@@ -4,7 +4,7 @@
   "state": "highlighted",
   "theme": "dark",
   "source": "https://vercel.com/geist/context-menu",
-  "capturedAt": "2026-11-24T13:01:25.219Z",
+  "capturedAt": "2026-12-15T15:18:12.887Z",
   "parts": {
     "Item": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 0.059)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(10, 10, 10)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Item one",
+          "lines": 1,
+          "x": 8,
+          "y": 9,
+          "width": 55.69,
+          "height": 18,
+          "styles": {
+            "color": "rgba(237, 237, 237, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

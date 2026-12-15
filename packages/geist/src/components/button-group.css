@@ -16,15 +16,45 @@
     }
 
     &[data-orientation="horizontal"] > .ui-button {
+      border: 1px solid var(--ds-gray-400);
+      box-shadow: none;
+
+      &:focus-visible {
+        box-shadow: var(--ds-focus-ring);
+      }
+
       &:not(:first-child) {
-        margin-left: 1px;
+        border-left: 0;
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
+
+        &::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: -1px;
+          width: 1px;
+          background-color: var(--ds-gray-400);
+        }
+
+        &:is([data-variant="default"], [data-variant="primary"])::before {
+          background-color: var(--ds-split-divider);
+        }
       }
 
       &:not(:last-child) {
+        border-right: 0;
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
+      }
+
+      &[data-icon-only][data-size="small"] {
+        width: 33px;
+      }
+
+      &[data-icon-only][data-size="medium"] {
+        width: 37px;
       }
     }
 

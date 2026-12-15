@@ -98,7 +98,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 16px;
+    padding: 15px 16px 16px;
     overflow: hidden;
     transition: opacity var(--duration-toast) var(--ease-toast);
 
@@ -124,6 +124,10 @@
     font-weight: var(--font-weight-medium);
     line-height: 21px;
     color: var(--ds-gray-1000);
+
+    &:last-child {
+      font-weight: var(--font-weight-normal);
+    }
   }
 
   .ui-toast-description {
@@ -183,6 +187,12 @@
     & svg {
       width: 16px;
       height: 16px;
+      background-color: currentColor;
+      mask: var(--geist-icon-cross) center / contain no-repeat;
+
+      & > * {
+        display: none;
+      }
     }
 
     @media (hover: hover) {

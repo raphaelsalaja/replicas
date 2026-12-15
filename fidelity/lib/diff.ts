@@ -77,6 +77,7 @@ const TEXT = [
   "text-decoration-line",
   "font-feature-settings",
   "font-variation-settings",
+  "font-variant-numeric",
 ];
 const TRANSITION = ["transition-property", "transition-duration", "transition-timing-function", "transition-delay"];
 
@@ -91,10 +92,18 @@ function irrelevant(property: string, reference: Styles, rebuild: Styles) {
   if (side) return hiddenBorder(reference, side) && hiddenBorder(rebuild, side);
   if (property === "outline-color" && focusRing(reference) && focusRing(rebuild)) return true;
   if (/^outline-(color|width|offset|style)$/.test(property)) return hiddenOutline(reference) && hiddenOutline(rebuild);
+  // Where the fill stops only shows under a border that lets it through.
+  if (property === "background-clip") return !(clipped(reference) || clipped(rebuild)) || clipped(reference) === clipped(rebuild);
+  if (property === "mix-blend-mode") return [reference, rebuild].every((styles) => !paints(styles));
   return false;
 }
 
 type Styles = Record<string, string>;
+
+const clipped = (styles: Styles) =>
+  styles["background-clip"] === "padding-box" &&
+  (rgba(styles["background-color"])[3] > 0 || (styles["background-image"] ?? "none") !== "none") &&
+  ["top", "right", "bottom", "left"].some((side) => !zero(styles[`border-${side}-width`]) && styles[`border-${side}-style`] !== "none" && rgba(styles[`border-${side}-color`])[3] < 1);
 
 const covers = (styles?: Styles) =>
   !!styles &&
@@ -108,7 +117,7 @@ const layers = (value = "") => value.split(/,(?![^(]*\))/).map((layer) => layer.
 
 const shadowOf = (value = "") =>
   layers(value)
-    .filter((layer) => layer !== "none" && rgba(layer)[3] > 0)
+    .filter((layer) => layer !== "none" && rgba(layer)[3] > 0 && /[1-9]/.test(layer.replace(/rgba\([^)]*\)/, "")))
     .join(", ") || "none";
 
 const paints = (styles: Styles) =>
@@ -135,7 +144,7 @@ function transitions(styles: Styles, unseen: (property: string) => boolean = () 
   return (
     properties
       .map((property, i) => ({ property, duration: at(durations, i), easing: at(easings, i), delay: at(delays, i) }))
-      .filter(({ property, duration }) => !zero(duration) && !unseen(property))
+      .filter(({ property, duration }) => !zero(duration) && !property.startsWith("--") && !unseen(property))
       .sort((a, b) => a.property.localeCompare(b.property))
       .map(({ property, duration, easing, delay }) => `${property} ${duration} ${easing} ${delay}`)
       .join(", ") || "none"
@@ -158,7 +167,12 @@ function paint(fingerprint: Fingerprint) {
     fill = over([r, g, b, a * opacity], fill);
     if (opacity > 0) shadows.push(layer["box-shadow"]);
   }
-  return { fill: `rgba(${fill.join(", ")})`, shadow: shadowOf(shadows.join(", ")) };
+  // A layer blended with the page only equals another one blended the same way.
+  const blend = [fingerprint.styles, ...Object.values(fingerprint.pseudo).filter(covers)]
+    .filter((styles) => rgba(styles["background-color"])[3] > 0)
+    .map((styles) => styles["mix-blend-mode"] ?? "normal")
+    .join(" ");
+  return { fill: `rgba(${fill.join(", ")})`, shadow: shadowOf(shadows.join(", ")), blend };
 }
 
 const family = (font: string) =>
@@ -166,7 +180,7 @@ const family = (font: string) =>
     ? "San Francisco"
     : font.replace(/ (Thin|Extra ?Light|Light|Regular|Medium|Semi ?Bold|Bold|Extra ?Bold|Black|Variable)$/i, "");
 
-type Context = { folded?: string[]; merged?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: number; snap?: { width: number; height: number } };
+type Context = { folded?: string[]; merged?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: number; marked?: boolean; whole?: boolean; snap?: { width: number; height: number } };
 
 function snapOf(reference: Styles, rebuild: Styles) {
   const side = (edge: string) => {
@@ -180,7 +194,7 @@ function snapOf(reference: Styles, rebuild: Styles) {
 function compareStyles(label: string, part: Part, reference: Styles, rebuild: Styles, context: Context = {}) {
   const values: Value[] = [];
   const skip = new Set([...(part.ignore ?? []), ...(context.folded ?? []), ...(context.merged ?? []), ...TRANSITION]);
-  if (!part.compareWidth) skip.add("width");
+  if (!part.compareWidth && !context.whole) skip.add("width");
   if (context.text === false) for (const property of TEXT) skip.add(property);
   if (context.children !== undefined && context.children <= 1) skip.add("row-gap").add("column-gap");
   const slackOf = (property: string) => (property === "width" || property === "height" ? (context.snap?.[property] ?? 0) : 0);
@@ -190,6 +204,8 @@ function compareStyles(label: string, part: Part, reference: Styles, rebuild: St
     if (skip.has(property) || irrelevant(property, reference, rebuild)) continue;
     const a = reference[property] ?? "";
     const b = rebuild[property] ?? "";
+    // An svg drawn as a background is compared as an icon mark, wherever the other side draws it.
+    if (property === "background-image" && context.marked && [a, b].every((v) => v === "none" || v.includes("data:image/svg+xml"))) continue;
     if (property === "box-shadow") row(title(property), shadowOf(a), shadowOf(b), property);
     else if (/^min-(height|width)$/.test(property) && [a, b].every((v) => v === "auto" || v === "0px")) continue;
     else if (/radius$/.test(property) && context.pill && [a, b].every((v) => parseFloat(v) >= context.pill!)) continue;
@@ -216,7 +232,7 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
   const pseudoPart = /::(before|after)$/.test(part.reference) || /::(before|after)$/.test(part.replica);
   const pseudos = pseudoPart ? [] : [...new Set([...Object.keys(reference.pseudo), ...Object.keys(rebuild.pseudo)])];
   const layered = pseudos.some((pseudo) => covers(reference.pseudo[pseudo]) || covers(rebuild.pseudo[pseudo]));
-  const folded = layered ? ["background-color", "box-shadow"] : [];
+  const folded = layered ? ["background-color", "box-shadow", "mix-blend-mode"] : [];
   const pill = Math.min(reference.box.width, reference.box.height, rebuild.box.width, rebuild.box.height) / 2 || undefined;
   const snap = snapOf(reference.styles, rebuild.styles);
   // An empty box that paints only a fill looks the same whether its strength is in opacity or in the fill's
@@ -234,7 +250,9 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
     reference.styles.opacity !== rebuild.styles.opacity &&
     !part.ignore?.some((property) => property === "opacity" || property === "background-color");
   const merged = faded ? ["opacity", "background-color"] : [];
-  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, merged, text, children, transitions: !animated, pill, snap });
+  // A specimen holds the same content as the real example, so its overall width has to agree as well.
+  const whole = !!(reference.marks && rebuild.marks) && /[?&]specimen=/.test(target.replica?.url ?? "");
+  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, merged, text, children, transitions: !animated, pill, snap, marked: !!(reference.marks && rebuild.marks), whole });
   if (faded) {
     const effective = (styles: Styles) => {
       const [r, g, b, a] = rgba(styles["background-color"]);
@@ -249,14 +267,19 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
     const b = paint(rebuild);
     if (!part.ignore?.includes("background-color"))
       values.push({ property: `${part.name} Fill`, reference: a.fill, rebuild: b.fill, status: same("background-color", a.fill, b.fill) ? "Match" : "Differs" });
+    if (a.blend !== b.blend && reference.styles["mix-blend-mode"] !== undefined)
+      values.push({ property: `${part.name} Blend`, reference: a.blend, rebuild: b.blend, status: "Differs" });
     if (!part.ignore?.includes("box-shadow"))
       values.push({ property: `${part.name} Shadow`, reference: a.shadow, rebuild: b.shadow, status: same("box-shadow", a.shadow, b.shadow) ? "Match" : "Differs" });
   }
   const elsewhere = (pseudo: string) => target.parts.some((other) => other !== part && [other.reference, other.replica].some((s) => s.endsWith(pseudo)));
+  const marked = reference.marks && rebuild.marks && !part.ignore?.includes("marks");
   for (const pseudo of pseudos) {
     const label = `${part.name} ${pseudo}`;
     const a = reference.pseudo[pseudo];
     const b = rebuild.pseudo[pseudo];
+    // Marks already place every pseudo-element that isn't a full cover, whatever draws it on the other side.
+    if (marked && pseudo !== "::placeholder" && !covers(a) && !covers(b)) continue;
     if (!a || !b) {
       const present = a ?? b;
       if (pseudo === "::placeholder" || elsewhere(pseudo) || covers(present) || !paints(present)) continue;
@@ -271,11 +294,12 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
         text: pseudo === "::placeholder" ? true : !/^(""|none|normal)?$/.test(a.content ?? b.content ?? ""),
         children: 0,
         transitions: !animated,
+        pill: cover ? pill : undefined,
         snap,
       }),
     );
   }
-  if (reference.marks && rebuild.marks && !part.ignore?.includes("marks")) values.push(...compareMarks(part, reference.marks, rebuild.marks));
+  if (marked) values.push(...compareMarks(part, joinBoxes(joinStripes(joinRuns(reference.marks!))), joinBoxes(joinStripes(joinRuns(rebuild.marks!)))));
   const fontA = reference.fonts[0];
   const fontB = rebuild.fonts[0] ?? "none";
   if (!pseudoPart && !part.ignore?.includes("font-family") && (fontA || rebuild.fonts.length))
@@ -286,6 +310,76 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
       status: !fontA ? "Not Verified" : family(fontA) === family(fontB) ? "Match" : "Differs",
     });
   return values;
+}
+
+// A highlighter may split a line of code into a span per token or per colour. Neighbours on one line that share
+// every text style read as one run, so only what shows is compared.
+function joinRuns(marks: Mark[]) {
+  const out: Mark[] = [];
+  for (const mark of marks) {
+    const last = out.at(-1);
+    const gap = last && last.x !== null && mark.x !== null ? mark.x - last.x - last.width : Infinity;
+    const joins =
+      last?.kind === "text" &&
+      mark.kind === "text" &&
+      last.lines === 1 &&
+      mark.lines === 1 &&
+      last.y === mark.y &&
+      gap > -0.5 &&
+      gap <= parseFloat(mark.styles["font-size"]) * 0.62 &&
+      Object.keys(mark.styles).every((name) => mark.styles[name] === last.styles[name]);
+    if (!joins) {
+      out.push(mark);
+      continue;
+    }
+    out[out.length - 1] = { ...last, text: `${last.text}${gap > 1 ? " " : ""}${mark.text}`, width: Math.round((mark.x! + mark.width - last.x!) * 100) / 100 };
+  }
+  return out;
+}
+
+// A single vertical stripe painted by a gradient is a 1px box wherever the stripe falls, and the same stripe
+// repeated down a list, like a tree's guide lines, is one longer box.
+function joinStripes(marks: Mark[]) {
+  const out: Mark[] = [];
+  for (const mark of marks) {
+    const [, from, colour, to] = mark.styles["background-image"]?.match(/^linear-gradient\(to right, rgba\(0, 0, 0, 0\) ([\d.]+)px, (rgba\([^)]+\)) \1px, \2 ([\d.]+)px, rgba\(0, 0, 0, 0\) \3px\)$/) ?? [];
+    const line = colour && mark.x !== null ? { ...mark, x: mark.x + Number(from), width: Number(to) - Number(from), styles: { ...mark.styles, "background-image": "none", "background-color": colour } } : mark;
+    const above = line.kind === "box" && line.width <= 2 ? out.find((o) => o.kind === "box" && o.x === line.x && o.width === line.width && o.y !== null && o.y + o.height === line.y && o.styles["background-color"] === line.styles["background-color"]) : undefined;
+    if (above) above.height += line.height;
+    else out.push(line === mark ? { ...mark } : line);
+  }
+  return out;
+}
+
+// A wrapper and the element filling it exactly are one box to look at: the wrapper's edge with the inner fill.
+function joinBoxes(marks: Mark[]) {
+  const out: Mark[] = [];
+  for (const mark of marks) {
+    const last = out.at(-1);
+    const fills =
+      last?.kind === "box" &&
+      mark.kind === "box" &&
+      last.x !== null &&
+      (["x", "y", "width", "height"] as const).every((side) => last[side] === mark[side]) &&
+      rgba(last.styles["background-color"])[3] === 0 &&
+      shadowOf(mark.styles["box-shadow"]) === "none" &&
+      ["top", "right", "bottom", "left"].every((side) => hiddenBorder(mark.styles, side));
+    if (fills) out[out.length - 1] = { ...last, styles: { ...last.styles, "background-color": mark.styles["background-color"] } };
+    else out.push(mark);
+  }
+  return out;
+}
+
+const reads = (mark: Mark) => mark.text?.replace(/\s+/g, "");
+
+// How much of two icons' ink falls in the same place, once both are scaled to the same bounds.
+function likeness(a: string, b: string) {
+  let [shared, all] = [0, 0];
+  for (let i = 0; i < a.length; i++) {
+    shared += Math.min(Number(a[i]), Number(b[i]));
+    all += Math.max(Number(a[i]), Number(b[i]));
+  }
+  return all ? shared / all : 1;
 }
 
 const markName = (mark: Mark, index: number) =>
@@ -302,12 +396,15 @@ const pill = (value: string, mark: Mark) => {
 function distance(a: Mark, b: Mark) {
   const placed = a.x !== null && b.x !== null && a.y !== null && b.y !== null;
   const offset = placed ? Math.abs(a.x! - b.x!) + Math.abs(a.y! - b.y!) : 0;
-  const text = a.kind === "text" && a.text !== b.text ? 1000 : 0;
+  const text = a.kind === "text" && reads(a) !== reads(b) ? 1000 : 0;
   return offset + Math.abs(a.width - b.width) + Math.abs(a.height - b.height) + text;
 }
 
 // Every text run, icon and painted box inside the part, paired by kind and nearest position, so the
 // DOM nesting can differ freely while anything that shows on screen is compared value by value.
+// What a box's fill looks like once the surface under it shows through.
+const seen = (fill: string, { behind }: Mark) => (rgba(fill)[3] === 0 && behind ? behind : fill);
+
 function compareMarks(part: Part, reference: Mark[], rebuild: Mark[]): Value[] {
   const values: Value[] = [];
   const remaining = [...rebuild];
@@ -325,20 +422,29 @@ function compareMarks(part: Part, reference: Mark[], rebuild: Mark[]): Value[] {
       continue;
     }
     const b = remaining.splice(best, 1)[0];
+    // Both sides are measured in the same browser, so a quarter of a pixel is plenty.
     const row = (property: string, x: string, y: string, compare = property) =>
-      values.push({ property: `${label} ${property}`, reference: x, rebuild: y, status: same(compare, x, y) ? "Match" : "Differs" });
-    const sameText = a.kind !== "text" || a.text === b.text;
+      values.push({ property: `${label} ${property}`, reference: x, rebuild: y, status: same(compare, x, y, /^(x|y|width|height)$/.test(compare) ? -0.25 : 0) ? "Match" : "Differs" });
+    const sameText = a.kind !== "text" || reads(a) === reads(b);
     if (!sameText) values.push({ property: `${label} Text`, reference: a.text ?? "", rebuild: b.text ?? "", status: "Differs" });
     if (a.x !== null && b.x !== null) row("X", px(a.x), px(b.x), "x");
     if (a.y !== null && b.y !== null) row("Y", px(a.y), px(b.y), "y");
     if (sameText) row("Width", px(a.width), px(b.width), "width");
     row("Height", px(a.height), px(b.height), "height");
+    if (a.shape && b.shape) {
+      const alike = likeness(a.shape, b.shape);
+      values.push({ property: `${label} Shape`, reference: "100% alike", rebuild: `${Math.round(alike * 100)}% alike`, status: alike >= 0.8 ? "Match" : "Differs" });
+    }
     if (a.kind === "text" && sameText && a.lines !== b.lines)
       values.push({ property: `${label} Lines`, reference: String(a.lines), rebuild: String(b.lines), status: "Differs" });
     for (const property of Object.keys(a.styles)) {
       const x = a.styles[property] ?? "";
       const y = b.styles[property] ?? "";
+      if (property === "background-color" && a.kind === "box" && !same(property, x, y) && same(property, seen(x, a), seen(y, b))) continue;
       if (property === "box-shadow") row(title(property), shadowOf(x), shadowOf(y), property);
+      // One line of text sits where its Y says, whatever its line box was.
+      else if (property === "line-height" && a.lines === 1 && b.lines === 1 && a.y !== null && b.y !== null) continue;
+      else if (property === "font-variant-numeric" && !/\d/.test(a.text ?? "")) continue;
       else if (irrelevant(property, a.styles, b.styles)) continue;
       else if (/radius$/.test(property) && pill(x, a) && pill(y, b)) continue;
       else row(title(property), x, y, property);
@@ -415,6 +521,35 @@ export function compare(target: Target, reference: Capture, rebuild: Capture): V
   return values;
 }
 
+// Values only cover the properties the probe reads, so the two pictures are the alarm for the ones it doesn't.
+// A pixel counts when nothing like it lies within a CSS pixel on the other side, and only solid patches of
+// those are reported: antialiasing leaves thin edges, a missing fade or a wrong fill leaves an area.
+export function patches(a: PNG, b: PNG) {
+  const reach = 2;
+  const block = 4;
+  const width = Math.min(a.width, b.width);
+  const height = Math.min(a.height, b.height);
+  const unlike = (from: PNG, to: PNG, x: number, y: number) => {
+    const i = (y * from.width + x) * 4;
+    for (let v = Math.max(0, y - reach); v <= Math.min(to.height - 1, y + reach); v++)
+      for (let u = Math.max(0, x - reach); u <= Math.min(to.width - 1, x + reach); u++) {
+        const j = (v * to.width + u) * 4;
+        if ([0, 1, 2].every((c) => Math.abs(from.data[i + c] - to.data[j + c]) < 8)) return false;
+      }
+    return true;
+  };
+  const found: { x: number; y: number }[] = [];
+  for (let y = 0; y + block <= height; y += block)
+    for (let x = 0; x + block <= width; x += block) {
+      let count = 0;
+      for (let v = y; v < y + block; v++) for (let u = x; u < x + block; u++) if (unlike(a, b, u, v) || unlike(b, a, u, v)) count++;
+      if (count >= block * block * 0.75) found.push({ x, y });
+    }
+  if (found.length < 2) return undefined;
+  const at = (axis: "x" | "y", pick: (...values: number[]) => number) => pick(...found.map((patch) => patch[axis])) / 2;
+  return { count: found.length, from: [at("x", Math.min), at("y", Math.min)], to: [at("x", Math.max) + block / 2, at("y", Math.max) + block / 2] };
+}
+
 export function pixels(referencePng: string, rebuildPng: string) {
   if (!existsSync(referencePng) || !existsSync(rebuildPng)) return undefined;
   const a = PNG.sync.read(readFileSync(referencePng));
@@ -427,7 +562,7 @@ export function pixels(referencePng: string, rebuildPng: string) {
     return out.data;
   };
   const changed = pixelmatch(crop(a), crop(b), null, width, height, { threshold: 0.1 });
-  return { ratio: Math.round((changed / (width * height)) * 10000) / 10000, size: `${a.width}x${a.height} vs ${b.width}x${b.height}` };
+  return { ratio: Math.round((changed / (width * height)) * 10000) / 10000, size: `${a.width}x${a.height} vs ${b.width}x${b.height}`, patches: patches(a, b) };
 }
 
 const comparePage = path.resolve(import.meta.dirname, "../compare.html");

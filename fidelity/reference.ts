@@ -19,34 +19,42 @@ if (config.auth && !existsSync(session) && !existsSync(profile)) {
 }
 
 const browser = await chromium.launch();
+const jobs = config.targets
+  .filter((target) => (!only || target.slug === only) && (!state || target.state === state))
+  .flatMap((target) => themesOf(target).map((theme) => ({ target, theme })));
+// A saved profile can only be open once, so those styles capture one at a time.
+const workers = existsSync(profile) ? 1 : Number(process.env.FIDELITY_WORKERS ?? 4);
 let failed = 0;
-try {
-  for (const target of config.targets) {
-    if (only && target.slug !== only) continue;
-    if (state && target.state !== state) continue;
-    for (const theme of themesOf(target)) {
-      const options = { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 };
-      const context = existsSync(profile)
-        ? await chromium.launchPersistentContext(profile, options)
-        : await browser.newContext({ ...options, storageState: existsSync(session) ? session : undefined });
-      if (existsSync(profile) && existsSync(session)) await context.addCookies(JSON.parse(readFileSync(session, "utf8")).cookies);
-      const page = await context.newPage();
-      try {
-        await applyTheme(page, config, theme, "reference");
-        const capture = await captureSide(page, config, target, theme, "reference", referenceFile(config.style, target, theme, "png"));
-        const missing = target.parts.filter(({ name }) => !capture.parts[name]).map(({ name }) => name);
-        if (missing.length) throw new Error(`not found: ${missing.join(", ")}`);
-        const file = referenceFile(config.style, target, theme, "json");
-        mkdirSync(path.dirname(file), { recursive: true });
-        writeFileSync(file, `${JSON.stringify(capture, null, 2)}\n`);
-        console.log(`captured ${target.slug} ${target.state} ${theme}`);
-      } catch (error) {
-        failed++;
-        console.log(`failed ${target.slug} ${target.state} ${theme}: ${(error as Error).message.split("\n")[0]}`);
-      }
-      await context.close();
-    }
+
+async function capture({ target, theme }: (typeof jobs)[number]) {
+  const options = { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 };
+  const context = existsSync(profile)
+    ? await chromium.launchPersistentContext(profile, options)
+    : await browser.newContext({ ...options, storageState: existsSync(session) ? session : undefined });
+  if (existsSync(profile) && existsSync(session)) await context.addCookies(JSON.parse(readFileSync(session, "utf8")).cookies);
+  const page = await context.newPage();
+  try {
+    await applyTheme(page, config!, theme, "reference");
+    const captured = await captureSide(page, config!, target, theme, "reference", referenceFile(config!.style, target, theme, "png"));
+    const missing = target.parts.filter(({ name }) => !captured.parts[name]).map(({ name }) => name);
+    if (missing.length) throw new Error(`not found: ${missing.join(", ")}`);
+    const file = referenceFile(config!.style, target, theme, "json");
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, `${JSON.stringify(captured, null, 2)}\n`);
+    console.log(`captured ${target.slug} ${target.state} ${theme}`);
+  } catch (error) {
+    failed++;
+    console.log(`failed ${target.slug} ${target.state} ${theme}: ${(error as Error).message.split("\n")[0]}`);
   }
+  await context.close();
+}
+
+try {
+  await Promise.all(
+    Array.from({ length: workers }, async () => {
+      for (let job = jobs.shift(); job; job = jobs.shift()) await capture(job);
+    }),
+  );
 } finally {
   await browser.close();
 }

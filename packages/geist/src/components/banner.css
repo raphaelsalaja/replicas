@@ -19,6 +19,11 @@
     &:has(.ui-banner-actions) {
       padding: 6px 8px 6px 12px;
       border-radius: 10px;
+
+      & .ui-banner-icon {
+        align-self: center;
+        margin-top: 0;
+      }
     }
 
     & a {
@@ -64,6 +69,7 @@
     align-items: center;
     align-self: flex-start;
     height: 20px;
+    margin-top: 1px;
 
     & svg {
       width: 14px;
