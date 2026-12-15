@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Examples } from "@/components/examples";
 import { Fixture } from "@/components/fixture";
-import { LazyDemo, LazyExample } from "@/components/lazy-demo";
+import { LazyDemo, LazyExample, LazySpecimen } from "@/components/lazy-demo";
 import { StyleScope } from "@/components/style-scope";
 import { getComponents, getExamples } from "@/lib/docs";
 import { anchor, hasFeature } from "@/lib/manifests";
@@ -15,11 +15,12 @@ export async function generateStaticParams() {
   return (await getComponents()).map(({ slug }) => ({ slug }));
 }
 
+// ?specimen renders one of the style's specimens: the same content its reference shows.
 // ?page renders what the component page shows (the demo, then every example) without the docs chrome,
 // header actions or code blocks, so replica selectors only ever match the component itself.
 export default async function FixturePage({ params, searchParams }: PageProps<"/[style]/fixture/[slug]">) {
   const [{ slug, style }, query] = await Promise.all([params, searchParams]);
-  const { page, ...rest } = query;
+  const { page, specimen, ...rest } = query;
   const props = Object.fromEntries(Object.entries(rest).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
 
   if (page !== undefined) {
@@ -41,7 +42,7 @@ export default async function FixturePage({ params, searchParams }: PageProps<"/
   return (
     <main className="fixture">
       <StyleScope style={style as StyleId}>
-        <Fixture slug={slug} props={props} />
+        {typeof specimen === "string" ? <LazySpecimen style={style} name={specimen} /> : <Fixture slug={slug} props={props} />}
       </StyleScope>
     </main>
   );

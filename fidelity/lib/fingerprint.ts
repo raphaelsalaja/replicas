@@ -1,6 +1,6 @@
-import type { CDPSession, Page } from "@playwright/test";
-import { borrowText, marks, PROPERTIES, PSEUDO_PROPERTIES, probe, settle, startMotion, stopMotion } from "./probe.ts";
-import type { Animation, Fingerprint, Part, PseudoState, Step } from "./types.ts";
+import type { CDPSession, Locator, Page } from "@playwright/test";
+import { borrowText, fitContainer, groundOf, marks, PROPERTIES, PSEUDO_PROPERTIES, probe, rasterise, settle, standOn, startMotion, stopMotion } from "./probe.ts";
+import type { Animation, Fingerprint, Mark, Part, PseudoState, Step } from "./types.ts";
 
 const expand = (value: string) =>
   value.replace(/\$([A-Z][A-Z0-9_]*)/g, (match, name: string) => {
@@ -53,6 +53,178 @@ async function nodeId(cdp: CDPSession, selector: string) {
 
 export type Side = "reference" | "replica";
 
+type Painted = ReturnType<typeof marks>;
+
+const round = (n: number) => Math.round(n * 100) / 100;
+
+async function heldNode(cdp: CDPSession, id: string) {
+  const { result } = await cdp.send("Runtime.evaluate", { expression: `window.__fidelity?.[${id}]` });
+  if (!result.objectId) return undefined;
+  await cdp.send("DOM.getDocument", { depth: 0 });
+  return (await cdp.send("DOM.requestNode", { objectId: result.objectId })).nodeId || undefined;
+}
+
+// Where an svg used as a mask lands inside its box, as svg units -> page pixels.
+function maskMatrix(svg: string, size: string, position: string, width: number, height: number, quad: number[]) {
+  const view = svg.match(/viewBox=["']([^"']+)["']/)?.[1].trim().split(/[\s,]+/).map(Number);
+  const own = (name: string) => Number(svg.match(new RegExp(`<svg[^>]*\\s${name}=["']([\\d.]+)`))?.[1]);
+  const [vx, vy, vw, vh] = view ?? [0, 0, own("width") || 16, own("height") || 16];
+  const fit = Math.min(width / vw, height / vh);
+  const given = size.split(",")[0].trim().split(/\s+/);
+  const length = (value: string | undefined, full: number) =>
+    value?.endsWith("%") ? (parseFloat(value) / 100) * full : value?.endsWith("px") ? parseFloat(value) : undefined;
+  let w = length(given[0], width);
+  let h = length(given[1], height);
+  if (given[0] === "contain") [w, h] = [vw * fit, vh * fit];
+  else if (given[0] === "cover") [w, h] = [vw * Math.max(width / vw, height / vh), vh * Math.max(width / vw, height / vh)];
+  else if (w === undefined && h === undefined) [w, h] = own("width") ? [own("width"), own("height") || own("width")] : [vw * fit, vh * fit];
+  else {
+    w ??= (h! * vw) / vh;
+    h ??= (w * vh) / vw;
+  }
+  // The svg keeps its own proportions inside the mask tile.
+  const scale = Math.min(w! / vw, h! / vh);
+  const at = position.split(",")[0].trim().match(/calc\([^)]*\)|\S+/g) ?? [];
+  const offset = (value: string | undefined, free: number) =>
+    value?.startsWith("calc(")
+      ? [...value.matchAll(/(?:([+-]) )?(-?[\d.]+)(%|px)/g)].reduce((sum, [, sign, n, unit]) => sum + (sign === "-" ? -1 : 1) * (unit === "%" ? (Number(n) / 100) * free : Number(n)), 0)
+      : value?.endsWith("%")
+        ? (parseFloat(value) / 100) * free
+        : value?.endsWith("px")
+          ? parseFloat(value)
+          : 0;
+  const x = offset(at[0], width - w!) + (w! - vw * scale) / 2 - vx * scale;
+  const y = offset(at[1] ?? at[0], height - h!) + (h! - vh * scale) / 2 - vy * scale;
+  const [ax, ay, bx, by, , , dx, dy] = quad;
+  const [ux, uy, wx, wy] = [(bx - ax) / width, (by - ay) / width, (dx - ax) / height, (dy - ay) / height];
+  return [ux * scale, uy * scale, wx * scale, wy * scale, ax + ux * x + wx * y, ay + uy * x + wy * y];
+}
+
+// The text each pseudo-element draws and where, in viewport pixels, by backend node id.
+async function textOf(cdp: CDPSession) {
+  const { documents, strings } = await cdp.send("DOMSnapshot.captureSnapshot", { computedStyles: [] });
+  const out = new Map<number, { text: string; x: number; y: number; width: number; height: number }>();
+  const { nodes, layout, scrollOffsetX = 0, scrollOffsetY = 0 } = documents[0];
+  layout.nodeIndex.forEach((index, i) => {
+    // The snapshot hangs a pseudo-element's text off the pseudo-element itself or off a child of it.
+    const holder = [index, nodes.parentIndex?.[index] ?? -1].find((at) => nodes.pseudoType?.index.includes(at));
+    const owner = holder === undefined ? undefined : nodes.backendNodeId?.[holder];
+    const text = strings[layout.text[i]]?.trim();
+    if (!text || owner === undefined) return;
+    const [x, y, width, height] = layout.bounds[i];
+    out.set(owner, { text, x: x - scrollOffsetX, y: y - scrollOffsetY, width, height });
+  });
+  return out;
+}
+
+async function progressValue(cdp: CDPSession, owner: number) {
+  const { node } = await cdp.send("DOM.describeNode", { nodeId: owner, depth: -1, pierce: true });
+  type Node = typeof node;
+  const search = (at: Node): Node | undefined => {
+    const index = at.attributes?.indexOf("pseudo") ?? -1;
+    if (index > -1 && at.attributes?.[index + 1] === "-webkit-progress-value") return at;
+    for (const child of [...(at.shadowRoots ?? []), ...(at.children ?? [])]) {
+      const found = search(child);
+      if (found) return found;
+    }
+  };
+  const value = search(node);
+  if (!value) return undefined;
+  const { object } = await cdp.send("DOM.resolveNode", { backendNodeId: value.backendNodeId });
+  const { result } = await cdp.send("Runtime.callFunctionOn", {
+    objectId: object.objectId,
+    returnByValue: true,
+    functionDeclaration: `function () {
+      const { x, y, width, height } = this.getBoundingClientRect();
+      const style = getComputedStyle(this);
+      const color = (value) => {
+        const rgb = value.match(/rgba?\\(([\\d.]+), ([\\d.]+), ([\\d.]+)(?:, ([\\d.]+))?\\)/);
+        return rgb ? \`rgba(\${rgb[1]}, \${rgb[2]}, \${rgb[3]}, \${rgb[4] ?? 1})\` : value;
+      };
+      const corners = ["top-left", "top-right", "bottom-right", "bottom-left"].map((corner) => \`border-\${corner}-radius\`);
+      return { x, y, width, height, styles: { "background-color": color(style.backgroundColor), ...Object.fromEntries(corners.map((name) => [name, style.getPropertyValue(name)])) } };
+    }`,
+  });
+  return result.value as { x: number; y: number; width: number; height: number; styles: Record<string, string> } | undefined;
+}
+
+// Gives pseudo-elements a position, which the page itself can't read, and measures every icon by its ink.
+async function draw(page: Page, cdp: CDPSession, painted: Painted, locator: Locator): Promise<Mark[]> {
+  const origin = await locator.evaluate((el) => {
+    const { left, top } = el.getBoundingClientRect();
+    return { left, top };
+  });
+  const written = painted.some((mark) => mark.pseudo && mark.kind === "text") ? await textOf(cdp) : undefined;
+  for (const mark of painted) {
+    if (!mark.pseudo) continue;
+    const { id, name } = mark.pseudo;
+    const owner = await heldNode(cdp, id);
+    if (!owner) continue;
+    if (name === "-webkit-progress-value") {
+      const bar = await progressValue(cdp, owner);
+      if (bar) Object.assign(mark, bar.styles ? { styles: bar.styles } : {}, { x: round(bar.x - origin.left), y: round(bar.y - origin.top), width: round(bar.width), height: round(bar.height) });
+      continue;
+    }
+    const { node } = await cdp.send("DOM.describeNode", { nodeId: owner, depth: 0 });
+    if (mark.kind === "text") {
+      const id = node.pseudoElements?.find(({ pseudoType }) => `::${pseudoType}` === name)?.backendNodeId;
+      const at = id === undefined ? undefined : written?.get(id);
+      if (at) Object.assign(mark, { text: at.text, x: round(at.x - origin.left), y: round(at.y - origin.top), width: round(at.width), height: round(at.height) });
+      continue;
+    }
+    const pseudo = node.pseudoElements?.find(({ pseudoType }) => `::${pseudoType}` === name);
+    const quad = pseudo && (await cdp.send("DOM.getContentQuads", { backendNodeId: pseudo.backendNodeId }).catch(() => undefined))?.quads[0];
+    if (!quad) continue;
+    const local = quad.map((value, i) => value - (i % 2 ? origin.top : origin.left));
+    const xs = local.filter((_, i) => i % 2 === 0);
+    const ys = local.filter((_, i) => i % 2 === 1);
+    const [w, h] = [mark.width, mark.height];
+    mark.x = round(Math.min(...xs));
+    mark.y = round(Math.min(...ys));
+    mark.width = round(Math.max(...xs) - Math.min(...xs));
+    mark.height = round(Math.max(...ys) - Math.min(...ys));
+    if (mark.moving) mark.x = mark.y = null;
+    if (mark.art?.mask) mark.art.matrix = maskMatrix(mark.art.svg, mark.art.mask.size, mark.art.mask.position, w, h, local);
+  }
+  for (const mark of painted) {
+    if (!mark.art?.mask || mark.art.matrix || mark.x === null || mark.y === null) continue;
+    const [x, y, w, h] = [mark.x, mark.y, mark.width, mark.height];
+    mark.art.matrix = maskMatrix(mark.art.svg, mark.art.mask.size, mark.art.mask.position, w, h, [x, y, x + w, y, x + w, y + h, x, y + h]);
+  }
+
+  const icons = painted.filter((mark) => mark.art?.matrix);
+  const inks: Awaited<ReturnType<typeof rasterise>> = [];
+  if (icons.length) {
+    const blank = await page.context().newPage();
+    try {
+      inks.push(
+        ...(await blank.evaluate(
+          rasterise,
+          icons.map(({ art, styles }) => ({ svg: art!.svg, matrix: art!.matrix!, ink: art!.mask && !art!.coloured ? styles["background-color"] : undefined })),
+        )),
+      );
+    } finally {
+      await blank.close();
+    }
+  }
+  const out: Mark[] = [];
+  for (const { art, pseudo, moving: _, ...mark } of painted) {
+    // A pseudo-element whose content came out empty, like a placeholder still waiting for its attribute.
+    if (pseudo && mark.kind === "text" && !mark.text) continue;
+    const at = art?.matrix ? icons.findIndex((icon) => icon.art === art) : -1;
+    const ink = at === -1 ? null : inks[at];
+    if (!ink) {
+      out.push(mark);
+      continue;
+    }
+    if (ink.empty) continue;
+    const { x, y, width, height, shape } = ink;
+    const opacity = mark.styles.opacity ?? "1";
+    out.push({ ...mark, x, y, width, height, styles: { ink: ink.ink, opacity }, shape, svg: art!.svg });
+  }
+  return out;
+}
+
 export async function fingerprint(
   page: Page,
   part: Part,
@@ -97,9 +269,21 @@ export async function fingerprint(
         .map((font) => font.familyName);
     }
 
-    const painted = options.marks && !pseudoElement ? await locator.evaluate(marks) : undefined;
-    if (options.screenshot) await locator.screenshot({ path: options.screenshot, animations: "disabled", caret: "hide" });
-    return { ...read, fonts, ...(painted ? { marks: painted } : {}) };
+    const frame = part.frame?.[side] ? page.locator(part.frame[side]).first() : locator;
+    const look = async () => (options.marks && !pseudoElement ? await draw(page, cdp, await frame.evaluate(marks), frame) : undefined);
+    let painted = await look();
+    if (options.screenshot) {
+      // A page that is still loading can change between the values and the picture, so both have to agree.
+      for (let attempt = 0; attempt < 5; attempt++) {
+        await locator.screenshot({ path: options.screenshot, animations: "disabled", caret: "hide" });
+        const again = await look();
+        const steady = JSON.stringify(again) === JSON.stringify(painted);
+        painted = again;
+        if (steady) break;
+        await page.waitForTimeout(400);
+      }
+    }
+    return { ...read, fonts, ...(painted ? { ground: await frame.evaluate(groundOf), marks: painted } : {}) };
   } finally {
     if (options.force?.length) {
       const id = await nodeId(cdp, tagged).catch(() => undefined);
@@ -108,6 +292,7 @@ export async function fingerprint(
     await locator.evaluate((el) => el.removeAttribute("data-fidelity-part")).catch(() => {});
     await page.evaluate(() => {
       for (const el of document.querySelectorAll("[data-fidelity-text]")) el.removeAttribute("data-fidelity-text");
+      delete (window as { __fidelity?: Element[] }).__fidelity;
     });
     await cdp.detach().catch(() => {});
   }
@@ -118,6 +303,17 @@ export async function motion(page: Page, selector: string, trigger: Step[]): Pro
   await run(page, trigger);
   await page.waitForTimeout(1200);
   return page.evaluate(stopMotion, selector);
+}
+
+export async function fit(page: Page, selector: string, width: number) {
+  const locator = page.locator(selector.replace(/::(before|after)$/, "")).first();
+  await locator.waitFor({ state: "visible", timeout: 10_000 }).catch(() => {});
+  if (await locator.count()) await locator.evaluate(fitContainer, width);
+}
+
+export async function stand(page: Page, selector: string, colour: string) {
+  const locator = page.locator(selector).first();
+  if (await locator.count()) await locator.evaluate(standOn, colour);
 }
 
 export async function borrow(page: Page, selector: string, texts: string[]) {

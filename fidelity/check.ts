@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { applyTheme, captureSide, fileOf, matchDir, referenceFile, themesOf } from "./lib/capture.ts";
-import { compare } from "./lib/diff.ts";
+import { compare, pixels } from "./lib/diff.ts";
 import { readDump } from "./lib/dump.ts";
 import type { Capture, Target, Theme } from "./lib/types.ts";
 import { styles } from "./targets/index.ts";
@@ -22,7 +22,7 @@ if (!config) {
 
 let differs = 0;
 
-function report(target: Target, theme: Theme, rebuild: Capture) {
+function report(target: Target, theme: Theme, rebuild: Capture, shot?: string) {
   const json = referenceFile(config!.style, target, theme, "json");
   if (!existsSync(json)) {
     console.log(`${target.slug} ${target.state} ${theme}: no reference`);
@@ -33,6 +33,9 @@ function report(target: Target, theme: Theme, rebuild: Capture) {
   differs += differing.length;
   console.log(`${target.slug} ${target.state} ${theme}: ${differing.length ? `${differing.length} differ` : "match"}`);
   for (const value of differing) console.log(`  ${value.property}: ${value.rebuild} (reference ${value.reference})`);
+  // A few small patches are text drawn at another subpixel offset.
+  const patches = shot && pixels(referenceFile(config!.style, target, theme, "png"), shot)?.patches;
+  if (patches && patches.count >= 10) console.log(`  pictures differ in ${patches.count} patches between ${patches.from.join(",")} and ${patches.to.join(",")}`);
 }
 
 if (file) {
@@ -57,7 +60,7 @@ if (file) {
         const shot = path.join(matchDir, "fidelity/shots", config.style, target.slug, `${fileOf(target, theme)}.png`);
         try {
           const reference: Capture = JSON.parse(readFileSync(referenceFile(config.style, target, theme, "json"), "utf8"));
-          report(target, theme, await captureSide(page, config, target, theme, "replica", shot, reference));
+          report(target, theme, await captureSide(page, config, target, theme, "replica", shot, reference), shot);
         } catch (error) {
           differs++;
           console.log(`${target.slug} ${target.state} ${theme}: ${(error as Error).message.split("\n")[0]}`);

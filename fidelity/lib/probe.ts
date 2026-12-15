@@ -34,6 +34,8 @@ export const PROPERTIES = [
   "box-shadow",
   "background-color",
   "background-image",
+  "background-clip",
+  "mix-blend-mode",
   "color",
   "font-size",
   "font-weight",
@@ -44,6 +46,7 @@ export const PROPERTIES = [
   "text-decoration-line",
   "font-feature-settings",
   "font-variation-settings",
+  "font-variant-numeric",
   "opacity",
   "transform",
   "filter",
@@ -101,7 +104,10 @@ export function probe(el: Element, { properties, pseudoProperties, pseudoElement
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (node.textContent?.trim() && node.parentElement) {
-      node.parentElement.setAttribute("data-fidelity-text", "");
+      // Chrome reports fonts per box, and an element with display: contents has none.
+      let holder = node.parentElement;
+      while (holder !== el && holder.parentElement && getComputedStyle(holder).display === "contents") holder = holder.parentElement;
+      holder.setAttribute("data-fidelity-text", "");
       break;
     }
   }
@@ -247,12 +253,14 @@ export function marks(el: Element) {
     Object.fromEntries(names.map((name) => [name, normalize(style.getPropertyValue(name))]));
 
   const sides = ["top", "right", "bottom", "left"];
-  const TEXT = ["color", "font-size", "font-weight", "font-style", "line-height", "letter-spacing", "text-transform", "text-decoration-line"];
+  const TEXT = ["color", "font-size", "font-weight", "font-style", "line-height", "letter-spacing", "text-transform", "text-decoration-line", "font-feature-settings", "font-variant-numeric"];
   const BOX = [
     "background-color",
     "background-image",
     "box-shadow",
     "opacity",
+    "background-clip",
+    "mix-blend-mode",
     ...sides.flatMap((side) => [`border-${side}-width`, `border-${side}-style`, `border-${side}-color`]),
     "border-top-left-radius",
     "border-top-right-radius",
@@ -261,10 +269,13 @@ export function marks(el: Element) {
   ];
   const ICON = ["color", "fill", "stroke", "stroke-width", "opacity", "background-color"];
   const alpha = (value: string) => Number(toRgba(value).match(/rgba\([\d.]+, [\d.]+, [\d.]+, ([\d.]+)\)/)?.[1] ?? 0);
+  // Tailwind writes a run of transparent layers first, so any layer that shows counts.
+  const shadowed = (style: CSSStyleDeclaration) =>
+    style.boxShadow !== "none" && (style.boxShadow.match(/[a-z]+\([^()]*\)/g) ?? []).some((color) => alpha(color) > 0);
   const paints = (style: CSSStyleDeclaration) =>
     alpha(style.backgroundColor) > 0 ||
     style.backgroundImage !== "none" ||
-    (style.boxShadow !== "none" && alpha(style.boxShadow.match(/rgba?\([^)]*\)|color\([^)]*\)/)?.[0] ?? "") > 0) ||
+    shadowed(style) ||
     sides.some(
       (side) =>
         parseFloat(style.getPropertyValue(`border-${side}-width`)) > 0 &&
@@ -280,7 +291,9 @@ export function marks(el: Element) {
     width: round(rect.width),
     height: round(rect.height),
   });
-  const visible = (node: Element) => node.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  // An element with display: contents has no box of its own, but what it holds still shows.
+  const visible = (node: Element) =>
+    getComputedStyle(node).display === "contents" || node.checkVisibility({ opacityProperty: true, visibilityProperty: true });
   // Text clipped to a pixel for screen readers (sr-only, visually hidden) paints nothing.
   const hidden = (node: Element) => {
     for (let at: Element | null = node; at && at !== el.parentElement; at = at.parentElement) {
@@ -290,6 +303,12 @@ export function marks(el: Element) {
       if ((rect.width <= 1 || rect.height <= 1) && style.overflow !== "visible") return true;
     }
     return false;
+  };
+  // A parent's opacity fades everything inside it, and a child's own style doesn't say so.
+  const dimmed = (host?: Element | null) => {
+    let opacity = 1;
+    for (let at = host; at && at !== el; at = at.parentElement) opacity *= Number(getComputedStyle(at).opacity);
+    return opacity;
   };
   type Mark = {
     kind: "text" | "icon" | "box";
@@ -301,20 +320,134 @@ export function marks(el: Element) {
     width: number;
     height: number;
     styles: Record<string, string>;
+    art?: { svg: string; matrix?: number[]; mask?: { size: string; position: string }; coloured?: boolean };
+    pseudo?: { id: string; name: string };
+    moving?: boolean;
+    behind?: string;
+    owner?: Element;
+    host?: Element | null;
   };
   const out: Mark[] = [];
+  const svgUrl = (value: string) => {
+    const url = value.match(/url\("?(data:image\/svg\+xml[^"]*)"?\)/)?.[1];
+    if (!url) return undefined;
+    const comma = url.indexOf(",");
+    const body = url.slice(comma + 1).replace(/\\(["'()])/g, "$1");
+    try {
+      return /;base64/.test(url.slice(0, comma)) ? atob(body) : decodeURIComponent(body);
+    } catch {
+      return undefined;
+    }
+  };
+  const maskOf = (style: CSSStyleDeclaration) => {
+    const image = style.maskImage && style.maskImage !== "none" ? style.maskImage : style.webkitMaskImage;
+    const svg = image && image !== "none" ? svgUrl(image) : undefined;
+    return svg ? { svg, mask: { size: style.maskSize || "auto", position: style.maskPosition || "0% 0%" } } : undefined;
+  };
+  // An svg drawn once as a background is an icon too, whatever it sits on.
+  const backdropsOf = (style: CSSStyleDeclaration) => {
+    const split = (value: string) => value.split(/,\s*(?![^(]*\))/);
+    const [repeats, sizes, positions] = [split(style.backgroundRepeat), split(style.backgroundSize), split(style.backgroundPosition)];
+    return split(style.backgroundImage.replace(/url\("(?:[^"\\]|\\.)*"\)/g, (url) => `url(${encodeURIComponent(url)})`)).flatMap((layer, i) => {
+      const svg = /^url\(url/.test(layer) && repeats[i % repeats.length] === "no-repeat" ? svgUrl(decodeURIComponent(layer.slice(4, -1))) : undefined;
+      return svg ? [{ svg, mask: { size: sizes[i % sizes.length], position: positions[i % positions.length] }, coloured: true }] : [];
+    });
+  };
+  // The icon as it is drawn, with every inherited colour and class rule written onto the shapes, so it can be
+  // rasterised away from the page. Shapes pulled in by <use> are inlined.
+  const serialize = (svg: SVGSVGElement) => {
+    const copy = svg.cloneNode(true) as SVGSVGElement;
+    const from = [svg as Element, ...svg.querySelectorAll("*")];
+    const to = [copy as Element, ...copy.querySelectorAll("*")];
+    const DEFAULTS: Record<string, string[]> = {
+      "stroke-width": ["1px"], "stroke-linecap": ["butt"], "stroke-linejoin": ["miter"], "stroke-dasharray": ["none"], "stroke-dashoffset": ["0px"],
+      "fill-rule": ["nonzero"], "clip-rule": ["nonzero"], "fill-opacity": ["1"], "stroke-opacity": ["1"], opacity: ["1"], display: ["inline", "block"],
+      visibility: ["visible"], d: ["none"], r: ["0px"], cx: ["0px"], cy: ["0px"], x: ["0px"], y: ["0px"], rx: ["auto"], ry: ["auto"],
+    };
+    const keep = ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "stroke-dashoffset", "fill-rule", "clip-rule", "fill-opacity", "stroke-opacity", "opacity", "display", "visibility", "d", "r", "cx", "cy", "x", "y", "rx", "ry"];
+    const geometry = ["d", "r", "cx", "cy", "x", "y", "rx", "ry"];
+    from.forEach((node, i) => {
+      const style = getComputedStyle(node);
+      const target = to[i];
+      for (const name of ["class", "style", "id", "aria-hidden", "data-testid", "role", "focusable", ...keep.filter((name) => !["d", "r", "cx", "cy", "x", "y", "rx", "ry"].includes(name))]) target.removeAttribute(name);
+      for (const name of keep) {
+        if (i === 0 && [...geometry, "opacity", "display", "visibility"].includes(name)) continue;
+        // Geometry written as an attribute is already on the copy. Only CSS-set geometry needs writing down.
+        if (geometry.includes(name) && node.hasAttribute(name)) continue;
+        const value = style.getPropertyValue(name);
+        if (value && !DEFAULTS[name]?.includes(value)) (target as SVGElement).style.setProperty(name, normalize(value));
+      }
+      if (i > 0 && style.transform !== "none") (target as SVGElement).style.setProperty("transform", style.transform);
+    });
+    to.forEach((node) => {
+      if (node.tagName.toLowerCase() !== "use") return;
+      const id = node.getAttribute("href") ?? node.getAttribute("xlink:href");
+      const source = id?.startsWith("#") ? document.getElementById(id.slice(1)) : null;
+      if (!source) return;
+      const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      group.setAttribute("style", node.getAttribute("style") ?? "");
+      group.append(...[...source.cloneNode(true).childNodes]);
+      node.replaceWith(group);
+    });
+    const box = svg.viewBox.baseVal;
+    const rect = { width: svg.clientWidth || parseFloat(getComputedStyle(svg).width), height: svg.clientHeight || parseFloat(getComputedStyle(svg).height) };
+    const view = box && box.width ? [box.x, box.y, box.width, box.height] : [0, 0, rect.width, rect.height];
+    copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    copy.setAttribute("viewBox", view.join(" "));
+    copy.removeAttribute("width");
+    copy.removeAttribute("height");
+    copy.removeAttribute("preserveAspectRatio");
+    return new XMLSerializer().serializeToString(copy);
+  };
+  // What already shows behind an element. A box filled with exactly that colour can't be seen.
+  const behind = (node: Element) => {
+    for (let at = node.parentElement; at; at = at.parentElement) {
+      const style = getComputedStyle(at);
+      if (style.backgroundImage !== "none") return "";
+      if (alpha(style.backgroundColor) > 0) return alpha(style.backgroundColor) === 1 ? toRgba(style.backgroundColor) : "";
+    }
+    const under = document.elementsFromPoint(Math.max(0, origin.left) + 1, Math.max(0, origin.top) + 1).find((at) => !el.contains(at) && alpha(getComputedStyle(at).backgroundColor) > 0);
+    return toRgba(under ? getComputedStyle(under).backgroundColor : "Canvas");
+  };
+  const unseen = (node: Element, style: CSSStyleDeclaration) =>
+    style.backgroundImage === "none" &&
+    toRgba(style.backgroundColor) === behind(node) &&
+    !shadowed(style) &&
+    sides.every(
+      (side) =>
+        parseFloat(style.getPropertyValue(`border-${side}-width`)) === 0 ||
+        style.getPropertyValue(`border-${side}-style`) === "none" ||
+        alpha(style.getPropertyValue(`border-${side}-color`)) === 0,
+    );
 
+  // Held by reference: an editor such as ProseMirror strips attributes it didn't write.
+  const held: Element[] = ((window as unknown as { __fidelity: Element[] }).__fidelity = []);
+  const tag = (node: Element, name: string) => ({ id: String(held.push(node) - 1), name });
   const pseudos = (node: Element) => {
     for (const name of ["::before", "::after"]) {
       const style = getComputedStyle(node, name);
       if (style.content === "none" || style.content === "normal" || style.display === "none") continue;
       const width = parseFloat(style.width);
       const height = parseFloat(style.height);
-      if (!(width > 0 && height > 0)) continue;
-      const drawn = style.maskImage !== "none" || style.webkitMaskImage !== "none" || /url\(/.test(style.content);
+      if (!(width > 0 && height > 0) || style.scale === "0") continue;
+      // A ::before under an opaque ::after that fills the same element is never seen.
+      const lid = getComputedStyle(node, "::after");
+      const lidded = lid.content !== "none" && lid.position === "absolute" && alpha(lid.backgroundColor) === 1 && sides.every((side) => lid.getPropertyValue(side) === "0px");
+      if (name === "::before" && lidded && Number(style.zIndex) < 0 && Number(style.zIndex) <= Number(lid.zIndex)) continue;
+      const [backdrop] = backdropsOf(style);
+      const drawn = !!backdrop || style.maskImage !== "none" || style.webkitMaskImage !== "none" || /url\(/.test(style.content);
+      // Text a stylesheet writes, such as a counter, is read from a layout snapshot afterwards.
+      const written = /"[^"]*\S[^"]*"|counter/.test(style.content) && !drawn;
+      if (written)
+        out.push({ kind: "text", tag: `${node.tagName.toLowerCase()}${name}`, lines: 1, x: null, y: null, width: 0, height: 0, styles: pick(style, TEXT), pseudo: tag(node, name), host: node });
       if (!drawn && !paints(style)) continue;
-      // A layer that covers the whole element is part of that element's own fill, which the part diff folds in.
-      if (style.position === "absolute" && ["top", "right", "bottom", "left"].every((side) => style.getPropertyValue(side) === "0px")) continue;
+      if (drawn && alpha(style.backgroundColor) === 0 && style.backgroundImage === "none" && !/url\(/.test(style.content)) continue;
+      // A layer that covers the whole element is part of that element's own fill. The part diff folds in the component's own.
+      if (!drawn && style.position === "absolute" && ["top", "right", "bottom", "left"].every((side) => style.getPropertyValue(side) === "0px")) {
+        if (node === el || out.some((mark) => mark.kind === "box" && mark.owner === node)) continue;
+        out.push({ kind: "box", tag: node.tagName.toLowerCase(), ...place(node.getBoundingClientRect()), styles: pick(style, BOX), owner: node, host: node.parentElement });
+        continue;
+      }
       out.push({
         kind: drawn ? "icon" : "box",
         tag: `${node.tagName.toLowerCase()}${name}`,
@@ -323,22 +456,81 @@ export function marks(el: Element) {
         width: round(width),
         height: round(height),
         styles: pick(style, drawn ? ICON : BOX),
+        art: drawn ? (backdrop ?? maskOf(style)) : undefined,
+        pseudo: tag(node, name),
+        host: node,
+        // A shimmer that never stops is somewhere else at every capture, so only its size and paint are compared.
+        moving: node
+          .getAnimations({ subtree: true })
+          .some(({ effect }) => effect instanceof KeyframeEffect && effect.target === node && effect.pseudoElement === name && effect.getComputedTiming().endTime === Infinity),
       });
     }
   };
 
+  // Text typed into a control, its placeholder or a select's choice isn't a text node, so measure it by hand.
+  const control = (node: Element) => {
+    const field = node as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+    const placeholder = "placeholder" in field && !field.value ? field.placeholder : "";
+    const text = (field instanceof HTMLSelectElement ? (field.selectedOptions[0]?.textContent ?? "") : field.value || placeholder).replace(/\s+/g, " ").trim();
+    const kind = field instanceof HTMLInputElement ? field.type : "";
+    if (!text || ["checkbox", "radio", "range", "hidden", "file", "color", "image", "password"].includes(kind) || !visible(node) || hidden(node)) return;
+    const style = getComputedStyle(node);
+    const shown = placeholder ? getComputedStyle(node, "::placeholder") : style;
+    const context = document.createElement("canvas").getContext("2d")!;
+    context.font = `${shown.fontStyle} ${shown.fontWeight} ${shown.fontSize} ${shown.fontFamily}`;
+    context.letterSpacing = shown.letterSpacing === "normal" ? "0px" : shown.letterSpacing;
+    const size = context.measureText(text);
+    const height = size.fontBoundingBoxAscent + size.fontBoundingBoxDescent;
+    const rect = node.getBoundingClientRect();
+    const edge = (side: string) => parseFloat(style.getPropertyValue(`padding-${side}`)) + parseFloat(style.getPropertyValue(`border-${side}-width`));
+    const room = rect.height - edge("top") - edge("bottom");
+    const line = parseFloat(style.lineHeight) || height;
+    const top = node instanceof HTMLTextAreaElement ? (line - height) / 2 : (room - height) / 2;
+    const free = rect.width - edge("left") - edge("right") - size.width;
+    const shift = style.textAlign === "center" ? free / 2 : /^(right|end)$/.test(style.textAlign) ? free : 0;
+    const at = new DOMRect(rect.left + edge("left") + shift, rect.top + edge("top") + top, size.width, height);
+    out.push({ kind: "text", tag: node.tagName.toLowerCase(), text, lines: 1, ...place(at), styles: { ...pick(style, TEXT), color: toRgba(shown.color) }, host: node });
+  };
+
+  // A native <progress> draws its value in a shadow tree only the devtools protocol can read.
+  const native = (node: Element) => {
+    if (node instanceof HTMLProgressElement && node.position > 0)
+      out.push({ kind: "box", tag: "progress", x: null, y: null, width: 0, height: 0, styles: {}, pseudo: tag(node, "-webkit-progress-value") });
+  };
+
   const walk = (node: Element) => {
+    native(node);
+    if (node.matches("input, textarea, select")) return control(node);
     for (const child of node.childNodes) {
       if (child.nodeType === Node.TEXT_NODE) {
-        const text = (child.textContent ?? "").replace(/\s+/g, " ").trim();
+        // React splits "{count} items" into several text nodes. Neighbours read as one run.
+        const joined = (at: Node | null) => {
+          while (at?.nodeType === Node.COMMENT_NODE) at = at.previousSibling;
+          return at?.nodeType === Node.TEXT_NODE;
+        };
+        if (joined(child.previousSibling)) continue;
+        let last: Node = child;
+        let content = child.textContent ?? "";
+        for (let at = child.nextSibling; at && (at.nodeType === Node.TEXT_NODE || at.nodeType === Node.COMMENT_NODE); at = at.nextSibling) {
+          if (at.nodeType !== Node.TEXT_NODE) continue;
+          last = at;
+          content += at.textContent ?? "";
+        }
+        const text = content.replace(/\s+/g, " ").trim();
         const parent = child.parentElement;
         if (!text || !parent || !visible(parent) || hidden(parent)) continue;
         const range = document.createRange();
-        range.selectNodeContents(child);
+        // Indentation and trailing spaces draw nothing, so measure from the first letter to the last.
+        const nodes: Node[] = [];
+        for (let at: Node | null = child; at; at = at === last ? null : at.nextSibling) if (at.nodeType === Node.TEXT_NODE) nodes.push(at);
+        const first = nodes.find((node) => node.textContent?.trim()) ?? child;
+        const end = nodes.findLast((node) => node.textContent?.trim()) ?? last;
+        range.setStart(first, (first.textContent ?? "").search(/\S/));
+        range.setEnd(end, (end.textContent ?? "").trimEnd().length);
         const rect = range.getBoundingClientRect();
         if (rect.width * rect.height < 2) continue;
         const lines = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
-        out.push({ kind: "text", tag: parent.tagName.toLowerCase(), text, lines, ...place(rect), styles: pick(getComputedStyle(parent), TEXT) });
+        out.push({ kind: "text", tag: parent.tagName.toLowerCase(), text, lines, ...place(rect), styles: pick(getComputedStyle(parent), TEXT), host: parent });
         continue;
       }
       if (!(child instanceof Element) || !visible(child)) continue;
@@ -346,9 +538,17 @@ export function marks(el: Element) {
       const style = getComputedStyle(child);
       const tag = child.tagName.toLowerCase();
       if (tag === "img") {
-        if (rect.width > 0 && rect.height > 0) out.push({ kind: "icon", tag, ...place(rect), styles: pick(style, ICON) });
+        if (rect.width > 0 && rect.height > 0) out.push({ kind: "icon", tag, ...place(rect), styles: pick(style, ["opacity"]), host: node });
         continue;
       }
+      const masked = maskOf(style);
+      if (masked && rect.width > 0 && rect.height > 0) {
+        out.push({ kind: "icon", tag, ...place(rect), styles: pick(style, ICON), art: masked, host: node });
+        continue;
+      }
+      const backdrops = backdropsOf(style);
+      if (rect.width > 0 && rect.height > 0)
+        for (const art of backdrops) out.push({ kind: "icon", tag, ...place(rect), styles: pick(style, ICON), art, host: node });
       if (tag === "svg") {
         // An icon's box is often larger than what it draws, so place the shapes that paint, not the svg.
         const painted = (value: string) => value !== "none" && (/url\(/.test(value) || alpha(value) > 0);
@@ -371,18 +571,72 @@ export function marks(el: Element) {
         styles.fill = normalize(inner.fill);
         styles.stroke = normalize(inner.stroke);
         styles["stroke-width"] = inner.strokeWidth;
-        out.push({ kind: "icon", tag, ...place(drawn), styles });
+        const root = child as SVGSVGElement;
+        const ctm = root.getScreenCTM();
+        const art = ctm
+          ? { svg: serialize(root), matrix: [ctm.a, ctm.b, ctm.c, ctm.d, ctm.e - origin.left, ctm.f - origin.top] }
+          : undefined;
+        out.push({ kind: "icon", tag, ...place(drawn), styles, art, host: node });
         continue;
       }
       if (child instanceof SVGElement) continue;
-      if (rect.width > 0 && rect.height > 0 && paints(style)) out.push({ kind: "box", tag, ...place(rect), styles: pick(style, BOX) });
+      if (rect.width > 0 && rect.height > 0 && paints(style) && !unseen(child, style) && !child.hasAttribute("data-fidelity-part")) {
+        const styles = pick(style, BOX);
+        if (backdrops.length) styles["background-image"] = "none";
+        out.push({ kind: "box", tag, ...place(rect), styles, behind: behind(child) || undefined, owner: child, host: node });
+      }
       pseudos(child);
       walk(child);
     }
   };
+  for (const art of backdropsOf(getComputedStyle(el)))
+    out.push({ kind: "icon", tag: el.tagName.toLowerCase(), ...place(origin), styles: pick(getComputedStyle(el), ICON), art });
+  pseudos(el);
   walk(el);
   sample.remove();
-  return out;
+  return out.map(({ owner: _, host, ...mark }) => {
+    const opacity = Number(mark.styles.opacity ?? 1) * dimmed(host);
+    const styles: Record<string, string> = { ...mark.styles, opacity: String(Math.round(opacity * 1000) / 1000) };
+    return { ...mark, styles };
+  });
+}
+
+// The first solid colour behind a component.
+export function groundOf(el: Element) {
+  for (let at = el.parentElement; at; at = at.parentElement) {
+    const { backgroundColor } = getComputedStyle(at);
+    if (/^rgb\(/.test(backgroundColor) || /^(oklch|lab|lch|oklab|color)\([^/]+\)$/.test(backgroundColor)) return backgroundColor;
+  }
+  return undefined;
+}
+
+// A component stretched past its container still has to stand on the colour, so every filled ancestor gets it.
+export function standOn(el: Element, colour: string) {
+  for (let at = el.parentElement; at; at = at.parentElement)
+    if (at === document.body || !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(at).backgroundColor)) at.style.setProperty("background-color", colour, "important");
+}
+
+// Real components often stretch to fill a wide page while the fixture's container is narrower. Resize the
+// container, never the component, and only keep it when the component follows to exactly the same width.
+export function fitContainer(el: Element, width: number) {
+  const parent = el.parentElement as HTMLElement | null;
+  const current = el.getBoundingClientRect().width;
+  if (!parent || Math.abs(current - width) <= 0.5) return false;
+  for (let at: HTMLElement | null = parent; at && at !== document.body; at = at.parentElement) {
+    const before = { width: at.style.width, maxWidth: at.style.maxWidth, flex: at.style.flex };
+    const own = at.getBoundingClientRect().width;
+    at.style.maxWidth = "none";
+    at.style.flex = "none";
+    at.style.width = `${own + width - current}px`;
+    if (getComputedStyle(at).boxSizing === "content-box") {
+      const style = getComputedStyle(at);
+      const extra = ["padding-left", "padding-right", "border-left-width", "border-right-width"].reduce((sum, name) => sum + parseFloat(style.getPropertyValue(name)), 0);
+      at.style.width = `${own + width - current - extra}px`;
+    }
+    if (Math.abs(el.getBoundingClientRect().width - width) <= 0.5) return true;
+    Object.assign(at.style, before);
+  }
+  return false;
 }
 
 // Puts the reference's text into the replica, run for run in document order, so text-driven sizes line up
@@ -397,12 +651,30 @@ export function borrowText(el: Element, texts: string[]) {
     }
     return false;
   };
-  const runs: Text[] = [];
-  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+  const runs: (Text | Field)[] = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  for (let node: Node | null = walker.currentNode; node; node = walker.nextNode()) {
+    if (node instanceof Element) {
+      const field = node.matches("input:not([type=checkbox], [type=radio], [type=range], [type=hidden], [type=file]), textarea") ? (node as Field) : undefined;
+      if (field && (field.value || field.placeholder) && field.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !hidden(field)) runs.push(field);
+      continue;
+    }
+    if (!(node instanceof Text)) continue;
+    let before: Node | null = node.previousSibling;
+    while (before?.nodeType === Node.COMMENT_NODE) before = before.previousSibling;
+    if (before?.nodeType === Node.TEXT_NODE) {
+      let head: Node = before;
+      for (let at: Node | null = before; at && (at.nodeType === Node.TEXT_NODE || at.nodeType === Node.COMMENT_NODE); at = at.previousSibling)
+        if (at.nodeType === Node.TEXT_NODE) head = at;
+      head.textContent += node.textContent ?? "";
+      node.textContent = "";
+      continue;
+    }
     const parent = node.parentElement;
     if (!node.textContent?.trim() || !parent || parent.closest("svg")) continue;
-    if (!parent.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || hidden(parent)) continue;
+    if (getComputedStyle(parent).display !== "contents" && !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    if (hidden(parent)) continue;
     const range = document.createRange();
     range.selectNodeContents(node);
     const rect = range.getBoundingClientRect();
@@ -411,8 +683,89 @@ export function borrowText(el: Element, texts: string[]) {
   }
   if (runs.length !== texts.length) return { borrowed: false, replica: runs.length, reference: texts.length };
   runs.forEach((node, i) => {
+    if (!(node instanceof Text)) {
+      if (node.value) node.value = texts[i];
+      else node.placeholder = texts[i];
+      return;
+    }
     const [, lead, , trail] = (node.textContent ?? "").match(/^(\s*)([\s\S]*?)(\s*)$/) ?? [];
     node.textContent = `${lead ?? ""}${texts[i]}${trail ?? ""}`;
   });
   return { borrowed: true, replica: runs.length, reference: texts.length };
+}
+
+// Runs on a blank page. Rasterises each icon at 8x where it sits, so a stroked svg, a filled svg and a CSS mask
+// that draw the same thing read the same: where the ink is, what colour it is and what shape it makes.
+export async function rasterise(icons: { svg: string; matrix: number[]; ink?: string }[]) {
+  const SCALE = 8;
+  const GRID = 12;
+  return Promise.all(
+    icons.map(async ({ svg, matrix, ink }) => {
+      const view = svg.match(/viewBox=["']([^"']+)["']/)?.[1].trim().split(/[\s,]+/).map(Number) ?? [0, 0, 16, 16];
+      const sized = svg.replace(/<svg\b([^>]*)>/, (_, attrs: string) => {
+        const rest = attrs.replace(/\s(width|height)=["'][^"']*["']/g, "");
+        const ns = /xmlns=/.test(rest) ? "" : ' xmlns="http://www.w3.org/2000/svg"';
+        return `<svg${ns}${rest} width="${view[2] * 32}" height="${view[3] * 32}">`;
+      });
+      const image = new Image();
+      image.src = `data:image/svg+xml,${encodeURIComponent(sized)}`;
+      try {
+        await image.decode();
+      } catch {
+        return null;
+      }
+      const [a, b, c, d, e, f] = matrix;
+      const corners = [[view[0], view[1]], [view[0] + view[2], view[1]], [view[0], view[1] + view[3]], [view[0] + view[2], view[1] + view[3]]];
+      const xs = corners.map(([x, y]) => a * x + c * y + e);
+      const ys = corners.map(([x, y]) => b * x + d * y + f);
+      const left = Math.floor(Math.min(...xs)) - 1;
+      const top = Math.floor(Math.min(...ys)) - 1;
+      const width = Math.ceil((Math.max(...xs) - left + 1) * SCALE);
+      const height = Math.ceil((Math.max(...ys) - top + 1) * SCALE);
+      if (!(width > 0 && height > 0) || width * height > 4e7) return null;
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext("2d", { willReadFrequently: true })!;
+      context.setTransform(a * SCALE, b * SCALE, c * SCALE, d * SCALE, (e - left) * SCALE, (f - top) * SCALE);
+      context.drawImage(image, view[0], view[1], view[2], view[3]);
+      const { data } = context.getImageData(0, 0, width, height);
+      let [x0, y0, x1, y1, total, red, green, blue, peak] = [width, height, -1, -1, 0, 0, 0, 0, 0];
+      for (let y = 0; y < height; y++)
+        for (let x = 0; x < width; x++) {
+          const i = (y * width + x) * 4;
+          const alpha = data[i + 3];
+          if (alpha > peak) peak = alpha;
+          if (alpha < 8) continue;
+          total += alpha;
+          red += data[i] * alpha;
+          green += data[i + 1] * alpha;
+          blue += data[i + 2] * alpha;
+          if (alpha < 100) continue;
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+        }
+      if (x1 < 0) return { empty: true as const };
+      const cells = new Array(GRID * GRID).fill(0);
+      const [w, h] = [x1 - x0 + 1, y1 - y0 + 1];
+      for (let y = y0; y <= y1; y++)
+        for (let x = x0; x <= x1; x++) {
+          const cell = Math.min(GRID - 1, Math.floor(((y - y0) / h) * GRID)) * GRID + Math.min(GRID - 1, Math.floor(((x - x0) / w) * GRID));
+          cells[cell] += data[(y * width + x) * 4 + 3] / peak;
+        }
+      const perCell = (w * h) / (GRID * GRID);
+      const round = (n: number) => Math.round(n * 100) / 100;
+      return {
+        empty: false as const,
+        x: round(left + x0 / SCALE),
+        y: round(top + y0 / SCALE),
+        width: round(w / SCALE),
+        height: round(h / SCALE),
+        ink: ink ?? `rgba(${Math.round(red / total)}, ${Math.round(green / total)}, ${Math.round(blue / total)}, ${round(peak / 255)})`,
+        shape: cells.map((value: number) => Math.min(9, Math.round((value / perCell) * 9))).join(""),
+      };
+    }),
+  );
 }

@@ -129,7 +129,8 @@ function docsTokens() {
   const defined = new Set();
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
+      // Each specimen file belongs to one style, so it may read that style's own tokens.
+      if (entry.name === "node_modules" || entry.name === "specimens" || entry.name.startsWith(".")) continue;
       const file = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(file);
       else if (/\.(css|tsx?)$/.test(entry.name)) {

@@ -6,6 +6,22 @@ Checks each replica against the real app it copies, value by value.
 - `references/<style>/<slug>/<state>-<theme>.json` holds the computed values read from the real app. The cropped `.png` next to it stays out of git, because screenshots of logged-in apps can show account details. Find it locally or in the capture run's `references-<style>` artifact.
 - The `Fidelity` workflow diffs every replica against those references on each pull request, comments a summary and uploads side-by-side compare pages in the `fidelity-report` artifact. A nightly run recaptures the references and opens a pull request when the real apps change.
 
+## Matching a style exactly
+
+A part comparison only covers the two or three elements a target names, so a component can pass while most of what it shows is wrong. A reference that has `marks` is held to more: every run of text, icon and box painted inside the first part is compared by position, size, colour and shape. To bring a style up to that:
+
+1. Capture its references on a Mac. Linux has none of the system fonts, so text draws in DejaVu Sans and every size measured from it is wrong. The capture refuses those.
+2. Point the first part of each target at the whole component, not at a piece of it. Padding, borders and alignment around the piece go unchecked otherwise.
+3. Give the component the same content as the real example. Export `<Name>Specimen` from `apps/docs/specimens/<style>.tsx` and set the target's replica url to `/fixture/<slug>?specimen=<Name>`. Without that, most differences are only different words. A specimen's overall width is compared too.
+4. Draw the app's own icons with a CSS mask on the shared svg. The reference JSON has each icon's `svg`.
+5. Fix what `pnpm fidelity:check <style>` still lists. Each line is a value to copy.
+
+When the real app's example wraps the component in an element the replica doesn't have, set `frame` on the part to measure both from the matching outer element.
+
+Then look at what `fidelity:check` prints under "pictures differ". The values only cover the CSS properties the probe reads, so two sides can agree on every one and still look different: a faded parent, a blend mode, a mask, or a font file without the app's stylistic sets. The check compares the two screenshots and names solid patches that differ, ignoring the thin edges antialiasing leaves. It never fails a run. Each patch is either different content, such as another photo, or a property to add to `fidelity/lib/probe.ts`. It needs the reference `.png`, so it only runs where the references were captured.
+
+An `ignore` hides a difference for good, so only list a property when it differs and the two still look the same, such as padding the real app puts on a parent.
+
 ## Login sessions
 
 Styles whose targets sit behind a login need a saved session before the capture job can reach them.
@@ -50,6 +66,8 @@ pnpm fidelity:reference geist   # capture references from the real web app
 pnpm fidelity:check geist       # capture the replica and list every value that differs
 ```
 
+`FIDELITY_WORKERS` sets how many pages `fidelity:reference` captures at once (4 by default).
+
 `fidelity:reference` and `fidelity:desktop` take an optional slug and state, such as `pnpm fidelity:reference geist button primary-focus-visible`, to recapture one target without rewriting the rest.
 
 ## Focus states
@@ -60,7 +78,8 @@ Both use the same headless Chromium. Capture references and the replica in the s
 
 ## How values are compared
 
-- Lengths match within 0.5px, colours within a few channels, and durations exactly.
+- Lengths match within 0.5px, marks within 0.25px, colours within a few channels, and durations exactly.
+- The replica stands on the same background colour as the reference, and a clear box reads the same as one filled to match what is behind it.
 - A fill or ring drawn on a `::before` or `::after` that covers the whole element is folded into the element's Fill and Shadow. That way a replica that paints the same thing on the element itself still matches.
 - A pseudo-element that paints nothing is ignored.
 - Transitions are compared as one list of property, duration, easing and delay.

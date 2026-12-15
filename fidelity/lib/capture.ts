@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import type { Page } from "@playwright/test";
-import { borrow, fingerprint, motion, open, run, type Side } from "./fingerprint.ts";
+import { borrow, fingerprint, fit, motion, open, run, stand, type Side } from "./fingerprint.ts";
 import type { Capture, StyleTargets, Target, Theme } from "./types.ts";
 
 export const root = path.resolve(import.meta.dirname, "../..");
@@ -54,7 +54,14 @@ export async function captureSide(
 
   const lead = target.parts[0];
   const texts = reference?.parts[lead.name]?.marks?.filter((mark) => mark.kind === "text").map((mark) => mark.text ?? "");
-  const borrowed = side === "replica" && texts && !target.keepText ? await borrow(page, lead.replica, texts) : undefined;
+  const borrowed = side === "replica" && texts && !target.keepText ? await borrow(page, lead.frame?.replica ?? lead.replica, texts) : undefined;
+
+  const { box, ground } = reference?.parts[lead.name] ?? {};
+  if (side === "replica" && ground) await stand(page, lead.frame?.replica ?? lead.replica, ground);
+  if (side === "replica" && box && reference?.parts[lead.name]?.marks && !lead.compareWidth) await fit(page, lead.replica, box.width);
+  // Resizing or rewording can slide the component out from under the pointer.
+  const pointer = spec.setup?.findLastIndex((step) => "hover" in step || "mouse" in step || "click" in step) ?? -1;
+  if (side === "replica" && spec.setup?.[pointer] && "hover" in spec.setup[pointer]) await run(page, spec.setup.slice(pointer));
 
   mkdirSync(path.dirname(screenshot), { recursive: true });
   const parts: Capture["parts"] = {};
@@ -65,6 +72,10 @@ export async function captureSide(
       marks: index === 0,
     });
   }
+
+  // A machine without the app's fonts draws text in its own, and every width and height measured from it is wrong.
+  const fallback = side === "reference" && Object.values(parts).find((part) => /^(DejaVu|Liberation|Noto Sans$|Nimbus)/.test(part?.fonts[0] ?? ""));
+  if (fallback) throw new Error(`text drew in ${fallback.fonts[0]}, a fallback font. Capture this reference on a Mac.`);
 
   let animations: Capture["motion"];
   if (target.motion) {
