@@ -148,7 +148,7 @@
     transition-timing-function: var(--ease-default);
 
     &[data-highlighted] {
-      background-color: var(--color-kumo-overlay);
+      background-color: var(--color-kumo-fill);
     }
 
     &[data-disabled] {

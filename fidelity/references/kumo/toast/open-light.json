@@ -4,20 +4,20 @@
   "state": "open",
   "theme": "light",
   "source": "https://kumo-ui.com/components/toast",
-  "capturedAt": "2026-11-24T12:11:26.516Z",
+  "capturedAt": "2026-12-15T14:33:43.243Z",
   "parts": {
     "Toast": {
       "box": {
         "width": 340,
-        "height": 76
+        "height": 73
       },
       "styles": {
         "width": "340px",
-        "height": "76px",
+        "height": "73px",
         "min-height": "0px",
-        "padding-top": "16px",
+        "padding-top": "12px",
         "padding-right": "16px",
-        "padding-bottom": "16px",
+        "padding-bottom": "12px",
         "padding-left": "16px",
         "row-gap": "normal",
         "column-gap": "normal",

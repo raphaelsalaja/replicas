@@ -4,7 +4,7 @@
   "state": "item-highlighted",
   "theme": "light",
   "source": "https://kumo-ui.com/components/command-palette",
-  "capturedAt": "2026-11-24T14:51:39.688Z",
+  "capturedAt": "2026-12-15T14:34:10.334Z",
   "parts": {
     "Highlighted Item": {
       "box": {
@@ -43,7 +43,7 @@
         "outline-color": "rgba(23, 23, 23, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
-        "background-color": "rgba(251, 251, 251, 1)",
+        "background-color": "rgba(229, 229, 229, 1)",
         "background-image": "none",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "14px",

@@ -27,6 +27,7 @@
     }
 
     &[data-checked] {
+      --switch-thumb: var(--color-bg-primary);
       background-color: var(--accent);
     }
 

@@ -4,7 +4,7 @@
   "state": "off-hover",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/switch",
-  "capturedAt": "2026-11-24T04:15:18.273Z",
+  "capturedAt": "2026-12-15T14:35:55.275Z",
   "parts": {
     "Track": {
       "box": {
@@ -43,7 +43,7 @@
         "outline-color": "rgba(236, 235, 233, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
-        "background-color": "rgba(90, 88, 85, 1)",
+        "background-color": "rgba(117, 115, 111, 1)",
         "background-image": "none",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "16px",
