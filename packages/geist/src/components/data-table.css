@@ -53,7 +53,7 @@
     color: currentColor;
   }
 
-  .ui-data-table :is(.ui-table-head, .ui-table-cell):not([data-align="end"]) {
+  .ui-data-table :is(.ui-table-head, .ui-table-cell)[data-align="start"] {
     text-align: left;
   }
 

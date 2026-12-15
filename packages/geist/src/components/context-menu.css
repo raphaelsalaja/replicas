@@ -3,4 +3,8 @@
     -webkit-touch-callout: none;
     user-select: none;
   }
+
+  .ui-menu-popup.ui-context-menu-popup {
+    min-width: 160px;
+  }
 }

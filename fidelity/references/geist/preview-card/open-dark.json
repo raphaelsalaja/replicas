@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://vercel.com/geist/context-card",
-  "capturedAt": "2026-11-24T15:41:30.598Z",
+  "capturedAt": "2026-12-15T15:18:29.941Z",
   "parts": {
     "Card": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.145) 0px 0px 0px 1px, rgba(0, 0, 0, 0.02) 0px 1px 1px 0px, rgba(0, 0, 0, 0.039) 0px 4px 8px 0px, rgba(0, 0, 0, 1) 0px 0px 0px 1px, rgba(10, 10, 10, 1) 0px 0px 0px 1px",
         "background-color": "rgba(10, 10, 10, 1)",
         "background-image": "none",
+        "background-clip": "padding-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "matrix(1, 0, 0, 1, 297.461, 350)",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(0, 0, 0)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 148.13,
+          "y": 50,
+          "width": 14,
+          "height": 6.13,
+          "styles": {
+            "ink": "rgba(20, 20, 20, 1)",
+            "opacity": "1"
+          },
+          "shape": "999999999999789999999986049999999940018999999910006999999700003999999300000999998100000699996000000399992000000089980000000059940000000018810000",
+          "svg": "<svg viewBox=\"0 0 14 7\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><g clip-path=\"url(#clip0_11069_2571)\" style=\"fill: none; stroke: none;\"><path d=\"M15 -0.5V0.5H12.9834L12.8184 0.508789C12.4377 0.550822 12.0853 0.738056 11.8359 1.03418L8.53027 4.95996C7.73114 5.90893 6.26886 5.90892 5.46973 4.95996L2.16406 1.03418C1.87905 0.695733 1.45907 0.5 1.0166 0.5H-1V-0.5H15Z\" style=\"fill: rgb(10, 10, 10); stroke: rgb(37, 37, 37);\"/></g><defs style=\"fill: none; stroke: none;\"><clipPath style=\"fill: none; stroke: none;\"><rect width=\"14\" height=\"7\" style=\"fill: rgb(255, 255, 255); stroke: none;\"/></clipPath></defs></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "The Evil Rabbit Jumped over the Fence",
+          "lines": 1,
+          "x": 12,
+          "y": 13,
+          "width": 284.33,
+          "height": 21,
+          "styles": {
+            "color": "rgba(237, 237, 237, 1)",
+            "font-size": "16px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Content": {
@@ -112,6 +155,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -122,6 +167,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -179,6 +225,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -189,6 +237,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

@@ -4,7 +4,7 @@
   "state": "label-13",
   "theme": "dark",
   "source": "https://vercel.com/geist/typography",
-  "capturedAt": "2026-11-24T13:57:24.886Z",
+  "capturedAt": "2026-12-15T15:18:47.404Z",
   "parts": {
     "Text": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(161, 161, 161, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -72,6 +75,55 @@
       "fonts": [
         "Geist",
         "Geist"
+      ],
+      "ground": "rgb(0, 0, 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Label 13",
+          "lines": 1,
+          "x": 0,
+          "y": -1,
+          "width": 49.13,
+          "height": 17,
+          "styles": {
+            "color": "rgba(161, 161, 161, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "strong",
+          "text": "with Strong, and Tabular (123)",
+          "lines": 1,
+          "x": 52.38,
+          "y": -1,
+          "width": 179.45,
+          "height": 17,
+          "styles": {
+            "color": "rgba(237, 237, 237, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

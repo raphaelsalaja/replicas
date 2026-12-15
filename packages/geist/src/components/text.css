@@ -72,6 +72,23 @@
     line-height: 16px;
   }
 
+  .ui-text strong {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-text[data-variant^="heading"] strong {
+    color: var(--ds-gray-900);
+  }
+
+  .ui-text:is([data-variant^="copy"], [data-variant="body"]) strong {
+    color: var(--ds-gray-1000);
+    font-weight: 550;
+  }
+
+  .ui-text[data-variant^="label"] strong {
+    color: var(--ds-gray-1000);
+  }
+
   .ui-text[data-tone="secondary"] {
     color: var(--ds-gray-900);
   }

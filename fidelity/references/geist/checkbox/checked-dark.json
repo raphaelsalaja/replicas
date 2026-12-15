@@ -4,7 +4,7 @@
   "state": "checked",
   "theme": "dark",
   "source": "https://vercel.com/geist/checkbox",
-  "capturedAt": "2026-11-24T03:04:58.907Z",
+  "capturedAt": "2026-12-15T15:17:33.744Z",
   "parts": {
     "Box": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(237, 237, 237, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,24 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(10, 10, 10)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 4.5,
+          "y": 5.13,
+          "width": 7,
+          "height": 5.38,
+          "styles": {
+            "ink": "rgba(0, 0, 0, 1)",
+            "opacity": "1"
+          },
+          "shape": "000000000184000000000998000000005884000000059991000000186820892000999600998207995000586656860000099999920000026886300000003995000000000450000000",
+          "svg": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M14 7L8.5 12.5L6 10\" style=\"fill: none; stroke: rgb(0, 0, 0); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/><line x1=\"5\" x2=\"15\" y1=\"10\" y2=\"10\" style=\"fill: none; stroke: rgb(143, 143, 143); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; visibility: hidden;\"/></svg>"
+        }
+      ]
     }
   }
 }

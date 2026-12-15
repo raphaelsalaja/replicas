@@ -27,7 +27,7 @@
     color: var(--dialog-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: 21px;
     -webkit-font-smoothing: antialiased;
     outline: none;
     transition:
@@ -40,7 +40,12 @@
       transform: scale(var(--ds-motion-overlay-scale));
     }
 
+    & > :first-child:not(:last-child) {
+      background-color: var(--ds-modal-body);
+    }
+
     & > :last-child:not(:first-child) {
+      border-radius: 0 0 var(--radius-dialog) var(--radius-dialog);
       background-color: var(--ds-background-200);
       box-shadow: 0 -1px 0 0 var(--ds-gray-alpha-400);
     }
@@ -53,5 +58,13 @@
     letter-spacing: -0.4px;
     line-height: 26px;
     color: var(--surface-text-strong);
+  }
+
+  .ui-dialog-description {
+    margin: 0;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    color: var(--ds-gray-900);
   }
 }

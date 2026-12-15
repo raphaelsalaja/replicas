@@ -52,6 +52,7 @@
     color: var(--ds-gray-1000);
     font: inherit;
     font-size: var(--font-size-small);
+    font-feature-settings: "zero";
     font-weight: var(--font-weight-normal);
     line-height: 20px;
     field-sizing: content;
@@ -68,8 +69,8 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 4px;
-    min-height: 28px;
+    gap: 6px;
+    min-height: 29px;
   }
 
   .ui-prompt-input-tools {
@@ -80,6 +81,7 @@
     display: contents;
 
     & > .ui-model-selector-trigger {
+      align-self: flex-start;
       margin-right: auto;
     }
 
@@ -177,6 +179,15 @@
 
     & .ui-prompt-input-submit-voice {
       display: none;
+    }
+
+    & .ui-prompt-input-submit-send {
+      background-color: currentColor;
+      mask: var(--geist-icon-arrow-up) center / contain no-repeat;
+
+      & > * {
+        display: none;
+      }
     }
 
     &:is([data-status="streaming"], [data-status="submitted"]) svg {

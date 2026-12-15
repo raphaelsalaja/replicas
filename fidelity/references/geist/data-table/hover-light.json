@@ -4,7 +4,7 @@
   "state": "hover",
   "theme": "light",
   "source": "https://vercel.com/geist/table",
-  "capturedAt": "2026-11-24T13:27:50.631Z",
+  "capturedAt": "2026-12-15T15:18:28.136Z",
   "parts": {
     "Cell": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(77, 77, 77, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(242, 242, 242)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "td",
+          "text": "Value 1.2",
+          "lines": 1,
+          "x": 8,
+          "y": 11,
+          "width": 56.02,
+          "height": 18,
+          "styles": {
+            "color": "rgba(77, 77, 77, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

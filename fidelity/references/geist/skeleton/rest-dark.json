@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://vercel.com/geist/skeleton",
-  "capturedAt": "2026-11-24T03:06:59.347Z",
+  "capturedAt": "2026-12-15T15:17:54.474Z",
   "parts": {
     "Skeleton": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "linear-gradient(to right in oklab, rgba(26, 26, 26, 1) 0%, rgba(31, 31, 31, 1) 50%, rgba(26, 26, 26, 1) 100%)",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(237, 237, 237, 1)",
           "font-size": "16px",
           "font-weight": "400",
@@ -115,8 +120,9 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
-          "transform": "matrix(1, 0, 0, 1, -71.3031, 0)",
+          "transform": "matrix(1, 0, 0, 1, -63.2825, 0)",
           "filter": "none",
           "backdrop-filter": "none",
           "transition-property": "all",
@@ -129,7 +135,42 @@
         "children": 0,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(10, 10, 10)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "span::after",
+          "x": null,
+          "y": null,
+          "width": 480,
+          "height": 24,
+          "styles": {
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "linear-gradient(to right in oklab, rgba(26, 26, 26, 1) 0%, rgba(31, 31, 31, 1) 50%, rgba(26, 26, 26, 1) 100%)",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(31, 31, 31, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(31, 31, 31, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(31, 31, 31, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(31, 31, 31, 1)",
+            "border-top-left-radius": "0px",
+            "border-top-right-radius": "0px",
+            "border-bottom-right-radius": "0px",
+            "border-bottom-left-radius": "0px"
+          }
+        }
+      ]
     }
   }
 }

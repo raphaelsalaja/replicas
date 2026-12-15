@@ -4,7 +4,7 @@
   "state": "hover",
   "theme": "dark",
   "source": "https://vercel.com/geist/empty-state",
-  "capturedAt": "2026-11-24T13:26:45.463Z",
+  "capturedAt": "2026-12-15T15:17:57.917Z",
   "parts": {
     "Link": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(10, 10, 10)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "a",
+          "text": "Learn more",
+          "lines": 1,
+          "x": 0,
+          "y": 1,
+          "width": 72.13,
+          "height": 18,
+          "styles": {
+            "color": "rgba(237, 237, 237, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 77.13,
+          "y": 5,
+          "width": 10,
+          "height": 10,
+          "styles": {
+            "ink": "rgba(237, 237, 237, 1)",
+            "opacity": "1"
+          },
+          "shape": "399970499997996750377999960000016997970000189799970001895099960016950022970016700000970000000077960000000077970000000098997997997997287997997871",
+          "svg": "<svg viewBox=\"0 0 16 16\" data-slot=\"geist-icon\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><path d=\"M7 3H4.75C3.78 3 3 3.78 3 4.75v6.5c0 .97.78 1.75 1.75 1.75h6.5c.97 0 1.75-.78 1.75-1.75V9h-1.5v2.25q-.02.23-.25.25h-6.5a.25.25 0 0 1-.25-.25v-6.5c0-.14.11-.25.25-.25H7zm1.5 1.5h1.94L6.94 8 8 9.06l3.5-3.5V7.5H13V3.75a.75.75 0 0 0-.75-.75H8.5z\" style=\"fill: rgb(237, 237, 237); stroke: none; fill-rule: evenodd; clip-rule: evenodd;\"/></svg>"
+        }
       ]
     }
   }

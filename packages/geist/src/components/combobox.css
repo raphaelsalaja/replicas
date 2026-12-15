@@ -121,6 +121,27 @@
     }
   }
 
+  .ui-combobox-input:not(.ui-combobox-popup *) {
+    width: 240px;
+    height: 36px;
+    padding: 0 12px 0 40px;
+    border: none;
+    border-radius: var(--radius-control);
+    background: var(--ds-background-100) var(--geist-icon-search) 13px 50% / 14px no-repeat;
+    box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
+    line-height: 20px;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], :focus-visible) {
+        box-shadow: 0 0 0 1px var(--ds-gray-alpha-500);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--ds-focus-border);
+    }
+  }
+
   .ui-combobox-list {
     box-sizing: border-box;
     max-height: min(320px, calc(var(--available-height) - 44px));

@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://vercel.com/geist/tooltip",
-  "capturedAt": "2026-11-24T03:30:33.223Z",
+  "capturedAt": "2026-12-15T15:17:49.701Z",
   "parts": {
     "Popup": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "matrix(1, 0, 0, 1, -109.508, -38.8906)",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(23, 23, 23, 1)",
           "font-size": "13px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,46 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(0, 0, 0)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 117.13,
+          "y": 28.25,
+          "width": 12.75,
+          "height": 5.25,
+          "styles": {
+            "ink": "rgba(255, 255, 255, 1)",
+            "opacity": "1"
+          },
+          "shape": "699999999995178787878780069999999960028787878720009999999800003787878300001999999000000487874000000299992000000067850000000049930000000005500000",
+          "svg": "<svg viewBox=\"0 0 14 6\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><path d=\"M13.8284 0H0.17157C0.702003 0 1.21071 0.210714 1.58578 0.585787L5.58578 4.58579C6.36683 5.36684 7.63316 5.36683 8.41421 4.58579L12.4142 0.585786C12.7893 0.210714 13.298 0 13.8284 0Z\" style=\"fill: rgb(255, 255, 255); stroke: none;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "The Evil Rabbit Jumped over the Fence",
+          "lines": 1,
+          "x": 8,
+          "y": 5,
+          "width": 231.02,
+          "height": 17,
+          "styles": {
+            "color": "rgba(23, 23, 23, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16.9px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Arrow": {
@@ -172,6 +218,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -182,6 +230,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

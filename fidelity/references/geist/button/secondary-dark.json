@@ -4,15 +4,15 @@
   "state": "secondary",
   "theme": "dark",
   "source": "https://vercel.com/geist/button",
-  "capturedAt": "2026-11-25T05:08:34.720Z",
+  "capturedAt": "2026-12-15T15:17:20.149Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 80,
+        "width": 78.59,
         "height": 36
       },
       "styles": {
-        "width": "80px",
+        "width": "78.5938px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(46, 46, 46, 1) 0px 0px 0px 1px",
         "background-color": "rgba(10, 10, 10, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(10, 10, 10)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Upload",
+          "lines": 1,
+          "x": 16,
+          "y": 8.5,
+          "width": 46.59,
+          "height": 18,
+          "styles": {
+            "color": "rgba(237, 237, 237, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "21px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

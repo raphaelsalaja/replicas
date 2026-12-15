@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://vercel.com/",
-  "capturedAt": "2026-11-24T13:27:24.464Z",
+  "capturedAt": "2026-12-15T15:18:23.014Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(10, 10, 10, 1) 0px 0px 0px 2px, rgba(82, 168, 255, 1) 0px 0px 0px 4px",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(0, 0, 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Products",
+          "lines": 1,
+          "x": 12,
+          "y": 7,
+          "width": 57.33,
+          "height": 18,
+          "styles": {
+            "color": "rgba(237, 237, 237, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 75.75,
+          "y": 14,
+          "width": 7.13,
+          "height": 4.13,
+          "styles": {
+            "ink": "rgba(237, 237, 237, 1)",
+            "opacity": "1"
+          },
+          "shape": "070000000160495000000693899100002997377400005772099830029980039890189920007895689600001677767100000599986000000099971000000039920000000004300000",
+          "svg": "<svg viewBox=\"0 0 16 16\" data-slot=\"geist-icon\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><path d=\"M8.7 10.1a1 1 0 0 1-1.4 0L3.93 6.75 5 5.69l3 3 3-3 1.06 1.06z\" style=\"fill: rgb(237, 237, 237); stroke: none;\"/></svg>"
+        }
       ]
     },
     "Chevron": {
@@ -112,6 +155,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(237, 237, 237, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -122,6 +167,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

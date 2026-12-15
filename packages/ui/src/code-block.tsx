@@ -55,27 +55,31 @@ const keywords = new Set(
 );
 
 const pattern =
-  /(\/\/.*$|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\b\d[\d_]*(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(?=\s*\()|([A-Za-z_$][\w$]*)/g;
+  /(\/\/.*$|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|((?<=<\/?)[A-Za-z][\w.-]*(?=[\s/>]))|((?<=[\w"'/]>)[^<>{}=;()]+(?=<\/|\{))|(\b\d[\d_]*(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(?=\s*\()|([A-Za-z_$][\w$]*)/g;
 
 function highlight(line: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   let last = 0;
   for (const match of line.matchAll(pattern)) {
-    const [text, comment, string, number, call, word] = match;
+    const [text, comment, string, tag, content, number, call, word] = match;
     const index = match.index ?? 0;
+    // The words between two tags are prose, not code.
+    if (content) continue;
     const token = comment
       ? "comment"
       : string
         ? "string"
-        : number
-          ? "number"
-          : call && !keywords.has(call)
-            ? "function"
-            : keywords.has(call ?? word)
-              ? "keyword"
-              : /^[A-Z]/.test(word ?? "")
-                ? "type"
-                : undefined;
+        : tag
+          ? "tag"
+          : number
+            ? "number"
+            : call && !keywords.has(call)
+              ? "function"
+              : keywords.has(call ?? word)
+                ? "keyword"
+                : /^[A-Z]/.test(word ?? "")
+                  ? "type"
+                  : undefined;
     if (!token) continue;
     if (index > last) nodes.push(line.slice(last, index));
     nodes.push(

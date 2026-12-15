@@ -48,6 +48,10 @@
       &:hover:not([data-disabled]) {
         background-color: var(--ds-gray-100);
         color: var(--ds-gray-1000);
+
+        & .ui-suggestion-icon {
+          color: inherit;
+        }
       }
     }
 
@@ -61,7 +65,6 @@
   .ui-suggestion-icon {
     display: inline-flex;
     flex-shrink: 0;
-    margin-left: -2px;
     color: var(--ds-gray-900);
   }
 

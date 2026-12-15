@@ -71,6 +71,12 @@
     }
 
 
+    &:has(> svg:only-child):first-child {
+      z-index: 1;
+      margin-right: -12px;
+      background-color: var(--ds-background-100);
+    }
+
     &:has(> svg:only-child):last-child {
       padding-left: 0;
     }

@@ -4,15 +4,15 @@
   "state": "blue-subtle",
   "theme": "light",
   "source": "https://vercel.com/geist/badge",
-  "capturedAt": "2026-11-25T05:09:00.415Z",
+  "capturedAt": "2026-12-15T15:17:23.932Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 91,
+        "width": 91.02,
         "height": 24
       },
       "styles": {
-        "width": "91px",
+        "width": "91.0156px",
         "height": "24px",
         "min-height": "auto",
         "padding-top": "2px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 104, 214, 1)",
         "font-size": "12px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "tabular-nums",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -72,7 +75,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "91px",
+          "width": "91.0156px",
           "height": "24px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(226, 236, 251, 1)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "multiply",
           "color": "rgba(0, 104, 214, 1)",
           "font-size": "12px",
           "font-weight": "500",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "tabular-nums",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,32 @@
       },
       "fonts": [
         "Geist"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "blue-subtle",
+          "lines": 1,
+          "x": 12,
+          "y": 4,
+          "width": 67.02,
+          "height": 16,
+          "styles": {
+            "color": "rgba(0, 104, 214, 1)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "capitalize",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "font-variant-numeric": "tabular-nums",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

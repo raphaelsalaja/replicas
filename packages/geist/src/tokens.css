@@ -110,7 +110,27 @@
   --ds-pink-900: hsl(336 65% 45%);
   --ds-pink-1000: hsl(333 74% 15%);
 
+  /* Geist's own icon paths. A component's svg is hidden and this is drawn in its place. */
+  --geist-icon-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M10.85 7.3a1 1 0 0 1 0 1.4L5.5 14.07 4.44 13l5-5-5-5L5.5 1.94z'/%3E%3C/svg%3E");
+  --geist-icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.7 10.85a1 1 0 0 1-1.4 0L1.93 5.5 3 4.44l5 5 5-5 1.06 1.06z'/%3E%3C/svg%3E");
+  --geist-icon-chevron-down-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='m12.06 6.75-.53.53-2.82 2.82a1 1 0 0 1-1.42 0L4.47 7.28l-.53-.53L5 5.69l.53.53L8 8.69l2.47-2.47.53-.53z'/%3E%3C/svg%3E");
+  --geist-icon-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M3 1.94 1.94 3l5 5-5 5L3 14.06l5-5 5 5L14.06 13l-5-5 5-5L13 1.94l-5 5z'/%3E%3C/svg%3E");
+  --geist-icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7 3H4.75C3.78 3 3 3.78 3 4.75v6.5c0 .97.78 1.75 1.75 1.75h6.5c.97 0 1.75-.78 1.75-1.75V9h-1.5v2.25q-.02.23-.25.25h-6.5a.25.25 0 0 1-.25-.25v-6.5c0-.14.11-.25.25-.25H7zm1.5 1.5h1.94L6.94 8 8 9.06l3.5-3.5V7.5H13V3.75a.75.75 0 0 0-.75-.75H8.5z'/%3E%3C/svg%3E");
+  --geist-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.25 2c.14 0 .25.11.25.25V3H10v-.75C10 1.28 9.22.5 8.25.5h-5.5C1.78.5 1 1.28 1 2.25v7.5c0 .97.78 1.75 1.75 1.75H4.5V10H2.75a.25.25 0 0 1-.25-.25v-7.5c0-.14.11-.25.25-.25zm5 4c.14 0 .25.11.25.25v7.5q-.02.23-.25.25h-5.5a.25.25 0 0 1-.25-.25v-7.5c0-.14.11-.25.25-.25zm0 9.5c.97 0 1.75-.78 1.75-1.75v-7.5c0-.97-.78-1.75-1.75-1.75h-5.5C6.78 4.5 6 5.28 6 6.25v7.5c0 .97.78 1.75 1.75 1.75z'/%3E%3C/svg%3E");
+  --geist-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='m15.56 4-.53.53-8.8 8.8c-.68.68-1.78.68-2.47 0l.53-.54-.53.53-2.79-2.79L.44 10 1.5 8.94l.53.53 2.8 2.8c.1.09.25.09.35 0l8.79-8.8.53-.53z'/%3E%3C/svg%3E");
+  --geist-icon-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.7 1.4a1 1 0 0 0-1.4 0L2.21 6.47 1.69 7l1.06 1.06.53-.53 3.97-3.97V15h1.5V3.56l3.97 3.97.53.53L14.31 7l-.53-.53z'/%3E%3C/svg%3E");
+  --geist-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M2.5 15h11a2.5 2.5 0 0 0 2.5-2.5v-10H8.83a1 1 0 0 1-.6-.2L6.77 1.2a1 1 0 0 0-.44-.19L6.17 1H0v11.5A2.5 2.5 0 0 0 2.5 15m11-1.5h-11a1 1 0 0 1-1-1v-5h13v5a1 1 0 0 1-1 1m1-7.5h-13V2.5H6l1.33 1q.68.49 1.5.5h5.67z'/%3E%3C/svg%3E");
+  --geist-icon-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1 1v5H0l.75 6.78A2.5 2.5 0 0 0 3.24 15h9.52l.24-.01a2.5 2.5 0 0 0 2.25-2.21L16 6h-1V2.5H8.83a1 1 0 0 1-.6-.2L6.77 1.2a1 1 0 0 0-.44-.19L6.17 1zm12.5 5V4H8.83a2.5 2.5 0 0 1-1.5-.5L6 2.5H2.5V6zM3.24 13.5a1 1 0 0 1-1-.89L1.68 7.5h12.64l-.56 5.11a1 1 0 0 1-1 .89z'/%3E%3C/svg%3E");
+  --geist-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M9.18 0a1 1 0 0 1 .61.3l4.42 4.4a1 1 0 0 1 .29.71v8.09A2.5 2.5 0 0 1 12 16H4a2.5 2.5 0 0 1-2.5-2.5V0h7.69M3 13.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V5.62L8.88 1.5H3z'/%3E%3C/svg%3E");
+  --geist-icon-checkbox-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 7L8.5 12.5L6 10'/%3E%3C/svg%3E");
+  --geist-icon-checkbox-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10H15'/%3E%3C/svg%3E");
+  --geist-icon-chevron-down-gray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='hsl%280 0%25 56%25%29'%3E%3Cpath fill-rule='evenodd' d='M8.7 10.85a1 1 0 0 1-1.4 0L1.93 5.5 3 4.44l5 5 5-5 1.06 1.06z'/%3E%3C/svg%3E");
+  --geist-icon-chevron-up-gray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='hsl%280 0%25 56%25%29'%3E%3Cpath fill-rule='evenodd' d='M7.3 5.15a1 1 0 0 1 1.4 0l5.36 5.35L13 11.56l-5-5-5 5L1.94 10.5z'/%3E%3C/svg%3E");
+  --geist-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='hsl%280 0%25 56%25%29'%3E%3Cpath fill-rule='evenodd' d='M6.5 1.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10m5.1 9.04a6.5 6.5 0 1 0-1.06 1.06l3.96 3.96 1.06-1.06z'/%3E%3C/svg%3E");
+
   --ds-contrast-fg: #fff;
+  --ds-checkbox-check: #fff;
+  --ds-split-divider: #404040;
   --ds-foreground: #000;
   --ds-accents-2: #eaeaea;
   --ds-accents-3: #999;
@@ -247,7 +267,7 @@
   --surface-text-muted: var(--ds-gray-900);
   --surface-highlight: var(--ds-gray-alpha-100);
 
-  --dialog-bg: var(--ds-modal-body);
+  --dialog-bg: var(--ds-background-100);
   --dialog-text: var(--ds-gray-900);
   --overlay: hsl(0 0% 95% / 0.8);
 
@@ -388,6 +408,8 @@
 [data-style="geist"][data-theme="dark"] {
   color-scheme: dark;
 
+  --ds-checkbox-check: #000;
+  --ds-split-divider: #cdcdcd;
   --ds-background-100: hsl(0 0% 4%);
   --ds-background-200: hsl(0 0% 0%);
   --pill-bg: var(--ds-background-200);
@@ -521,7 +543,7 @@
 
   --ds-primary-hover: hsl(0 0% 80%);
   --ds-secondary-hover: var(--ds-gray-200);
-  --ds-modal-body: var(--ds-background-100);
+  --ds-modal-body: var(--ds-background-200);
 
   --geist-background: hsl(0 0% 0%);
   --ds-sheet-overlay: hsl(0 0% 0%);
