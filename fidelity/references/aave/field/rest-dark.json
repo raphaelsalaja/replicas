@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://pro.aave.com/watch-address",
-  "capturedAt": "2026-11-24T16:04:11.983Z",
+  "capturedAt": "2026-12-16T05:12:20.960Z",
   "parts": {
     "Field": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -70,7 +73,33 @@
         "text": true
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.101961 0.0980392 0.0980392)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "label",
+          "text": "Wallet Address",
+          "lines": 1,
+          "x": 0,
+          "y": 0,
+          "width": 100.61,
+          "height": 17,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Label": {
@@ -112,6 +141,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -122,6 +153,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -137,7 +169,7 @@
         "text": true
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
       ]
     }
   }

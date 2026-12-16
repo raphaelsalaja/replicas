@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/textarea",
-  "capturedAt": "2026-11-24T03:46:43.996Z",
+  "capturedAt": "2026-12-16T05:07:56.139Z",
   "parts": {
     "Textarea": {
       "box": {
@@ -40,11 +40,13 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 1px 2px 0px, rgba(0, 0, 0, 0) 0px 2px 4px 0px, rgba(214, 213, 212, 0.122) 0px 0px 0px 1px, rgba(44, 43, 41, 1) 0px 0px 0px 1px, rgba(214, 213, 212, 0.122) 0px 0px 0px 3px",
         "background-color": "rgba(30, 29, 28, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(137, 135, 132, 1)",
           "font-size": "13px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(23, 22, 21)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "textarea",
+          "text": "Add a note for your team",
+          "lines": 1,
+          "x": 9,
+          "y": 10,
+          "width": 152.72,
+          "height": 16,
+          "styles": {
+            "color": "rgba(137, 135, 132, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

@@ -4,15 +4,15 @@
   "state": "item-focus-visible",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/toggle-group",
-  "capturedAt": "2026-11-24T03:46:48.940Z",
+  "capturedAt": "2026-12-16T05:07:59.439Z",
   "parts": {
     "Item": {
       "box": {
-        "width": 68.8,
+        "width": 68.81,
         "height": 28
       },
       "styles": {
-        "width": "68.7969px",
+        "width": "68.8125px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 24, 26, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(245, 245, 245)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Visibility",
+          "lines": 1,
+          "x": 8,
+          "y": 6,
+          "width": 52.81,
+          "height": 16,
+          "styles": {
+            "color": "rgba(24, 24, 26, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

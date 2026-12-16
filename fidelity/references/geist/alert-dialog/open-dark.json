@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://vercel.com/geist/destructive-action-modal",
-  "capturedAt": "2026-12-15T15:18:16.314Z",
+  "capturedAt": "2026-12-16T05:10:04.779Z",
   "parts": {
     "Popup": {
       "box": {
@@ -140,7 +140,7 @@
           "lines": 1,
           "x": 20,
           "y": 55,
-          "width": 138.38,
+          "width": 138.36,
           "height": 18,
           "styles": {
             "color": "rgba(161, 161, 161, 1)",
@@ -163,7 +163,7 @@
           "lines": 2,
           "x": 20,
           "y": 55,
-          "width": 380.41,
+          "width": 380.39,
           "height": 38,
           "styles": {
             "color": "rgba(161, 161, 161, 1)",
@@ -421,7 +421,7 @@
           "tag": "button",
           "x": 12,
           "y": 271,
-          "width": 69.58,
+          "width": 69.56,
           "height": 32,
           "styles": {
             "background-color": "rgba(10, 10, 10, 1)",
@@ -456,7 +456,7 @@
           "lines": 1,
           "x": 24,
           "y": 277.5,
-          "width": 45.58,
+          "width": 45.56,
           "height": 18,
           "styles": {
             "color": "rgba(237, 237, 237, 1)",
@@ -475,9 +475,9 @@
         {
           "kind": "box",
           "tag": "button",
-          "x": 350.55,
+          "x": 350.53,
           "y": 271,
-          "width": 117.45,
+          "width": 117.47,
           "height": 32,
           "styles": {
             "background-color": "rgba(26, 26, 26, 1)",
@@ -510,9 +510,9 @@
           "tag": "span",
           "text": "Delete Project",
           "lines": 1,
-          "x": 362.55,
+          "x": 362.53,
           "y": 277.5,
-          "width": 93.45,
+          "width": 93.47,
           "height": 18,
           "styles": {
             "color": "rgba(143, 143, 143, 1)",

@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/empty-state",
-  "capturedAt": "2026-11-24T04:15:38.674Z",
+  "capturedAt": "2026-12-16T05:08:34.877Z",
   "parts": {
     "Empty": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,55 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(23, 22, 21)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "No reports yet",
+          "lines": 1,
+          "x": 110.61,
+          "y": 65,
+          "width": 88.77,
+          "height": 16,
+          "styles": {
+            "color": "rgba(170, 168, 165, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Reports appear here once you schedule your first one.",
+          "lines": 2,
+          "x": 69.34,
+          "y": 91,
+          "width": 171.3,
+          "height": 34,
+          "styles": {
+            "color": "rgba(137, 135, 132, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Title": {
@@ -112,6 +164,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(170, 168, 165, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -122,6 +176,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -179,6 +234,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(137, 135, 132, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -189,6 +246,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

@@ -4,15 +4,15 @@
   "state": "open",
   "theme": "dark",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T03:12:54.671Z",
+  "capturedAt": "2026-12-16T05:10:31.617Z",
   "parts": {
     "Popup": {
       "box": {
-        "width": 302.38,
+        "width": 298.61,
         "height": 94
       },
       "styles": {
-        "width": "302.375px",
+        "width": "298.609px",
         "height": "94px",
         "min-height": "0px",
         "padding-top": "5px",
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0.15) 0px 2px 14px 0px, rgba(255, 255, 255, 0.08) 0px 0px 0px 1px",
         "background-color": "rgba(31, 30, 30, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "matrix(1, 0, 0, 1, 0, 0)",
         "filter": "none",
@@ -70,17 +73,253 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable",
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.0627451 0.0588235 0.0588235)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "button",
+          "x": 5,
+          "y": 5,
+          "width": 288.61,
+          "height": 28,
+          "styles": {
+            "background-color": "rgba(255, 255, 255, 0.06)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "0",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "none",
+            "border-top-color": "rgba(255, 255, 255, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "none",
+            "border-right-color": "rgba(255, 255, 255, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "none",
+            "border-bottom-color": "rgba(255, 255, 255, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "none",
+            "border-left-color": "rgba(255, 255, 255, 1)",
+            "border-top-left-radius": "7px",
+            "border-top-right-radius": "7px",
+            "border-bottom-right-radius": "7px",
+            "border-bottom-left-radius": "7px"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Month / Day / Year",
+          "lines": 1,
+          "x": 11,
+          "y": 10,
+          "width": 123.5,
+          "height": 17,
+          "styles": {
+            "color": "rgba(188, 187, 187, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16.002px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "December 16, 2026",
+          "lines": 1,
+          "x": 158.5,
+          "y": 10,
+          "width": 129.11,
+          "height": 17,
+          "styles": {
+            "color": "rgba(99, 97, 97, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16.002px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "box",
+          "tag": "button",
+          "x": 5,
+          "y": 33,
+          "width": 288.61,
+          "height": 28,
+          "styles": {
+            "background-color": "rgba(255, 255, 255, 0.06)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "0",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "none",
+            "border-top-color": "rgba(255, 255, 255, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "none",
+            "border-right-color": "rgba(255, 255, 255, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "none",
+            "border-bottom-color": "rgba(255, 255, 255, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "none",
+            "border-left-color": "rgba(255, 255, 255, 1)",
+            "border-top-left-radius": "7px",
+            "border-top-right-radius": "7px",
+            "border-bottom-right-radius": "7px",
+            "border-bottom-left-radius": "7px"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Day / Month / Year",
+          "lines": 1,
+          "x": 11,
+          "y": 38,
+          "width": 123.5,
+          "height": 17,
+          "styles": {
+            "color": "rgba(188, 187, 187, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16.002px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "16 December 2026",
+          "lines": 1,
+          "x": 162.06,
+          "y": 38,
+          "width": 125.55,
+          "height": 17,
+          "styles": {
+            "color": "rgba(99, 97, 97, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16.002px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "box",
+          "tag": "button",
+          "x": 5,
+          "y": 61,
+          "width": 288.61,
+          "height": 28,
+          "styles": {
+            "background-color": "rgba(255, 255, 255, 0.06)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "0",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "none",
+            "border-top-color": "rgba(255, 255, 255, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "none",
+            "border-right-color": "rgba(255, 255, 255, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "none",
+            "border-bottom-color": "rgba(255, 255, 255, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "none",
+            "border-left-color": "rgba(255, 255, 255, 1)",
+            "border-top-left-radius": "7px",
+            "border-top-right-radius": "7px",
+            "border-bottom-right-radius": "7px",
+            "border-bottom-left-radius": "7px"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Year - Month - Day",
+          "lines": 1,
+          "x": 11,
+          "y": 66,
+          "width": 126.3,
+          "height": 17,
+          "styles": {
+            "color": "rgba(188, 187, 187, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16.002px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "2026-12-16",
+          "lines": 1,
+          "x": 211.53,
+          "y": 66,
+          "width": 76.08,
+          "height": 17,
+          "styles": {
+            "color": "rgba(99, 97, 97, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16.002px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Item": {
       "box": {
-        "width": 292.38,
+        "width": 288.61,
         "height": 28
       },
       "styles": {
-        "width": "292.375px",
+        "width": "288.609px",
         "height": "28px",
         "min-height": "0px",
         "padding-top": "6px",
@@ -113,6 +352,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -123,6 +364,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -140,7 +382,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "292.375px",
+          "width": "288.609px",
           "height": "28px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -173,6 +415,8 @@
           "box-shadow": "none",
           "background-color": "rgba(255, 255, 255, 0.06)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(255, 255, 255, 1)",
           "font-size": "14px",
           "font-weight": "500",
@@ -183,6 +427,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "0",
           "transform": "none",
           "filter": "none",
@@ -198,17 +443,16 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable",
-        "Inter Variable Text Medium"
+        "Inter Variable"
       ]
     },
     "Label": {
       "box": {
-        "width": 280.38,
+        "width": 276.61,
         "height": 16
       },
       "styles": {
-        "width": "280.375px",
+        "width": "276.609px",
         "height": "16px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -241,6 +485,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(188, 187, 187, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -251,6 +497,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "\"opsz\" 14, \"wght\" 400",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -266,8 +513,7 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable",
-        "Inter Variable Text Medium"
+        "Inter Variable"
       ]
     }
   },
@@ -282,16 +528,16 @@
     },
     {
       "property": "opacity (sampled)",
-      "duration": 967,
-      "delay": 5,
+      "duration": 950,
+      "delay": 13,
       "easing": "sampled",
       "from": "1",
       "to": "1"
     },
     {
       "property": "scale (sampled)",
-      "duration": 967,
-      "delay": 5,
+      "duration": 950,
+      "delay": 13,
       "easing": "sampled",
       "from": "1",
       "to": "1"

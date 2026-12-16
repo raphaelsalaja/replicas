@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/keyboard-input",
-  "capturedAt": "2026-12-15T15:17:51.846Z",
+  "capturedAt": "2026-12-16T05:08:54.833Z",
   "parts": {
     "Kbd": {
       "box": {
-        "width": 26,
+        "width": 35.89,
         "height": 24
       },
       "styles": {
-        "width": "26px",
+        "width": "35.8906px",
         "height": "24px",
         "min-height": "24px",
         "padding-top": "0px",
@@ -73,18 +73,18 @@
         "text": false
       },
       "fonts": [
-        "Lucida Grande"
+        "Geist"
       ],
       "ground": "rgb(255, 255, 255)",
       "marks": [
         {
           "kind": "text",
           "tag": "span",
-          "text": "⌘",
+          "text": "Ctrl",
           "lines": 1,
           "x": 6,
           "y": 2.09,
-          "width": 14,
+          "width": 23.89,
           "height": 18,
           "styles": {
             "color": "rgba(23, 23, 23, 1)",

@@ -4,15 +4,15 @@
   "state": "placeholder",
   "theme": "light",
   "source": "https://kumo-ui.com/components/tag-input",
-  "capturedAt": "2026-11-24T12:23:44.287Z",
+  "capturedAt": "2026-12-16T05:09:38.777Z",
   "parts": {
     "Input": {
       "box": {
-        "width": 174,
+        "width": 218,
         "height": 25
       },
       "styles": {
-        "width": "174px",
+        "width": "218px",
         "height": "25px",
         "min-height": "auto",
         "padding-top": "2px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -72,7 +75,7 @@
           "right": "auto",
           "bottom": "auto",
           "left": "auto",
-          "width": "166px",
+          "width": "210px",
           "height": "17px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(23, 23, 23, 0.5)",
           "font-size": "14px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,32 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "input",
+          "text": "name@example.com",
+          "lines": 1,
+          "x": 4,
+          "y": 4,
+          "width": 138.51,
+          "height": 17,
+          "styles": {
+            "color": "rgba(23, 23, 23, 0.5)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "21px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

@@ -4,7 +4,7 @@
   "state": "off-focus-visible",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/switch",
-  "capturedAt": "2026-12-15T14:35:56.755Z",
+  "capturedAt": "2026-12-16T05:07:42.150Z",
   "parts": {
     "Track": {
       "box": {
@@ -40,11 +40,13 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.051) 0px 0px 0px 3px",
         "background-color": "rgba(232, 232, 232, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 24, 26, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,43 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "span",
+          "x": 2,
+          "y": 2,
+          "width": 12,
+          "height": 12,
+          "styles": {
+            "background-color": "rgba(255, 255, 255, 1)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(24, 24, 26, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(24, 24, 26, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(24, 24, 26, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(24, 24, 26, 1)",
+            "border-top-left-radius": "3.35544e+07px",
+            "border-top-right-radius": "3.35544e+07px",
+            "border-bottom-right-radius": "3.35544e+07px",
+            "border-bottom-left-radius": "3.35544e+07px"
+          },
+          "behind": "rgba(232, 232, 232, 1)"
+        }
+      ]
     }
   }
 }

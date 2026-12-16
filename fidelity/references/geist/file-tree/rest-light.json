@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/file-tree",
-  "capturedAt": "2026-12-15T15:18:06.374Z",
+  "capturedAt": "2026-12-16T05:09:36.855Z",
   "parts": {
     "Tree": {
       "box": {
@@ -576,7 +576,7 @@
           "lines": 1,
           "x": 116,
           "y": 117.5,
-          "width": 117,
+          "width": 117.02,
           "height": 17,
           "styles": {
             "color": "rgba(17, 17, 17, 1)",

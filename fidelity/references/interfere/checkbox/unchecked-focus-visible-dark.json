@@ -4,7 +4,7 @@
   "state": "unchecked-focus-visible",
   "theme": "dark",
   "source": "https://design.interfere.com/checkbox",
-  "capturedAt": "2026-11-24T11:07:06.157Z",
+  "capturedAt": "2026-12-16T05:07:33.276Z",
   "parts": {
     "Box": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 0.929)",
         "font-size": "15px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(255, 255, 255, 0.929)",
           "font-size": "15px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"ss03\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -129,7 +135,9 @@
         "children": 0,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(17, 17, 17)",
+      "marks": []
     }
   }
 }

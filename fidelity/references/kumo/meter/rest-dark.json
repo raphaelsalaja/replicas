@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/meter",
-  "capturedAt": "2026-11-24T10:57:33.114Z",
+  "capturedAt": "2026-12-16T05:09:23.510Z",
   "parts": {
     "Label": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(161, 161, 161, 1)",
         "font-size": "12px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "oklch(0.1 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Storage used",
+          "lines": 1,
+          "x": 0,
+          "y": 0,
+          "width": 75.47,
+          "height": 15,
+          "styles": {
+            "color": "rgba(161, 161, 161, 1)",
+            "font-size": "12px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Value": {
@@ -112,6 +141,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -122,6 +153,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "tabular-nums",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -179,6 +211,8 @@
         "box-shadow": "none",
         "background-color": "rgba(38, 38, 38, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -189,6 +223,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -244,6 +279,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "linear-gradient(to right, rgba(-21, 90, 235, 1) 0%, rgba(-21, 90, 235, 1) 50%, rgba(-21, 90, 235, 1) 100%)",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -254,6 +291,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

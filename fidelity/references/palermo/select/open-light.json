@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/single-select-filter",
-  "capturedAt": "2026-11-24T14:55:36.503Z",
+  "capturedAt": "2026-12-16T05:09:27.472Z",
   "parts": {
     "Popup": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.02) 0px 4px 5px 0px, rgba(0, 0, 0, 0.051) 0px 8px 32px 0px, rgba(0, 0, 0, 0.051) 0px 0px 0px 1px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,88 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "div",
+          "x": 4,
+          "y": 4,
+          "width": 241,
+          "height": 34,
+          "styles": {
+            "background-color": "rgba(245, 245, 245, 1)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(24, 24, 26, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(24, 24, 26, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(24, 24, 26, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(24, 24, 26, 1)",
+            "border-top-left-radius": "8px",
+            "border-top-right-radius": "8px",
+            "border-bottom-right-radius": "8px",
+            "border-bottom-left-radius": "8px"
+          },
+          "behind": "rgba(255, 255, 255, 1)"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Active",
+          "lines": 1,
+          "x": 12,
+          "y": 13,
+          "width": 39.19,
+          "height": 16,
+          "styles": {
+            "color": "rgba(24, 24, 26, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Pending",
+          "lines": 1,
+          "x": 12,
+          "y": 47,
+          "width": 50.91,
+          "height": 16,
+          "styles": {
+            "color": "rgba(24, 24, 26, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Item": {
@@ -112,6 +197,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 24, 26, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -122,6 +209,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

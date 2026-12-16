@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "light",
   "source": "https://vercel.com/geist/command-menu",
-  "capturedAt": "2026-12-15T15:18:14.015Z",
+  "capturedAt": "2026-12-16T05:09:58.579Z",
   "parts": {
     "Popup": {
       "box": {
@@ -419,7 +419,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",

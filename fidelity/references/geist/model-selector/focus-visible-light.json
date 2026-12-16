@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "light",
   "source": "https://v0.app/",
-  "capturedAt": "2026-12-15T15:18:42.456Z",
+  "capturedAt": "2026-12-16T05:11:32.292Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 1) 0px 0px 0px 1px, rgba(-1, 112, 243, 1) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(0, 0, 0, 0.078)",
@@ -98,7 +98,7 @@
           "lines": 1,
           "x": 31,
           "y": 5.33,
-          "width": 16.05,
+          "width": 16.03,
           "height": 17,
           "styles": {
             "color": "rgba(77, 77, 77, 1)",
@@ -119,9 +119,9 @@
           "tag": "span",
           "text": "Max",
           "lines": 1,
-          "x": 50.2,
+          "x": 50.19,
           "y": 5.33,
-          "width": 26.33,
+          "width": 26.34,
           "height": 17,
           "styles": {
             "color": "rgba(77, 77, 77, 1)",

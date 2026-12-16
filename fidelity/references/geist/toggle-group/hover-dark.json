@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "dark",
   "source": "https://vercel.com/geist/switch",
-  "capturedAt": "2026-12-15T15:17:42.371Z",
+  "capturedAt": "2026-12-16T05:08:22.689Z",
   "parts": {
     "Item": {
       "box": {
-        "width": 70.13,
+        "width": 70.14,
         "height": 28
       },
       "styles": {
-        "width": "70.125px",
+        "width": "70.1406px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -84,7 +84,7 @@
           "lines": 1,
           "x": 12,
           "y": 4.5,
-          "width": 46.13,
+          "width": 46.14,
           "height": 18,
           "styles": {
             "color": "rgba(237, 237, 237, 1)",

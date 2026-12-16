@@ -4,7 +4,7 @@
   "state": "primary-disabled",
   "theme": "dark",
   "source": "https://app.mintlify.com/login",
-  "capturedAt": "2026-11-24T04:10:02.060Z",
+  "capturedAt": "2026-12-16T05:08:52.129Z",
   "parts": {
     "Button": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.4) 0px 1px 2px 0.5px, rgba(0, 0, 0, 0.161) 0px 0px 0px 0.5px, rgba(255, 255, 255, 0.161) 0px 0px 0px 0.5px inset",
         "background-color": "rgba(252, 252, 252, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(32, 32, 32, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "0.5",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(25, 25, 25)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Continue",
+          "lines": 1,
+          "x": 163.8,
+          "y": 7,
+          "width": 60.41,
+          "height": 17,
+          "styles": {
+            "color": "rgba(32, 32, 32, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.014px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

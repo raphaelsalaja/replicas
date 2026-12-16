@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://clerk.com/docs/nextjs/getting-started/quickstart",
-  "capturedAt": "2026-11-24T13:48:33.491Z",
+  "capturedAt": "2026-12-16T05:09:05.854Z",
   "parts": {
     "List": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "12px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,69 @@
       },
       "fonts": [
         ""
+      ],
+      "ground": "rgb(19, 19, 22)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "a",
+          "text": "Guides",
+          "lines": 1,
+          "x": 0,
+          "y": 3,
+          "width": 39.38,
+          "height": 14,
+          "styles": {
+            "color": "rgba(147, 148, 161, 1)",
+            "font-size": "12px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 53.38,
+          "y": 5,
+          "width": 6,
+          "height": 10,
+          "styles": {
+            "ink": "rgba(66, 67, 77, 1)",
+            "opacity": "1"
+          },
+          "shape": "000000000288000000001993000000017830000000189400000000794000000006850000000069600000000696000000004860000000049810000000498100000000771000000000",
+          "svg": "<svg viewBox=\"0 0 10 10\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: rgb(66, 67, 77);\"><path d=\"m7.5.5-5 9\" style=\"fill: none; stroke: rgb(66, 67, 77); stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "a",
+          "text": "Getting started",
+          "lines": 1,
+          "x": 73.38,
+          "y": 3,
+          "width": 83.19,
+          "height": 14,
+          "styles": {
+            "color": "rgba(147, 148, 161, 1)",
+            "font-size": "12px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Crumb": {
@@ -112,6 +178,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(147, 148, 161, 1)",
         "font-size": "12px",
         "font-weight": "400",
@@ -122,73 +190,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
-        "opacity": "1",
-        "transform": "none",
-        "filter": "none",
-        "backdrop-filter": "none",
-        "transition-property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
-        "transition-duration": "0.15s",
-        "transition-timing-function": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "transition-delay": "0s"
-      },
-      "pseudo": {},
-      "layout": {
-        "children": 1,
-        "text": true
-      },
-      "fonts": [
-        ""
-      ]
-    },
-    "Current": {
-      "box": {
-        "width": 83.19,
-        "height": 20
-      },
-      "styles": {
-        "width": "83.1875px",
-        "height": "20px",
-        "min-height": "auto",
-        "padding-top": "0px",
-        "padding-right": "0px",
-        "padding-bottom": "0px",
-        "padding-left": "0px",
-        "row-gap": "normal",
-        "column-gap": "normal",
-        "border-top-width": "0px",
-        "border-right-width": "0px",
-        "border-bottom-width": "0px",
-        "border-left-width": "0px",
-        "border-top-style": "solid",
-        "border-right-style": "solid",
-        "border-bottom-style": "solid",
-        "border-left-style": "solid",
-        "border-top-color": "rgba(217, 217, 222, 1)",
-        "border-right-color": "rgba(217, 217, 222, 1)",
-        "border-bottom-color": "rgba(217, 217, 222, 1)",
-        "border-left-color": "rgba(217, 217, 222, 1)",
-        "border-top-left-radius": "0px",
-        "border-top-right-radius": "0px",
-        "border-bottom-right-radius": "0px",
-        "border-bottom-left-radius": "0px",
-        "corner-shape": "superellipse(1)",
-        "outline-width": "3px",
-        "outline-style": "none",
-        "outline-color": "rgba(147, 148, 161, 1)",
-        "outline-offset": "0px",
-        "box-shadow": "none",
-        "background-color": "rgba(0, 0, 0, 0)",
-        "background-image": "none",
-        "color": "rgba(147, 148, 161, 1)",
-        "font-size": "12px",
-        "font-weight": "400",
-        "font-style": "normal",
-        "line-height": "20px",
-        "letter-spacing": "normal",
-        "text-transform": "none",
-        "text-decoration-line": "none",
-        "font-feature-settings": "normal",
-        "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -246,6 +248,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "12px",
         "font-weight": "400",
@@ -256,6 +260,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

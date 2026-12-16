@@ -4,15 +4,15 @@
   "state": "sans-h1",
   "theme": "light",
   "source": "https://pro.aave.com/insights",
-  "capturedAt": "2026-11-24T14:59:24.606Z",
+  "capturedAt": "2026-12-16T05:11:55.015Z",
   "parts": {
     "Text": {
       "box": {
-        "width": 575.14,
+        "width": 611.31,
         "height": 33.59
       },
       "styles": {
-        "width": "575.141px",
+        "width": "611.312px",
         "height": "33.5938px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "28px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -70,7 +73,33 @@
         "text": true
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.980392 0.980392 0.980392)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "h1",
+          "text": "Insights",
+          "lines": 1,
+          "x": 0,
+          "y": -1,
+          "width": 98.64,
+          "height": 34,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "28px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "33.6px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

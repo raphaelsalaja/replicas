@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/pagination",
-  "capturedAt": "2026-11-24T10:57:56.098Z",
+  "capturedAt": "2026-12-16T05:09:34.330Z",
   "parts": {
     "Button": {
       "box": {
@@ -40,11 +40,13 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(-21, 90, 235, 1) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(15, 15, 15, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,24 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "oklch(0.205 0 none)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 18.5,
+          "y": 12.5,
+          "width": 6,
+          "height": 11,
+          "styles": {
+            "ink": "rgba(245, 245, 245, 1)",
+            "opacity": "1"
+          },
+          "shape": "894000000000048830000000001697200000000027972000000000279610000000003884000000004994000000388400000027961000002797200000169720000000783000000000",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" style=\"fill: rgb(245, 245, 245); stroke: none;\"><path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\" style=\"fill: rgb(245, 245, 245); stroke: none;\"/></svg>"
+        }
+      ]
     }
   }
 }

@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/label",
-  "capturedAt": "2026-11-24T12:28:33.853Z",
+  "capturedAt": "2026-12-16T05:09:57.338Z",
   "parts": {
     "Label": {
       "box": {
-        "width": 180.2,
+        "width": 180.19,
         "height": 21
       },
       "styles": {
-        "width": "180.203px",
+        "width": "180.188px",
         "height": "21px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "oklch(0.1 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "label",
+          "text": "Default Label",
+          "lines": 1,
+          "x": 0,
+          "y": 2,
+          "width": 88.28,
+          "height": 17,
+          "styles": {
+            "color": "rgba(245, 245, 245, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "21px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

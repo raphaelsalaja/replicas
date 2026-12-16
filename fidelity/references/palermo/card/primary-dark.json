@@ -4,7 +4,7 @@
   "state": "primary",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/card",
-  "capturedAt": "2026-11-25T05:09:12.297Z",
+  "capturedAt": "2026-12-16T05:07:30.730Z",
   "parts": {
     "Card": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 4px 4px 0px, rgba(0, 0, 0, 0) 0px 4px 80px 8px, rgba(214, 213, 212, 0.122) 0px 0px 0px 1px",
         "background-color": "rgba(23, 22, 21, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,55 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(23, 22, 21)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Share of voice",
+          "lines": 1,
+          "x": 16,
+          "y": 17,
+          "width": 119.14,
+          "height": 21,
+          "styles": {
+            "color": "rgba(236, 235, 233, 1)",
+            "font-size": "18px",
+            "font-weight": "600",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "-0.25px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Your brand appeared in 38% of ChatGPT answers about project management tools this week.",
+          "lines": 2,
+          "x": 16,
+          "y": 45,
+          "width": 345.67,
+          "height": 34,
+          "styles": {
+            "color": "rgba(170, 168, 165, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Title": {
@@ -112,6 +164,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "18px",
         "font-weight": "600",
@@ -122,6 +176,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -179,6 +234,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(170, 168, 165, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -189,6 +246,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

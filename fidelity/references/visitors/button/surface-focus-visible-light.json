@@ -4,7 +4,7 @@
   "state": "surface-focus-visible",
   "theme": "light",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-24T02:11:29.929Z",
+  "capturedAt": "2026-12-16T05:14:39.906Z",
   "parts": {
     "Button": {
       "box": {
@@ -40,11 +40,13 @@
         "corner-shape": "superellipse(1.125)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 1) 0px 0px 0px 4px, rgba(218, 217, 252, 1) 0px 0px 0px 6px, rgba(0, 0, 0, 0.078) 0px 1px 1px 0px, rgba(0, 0, 0, 0.051) 0px 0px 0px 1px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 25, 37, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Today",
+          "lines": 1,
+          "x": 10,
+          "y": 7,
+          "width": 39.22,
+          "height": 17,
+          "styles": {
+            "color": "rgba(24, 25, 37, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 58.5,
+          "y": 9.75,
+          "width": 9.5,
+          "height": 12.5,
+          "styles": {
+            "ink": "rgba(153, 153, 153, 1)",
+            "opacity": "1"
+          },
+          "shape": "000038920000000588983000016961278600389600016972982000000487110000000011210000000022983000000587278600016961016972389600000488982000000027710000",
+          "svg": "<svg viewBox=\"0 0 16 16\" aria-label=\"Chevron Up Down\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M4 9.5L8 13.5L12 9.5\" style=\"fill: none; stroke: rgb(153, 153, 153); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M4 6.5L8 2.5L12 6.5\" style=\"fill: none; stroke: rgb(153, 153, 153); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        }
       ]
     }
   }

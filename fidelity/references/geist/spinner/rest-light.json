@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/spinner",
-  "capturedAt": "2026-12-15T15:18:00.089Z",
+  "capturedAt": "2026-12-16T05:09:19.108Z",
   "parts": {
     "Spinner": {
       "box": {
@@ -461,7 +461,7 @@
         "font-feature-settings": "\"calt\" 0, \"rlig\", \"ss11\"",
         "font-variation-settings": "normal",
         "font-variant-numeric": "normal",
-        "opacity": "0.235",
+        "opacity": "0.178283",
         "transform": "matrix(1, 0, 0, 1, 5.84, 0)",
         "filter": "none",
         "backdrop-filter": "none",

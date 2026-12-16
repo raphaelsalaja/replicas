@@ -4,7 +4,7 @@
   "state": "medium",
   "theme": "light",
   "source": "https://previews.clerkstage.dev/user-button",
-  "capturedAt": "2026-11-24T02:24:37.399Z",
+  "capturedAt": "2026-12-16T05:08:44.633Z",
   "parts": {
     "Avatar": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0.41)",
         "background-image": "none",
+        "background-clip": "padding-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(33, 33, 38, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,85 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(247, 247, 248)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "img",
+          "x": 0,
+          "y": 0,
+          "width": 28,
+          "height": 28,
+          "styles": {
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "box",
+          "tag": "span",
+          "x": -35,
+          "y": 0,
+          "width": 35,
+          "height": 28,
+          "styles": {
+            "background-color": "rgba(255, 255, 255, 0.361)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(47, 48, 55, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(47, 48, 55, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(47, 48, 55, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(47, 48, 55, 1)",
+            "border-top-left-radius": "0px",
+            "border-top-right-radius": "0px",
+            "border-bottom-right-radius": "0px",
+            "border-bottom-left-radius": "0px"
+          }
+        },
+        {
+          "kind": "box",
+          "tag": "span::after",
+          "x": 0,
+          "y": 0,
+          "width": 28,
+          "height": 28,
+          "styles": {
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "2px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(255, 255, 255, 0.361)",
+            "border-right-width": "2px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(255, 255, 255, 0.361)",
+            "border-bottom-width": "2px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(255, 255, 255, 0.361)",
+            "border-left-width": "2px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(255, 255, 255, 0.361)",
+            "border-top-left-radius": "50%",
+            "border-top-right-radius": "50%",
+            "border-bottom-right-radius": "50%",
+            "border-bottom-left-radius": "50%"
+          }
+        }
+      ]
     }
   }
 }

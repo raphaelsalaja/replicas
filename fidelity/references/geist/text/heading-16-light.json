@@ -4,15 +4,15 @@
   "state": "heading-16",
   "theme": "light",
   "source": "https://vercel.com/geist/typography",
-  "capturedAt": "2026-12-15T15:18:44.767Z",
+  "capturedAt": "2026-12-16T05:11:42.210Z",
   "parts": {
     "Text": {
       "box": {
-        "width": 525.52,
+        "width": 525.56,
         "height": 24
       },
       "styles": {
-        "width": "525.516px",
+        "width": "525.562px",
         "height": "24px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -73,7 +73,6 @@
         "text": true
       },
       "fonts": [
-        "Geist",
         "Geist"
       ],
       "ground": "rgb(250, 250, 250)",
@@ -106,9 +105,9 @@
           "tag": "strong",
           "text": "with Subtle",
           "lines": 1,
-          "x": 83.81,
+          "x": 83.83,
           "y": 1,
-          "width": 81.84,
+          "width": 81.86,
           "height": 21,
           "styles": {
             "color": "rgba(77, 77, 77, 1)",

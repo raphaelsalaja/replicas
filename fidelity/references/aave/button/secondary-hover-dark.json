@@ -4,15 +4,15 @@
   "state": "secondary-hover",
   "theme": "dark",
   "source": "https://pro.aave.com",
-  "capturedAt": "2026-11-25T05:10:12.554Z",
+  "capturedAt": "2026-12-16T05:07:36.939Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 85,
+        "width": 83.31,
         "height": 36
       },
       "styles": {
-        "width": "85px",
+        "width": "83.3125px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 2px 4px 0px, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px",
         "background-color": "rgba(31, 30, 30, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -72,7 +75,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "85px",
+          "width": "83.3125px",
           "height": "36px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(255, 255, 255, 0.04)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(255, 255, 255, 1)",
           "font-size": "14px",
           "font-weight": "500",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -130,7 +136,33 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.0627451 0.0588235 0.0588235)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Deny All",
+          "lines": 1,
+          "x": 14,
+          "y": 9,
+          "width": 55.31,
+          "height": 17,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

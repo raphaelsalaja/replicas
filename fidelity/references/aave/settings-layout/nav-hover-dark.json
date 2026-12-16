@@ -4,7 +4,7 @@
   "state": "nav-hover",
   "theme": "dark",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T02:01:14.074Z",
+  "capturedAt": "2026-12-16T05:07:09.871Z",
   "parts": {
     "NavItem": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 0.06)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "\"opsz\" 16, \"wght\" 500",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -70,7 +73,47 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.0627451 0.0588235 0.0588235)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 11.38,
+          "y": 10.38,
+          "width": 15.25,
+          "height": 15.25,
+          "styles": {
+            "ink": "rgba(255, 255, 255, 1)",
+            "opacity": "1"
+          },
+          "shape": "001589985000028510015710183026720470550183481064810450063027900271181008900059940009810001100027551588984064078510016870017620026710000478974000",
+          "svg": "<svg viewBox=\"0 0 18 18\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M9 16C5.134 16 2 12.866 2 9C2 5.134 5.134 2 9 2C12.866 2 16 5.134 16 9C16 12.866 12.866 16 9 16Z\" style=\"fill: none; stroke: rgb(255, 255, 255); stroke-width: 1.25px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M9 9.72414C7.6669 9.72414 6.58621 8.64343 6.58621 7.31034C6.58621 5.97724 7.6669 4.89655 9 4.89655C10.3331 4.89655 11.4138 5.97724 11.4138 7.31034C11.4138 8.64343 10.3331 9.72414 9 9.72414Z\" style=\"fill: none; stroke: rgb(255, 255, 255); stroke-width: 1.25px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M4.43902 13.8276C5.66409 12.7744 7.25768 12.1379 8.99993 12.1379C10.7422 12.1379 12.3358 12.7744 13.5608 13.8276\" style=\"fill: none; stroke: rgb(255, 255, 255); stroke-width: 1.25px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Account",
+          "lines": 1,
+          "x": 36,
+          "y": 9,
+          "width": 55.63,
+          "height": 17,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

@@ -4,7 +4,7 @@
   "state": "display",
   "theme": "dark",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-24T15:29:16.278Z",
+  "capturedAt": "2026-12-16T05:24:09.497Z",
   "parts": {
     "Text": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(234, 234, 235, 1)",
         "font-size": "36px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(20, 20, 31)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "Everything you need to understand your visitors",
+          "lines": 2,
+          "x": 68.16,
+          "y": 0,
+          "width": 375.69,
+          "height": 88,
+          "styles": {
+            "color": "rgba(234, 234, 235, 1)",
+            "font-size": "36px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "44px",
+            "letter-spacing": "-1.8px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

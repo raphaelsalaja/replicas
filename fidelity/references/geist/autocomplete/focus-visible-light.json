@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "light",
   "source": "https://vercel.com/geist/combobox",
-  "capturedAt": "2026-12-15T15:18:09.608Z",
+  "capturedAt": "2026-12-16T05:09:45.575Z",
   "parts": {
     "Input": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.341) 0px 0px 0px 1px, rgba(0, 0, 0, 0.161) 0px 0px 0px 4px",
         "background-color": "rgba(255, 255, 255, 1)",

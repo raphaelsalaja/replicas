@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://app.mintlify.com/login",
-  "capturedAt": "2026-11-24T03:40:00.783Z",
+  "capturedAt": "2026-12-16T05:09:10.773Z",
   "parts": {
     "Line": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(49, 49, 49, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(49, 49, 49, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,9 @@
         "children": 0,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(25, 25, 25)",
+      "marks": []
     }
   }
 }

@@ -4,15 +4,15 @@
   "state": "trigger-focus-visible",
   "theme": "dark",
   "source": "https://vercel.com/geist/menu",
-  "capturedAt": "2026-12-15T15:17:45.829Z",
+  "capturedAt": "2026-12-16T05:08:32.499Z",
   "parts": {
     "Trigger": {
       "box": {
-        "width": 81.53,
+        "width": 81.55,
         "height": 36
       },
       "styles": {
-        "width": "81.5312px",
+        "width": "81.5469px",
         "height": "36px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(10, 10, 10, 1) 0px 0px 0px 2px, rgba(82, 168, 255, 1) 0px 0px 0px 4px",
         "background-color": "rgba(237, 237, 237, 1)",
@@ -84,7 +84,7 @@
           "lines": 1,
           "x": 16,
           "y": 8.5,
-          "width": 49.53,
+          "width": 49.55,
           "height": 18,
           "styles": {
             "color": "rgba(10, 10, 10, 1)",

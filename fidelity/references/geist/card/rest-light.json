@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/fieldset",
-  "capturedAt": "2026-12-15T15:17:58.665Z",
+  "capturedAt": "2026-12-16T05:09:14.320Z",
   "parts": {
     "Card": {
       "box": {
@@ -205,9 +205,9 @@
         {
           "kind": "box",
           "tag": "button",
-          "x": 682.42,
+          "x": 682.44,
           "y": 108,
-          "width": 117.58,
+          "width": 117.56,
           "height": 32,
           "styles": {
             "background-color": "rgba(23, 23, 23, 1)",
@@ -240,9 +240,9 @@
           "tag": "span",
           "text": "Save Changes",
           "lines": 1,
-          "x": 694.42,
+          "x": 694.44,
           "y": 115,
-          "width": 93.58,
+          "width": 93.56,
           "height": 18,
           "styles": {
             "color": "rgba(255, 255, 255, 1)",

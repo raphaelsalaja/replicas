@@ -4,15 +4,15 @@
   "state": "copy-13",
   "theme": "dark",
   "source": "https://vercel.com/geist/typography",
-  "capturedAt": "2026-12-15T15:18:46.187Z",
+  "capturedAt": "2026-12-16T05:11:48.223Z",
   "parts": {
     "Text": {
       "box": {
-        "width": 365.8,
+        "width": 365.78,
         "height": 18
       },
       "styles": {
-        "width": "365.797px",
+        "width": "365.781px",
         "height": "18px",
         "min-height": "0px",
         "padding-top": "0px",

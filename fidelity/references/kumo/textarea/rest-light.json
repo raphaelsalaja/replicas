@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://kumo-ui.com/components/input-area",
-  "capturedAt": "2026-11-24T03:58:55.257Z",
+  "capturedAt": "2026-12-16T05:08:18.404Z",
   "parts": {
     "Textarea": {
       "box": {
-        "width": 199,
+        "width": 219,
         "height": 79
       },
       "styles": {
-        "width": "199px",
+        "width": "219px",
         "height": "79px",
         "min-height": "auto",
         "padding-top": "8px",
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(10, 10, 10, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -72,7 +75,7 @@
           "right": "auto",
           "bottom": "auto",
           "left": "auto",
-          "width": "175px",
+          "width": "195px",
           "height": "21px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(161, 161, 161, 1)",
           "font-size": "14px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,32 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "oklch(0.9875 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "textarea",
+          "text": "Add notes...",
+          "lines": 1,
+          "x": 12,
+          "y": 10,
+          "width": 79.5,
+          "height": 17,
+          "styles": {
+            "color": "rgba(161, 161, 161, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "21px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

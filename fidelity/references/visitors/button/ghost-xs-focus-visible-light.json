@@ -4,15 +4,15 @@
   "state": "ghost-xs-focus-visible",
   "theme": "light",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-24T02:11:49.212Z",
+  "capturedAt": "2026-12-16T05:14:49.049Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 77.08,
+        "width": 77.06,
         "height": 24
       },
       "styles": {
-        "width": "77.0781px",
+        "width": "77.0625px",
         "height": "24px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -40,11 +40,13 @@
         "corner-shape": "superellipse(1.125)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 1) 0px 0px 0px 4px, rgba(218, 217, 252, 1) 0px 0px 0px 6px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(0, 0, 0, 0.031)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(102, 102, 102, 1)",
         "font-size": "12px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Realtime",
+          "lines": 1,
+          "x": 8,
+          "y": 4,
+          "width": 47.06,
+          "height": 15,
+          "styles": {
+            "color": "rgba(102, 102, 102, 1)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 62.38,
+          "y": 7.38,
+          "width": 5.38,
+          "height": 9.25,
+          "styles": {
+            "ink": "rgba(102, 102, 102, 1)",
+            "opacity": "1"
+          },
+          "shape": "896300000000297951000000004979400000000159963000000003979510000000049793000000159993000004979400000369951000015979300000497940000000695100000000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M6 12L10 8L6 4\" style=\"fill: none; stroke: rgb(102, 102, 102); stroke-width: 1.25px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        }
       ]
     }
   }

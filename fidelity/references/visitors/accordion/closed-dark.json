@@ -4,7 +4,7 @@
   "state": "closed",
   "theme": "dark",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-25T05:21:20.301Z",
+  "capturedAt": "2026-12-16T05:13:26.954Z",
   "parts": {
     "Item": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(24, 25, 37, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(187, 188, 195, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(20, 20, 31)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Is Visitors GDPR compliant?",
+          "lines": 1,
+          "x": 16,
+          "y": 12,
+          "width": 202.72,
+          "height": 20,
+          "styles": {
+            "color": "rgba(234, 234, 235, 1)",
+            "font-size": "16px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 511,
+          "y": 17,
+          "width": 10,
+          "height": 6,
+          "styles": {
+            "ink": "rgba(149, 128, 255, 1)",
+            "opacity": "1"
+          },
+          "shape": "580000000184995000000698998200002997698700007994198930058980058980198930007995698700002998998200000698995000000198980000000058930000000006700000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M4 6L8 10L12 6\" style=\"fill: none; stroke: rgb(149, 128, 255); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        }
       ]
     },
     "Trigger": {
@@ -112,6 +155,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(234, 234, 235, 1)",
         "font-size": "16px",
         "font-weight": "500",
@@ -122,6 +167,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

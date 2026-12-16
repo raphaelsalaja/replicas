@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://design.interfere.com/input-otp",
-  "capturedAt": "2026-12-15T14:38:33.444Z",
+  "capturedAt": "2026-12-16T05:12:24.741Z",
   "parts": {
     "Slot": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 144, 255, 1) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 129, 253, 0.42) 0px 0px 0px 1.5px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(0, 119, 255, 0.227)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(59, 158, 255, 1)",
         "font-size": "15px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,9 @@
         "children": 0,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(17, 17, 17)",
+      "marks": []
     }
   }
 }

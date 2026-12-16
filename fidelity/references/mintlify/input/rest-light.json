@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://app.mintlify.com/login",
-  "capturedAt": "2026-11-25T05:09:00.666Z",
+  "capturedAt": "2026-12-16T05:07:04.392Z",
   "parts": {
     "Input": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(32, 32, 32, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(112, 112, 112, 1)",
           "font-size": "14px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(252, 252, 252)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "input",
+          "text": "name@email.com",
+          "lines": 1,
+          "x": 8,
+          "y": 7.5,
+          "width": 117.64,
+          "height": 17,
+          "styles": {
+            "color": "rgba(112, 112, 112, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.014px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Frame": {
@@ -172,6 +204,8 @@
         "box-shadow": "none",
         "background-color": "rgba(252, 252, 252, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -182,6 +216,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -232,6 +267,8 @@
           "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.122) 0px 1px 2px -0.5px, rgba(0, 0, 0, 0.161) 0px 0px 0px 0.5px, rgba(255, 255, 255, 0.8) 0px 0px 0px 0.5px inset",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(0, 0, 0, 1)",
           "font-size": "16px",
           "font-weight": "400",
@@ -242,6 +279,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",

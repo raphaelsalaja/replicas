@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/dialog",
-  "capturedAt": "2026-11-24T11:53:02.433Z",
+  "capturedAt": "2026-12-16T05:09:08.473Z",
   "parts": {
     "Popup": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(51, 51, 51, 1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.031) 0px 20px 25px -5px, rgba(0, 0, 0, 0.031) 0px 8px 10px -6px",
         "background-color": "rgba(15, 15, 15, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,15 +74,78 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "oklch(0.1 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "Modal Title",
+          "lines": 1,
+          "x": 32,
+          "y": 33,
+          "width": 127.2,
+          "height": 29,
+          "styles": {
+            "color": "rgba(245, 245, 245, 1)",
+            "font-size": "24px",
+            "font-weight": "600",
+            "font-style": "normal",
+            "line-height": "32px",
+            "letter-spacing": "-0.16px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 329.63,
+          "y": 45.63,
+          "width": 8.75,
+          "height": 8.75,
+          "styles": {
+            "ink": "rgba(245, 245, 245, 1)",
+            "opacity": "1"
+          },
+          "shape": "930000000057393000000592039300005920003930059200000393592000000037820000000058930000000592393000005920039300059200003930592000000393720000000036",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" style=\"fill: rgb(245, 245, 245); stroke: none;\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\" style=\"fill: rgb(245, 245, 245); stroke: none;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          "lines": 3,
+          "x": 32,
+          "y": 86,
+          "width": 319.3,
+          "height": 68,
+          "styles": {
+            "color": "rgba(161, 161, 161, 1)",
+            "font-size": "16px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "-0.16px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Title": {
       "box": {
-        "width": 127.19,
+        "width": 127.2,
         "height": 32
       },
       "styles": {
-        "width": "127.188px",
+        "width": "127.203px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -112,6 +178,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "24px",
         "font-weight": "600",
@@ -122,6 +190,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

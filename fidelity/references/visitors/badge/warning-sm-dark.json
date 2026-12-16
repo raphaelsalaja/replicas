@@ -4,15 +4,15 @@
   "state": "warning-sm",
   "theme": "dark",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-25T05:20:49.298Z",
+  "capturedAt": "2026-12-16T05:13:11.388Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 39.73,
+        "width": 38.98,
         "height": 18
       },
       "styles": {
-        "width": "39.7344px",
+        "width": "38.9844px",
         "height": "18px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 166, 0, 0.078)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 166, 0, 1)",
         "font-size": "12px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(20, 20, 31)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "-20%",
+          "lines": 1,
+          "x": 5,
+          "y": 1,
+          "width": 28.98,
+          "height": 15,
+          "styles": {
+            "color": "rgba(255, 166, 0, 1)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://vercel.com/geist/empty-state",
-  "capturedAt": "2026-12-15T15:17:56.250Z",
+  "capturedAt": "2026-12-16T05:09:05.687Z",
   "parts": {
     "Frame": {
       "box": {
@@ -154,7 +154,7 @@
           "lines": 1,
           "x": 257.52,
           "y": 160,
-          "width": 296.97,
+          "width": 296.95,
           "height": 18,
           "styles": {
             "color": "rgba(161, 161, 161, 1)",

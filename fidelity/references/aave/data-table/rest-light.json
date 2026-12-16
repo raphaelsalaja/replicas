@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://pro.aave.com/insights",
-  "capturedAt": "2026-11-24T14:38:26.892Z",
+  "capturedAt": "2026-12-16T05:10:59.733Z",
   "parts": {
     "Sort": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "11px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -70,7 +73,47 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 1 1 1)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Total Deposits",
+          "lines": 1,
+          "x": 0,
+          "y": -2,
+          "width": 92.59,
+          "height": 14,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "11px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "11px",
+            "letter-spacing": "normal",
+            "text-transform": "uppercase",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 98.38,
+          "y": 0.75,
+          "width": 6.25,
+          "height": 9.5,
+          "styles": {
+            "ink": "rgba(0, 0, 0, 1)",
+            "opacity": "1"
+          },
+          "shape": "000034520000002444544100244442244431654200013554110000000010000000000000000000000000341000000242988400015888389995799972003788986200000048920000",
+          "svg": "<svg viewBox=\"0 0 7 10\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M1 3L3.4 1L5.8 3\" style=\"fill: none; stroke: rgb(0, 0, 0); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; opacity: 0.5;\"/><path d=\"M1 7L3.4 9L5.8 7\" style=\"fill: none; stroke: rgb(0, 0, 0); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        }
       ]
     }
   }

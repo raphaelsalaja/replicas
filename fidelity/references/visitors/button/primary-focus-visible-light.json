@@ -4,7 +4,7 @@
   "state": "primary-focus-visible",
   "theme": "light",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-24T02:11:39.490Z",
+  "capturedAt": "2026-12-16T05:14:43.601Z",
   "parts": {
     "Button": {
       "box": {
@@ -40,11 +40,13 @@
         "corner-shape": "superellipse(1.125)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 1) 0px 0px 0px 4px, rgba(218, 217, 252, 1) 0px 0px 0px 6px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(145, 141, 246, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Start 14 day free trial",
+          "lines": 1,
+          "x": 10,
+          "y": 7,
+          "width": 133.09,
+          "height": 17,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

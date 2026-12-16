@@ -4,15 +4,15 @@
   "state": "segmented-focus-visible",
   "theme": "dark",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-24T02:29:30.683Z",
+  "capturedAt": "2026-12-16T05:17:26.957Z",
   "parts": {
     "Tab": {
       "box": {
-        "width": 84.34,
+        "width": 84.33,
         "height": 32
       },
       "styles": {
-        "width": "84.3438px",
+        "width": "84.3281px",
         "height": "32px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(43, 127, 261, 0.3) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(234, 234, 235, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,65 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(20, 20, 31)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "span",
+          "x": 0,
+          "y": 0,
+          "width": 84.33,
+          "height": 32,
+          "styles": {
+            "background-color": "rgba(204, 207, 255, 0.102)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(234, 234, 235, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(234, 234, 235, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(234, 234, 235, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(234, 234, 235, 1)",
+            "border-top-left-radius": "3.35544e+07px",
+            "border-top-right-radius": "3.35544e+07px",
+            "border-bottom-right-radius": "3.35544e+07px",
+            "border-bottom-left-radius": "3.35544e+07px"
+          },
+          "behind": "rgba(20, 20, 31, 1)"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Monthly",
+          "lines": 1,
+          "x": 16,
+          "y": 7,
+          "width": 52.33,
+          "height": 17,
+          "styles": {
+            "color": "rgba(234, 234, 235, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

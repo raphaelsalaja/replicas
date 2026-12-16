@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "dark",
   "source": "https://vercel.com/geist/sheet",
-  "capturedAt": "2026-12-15T15:17:51.867Z",
+  "capturedAt": "2026-12-16T05:08:49.983Z",
   "parts": {
     "Popup": {
       "box": {
@@ -84,7 +84,7 @@
           "lines": 1,
           "x": 24,
           "y": 26,
-          "width": 93.17,
+          "width": 93.2,
           "height": 23,
           "styles": {
             "color": "rgba(237, 237, 237, 1)",
@@ -149,7 +149,7 @@
         {
           "kind": "box",
           "tag": "button",
-          "x": 347.67,
+          "x": 347.66,
           "y": 636,
           "width": 69.22,
           "height": 36,
@@ -184,7 +184,7 @@
           "tag": "span",
           "text": "Close",
           "lines": 1,
-          "x": 363.67,
+          "x": 363.66,
           "y": 644.5,
           "width": 37.22,
           "height": 18,
@@ -205,9 +205,9 @@
         {
           "kind": "box",
           "tag": "button",
-          "x": 424.89,
+          "x": 424.88,
           "y": 636,
-          "width": 63.11,
+          "width": 63.13,
           "height": 36,
           "styles": {
             "background-color": "rgba(237, 237, 237, 1)",
@@ -240,9 +240,9 @@
           "tag": "span",
           "text": "Next",
           "lines": 1,
-          "x": 440.89,
+          "x": 440.88,
           "y": 644.5,
-          "width": 31.11,
+          "width": 31.13,
           "height": 18,
           "styles": {
             "color": "rgba(10, 10, 10, 1)",

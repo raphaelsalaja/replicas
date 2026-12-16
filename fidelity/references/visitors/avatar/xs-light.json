@@ -4,7 +4,7 @@
   "state": "xs",
   "theme": "light",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-25T05:19:28.556Z",
+  "capturedAt": "2026-12-16T05:12:28.435Z",
   "parts": {
     "Avatar": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(102, 102, 102, 1)",
         "font-size": "8px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -66,10 +69,24 @@
       },
       "pseudo": {},
       "layout": {
-        "children": 2,
+        "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "img",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16,
+          "styles": {
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

@@ -4,15 +4,15 @@
   "state": "primary",
   "theme": "dark",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-25T05:08:55.400Z",
+  "capturedAt": "2026-12-16T05:07:05.753Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 151.64,
+        "width": 153.09,
         "height": 32
       },
       "styles": {
-        "width": "151.641px",
+        "width": "153.094px",
         "height": "32px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(149, 128, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(20, 20, 31)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Start 14 day free trial",
+          "lines": 1,
+          "x": 10,
+          "y": 7,
+          "width": 133.09,
+          "height": 17,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

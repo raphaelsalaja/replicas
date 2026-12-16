@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://v0.app/",
-  "capturedAt": "2026-12-15T15:18:32.174Z",
+  "capturedAt": "2026-12-16T05:11:05.063Z",
   "parts": {
     "Frame": {
       "box": {
@@ -121,7 +121,7 @@
           "lines": 1,
           "x": 44,
           "y": 72.33,
-          "width": 16.05,
+          "width": 16.03,
           "height": 17,
           "styles": {
             "color": "rgba(77, 77, 77, 1)",
@@ -142,9 +142,9 @@
           "tag": "span",
           "text": "Max",
           "lines": 1,
-          "x": 63.2,
+          "x": 63.19,
           "y": 72.33,
-          "width": 26.33,
+          "width": 26.34,
           "height": 17,
           "styles": {
             "color": "rgba(77, 77, 77, 1)",

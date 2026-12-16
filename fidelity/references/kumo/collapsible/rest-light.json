@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://kumo-ui.com/components/collapsible",
-  "capturedAt": "2026-11-24T12:28:37.069Z",
+  "capturedAt": "2026-12-16T05:09:59.867Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "oklch(0.9875 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "What is Kumo?",
+          "lines": 1,
+          "x": 0,
+          "y": 2,
+          "width": 99.56,
+          "height": 17,
+          "styles": {
+            "color": "rgba(23, 23, 23, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "21px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 107.25,
+          "y": 8.38,
+          "width": 8.63,
+          "height": 5,
+          "styles": {
+            "ink": "rgba(23, 23, 23, 1)",
+            "opacity": "1"
+          },
+          "shape": "830000000056870000000187683000000585299100002991058500006830018720028700006990189400000683576000000287872000000079950000000018700000000004300000",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" style=\"fill: rgb(23, 23, 23); stroke: none;\"><path d=\"M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z\" style=\"fill: rgb(23, 23, 23); stroke: none;\"/></svg>"
+        }
       ]
     }
   }

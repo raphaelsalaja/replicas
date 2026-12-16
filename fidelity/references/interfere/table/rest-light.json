@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://design.interfere.com/table",
-  "capturedAt": "2026-11-24T10:53:46.771Z",
+  "capturedAt": "2026-12-16T05:08:03.167Z",
   "parts": {
     "HeaderRow": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0.875)",
         "font-size": "15px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "tabular-nums",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,15 +74,110 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "th",
+          "text": "Problem",
+          "lines": 1,
+          "x": 12,
+          "y": 9.75,
+          "width": 47.52,
+          "height": 15,
+          "styles": {
+            "color": "rgba(0, 0, 0, 0.608)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "tabular-nums",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "th",
+          "text": "Status",
+          "lines": 1,
+          "x": 350.39,
+          "y": 9.75,
+          "width": 36.48,
+          "height": 15,
+          "styles": {
+            "color": "rgba(0, 0, 0, 0.608)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "tabular-nums",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "th",
+          "text": "Sessions",
+          "lines": 1,
+          "x": 508.27,
+          "y": 9.75,
+          "width": 51.69,
+          "height": 15,
+          "styles": {
+            "color": "rgba(0, 0, 0, 0.608)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "tabular-nums",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "th",
+          "text": "First seen",
+          "lines": 1,
+          "x": 606.94,
+          "y": 9.75,
+          "width": 56.3,
+          "height": 15,
+          "styles": {
+            "color": "rgba(0, 0, 0, 0.608)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "tabular-nums",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Head": {
       "box": {
-        "width": 201.34,
+        "width": 338.39,
         "height": 36
       },
       "styles": {
-        "width": "201.344px",
+        "width": "338.391px",
         "height": "36px",
         "min-height": "0px",
         "padding-top": "8px",
@@ -112,6 +210,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0.608)",
         "font-size": "12px",
         "font-weight": "500",
@@ -122,6 +222,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "tabular-nums",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -142,11 +243,11 @@
     },
     "Cell": {
       "box": {
-        "width": 201.34,
+        "width": 338.39,
         "height": 41
       },
       "styles": {
-        "width": "201.344px",
+        "width": "338.391px",
         "height": "41px",
         "min-height": "0px",
         "padding-top": "10px",
@@ -179,6 +280,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0.875)",
         "font-size": "13px",
         "font-weight": "400",
@@ -189,6 +292,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "tabular-nums",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

@@ -4,15 +4,15 @@
   "state": "body",
   "theme": "dark",
   "source": "https://pro.aave.com/insights",
-  "capturedAt": "2026-11-24T14:59:40.306Z",
+  "capturedAt": "2026-12-16T05:12:06.779Z",
   "parts": {
     "Text": {
       "box": {
-        "width": 575.14,
+        "width": 611.31,
         "height": 18.89
       },
       "styles": {
-        "width": "575.141px",
+        "width": "611.312px",
         "height": "18.8906px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(143, 142, 142, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.0627451 0.0588235 0.0588235)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Overview of protocol activity and performance",
+          "lines": 1,
+          "x": 0,
+          "y": 0,
+          "width": 308.42,
+          "height": 17,
+          "styles": {
+            "color": "rgba(143, 142, 142, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18.9px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

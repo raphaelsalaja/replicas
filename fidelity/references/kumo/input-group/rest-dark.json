@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/input-group",
-  "capturedAt": "2026-11-24T12:57:01.708Z",
+  "capturedAt": "2026-12-16T05:10:12.930Z",
   "parts": {
     "Group": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(51, 51, 51, 1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(23, 23, 23, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,102 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "oklch(0.1 0 0)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "input",
+          "x": 0,
+          "y": 0,
+          "width": 48.63,
+          "height": 36,
+          "styles": {
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(51, 51, 51, 1) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(245, 245, 245, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(245, 245, 245, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(245, 245, 245, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(245, 245, 245, 1)",
+            "border-top-left-radius": "0px",
+            "border-top-right-radius": "0px",
+            "border-bottom-right-radius": "0px",
+            "border-bottom-left-radius": "0px"
+          },
+          "behind": "rgba(23, 23, 23, 1)"
+        },
+        {
+          "kind": "text",
+          "tag": "input",
+          "text": "kumo",
+          "lines": 1,
+          "x": 12,
+          "y": 9.5,
+          "width": 36.62,
+          "height": 17,
+          "styles": {
+            "color": "rgba(245, 245, 245, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "21px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": ".workers.dev",
+          "lines": 1,
+          "x": 48.63,
+          "y": 9.5,
+          "width": 85.69,
+          "height": 17,
+          "styles": {
+            "color": "rgba(161, 161, 161, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "21px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 263.63,
+          "y": 10.63,
+          "width": 14.75,
+          "height": 14.75,
+          "styles": {
+            "ink": "rgba(164, 244, 206, 1)",
+            "opacity": "1"
+          },
+          "shape": "000478873000017632237710074222222570462222222273732222246246822222482227822744832238732387322246472222222273075222222660017742347600000367862000",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" style=\"fill: rgb(164, 244, 207); stroke: none;\"><path d=\"M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z\" style=\"fill: rgb(164, 244, 207); stroke: none; opacity: 0.2;\"/><path d=\"M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\" style=\"fill: rgb(164, 244, 207); stroke: none;\"/></svg>"
+        }
       ]
     }
   }

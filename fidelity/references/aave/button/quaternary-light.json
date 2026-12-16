@@ -4,15 +4,15 @@
   "state": "quaternary",
   "theme": "light",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-25T05:10:15.368Z",
+  "capturedAt": "2026-12-16T05:07:37.187Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 184,
+        "width": 177.88,
         "height": 36
       },
       "styles": {
-        "width": "184px",
+        "width": "177.875px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(242, 242, 242, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -72,7 +75,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "184px",
+          "width": "177.875px",
           "height": "36px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0.04)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(0, 0, 0, 1)",
           "font-size": "14px",
           "font-weight": "500",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "0",
           "transform": "none",
           "filter": "none",
@@ -130,7 +136,208 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 1 1 1)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "December",
+          "lines": 1,
+          "x": 14,
+          "y": 9,
+          "width": 69.36,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "1",
+          "lines": 1,
+          "x": 87.09,
+          "y": 9,
+          "width": 5.81,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "6",
+          "lines": 1,
+          "x": 92.91,
+          "y": 9,
+          "width": 8.83,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": ",",
+          "lines": 1,
+          "x": 101.73,
+          "y": 9,
+          "width": 4.25,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "2",
+          "lines": 1,
+          "x": 109.72,
+          "y": 9,
+          "width": 8.64,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "0",
+          "lines": 1,
+          "x": 118.36,
+          "y": 9,
+          "width": 9.05,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "2",
+          "lines": 1,
+          "x": 127.41,
+          "y": 9,
+          "width": 8.64,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "6",
+          "lines": 1,
+          "x": 136.05,
+          "y": 9,
+          "width": 8.83,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 157.13,
+          "y": 11.75,
+          "width": 7.5,
+          "height": 12.63,
+          "styles": {
+            "ink": "rgba(125, 125, 125, 1)",
+            "opacity": "1"
+          },
+          "shape": "000159951000014897798410599830038995562000000265000000000000000000000000000000000000000000000000684000000486389951159983003798897300000037730000",
+          "svg": "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M7 13.041L10 15.541L13 13.041\" vector-effect=\"non-scaling-stroke\" style=\"fill: none; stroke: rgb(125, 125, 125); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M13 7L10 4.5L7 7\" vector-effect=\"non-scaling-stroke\" style=\"fill: none; stroke: rgb(125, 125, 125); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        }
       ]
     }
   }

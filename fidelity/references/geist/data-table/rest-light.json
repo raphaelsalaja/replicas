@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/table",
-  "capturedAt": "2026-12-15T15:18:27.793Z",
+  "capturedAt": "2026-12-16T05:10:54.005Z",
   "parts": {
     "Table": {
       "box": {
@@ -140,7 +140,7 @@
           "lines": 1,
           "x": 267.98,
           "y": 8.75,
-          "width": 34.22,
+          "width": 34.2,
           "height": 18,
           "styles": {
             "color": "rgba(77, 77, 77, 1)",

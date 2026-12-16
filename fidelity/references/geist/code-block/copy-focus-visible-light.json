@@ -4,7 +4,7 @@
   "state": "copy-focus-visible",
   "theme": "light",
   "source": "https://vercel.com/geist/code-block",
-  "capturedAt": "2026-12-15T15:18:18.383Z",
+  "capturedAt": "2026-12-16T05:10:12.438Z",
   "parts": {
     "Copy": {
       "box": {
@@ -40,7 +40,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(0, 95, 204, 1)",
+        "outline-color": "rgba(16, 16, 16, 1)",
         "outline-offset": "0px",
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 1) 0px 0px 0px 2px, rgba(0, 114, 245, 1) 0px 0px 0px 4px",
         "background-color": "rgba(0, 0, 0, 0)",

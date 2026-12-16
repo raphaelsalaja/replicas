@@ -4,7 +4,7 @@
   "state": "focus-pointer",
   "theme": "light",
   "source": "https://design.interfere.com/switch",
-  "capturedAt": "2026-11-24T11:06:40.102Z",
+  "capturedAt": "2026-12-16T05:07:20.863Z",
   "parts": {
     "Track": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 144, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0.875)",
         "font-size": "15px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(0, 0, 0, 0.875)",
           "font-size": "15px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"ss03\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -129,7 +135,43 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "span",
+          "x": 10,
+          "y": 2,
+          "width": 12,
+          "height": 12,
+          "styles": {
+            "background-color": "rgba(255, 255, 255, 1)",
+            "background-image": "none",
+            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.875) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(0, 0, 0, 0.875)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(0, 0, 0, 0.875)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(0, 0, 0, 0.875)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(0, 0, 0, 0.875)",
+            "border-top-left-radius": "3.35544e+07px",
+            "border-top-right-radius": "3.35544e+07px",
+            "border-bottom-right-radius": "3.35544e+07px",
+            "border-bottom-left-radius": "3.35544e+07px"
+          },
+          "behind": "rgba(0, 144, 255, 1)"
+        }
+      ]
     }
   }
 }

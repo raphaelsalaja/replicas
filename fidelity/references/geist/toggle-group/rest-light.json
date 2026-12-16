@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://vercel.com/geist/switch",
-  "capturedAt": "2026-12-15T15:17:41.933Z",
+  "capturedAt": "2026-12-16T05:08:19.629Z",
   "parts": {
     "Group": {
       "box": {
-        "width": 148.5,
+        "width": 148.53,
         "height": 36
       },
       "styles": {
-        "width": "148.5px",
+        "width": "148.531px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "4px",
@@ -82,7 +82,7 @@
           "tag": "div",
           "x": 4,
           "y": 4,
-          "width": 70.38,
+          "width": 70.39,
           "height": 28,
           "styles": {
             "background-color": "rgba(242, 242, 242, 1)",
@@ -117,7 +117,7 @@
           "lines": 1,
           "x": 16,
           "y": 8.5,
-          "width": 46.38,
+          "width": 46.39,
           "height": 18,
           "styles": {
             "color": "rgba(23, 23, 23, 1)",
@@ -138,9 +138,9 @@
           "tag": "div",
           "text": "Output",
           "lines": 1,
-          "x": 86.38,
+          "x": 86.39,
           "y": 8.5,
-          "width": 46.13,
+          "width": 46.14,
           "height": 18,
           "styles": {
             "color": "rgba(77, 77, 77, 1)",
@@ -160,11 +160,11 @@
     },
     "Pressed": {
       "box": {
-        "width": 70.38,
+        "width": 70.39,
         "height": 28
       },
       "styles": {
-        "width": "70.375px",
+        "width": "70.3906px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -230,11 +230,11 @@
     },
     "Item": {
       "box": {
-        "width": 70.13,
+        "width": 70.14,
         "height": 28
       },
       "styles": {
-        "width": "70.125px",
+        "width": "70.1406px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "0px",

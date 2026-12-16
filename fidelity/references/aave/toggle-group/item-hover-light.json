@@ -4,15 +4,15 @@
   "state": "item-hover",
   "theme": "light",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T02:17:49.845Z",
+  "capturedAt": "2026-12-16T05:10:12.890Z",
   "parts": {
     "Item": {
       "box": {
-        "width": 77.94,
+        "width": 77.61,
         "height": 30
       },
       "styles": {
-        "width": "77.9375px",
+        "width": "77.6094px",
         "height": "30px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "\"opsz\" 14, \"wght\" 400",
+        "font-variant-numeric": "normal",
         "opacity": "0.5",
         "transform": "none",
         "filter": "none",
@@ -70,8 +73,33 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable",
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.94902 0.94902 0.94902)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "System",
+          "lines": 1,
+          "x": 14.25,
+          "y": 6,
+          "width": 49.11,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

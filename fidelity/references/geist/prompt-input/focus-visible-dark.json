@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://v0.app/",
-  "capturedAt": "2026-12-15T15:18:33.511Z",
+  "capturedAt": "2026-12-16T05:11:12.057Z",
   "parts": {
     "Frame": {
       "box": {
@@ -121,7 +121,7 @@
           "lines": 1,
           "x": 44,
           "y": 72.33,
-          "width": 16.05,
+          "width": 16.03,
           "height": 17,
           "styles": {
             "color": "rgba(161, 161, 161, 1)",
@@ -142,9 +142,9 @@
           "tag": "span",
           "text": "Max",
           "lines": 1,
-          "x": 63.2,
+          "x": 63.19,
           "y": 72.33,
-          "width": 26.33,
+          "width": 26.34,
           "height": 17,
           "styles": {
             "color": "rgba(161, 161, 161, 1)",
@@ -271,7 +271,7 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-color": "rgba(238, 238, 238, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",

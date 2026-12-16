@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://vercel.com/geist/collapse",
-  "capturedAt": "2026-12-15T15:17:47.465Z",
+  "capturedAt": "2026-12-16T05:08:39.651Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -84,7 +84,7 @@
           "lines": 1,
           "x": 0,
           "y": 13,
-          "width": 82.19,
+          "width": 82.22,
           "height": 21,
           "styles": {
             "color": "rgba(237, 237, 237, 1)",

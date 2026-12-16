@@ -4,15 +4,15 @@
   "state": "hover",
   "theme": "dark",
   "source": "https://vercel.com/geist/input",
-  "capturedAt": "2026-12-15T15:17:27.374Z",
+  "capturedAt": "2026-12-16T05:07:35.023Z",
   "parts": {
     "Frame": {
       "box": {
-        "width": 194,
+        "width": 215,
         "height": 36
       },
       "styles": {
-        "width": "194px",
+        "width": "215px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
