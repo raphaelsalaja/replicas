@@ -1,9 +1,9 @@
 [data-style="mintlify"] {
   .ui-button {
     --button-bg: var(--mint-surface-2);
-    --button-bg-hover: var(--button-secondary-bg-hover);
+    --button-hover: var(--mint-hover-ink) 2%;
     --button-text: var(--mint-text-strong);
-    --button-text-hover: var(--button-text);
+    --button-icon: var(--mint-icon-base);
     --button-shadow: var(--mint-shadow-weak);
 
     position: relative;
@@ -20,29 +20,25 @@
     background-color: var(--button-bg);
     box-shadow: var(--button-shadow);
     color: var(--button-text);
-    font-family: var(--font-dashboard);
+    font-family: var(--font-regular);
     font-size: 14px;
     font-weight: var(--font-weight-medium);
     line-height: 20px;
     letter-spacing: -0.001em;
+    text-decoration: none;
     white-space: nowrap;
     user-select: none;
-    cursor: pointer;
+    cursor: default;
     outline: none;
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-    }
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-loading]) {
-        background-color: var(--button-bg-hover);
-        color: var(--button-text-hover);
+        background-color: color-mix(in srgb, var(--button-hover), var(--button-bg));
       }
+    }
+
+    &[data-popup-open] {
+      background-color: color-mix(in srgb, var(--button-hover), var(--button-bg));
     }
 
     &:focus-visible {
@@ -51,24 +47,30 @@
 
     &[data-disabled] {
       opacity: 0.5;
-      cursor: default;
+      cursor: not-allowed;
     }
 
     & svg {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
+      color: var(--button-icon);
     }
+  }
+
+  /* Mentha insets the words, not the button, so an icon sits closer to the edge than they do. */
+  .ui-button-label {
+    display: block !important;
+    padding-inline: 4px;
+  }
+
+  a.ui-button {
+    cursor: pointer;
   }
 
   .ui-button[data-size="small"] {
     height: 28px;
-    padding: 4px 12px;
-  }
-
-  .ui-button:is([data-size="base"], [data-size="medium"], [data-size="large"]) {
-    height: 32px;
-    padding: 6px 10px;
+    padding: 4px 8px;
   }
 
   .ui-button[data-icon-only] {
@@ -82,67 +84,89 @@
 
   .ui-button[data-variant="primary"] {
     --button-bg: var(--mint-inverse);
-    --button-bg-hover: color-mix(in srgb, var(--mint-on-inverse) 8%, var(--mint-inverse));
+    --button-hover: var(--mint-hover-inverse-ink) 8%;
     --button-text: var(--mint-on-inverse);
+    --button-icon: var(--mint-icon-weak);
   }
 
-  .ui-button:is([data-variant="secondary"], :not([data-variant])) {
-    --button-bg: var(--mint-surface-2);
-    --button-bg-hover: var(--button-secondary-bg-hover);
-    --button-text: var(--mint-text-strong);
+  .ui-button[data-variant="brand"] {
+    --button-bg: var(--mint-brand-base);
+    --button-hover: var(--mint-hover-inverse-ink) 8%;
+    --button-text: var(--mint-on-brand);
+    --button-icon: var(--mint-icon-alpha);
+    --button-shadow: var(--mint-shadow-weak-brand);
+  }
+
+  .ui-button:is([data-variant="primary"], [data-variant="brand"]) .ui-kbd {
+    border-color: var(--mint-stroke-alpha);
+    background-color: var(--mint-hover-inverse-weak);
+    color: inherit;
   }
 
   .ui-button[data-variant="tertiary"] {
     --button-bg: var(--mint-special-grey);
-    --button-bg-hover: color-mix(in srgb, var(--mint-text-strong) 8%, transparent);
-    --button-text: var(--mint-text-strong);
     --button-shadow: none;
   }
 
   .ui-button[data-variant="ghost"] {
     --button-bg: transparent;
-    --button-bg-hover: var(--mint-hover-base-strong);
     --button-text: var(--mint-text-base);
-    --button-text-hover: var(--mint-text-strong);
     --button-shadow: none;
   }
 
   .ui-button[data-variant="destructive"] {
-    --button-bg: var(--mint-surface-2);
-    --button-bg-hover: var(--button-secondary-bg-hover);
     --button-text: var(--mint-destructive-text);
+    --button-icon: var(--mint-destructive-text);
 
     &:focus-visible {
       box-shadow: var(--mint-shadow-weak-destructive);
     }
   }
 
-  .ui-button[data-variant="brand"] {
-    --button-bg: var(--mint-brand-base);
-    --button-bg-hover: color-mix(in srgb, var(--mint-on-brand) 8%, var(--mint-brand-base));
-    --button-text: var(--mint-on-brand);
+  .ui-button:is([data-variant="secondary"], [data-variant="destructive"], :not([data-variant])) .ui-kbd {
+    background-color: var(--mint-surface-1);
   }
 
+  /* The spinner stands in for the label, which keeps the button's width. */
   .ui-button[data-loading] {
+    color: transparent;
     opacity: 1;
-    cursor: wait;
+    cursor: not-allowed;
+
+    & > svg {
+      opacity: 0;
+    }
   }
 
   .ui-button-spinner {
-    box-sizing: border-box;
-    width: 14px;
-    height: 14px;
-    margin: 1px;
-    flex-shrink: 0;
-    border: 1.5px solid color-mix(in srgb, currentColor 25%, transparent);
-    border-top-color: currentColor;
-    border-radius: var(--radius-rounded);
-    animation: mintlify-spinner-spin var(--duration-spinner) linear infinite;
+    position: absolute;
+    inset: 0;
+    width: 16px;
+    height: 16px;
+    margin: auto;
+
+    --spinner-arc: var(--button-text);
+    --spinner-track: var(--mint-stroke-strong);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ui-button-spinner {
-      animation-duration: var(--duration-spinner-reduced);
+  /* On a dark button the ring is the arc's own colour, fainter, so one shape draws both. */
+  .ui-button:is([data-variant="primary"], [data-variant="brand"]) .ui-button-spinner {
+    &::before {
+      content: none;
     }
+
+    &::after {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.16667' stroke-opacity='0.32'/%3E%3Ccircle cx='8' cy='8' r='6.16667' pathLength='100' stroke-dasharray='32 999'/%3E%3C/svg%3E");
+    }
+  }
+
+  .ui-button[data-variant="brand"] .ui-button-spinner::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.16667' stroke-opacity='0.4'/%3E%3Ccircle cx='8' cy='8' r='6.16667' pathLength='100' stroke-dasharray='32 999'/%3E%3C/svg%3E");
+  }
+
+  /* The dark theme's ring is black, not a fainter arc, so its two colours are drawn into the shape. */
+  &[data-theme="dark"] .ui-button[data-variant="primary"] .ui-button-spinner::after {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.16667' stroke='%23000' stroke-opacity='0.32'/%3E%3Ccircle cx='8' cy='8' r='6.16667' stroke='%23202020' pathLength='100' stroke-dasharray='32 999'/%3E%3C/svg%3E") center / 100% no-repeat;
+    mask: none;
   }
 }

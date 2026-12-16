@@ -1,127 +1,132 @@
 [data-style="mintlify"] {
   .ui-badge {
-    --badge-bg: var(--badge-neutral-bg);
-    --badge-text: var(--badge-neutral-text);
+    --badge-bg: var(--mint-surface-special-gray);
+    --badge-text: var(--mint-text-special-gray);
+    --badge-icon: var(--mint-icon-special-gray);
 
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    height: 24px;
-    padding: 2px 8px;
-    border-radius: 8px;
+    width: fit-content;
+    max-width: 230px;
+    height: 28px;
+    padding: 4px 6px;
+    border-radius: 4px;
     background-color: var(--badge-bg);
     color: var(--badge-text);
-    font-family: inherit;
-    font-size: var(--font-size-small);
+    font-family: var(--font-regular);
+    font-size: 13px;
     font-weight: var(--font-weight-medium);
     line-height: 20px;
-    letter-spacing: -0.1px;
-    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
+    letter-spacing: -0.001em;
     white-space: nowrap;
     vertical-align: middle;
 
     & svg {
-      width: 1em;
-      height: 1em;
+      width: 16px;
+      height: 16px;
+      margin-right: 4px;
       flex-shrink: 0;
+      color: var(--badge-icon);
     }
   }
 
-  .ui-badge[data-size="xs"] {
-    gap: 2px;
-    height: 16px;
-    padding: 0 4px;
-    border-radius: 4px;
-    font-size: var(--font-size-mini);
-    line-height: 16px;
-    letter-spacing: -0.2px;
+  .ui-badge-label {
+    display: flex !important;
+    align-items: center;
+    min-width: 0;
+    padding-inline: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &:has(> svg:first-child) {
+      padding-left: 0;
+
+      & > svg {
+        margin-right: 6px;
+      }
+    }
   }
 
-  .ui-badge[data-size="sm"] {
-    gap: 3px;
-    height: 20px;
-    padding: 2px 6px;
-    border-radius: 6px;
-    font-size: var(--font-size-mini);
-    line-height: 16px;
-    letter-spacing: -0.2px;
+  .ui-badge[data-size="inline"] {
+    height: 22px;
+    padding: 1px 4px;
+    font-size: inherit;
+    letter-spacing: inherit;
+
+    & .ui-badge-label {
+      padding-inline: 0;
+    }
   }
 
-  .ui-badge:is([data-size="md"], [data-size="medium"]) {
-    gap: 4px;
-    height: 24px;
-    padding: 2px 8px;
-    border-radius: 8px;
+  .ui-badge:is([data-variant="violet"], [data-variant="purple"]) {
+    --badge-bg: var(--mint-surface-special-violet);
+    --badge-text: var(--mint-text-special-violet);
+    --badge-icon: var(--mint-icon-special-violet);
   }
 
-  .ui-badge[data-size="lg"] {
-    gap: 4px;
-    height: 28px;
-    padding: 4px 10px;
-    border-radius: 8px;
+  .ui-badge[data-variant="sky"] {
+    --badge-bg: var(--mint-surface-special-sky);
+    --badge-text: var(--mint-text-special-sky);
+    --badge-icon: var(--mint-icon-special-sky);
   }
 
-  .ui-badge:is(:not([data-variant]), [data-variant="gray"], [data-variant="default"]) {
-    --badge-bg: var(--badge-gray-bg);
-    --badge-text: var(--badge-gray-text);
+  .ui-badge[data-variant="teal"] {
+    --badge-bg: var(--mint-surface-special-teal);
+    --badge-text: var(--mint-text-special-teal);
+    --badge-icon: var(--mint-icon-special-teal);
   }
 
-  .ui-badge:is([data-variant="blue"], [data-variant="info"]) {
-    --badge-bg: var(--badge-blue-bg);
-    --badge-text: var(--badge-blue-text);
+  .ui-badge[data-variant="plum"] {
+    --badge-bg: var(--mint-surface-special-plum);
+    --badge-text: var(--mint-text-special-plum);
+    --badge-icon: var(--mint-icon-special-plum);
   }
 
-  .ui-badge:is([data-variant="green"], [data-variant="success"]) {
-    --badge-bg: var(--badge-green-bg);
-    --badge-text: var(--badge-green-text);
+  .ui-badge[data-variant="crimson"] {
+    --badge-bg: var(--mint-surface-special-crimson);
+    --badge-text: var(--mint-text-special-crimson);
+    --badge-icon: var(--mint-icon-special-crimson);
   }
 
-  .ui-badge:is([data-variant="yellow"], [data-variant="warning"]) {
-    --badge-bg: var(--badge-yellow-bg);
-    --badge-text: var(--badge-yellow-text);
+  .ui-badge:is([data-variant="info"], [data-variant="blue"]) {
+    --badge-bg: var(--mint-surface-alert-info);
+    --badge-text: var(--mint-text-alert-info);
+    --badge-icon: var(--mint-icon-alert-info);
   }
 
-  .ui-badge[data-variant="orange"] {
-    --badge-bg: var(--badge-orange-bg);
-    --badge-text: var(--badge-orange-text);
+  /* Mentha writes a success badge in its icon green, not the darker text green. */
+  .ui-badge:is([data-variant="success"], [data-variant="green"]) {
+    --badge-bg: var(--mint-surface-alert-success);
+    --badge-text: var(--mint-icon-alert-success);
+    --badge-icon: var(--mint-icon-alert-success);
   }
 
-  .ui-badge:is([data-variant="red"], [data-variant="error"]) {
-    --badge-bg: var(--badge-red-bg);
-    --badge-text: var(--badge-red-text);
+  .ui-badge:is([data-variant="warning"], [data-variant="yellow"], [data-variant="orange"]) {
+    --badge-bg: var(--mint-surface-alert-warning);
+    --badge-text: var(--mint-text-alert-warning);
+    --badge-icon: var(--mint-icon-alert-warning);
   }
 
-  .ui-badge[data-variant="purple"] {
-    --badge-bg: var(--badge-purple-bg);
-    --badge-text: var(--badge-purple-text);
+  .ui-badge:is([data-variant="destructive"], [data-variant="error"], [data-variant="red"]) {
+    --badge-bg: var(--mint-surface-alert-destructive);
+    --badge-text: var(--mint-text-alert-destructive);
+    --badge-icon: var(--mint-icon-alert-destructive);
   }
 
-  .ui-badge[data-variant="white"] {
-    --badge-bg: var(--badge-white-bg);
-    --badge-text: var(--badge-white-text);
-  }
-
-  .ui-badge[data-variant="surface"] {
-    --badge-bg: var(--badge-surface-bg);
-    --badge-text: var(--badge-surface-text);
-  }
-
-  .ui-badge:is([data-variant="white-destructive"], [data-variant="surface-destructive"]) {
-    --badge-bg: var(--badge-white-bg);
-    --badge-text: var(--badge-destructive-text);
-  }
-
-  &[data-theme="dark"] .ui-badge[data-variant="surface-destructive"] {
-    --badge-bg: var(--badge-surface-bg);
+  /* A quiet badge that keeps its colour in the icon alone. */
+  .ui-badge[data-type="neutral"] {
+    background-color: var(--mint-sunken-1);
+    color: var(--mint-text-base);
   }
 
   .ui-badge-dot {
     width: 6px;
     height: 6px;
+    margin-right: 6px;
     flex-shrink: 0;
     border-radius: var(--radius-rounded);
-    background-color: currentColor;
+    background-color: var(--badge-icon);
   }
 }

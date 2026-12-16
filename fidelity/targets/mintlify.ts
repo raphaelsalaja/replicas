@@ -1,706 +1,188 @@
-import type { Step, StyleTargets } from "../lib/types.ts";
+import type { Step, StyleTargets, Target } from "../lib/types.ts";
 
 const login = "https://app.mintlify.com/login";
-const docs = "https://www.mintlify.com/docs/components";
-const secondary = 'button[data-component-item=button][data-variant=secondary]:has-text("Continue with Google")';
-const primary = 'button[data-component-item=button][data-variant=primary][type=submit]';
 const email = "input[data-component-item=input-control][type=email]";
-const frame = `[data-component-item=input-group]:has(> ${email})`;
-const type = (selector: string, text: string): Step[] => [{ click: selector }, ...text.split("").map((press) => ({ press }))];
-const fill: Step[] = [...type(email, "a@b.co"), ...type("input[type=password]", "password"), { wait: 300 }];
 const blur: Step[] = [{ evaluate: "document.activeElement.blur()" }, { wait: 300 }];
-const tabs = "ul[role=tablist][data-component-part=tabs-list]";
-const badge = (color: string) =>
-  `span[data-badge][data-color=${color}][data-size=md][data-shape=rounded][data-stroke=false][data-disabled=false]`;
-const card = 'div.card:has(> [data-component-part=card-content-container] [data-component-part=card-title]:text-is("Card title"))';
 const focus = (selector: string): Step[] => [{ tabTo: selector }, { wait: 400 }];
-const signup = 'a[data-component-item=link][href="/signup"]';
-const signupBox = `${signup} [data-component-item=link-box]`;
-const linkParts = [
-  { name: "Link", reference: signupBox, replica: ".ui-link", ignore: ["height"] },
-  { name: "Underline", reference: `${signup} [data-component-item=link-label]`, replica: ".ui-link::after", ignore: ["height"] },
+
+// Mentha is Mintlify's design system. Its site shows every component with a labelled example, so the replica holds the
+// same content and the whole example is compared.
+const mentha = "https://www.mintlify.design/components";
+const figure = (heading?: string) => (heading ? `main div:has(> div > h3:has-text("${heading}")) > div > figure >> nth=0` : "main figure >> nth=0");
+// Mentha's script measures the thinnest border a screen can draw, then moves parts onto whole pixels. A browser that
+// emulates a 2x screen answers 1px where a real one answers 0.5px, so give it the real answer and let it run again.
+const hairline: Step = {
+  evaluate: `(() => {
+    const read = window.getComputedStyle.bind(window);
+    window.getComputedStyle = (el, pseudo) => (el.style?.borderTopWidth === "0.01px" ? { borderTopWidth: "0.5px" } : read(el, pseudo));
+    window.__menthaHairline?.refresh();
+  })()`,
+};
+// The site lays its page colour behind some parts to hide the dots of the example's frame. It isn't part of them. It also
+// centres each example, which starts some on a fraction of a pixel, so they start at the frame's edge instead.
+const stage: Step = {
+  evaluate: `document.head.insertAdjacentHTML("beforeend", "<style>" +
+    "main figure{justify-content:flex-start!important}" +
+    "[data-stage] :is([data-component-item=alert],[data-component-item=badge],[data-component-item=skeleton],[data-component-item=button]:is([data-variant=tertiary],[data-active]),[data-component-item=pagination-page][aria-current=page])::before{content:none!important}" +
+    "[data-stage] [data-variant=segmented] [data-component-item=tabs-list]{background:var(--tabs-list-bg)!important}" +
+    "</style>")`,
+};
+const still: Step[] = [{ mouse: [4, 4] }, { wait: 400 }];
+const point = (selector: string): Step[] => [{ hover: selector }, { wait: 400 }];
+const open = (selector: string): Step[] => [{ click: selector }, { wait: 800 }, ...still];
+// Opens the list with something chosen, so both lay it over the trigger.
+const choose = (selector: string): Step[] => [{ click: selector }, { wait: 800 }, { click: '[role=option]' }, { wait: 800 }, ...open(selector)];
+const reveal = (selector: string): Step[] => [{ wait: 1500 }, { hover: selector }, { wait: 1000 }];
+
+type Example = {
+  slug: string;
+  state?: string;
+  /** The component's page on mintlify.design, when it has another name there. */
+  page?: string;
+  /** The heading above the example. The page's first example otherwise. */
+  heading?: string;
+  specimen: string;
+  real: string;
+  ours: string;
+  act?: (selector: string) => Step[];
+  /** What opens the part, which then sits outside the example. */
+  opener?: { real: string; ours: string };
+  /** What takes keyboard focus, when that isn't the part itself. */
+  control?: { real: string; ours: string };
+  ignore?: string[];
+};
+
+const example = ({ slug, state = "rest", page = slug, heading, specimen, real, ours, act, opener, control, ignore }: Example): Target => {
+  const within = (selector: string) => `${figure(heading)} >> ${selector}`;
+  const on = opener ?? control ?? { real, ours };
+  return {
+    slug,
+    state,
+    reference: { url: `${mentha}/${page}`, setup: [hairline, stage, ...(act?.(within(on.real)) ?? [])] },
+    replica: { url: `/fixture/${slug}?specimen=${specimen}`, setup: act?.(on.ours) },
+    parts: [{ name: slug.replace(/(^|-)([a-z])/g, (_, dash, letter: string) => (dash ? " " : "") + letter.toUpperCase()), reference: opener ? real : within(real), replica: ours, ...(ignore && { ignore }) }],
+  };
+};
+const item = (name: string, nth = 0) => `[data-component-item=${name}] >> nth=${nth}`;
+const every = (base: Example): Target[] => [
+  example(base),
+  example({ ...base, control: undefined, state: base.state && base.state !== "rest" ? `${base.state}-hover` : "hover", act: point }),
+  example({ ...base, state: base.state && base.state !== "rest" ? `${base.state}-focus-visible` : "focus-visible", act: focus }),
 ];
-const accordions = `${docs}/accordions`;
-const summary = "[data-component-part=accordion-button] >> nth=0";
-const note = "[data-callout-type=note]";
-const more = "#page-context-menu button[aria-haspopup]";
-const language = "#localization-select-trigger";
-const openMenu: Step[] = [{ click: more }, { waitFor: "[role=menu]" }, { wait: 500 }, { mouse: [4, 4] }];
-const openLanguage: Step[] = [{ click: language }, { waitFor: "#localization-select-content" }, { wait: 500 }, { mouse: [4, 4] }];
-const replicaMenu: Step[] = [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 500 }, { mouse: [4, 4] }];
-const replicaSelect: Step[] = [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 500 }, { mouse: [4, 4] }];
-const inherited = ["color", "font-size", "font-weight", "line-height"];
-const system = "button[data-testid=mode-switch-system]";
-const lightMode = "button[data-testid=mode-switch-light]";
-const toggle = (query = "") => `/fixture/toggle?${query}data-icon-only=true&aria-label=Light&children=A`;
-const iconText = ["font-size", "font-weight", "line-height", "letter-spacing"];
-const copyPage = "#page-context-menu-button";
-const tables = "https://www.mintlify.com/docs/create/list-table";
-const table = "[role=region][aria-label='Scrollable table'] >> nth=0";
-const groupButton = ".ui-button-group > .ui-button >> nth=0";
-const openSearch: Step[] = [{ click: "#search-bar-entry" }, { waitFor: "[data-component-part=search-modal]" }, { wait: 800 }];
-const crumbs = "[data-search-item=item-breadcrumbs] >> nth=0";
-const learn = "nav[aria-label=Main] button[aria-haspopup=menu]";
-const workspace = ".ui-navigation-menu-trigger >> nth=0";
-const openLearn: Step[] = [...focus(learn), { press: "Enter" }, { waitFor: "[role=menu]" }, { wait: 500 }];
-const openWorkspace: Step[] = [...focus(workspace), { press: "Enter" }, { waitFor: ".ui-navigation-menu-popup" }, { wait: 500 }];
-const guides = "[role=menu] a >> nth=1";
-const workspaceLink = ".ui-navigation-menu-link >> nth=1";
-const tooltips = `${docs}/tooltips`;
-const tip = "button[data-base-ui-tooltip-trigger]:has(span.tooltip) >> nth=0";
-const tipContent = "[data-component-part=tooltip-content]";
-const openTip: Step[] = [{ hover: tip }, { waitFor: tipContent }, { wait: 600 }];
-const rightClick = (selector: string): Step[] => [
-  { evaluate: `(() => { const t = document.querySelector(${JSON.stringify(selector)}); const r = t.getBoundingClientRect(); t.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.x + 10, clientY: r.y + 10, button: 2 })); })()` },
-  { waitFor: "[role=menu]" },
-  { wait: 500 },
-];
-const replicaContext = rightClick(".ui-context-menu-trigger");
-const codePage = "https://www.mintlify.com/docs/create/code";
-const titledPage = "https://www.mintlify.com/docs/organize/navigation";
-const group = ".code-block[data-has-header] >> nth=0";
-const copyButton = `${group} >> [data-testid=copy-code-button]`;
-const treePage = `${docs}/tree`;
-const folder = "[role=tree] [role=treeitem][aria-expanded] >> nth=0";
-const replicaFolderRow = ".ui-file-tree-folder-trigger >> nth=0";
-const expandables = `${docs}/expandables`;
-const expandable = "[data-component-part=expandable-button] >> nth=0";
-const closeCollapsible: Step[] = [{ click: ".ui-collapsible-trigger" }, { mouse: [4, 4] }, { wait: 500 }];
-const openAssistant: Step[] = [{ click: "#assistant-entry" }, { waitFor: "#chat-assistant-textarea" }, { wait: 800 }];
-const composer = "div:has(> div > #chat-assistant-textarea)";
-const suggestionButton = 'button:has-text("What is the contextual menu?")';
-const field = `fieldset[data-component-item=input]:has(${email})`;
+// Mentha rings a wrapper and pads the control inside it. The text's position shows the padding either way.
+const padding = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
+// The same goes for the words in a tab or a segment, which carry part of its side padding.
+const label = ["padding-left", "padding-right"];
+// What a toast paints sits on a card inside the part that moves.
+const moving = ["transition", "transition-property", "transition-duration", "transition-timing-function", "transition-delay"];
+// A browser draws the real caret itself, so it isn't among the page's values. The replica draws its own.
+// Mentha writes its line numbers as one block of text. One element per line draws the same and compares line by line.
+const number: Step = {
+  evaluate: `document.querySelectorAll("[data-component-item=code-block-gutter] > span").forEach((gutter) =>
+    gutter.replaceChildren(...gutter.textContent.trim().split("\\n").map((line) => Object.assign(document.createElement("div"), { textContent: line }))))`,
+};
+const uncaret: Step = { evaluate: `document.head.insertAdjacentHTML("beforeend", "<style>.ui-otp-field-caret{display:none}</style>")` };
+// The marker is measured as the page loads, before the example moves to the frame's edge. Choosing again measures it there.
+const reselect = (selector: string): Step[] => [{ click: `${selector} >> button >> nth=1` }, { wait: 400 }, { click: `${selector} >> button >> nth=0` }, { wait: 600 }, ...still];
+const variants = ["primary", "brand", "secondary", "tertiary", "ghost", "destructive"];
 
 export default {
   style: "mintlify",
-  source: "Mintlify dashboard login and the Mintlify docs at mintlify.com/docs",
+  source: "Mentha, Mintlify's design system, at mintlify.design, and the sign-in form at app.mintlify.com",
   platform: "web",
   theme: { mode: "media" },
   targets: [
-    {
-      slug: "button",
-      state: "secondary",
-      reference: { url: login },
-      replica: { url: "/fixture/button?variant=secondary&size=base&children=Continue%20with%20email" },
-      parts: [{ name: "Button", reference: secondary, replica: ".ui-button" }],
-    },
-    {
-      slug: "button",
-      state: "secondary-hover",
-      reference: { url: login },
-      replica: { url: "/fixture/button?variant=secondary&size=base&children=Continue%20with%20email" },
-      force: ["hover"],
-      parts: [{ name: "Button", reference: secondary, replica: ".ui-button" }],
-    },
-    {
-      slug: "button",
-      state: "primary",
-      reference: { url: login, setup: fill },
-      replica: { url: "/fixture/button?variant=primary&size=base&children=Continue" },
-      parts: [{ name: "Button", reference: primary, replica: ".ui-button" }],
-    },
-    {
-      slug: "button",
-      state: "primary-hover",
-      reference: { url: login, setup: fill },
-      replica: { url: "/fixture/button?variant=primary&size=base&children=Continue" },
-      force: ["hover"],
-      parts: [{ name: "Button", reference: primary, replica: ".ui-button" }],
-    },
-    {
-      slug: "input",
-      state: "rest",
-      reference: { url: login, setup: blur },
-      replica: { url: "/fixture/input?size=base&placeholder=name%40email.com" },
-      parts: [
-        { name: "Input", reference: email, replica: ".ui-input", ignore: ["background-color", "box-shadow", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius"] },
-        { name: "Frame", reference: frame, replica: ".ui-input", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "color", "font-size", "line-height", "letter-spacing"] },
-      ],
-    },
-    {
-      slug: "tabs",
-      state: "rest",
-      reference: { url: `${docs}/tabs` },
-      replica: { url: "/fixture/tabs" },
-      parts: [
-        { name: "List", reference: tabs, replica: ".ui-tabs-list" },
-        { name: "Active", reference: `${tabs} [data-component-part=tab-button][data-active=true]`, replica: ".ui-tabs-tab[data-selected]" },
-        { name: "Tab", reference: `${tabs} [data-component-part=tab-button][data-active=false]`, replica: ".ui-tabs-tab:not([data-selected])" },
-      ],
-    },
-    {
-      slug: "badge",
-      state: "gray",
-      reference: { url: `${docs}/badge` },
-      replica: { url: "/fixture/badge?variant=gray&size=md&children=Badge" },
-      parts: [{ name: "Badge", reference: badge("gray"), replica: ".ui-badge" }],
-    },
-    {
-      slug: "badge",
-      state: "blue",
-      reference: { url: `${docs}/badge` },
-      replica: { url: "/fixture/badge?variant=blue&size=md&children=Badge" },
-      parts: [{ name: "Badge", reference: badge("blue"), replica: ".ui-badge" }],
-    },
-    {
-      slug: "badge",
-      state: "surface",
-      reference: { url: `${docs}/badge` },
-      replica: { url: "/fixture/badge?variant=surface&size=md&children=Badge" },
-      parts: [{ name: "Badge", reference: badge("surface"), replica: ".ui-badge" }],
-    },
-    {
-      slug: "card",
-      state: "rest",
-      reference: { url: `${docs}/cards` },
-      replica: { url: "/fixture/card?children=Card%20title" },
-      parts: [
-        { name: "Card", reference: card, replica: ".ui-card", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap"] },
-        { name: "Title", reference: `${card} [data-component-part=card-title]`, replica: ".ui-card-title" },
-        { name: "Description", reference: `${card} [data-component-part=card-content]`, replica: ".ui-card-description", ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "button",
-      state: "secondary-focus-visible",
-      reference: { url: login, setup: [...blur, ...focus(secondary)] },
-      replica: { url: "/fixture/button?variant=secondary&size=base&children=Continue%20with%20email", setup: focus(".ui-button") },
-      parts: [{ name: "Button", reference: secondary, replica: ".ui-button" }],
-    },
-    {
-      slug: "button",
-      state: "primary-disabled",
-      reference: { url: login, setup: blur },
-      replica: { url: "/fixture/button?variant=primary&size=base&disabled=true&children=Continue" },
-      parts: [{ name: "Button", reference: primary, replica: ".ui-button" }],
-    },
-    {
-      slug: "input",
-      state: "hover",
-      reference: { url: login, setup: [...blur, { hover: frame }, { wait: 300 }] },
-      replica: { url: "/fixture/input?size=base&placeholder=name%40email.com", setup: [{ hover: ".ui-input" }, { wait: 300 }] },
-      parts: [{ name: "Frame", reference: frame, replica: ".ui-input", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "color", "font-size", "line-height", "letter-spacing"] }],
-    },
-    {
-      slug: "input",
-      state: "focus-visible",
-      reference: { url: login, setup: [...blur, ...focus(email)] },
-      replica: { url: "/fixture/input?size=base&placeholder=name%40email.com", setup: focus(".ui-input") },
-      parts: [{ name: "Frame", reference: frame, replica: ".ui-input", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "color", "font-size", "line-height", "letter-spacing"] }],
-    },
-    {
-      slug: "link",
-      state: "rest",
-      reference: { url: login, setup: blur },
-      replica: { url: "/fixture/link?href=%23&children=Get%20started" },
-      parts: linkParts,
-    },
-    {
-      slug: "link",
-      state: "hover",
-      reference: { url: login, setup: [...blur, { hover: signup }, { wait: 300 }] },
-      replica: { url: "/fixture/link?href=%23&children=Get%20started", setup: [{ hover: ".ui-link" }, { wait: 300 }] },
-      parts: linkParts,
-    },
-    {
-      slug: "link",
-      state: "focus-visible",
-      reference: { url: login, setup: [...blur, ...focus(signup)] },
-      replica: { url: "/fixture/link?href=%23&children=Get%20started", setup: focus(".ui-link") },
-      parts: linkParts,
-    },
-    {
-      slug: "label",
-      state: "rest",
-      reference: { url: login, setup: blur },
-      replica: { url: "/fixture/label?children=Enter%20your%20email" },
-      parts: [{ name: "Label", reference: "label[data-component-item=input-label] >> nth=0", replica: ".ui-label" }],
-    },
-    {
-      slug: "separator",
-      state: "rest",
-      reference: { url: login, setup: blur },
-      replica: { url: "/fixture/separator" },
-      parts: [{ name: "Line", reference: "[data-component-item=divider-line] >> nth=0", replica: ".ui-separator" }],
-    },
-    {
-      slug: "accordion",
-      state: "rest",
-      reference: { url: accordions },
-      parts: [
-        { name: "Root", reference: "details.accordion >> nth=0", replica: ".ui-accordion >> nth=0", ignore: ["height"] },
-        { name: "Trigger", reference: summary, replica: ".ui-accordion-trigger >> nth=0" },
-      ],
-    },
-    {
-      slug: "accordion",
-      state: "hover",
-      reference: { url: accordions, setup: [{ hover: summary }, { wait: 300 }] },
-      replica: { setup: [{ hover: ".ui-accordion-trigger >> nth=0" }, { wait: 300 }] },
-      parts: [{ name: "Trigger", reference: summary, replica: ".ui-accordion-trigger >> nth=0" }],
-    },
-    {
-      slug: "accordion",
-      state: "focus-visible",
-      reference: { url: accordions, setup: focus(summary) },
-      replica: { setup: focus(".ui-accordion-trigger >> nth=0") },
-      parts: [{ name: "Trigger", reference: summary, replica: ".ui-accordion-trigger >> nth=0" }],
-    },
-    {
-      slug: "banner",
-      state: "note",
-      reference: { url: `${docs}/callouts` },
-      replica: { url: "/fixture/banner?variant=note&children=Note" },
-      parts: [
-        { name: "Banner", reference: note, replica: ".ui-banner", ignore: ["height", ...inherited] },
-        { name: "Content", reference: `${note} [data-component-part=callout-content]`, replica: ".ui-banner-description", ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "tag",
-      state: "rest",
-      reference: { url: `${docs}/fields` },
-      replica: { url: "/fixture/tag?children=string" },
-      parts: [{ name: "Tag", reference: "[data-component-part=field-info-pill] >> nth=0", replica: ".ui-tag", ignore: ["height"] }],
-    },
-    {
-      slug: "tag",
-      state: "required",
-      reference: { url: `${docs}/fields` },
-      replica: { url: "/fixture/tag?variant=required&children=required" },
-      parts: [{ name: "Tag", reference: "[data-component-part=field-required-pill] >> nth=0", replica: ".ui-tag", ignore: ["height"] }],
-    },
-    {
-      slug: "tabs",
-      state: "hover",
-      reference: { url: `${docs}/tabs`, setup: [{ hover: `${tabs} [data-component-part=tab-button][data-active=false] >> nth=0` }, { wait: 300 }] },
-      replica: { url: "/fixture/tabs", setup: [{ hover: ".ui-tabs-tab:not([data-selected]) >> nth=0" }, { wait: 300 }] },
-      parts: [{ name: "Tab", reference: `${tabs} [data-component-part=tab-button][data-active=false] >> nth=0`, replica: ".ui-tabs-tab:not([data-selected]) >> nth=0" }],
-    },
-    {
-      slug: "menu",
-      state: "open",
-      reference: { url: accordions, setup: openMenu },
-      replica: { setup: replicaMenu },
-      parts: [
-        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["height"] },
-        { name: "Item", reference: "[role=menuitem]:not([data-highlighted]) >> nth=1", replica: ".ui-menu-item:not([data-highlighted]) >> nth=1", ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "menu",
-      state: "highlighted",
-      reference: { url: accordions, setup: [...openMenu, { press: "ArrowDown" }, { wait: 300 }] },
-      replica: { setup: [...replicaMenu, { press: "ArrowDown" }, { wait: 300 }] },
-      parts: [{ name: "Item", reference: "[role=menuitem][data-highlighted]", replica: ".ui-menu-item[data-highlighted]", ignore: ["height"] }],
-    },
-    {
-      slug: "select",
-      state: "rest",
-      reference: { url: accordions },
-      replica: { url: "/fixture/select" },
-      parts: [{ name: "Trigger", reference: language, replica: ".ui-select-trigger" }],
-    },
-    {
-      slug: "select",
-      state: "hover",
-      reference: { url: accordions, setup: [{ hover: language }, { wait: 300 }] },
-      replica: { url: "/fixture/select", setup: [{ hover: ".ui-select-trigger" }, { wait: 300 }] },
-      parts: [{ name: "Trigger", reference: language, replica: ".ui-select-trigger" }],
-    },
-    {
-      slug: "select",
-      state: "focus-visible",
-      reference: { url: accordions, setup: focus(language) },
-      replica: { url: "/fixture/select", setup: focus(".ui-select-trigger") },
-      parts: [{ name: "Trigger", reference: language, replica: ".ui-select-trigger" }],
-    },
-    {
-      slug: "select",
-      state: "open",
-      reference: { url: accordions, setup: openLanguage },
-      replica: { url: "/fixture/select", setup: replicaSelect },
-      parts: [
-        { name: "Popup", reference: "#localization-select-content", replica: ".ui-select-popup", ignore: ["height"] },
-        { name: "Item", reference: "[data-component-part=localization-select-item] >> nth=1", replica: ".ui-select-item >> nth=1" },
-      ],
-    },
-    {
-      slug: "select",
-      state: "highlighted",
-      reference: { url: accordions, setup: [...openLanguage, { press: "ArrowDown" }, { wait: 300 }] },
-      replica: { url: "/fixture/select", setup: [...replicaSelect, { press: "ArrowDown" }, { wait: 300 }] },
-      parts: [{ name: "Item", reference: "[data-component-part=localization-select-item][data-highlighted]", replica: ".ui-select-item[data-highlighted]" }],
-    },
-    {
-      slug: "kbd",
-      state: "rest",
-      reference: { url: accordions, setup: [{ evaluate: "document.querySelector('#search-bar-entry [data-search-item=trigger-hint]').style.display = 'flex'" }, { wait: 200 }] },
-      replica: { url: "/fixture/kbd?children=%E2%8C%98K" },
-      parts: [{ name: "Kbd", reference: "#search-bar-entry [data-search-item=trigger-hint]", replica: ".ui-kbd" }],
-    },
-    {
-      slug: "toggle",
-      state: "pressed",
-      reference: { url: accordions },
-      replica: { url: toggle("defaultPressed=true&") },
-      parts: [{ name: "Toggle", reference: system, replica: ".ui-toggle", ignore: iconText }],
-    },
-    {
-      slug: "toggle",
-      state: "rest",
-      reference: { url: accordions },
-      replica: { url: toggle() },
-      parts: [{ name: "Toggle", reference: lightMode, replica: ".ui-toggle", ignore: iconText }],
-    },
-    {
-      slug: "toggle",
-      state: "hover",
-      reference: { url: accordions, setup: [{ hover: lightMode }, { wait: 300 }] },
-      replica: { url: toggle(), setup: [{ hover: ".ui-toggle" }, { wait: 300 }] },
-      parts: [{ name: "Toggle", reference: lightMode, replica: ".ui-toggle", ignore: iconText }],
-    },
-    {
-      slug: "toggle",
-      state: "focus-visible",
-      reference: { url: accordions, setup: focus(lightMode) },
-      replica: { url: toggle(), setup: focus(".ui-toggle") },
-      parts: [{ name: "Toggle", reference: lightMode, replica: ".ui-toggle", ignore: iconText }],
-    },
-    {
-      slug: "toggle-group",
-      state: "rest",
-      reference: { url: accordions },
-      parts: [{ name: "Group", reference: `div:has(> ${system})`, replica: ".ui-toggle-group-group >> nth=0", ignore: ["height", ...inherited] }],
-    },
-    {
-      slug: "table",
-      state: "rest",
-      reference: { url: tables },
-      replica: { url: "/fixture/table" },
-      parts: [
-        { name: "Table", reference: `${table} >> table`, replica: ".ui-table", ignore: ["height"] },
-        { name: "Header", reference: `${table} >> thead`, replica: ".ui-table-header" },
-        { name: "Head", reference: `${table} >> th >> nth=0`, replica: ".ui-table-head >> nth=0" },
-        { name: "Row", reference: `${table} >> tbody tr >> nth=0`, replica: ".ui-table-body .ui-table-row >> nth=0" },
-        { name: "Cell", reference: `${table} >> td >> nth=0`, replica: ".ui-table-cell >> nth=0" },
-      ],
-    },
-    {
-      slug: "button-group",
-      state: "rest",
-      reference: { url: accordions },
-      parts: [{ name: "Button", reference: copyPage, replica: groupButton, ignore: inherited }],
-    },
-    {
-      slug: "button-group",
-      state: "hover",
-      reference: { url: accordions, setup: [{ hover: copyPage }, { wait: 300 }] },
-      replica: { setup: [{ hover: groupButton }, { wait: 300 }] },
-      parts: [{ name: "Button", reference: copyPage, replica: groupButton, ignore: inherited }],
-    },
-    {
-      slug: "button-group",
-      state: "focus-visible",
-      reference: { url: accordions, setup: focus(copyPage) },
-      replica: { setup: focus(groupButton) },
-      parts: [{ name: "Button", reference: copyPage, replica: groupButton, ignore: inherited }],
-    },
-    {
-      slug: "command-palette",
-      state: "open",
-      reference: { url: accordions, setup: [{ click: "#search-bar-entry" }, { waitFor: "[data-component-part=search-modal]" }, { wait: 800 }] },
-      replica: { setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette" }, { wait: 800 }] },
-      parts: [
-        { name: "Popup", reference: "[data-component-part=search-modal]", replica: ".ui-command-palette", ignore: ["height"] },
-        { name: "Input", reference: "#search-input", replica: ".ui-command-palette-input" },
-      ],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "rest",
-      reference: { url: accordions, setup: [...openSearch, ...type("#search-input", "tables"), { waitFor: crumbs }, { wait: 800 }] },
-      replica: {},
-      parts: [
-        { name: "List", reference: crumbs, replica: ".ui-breadcrumbs-list", ignore: ["height"] },
-        { name: "Crumb", reference: `${crumbs} >> [data-search-item=item-breadcrumb] >> nth=0`, replica: ".ui-breadcrumbs-link >> nth=0", ignore: ["height"] },
-        { name: "Separator", reference: `${crumbs} >> [data-search-item=item-breadcrumb-separator] >> nth=0`, replica: ".ui-breadcrumbs-separator svg >> nth=0" },
-      ],
-    },
-    {
-      slug: "navigation-menu",
-      state: "rest",
-      reference: { url: accordions },
-      replica: {},
-      parts: [
-        { name: "List", reference: "nav[aria-label=Main] ul >> nth=0", replica: ".ui-navigation-menu-list", ignore: ["height"] },
-        { name: "Trigger", reference: learn, replica: workspace },
-      ],
-    },
-    {
-      slug: "navigation-menu",
-      state: "hover",
-      reference: { url: accordions, setup: [{ hover: learn }, { wait: 300 }] },
-      replica: { setup: [{ hover: workspace }, { wait: 300 }] },
-      parts: [{ name: "Trigger", reference: learn, replica: workspace }],
-    },
-    {
-      slug: "navigation-menu",
-      state: "focus-visible",
-      reference: { url: accordions, setup: focus(learn) },
-      replica: { setup: focus(workspace) },
-      parts: [{ name: "Trigger", reference: learn, replica: workspace }],
-    },
-    {
-      slug: "navigation-menu",
-      state: "open",
-      reference: { url: accordions, setup: openLearn },
-      replica: { setup: openWorkspace },
-      parts: [
-        { name: "Trigger", reference: learn, replica: workspace, ignore: ["outline-width", "outline-style", "outline-color", "outline-offset"] },
-        { name: "Popup", reference: "[role=menu]", replica: ".ui-navigation-menu-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "transition"] },
-        { name: "Content", reference: "[role=menu]", replica: ".ui-navigation-menu-content", ignore: ["height", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "background-color", "box-shadow", "transition", "transform"] },
-        { name: "Item", reference: guides, replica: workspaceLink, ignore: ["height", "row-gap", "column-gap"] },
-        { name: "Title", reference: `${guides} >> span >> nth=0`, replica: `${workspaceLink} >> .ui-navigation-menu-title`, ignore: ["height"] },
-        { name: "Description", reference: `${guides} >> span >> nth=1`, replica: `${workspaceLink} >> .ui-navigation-menu-description`, ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "navigation-menu",
-      state: "highlighted",
-      reference: { url: accordions, setup: [...openLearn, { press: "ArrowDown" }, { wait: 300 }] },
-      replica: { setup: [...openWorkspace, { press: "Tab" }, { wait: 300 }] },
-      parts: [{ name: "Item", reference: "[role=menu] a:focus", replica: ".ui-navigation-menu-link:focus", ignore: ["height", "row-gap", "column-gap"] }],
-    },
-    {
-      slug: "preview-card",
-      state: "rest",
-      reference: { url: tooltips },
-      replica: {},
-      parts: [{ name: "Trigger", reference: `${tip} >> span.tooltip`, replica: ".ui-preview-card-trigger", ignore: ["height", ...inherited, "letter-spacing"] }],
-    },
-    {
-      slug: "preview-card",
-      state: "open",
-      reference: { url: tooltips, setup: openTip },
-      replica: { setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 600 }] },
-      parts: [{ name: "Popup", reference: tipContent, replica: ".ui-preview-card-popup", ignore: ["height"] }],
-    },
-    {
-      slug: "popover",
-      state: "open",
-      reference: { url: tooltips, setup: openTip },
-      replica: { setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 600 }, { mouse: [4, 4] }] },
-      parts: [
-        { name: "Popup", reference: tipContent, replica: ".ui-popover-popup", ignore: ["height"] },
-        { name: "Title", reference: "[data-component-part=tooltip-headline]", replica: ".ui-popover-title", ignore: ["height"] },
-        { name: "Description", reference: "[data-component-part=tooltip-tip]", replica: ".ui-popover-description", ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "field",
-      state: "rest",
-      reference: { url: login, setup: blur },
-      replica: {},
-      parts: [
-        { name: "Field", reference: field, replica: ".ui-field", ignore: ["height"] },
-        { name: "Label", reference: `${field} >> label`, replica: ".ui-field-label" },
-      ],
-    },
-    {
-      slug: "context-menu",
-      state: "open",
-      reference: { url: accordions, setup: openMenu },
-      replica: { setup: replicaContext },
-      parts: [
-        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["height"] },
-        { name: "Item", reference: "[role=menuitem]:not([data-highlighted]) >> nth=1", replica: ".ui-menu-item:not([data-highlighted]) >> nth=1", ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "context-menu",
-      state: "highlighted",
-      reference: { url: accordions, setup: [...openMenu, { press: "ArrowDown" }, { wait: 300 }] },
-      replica: { setup: [...replicaContext, { press: "ArrowDown" }, { wait: 300 }] },
-      parts: [{ name: "Item", reference: "[role=menuitem][data-highlighted]", replica: ".ui-menu-item[data-highlighted]", ignore: ["height"] }],
-    },
-    {
-      slug: "code-block",
-      state: "rest",
-      reference: { url: titledPage },
-      parts: [
-        { name: "Block", reference: group, replica: ".ui-code-block", ignore: ["height"] },
-        { name: "Header", reference: `${group} >> [data-component-part=code-block-header]`, replica: ".ui-code-block-header", ignore: ["row-gap", "column-gap"] },
-        { name: "Title", reference: `${group} >> [data-component-part=code-block-header-filename] span`, replica: ".ui-code-block-title", ignore: ["width"] },
-        { name: "Content", reference: `${group} >> [data-component-part=code-block-root]`, replica: ".ui-code-block-content", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
-      ],
-    },
-    {
-      slug: "code-block",
-      state: "copy-hover",
-      reference: { url: titledPage, setup: [{ hover: copyButton }, { wait: 400 }] },
-      replica: { setup: [{ hover: ".ui-code-block-copy" }, { wait: 400 }] },
-      parts: [{ name: "Copy", reference: copyButton, replica: ".ui-code-block-copy" }],
-    },
-    {
-      slug: "code-block",
-      state: "copy-focus-visible",
-      reference: { url: titledPage, setup: [{ press: "Tab" }, { focus: copyButton }, { wait: 400 }] },
-      replica: { setup: [{ press: "Tab" }, { focus: ".ui-code-block-copy" }, { wait: 400 }] },
-      parts: [{ name: "Copy", reference: copyButton, replica: ".ui-code-block-copy" }],
-    },
-    {
-      slug: "file-tree",
-      state: "rest",
-      reference: { url: treePage },
-      parts: [
-        { name: "Tree", reference: "[role=tree] >> nth=0", replica: ".ui-file-tree", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
-        { name: "Folder", reference: folder, replica: replicaFolderRow, ignore: ["row-gap", "column-gap"] },
-        { name: "Name", reference: "[data-component-part=tree-folder-title] >> nth=0", replica: `${replicaFolderRow} >> .ui-file-tree-name` },
-        { name: "File", reference: "[role=tree] [role=treeitem]:not([aria-expanded]) >> nth=0", replica: ".ui-file-tree-file >> nth=0", ignore: ["row-gap", "column-gap", "padding-left"] },
-      ],
-    },
-    {
-      slug: "file-tree",
-      state: "hover",
-      reference: { url: treePage, setup: [{ hover: folder }, { wait: 400 }] },
-      replica: { setup: [{ hover: replicaFolderRow }, { wait: 400 }] },
-      parts: [{ name: "Folder", reference: folder, replica: replicaFolderRow, ignore: ["row-gap", "column-gap"] }],
-    },
-    {
-      slug: "file-tree",
-      state: "focus-visible",
-      reference: { url: treePage, setup: focus(folder) },
-      replica: { setup: focus(replicaFolderRow) },
-      parts: [{ name: "Folder", reference: folder, replica: replicaFolderRow, ignore: ["row-gap", "column-gap"] }],
-    },
-    {
-      slug: "collapsible",
-      state: "closed",
-      reference: { url: expandables },
-      replica: { setup: closeCollapsible },
-      parts: [
-        { name: "Trigger", reference: expandable, replica: ".ui-collapsible-trigger", ignore: ["row-gap", "column-gap"] },
-        { name: "Icon", reference: "[data-component-part=expandable-icon] >> nth=0", replica: ".ui-collapsible-caret", ignore: ["background-color", "color"] },
-      ],
-    },
-    {
-      slug: "collapsible",
-      state: "hover",
-      reference: { url: expandables, setup: [{ hover: expandable }, { wait: 400 }] },
-      replica: { setup: [...closeCollapsible, { hover: ".ui-collapsible-trigger" }, { wait: 400 }] },
-      parts: [{ name: "Trigger", reference: expandable, replica: ".ui-collapsible-trigger", ignore: ["row-gap", "column-gap"] }],
-    },
-    {
-      slug: "collapsible",
-      state: "focus-visible",
-      reference: { url: expandables, setup: focus(expandable) },
-      replica: { setup: [...closeCollapsible, ...focus(".ui-collapsible-trigger")] },
-      parts: [{ name: "Trigger", reference: expandable, replica: ".ui-collapsible-trigger", ignore: ["row-gap", "column-gap"] }],
-    },
-    {
-      slug: "collapsible",
-      state: "open",
-      reference: { url: expandables, setup: [{ click: expandable }, { mouse: [4, 4] }, { wait: 600 }] },
-      parts: [
-        { name: "Trigger", reference: expandable, replica: ".ui-collapsible-trigger", ignore: ["row-gap", "column-gap"] },
-        { name: "Icon", reference: "[data-component-part=expandable-icon] >> nth=0", replica: ".ui-collapsible-caret", ignore: ["background-color", "color"] },
-      ],
-    },
-    {
-      slug: "data-table",
-      state: "rest",
-      reference: { url: tables },
-      parts: [
-        { name: "Head", reference: `${table} >> th >> nth=1`, replica: ".ui-data-table .ui-table-head >> nth=1", ignore: ["height", "padding-right"] },
-        { name: "Cell", reference: `${table} >> tbody tr >> nth=0 >> td >> nth=1`, replica: ".ui-data-table .ui-table-body .ui-table-row >> nth=0 >> .ui-table-cell >> nth=1", ignore: ["height", "padding-right"] },
-      ],
-    },
-    {
-      slug: "scroll-area",
-      state: "rest",
-      reference: { url: codePage },
-      parts: [
-        { name: "Viewport", reference: "[data-component-part=scroll-area-viewport] >> nth=0", replica: ".ui-scroll-area-viewport", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
-        { name: "Scrollbar", reference: "[data-component-part=scroll-area-scrollbar] >> nth=0", replica: ".ui-scroll-area-scrollbar >> nth=0", ignore: ["height", "width"] },
-        { name: "Thumb", reference: "[data-component-part=scroll-area-thumb] >> nth=0", replica: ".ui-scroll-area-thumb >> nth=0", ignore: ["height", "width"] },
-      ],
-    },
-    {
-      slug: "prompt-input",
-      state: "rest",
-      reference: { url: accordions, setup: [...openAssistant, { evaluate: "document.activeElement?.blur()" }, { mouse: [4, 4] }, { wait: 400 }] },
-      parts: [
-        { name: "Frame", reference: composer, replica: ".ui-prompt-input >> nth=0", ignore: ["height", "transition"] },
-        { name: "Textarea", reference: "#chat-assistant-textarea", replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height", "min-height", "box-shadow"] },
-      ],
-    },
-    {
-      slug: "prompt-input",
-      state: "focus-visible",
-      reference: { url: accordions, setup: [...openAssistant, { click: "#chat-assistant-textarea" }, { wait: 400 }] },
-      replica: { setup: [{ click: ".ui-prompt-input-textarea >> nth=0" }, { wait: 400 }] },
-      parts: [
-        { name: "Frame", reference: composer, replica: ".ui-prompt-input >> nth=0", ignore: ["height", "transition"] },
-        { name: "Textarea", reference: "#chat-assistant-textarea", replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height", "min-height", "box-shadow"] },
-      ],
-    },
-    {
-      slug: "suggestion",
-      state: "rest",
-      reference: { url: accordions, setup: openAssistant },
-      parts: [{ name: "Suggestion", reference: suggestionButton, replica: ".ui-suggestion >> nth=0", ignore: ["transition"] }],
-    },
-    {
-      slug: "suggestion",
-      state: "hover",
-      reference: { url: accordions, setup: [...openAssistant, { hover: suggestionButton }, { wait: 400 }] },
-      replica: { setup: [{ hover: ".ui-suggestion >> nth=0" }, { wait: 400 }] },
-      parts: [{ name: "Suggestion", reference: suggestionButton, replica: ".ui-suggestion >> nth=0", ignore: ["transition"] }],
-    },
-    {
-      slug: "suggestion",
-      state: "focus-visible",
-      reference: { url: accordions, setup: [...openAssistant, ...focus(suggestionButton)] },
-      replica: { setup: focus(".ui-suggestion >> nth=0") },
-      parts: [{ name: "Suggestion", reference: suggestionButton, replica: ".ui-suggestion >> nth=0", ignore: ["transition"] }],
-    },
-    {
-      slug: "tooltip",
-      state: "open",
-      reference: { url: titledPage, setup: [{ hover: copyButton }, { waitFor: "[role=tooltip]" }, { wait: 600 }] },
-      replica: { setup: [{ hover: '.ui-button:has-text("Search")' }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
-      parts: [{ name: "Popup", reference: "[role=tooltip]", replica: ".ui-tooltip-popup", ignore: ["width", "height", "transform", "translate"] }],
-    },
+    ...variants.flatMap((variant, index) =>
+      every({ slug: "button", state: variant, heading: "Variants", specimen: "ButtonVariants", real: item("button", index), ours: `.ui-button[data-variant=${variant}]` }),
+    ),
+    example({ slug: "button", state: "sizes", heading: "Sizes and icons", specimen: "ButtonSizes", real: "> div", ours: "[data-specimen]" }),
+    example({ slug: "button", state: "shortcut", heading: "Shortcut", specimen: "ButtonShortcut", real: "> div", ours: "[data-specimen]" }),
+    example({ slug: "button-group", specimen: "ButtonGroup", real: item("button-group"), ours: ".ui-button-group" }),
+    example({ slug: "button-group", state: "split", heading: "Split button", specimen: "ButtonGroupSplit", real: item("button-group"), ours: ".ui-button-group" }),
+    example({ slug: "badge", state: "alert", heading: "Alert colors", specimen: "BadgeAlert", real: "> div", ours: "[data-specimen]" }),
+    example({ slug: "badge", state: "palette", heading: "Palette colors", specimen: "BadgePalette", real: "> div", ours: "[data-specimen]" }),
+    example({ slug: "avatar", state: "sizes", heading: "Sizes", specimen: "AvatarSizes", real: "> div", ours: "[data-specimen]" }),
+    example({ slug: "kbd", heading: "Modifiers and named keys", specimen: "Kbd", real: "> *", ours: "[data-specimen]" }),
+    ...every({ slug: "link", specimen: "Link", real: item("link-box"), ours: ".ui-link", control: { real: item("link"), ours: ".ui-link" } }),
+    example({ slug: "separator", page: "divider", specimen: "Separator", real: item("divider-line"), ours: ".ui-separator" }),
+    example({ slug: "spinner", page: "button", heading: "Loading", specimen: "Spinner", real: item("button"), ours: ".ui-button", act: (selector) => [{ click: selector }, { wait: 500 }] }),
+    example({ slug: "skeleton", specimen: "Skeleton", real: "> div", ours: "[data-specimen]" }),
+    example({ slug: "switch", specimen: "Switch", real: item("switch-field"), ours: ".ui-field" }),
+    example({ slug: "switch", state: "list", heading: "Settings list", specimen: "SwitchList", real: "> div", ours: "[data-specimen]" }),
+    example({ slug: "switch", state: "focus-visible", specimen: "Switch", real: item("switch-track"), ours: ".ui-switch", act: focus, control: { real: item("switch"), ours: ".ui-switch" } }),
+    example({ slug: "checkbox", specimen: "Checkbox", real: item("checkbox-field"), ours: ".ui-field" }),
+    example({ slug: "checkbox", state: "hover", specimen: "Checkbox", real: item("checkbox"), ours: ".ui-checkbox", act: point }),
+    example({ slug: "checkbox", state: "focus-visible", specimen: "Checkbox", real: item("checkbox"), ours: ".ui-checkbox", act: focus }),
+    example({ slug: "checkbox-group", page: "checkbox", heading: "Select all", specimen: "CheckboxGroup", real: "> *", ours: "[data-specimen]" }),
+    example({ slug: "radio-group", page: "radio", specimen: "RadioGroup", real: item("radio-field"), ours: "[data-specimen]" }),
+    example({ slug: "radio-group", state: "focus-visible", page: "radio", specimen: "RadioGroup", real: item("radio"), ours: ".ui-radio-group-item >> nth=0", act: focus }),
+    ...every({ slug: "input", specimen: "Field", real: item("input-group"), ours: ".ui-input", control: { real: item("input-control"), ours: ".ui-input" }, ignore: padding }),
+    example({ slug: "field", page: "input", specimen: "Field", real: item("input"), ours: ".ui-field" }),
+    example({ slug: "field", state: "invalid", page: "input", heading: "Validation", specimen: "FieldInvalid", real: item("input"), ours: ".ui-field" }),
+    example({ slug: "label", page: "input", specimen: "Field", real: item("input-label"), ours: ".ui-field-label" }),
+    ...every({ slug: "input-group", page: "input", heading: "Search with a shortcut", specimen: "InputGroup", real: item("input-group"), ours: ".ui-input-group", control: { real: item("input-control"), ours: ".ui-input-group-input" } }),
+    ...every({ slug: "textarea", specimen: "Textarea", real: item("textarea-group"), ours: ".ui-textarea", control: { real: item("textarea-control"), ours: ".ui-textarea" }, ignore: padding }),
+    ...every({ slug: "number-field", page: "number-input", specimen: "NumberField", real: item("number-input-group"), ours: ".ui-number-field-group", control: { real: item("number-input-control"), ours: ".ui-number-field-input" } }),
+    example({ slug: "otp-field", page: "otp-input", specimen: "OtpField", real: item("otp-input-group"), ours: ".ui-otp-field" }),
+    example({ slug: "otp-field", state: "focus-visible", page: "otp-input", specimen: "OtpField", real: item("otp-input-slot"), ours: ".ui-otp-field-input >> nth=0", act: (selector) => [uncaret, ...focus(selector)], control: { real: item("otp-input-slot"), ours: ".ui-otp-field input" } }),
+    ...every({ slug: "select", specimen: "Select", real: item("select-trigger"), ours: ".ui-select-trigger" }),
+    example({ slug: "select", state: "open", specimen: "Select", real: item("select-popup"), ours: ".ui-select-popup", act: choose, opener: { real: item("select-trigger"), ours: ".ui-select-trigger" } }),
+    ...every({ slug: "combobox", specimen: "Combobox", real: item("combobox-input-group"), ours: ".ui-input-group", control: { real: item("combobox-input"), ours: ".ui-combobox-input" } }),
+    example({ slug: "combobox", state: "open", specimen: "Combobox", real: item("combobox-popup"), ours: ".ui-combobox-popup", act: open, opener: { real: item("combobox-input"), ours: ".ui-combobox-input" } }),
+    example({ slug: "tabs", specimen: "Tabs", real: item("tabs-list"), ours: ".ui-tabs-list" }),
+    example({ slug: "tabs", state: "hover", specimen: "Tabs", real: item("tabs-tab", 1), ours: ".ui-tabs-tab >> nth=1", act: point, ignore: label }),
+    example({ slug: "tabs", state: "focus-visible", specimen: "Tabs", real: item("tabs-tab"), ours: ".ui-tabs-tab >> nth=0", act: focus, ignore: label }),
+    example({ slug: "tabs", state: "pill", heading: "Segmented", specimen: "TabsPill", real: item("tabs-list"), ours: ".ui-tabs-list" }),
+    example({ slug: "toggle-group", page: "segmented-control", specimen: "ToggleGroup", real: item("segmented-control"), ours: ".ui-toggle-group-group", act: reselect }),
+    example({ slug: "toggle-group", state: "hover", page: "segmented-control", specimen: "ToggleGroup", real: item("segmented-control-item", 1), ours: ".ui-toggle >> nth=1", act: point, ignore: label }),
+    example({ slug: "toggle-group", state: "focus-visible", page: "segmented-control", specimen: "ToggleGroup", real: item("segmented-control-item"), ours: ".ui-toggle >> nth=0", act: focus, ignore: label }),
+    example({ slug: "accordion", specimen: "Accordion", real: item("accordion"), ours: ".ui-accordion" }),
+    example({ slug: "accordion", state: "hover", specimen: "Accordion", real: item("accordion-trigger", 1), ours: ".ui-accordion-trigger >> nth=1", act: point }),
+    example({ slug: "accordion", state: "focus-visible", specimen: "Accordion", real: item("accordion-trigger"), ours: ".ui-accordion-trigger >> nth=0", act: focus }),
+    example({ slug: "collapsible", heading: "With an icon", specimen: "Collapsible", real: item("collapsible"), ours: ".ui-collapsible" }),
+    ...every({ slug: "card", specimen: "Card", real: item("card"), ours: ".ui-card", control: { real: item("card-link"), ours: ".ui-card a" } }),
+    example({ slug: "banner", specimen: "Banner", real: item("alert"), ours: ".ui-banner", page: "alert" }),
+    ...["default", "info", "success", "warning", "destructive"].map((variant, index) =>
+      example({ slug: "banner", state: variant, page: "alert", heading: "Variants", specimen: "BannerVariants", real: item("alert", index), ours: `.ui-banner[data-variant=${variant}]` }),
+    ),
+    example({ slug: "dialog", state: "open", specimen: "Dialog", real: item("dialog-popup"), ours: ".ui-dialog-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
+    example({ slug: "alert-dialog", state: "open", specimen: "AlertDialog", real: item("alert-dialog-popup"), ours: ".ui-alert-dialog-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
+    example({ slug: "drawer", state: "open", specimen: "Drawer", real: item("drawer-popup"), ours: ".ui-drawer-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
+    example({ slug: "popover", state: "open", specimen: "Popover", real: item("popover-popup"), ours: ".ui-popover-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
+    example({ slug: "tooltip", state: "open", specimen: "Tooltip", real: "[data-component-item=tooltip-popup][data-open]", ours: ".ui-tooltip-popup", act: reveal, opener: { real: "button", ours: ".ui-button" } }),
+    example({ slug: "menu", state: "open", heading: "Icons and shortcuts", specimen: "Menu", real: item("menu-popup"), ours: ".ui-menu-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
+    example({ slug: "menu", state: "checkbox", heading: "Checkbox items", specimen: "MenuCheckbox", real: item("menu-popup"), ours: ".ui-menu-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
+    example({ slug: "menu", state: "highlighted", heading: "Icons and shortcuts", specimen: "Menu", real: item("menu-item", 1), ours: ".ui-menu-item >> nth=1", act: (selector) => [{ click: selector }, { wait: 600 }, { press: "ArrowDown" }, { press: "ArrowDown" }, { wait: 300 }], opener: { real: "button", ours: ".ui-button" } }),
+    example({ slug: "toast", state: "open", heading: "With an action", specimen: "Toast", real: item("toast-card"), ours: ".ui-toast", ignore: moving, act: (selector) => [{ click: selector }, { wait: 900 }], opener: { real: "button", ours: ".ui-button" } }),
+    example({ slug: "command-palette", state: "open", page: "command", heading: "Grouped results", specimen: "CommandPalette", real: item("command-popup"), ours: ".ui-command-palette", act: open, opener: { real: "button", ours: ".ui-button" } }),
+    example({ slug: "data-table", page: "table", specimen: "DataTable", real: item("table"), ours: ".ui-data-table" }),
+    example({ slug: "table", page: "docs-table", specimen: "Table", real: item("docs-table"), ours: ".ui-table" }),
+    example({ slug: "pagination", specimen: "Pagination", real: item("pagination-list"), ours: ".ui-pagination" }),
+    example({ slug: "scroll-area", specimen: "ScrollArea", real: item("scroll-area"), ours: ".ui-scroll-area", act: point }),
+    example({ slug: "file-tree", page: "tree", specimen: "FileTree", real: item("tree"), ours: ".ui-file-tree" }),
+    example({ slug: "file-tree", state: "hover", page: "tree", specimen: "FileTree", real: item("tree-row"), ours: ".ui-file-tree-file >> nth=0", act: point }),
+    example({ slug: "file-tree", state: "focus-visible", page: "tree", specimen: "FileTree", real: item("tree-row"), ours: ".ui-file-tree-file >> nth=0", act: focus, control: { real: item("tree-item"), ours: ".ui-file-tree-file >> nth=0" } }),
+    example({ slug: "code-block", specimen: "CodeBlock", real: item("code-block"), ours: ".ui-code-block", act: () => [number] }),
     {
       slug: "form",
       state: "rest",
       reference: { url: login, setup: blur },
-      parts: [{ name: "Form", reference: `form:has(${email})`, replica: ".ui-form >> nth=0", ignore: ["width", "height"] }],
-    },
-    {
-      slug: "input-group",
-      state: "rest",
-      reference: { url: login, setup: blur },
-      parts: [
-        { name: "Group", reference: "[data-component-item=input-group]:has(input[type=password])", replica: ".ui-input-group", ignore: ["width"] },
-        { name: "Input", reference: "input[data-component-item=input-control][type=password]", replica: ".ui-input-group-input", ignore: ["width", "padding-left"] },
-        { name: "Suffix", reference: "[data-component-item=input-suffix]", replica: ".ui-input-group-addon >> nth=1", ignore: ["width", "color", "cursor", "font-size", "line-height"] },
-      ],
+      replica: { url: "/fixture/form?specimen=LoginForm" },
+      parts: [{ name: "Form", reference: `form:has(${email})`, replica: ".ui-form" }],
     },
     {
       slug: "text",
       state: "text-14",
       reference: { url: login, setup: blur },
-      replica: { url: "/fixture/text?variant=text-14&children=Don%27t%20have%20an%20account%3F" },
-      parts: [{ name: "Text", reference: "p.text-14-regular >> nth=0", replica: ".ui-text", ignore: ["width", "height"] }],
+      replica: { url: "/fixture/text?specimen=LoginSignUp" },
+      parts: [{ name: "Text", reference: "p.text-14-regular >> nth=0", replica: ".ui-text" }],
     },
     {
       slug: "text",
       state: "text-13",
       reference: { url: login, setup: blur },
-      replica: { url: "/fixture/text?variant=text-13&tone=strong&children=Forgot%20password%3F" },
-      parts: [{ name: "Text", reference: "a.text-13-regular >> nth=0", replica: ".ui-text", ignore: ["width", "height", "display", "cursor"] }],
+      replica: { url: "/fixture/text?specimen=LoginForgot" },
+      parts: [{ name: "Text", reference: "a.text-13-regular >> nth=0", replica: ".ui-link" }],
     },
   ],
 } satisfies StyleTargets;

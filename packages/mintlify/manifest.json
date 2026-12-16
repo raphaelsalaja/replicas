@@ -7,7 +7,13 @@
   "input": {
     "size": ["base", "small"]
   },
+  "textarea": {
+    "size": ["base", "small"]
+  },
   "input-group": {
+    "size": ["base", "small"]
+  },
+  "select": {
     "size": ["base", "small"]
   },
   "tabs": {
@@ -16,12 +22,12 @@
   "toggle": {
     "features": ["iconOnly"]
   },
-  "switch": {
-    "size": ["base", "small"]
+  "avatar": {
+    "size": ["16", "18", "20", "24", "28", "32", "40", "48"]
   },
   "badge": {
-    "variant": ["gray", "blue", "green", "yellow", "orange", "red", "purple", "white", "surface", "white-destructive", "surface-destructive"],
-    "size": ["xs", "sm", "md", "lg"],
+    "variant": ["gray", "violet", "sky", "teal", "plum", "crimson", "info", "success", "warning", "destructive"],
+    "size": ["base", "inline"],
     "features": ["dot"]
   },
   "tag": {
@@ -36,7 +42,7 @@
     "tone": ["strong", "base", "weak"]
   },
   "banner": {
-    "variant": ["note", "warning", "info", "tip", "check", "danger"]
+    "variant": ["default", "info", "success", "warning", "destructive"]
   },
   "skeleton": {
     "variant": ["text", "circle", "rect"]

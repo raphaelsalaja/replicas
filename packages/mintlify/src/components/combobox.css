@@ -6,49 +6,59 @@
     gap: 6px;
     height: 32px;
     margin: 0;
-    padding: 6px 10px;
+    padding: 6px 8px 6px 10px;
     border: 0;
-    border-radius: 12px;
-    background-color: transparent;
-    color: var(--mint-gray-900);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
+    border-radius: 6px;
+    background-color: var(--mint-surface-1);
+    box-shadow: var(--mint-shadow-weak);
+    color: var(--mint-text-strong);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    font-weight: var(--font-weight-normal);
     line-height: 20px;
+    letter-spacing: -0.001em;
     white-space: nowrap;
     user-select: none;
-    cursor: pointer;
+    cursor: default;
+    outline: none;
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--surface-highlight);
+        background-color: color-mix(in srgb, var(--mint-hover-ink) 2%, var(--mint-surface-1));
       }
     }
 
-    &[data-open] {
-      background-color: var(--surface-highlight);
+    &:is([data-popup-open], [data-open]) {
+      background-color: color-mix(in srgb, var(--mint-hover-ink) 2%, var(--mint-surface-1));
     }
 
     &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
+      box-shadow: var(--mint-shadow-weak-focus);
     }
 
     &[data-disabled] {
       opacity: 0.5;
-      cursor: default;
+      cursor: not-allowed;
+    }
+
+    /* The chevron, unless the trigger holds an icon of its own. */
+    &:not(:has(> svg))::before {
+      content: "";
+      order: 1;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      background-color: var(--mint-icon-base);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.33 6 8 3.33 10.67 6M5.33 10 8 12.67 10.67 10'/%3E%3C/svg%3E")
+        center / contain no-repeat;
     }
 
     & svg {
-      width: 12px;
-      height: 12px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
-      color: var(--mint-gray-500);
+      color: var(--mint-icon-base);
     }
-  }
-
-  &[data-theme="dark"] .ui-combobox-trigger {
-    color: var(--mint-gray-200);
   }
 
   .ui-combobox-positioner {
@@ -58,27 +68,29 @@
 
   .ui-combobox-popup {
     box-sizing: border-box;
-    min-width: max(var(--anchor-width, 0px), 224px);
+    display: flex;
+    flex-direction: column;
+    width: var(--anchor-width);
+    min-width: 160px;
     max-width: var(--available-width);
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-menu);
-    background-color: var(--surface-bg);
-    box-shadow: var(--shadow-menu);
-    color: var(--surface-text);
+    max-height: min(var(--available-height), 280px);
+    padding: 2px;
+    border-radius: 6px;
+    background-color: var(--mint-surface-2);
+    box-shadow: var(--mint-shadow-base);
+    color: var(--mint-text-base);
     font-family: var(--font-regular);
-    font-size: var(--font-size-small);
+    font-size: 14px;
+    font-weight: var(--font-weight-normal);
     line-height: 20px;
-    -webkit-font-smoothing: antialiased;
-    outline: none;
+    letter-spacing: -0.001em;
     transform-origin: var(--transform-origin);
-    transition:
-      scale var(--duration-menu) var(--ease-out),
-      opacity var(--duration-menu) var(--ease-out);
+    outline: none;
 
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-      scale: 0.95;
+    /* A search field inside the list, for a combobox that opens from a button. */
+    &:has(.ui-combobox-input) {
+      gap: 2px;
+      width: max(var(--anchor-width), 224px);
     }
   }
 
@@ -86,73 +98,63 @@
     box-sizing: border-box;
     display: block;
     width: 100%;
-    height: 40px;
+    height: 32px;
+    flex-shrink: 0;
     margin: 0;
-    padding: 0 14px;
+    padding: 6px 8px;
     border: 0;
-    border-bottom: 1px solid var(--surface-divider);
-    border-radius: 0;
-    background-color: transparent;
-    color: var(--surface-text-strong);
-    caret-color: var(--surface-text-strong);
+    border-radius: 4px;
+    background-color: var(--mint-surface-1);
+    box-shadow: var(--mint-shadow-weak);
+    color: var(--mint-text-strong);
     font-family: inherit;
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
-    letter-spacing: -0.1px;
+    font-size: 14px;
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    letter-spacing: -0.001em;
     outline: none;
 
     &::placeholder {
-      color: var(--text-quaternary);
+      color: var(--mint-text-weak);
+      opacity: 1;
     }
   }
 
   .ui-combobox-list {
-    box-sizing: border-box;
-    max-height: min(320px, calc(var(--available-height) - 40px));
-    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scroll-padding-block: 4px;
+    scroll-padding-block: 2px;
+    scrollbar-width: none;
     outline: none;
-
-    &:empty {
-      padding: 0;
-    }
   }
 
   .ui-combobox-item {
     position: relative;
-    isolation: isolate;
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 36px;
-    padding: 8px 16px 8px 10px;
-    box-sizing: border-box;
-    color: var(--surface-text);
-    font-weight: var(--font-weight-medium);
-    cursor: pointer;
+    padding: 6px 32px 6px 30px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    color: var(--mint-text-base);
     user-select: none;
+    cursor: default;
     outline: none;
 
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      border-radius: 12px;
+    &:has(> .ui-combobox-shortcut) {
+      padding-right: 6px;
     }
 
-    &[data-highlighted]::before {
-      background-color: var(--surface-highlight);
-    }
-
-    &[data-selected] {
-      color: var(--accent);
+    &[data-highlighted] {
+      background-color: var(--mint-hover-base);
+      color: var(--mint-text-strong);
     }
 
     &[data-disabled] {
-      opacity: 0.7;
+      opacity: 0.5;
       cursor: not-allowed;
     }
   }
@@ -160,40 +162,60 @@
   .ui-combobox-label {
     flex: 1;
     min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-combobox-indicator {
+    position: absolute;
+    top: 6px;
+    left: 6px;
     display: flex;
-    margin-left: 8px;
-    color: var(--accent);
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 20px;
+    color: var(--mint-icon-base);
 
     & svg {
-      width: 16px;
-      height: 16px;
+      width: 13px;
+      height: 14px;
+      margin: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.70831 8.09367L4.98331 10.4999L10.2916 4.08325'/%3E%3C/svg%3E") center / contain no-repeat;
+
+      & > * {
+        display: none;
+      }
     }
   }
 
   .ui-combobox-shortcut {
-    margin-left: 16px;
-    color: var(--surface-text-muted);
-    font-size: var(--font-size-mini);
+    padding-left: 6px;
+    flex-shrink: 0;
+    color: var(--mint-text-weak);
+    font-size: 13px;
     font-weight: var(--font-weight-medium);
-    line-height: 16px;
+    line-height: 20px;
+    letter-spacing: -0.001em;
   }
 
   .ui-combobox-empty:not(:empty) {
     display: flex;
     align-items: center;
-    min-height: 36px;
-    margin: 4px;
-    padding: 0 10px;
-    color: var(--surface-text-muted);
-    font-size: var(--font-size-small);
+    min-height: 32px;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    color: var(--mint-text-base);
   }
 
   .ui-combobox-separator {
     height: 1px;
-    margin: 4px -4px;
-    background-color: var(--surface-divider);
+    margin: 4px 0;
+    flex-shrink: 0;
+    transform: scaleY(0.5);
+    transform-origin: top;
+    background: repeating-linear-gradient(90deg, var(--mint-stroke-strong) 0 4px, transparent 4px 8px) center / calc(round(down, 100% - 4px, 8px) + 4px) 100% no-repeat;
   }
 }

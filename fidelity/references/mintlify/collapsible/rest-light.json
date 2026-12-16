@@ -1,0 +1,120 @@
+{
+  "style": "mintlify",
+  "slug": "collapsible",
+  "state": "rest",
+  "theme": "light",
+  "source": "https://www.mintlify.design/components/collapsible",
+  "capturedAt": "2026-12-16T02:21:52.942Z",
+  "parts": {
+    "Collapsible": {
+      "box": {
+        "width": 240,
+        "height": 28
+      },
+      "styles": {
+        "width": "240px",
+        "height": "28px",
+        "min-height": "auto",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(74, 74, 74, 1)",
+        "border-right-color": "rgba(74, 74, 74, 1)",
+        "border-bottom-color": "rgba(74, 74, 74, 1)",
+        "border-left-color": "rgba(74, 74, 74, 1)",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(74, 74, 74, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
+        "color": "rgba(74, 74, 74, 1)",
+        "font-size": "14px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "20px",
+        "letter-spacing": "-0.014px",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "rgb(249, 249, 249)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 13.25,
+          "y": 7.88,
+          "width": 6.63,
+          "height": 12.25,
+          "styles": {
+            "ink": "rgba(141, 141, 141, 1)",
+            "opacity": "1"
+          },
+          "shape": "987100000000379861000000004798410000000058893000000001598820000000026985000000037995000002698710000178882000005897300000479850000000876100000000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M6 2.66666L10.8619 7.52857C11.1223 7.78892 11.1223 8.21103 10.8619 8.47138L6 13.3333\" style=\"fill: none; stroke: rgb(141, 141, 141); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Advanced options",
+          "lines": 1,
+          "x": 30,
+          "y": 5,
+          "width": 121.17,
+          "height": 17,
+          "styles": {
+            "color": "rgba(74, 74, 74, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.014px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
+    }
+  }
+}

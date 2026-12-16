@@ -1,18 +1,36 @@
 [data-style="mintlify"] {
-  .ui-skeleton {
-    display: block;
-    background-color: var(--mint-gray-100);
-    animation: mintlify-skeleton-pulse var(--duration-pulse) var(--ease-pulse) infinite;
+  @keyframes mintlify-skeleton-shimmer {
+    from {
+      translate: -66.666% 0;
+    }
+
+    to {
+      translate: 0 0;
+    }
   }
 
-  &[data-theme="dark"] .ui-skeleton {
-    background-color: var(--bg-hover);
+  .ui-skeleton {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: var(--mint-special-grey);
+    user-select: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      left: 0;
+      width: 300%;
+      background-image: var(--mint-skeleton-shine);
+      animation: mintlify-skeleton-shimmer 2s linear infinite;
+    }
   }
 
   .ui-skeleton[data-variant="text"] {
-    width: 100%;
-    height: 1lh;
-    border-radius: 6px;
+    height: 16px;
+    border-radius: 4px;
   }
 
   .ui-skeleton[data-variant="circle"] {
@@ -23,19 +41,12 @@
 
   .ui-skeleton[data-variant="rect"] {
     width: 100%;
-    height: 80px;
-    border-radius: 16px;
+    border-radius: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-skeleton {
+    .ui-skeleton::after {
       animation: none;
     }
-  }
-}
-
-@keyframes mintlify-skeleton-pulse {
-  50% {
-    opacity: 0.5;
   }
 }

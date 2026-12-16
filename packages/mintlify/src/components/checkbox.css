@@ -1,23 +1,33 @@
 [data-style="mintlify"] {
   .ui-checkbox {
+    position: relative;
     box-sizing: border-box;
-    display: inline-flex;
-    flex-shrink: 0;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
-    padding: 0;
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    padding: 1px;
     border: 0;
-    border-radius: 4px;
-    background-color: var(--mint-surface-2);
+    border-radius: 3px;
+    background-color: var(--mint-surface-1);
     box-shadow: var(--mint-shadow-weak);
-    color: var(--mint-on-brand);
-    cursor: pointer;
+    cursor: default;
+    outline: none;
+    transition: var(--duration-short) var(--ease-out);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+    }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
-        background-color: var(--button-secondary-bg-hover);
+      &:hover:not([data-disabled]) {
+        background-color: color-mix(in srgb, var(--mint-hover-ink) 4%, var(--mint-surface-1));
       }
     }
 
@@ -28,21 +38,49 @@
     &[data-checked],
     &[data-indeterminate] {
       background-color: var(--mint-brand-base);
-      box-shadow: var(--mint-shadow-layer-1), var(--mint-shadow-inset);
+      box-shadow: var(--mint-shadow-weak-brand);
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: color-mix(in srgb, var(--mint-hover-inverse-ink) 32%, var(--mint-brand-base));
+        }
+      }
+
+      &:focus-visible {
+        box-shadow: var(--mint-focus-ring);
+      }
     }
 
     &[data-disabled] {
       opacity: 0.5;
-      cursor: default;
+      cursor: not-allowed;
     }
   }
 
   .ui-checkbox-indicator {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--mint-on-brand);
 
     & svg {
-      width: 12px;
-      height: 12px;
+      flex-shrink: 0;
+      width: 13px;
+      height: 14px;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 14' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.70831 8.09367 4.98331 10.4999 10.2916 4.08325'/%3E%3C/svg%3E") center / contain no-repeat;
+
+      & > * {
+        display: none;
+      }
+    }
+
+    &[data-indeterminate] svg {
+      width: 16px;
+      height: 16px;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8H11.5'/%3E%3C/svg%3E");
     }
   }
 }

@@ -2,6 +2,8 @@
   .ui-avatar {
     --avatar-size: 32px;
 
+    position: relative;
+    box-sizing: border-box;
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -9,44 +11,66 @@
     width: var(--avatar-size);
     height: var(--avatar-size);
     overflow: hidden;
+    border: 1px solid var(--mint-stroke-base);
+    border-radius: 4px;
+    background-color: var(--mint-sunken-1);
+    color: var(--mint-icon-base);
+    font-family: var(--font-regular);
+    font-size: 15px;
+    font-weight: var(--font-weight-normal);
+    line-height: 24px;
+    letter-spacing: -0.001em;
+    text-align: center;
     vertical-align: middle;
-    border-radius: var(--radius-rounded);
-    background-color: var(--mint-gray-100);
-    box-shadow: inset 0 0 0 1px var(--avatar-ring);
-    color: var(--mint-gray-700);
-    font-size: calc(var(--avatar-size) * 0.4);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1;
     user-select: none;
   }
 
-  &[data-theme="dark"] .ui-avatar {
-    background-color: var(--chip-bg-hover);
-    color: var(--mint-gray-200);
+  .ui-avatar[data-size="16"] {
+    --avatar-size: 16px;
+    border-radius: 2px;
+    font-size: 10px;
+    line-height: 20px;
   }
 
-  .ui-avatar[data-size="small"] {
+  .ui-avatar[data-size="18"] {
+    --avatar-size: 18px;
+    border-radius: 3px;
+    font-size: 10px;
+    line-height: 20px;
+  }
+
+  .ui-avatar[data-size="20"] {
+    --avatar-size: 20px;
+    border-radius: 3px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .ui-avatar:is([data-size="24"], [data-size="small"]) {
     --avatar-size: 24px;
+    border-radius: 3px;
   }
 
-  .ui-avatar[data-size="medium"] {
-    --avatar-size: 32px;
+  .ui-avatar[data-size="28"] {
+    --avatar-size: 28px;
   }
 
-  .ui-avatar[data-size="large"] {
+  .ui-avatar:is([data-size="40"], [data-size="large"]) {
     --avatar-size: 40px;
+    border-radius: 6px;
+    font-size: 18px;
+    line-height: 28px;
   }
 
-  .ui-avatar[data-shape="square"] {
+  .ui-avatar[data-size="48"] {
+    --avatar-size: 48px;
     border-radius: 8px;
+    font-size: 22px;
+    line-height: 32px;
+  }
 
-    &[data-size="small"] {
-      border-radius: 6px;
-    }
-
-    &[data-size="large"] {
-      border-radius: 12px;
-    }
+  .ui-avatar[data-shape="circle"] {
+    border-radius: var(--radius-rounded);
   }
 
   .ui-avatar-image {
@@ -61,6 +85,5 @@
     justify-content: center;
     width: 100%;
     height: 100%;
-    text-transform: uppercase;
   }
 }

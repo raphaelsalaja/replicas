@@ -4,14 +4,14 @@
     z-index: 1;
     right: 16px;
     bottom: 16px;
-    width: 356px;
+    width: 500px;
     max-width: calc(100vw - 32px);
   }
 
   .ui-toast {
     --gap: 0.375rem;
     --peek: 0.5rem;
-    --scale: calc(max(0, 1 - (var(--toast-index) * 0.05)));
+    --scale: calc(max(0, 1 - (var(--toast-index) * 0.1)));
     --shrink: calc(1 - var(--scale));
     --height: var(--toast-front-height, var(--toast-height));
     --offset-y: calc(
@@ -27,7 +27,7 @@
     height: var(--height);
     border-radius: 8px;
     background-color: var(--mint-surface-3);
-    box-shadow: var(--mint-shadow-stronger);
+    box-shadow: var(--mint-shadow-stronger-no-inset);
     color: var(--mint-text-base);
     font-family: var(--font-regular);
     font-size: 14px;
@@ -46,13 +46,23 @@
       opacity var(--duration-toast) var(--ease-dialog),
       height var(--duration-toast) var(--ease-dialog);
 
-    &::after {
+    /* Keeps the stack open while the pointer crosses the gap between two toasts. */
+    &::before {
       content: "";
       position: absolute;
       top: 100%;
       left: 0;
       width: 100%;
       height: calc(var(--gap) + 1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      box-shadow: var(--mint-shadow-inset);
+      pointer-events: none;
     }
 
     &[data-expanded] {
@@ -87,14 +97,25 @@
     }
   }
 
+  /* The icon and the text share the first row, and the buttons sit under the text. */
   .ui-toast-content {
     box-sizing: border-box;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 20px auto auto 1fr;
+    column-gap: 10px;
+    row-gap: 12px;
     padding: 10px 8px 10px 10px;
     overflow: hidden;
     transition: opacity var(--duration-toast) var(--ease-dialog);
+
+    &::before {
+      content: "";
+      width: 20px;
+      height: 20px;
+      margin-block: 2px;
+      background-color: var(--mint-icon-base);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14.375 16.25a.625.625 0 0 1 0 1.25h-8.75a.625.625 0 0 1 0-1.25zM3.125 5c.345 0 .625.28.625.625v8.75a.625.625 0 0 1-1.25 0v-8.75c0-.345.28-.625.625-.625zM16.875 5c.345 0 .625.28.625.625v8.75a.625.625 0 0 1-1.25 0v-8.75c0-.345.28-.625.625-.625zM12.708 5.833c.806 0 1.459.653 1.459 1.459v5.416c0 .806-.653 1.459-1.459 1.459H7.292a1.458 1.458 0 0 1-1.459-1.459V7.292c0-.806.653-1.459 1.459-1.459zM14.375 2.5a.625.625 0 0 1 0 1.25h-8.75a.625.625 0 0 1 0-1.25z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
 
     &[data-behind] {
       opacity: 0;
@@ -106,12 +127,11 @@
   }
 
   .ui-toast-text {
+    grid-column: 2 / -1;
     display: flex;
-    flex: 1;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
     min-width: 0;
-    padding-block: 2px;
   }
 
   .ui-toast-title {
@@ -125,68 +145,72 @@
   .ui-toast-description {
     margin: 0;
     color: var(--mint-text-base);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: var(--font-weight-normal);
-    line-height: 20px;
+    line-height: 24px;
   }
 
-  .ui-toast-action {
-    flex-shrink: 0;
-    align-self: center;
+  .ui-toast-action,
+  .ui-toast-close {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     height: 28px;
+    margin: 0;
     padding: 4px 12px;
-    border: none;
+    border: 0;
     border-radius: 6px;
-    background-color: var(--mint-inverse);
-    box-shadow: var(--mint-shadow-weak);
-    color: var(--mint-on-inverse);
     font-family: inherit;
     font-size: 14px;
     font-weight: var(--font-weight-medium);
     line-height: 20px;
+    letter-spacing: -0.001em;
     white-space: nowrap;
-    cursor: pointer;
-
-    @media (hover: hover) {
-      &:hover {
-        background-color: color-mix(in srgb, var(--mint-on-inverse) 8%, var(--mint-inverse));
-      }
-    }
+    cursor: default;
+    outline: none;
 
     &:focus-visible {
       box-shadow: var(--mint-shadow-weak-focus);
     }
   }
 
+  .ui-toast-action {
+    grid-column: 2;
+    background-color: var(--mint-inverse);
+    box-shadow: var(--mint-shadow-weak);
+    color: var(--mint-on-inverse);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: color-mix(in srgb, var(--mint-hover-inverse-ink) 8%, var(--mint-inverse));
+      }
+    }
+  }
+
   .ui-toast-close {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    border: none;
-    border-radius: 6px;
+    grid-column: 2;
+    justify-self: start;
     background-color: transparent;
-    color: var(--mint-icon-base);
-    cursor: pointer;
+    color: var(--mint-text-base);
+
+    &::before {
+      content: attr(aria-label);
+    }
 
     & svg {
-      width: 16px;
-      height: 16px;
+      display: none;
     }
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--mint-hover-base-strong);
-        color: var(--mint-text-strong);
+        background-color: var(--mint-hover-base);
       }
     }
 
-    &:focus-visible {
-      box-shadow: var(--mint-shadow-weak-focus);
-      outline: none;
+    .ui-toast-action + & {
+      grid-column: 3;
+      margin-left: -4px;
     }
   }
 }

@@ -14,28 +14,28 @@
   --mint-grey-11: #4a4a4a;
   --mint-grey-12: #202020;
 
-  --mint-gray-50: rgb(243 246 244);
-  --mint-gray-100: rgb(238 241 239);
-  --mint-gray-200: rgb(223 225 224);
-  --mint-gray-300: rgb(206 209 207);
-  --mint-gray-400: rgb(159 161 160);
-  --mint-gray-500: rgb(112 115 113);
-  --mint-gray-600: rgb(80 83 81);
-  --mint-gray-700: rgb(63 65 64);
-  --mint-gray-800: rgb(38 40 39);
-  --mint-gray-900: rgb(23 26 24);
-  --mint-gray-950: rgb(10 13 12);
+  --mint-gray-50: #f9f9f9;
+  --mint-gray-100: #f0f0f0;
+  --mint-gray-200: #e8e8e8;
+  --mint-gray-300: #cecece;
+  --mint-gray-400: #9a9a9a;
+  --mint-gray-500: #707070;
+  --mint-gray-600: #4a4a4a;
+  --mint-gray-700: #3a3a3a;
+  --mint-gray-800: #2a2a2a;
+  --mint-gray-900: #202020;
+  --mint-gray-950: #111111;
 
-  --mint-primary: rgb(22 110 63);
-  --mint-primary-light: rgb(38 189 108);
-  --mint-primary-dark: rgb(22 110 63);
-  --mint-codeblock: rgb(255 255 255);
+  --mint-primary: #16433c;
+  --mint-primary-light: #58d5ba;
+  --mint-primary-dark: #004744;
+  --mint-codeblock: var(--mint-surface-0);
 
   --mint-brand-base: #16433c;
-  --mint-brand-weak: #c8f4e9;
+  --mint-brand-weak: #4cbba5;
   --mint-brand-focus: #4cbba5;
   --mint-brand-halo: #c8f4e9;
-  --mint-on-brand: #f9fefd;
+  --mint-on-brand: #fcfcfc;
 
   --mint-surface-0: var(--mint-grey-2);
   --mint-surface-1: var(--mint-grey-1);
@@ -46,7 +46,10 @@
   --mint-inverse: #111111;
   --mint-canvas: #ffffff;
   --mint-on-inverse: var(--mint-grey-1);
+  --mint-card-hover: 2%;
   --mint-on-color: var(--mint-grey-1);
+  --mint-hover-ink: #000000;
+  --mint-hover-inverse-ink: #ffffff;
   --mint-hover-base: rgb(0 0 0 / 0.02);
   --mint-hover-base-strong: rgb(0 0 0 / 0.05);
   --mint-hover-inverse-weak: rgb(255 255 255 / 0.08);
@@ -62,13 +65,13 @@
   --mint-text-weak: var(--mint-grey-10);
   --mint-text-base: var(--mint-grey-11);
   --mint-text-strong: var(--mint-grey-12);
-  --mint-destructive-text: #ce2c31;
-  --mint-destructive-stroke: #e5484d;
-  --mint-destructive-halo: #feebec;
+  --mint-destructive-text: #c62a2f;
+  --mint-destructive-stroke: #dc3e42;
+  --mint-destructive-halo: #f3000d14;
 
-  --mint-hairline: 0.5px;
-  --mint-shadow-inset: inset 0 0 0 0.5px rgb(255 255 255 / 0.8);
-  --mint-shadow-border: 0 0 0 0.5px rgb(0 0 0 / 0.16);
+  --mint-hairline: 1px;
+  --mint-shadow-inset: inset 0 0 0 var(--mint-hairline) rgb(255 255 255 / 0.8);
+  --mint-shadow-border: 0 0 0 var(--mint-hairline) rgb(0 0 0 / 0.16);
   --mint-shadow-layer-1: 0 1px 2px -0.5px rgb(0 0 0 / 0.12);
   --mint-shadow-layer-2: 0 4px 2px -1px rgb(0 0 0 / 0.05);
   --mint-shadow-layer-3: 0 8px 4px -2px rgb(0 0 0 / 0.02);
@@ -78,14 +81,69 @@
     0 0 0 1px var(--mint-brand-focus), 0 0 0 2px var(--mint-brand-halo), var(--mint-shadow-layer-1),
     var(--mint-shadow-inset);
   --mint-shadow-weak-destructive:
-    0 0 0 1px var(--mint-destructive-stroke), 0 0 0 3px var(--mint-destructive-halo),
+    0 0 0 1px var(--mint-destructive-stroke), 0 0 0 2px var(--mint-destructive-halo),
     var(--mint-shadow-layer-1), var(--mint-shadow-inset);
   --mint-shadow-strong:
     var(--mint-shadow-layer-3), var(--mint-shadow-layer-2), var(--mint-shadow-layer-1),
     var(--mint-shadow-border), var(--mint-shadow-inset);
   --mint-shadow-stronger: var(--mint-shadow-layer-4), var(--mint-shadow-strong);
-  --mint-shadow-tooltip: 0 10px 16px -3px rgb(10 10 10 / 0.05), 0 3px 10px -2px rgb(10 10 10 / 0.02);
-  --mint-shadow-card: 0 10px 16px -3px rgb(10 10 10 / 0.05), 0 3px 10px -2px rgb(10 10 10 / 0.02);
+  --mint-shadow-stronger-no-inset:
+    var(--mint-shadow-layer-4), var(--mint-shadow-layer-3), var(--mint-shadow-layer-2), var(--mint-shadow-layer-1),
+    var(--mint-shadow-border);
+  --mint-shadow-tooltip: var(--mint-shadow-strong);
+  --mint-shadow-card: var(--mint-shadow-weak);
+
+  /* Mentha's alert and special colours, its inverse hairlines and its composed shadows. */
+  --mint-surface-alert-info: #008ff51a;
+  --mint-stroke-alert-info: #008ff51a;
+  --mint-text-alert-info: #0c6bbf;
+  --mint-icon-alert-info: #0588f0;
+  --mint-stroke-alert-info-strong: #0083eb70;
+  --mint-surface-alert-success: #00a4331a;
+  --mint-stroke-alert-success: #00a4331a;
+  --mint-text-alert-success: #1e7951;
+  --mint-icon-alert-success: #2b9a66;
+  --mint-stroke-alert-success-strong: #00914070;
+  --mint-surface-alert-warning: #ff9c0029;
+  --mint-stroke-alert-warning: #ff9c0029;
+  --mint-text-alert-warning: #b64600;
+  --mint-icon-alert-warning: #ef5f00;
+  --mint-stroke-alert-warning-strong: #ed6c008c;
+  --mint-surface-alert-destructive: #f3000d14;
+  --mint-stroke-alert-destructive: #f3000d14;
+  --mint-text-alert-destructive: #c62a2f;
+  --mint-icon-alert-destructive: #dc3e42;
+  --mint-stroke-alert-destructive-strong: #df000357;
+  --mint-surface-special-violet: #4400ee0f;
+  --mint-text-special-violet: #6550b9;
+  --mint-icon-special-violet: #6e56cf;
+  --mint-surface-special-sky: #00b3ee1f;
+  --mint-text-special-sky: #00729c;
+  --mint-icon-special-sky: #60b3d7;
+  --mint-surface-special-teal: #00c69d1f;
+  --mint-text-special-teal: #007968;
+  --mint-icon-special-teal: #12a594;
+  --mint-surface-special-plum: #cc00cc14;
+  --mint-text-special-plum: #953ea3;
+  --mint-icon-special-plum: #ab4aba;
+  --mint-surface-special-crimson: #ff005217;
+  --mint-text-special-crimson: #c71c61;
+  --mint-icon-special-crimson: #e93d82;
+  --mint-surface-special-gray: #0000000d;
+  --mint-text-special-gray: #4a4a4a;
+  --mint-icon-special-gray: #8d8d8d;
+  --mint-border-inverse: 0 0 0 var(--mint-hairline) rgb(0 0 0 / 0.16);
+  --mint-border-brand: 0 0 0 var(--mint-hairline) #01c28d1c;
+  --mint-inset-brand: inset 0 0 0 var(--mint-hairline) #019d7654;
+  --mint-hover-inverse: #ffffff52;
+  --mint-text-brand: #027864;
+  --mint-stroke-alpha: #ffffff29;
+  --mint-icon-alpha: #ffffff66;
+  --mint-focus-ring: 0 0 0 1px var(--mint-brand-focus), 0 0 0 2px var(--mint-brand-halo);
+  --mint-shadow-base: var(--mint-shadow-layer-2), var(--mint-shadow-layer-1), var(--mint-shadow-border), var(--mint-shadow-inset);
+  --mint-shadow-weak-brand: var(--mint-shadow-layer-1), var(--mint-border-brand), var(--mint-inset-brand);
+  --mint-shadow-weak-no-inset: var(--mint-shadow-layer-1), var(--mint-shadow-border);
+  --mint-skeleton-shine: linear-gradient(90deg, transparent 0%, color-mix(in srgb, #00000014 10%, transparent) 10%, color-mix(in srgb, #00000014 35%, transparent) 20%, color-mix(in srgb, #00000014 65%, transparent) 30%, color-mix(in srgb, #00000014 90%, transparent) 40%, #00000014 50%, color-mix(in srgb, #00000014 90%, transparent) 60%, color-mix(in srgb, #00000014 65%, transparent) 70%, color-mix(in srgb, #00000014 35%, transparent) 80%, color-mix(in srgb, #00000014 10%, transparent) 90%, transparent 100%);
 
   --mint-callout-note-bg: #eff6ff;
   --mint-callout-note-border: #bfdbfe;
@@ -102,43 +160,43 @@
   --mint-callout-danger-bg: #fef2f2;
   --mint-callout-danger-border: #fecaca;
   --mint-callout-danger-text: #991b1b;
-  --mint-table-head: oklch(0.21 0.034 264.665);
-  --mint-table-header-border: var(--mint-gray-200);
-  --mint-table-row-border: var(--mint-gray-100);
+  --mint-table-head: var(--mint-text-base);
+  --mint-table-header-border: var(--mint-stroke-base);
+  --mint-table-row-border: var(--mint-stroke-base);
 
-  --bg-primary: #ffffff;
-  --bg-secondary: var(--mint-gray-50);
-  --bg-tertiary: var(--mint-gray-100);
-  --bg-quaternary: var(--mint-gray-50);
-  --bg-sidebar: #ffffff;
+  --bg-primary: var(--mint-surface-0);
+  --bg-secondary: var(--mint-sunken-1);
+  --bg-tertiary: var(--mint-sunken-2);
+  --bg-quaternary: var(--mint-sunken-1);
+  --bg-sidebar: var(--mint-surface-0);
 
-  --border-primary: var(--mint-gray-100);
-  --border-secondary: var(--mint-gray-200);
-  --border-tertiary: var(--mint-gray-300);
+  --border-primary: var(--mint-stroke-weak);
+  --border-secondary: var(--mint-stroke-base);
+  --border-tertiary: var(--mint-stroke-strong);
 
-  --text-primary: var(--mint-gray-950);
-  --text-secondary: var(--mint-gray-700);
-  --text-tertiary: var(--mint-gray-500);
-  --text-quaternary: var(--mint-gray-400);
+  --text-primary: var(--mint-text-strong);
+  --text-secondary: var(--mint-text-base);
+  --text-tertiary: var(--mint-text-weak);
+  --text-quaternary: var(--mint-icon-base);
 
-  --surface-bg: #ffffff;
-  --surface-border: var(--mint-gray-200);
-  --surface-divider: var(--mint-gray-200);
-  --surface-text: var(--mint-gray-800);
-  --surface-text-strong: var(--mint-gray-950);
-  --surface-text-muted: var(--mint-gray-500);
-  --surface-highlight: rgb(80 83 81 / 0.05);
-  --expandable-hover-bg: rgb(243 246 244 / 0.5);
-  --expandable-icon: #a1a1aa;
-  --expandable-divider: var(--mint-gray-100);
+  --surface-bg: var(--mint-surface-1);
+  --surface-border: var(--mint-stroke-base);
+  --surface-divider: var(--mint-stroke-base);
+  --surface-text: var(--mint-text-base);
+  --surface-text-strong: var(--mint-text-strong);
+  --surface-text-muted: var(--mint-text-weak);
+  --surface-highlight: var(--mint-hover-base);
+  --expandable-hover-bg: var(--mint-hover-base);
+  --expandable-icon: var(--mint-icon-base);
+  --expandable-divider: var(--mint-stroke-base);
 
-  --dialog-bg: #ffffff;
-  --dialog-text: var(--mint-gray-800);
-  --overlay: rgb(0 0 0 / 0.4);
+  --dialog-bg: var(--mint-surface-0);
+  --dialog-text: var(--mint-text-base);
+  --overlay: #00000029;
 
-  --accent: var(--mint-primary);
-  --accent-hover: color-mix(in srgb, var(--mint-primary) 80%, #ffffff);
-  --accent-text: #ffffff;
+  --accent: var(--mint-brand-base);
+  --accent-hover: color-mix(in srgb, var(--mint-brand-base) 80%, #ffffff);
+  --accent-text: var(--mint-on-brand);
 
   --chip-bg: #ffffff;
   --chip-bg-hover: rgb(10 13 12 / 0.03);
@@ -154,8 +212,8 @@
   --switch-thumb: var(--mint-on-color);
   --switch-ring: rgb(0 0 0 / 0.08);
 
-  --bg-hover: rgb(10 13 12 / 0.03);
-  --text-faint: var(--mint-gray-400);
+  --bg-hover: var(--mint-hover-base);
+  --text-faint: var(--mint-icon-base);
 
   --button-secondary-bg: var(--mint-surface-2);
   --button-secondary-bg-hover: color-mix(in srgb, #000000 2%, var(--mint-surface-2));
@@ -175,22 +233,22 @@
   --input-border-hover: rgb(0 0 0 / 0.24);
   --input-text: var(--mint-text-strong);
 
-  --card-bg: #ffffff;
+  --card-bg: var(--mint-surface-1);
   --card-ring: rgb(10 13 12 / 0.1);
-  --card-title: var(--mint-gray-800);
-  --card-text: var(--mint-gray-600);
+  --card-title: var(--mint-text-base);
+  --card-text: var(--mint-text-weak);
 
   --status-blue: #2563eb;
   --status-green: #16a34a;
   --status-amber: #ca8a04;
   --status-red: #dc2626;
 
-  --scrollbar-thumb: rgb(10 13 12 / 0.15);
-  --scrollbar-thumb-hover: rgb(10 13 12 / 0.25);
-  --accordion-stroke: rgb(223 225 224 / 0.7);
+  --scrollbar-thumb: var(--mint-icon-base);
+  --scrollbar-thumb-hover: var(--mint-text-base);
+  --accordion-stroke: var(--mint-stroke-base);
   --avatar-ring: rgb(10 13 12 / 0.06);
-  --tabs-border: var(--mint-gray-200);
-  --command-palette-highlight: rgb(0 0 0 / 0.03);
+  --tabs-border: var(--mint-stroke-base);
+  --command-palette-highlight: var(--mint-hover-base);
   --command-palette-kbd-bg: rgb(10 13 12 / 0.05);
   --tooltip-kbd-bg: rgb(255 255 255 / 0.16);
   --tooltip-kbd-text: rgb(255 255 255 / 0.8);
@@ -224,15 +282,13 @@
   --badge-destructive-text: #e6483d;
 
   --shadow-low: var(--mint-shadow-weak);
-  --shadow-menu: 0 20px 25px -5px rgb(112 115 113 / 0.05), 0 8px 10px -6px rgb(112 115 113 / 0.05);
-  --shadow-dialog:
-    0 0 0 1px rgb(10 13 12 / 0.06), 0 57px 34px 0 rgb(0 0 0 / 0.01), 0 25px 25px 0 rgb(0 0 0 / 0.02),
-    0 6px 14px 0 rgb(0 0 0 / 0.02);
+  --shadow-menu: var(--mint-shadow-base);
+  --shadow-dialog: var(--mint-shadow-strong);
 
-  --focus-ring: var(--mint-primary);
+  --focus-ring: var(--mint-brand-focus);
 
   --font-regular:
-    "Inter", "Inter Variable", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Inter Optical", "Inter", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   --font-dashboard:
     "Mintlify Inter", ui-sans-serif, system-ui, -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue",
@@ -257,8 +313,8 @@
   --font-weight-bold: 700;
 
   --radius-control: 6px;
-  --radius-menu: 16px;
-  --radius-dialog: 20px;
+  --radius-menu: 6px;
+  --radius-dialog: 8px;
   --radius-kbd: 4px;
   --radius-rounded: 9999px;
 
@@ -276,7 +332,7 @@
   --duration-long: 0.25s;
   --duration-drawer-exit: 0.4s;
   --duration-toast: 0.4s;
-  --duration-drawer: 0.45s;
+  --duration-drawer: 0.4s;
   --duration-spinner: 1.2s;
   --duration-pulse: 2s;
   --duration-spinner-reduced: 3s;
@@ -350,18 +406,23 @@
   --codegroup-icon: var(--mint-gray-400);
   --codegroup-icon-hover: var(--mint-gray-500);
   --code-text: #1f2328;
+  --code-text: #1f2328;
   --code-keyword: #cf222e;
+  --code-control: #cf222e;
+  --code-operator: #cf222e;
+  --code-constant: #0550ae;
+  --code-variable: #1f2328;
   --code-string: #0a3069;
   --code-comment: #59636e;
   --code-number: #0550ae;
   --code-function: #8250df;
   --code-type: #953800;
 
-  --tree-text: var(--mint-gray-700);
-  --tree-guide: #e5e5e5;
-  --scroll-area-track: #fafafa;
-  --scroll-area-docs-thumb: #d4d4d4;
-  --tree-hover-bg: #f5f5f5;
+  --tree-text: var(--mint-text-base);
+  --tree-guide: var(--mint-stroke-base);
+  --scroll-area-track: transparent;
+  --scroll-area-docs-thumb: var(--mint-icon-base);
+  --tree-hover-bg: var(--mint-hover-base);
   --tree-focus-ring: var(--mint-primary);
   --tree-highlight: #2563eb;
   --tree-highlight-bg: color-mix(in oklab, var(--tree-highlight) 15%, white);
@@ -371,11 +432,19 @@
 
   --step-bg: var(--mint-gray-50);
   --step-text: var(--mint-gray-900);
-  --step-line: rgb(223 225 224 / 0.7);
+  --step-line: var(--mint-stroke-base);
 
   --assistant-surface: #ffffff;
   --assistant-skipped: var(--mint-gray-300);
   --assistant-typing: #a1a1aa;
+
+  @media (min-resolution: 2dppx) {
+    --mint-hairline: 0.5px;
+  }
+
+  @media (min-resolution: 2.9dppx) {
+    --mint-hairline: 0.34375px;
+  }
 }
 
 [data-style="mintlify"][data-theme="dark"] {
@@ -394,13 +463,12 @@
   --mint-grey-11: #b4b4b4;
   --mint-grey-12: #eeeeee;
 
-  --mint-codeblock: rgb(11 12 14);
 
-  --mint-brand-base: color(display-p3 0.104 0.275 0.264);
-  --mint-brand-weak: color(display-p3 0.104 0.275 0.264);
+  --mint-brand-base: #004744;
+  --mint-brand-weak: #277f70;
   --mint-brand-focus: #105650;
   --mint-brand-halo: #092c2b;
-  --mint-on-brand: #eeeeee;
+  --mint-on-brand: #fcfcfc;
 
   --mint-surface-0: var(--mint-grey-2);
   --mint-surface-1: var(--mint-grey-3);
@@ -411,11 +479,14 @@
   --mint-inverse: #fcfcfc;
   --mint-canvas: #000000;
   --mint-on-inverse: #202020;
-  --mint-on-color: #eeeeee;
+  --mint-card-hover: 4%;
+  --mint-on-color: #fcfcfc;
+  --mint-hover-ink: #ffffff;
+  --mint-hover-inverse-ink: #000000;
   --mint-hover-base: rgb(255 255 255 / 0.02);
-  --mint-hover-base-strong: rgb(255 255 255 / 0.05);
+  --mint-hover-base-strong: #ffffff0a;
   --mint-hover-inverse-weak: rgb(0 0 0 / 0.08);
-  --mint-special-grey: rgb(255 255 255 / 0.05);
+  --mint-special-grey: #ffffff0a;
   --mint-tooltip: rgb(255 255 255 / 0.12);
 
   --mint-stroke-weak: var(--mint-grey-3);
@@ -423,15 +494,59 @@
   --mint-stroke-strong: var(--mint-grey-7);
   --mint-destructive-text: #ec5d5e;
   --mint-destructive-stroke: #e5484d;
-  --mint-destructive-halo: rgb(229 72 77 / 0.25);
+  --mint-destructive-halo: #f22f3e12;
 
-  --mint-shadow-inset: inset 0 0 0 0.5px rgb(255 255 255 / 0.16);
-  --mint-shadow-border: 0 0 0 0.5px rgb(0 0 0 / 0.16);
+  --mint-shadow-inset: inset 0 0 0 var(--mint-hairline) rgb(255 255 255 / 0.16);
+  --mint-shadow-border: 0 0 0 var(--mint-hairline) rgb(0 0 0 / 0.16);
   --mint-shadow-layer-1: 0 1px 2px 0.5px rgb(0 0 0 / 0.4);
   --mint-shadow-layer-2: 0 4px 2px -1px rgb(0 0 0 / 0.24);
   --mint-shadow-layer-3: 0 8px 4px -2px rgb(0 0 0 / 0.05);
   --mint-shadow-layer-4: 0 16px 8px -4px rgb(0 0 0 / 0.05);
-  --mint-shadow-tooltip: 0 0 0 0 transparent;
+
+  --mint-surface-alert-info: #1166fb17;
+  --mint-stroke-alert-info: #1166fb17;
+  --mint-text-alert-info: #3b9eff;
+  --mint-icon-alert-info: #0090ff;
+  --mint-stroke-alert-info-strong: #2a91fe99;
+  --mint-surface-alert-success: #29f99d0a;
+  --mint-stroke-alert-success: #29f99d0a;
+  --mint-text-alert-success: #33b074;
+  --mint-icon-alert-success: #30a46c;
+  --mint-stroke-alert-success-strong: #50fdac5e;
+  --mint-surface-alert-warning: #fe6d000d;
+  --mint-stroke-alert-warning: #fe6d000d;
+  --mint-text-alert-warning: #ff801f;
+  --mint-icon-alert-warning: #f76b15;
+  --mint-stroke-alert-warning-strong: #ff832c75;
+  --mint-surface-alert-destructive: #f3000d14;
+  --mint-stroke-alert-destructive: #f22f3e12;
+  --mint-text-alert-destructive: #ec5d5e;
+  --mint-icon-alert-destructive: #e5484d;
+  --mint-stroke-alert-destructive-strong: #ff536185;
+  --mint-surface-special-violet: #853ff917;
+  --mint-text-special-violet: #baa7ff;
+  --mint-icon-special-violet: #6e56cf;
+  --mint-surface-special-sky: #1171fb17;
+  --mint-text-special-sky: #75c7f0;
+  --mint-icon-special-sky: #197cae;
+  --mint-surface-special-teal: #12fbe60d;
+  --mint-text-special-teal: #0bd8b6;
+  --mint-icon-special-teal: #12a594;
+  --mint-surface-special-plum: #f22ff212;
+  --mint-text-special-plum: #e796f3;
+  --mint-icon-special-plum: #ab4aba;
+  --mint-surface-special-crimson: #f22f7a12;
+  --mint-text-special-crimson: #ff92ad;
+  --mint-icon-special-crimson: #e93d82;
+  --mint-surface-special-gray: #ffffff0a;
+  --mint-text-special-gray: #b4b4b4;
+  --mint-icon-special-gray: #6e6e6e;
+  --mint-border-inverse: 0 0 0 var(--mint-hairline) rgb(255 255 255 / 0.16);
+  --mint-border-brand: 0 0 0 var(--mint-hairline) #12fef82b;
+  --mint-inset-brand: inset 0 0 0 var(--mint-hairline) #5effee4a;
+  --mint-hover-inverse: #00000052;
+  --mint-text-brand: #58d5ba;
+  --mint-skeleton-shine: linear-gradient(90deg, transparent 0%, color-mix(in srgb, #ffffff14 10%, transparent) 10%, color-mix(in srgb, #ffffff14 35%, transparent) 20%, color-mix(in srgb, #ffffff14 65%, transparent) 30%, color-mix(in srgb, #ffffff14 90%, transparent) 40%, #ffffff14 50%, color-mix(in srgb, #ffffff14 90%, transparent) 60%, color-mix(in srgb, #ffffff14 65%, transparent) 70%, color-mix(in srgb, #ffffff14 35%, transparent) 80%, color-mix(in srgb, #ffffff14 10%, transparent) 90%, transparent 100%);
 
   --mint-callout-note-bg: rgb(37 99 235 / 0.2);
   --mint-callout-note-border: #1e3a8a;
@@ -448,42 +563,14 @@
   --mint-callout-danger-bg: rgb(220 38 38 / 0.2);
   --mint-callout-danger-border: #7f1d1d;
   --mint-callout-danger-text: #fca5a5;
-  --mint-table-head: #ffffff;
-  --mint-table-header-border: rgb(63 65 64 / 0.5);
-  --mint-table-row-border: rgb(38 40 39 / 0.5);
 
-  --bg-primary: rgb(10 13 13);
-  --bg-secondary: var(--mint-gray-900);
-  --bg-tertiary: var(--mint-gray-800);
-  --bg-quaternary: var(--mint-gray-900);
-  --bg-sidebar: rgb(10 13 13);
 
-  --border-primary: rgb(255 255 255 / 0.07);
-  --border-secondary: rgb(255 255 255 / 0.1);
-  --border-tertiary: var(--mint-gray-700);
 
-  --text-primary: #ffffff;
-  --text-secondary: var(--mint-gray-200);
-  --text-tertiary: var(--mint-gray-400);
-  --text-quaternary: var(--mint-gray-500);
 
-  --surface-bg: rgb(10 13 13);
-  --surface-border: rgb(255 255 255 / 0.07);
-  --surface-divider: rgb(255 255 255 / 0.1);
-  --surface-text: var(--mint-gray-300);
-  --surface-text-strong: #ffffff;
-  --surface-text-muted: var(--mint-gray-400);
-  --surface-highlight: rgb(223 225 224 / 0.05);
-  --expandable-hover-bg: rgb(255 255 255 / 0.05);
-  --expandable-divider: rgb(255 255 255 / 0.1);
 
-  --dialog-bg: rgb(10 13 13);
-  --dialog-text: var(--mint-gray-300);
-  --overlay: rgb(0 0 0 / 0.4);
+  --overlay: #000000b8;
 
-  --accent: var(--mint-primary-light);
-  --accent-hover: color-mix(in srgb, var(--mint-primary-light) 80%, rgb(10 13 13));
-  --accent-text: #ffffff;
+  --accent-hover: color-mix(in srgb, var(--mint-brand-base) 80%, #ffffff);
 
   --chip-bg: rgb(255 255 255 / 0.05);
   --chip-bg-hover: rgb(255 255 255 / 0.1);
@@ -499,8 +586,6 @@
   --switch-thumb: var(--mint-on-color);
   --switch-ring: rgb(255 255 255 / 0.16);
 
-  --bg-hover: rgb(255 255 255 / 0.06);
-  --text-faint: var(--mint-gray-500);
 
   --button-secondary-bg: var(--mint-surface-2);
   --button-secondary-bg-hover: color-mix(in srgb, #ffffff 2%, var(--mint-surface-2));
@@ -515,27 +600,18 @@
   --danger-text: var(--mint-destructive-text);
   --danger-bg-hover: rgb(255 23 63 / 0.1);
 
-  --input-bg: var(--mint-surface-1);
   --input-border: rgb(255 255 255 / 0.1);
   --input-border-hover: rgb(255 255 255 / 0.16);
   --input-text: var(--mint-text-strong);
 
-  --card-bg: rgb(10 13 13);
   --card-ring: rgb(255 255 255 / 0.1);
-  --card-title: #ffffff;
-  --card-text: var(--mint-gray-400);
 
   --status-blue: #60a5fa;
   --status-green: #4ade80;
   --status-amber: #facc15;
   --status-red: #f87171;
 
-  --scrollbar-thumb: rgb(255 255 255 / 0.15);
-  --scrollbar-thumb-hover: rgb(255 255 255 / 0.25);
-  --accordion-stroke: rgb(255 255 255 / 0.1);
   --avatar-ring: rgb(255 255 255 / 0.06);
-  --tabs-border: rgb(223 225 224 / 0.1);
-  --command-palette-highlight: rgb(255 255 255 / 0.05);
   --command-palette-kbd-bg: rgb(255 255 255 / 0.05);
 
   --tag-neutral-bg: rgb(255 255 255 / 0.05);
@@ -557,12 +633,7 @@
   --badge-surface-text: #d7d7d7;
 
   --shadow-low: var(--mint-shadow-weak);
-  --shadow-menu: 0 0 0 0 transparent;
-  --shadow-dialog:
-    0 0 0 1px rgb(255 255 255 / 0.06), 0 57px 34px 0 rgb(0 0 0 / 0.01), 0 25px 25px 0 rgb(0 0 0 / 0.02),
-    0 6px 14px 0 rgb(0 0 0 / 0.02);
 
-  --focus-ring: var(--mint-primary-light);
 
   --assistant-text-strong: #ffffff;
   --assistant-text: var(--mint-gray-200);
@@ -623,18 +694,18 @@
   --codegroup-icon: rgb(255 255 255 / 0.4);
   --codegroup-icon-hover: rgb(255 255 255 / 0.6);
   --code-text: #d4d4d4;
+  --code-text: #d4d4d4;
   --code-keyword: #569cd6;
+  --code-control: #c586c0;
+  --code-operator: #d4d4d4;
+  --code-constant: #4fc1ff;
+  --code-variable: #9cdcfe;
   --code-string: #ce9178;
   --code-comment: #6a9955;
   --code-number: #b5cea8;
   --code-function: #dcdcaa;
   --code-type: #4ec9b0;
 
-  --tree-text: var(--mint-gray-400);
-  --tree-guide: #262626;
-  --scroll-area-track: #262626;
-  --scroll-area-docs-thumb: #525252;
-  --tree-hover-bg: #171717;
   --tree-highlight: #2563eb;
   --tree-highlight-bg: color-mix(in oklab, var(--tree-highlight) 45%, black);
   --tree-highlight-bg-hover: color-mix(in oklab, var(--tree-highlight) 70%, black);
@@ -643,14 +714,9 @@
 
   --step-bg: rgb(255 255 255 / 0.1);
   --step-text: var(--mint-gray-50);
-  --step-line: rgb(255 255 255 / 0.1);
 
   --assistant-surface: rgb(10 13 13);
   --assistant-skipped: var(--mint-gray-700);
   --assistant-typing: #71717a;
 
-  @media (color-gamut: p3) {
-    --mint-brand-focus: color(display-p3 0.258 0.49 0.441);
-    --mint-brand-halo: color(display-p3 0.154 0.332 0.313 / 0.5);
-  }
 }

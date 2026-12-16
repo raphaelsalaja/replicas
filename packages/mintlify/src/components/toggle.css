@@ -1,99 +1,70 @@
 [data-style="mintlify"] {
   .ui-toggle {
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 28px;
-    min-width: 28px;
+    height: 32px;
     margin: 0;
-    padding: 6px 8px;
+    padding: 6px 14px;
     border: 0;
-    border-radius: 8px;
+    border-radius: 6px;
     background-color: transparent;
-    color: var(--mint-gray-400);
-    font-family: inherit;
-    font-size: var(--font-size-small);
+    color: var(--mint-text-base);
+    font-family: var(--font-regular);
+    font-size: 14px;
     font-weight: var(--font-weight-medium);
-    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
-    line-height: 16px;
+    line-height: 20px;
+    letter-spacing: -0.001em;
     white-space: nowrap;
     user-select: none;
-    cursor: pointer;
-
-    &:focus-visible {
-      outline: 1px auto var(--focus-ring);
-      outline-offset: 0;
-    }
+    cursor: default;
+    outline: none;
+    transition:
+      background-color var(--duration-short) var(--ease-out),
+      color var(--duration-short) var(--ease-out);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-pressed]) {
-        color: var(--mint-gray-600);
+        background-color: var(--mint-hover-base);
       }
     }
 
     &[data-pressed] {
-      background-color: var(--mint-gray-200);
-      color: var(--mint-gray-600);
+      background-color: var(--mint-special-grey);
+      color: var(--mint-text-strong);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--mint-shadow-weak-focus);
     }
 
     &[data-disabled] {
       opacity: 0.5;
-      cursor: default;
+      cursor: not-allowed;
     }
 
     & svg {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
-    }
-  }
-
-  &[data-theme="dark"] .ui-toggle {
-    color: var(--mint-gray-600);
-
-    @media (hover: hover) {
-      &:hover:not([data-disabled], [data-pressed]) {
-        color: var(--mint-gray-400);
-      }
+      color: var(--mint-icon-base);
     }
 
-    &[data-pressed] {
-      background-color: var(--mint-gray-800);
-      color: var(--mint-gray-400);
+    &[data-size="small"] {
+      height: 28px;
+      padding: 4px 12px;
     }
-  }
-
-  .ui-toggle[data-icon-only] {
-    width: 28px;
-    padding: 6px;
-  }
-
-  .ui-toggle[data-size="small"] {
-    height: 24px;
-    min-width: 24px;
-    padding: 4px 6px;
-
-    &[data-icon-only] {
-      width: 24px;
-      padding: 4px;
-    }
-  }
-
-  .ui-toggle[data-size="medium"] {
-    height: 28px;
-    min-width: 28px;
-  }
-
-  .ui-toggle[data-size="large"] {
-    height: 32px;
-    min-width: 32px;
-    padding: 8px 10px;
 
     &[data-icon-only] {
       width: 32px;
-      padding: 8px;
+      padding: 0;
+
+      &[data-size="small"] {
+        width: 28px;
+      }
     }
   }
 }
