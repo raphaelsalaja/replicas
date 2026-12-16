@@ -4,7 +4,7 @@ Checks each replica against the real app it copies, value by value.
 
 - `targets/<style>.ts` lists the states to compare: where the real element lives, how to reach the state, and the matching replica element. A part selector can end in `::before` or `::after` when one side draws that part with a pseudo-element.
 - `references/<style>/<slug>/<state>-<theme>.json` holds the computed values read from the real app. The cropped `.png` next to it stays out of git, because screenshots of logged-in apps can show account details. Find it locally or in the capture run's `references-<style>` artifact.
-- The `Fidelity` workflow diffs every replica against those references on each pull request, comments a summary and uploads side-by-side compare pages in the `fidelity-report` artifact. A nightly run recaptures the references and opens a pull request when the real apps change.
+- The `Fidelity` workflow diffs every replica against those references on each pull request, comments a summary and uploads side-by-side compare pages in the `fidelity-report` artifact. Running the workflow by hand recaptures the references and opens a pull request when the real apps change.
 
 ## Matching a style exactly
 
