@@ -39,6 +39,7 @@ function Popup({ className, side = "bottom", align = "start", sideOffset = 4, al
       align={align}
       sideOffset={sideOffset}
       alignItemWithTrigger={alignItemWithTrigger}
+      data-align-item={alignItemWithTrigger || undefined}
       {...props}
     >
       <div className="ui-select-list">{children as ReactNode}</div>

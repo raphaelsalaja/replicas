@@ -47,6 +47,8 @@ export type Target = {
   themes?: Theme[];
   /** Keep the replica's own text instead of borrowing the reference's before capture. */
   keepText?: boolean;
+  /** The font the live text is set in, when the replica can't ship it. How much room that text takes isn't verified. */
+  foreignFont?: string;
 };
 
 export type ThemeSwitch =
@@ -81,6 +83,10 @@ export type Mark = {
   styles: Record<string, string>;
   /** Boxes only: the colour already showing underneath, so a clear box and one filled to match its surface read the same. */
   behind?: string;
+  /** Boxes only: the shadow of a layer laid over the whole box, which rings it as its own shadow would. */
+  over?: string;
+  /** Boxes only: the paint of a pseudo-element laid over the whole box, the same as a child that fills it. */
+  layer?: Record<string, string>;
   /** Icons only: the svg source, so a replica can copy the exact shape. */
   svg?: string;
   /** Icons only: how much ink falls in each cell of a 12x12 grid over the drawn bounds, 0 to 9. */

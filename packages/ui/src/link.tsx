@@ -14,7 +14,10 @@ export function Link({ className, variant = "default", external = false, childre
       {...(external ? { target: "_blank", rel: "noreferrer" } : null)}
       {...props}
     >
-      {children}
+      {/* Lays out as if it weren't there. A style that underlines the words alone overrides this. */}
+      <span className="ui-link-label" style={{ display: "contents" }}>
+        {children}
+      </span>
       {external ? (
         <svg className="ui-link-external" viewBox="0 0 16 16" fill="none" aria-hidden>
           <path d="M6 4h6v6M12 4l-7.5 7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

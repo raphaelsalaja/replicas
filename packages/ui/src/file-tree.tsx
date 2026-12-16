@@ -34,14 +34,16 @@ type FolderProps = Omit<ComponentProps<typeof Collapsible>, "className"> & {
   icon?: ReactNode;
 };
 
-function Folder({ className, name, icon = folderIcon, children, ...props }: FolderProps) {
+function Folder({ className, name, icon, children, ...props }: FolderProps) {
   return (
     <Collapsible className={join("ui-file-tree-folder", className)} {...props}>
       <CollapsibleTrigger className="ui-file-tree-row ui-file-tree-folder-trigger">
         <svg className="ui-file-tree-chevron" viewBox="0 0 16 16" fill="none" aria-hidden>
           <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span className="ui-file-tree-icon" aria-hidden>{icon}</span>
+        <span className="ui-file-tree-icon" data-default={icon === undefined ? "folder" : undefined} aria-hidden>
+          {icon ?? folderIcon}
+        </span>
         <span className="ui-file-tree-name">{name}</span>
       </CollapsibleTrigger>
       <CollapsiblePanel className="ui-file-tree-children">{children}</CollapsiblePanel>
@@ -57,7 +59,7 @@ type FileProps = Omit<ComponentProps<"button">, "name"> & {
   stats?: ReactNode;
 };
 
-function File({ className, name, icon = fileIcon, selected = false, change, stats, ...props }: FileProps) {
+function File({ className, name, icon, selected = false, change, stats, ...props }: FileProps) {
   return (
     <button
       type="button"
@@ -67,7 +69,9 @@ function File({ className, name, icon = fileIcon, selected = false, change, stat
       aria-current={selected || undefined}
       {...props}
     >
-      <span className="ui-file-tree-icon" aria-hidden>{icon}</span>
+      <span className="ui-file-tree-icon" data-default={icon === undefined ? "file" : undefined} aria-hidden>
+        {icon ?? fileIcon}
+      </span>
       <span className="ui-file-tree-name">{name}</span>
       {stats ? <span className="ui-file-tree-stats">{stats}</span> : null}
     </button>

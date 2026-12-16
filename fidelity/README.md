@@ -54,7 +54,7 @@ Each run starts a separate instance of the app with remote debugging on, using i
 - Codex reads its login from `~/.codex`, so it opens signed in.
 - Neither app follows an emulated colour scheme, so desktop targets are light only. Dark needs a theme switch inside the app.
 - The references are captured on macOS, and CI runs on Linux, which can't render the system font. So CI marks the rendered font of desktop targets, and of any web reference rendered in a macOS system font such as SF or Menlo, as not verified and still compares every other value. `pnpm fidelity:check` on a Mac compares the font too.
-- A font the replica can't ship, such as Grok's X VF, goes in the style's `proprietaryFonts`. Its rendered font is not verified on any platform. The replica falls back to the system font, so text can wrap differently on Linux and CI marks heights in those targets as not verified.
+- A font the replica can't ship, such as Grok's X VF, goes in the style's `proprietaryFonts`. Its rendered font is not verified on any platform. The replica falls back to the system font, so text can wrap differently on Linux and CI marks heights in those targets as not verified. Where only some of a site's pages use such a font, as Clerk's docs do, name it in the target's `foreignFont` instead: the position and size of each piece of text, and of the parts themselves, are then not verified, while the words, size, weight, colour, icons and boxes still have to match.
 - An `outline: auto` focus ring draws in the platform's own colour, so its colour isn't compared when both sides use it.
 
 ## Working locally

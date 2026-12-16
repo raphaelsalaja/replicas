@@ -18,6 +18,8 @@ export type TagInputProps = {
   defaultValue?: string[];
   onValueChange?: (value: string[]) => void;
   placeholder?: string;
+  /** Keeps the placeholder beside the chosen tags instead of hiding it once there is one. */
+  keepPlaceholder?: boolean;
   emptyLabel?: string;
   size?: string;
   className?: string;
@@ -30,6 +32,7 @@ export function TagInput({
   defaultValue,
   onValueChange,
   placeholder,
+  keepPlaceholder = false,
   emptyLabel = "No results",
   size,
   className,
@@ -65,7 +68,7 @@ export function TagInput({
               </ComboboxChip>
               );
             })}
-            <ComboboxInput className="ui-tag-input-input" aria-label={ariaLabel} placeholder={selected.length > 0 ? "" : placeholder} />
+            <ComboboxInput className="ui-tag-input-input" aria-label={ariaLabel} placeholder={selected.length > 0 && !keepPlaceholder ? "" : placeholder} />
             </>
             );
           }}

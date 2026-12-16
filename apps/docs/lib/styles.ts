@@ -6,7 +6,7 @@ export const styles = {
   interfere: { name: "Interfere", url: "https://interfere.com" },
   clerk: { name: "Clerk", url: "https://clerk.com" },
   aave: { name: "Aave Pro", url: "https://pro.aave.com" },
-  mintlify: { name: "Mintlify", url: "https://mintlify.com" },
+  mintlify: { name: "Mintlify", url: "https://mintlify.design" },
   codex: { name: "Codex", url: "https://openai.com/codex" },
   kumo: { name: "Kumo", url: "https://kumo-ui.com" },
   notion: { name: "Notion", url: "https://www.notion.com" },

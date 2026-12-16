@@ -94,6 +94,7 @@
   }
 
   .ui-select-popup {
+    --list-height: var(--available-height);
     --popover-shift: 0, calc(-1 * var(--translate-popover));
 
     box-sizing: border-box;
@@ -133,7 +134,7 @@
 
   .ui-select-list {
     box-sizing: border-box;
-    max-height: var(--available-height);
+    max-height: var(--list-height);
     padding: 4px 0;
     overflow-y: auto;
     overscroll-behavior: contain;

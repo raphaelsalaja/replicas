@@ -69,6 +69,7 @@
   }
 
   .ui-combobox-popup {
+    --list-height: var(--available-height);
     --popover-shift: 0, calc(-1 * var(--translate-popover));
 
     box-sizing: border-box;
@@ -133,7 +134,7 @@
 
   .ui-combobox-list {
     box-sizing: border-box;
-    max-height: min(320px, calc(var(--available-height) - 36px));
+    max-height: min(320px, calc(var(--list-height) - 36px));
     padding: 4px 0;
     overflow-y: auto;
     overscroll-behavior: contain;

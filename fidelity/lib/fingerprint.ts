@@ -189,7 +189,8 @@ async function draw(page: Page, cdp: CDPSession, painted: Painted, locator: Loca
   for (const mark of painted) {
     if (!mark.art?.mask || mark.art.matrix || mark.x === null || mark.y === null) continue;
     const [x, y, w, h] = [mark.x, mark.y, mark.width, mark.height];
-    mark.art.matrix = maskMatrix(mark.art.svg, mark.art.mask.size, mark.art.mask.position, w, h, [x, y, x + w, y, x + w, y + h, x, y + h]);
+    const { size, position, width = w, height = h, quad = [x, y, x + w, y, x + w, y + h, x, y + h] } = mark.art.mask;
+    mark.art.matrix = maskMatrix(mark.art.svg, size, position, width, height, quad);
   }
 
   const icons = painted.filter((mark) => mark.art?.matrix);

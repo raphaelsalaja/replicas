@@ -38,8 +38,8 @@
     0 4px 8px 0 rgb(32 42 54 / 0.05), 0 0 0 1px rgb(32 42 54 / 0.08), 0 1px 5px -4px rgb(19 19 22 / 0.7);
   --docs-shadow-solid:
     0 0 0 0.5px #212126, inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 3px 0 rgb(32 33 37 / 0.2);
-  --docs-font: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --docs-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --docs-font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --docs-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --docs-radius-sm: 4px;
   --docs-radius: 6px;
   --docs-radius-lg: 8px;
@@ -702,6 +702,11 @@ html:has(.nav-sheet[open]) {
 
 /* Content */
 
+/* Components wrap the way their style says, not the way the docs' prose does. */
+.style-scope {
+  text-wrap: wrap;
+}
+
 /* Fidelity fixtures render one component with no docs chrome, in a 48rem column like the old docs content. */
 .fixture {
   box-sizing: content-box;
@@ -709,7 +714,6 @@ html:has(.nav-sheet[open]) {
   min-height: 100dvh;
   padding: 64px 48px 96px;
   font-size: 1rem;
-  text-wrap: pretty;
 }
 
 .content {

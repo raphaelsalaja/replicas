@@ -5,24 +5,18 @@
     background-color: var(--overlay);
   }
 
-  .ui-command-palette-viewport {
-    box-sizing: border-box;
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 48px 16px;
-  }
-
   .ui-command-palette {
-    position: relative;
     isolation: isolate;
     box-sizing: border-box;
+    position: fixed;
+    top: 48px;
+    right: 0;
+    left: 0;
     display: flex;
     flex-direction: column;
     width: 512px;
-    max-width: 100%;
+    max-width: calc(100% - 2 * 16px);
+    margin: 0 auto;
     max-height: calc(100dvh - 96px);
     padding: 8px;
     border-radius: var(--radius-3xl);
