@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "light",
   "source": "https://design.interfere.com/toast",
-  "capturedAt": "2026-11-24T14:17:04.449Z",
+  "capturedAt": "2026-12-16T03:10:07.846Z",
   "parts": {
     "Toast": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.071) 0px 0px 0px 1px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0.875)",
         "font-size": "13px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "matrix(1, 0, 0, 1, 0, 0)",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         ".SF NS"
+      ],
+      "ground": "oklch(0.973 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Invitation sent",
+          "lines": 1,
+          "x": 16,
+          "y": 17,
+          "width": 87.7,
+          "height": 16,
+          "styles": {
+            "color": "rgba(0, 0, 0, 0.875)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

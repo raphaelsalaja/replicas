@@ -33,7 +33,7 @@
   .ui-avatar[data-size="xs"] {
     width: 16px;
     height: 16px;
-    font-size: var(--font-scale-00);
+    font-size: 7px;
     line-height: 12px;
   }
 

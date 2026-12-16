@@ -4,7 +4,7 @@
   "state": "subtle",
   "theme": "light",
   "source": "https://design.interfere.com/card",
-  "capturedAt": "2026-11-25T05:09:09.272Z",
+  "capturedAt": "2026-12-16T03:07:36.784Z",
   "parts": {
     "Card": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.059) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.102) 0px 1px 1px -1px, rgba(0, 0, 0, 0.051) 0px 1px 2px 0px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0.875)",
         "font-size": "15px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Subtle",
+          "lines": 1,
+          "x": 16,
+          "y": 18,
+          "width": 38.97,
+          "height": 16,
+          "styles": {
+            "color": "rgba(0, 0, 0, 0.875)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

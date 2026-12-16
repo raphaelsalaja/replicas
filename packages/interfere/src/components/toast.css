@@ -151,9 +151,9 @@
     line-height: 20px;
     white-space: nowrap;
     cursor: default;
-    transition-property: color, background-color, border-color, transform;
-    transition-duration: var(--default-transition-duration), var(--default-transition-duration), var(--default-transition-duration), var(--duration-popup);
-    transition-timing-function: var(--ease-out);
+    transition:
+      opacity 400ms,
+      box-shadow 200ms;
 
     @media (hover: hover) {
       &:hover {
@@ -168,30 +168,42 @@
   }
 
   .ui-toast-close {
-    display: inline-flex;
-    flex-shrink: 0;
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
-    margin: -4px -4px -4px 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
     padding: 0;
-    border: 0;
-    border-radius: var(--radius-md);
-    background-color: transparent;
+    border: 1px solid var(--color-border-default);
+    border-radius: 50%;
+    background-color: var(--color-page);
     color: var(--color-secondary-foreground);
-    transition-property: color, background-color;
-    transition-duration: var(--default-transition-duration);
-    transition-timing-function: var(--ease-out);
+    transform: translate(-35%, -35%);
+    transition:
+      opacity 100ms,
+      background 200ms,
+      border-color 200ms;
+
+    /* A toast that only says something closes by itself, so there the button only shows to the keyboard. */
+    .ui-toast:not(:has(.ui-toast-action, .ui-toast-description)) &:not(:focus-visible) {
+      opacity: 0;
+      pointer-events: none;
+    }
 
     & svg {
-      width: 16px;
-      height: 16px;
+      width: 12px;
+      height: 12px;
     }
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--color-transparent-hover);
+        background-color: var(--color-component);
         color: var(--color-primary-foreground);
       }
     }

@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "light",
   "source": "https://design.interfere.com/tooltip",
-  "capturedAt": "2026-11-24T10:54:10.449Z",
+  "capturedAt": "2026-12-16T03:08:24.983Z",
   "parts": {
     "Popup": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.071) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0) 0px 1px 1px -1px, rgba(0, 0, 0, 0) 0px 1px 2px 0px",
         "background-color": "rgba(34, 34, 34, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 0.929)",
         "font-size": "12px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "oklch(0.973 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Tooltip on top",
+          "lines": 1,
+          "x": 10,
+          "y": 6,
+          "width": 78.63,
+          "height": 15,
+          "styles": {
+            "color": "rgba(255, 255, 255, 0.929)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

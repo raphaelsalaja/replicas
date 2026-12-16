@@ -48,9 +48,7 @@
 
     &:is([aria-invalid="true"], [data-invalid]) {
       background-color: var(--color-danger-subtle);
-      box-shadow:
-        0 0 0 0.5px var(--color-danger-border-subtle) inset,
-        var(--s-default);
+      box-shadow: 0 0 0 0.5px var(--color-danger-border-subtle) inset;
       color: var(--color-on-danger-subtle-foreground);
       caret-color: var(--color-on-danger-subtle-foreground);
 
@@ -68,8 +66,7 @@
         background-color: var(--color-danger-subtle-hover);
         box-shadow:
           0 0 0 0.5px var(--color-danger-border-default) inset,
-          0 0 0 1px var(--color-danger-border-subtle),
-          var(--s-default);
+          0 0 0 1px var(--color-danger-border-subtle);
       }
     }
 

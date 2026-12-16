@@ -4,15 +4,15 @@
   "state": "default",
   "theme": "dark",
   "source": "https://design.interfere.com/badge",
-  "capturedAt": "2026-11-25T05:08:53.276Z",
+  "capturedAt": "2026-12-16T03:07:30.767Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 55,
+        "width": 52.77,
         "height": 20
       },
       "styles": {
-        "width": "55px",
+        "width": "52.7656px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 0.071)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 0.686)",
         "font-size": "12px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,35 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "rgb(17, 17, 17)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Default",
+          "lines": 1,
+          "x": 6,
+          "y": 2,
+          "width": 40.77,
+          "height": 15,
+          "styles": {
+            "color": "rgba(255, 255, 255, 0.686)",
+            "font-size": "12px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

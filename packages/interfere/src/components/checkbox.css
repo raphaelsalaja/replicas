@@ -63,7 +63,6 @@
     }
 
     &[data-disabled] {
-      border-color: transparent;
       background-color: var(--color-disabled);
       cursor: not-allowed;
 
@@ -86,6 +85,17 @@
     & svg {
       width: 12px;
       height: 12px;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M12 4.2227C12.1532 3.99294 12.4636 3.93085 12.6933 4.08403C12.9231 4.23721 12.9852 4.54762 12.832 4.77739L7.91596 11.9001C7.83291 12.0247 7.6984 12.1053 7.54942 12.1201C7.40035 12.1349 7.25235 12.0822 7.14643 11.9763L3.79297 8.62284C3.59771 8.42758 3.59771 8.11107 3.79297 7.91581C3.98823 7.72055 4.30474 7.72055 4.5 7.91581L7.42182 10.8376L12 4.2227Z' fill='currentColor' fill-rule='evenodd'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+
+      & > * {
+        display: none;
+      }
+    }
+
+    &[data-indeterminate] svg {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath clip-rule='evenodd' d='M2.83337 7.99988C2.83337 7.72374 3.05723 7.49988 3.33337 7.49988H12.6667C12.9428 7.49988 13.1667 7.72374 13.1667 7.99988C13.1667 8.27602 12.9428 8.49988 12.6667 8.49988H3.33337C3.05723 8.49988 2.83337 8.27602 2.83337 7.99988Z' fill='currentColor' fill-rule='evenodd'/%3E%3C/svg%3E");
     }
   }
 }

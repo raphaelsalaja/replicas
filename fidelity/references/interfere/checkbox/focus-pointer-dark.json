@@ -4,7 +4,7 @@
   "state": "focus-pointer",
   "theme": "dark",
   "source": "https://design.interfere.com/checkbox",
-  "capturedAt": "2026-11-24T11:07:10.399Z",
+  "capturedAt": "2026-12-16T03:07:58.291Z",
   "parts": {
     "Box": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 144, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 0.929)",
         "font-size": "15px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(255, 255, 255, 0.929)",
           "font-size": "15px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"ss03\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -129,7 +135,24 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(17, 17, 17)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 3.75,
+          "y": 4,
+          "width": 6.88,
+          "height": 6.13,
+          "styles": {
+            "ink": "rgba(255, 255, 255, 1)",
+            "opacity": "1"
+          },
+          "shape": "000000000049000000000195000000000590000000003840000000008600510000049100970000285000295000771000048503920000004938600000000689100000000055000000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M12 4.2227C12.1532 3.99294 12.4636 3.93085 12.6933 4.08403C12.9231 4.23721 12.9852 4.54762 12.832 4.77739L7.91596 11.9001C7.83291 12.0247 7.6984 12.1053 7.54942 12.1201C7.40035 12.1349 7.25235 12.0822 7.14643 11.9763L3.79297 8.62284C3.59771 8.42758 3.59771 8.11107 3.79297 7.91581C3.98823 7.72055 4.30474 7.72055 4.5 7.91581L7.42182 10.8376L12 4.2227Z\" style=\"fill: rgb(255, 255, 255); stroke: none; fill-rule: evenodd;\"/></svg>"
+        }
+      ]
     }
   }
 }

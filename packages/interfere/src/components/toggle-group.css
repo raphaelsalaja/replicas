@@ -3,19 +3,40 @@
     --toggle-group-indicator-border: var(--gray-6);
 
     box-sizing: border-box;
-    display: inline-flex;
+    position: relative;
+    display: inline-grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
     align-items: center;
     border-radius: var(--radius-md);
     background-color: var(--color-component);
 
     &[data-orientation="vertical"] {
-      flex-direction: column;
+      grid-auto-flow: row;
       align-items: stretch;
     }
 
     & > .ui-toggle {
-      border-color: transparent;
+      position: relative;
+      z-index: 1;
+      border: 0;
       background-color: transparent;
+      transition-property:
+        color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from,
+        --tw-gradient-via, --tw-gradient-to;
+      transition-duration: var(--duration-popup);
+      transition-timing-function: var(--ease-in-out);
+
+      &::after {
+        content: "";
+        box-sizing: border-box;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border: 1px solid transparent;
+        border-radius: inherit;
+        background-color: transparent;
+      }
 
       @media (hover: hover) {
         &:hover:not([data-disabled]) {
@@ -24,15 +45,16 @@
         }
       }
 
+      &:focus-visible {
+        outline-offset: -1px;
+      }
+
       &[data-pressed] {
-        border: 1px solid var(--toggle-group-indicator-border);
-        background-color: var(--color-component-on-container-strong);
         color: var(--color-primary-foreground);
 
-        @media (hover: hover) {
-          &:hover:not([data-disabled]) {
-            background-color: var(--color-component-on-container-strong);
-          }
+        &::after {
+          border-color: var(--toggle-group-indicator-border);
+          background-color: var(--color-component-on-container-strong);
         }
       }
     }

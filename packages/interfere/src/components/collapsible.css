@@ -6,16 +6,17 @@
     gap: 6px;
     height: 28px;
     margin: 0;
-    padding: 0 8px;
+    padding: 0 10px;
     border: 0;
     border-radius: var(--radius-md);
-    background-color: transparent;
-    color: var(--color-tertiary-foreground);
+    background-color: var(--color-component-on-container-strong);
+    box-shadow: var(--s-default);
+    color: var(--color-primary-foreground);
     font-family: var(--font-regular);
     font-feature-settings: var(--font-features);
-    font-size: var(--font-size-mini);
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    line-height: 16px;
+    line-height: 20px;
     user-select: none;
     cursor: default;
     transition-property: color, background-color, border-color, transform;
@@ -29,28 +30,20 @@
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--color-transparent-hover);
-        color: var(--color-secondary-foreground);
+        background-color: var(--color-component-on-container-strong-hover);
       }
     }
 
     &[data-disabled] {
+      background-color: var(--color-disabled);
+      box-shadow: none;
       color: var(--color-disabled-foreground);
       cursor: not-allowed;
     }
   }
 
   .ui-collapsible-caret {
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
-    color: var(--color-tertiary-foreground);
-    transform: rotate(-90deg);
-    transition: transform var(--duration-popup) var(--ease-out);
-
-    [data-open] > & {
-      transform: none;
-    }
+    display: none;
   }
 
   .ui-collapsible-panel {

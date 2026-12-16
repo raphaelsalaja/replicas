@@ -59,6 +59,11 @@
     }
   }
 
+  /* An empty, focused slot shows only its ring. */
+  .ui-otp-field-caret {
+    display: none;
+  }
+
   .ui-otp-field-separator {
     width: 6px;
     height: 1px;
