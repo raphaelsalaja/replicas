@@ -3,24 +3,24 @@
   "slug": "menu",
   "state": "highlighted",
   "theme": "dark",
-  "source": "https://www.mintlify.com/docs/components/accordions",
-  "capturedAt": "2026-11-24T03:40:33.945Z",
+  "source": "https://www.mintlify.design/components/menu",
+  "capturedAt": "2026-12-16T02:22:00.074Z",
   "parts": {
-    "Item": {
+    "Menu": {
       "box": {
-        "width": 306.23,
-        "height": 48
+        "width": 156,
+        "height": 32
       },
       "styles": {
-        "width": "306.234px",
-        "height": "48px",
+        "width": "156px",
+        "height": "32px",
         "min-height": "auto",
         "padding-top": "6px",
         "padding-right": "6px",
         "padding-bottom": "6px",
         "padding-left": "6px",
-        "row-gap": "4px",
-        "column-gap": "4px",
+        "row-gap": "8px",
+        "column-gap": "8px",
         "border-top-width": "0px",
         "border-right-width": "0px",
         "border-bottom-width": "0px",
@@ -29,32 +29,35 @@
         "border-right-style": "solid",
         "border-bottom-style": "solid",
         "border-left-style": "solid",
-        "border-top-color": "rgba(38, 40, 39, 1)",
-        "border-right-color": "rgba(38, 40, 39, 1)",
-        "border-bottom-color": "rgba(38, 40, 39, 1)",
-        "border-left-color": "rgba(38, 40, 39, 1)",
-        "border-top-left-radius": "12px",
-        "border-top-right-radius": "12px",
-        "border-bottom-right-radius": "12px",
-        "border-bottom-left-radius": "12px",
+        "border-top-color": "rgba(238, 238, 238, 1)",
+        "border-right-color": "rgba(238, 238, 238, 1)",
+        "border-bottom-color": "rgba(238, 238, 238, 1)",
+        "border-left-color": "rgba(238, 238, 238, 1)",
+        "border-top-left-radius": "4px",
+        "border-top-right-radius": "4px",
+        "border-bottom-right-radius": "4px",
+        "border-bottom-left-radius": "4px",
         "corner-shape": "superellipse(1)",
-        "outline-width": "2px",
+        "outline-width": "1px",
         "outline-style": "none",
-        "outline-color": "rgba(38, 189, 108, 1)",
-        "outline-offset": "-2px",
+        "outline-color": "rgba(153, 200, 255, 1)",
+        "outline-offset": "0px",
         "box-shadow": "none",
-        "background-color": "rgba(223, 225, 224, 0.05)",
+        "background-color": "rgba(255, 255, 255, 0.02)",
         "background-image": "none",
-        "color": "rgba(255, 255, 255, 0.75)",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
+        "color": "rgba(238, 238, 238, 1)",
         "font-size": "14px",
         "font-weight": "400",
         "font-style": "normal",
         "line-height": "20px",
-        "letter-spacing": "normal",
+        "letter-spacing": "-0.014px",
         "text-transform": "none",
         "text-decoration-line": "none",
-        "font-feature-settings": "\"ss01\" 0, \"ss02\" 0, \"ss03\" 0",
+        "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -67,10 +70,120 @@
       "pseudo": {},
       "layout": {
         "children": 3,
-        "text": false
+        "text": true
       },
       "fonts": [
-        "Inter"
+        "Inter Variable"
+      ],
+      "ground": "rgb(42, 42, 42)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 7.75,
+          "y": 9.75,
+          "width": 12.5,
+          "height": 12.5,
+          "styles": {
+            "ink": "rgba(238, 238, 238, 1)",
+            "opacity": "1"
+          },
+          "shape": "279999950000773333683000930000085000930026798740930287766884930670000068960770000059588960000048035860000048000780000059000386544586000048988951",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: rgb(238, 238, 238); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"><rect height=\"7.5\" rx=\"2\" width=\"7.5\" x=\"6\" y=\"6\" style=\"fill: none; stroke: rgb(238, 238, 238); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M10 6V4.5a2 2 0 0 0-2-2H4.5a2 2 0 0 0-2 2V8a2 2 0 0 0 2 2H6\" style=\"fill: none; stroke: rgb(238, 238, 238); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Duplicate",
+          "lines": 1,
+          "x": 30,
+          "y": 7,
+          "width": 62.22,
+          "height": 17,
+          "styles": {
+            "color": "rgba(238, 238, 238, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.014px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "box",
+          "tag": "kbd",
+          "x": 118.63,
+          "y": 6,
+          "width": 31.38,
+          "height": 20,
+          "styles": {
+            "background-color": "rgba(34, 34, 34, 1)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "1px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(34, 34, 34, 1)",
+            "border-right-width": "1px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(34, 34, 34, 1)",
+            "border-bottom-width": "1px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(34, 34, 34, 1)",
+            "border-left-width": "1px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(34, 34, 34, 1)",
+            "border-top-left-radius": "4.0001px",
+            "border-top-right-radius": "4.0001px",
+            "border-bottom-right-radius": "4.0001px",
+            "border-bottom-left-radius": "4.0001px"
+          },
+          "over": "none"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 123.63,
+          "y": 12,
+          "width": 9,
+          "height": 9,
+          "styles": {
+            "ink": "rgba(154, 154, 154, 1)",
+            "opacity": "1"
+          },
+          "shape": "289600006982873850058378940660066049697886688796046886688640000660066000000660066000056886688650686886688686940660066049774940049477178500005871",
+          "svg": "<svg viewBox=\"3 3 18 18\" data-component-item=\"kbd-icon\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M9 9V6.5C9 5.11929 7.88071 4 6.5 4C5.11929 4 4 5.11929 4 6.5C4 7.88071 5.11929 9 6.5 9H9ZM9 9H15M9 9V15M15 9V6.5C15 5.11929 16.1193 4 17.5 4C18.8807 4 20 5.11929 20 6.5C20 7.88071 18.8807 9 17.5 9H15ZM15 9V15M15 15H9M15 15V17.5C15 18.8807 16.1193 20 17.5 20C18.8807 20 20 18.8807 20 17.5C20 16.1193 18.8807 15 17.5 15H15ZM9 15V17.5C9 18.8807 7.88071 20 6.5 20C5.11929 20 4 18.8807 4 17.5C4 16.1193 5.11929 15 6.5 15H9Z\" style=\"fill: none; stroke: rgb(154, 154, 154); stroke-width: 2px; stroke-linecap: square;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "D",
+          "lines": 1,
+          "x": 135.63,
+          "y": 8,
+          "width": 9.38,
+          "height": 16,
+          "styles": {
+            "color": "rgba(154, 154, 154, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18.0005px",
+            "letter-spacing": "-0.013px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

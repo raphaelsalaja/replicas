@@ -121,7 +121,11 @@
   --clerk-divider-edge: #e5e5e5;
   --clerk-shadow-docs-listbox: 0 0 0 1px rgb(0 0 0 / 0.1), 0 5px 15px 0 rgb(0 0 0 / 0.08), 0 15px 35px -5px rgb(25 28 33 / 0.2);
   --clerk-docs-search-placeholder: #9394a1;
+  --clerk-docs-search-icon: #9394a1;
+  --clerk-docs-caret: #747686;
+  --clerk-docs-check: #000000;
   --clerk-docs-crumb: #5e5f6e;
+  --clerk-docs-crumb-separator: #b7b8c2;
   --clerk-docs-crumb-hover: #131316;
   --clerk-shadow-chat-code:
     0 1.5px 2px 0 rgb(0 0 0 / 0.32), 0 0 0 1px rgb(255 255 255 / 0.1), 0 -1px 0 0 rgb(255 255 255 / 0.04);
@@ -342,7 +346,10 @@
   --clerk-docs-kbd-ring: rgb(255 255 255 / 0.075);
   --clerk-chat-placeholder: #757575;
   --clerk-docs-search-placeholder: #9394a1;
+  --clerk-docs-search-icon: #747686;
+  --clerk-docs-check: #ffffff;
   --clerk-docs-crumb: #9394a1;
+  --clerk-docs-crumb-separator: #42434d;
   --clerk-docs-crumb-hover: #ffffff;
   --clerk-shadow-docs-code: var(--clerk-shadow-chat-code);
   --clerk-chat-link: #d9d9de;

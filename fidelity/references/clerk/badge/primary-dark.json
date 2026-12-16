@@ -4,7 +4,7 @@
   "state": "primary",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/user-profile",
-  "capturedAt": "2026-11-24T02:39:42.033Z",
+  "capturedAt": "2026-12-16T05:42:38.400Z",
   "parts": {
     "Badge": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(255, 255, 255, 0.07) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 2px 0px -1px",
         "background-color": "rgba(255, 255, 255, 0.03)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 0.62)",
         "font-size": "11px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         ".SF NS"
+      ],
+      "ground": "rgb(33, 33, 38)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Primary",
+          "lines": 1,
+          "x": 6,
+          "y": 2,
+          "width": 41.47,
+          "height": 13,
+          "styles": {
+            "color": "rgba(255, 255, 255, 0.62)",
+            "font-size": "11px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

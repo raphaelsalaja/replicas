@@ -10,7 +10,7 @@
     border-radius: var(--radius-kbd);
     background-color: var(--ds-background-100);
     box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
-    font-family: "Geist Variable", "Geist", Arial;
+    font-family: "Geist", Arial;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
     font-feature-settings: normal;

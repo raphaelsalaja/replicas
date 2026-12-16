@@ -9,6 +9,16 @@
   }
 }
 
+@keyframes clerk-listbox-fade {
+  from,
+  95% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 [data-style="clerk"] {
   .ui-menu-positioner {
     outline: none;
@@ -78,6 +88,15 @@
     &[data-disabled] {
       opacity: 0.5;
       cursor: not-allowed;
+    }
+
+    &[data-variant="danger"] {
+      color: var(--clerk-danger);
+
+      &[data-highlighted] {
+        background-color: var(--clerk-danger-50);
+        color: var(--clerk-danger-hover);
+      }
     }
   }
 

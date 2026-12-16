@@ -1,69 +1,72 @@
 [data-style="mintlify"] {
   .ui-switch {
-    --switch-inset: 1px;
-    --switch-thumb-size: 16px;
-    --switch-travel: 10px;
+    --switch-track: var(--mint-sunken-1);
 
     position: relative;
     box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
     flex-shrink: 0;
     width: 28px;
-    height: 18px;
-    padding: 0;
+    height: 15px;
+    margin: 0;
+    padding: 1px;
     border: 0;
     border-radius: 3px;
-    background-color: var(--switch-bg);
-    box-shadow:
-      inset 0 0 0 0.5px var(--switch-ring),
-      var(--mint-shadow-layer-1);
-    cursor: pointer;
-    transition: background-color var(--duration-short) var(--ease-out);
+    background-color: var(--switch-track);
+    box-shadow: var(--mint-border-inverse), var(--mint-shadow-layer-1);
+    cursor: default;
+    outline: none;
+    transition: var(--duration-short) var(--ease-out);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
 
-    &:focus-visible {
-      box-shadow:
-        0 0 0 1px var(--mint-brand-focus),
-        0 0 0 3px var(--mint-brand-halo);
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: color-mix(in srgb, var(--mint-hover-ink) 4%, var(--switch-track));
+      }
     }
 
     &[data-checked] {
-      background-color: var(--mint-brand-base);
+      --switch-track: var(--mint-brand-base);
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: color-mix(in srgb, var(--mint-hover-inverse-ink) 32%, var(--switch-track));
+        }
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--mint-focus-ring);
     }
 
     &[data-disabled] {
       opacity: 0.5;
-      cursor: default;
+      cursor: not-allowed;
     }
 
-    &[data-size="small"] {
-      --switch-thumb-size: 13px;
-      --switch-travel: 9px;
-
-      width: 24px;
-      height: 15px;
+    /* The control stays 20px tall to hit, like the line of text it sits beside. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -2.5px 0;
     }
-  }
-
-  &[data-theme="dark"] .ui-switch:not(:focus-visible) {
-    box-shadow:
-      0 0 0 0.5px var(--switch-ring),
-      var(--mint-shadow-layer-1);
   }
 
   .ui-switch-thumb {
-    position: absolute;
-    top: var(--switch-inset);
-    bottom: var(--switch-inset);
-    left: var(--switch-inset);
-    width: var(--switch-thumb-size);
+    width: 12px;
+    height: 13px;
     border-radius: 2px;
-    background-color: var(--switch-thumb);
+    background-color: var(--mint-on-color);
     box-shadow: var(--mint-shadow-weak);
     transition:
       translate var(--duration-short) var(--ease-out),
       background-color var(--duration-short) var(--ease-out);
 
     &[data-checked] {
-      translate: var(--switch-travel) 0;
+      translate: 14px 0;
+      background-color: var(--mint-on-brand);
+      box-shadow: var(--mint-shadow-weak-no-inset);
     }
   }
 }

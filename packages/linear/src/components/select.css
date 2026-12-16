@@ -113,6 +113,7 @@
   }
 
   .ui-select-popup {
+    --list-height: var(--available-height);
     --select-popup-ring: lch(86.337% 0.019 352.3);
   }
 
@@ -156,7 +157,7 @@
 
   .ui-select-list {
     box-sizing: border-box;
-    max-height: var(--available-height);
+    max-height: var(--list-height);
     padding: 6px 0;
     overflow-y: auto;
     overscroll-behavior: contain;

@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://clerk.com/docs/nextjs/getting-started/quickstart",
-  "capturedAt": "2026-11-24T14:09:39.446Z",
+  "capturedAt": "2026-12-16T04:17:24.852Z",
   "parts": {
     "Kbd": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.075) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(255, 255, 255, 0.05)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(147, 148, 161, 1)",
         "font-size": "10px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -70,8 +73,57 @@
         "text": false
       },
       "fonts": [
-        "Lucida Grande",
-        ""
+        "",
+        "Lucida Grande"
+      ],
+      "ground": "rgb(33, 33, 38)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "kbd",
+          "text": "⌘",
+          "lines": 1,
+          "x": 5,
+          "y": 3,
+          "width": 9.28,
+          "height": 11,
+          "styles": {
+            "color": "rgba(147, 148, 161, 1)",
+            "font-size": "10px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "kbd",
+          "text": "K",
+          "lines": 1,
+          "x": 15.09,
+          "y": 3,
+          "width": 6.75,
+          "height": 11,
+          "styles": {
+            "color": "rgba(147, 148, 161, 1)",
+            "font-size": "10px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

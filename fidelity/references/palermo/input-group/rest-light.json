@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/input",
-  "capturedAt": "2026-11-24T15:11:54.490Z",
+  "capturedAt": "2026-12-16T03:29:41.218Z",
   "parts": {
     "Group": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.02) 0px 1px 2px 0px, rgba(0, 0, 0, 0.02) 0px 2px 4px 0px, rgba(0, 0, 0, 0.051) 0px 0px 0px 1px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 24, 26, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,49 @@
         "children": 2,
         "text": false
       },
-      "fonts": []
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 9,
+          "y": 13,
+          "width": 12,
+          "height": 12,
+          "styles": {
+            "ink": "rgba(24, 24, 26, 1)",
+            "opacity": "1"
+          },
+          "shape": "002689851000039743588100295000017700670000001930840000000750930000000660850000000850581000003920187100039700017976897940000356420494000000000048",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M11 18C14.866 18 18 14.866 18 11C18 7.13401 14.866 4 11 4C7.13401 4 4 7.13401 4 11C4 14.866 7.13401 18 11 18Z\" style=\"fill: none; stroke: rgb(24, 24, 26); stroke-width: 2px; stroke-linecap: round;\"/><path d=\"M20 20L16.05 16.05\" style=\"fill: none; stroke: rgb(24, 24, 26); stroke-width: 2px; stroke-linecap: round;\"/></g></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "input",
+          "text": "Search prompts",
+          "lines": 1,
+          "x": 29,
+          "y": 11,
+          "width": 97.56,
+          "height": 16,
+          "styles": {
+            "color": "rgba(150, 150, 150, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

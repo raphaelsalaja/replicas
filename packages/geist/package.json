@@ -7,7 +7,6 @@
     "./manifest.json": "./manifest.json"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.0",
-    "@fontsource-variable/geist-mono": "^5.3.0"
+    "geist": "^1.10.0"
   }
 }

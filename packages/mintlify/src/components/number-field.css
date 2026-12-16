@@ -1,105 +1,149 @@
 [data-style="mintlify"] {
   .ui-number-field {
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: 6px;
+    min-width: 0;
 
     &[data-disabled] {
       opacity: 0.5;
+      cursor: not-allowed;
     }
   }
 
   .ui-number-field-scrubArea {
-    color: var(--mint-text-strong);
-    font-size: 13px;
-    font-weight: var(--font-weight-medium);
-    line-height: 20px;
     cursor: ew-resize;
-    user-select: none;
 
     & label {
+      display: block;
+      color: var(--mint-text-strong);
+      font-family: var(--font-regular);
+      font-size: 13px;
+      font-weight: var(--font-weight-medium);
+      line-height: 20px;
+      letter-spacing: -0.001em;
       cursor: inherit;
     }
   }
 
   .ui-number-field-group {
-    box-sizing: border-box;
-    display: inline-flex;
+    position: relative;
+    display: flex;
     align-items: center;
-    height: 32px;
-    padding: 2px;
+    width: 144px;
     border-radius: 6px;
     background-color: var(--mint-surface-1);
-    box-shadow: var(--mint-shadow-weak);
 
-    &:has(.ui-number-field-input:focus-visible) {
-      box-shadow: var(--mint-shadow-weak-focus);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      box-shadow: var(--mint-shadow-weak);
+      pointer-events: none;
     }
 
-    &[data-invalid] {
+    &[data-invalid]::after {
       box-shadow: var(--mint-shadow-weak-destructive);
     }
   }
 
   .ui-number-field-input {
     box-sizing: border-box;
-    width: 6ch;
+    flex: 1;
+    width: 100%;
     min-width: 0;
-    height: 100%;
+    height: 32px;
     margin: 0;
-    padding: 0 4px;
-    border: none;
-    background: transparent;
+    padding: 6px 0;
+    border: 0;
+    background: none;
     color: var(--mint-text-strong);
-    font-family: inherit;
+    font-family: var(--font-regular);
     font-size: 14px;
     font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    letter-spacing: -0.001em;
     font-variant-numeric: tabular-nums;
     text-align: center;
     outline: none;
 
     &::placeholder {
       color: var(--mint-text-weak);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--mint-shadow-weak-focus);
     }
   }
 
   .ui-number-field-stepper {
-    display: inline-flex;
-    flex-shrink: 0;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
-    margin: 0;
+    align-self: stretch;
+    width: 32px;
+    margin-block: var(--mint-hairline);
     padding: 0;
-    border: none;
-    border-radius: 4px;
-    background-color: transparent;
-    color: var(--mint-icon-base);
-    cursor: pointer;
-    user-select: none;
+    border: 0;
+    background: none;
+    cursor: default;
+    outline: none;
 
-    @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        background-color: var(--mint-hover-base-strong);
-        color: var(--mint-text-strong);
+    &:first-child {
+      margin-left: var(--mint-hairline);
+      border-radius: calc(6px - var(--mint-hairline)) 0 0 calc(6px - var(--mint-hairline));
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: var(--mint-hairline);
+        background-color: var(--mint-stroke-base);
       }
     }
 
-    &:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: -2px;
+    &:last-child {
+      margin-right: var(--mint-hairline);
+      border-radius: 0 calc(6px - var(--mint-hairline)) calc(6px - var(--mint-hairline)) 0;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--mint-hairline);
+        background-color: var(--mint-stroke-base);
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--mint-hover-base);
+      }
     }
 
     &[data-disabled] {
-      color: var(--mint-icon-weaker);
-      cursor: default;
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     & svg {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
+      color: var(--mint-icon-base);
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8H11.5'/%3E%3C/svg%3E") center / contain no-repeat;
+
+      & > * {
+        display: none;
+      }
+    }
+
+    &:last-child svg {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4.5V11.5M4.5 8H11.5'/%3E%3C/svg%3E");
     }
   }
 }

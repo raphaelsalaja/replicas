@@ -17,7 +17,6 @@
     font-family: var(--font-regular);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
-    font-variant-numeric: tabular-nums;
     line-height: 16px;
     letter-spacing: var(--letter-spacing);
     white-space: nowrap;

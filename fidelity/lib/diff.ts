@@ -171,9 +171,34 @@ function paint(fingerprint: Fingerprint) {
   const blend = [fingerprint.styles, ...Object.values(fingerprint.pseudo).filter(covers)]
     .filter((styles) => rgba(styles["background-color"])[3] > 0)
     .map((styles) => styles["mix-blend-mode"] ?? "normal")
-    .join(" ");
+    .filter((mode) => mode !== "normal")
+    .join(" ") || "normal";
   return { fill: `rgba(${fill.join(", ")})`, shadow: shadowOf(shadows.join(", ")), blend };
 }
+
+const lined = ({ box, styles, marks }: Fingerprint) => {
+  const [first] = marks ?? [];
+  return (
+    first?.kind === "box" &&
+    first.x === 0 &&
+    first.y === 0 &&
+    Math.abs(first.width - box.width) < 0.5 &&
+    Math.abs(first.height - box.height) < 0.5 &&
+    rgba(first.styles["background-color"])[3] > 0 &&
+    (first.styles["background-image"] ?? "none") === "none" &&
+    shadowOf(`${first.styles["box-shadow"]}, ${first.over ?? "none"}`) === "none" &&
+    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(first.styles, side)) &&
+    ["top-left", "top-right", "bottom-right", "bottom-left"].every((corner) => first.styles[`border-${corner}-radius`] === styles[`border-${corner}-radius`])
+  );
+};
+
+const lift = (fingerprint: Fingerprint): Fingerprint => {
+  if (!lined(fingerprint)) return fingerprint;
+  const [{ styles }, ...marks] = fingerprint.marks!;
+  const [r, g, b, a] = rgba(styles["background-color"]);
+  const fill = over([r, g, b, a * Number(styles.opacity ?? 1)], rgba(fingerprint.styles["background-color"]));
+  return { ...fingerprint, styles: { ...fingerprint.styles, "background-color": `rgba(${fill.join(", ")})` }, marks };
+};
 
 const family = (font: string) =>
   /^(\.SF NS|SF Pro|SF Pro Text|SF Pro Display|System Font)$/.test(font)
@@ -223,6 +248,9 @@ function compareStyles(label: string, part: Part, reference: Styles, rebuild: St
 function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: Fingerprint | null, target: Target): Value[] {
   if (!reference) return [{ property: `${part.name}`, reference: "not captured", rebuild: rebuild ? "found" : "not found", status: "Not Verified" }];
   if (!rebuild) return [{ property: `${part.name}`, reference: "found", rebuild: `${part.replica} not found`, status: "Differs" }];
+
+  // A child that fills the whole component is the component's own fill, wherever the other side paints it directly.
+  if (lined(reference) !== lined(rebuild)) [reference, rebuild] = [lift(reference), lift(rebuild)];
 
   const known = [reference.layout, rebuild.layout].filter((layout) => layout !== undefined);
   const text = known.length ? known.some((layout) => layout.text) : undefined;
@@ -282,6 +310,8 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
     if (marked && pseudo !== "::placeholder" && !covers(a) && !covers(b)) continue;
     if (!a || !b) {
       const present = a ?? b;
+      // A hidden one only holds room open, which the part's own size already shows.
+      if (present.visibility === "hidden") continue;
       if (pseudo === "::placeholder" || elsewhere(pseudo) || covers(present) || !paints(present)) continue;
       values.push({ property: label, reference: a ? "present" : "absent", rebuild: b ? "present" : "absent", status: "Differs" });
       continue;
@@ -299,7 +329,11 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
       }),
     );
   }
-  if (marked) values.push(...compareMarks(part, joinBoxes(joinStripes(joinRuns(reference.marks!))), joinBoxes(joinStripes(joinRuns(rebuild.marks!)))));
+  if (marked) {
+    const [theirs, ours] = [reference.marks!, rebuild.marks!].map((marks) => joinBoxes(joinStripes(joinRuns(marks))));
+    const expected = unfold(theirs).filter(shows);
+    values.push(...compareMarks(part, expected, unfold(ours, expected).filter(shows)));
+  }
   const fontA = reference.fonts[0];
   const fontB = rebuild.fonts[0] ?? "none";
   if (!pseudoPart && !part.ignore?.includes("font-family") && (fontA || rebuild.fonts.length))
@@ -363,12 +397,30 @@ function joinBoxes(marks: Mark[]) {
       (["x", "y", "width", "height"] as const).every((side) => last[side] === mark[side]) &&
       rgba(last.styles["background-color"])[3] === 0 &&
       shadowOf(mark.styles["box-shadow"]) === "none" &&
+      (mark.over ?? "none") === "none" &&
       ["top", "right", "bottom", "left"].every((side) => hiddenBorder(mark.styles, side));
     if (fills) out[out.length - 1] = { ...last, styles: { ...last.styles, "background-color": mark.styles["background-color"] } };
     else out.push(mark);
   }
   return out;
 }
+
+const fits = (a?: Mark, b?: Mark) =>
+  a?.kind === "box" && b?.kind === "box" && (["x", "y", "width", "height"] as const).every((side) => a[side] !== null && b[side] !== null && Math.abs(a[side]! - b[side]!) < 0.5);
+
+// A pseudo-element over a whole box is drawn the same as a child that fills it, so it reads as a box of its own
+// wherever the other side has one there.
+function unfold(marks: Mark[], other?: Mark[]) {
+  return marks.flatMap((mark) => {
+    if (!mark.layer) return [mark];
+    if (other && !other.some((theirs, i) => fits(theirs, mark) && fits(other[i + 1], mark))) return [mark];
+    const { layer, over, ...own } = mark;
+    return [{ ...own, over: "none" }, { ...own, over: "none", behind: own.styles["background-color"], styles: { ...layer, "box-shadow": over && over !== "none" ? over : "none" } }];
+  });
+}
+
+// A box's ring may be its own shadow or that of a layer laid over it.
+const ringOf = (shadow: string, { over }: Mark, reference: Mark) => shadowOf(reference.over === undefined || !over ? shadow : `${shadow}, ${over}`);
 
 const reads = (mark: Mark) => mark.text?.replace(/\s+/g, "");
 
@@ -404,6 +456,23 @@ function distance(a: Mark, b: Mark) {
 // DOM nesting can differ freely while anything that shows on screen is compared value by value.
 // What a box's fill looks like once the surface under it shows through.
 const seen = (fill: string, { behind }: Mark) => (rgba(fill)[3] === 0 && behind ? behind : fill);
+
+// A see-through fill over a solid surface of the same colour changes nothing.
+const tints = ({ styles, behind }: Mark) => {
+  const fill = rgba(styles["background-color"]);
+  const under = rgba(behind);
+  return fill[3] > 0 && !(fill[3] < 1 && under[3] === 1 && fill.slice(0, 3).every((value, i) => value === under[i]));
+};
+
+// A shadow of no size, such as the ring a focused field resets, paints nothing. Neither does a box faded out completely.
+const shows = (mark: Mark) =>
+  mark.kind !== "box" ||
+  (Number(mark.styles.opacity ?? 1) > 0 &&
+    (tints(mark) ||
+      (mark.styles["background-image"] ?? "none") !== "none" ||
+      shadowOf(`${mark.styles["box-shadow"]}, ${mark.over ?? "none"}`) !== "none" ||
+      (!!mark.styles["outline-style"] && !hiddenOutline(mark.styles)) ||
+      !["top", "right", "bottom", "left"].every((side) => hiddenBorder(mark.styles, side))));
 
 function compareMarks(part: Part, reference: Mark[], rebuild: Mark[]): Value[] {
   const values: Value[] = [];
@@ -441,7 +510,8 @@ function compareMarks(part: Part, reference: Mark[], rebuild: Mark[]): Value[] {
       const x = a.styles[property] ?? "";
       const y = b.styles[property] ?? "";
       if (property === "background-color" && a.kind === "box" && !same(property, x, y) && same(property, seen(x, a), seen(y, b))) continue;
-      if (property === "box-shadow") row(title(property), shadowOf(x), shadowOf(y), property);
+      // Older captures don't record the layer, so only its own shadow is there to compare.
+      if (property === "box-shadow") row(title(property), ringOf(x, a, a), ringOf(y, b, a), property);
       // One line of text sits where its Y says, whatever its line box was.
       else if (property === "line-height" && a.lines === 1 && b.lines === 1 && a.y !== null && b.y !== null) continue;
       else if (property === "font-variant-numeric" && !/\d/.test(a.text ?? "")) continue;
@@ -518,7 +588,11 @@ function compareMotion(captured: Animation[] = [], recorded: Animation[] = [], i
 export function compare(target: Target, reference: Capture, rebuild: Capture): Value[] {
   const values = target.parts.flatMap((part) => compareFingerprint(part, reference.parts[part.name] ?? null, rebuild.parts[part.name] ?? null, target));
   if (target.motion) values.push(...compareMotion(reference.motion, rebuild.motion, target.motion.ignore));
-  return values;
+  if (!target.foreignFont) return values;
+  // Letters of another font are never as wide or as tall. What the text says and its size, weight and colour still have to match.
+  const boxes = new Set(target.parts.flatMap(({ name }) => [`${name} Width`, `${name} Height`]));
+  const roomy = (property: string) => boxes.has(property) || / › Text ".*" (X|Y|Width|Height|Lines)$/.test(property);
+  return values.map((value) => (value.status === "Differs" && roomy(value.property) ? { ...value, status: "Not Verified" } : value));
 }
 
 // Values only cover the properties the probe reads, so the two pictures are the alarm for the ones it doesn't.

@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://v0.app/",
-  "capturedAt": "2026-12-15T15:18:33.511Z",
+  "capturedAt": "2026-12-16T02:40:45.787Z",
   "parts": {
     "Frame": {
       "box": {
@@ -219,7 +219,8 @@
             "border-bottom-right-radius": "6px",
             "border-bottom-left-radius": "6px"
           },
-          "behind": "rgba(18, 18, 18, 1)"
+          "behind": "rgba(18, 18, 18, 1)",
+          "over": "none"
         },
         {
           "kind": "icon",

@@ -4,15 +4,15 @@
   "state": "secondary",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/badge",
-  "capturedAt": "2026-11-25T05:11:32.666Z",
+  "capturedAt": "2026-12-16T02:42:28.838Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 78,
+        "width": 78.16,
         "height": 20
       },
       "styles": {
-        "width": "78px",
+        "width": "78.1562px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "2px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(38, 38, 38, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(229, 229, 229, 1)",
         "font-size": "12px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "oklch(0.1 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Secondary",
+          "lines": 1,
+          "x": 8,
+          "y": 2,
+          "width": 62.16,
+          "height": 15,
+          "styles": {
+            "color": "rgba(229, 229, 229, 1)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

@@ -4,7 +4,7 @@
   "state": "bordered",
   "theme": "dark",
   "source": "https://visitors.now",
-  "capturedAt": "2026-11-24T11:04:21.349Z",
+  "capturedAt": "2026-12-16T03:46:26.097Z",
   "parts": {
     "Row": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(187, 188, 195, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,170 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(20, 20, 31)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 1.25,
+          "y": 20.25,
+          "width": 13.5,
+          "height": 15.5,
+          "styles": {
+            "ink": "rgba(145, 146, 161, 1)",
+            "opacity": "1"
+          },
+          "shape": "001469964100279752257972861000000168930000000039930000000039930000000039940000000049670000000076284000000482039610016930001685586100000037730000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M14 4.08182C14 3.4321 13.5993 2.85527 13.0055 2.64981L8.46 1.07746C8.16138 0.974179 7.83862 0.974179 7.54 1.07746L2.99457 2.64981C2.40063 2.85527 2 3.4321 2 4.08182V7.83346C2 11.5863 5.09091 13.3714 8 15C10.9091 13.3714 14 11.5863 14 7.83346V4.08182Z\" style=\"fill: none; stroke: rgb(145, 146, 161); stroke-width: 1.5px; stroke-linecap: square; stroke-linejoin: round;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "GDPR compliant",
+          "lines": 1,
+          "x": 24,
+          "y": 18,
+          "width": 119.16,
+          "height": 20,
+          "styles": {
+            "color": "rgba(234, 234, 235, 1)",
+            "font-size": "16px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "box",
+          "tag": "td",
+          "x": 492,
+          "y": 0,
+          "width": 123,
+          "height": 56.5,
+          "styles": {
+            "background-color": "rgba(24, 25, 37, 1)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(234, 234, 235, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(234, 234, 235, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(234, 234, 235, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(234, 234, 235, 1)",
+            "border-top-left-radius": "0px",
+            "border-top-right-radius": "0px",
+            "border-bottom-right-radius": "24px",
+            "border-bottom-left-radius": "24px"
+          },
+          "behind": "rgba(20, 20, 31, 1)",
+          "over": "none"
+        },
+        {
+          "kind": "box",
+          "tag": "div",
+          "x": 492,
+          "y": 0,
+          "width": 123,
+          "height": 57,
+          "styles": {
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(149, 128, 255, 1)",
+            "border-right-width": "2px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(149, 128, 255, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(149, 128, 255, 1)",
+            "border-left-width": "2px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(149, 128, 255, 1)",
+            "border-top-left-radius": "0px",
+            "border-top-right-radius": "0px",
+            "border-bottom-right-radius": "0px",
+            "border-bottom-left-radius": "0px"
+          },
+          "behind": "rgba(24, 25, 37, 1)",
+          "over": "none"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 543.75,
+          "y": 19.88,
+          "width": 19.5,
+          "height": 19.5,
+          "styles": {
+            "ink": "rgba(149, 128, 255, 1)",
+            "opacity": "1"
+          },
+          "shape": "000478874000017842248710076000000670480000021084740000193047820000760028820834810028740399300047480035000084076000000670017842248710000478874000",
+          "svg": "<svg viewBox=\"0 0 16 16\" aria-label=\"Check Circle\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15Z\" style=\"fill: none; stroke: rgb(149, 128, 255); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M4.78516 8.69855L6.91353 10.8378L10.4608 5.54053\" style=\"fill: none; stroke: rgb(149, 128, 255); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 666.75,
+          "y": 19.88,
+          "width": 19.5,
+          "height": 19.5,
+          "styles": {
+            "ink": "rgba(255, 166, 0, 1)",
+            "opacity": "1"
+          },
+          "shape": "000478874000017842248710076000000670480000000084740000000047820455554028820455554028740000000047480000000084076000000670017842248710000478874000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15Z\" style=\"fill: none; stroke: rgb(255, 166, 0); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M5 8H11\" style=\"fill: none; stroke: rgb(255, 166, 0); stroke-width: 1.5px; stroke-linecap: round;\"/></svg>"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 789.75,
+          "y": 19.88,
+          "width": 19.5,
+          "height": 19.5,
+          "styles": {
+            "ink": "rgba(149, 128, 255, 1)",
+            "opacity": "1"
+          },
+          "shape": "000478874000017842248710076000000670480000021084740000193047820000760028820834810028740399300047480035000084076000000670017842248710000478874000",
+          "svg": "<svg viewBox=\"0 0 16 16\" aria-label=\"Check Circle\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15Z\" style=\"fill: none; stroke: rgb(149, 128, 255); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M4.78516 8.69855L6.91353 10.8378L10.4608 5.54053\" style=\"fill: none; stroke: rgb(149, 128, 255); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 912.75,
+          "y": 19.88,
+          "width": 19.5,
+          "height": 19.5,
+          "styles": {
+            "ink": "rgba(149, 128, 255, 1)",
+            "opacity": "1"
+          },
+          "shape": "000478874000017842248710076000000670480000021084740000193047820000760028820834810028740399300047480035000084076000000670017842248710000478874000",
+          "svg": "<svg viewBox=\"0 0 16 16\" aria-label=\"Check Circle\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15Z\" style=\"fill: none; stroke: rgb(149, 128, 255); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M4.78516 8.69855L6.91353 10.8378L10.4608 5.54053\" style=\"fill: none; stroke: rgb(149, 128, 255); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        }
       ]
     },
     "Row Label": {
@@ -112,6 +279,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(187, 188, 195, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -122,6 +291,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -179,6 +349,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(234, 234, 235, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -189,6 +361,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

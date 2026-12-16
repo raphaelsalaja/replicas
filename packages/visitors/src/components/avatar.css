@@ -12,7 +12,6 @@
     overflow: hidden;
     vertical-align: middle;
     border-radius: var(--radius-rounded);
-    background-color: var(--bg-4);
     color: var(--fg-2);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
@@ -69,6 +68,7 @@
     width: 100%;
     height: 100%;
     border-radius: inherit;
+    background-color: var(--bg-4);
     text-transform: uppercase;
   }
 }

@@ -4,7 +4,7 @@
   "state": "danger-hover",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/organization-profile",
-  "capturedAt": "2026-11-24T02:00:28.591Z",
+  "capturedAt": "2026-12-16T05:41:14.797Z",
   "parts": {
     "Button": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(239, 68, 68, 0.03)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 36, 36, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         ".SF NS"
+      ],
+      "ground": "rgb(33, 33, 38)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Leave organization",
+          "lines": 1,
+          "x": 10,
+          "y": 6,
+          "width": 116.31,
+          "height": 16,
+          "styles": {
+            "color": "rgba(236, 36, 36, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

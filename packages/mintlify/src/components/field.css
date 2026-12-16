@@ -4,54 +4,82 @@
     flex-direction: column;
     gap: 6px;
     min-width: 0;
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   }
 
   .ui-field-label {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     color: var(--mint-text-strong);
+    font-family: var(--font-regular);
     font-size: 13px;
     font-weight: var(--font-weight-medium);
     line-height: 20px;
-    user-select: none;
-
-    &[data-disabled] {
-      color: var(--mint-text-weak);
-    }
+    letter-spacing: -0.001em;
   }
 
-  .ui-field-item .ui-field-label {
-    font-size: 14px;
-    font-weight: var(--font-weight-normal);
-
-    &:not([data-disabled]) {
-      color: var(--mint-text-strong);
-    }
-  }
-
-  .ui-field-description {
+  .ui-field-description,
+  .ui-field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
     margin: 0;
-    color: var(--mint-text-weak);
+    color: var(--mint-text-base);
+    font-family: var(--font-regular);
     font-size: 13px;
     font-weight: var(--font-weight-normal);
     line-height: 20px;
+    letter-spacing: -0.001em;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      color: var(--mint-icon-weaker);
+    }
   }
 
   .ui-field-error {
     color: var(--mint-destructive-text);
-    font-size: 13px;
-    font-weight: var(--font-weight-normal);
-    line-height: 20px;
+
+    & svg {
+      color: var(--mint-icon-alert-destructive);
+    }
+  }
+
+  /* An error takes the description's place. */
+  .ui-field:has(> .ui-field-error) > .ui-field-description {
+    display: none;
   }
 
   .ui-field-item {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: flex-start;
+    gap: 8px;
+
+    &:has(> :is(.ui-switch, .ui-radio-group-item)) {
+      gap: 10px;
+    }
+
+    & > :is(.ui-checkbox, .ui-radio-group-item, .ui-switch) {
+      margin-top: 2.5px;
+    }
+
+    & > div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
 
     & .ui-field-description {
-      padding-left: 22px;
+      display: block;
     }
   }
 }

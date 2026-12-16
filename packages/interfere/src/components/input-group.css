@@ -42,6 +42,13 @@
         var(--s-default);
     }
 
+    &:has(.ui-input-group-input:is([aria-invalid="true"], [data-invalid])) {
+      background-color: var(--color-danger-subtle);
+      box-shadow: 0 0 0 0.5px var(--color-danger-border-subtle) inset;
+      color: var(--color-on-danger-subtle-foreground);
+      caret-color: var(--color-on-danger-subtle-foreground);
+    }
+
     &:has(.ui-input-group-input[data-disabled]) {
       background-color: var(--color-disabled);
       box-shadow: 0 0 0 0.5px transparent inset;
@@ -91,12 +98,35 @@
     }
   }
 
-  .ui-input-group:has(> .ui-input-group-addon:first-child) {
-    padding-inline-start: 8px;
+  /* Words sit right beside the value, while an icon keeps its own room. */
+  .ui-input-group:has(> .ui-input-group-addon):not(:has(> .ui-input-group-addon > svg)) {
+    --input-group-gap: 1px;
   }
 
-  .ui-input-group:has(> .ui-input-group-addon:last-child) {
-    padding-inline-end: 8px;
+  .ui-input-group:has(> .ui-input-group-addon:first-child > svg) {
+    --input-group-padding-start: 30px;
+
+    &[data-size="sm"] {
+      --input-group-padding-start: 24px;
+    }
+
+    &[data-size="md"] {
+      --input-group-padding-start: 28px;
+    }
+
+    &[data-size="xl"] {
+      --input-group-padding-start: 38px;
+    }
+
+    & > .ui-input-group-addon:first-child {
+      position: absolute;
+      inset-inline-start: 8px;
+    }
+
+    &[data-size="sm"] > .ui-input-group-addon:first-child,
+    &[data-size="md"] > .ui-input-group-addon:first-child {
+      inset-inline-start: 6px;
+    }
   }
 
   .ui-input-group-addon {

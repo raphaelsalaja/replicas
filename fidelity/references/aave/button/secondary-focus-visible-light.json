@@ -4,7 +4,7 @@
   "state": "secondary-focus-visible",
   "theme": "light",
   "source": "https://pro.aave.com",
-  "capturedAt": "2026-11-24T02:17:07.762Z",
+  "capturedAt": "2026-12-16T05:22:12.998Z",
   "parts": {
     "Button": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0.03) 0px 2px 4px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0.03)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(0, 0, 0, 1)",
           "font-size": "14px",
           "font-weight": "500",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "0",
           "transform": "none",
           "filter": "none",
@@ -130,7 +136,33 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.980392 0.980392 0.980392)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Deny All",
+          "lines": 1,
+          "x": 14,
+          "y": 9,
+          "width": 55.3,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

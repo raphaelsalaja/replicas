@@ -4,15 +4,15 @@
   "state": "ghost-hover",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/button",
-  "capturedAt": "2026-11-25T05:09:04.801Z",
+  "capturedAt": "2026-12-16T02:42:08.635Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 63,
+        "width": 63.66,
         "height": 36
       },
       "styles": {
-        "width": "63px",
+        "width": "63.6562px",
         "height": "36px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(38, 38, 38, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,35 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [
+        "Inter"
+      ],
+      "ground": "oklch(0.1 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Ghost",
+          "lines": 1,
+          "x": 12,
+          "y": 9,
+          "width": 39.66,
+          "height": 17,
+          "styles": {
+            "color": "rgba(245, 245, 245, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

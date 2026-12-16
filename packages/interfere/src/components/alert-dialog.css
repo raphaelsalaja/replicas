@@ -34,7 +34,7 @@
     line-height: 20px;
     outline: none;
     translate: -50% -50%;
-    transition-property: opacity, scale;
+    transition-property: opacity, transform, translate, scale;
     transition-duration: var(--duration-popup);
     transition-timing-function: var(--ease-in-out);
 

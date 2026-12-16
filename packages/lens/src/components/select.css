@@ -76,6 +76,8 @@
   }
 
   .ui-select-popup {
+    --list-height: var(--available-height);
+
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -106,7 +108,7 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    max-height: min(290px, var(--available-height));
+    max-height: min(290px, var(--list-height));
     padding: 4px;
     overflow-y: auto;
     overscroll-behavior: contain;

@@ -371,7 +371,7 @@ export default {
       themes,
       state: "open-highlighted",
       reference: { setup: [...general, ...menuOpen, { press: "ArrowDown" }, { wait: 300 }] },
-      replica: { setup: [{ focus: "text=Account" }, { press: "Enter" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { setup: [{ focus: '.ui-button:has-text("Account")' }, { press: "Enter" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
       parts: [
         { name: "Popup", reference: menuPopup, replica: ".ui-menu-popup", ignore: ["width", "height", "transition"] },
         { name: "Highlighted", reference: `${menuPopup} [data-highlighted]`, replica: ".ui-menu-item[data-highlighted]", ignore: ["width"] },

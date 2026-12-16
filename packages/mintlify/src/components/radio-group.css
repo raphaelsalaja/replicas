@@ -2,29 +2,40 @@
   .ui-radio-group {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: 8px;
+    min-width: 0;
   }
 
   .ui-radio-group-item {
+    position: relative;
     box-sizing: border-box;
-    display: inline-flex;
-    flex-shrink: 0;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
     margin: 0;
-    padding: 0;
+    padding: 1px;
     border: 0;
     border-radius: var(--radius-rounded);
-    background-color: var(--mint-surface-2);
+    background-color: var(--mint-surface-1);
     box-shadow: var(--mint-shadow-weak);
-    cursor: pointer;
+    cursor: default;
+    outline: none;
+    transition: var(--duration-short) var(--ease-out);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: var(--radius-rounded);
+    }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], [data-checked]) {
-        background-color: var(--button-secondary-bg-hover);
+      &:hover:not([data-disabled]) {
+        background-color: color-mix(in srgb, var(--mint-hover-ink) 4%, var(--mint-surface-1));
       }
     }
 
@@ -34,26 +45,33 @@
 
     &[data-checked] {
       background-color: var(--mint-brand-base);
-      box-shadow: var(--mint-shadow-layer-1), var(--mint-shadow-inset);
+      box-shadow: var(--mint-shadow-weak-brand);
+
+      @media (hover: hover) {
+        &:hover:not([data-disabled]) {
+          background-color: color-mix(in srgb, var(--mint-hover-inverse-ink) 32%, var(--mint-brand-base));
+        }
+      }
+
+      &:focus-visible {
+        box-shadow: var(--mint-focus-ring);
+      }
     }
 
     &[data-disabled] {
       opacity: 0.5;
-      cursor: default;
+      cursor: not-allowed;
     }
   }
 
   .ui-radio-group-indicator {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 9px;
+    height: 9px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--mint-on-brand);
 
-    &[data-checked]::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: var(--radius-rounded);
-      background-color: var(--mint-on-brand);
+    &:not([data-checked]) {
+      display: none;
     }
   }
 }

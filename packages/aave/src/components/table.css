@@ -21,7 +21,6 @@
     color: var(--fg-1);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    font-variant-numeric: tabular-nums;
     line-height: 1.2;
   }
 

@@ -74,6 +74,26 @@
     }
   }
 
+  .ui-radio-group[aria-invalid="true"] > .ui-radio-group-item {
+    background-color: var(--color-danger-subtle);
+    box-shadow: 0 0 0 1.5px var(--color-danger-border-default) inset;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-danger-subtle-hover);
+      }
+    }
+
+    &:active {
+      background-color: var(--color-danger-subtle-active);
+    }
+
+    &[data-checked] {
+      background-color: var(--color-danger-solid);
+      box-shadow: none;
+    }
+  }
+
   .ui-radio-group-indicator {
     width: 6px;
     height: 6px;

@@ -54,14 +54,17 @@ const keywords = new Set(
   ),
 );
 
+// The keywords that steer the program. Some themes colour them apart from the ones that declare things.
+const control = new Set("as await break case catch continue default do else export finally for from if import return switch throw try while with yield".split(" "));
+
 const pattern =
-  /(\/\/.*$|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|((?<=<\/?)[A-Za-z][\w.-]*(?=[\s/>]))|((?<=[\w"'/]>)[^<>{}=;()]+(?=<\/|\{))|(\b\d[\d_]*(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(?=\s*\()|([A-Za-z_$][\w$]*)/g;
+  /(\/\/.*$|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|((?<=<\/?)[A-Za-z][\w.-]*(?=[\s/>]))|((?<=[\w"'/]>)[^<>{}=;()]+(?=<\/|\{))|(\b\d[\d_]*(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(?=\s*\()|((?<=\bconst )[A-Za-z_$][\w$]*)|([A-Za-z_$][\w$]*)|(=>|[=!]==?|&&|\|\||\?\?|=)/g;
 
 function highlight(line: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   let last = 0;
   for (const match of line.matchAll(pattern)) {
-    const [text, comment, string, tag, content, number, call, word] = match;
+    const [text, comment, string, tag, content, number, call, constant, word, operator] = match;
     const index = match.index ?? 0;
     // The words between two tags are prose, not code.
     if (content) continue;
@@ -77,13 +80,16 @@ function highlight(line: string): ReactNode[] {
               ? "function"
               : keywords.has(call ?? word)
                 ? "keyword"
-                : /^[A-Z]/.test(word ?? "")
-                  ? "type"
-                  : undefined;
-    if (!token) continue;
+                : constant
+                  ? "constant"
+                  : operator
+                    ? "operator"
+                    : /^[A-Z]/.test(word ?? "")
+                      ? "type"
+                      : "variable";
     if (index > last) nodes.push(line.slice(last, index));
     nodes.push(
-      <span key={index} className="ui-code-block-token" data-token={token}>
+      <span key={index} className="ui-code-block-token" data-token={token} data-kind={token === "keyword" && control.has(text) ? "control" : undefined}>
         {text}
       </span>,
     );

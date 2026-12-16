@@ -64,6 +64,10 @@
     &[data-disabled] {
       color: var(--color-disabled-foreground);
       pointer-events: none;
+
+      & svg {
+        color: inherit;
+      }
     }
   }
 
@@ -73,9 +77,16 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+
+    &:has(> svg) {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
   }
 
   .ui-menu-shortcut {
+    box-sizing: border-box;
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;

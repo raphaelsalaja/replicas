@@ -4,7 +4,7 @@
   "state": "nav-hover",
   "theme": "light",
   "source": "https://kumo-ui.com/components/sidebar",
-  "capturedAt": "2026-11-24T03:13:37.108Z",
+  "capturedAt": "2026-12-16T02:42:04.480Z",
   "parts": {
     "NavItem": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(245, 245, 245, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(23, 23, 23, 1)",
           "font-size": "13px",
           "font-weight": "500",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,46 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 13.5,
+          "y": 11,
+          "width": 13,
+          "height": 11.5,
+          "styles": {
+            "ink": "rgba(23, 23, 23, 1)",
+            "opacity": "0.4"
+          },
+          "shape": "000000199990000000180090000000170080000298980090000361280090000350170080177850180090182550180090170350170080180350180090281461281191898998998997",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" style=\"fill: rgb(23, 23, 23); stroke: none;\"><path d=\"M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z\" style=\"fill: rgb(23, 23, 23); stroke: none;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Analytics & Logs",
+          "lines": 1,
+          "x": 40,
+          "y": 8.72,
+          "width": 103.34,
+          "height": 16,
+          "styles": {
+            "color": "rgba(23, 23, 23, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18.5714px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

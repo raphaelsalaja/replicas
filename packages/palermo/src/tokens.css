@@ -117,6 +117,8 @@
   --surface-highlight: var(--color-bg-tertiary);
 
   --dialog-bg: var(--color-bg-base);
+  /* Text in popups that Palermo leaves uncoloured, so the browser's own black or white. */
+  --popup-text: #000;
   --dialog-text: var(--color-text-primary);
   --overlay: rgb(0 0 0 / 0.2);
   --overlay-drawer: rgb(0 0 0 / 0.5);
@@ -246,7 +248,7 @@
   --duration-progress: 1.4s;
   --duration-spin-bar: 1.5s;
   --duration-pulse: 2s;
-  --duration-shimmer: 1s;
+  --duration-shimmer: 1.5s;
   --duration-working-fade: 280ms;
 
   --speed-quick: var(--duration-fast);
@@ -325,6 +327,7 @@
   --color-control-hover-opacity: #d6d5d412;
   --color-control-selected: #383735;
 
+  --popup-text: #fff;
   --color-text-primary: #ecebe9;
   --color-text-secondary: #aaa8a5;
   --color-text-tertiary: #898784;

@@ -52,7 +52,7 @@
     gap: 8px;
     padding: 8px;
     border-radius: var(--radius-control);
-    color: var(--surface-text);
+    color: var(--popup-text);
     font-weight: var(--font-weight-medium);
     cursor: pointer;
     user-select: none;

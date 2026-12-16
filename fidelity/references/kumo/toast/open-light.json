@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "light",
   "source": "https://kumo-ui.com/components/toast",
-  "capturedAt": "2026-12-15T14:33:43.243Z",
+  "capturedAt": "2026-12-16T02:42:36.986Z",
   "parts": {
     "Toast": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(10, 10, 10, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.102) 0px 10px 15px -3px, rgba(0, 0, 0, 0.102) 0px 4px 6px -4px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "padding-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,103 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "oklch(0.9875 0 0)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "div",
+          "x": 0,
+          "y": 0,
+          "width": 340,
+          "height": 73,
+          "styles": {
+            "background-color": "rgba(255, 255, 255, 0.9)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(23, 23, 23, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(23, 23, 23, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(23, 23, 23, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(23, 23, 23, 1)",
+            "border-top-left-radius": "12px",
+            "border-top-right-radius": "12px",
+            "border-bottom-right-radius": "12px",
+            "border-bottom-left-radius": "12px"
+          },
+          "behind": "rgba(255, 255, 255, 1)",
+          "over": "none"
+        },
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "Toast created",
+          "lines": 1,
+          "x": 16,
+          "y": 14,
+          "width": 103.88,
+          "height": 20,
+          "styles": {
+            "color": "rgba(23, 23, 23, 1)",
+            "font-size": "16px",
+            "font-weight": "600",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "-0.16px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "This is a toast notification.",
+          "lines": 1,
+          "x": 16,
+          "y": 42,
+          "width": 168.53,
+          "height": 17,
+          "styles": {
+            "color": "rgba(115, 115, 115, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "21px",
+            "letter-spacing": "-0.16px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 318.25,
+          "y": 14.25,
+          "width": 7.5,
+          "height": 7.5,
+          "styles": {
+            "ink": "rgba(115, 115, 115, 1)",
+            "opacity": "1"
+          },
+          "shape": "830000000038393000000393039300003930003930039300000393393000000039930000000039930000000393393000003930039300039300003930393000000393830000000038",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" style=\"fill: rgb(115, 115, 115); stroke: none;\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\" style=\"fill: rgb(115, 115, 115); stroke: none;\"/></svg>"
+        }
       ]
     }
   }

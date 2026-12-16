@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://pro.aave.com/insights",
-  "capturedAt": "2026-11-24T14:38:22.460Z",
+  "capturedAt": "2026-12-16T05:31:00.507Z",
   "parts": {
     "Head": {
       "box": {
@@ -29,10 +29,10 @@
         "border-right-style": "none",
         "border-bottom-style": "none",
         "border-left-style": "none",
-        "border-top-color": "rgba(255, 255, 255, 1)",
-        "border-right-color": "rgba(255, 255, 255, 1)",
-        "border-bottom-color": "rgba(255, 255, 255, 1)",
-        "border-left-color": "rgba(255, 255, 255, 1)",
+        "border-top-color": "rgba(143, 142, 142, 1)",
+        "border-right-color": "rgba(143, 142, 142, 1)",
+        "border-bottom-color": "rgba(143, 142, 142, 1)",
+        "border-left-color": "rgba(143, 142, 142, 1)",
         "border-top-left-radius": "0px",
         "border-top-right-radius": "0px",
         "border-bottom-right-radius": "0px",
@@ -40,12 +40,14 @@
         "corner-shape": "superellipse(1)",
         "outline-width": "0px",
         "outline-style": "none",
-        "outline-color": "rgba(255, 255, 255, 1)",
+        "outline-color": "rgba(143, 142, 142, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
-        "color": "rgba(255, 255, 255, 1)",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
+        "color": "rgba(143, 142, 142, 1)",
         "font-size": "11px",
         "font-weight": "500",
         "font-style": "normal",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -70,7 +73,33 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.101961 0.0980392 0.0980392)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Deposit APY",
+          "lines": 1,
+          "x": 0,
+          "y": -2,
+          "width": 72.81,
+          "height": 14,
+          "styles": {
+            "color": "rgba(143, 142, 142, 1)",
+            "font-size": "11px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "11px",
+            "letter-spacing": "normal",
+            "text-transform": "uppercase",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Cell": {
@@ -112,6 +141,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -122,6 +153,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -137,7 +169,7 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
       ]
     }
   }

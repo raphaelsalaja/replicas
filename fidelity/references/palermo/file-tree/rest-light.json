@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/tree",
-  "capturedAt": "2026-11-24T14:56:01.481Z",
+  "capturedAt": "2026-12-16T03:30:04.638Z",
   "parts": {
     "Tree": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 24, 26, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,199 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 22.88,
+          "y": 25,
+          "width": 8.25,
+          "height": 4.63,
+          "styles": {
+            "ink": "rgba(150, 150, 150, 1)",
+            "opacity": "1"
+          },
+          "shape": "970000000098983000000397688000000794189300004890049700009840009840049700004890189200000794687000000298982000000078960000000028910000000005500000",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M9.5 18L15.5 12L9.5 6\" style=\"fill: none; stroke: rgb(150, 150, 150); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/></g></svg>"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 45.25,
+          "y": 21,
+          "width": 15.5,
+          "height": 11.38,
+          "styles": {
+            "ink": "rgba(120, 120, 120, 1)",
+            "opacity": "1"
+          },
+          "shape": "038994000000095349766610270002666770280000000091030000000030144444444431898988988997900000000018910000000028630000000045485555555583068988988950",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M3 8.5V7C3 5.34315 4.34315 4 6 4H8.75736C9.55301 4 10.3161 4.31607 10.8787 4.87868L11.1213 5.12132C11.6839 5.68393 12.447 6 13.2426 6H18.5C19.8807 6 21 7.11929 21 8.5\" style=\"fill: none; stroke: rgb(120, 120, 120); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M1.45453 14.6727C0.989352 13.3702 1.95495 12 3.33801 12H20.662C22.0451 12 23.0106 13.3702 22.5455 14.6727L21.474 17.6727C21.1898 18.4687 20.4358 19 19.5906 19H4.40944C3.56421 19 2.81024 18.4687 2.52595 17.6727L1.45453 14.6727Z\" style=\"fill: none; stroke: rgb(120, 120, 120); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/></g></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Marketing",
+          "lines": 1,
+          "x": 69,
+          "y": 19,
+          "width": 61.63,
+          "height": 16,
+          "styles": {
+            "color": "rgba(24, 24, 26, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 41,
+          "y": 60.88,
+          "width": 4.63,
+          "height": 8.25,
+          "styles": {
+            "ink": "rgba(150, 150, 150, 1)",
+            "opacity": "1"
+          },
+          "shape": "995100000000788840000000037998400000000378872000000004999720000000048885000000169995000004888510000499972000037887200000999840000000874000000000",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M9.5 18L15.5 12L9.5 6\" style=\"fill: none; stroke: rgb(150, 150, 150); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/></g></svg>"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 62.25,
+          "y": 59,
+          "width": 13.5,
+          "height": 11.38,
+          "styles": {
+            "ink": "rgba(120, 120, 120, 1)",
+            "opacity": "1"
+          },
+          "shape": "179994000000683359766640820002666684920000000048867777777768996666666699930000000039820000000028920000000029730000000037585555555585068888888860",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M8.75736 4H6C4.34315 4 3 5.34315 3 7V16C3 17.6569 4.34315 19 6 19H18C19.6569 19 21 17.6569 21 16V9C21 7.34315 19.6569 6 18 6H13.2426C12.447 6 11.6839 5.68393 11.1213 5.12132L10.8787 4.87868C10.3161 4.31607 9.55301 4 8.75736 4Z\" style=\"fill: none; stroke: rgb(120, 120, 120); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M21 13C21 11.3431 19.6569 10 18 10H6C4.34315 10 3 11.3431 3 13\" style=\"fill: none; stroke: rgb(120, 120, 120); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/></g></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Campaigns",
+          "lines": 1,
+          "x": 85,
+          "y": 57,
+          "width": 69.23,
+          "height": 16,
+          "styles": {
+            "color": "rgba(24, 24, 26, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 55.63,
+          "y": 96.38,
+          "width": 10.75,
+          "height": 13.25,
+          "styles": {
+            "ink": "rgba(120, 120, 120, 1)",
+            "opacity": "1"
+          },
+          "shape": "179999950000872111997100940000957830940000975994940000266688930000000058940899600059940122100059940566765159940455655158783222322486168888988850",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M12.1716 3H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H16C17.6569 21 19 19.6569 19 18V9.82843C19 9.29799 18.7893 8.78929 18.4142 8.41421L13.5858 3.58579C13.2107 3.21071 12.702 3 12.1716 3Z\" style=\"fill: none; stroke: rgb(120, 120, 120); stroke-width: 2px; stroke-linecap: round;\"/><path d=\"M13 3.5V7C13 8.10457 13.8954 9 15 9H18.5\" style=\"fill: none; stroke: rgb(120, 120, 120); stroke-width: 2px; stroke-linecap: round;\"/><path d=\"M9 13H12\" style=\"fill: none; stroke: rgb(120, 120, 120); stroke-width: 2px; stroke-linecap: round;\"/><path d=\"M9 17H15.5\" style=\"fill: none; stroke: rgb(120, 120, 120); stroke-width: 2px; stroke-linecap: round;\"/></g></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Brand guidelines.pdf",
+          "lines": 1,
+          "x": 77,
+          "y": 95,
+          "width": 127.25,
+          "height": 16,
+          "styles": {
+            "color": "rgba(24, 24, 26, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 25,
+          "y": 136.88,
+          "width": 4.63,
+          "height": 8.25,
+          "styles": {
+            "ink": "rgba(150, 150, 150, 1)",
+            "opacity": "1"
+          },
+          "shape": "995100000000788840000000037998400000000378872000000004999720000000048885000000169995000004888510000499972000037887200000999840000000874000000000",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M9.5 18L15.5 12L9.5 6\" style=\"fill: none; stroke: rgb(150, 150, 150); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/></g></svg>"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 46.25,
+          "y": 135,
+          "width": 13.5,
+          "height": 11.38,
+          "styles": {
+            "ink": "rgba(120, 120, 120, 1)",
+            "opacity": "1"
+          },
+          "shape": "179994000000683359766640820002666684920000000048867777777768996666666699930000000039820000000028920000000029730000000037585555555585068888888860",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M8.75736 4H6C4.34315 4 3 5.34315 3 7V16C3 17.6569 4.34315 19 6 19H18C19.6569 19 21 17.6569 21 16V9C21 7.34315 19.6569 6 18 6H13.2426C12.447 6 11.6839 5.68393 11.1213 5.12132L10.8787 4.87868C10.3161 4.31607 9.55301 4 8.75736 4Z\" style=\"fill: none; stroke: rgb(120, 120, 120); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M21 13C21 11.3431 19.6569 10 18 10H6C4.34315 10 3 11.3431 3 13\" style=\"fill: none; stroke: rgb(120, 120, 120); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/></g></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Research",
+          "lines": 1,
+          "x": 69,
+          "y": 133,
+          "width": 57.42,
+          "height": 16,
+          "styles": {
+            "color": "rgba(24, 24, 26, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Row": {
@@ -112,6 +308,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 24, 26, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -122,6 +320,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

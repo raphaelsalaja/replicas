@@ -4,7 +4,7 @@
   "state": "hover",
   "theme": "light",
   "source": "https://vercel.com/geist/search-input",
-  "capturedAt": "2026-12-15T15:18:02.619Z",
+  "capturedAt": "2026-12-16T02:40:27.058Z",
   "parts": {
     "Group": {
       "box": {
@@ -72,7 +72,9 @@
         "children": 2,
         "text": false
       },
-      "fonts": [],
+      "fonts": [
+        "Geist"
+      ],
       "ground": "rgb(255, 255, 255)",
       "marks": [
         {

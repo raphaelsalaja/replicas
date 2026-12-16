@@ -8,50 +8,56 @@
     width: 100%;
     min-width: 100%;
     margin: 0;
-    border-collapse: collapse;
-    color: var(--mint-gray-700);
-    font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 20px;
-    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
-    letter-spacing: -0.2px;
-    text-align: left;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--mint-text-weak);
+    font-family: var(--font-regular);
+    font-size: 15px;
+    font-weight: var(--font-weight-normal);
+    line-height: 24px;
+    letter-spacing: -0.001em;
+    text-align: start;
   }
 
   .ui-table-caption {
     caption-side: bottom;
     padding-top: 12px;
-    color: var(--mint-gray-500);
-    font-size: var(--font-size-mini);
-    line-height: 16px;
-    text-align: left;
-  }
-
-  .ui-table-header {
-    border-bottom: 1px solid var(--mint-table-header-border);
-  }
-
-  .ui-table-body .ui-table-row {
-    border-bottom: 1px solid var(--mint-table-row-border);
+    color: var(--mint-text-weak);
+    font-size: 13px;
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    letter-spacing: -0.001em;
+    text-align: start;
   }
 
   .ui-table-head {
     box-sizing: border-box;
-    padding: 0 8px 8px;
-    color: var(--mint-table-head);
-    font-weight: var(--font-weight-semibold);
-    text-align: left;
-    vertical-align: bottom;
+    padding: 12px;
+    border-bottom: 1px solid var(--mint-stroke-base);
+    color: var(--mint-text-base);
+    font-weight: var(--font-weight-normal);
+    text-align: start;
+    vertical-align: top;
   }
 
   .ui-table-cell {
     box-sizing: border-box;
-    padding: 8px;
-    vertical-align: baseline;
+    padding: 20px 12px;
+    border-bottom: 1px solid var(--mint-stroke-base);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+
+    &:first-child {
+      color: var(--mint-text-base);
+    }
 
     &[data-numeric] {
       font-variant-numeric: tabular-nums;
     }
+  }
+
+  :is(.ui-table-head, .ui-table-cell)[data-numeric] {
+    text-align: end;
   }
 
   .ui-table-head:first-child,
@@ -62,11 +68,5 @@
   .ui-table-head:last-child,
   .ui-table-cell:last-child {
     padding-right: 0;
-  }
-
-  &[data-theme="dark"] {
-    & .ui-table {
-      color: var(--mint-gray-400);
-    }
   }
 }

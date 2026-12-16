@@ -91,7 +91,7 @@ function GroupLabel({ className, ...props }: Omit<ComponentProps<typeof CommandG
 
 type ItemValue = { value?: string; label?: string };
 
-type ItemProps = Omit<ComponentProps<typeof CommandItem>, "className" | "value"> & {
+type ItemProps = Omit<ComponentProps<typeof CommandItem>, "className" | "value" | "shortcut"> & {
   className?: string;
   value?: string | ItemValue;
   icon?: ReactNode;

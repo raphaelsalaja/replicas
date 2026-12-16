@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://design.interfere.com/accordion",
-  "capturedAt": "2026-11-24T10:54:50.635Z",
+  "capturedAt": "2026-12-16T03:09:46.229Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 0.929)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(17, 17, 17)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 14.25,
+          "y": 14.25,
+          "width": 7.5,
+          "height": 7.5,
+          "styles": {
+            "ink": "rgba(110, 110, 110, 1)",
+            "opacity": "1"
+          },
+          "shape": "000005500000000005500000000005500000000005500000000005500000555558855555555558855555000005500000000005500000000005500000000005500000000005500000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><line x1=\"3\" x2=\"13\" y1=\"8\" y2=\"8\" style=\"fill: none; stroke: rgb(110, 110, 110);\"/><line x1=\"8\" x2=\"8\" y1=\"3\" y2=\"13\" style=\"fill: none; stroke: rgb(110, 110, 110);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Is it accessible?",
+          "lines": 1,
+          "x": 36,
+          "y": 10,
+          "width": 98.28,
+          "height": 16,
+          "styles": {
+            "color": "rgba(255, 255, 255, 0.929)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

@@ -81,6 +81,10 @@
       width: 16px;
       height: 16px;
     }
+
+    .ui-settings-layout-nav-item:not([data-active]) & svg {
+      opacity: 0.7;
+    }
   }
 
   .ui-settings-layout-content {

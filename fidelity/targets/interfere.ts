@@ -4,10 +4,7 @@ const site = "https://design.interfere.com";
 const button = (variant: string, text: string) => `main button[data-variant="${variant}"]:has(> span:text-is("${text}"))`;
 const badge = (text: string) => `main span:has(> span:text-is("${text}"))`;
 const tabsList = "main [data-slot=tabs-list]";
-const ring = ["box-shadow"];
-const padded = ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"];
 const away: Step = { mouse: [1270, 710] };
-const docked = ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "top", "right", "bottom", "left"];
 const keyboard = (selector: string): Step[] => [{ tabTo: selector }, { wait: 300 }];
 const pointer = (selector: string): Step[] => [{ click: selector }, away, { wait: 300 }];
 const page = (slug: string, ...setup: Step[]) => ({ url: `${site}/${slug}`, setup: [{ goto: `${site}/${slug}` }, { wait: 600 }, ...setup] });
@@ -18,14 +15,21 @@ const radio = (label: string) => `main [role=radio][aria-labelledby=${label}-lab
 const textarea = 'main textarea[placeholder="Medium"] >> nth=0';
 const select = "main [data-slot=select-trigger] >> nth=0";
 const freeze: Step = { evaluate: "document.getAnimations().filter((animation) => animation.timeline === document.timeline).forEach((animation) => { animation.pause(); animation.currentTime = 0; })" };
+// The radio's dot sits beside its fill instead of inside it, so they are nested to be read as one.
+const nested: Step = { evaluate: `document.querySelectorAll("[data-slot=radio-group-indicator] > span").forEach((span) => span.children.length === 2 && span.lastElementChild.append(span.firstElementChild))` };
 const menuTrigger = "main [data-slot=menu-trigger] >> nth=0";
 const openMenu: Step[] = [{ click: menuTrigger }, { waitFor: "[role=menu]" }, { wait: 600 }, away, { wait: 200 }];
 const openReplicaMenu: Step[] = [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, away, { wait: 200 }];
+const demo = (title: string) => `main section:has(h2:text-is("${title}"))`;
+const inDemo = (title: string, selector: string, index = 0) => `${demo(title)} >> ${selector} >> nth=${index}`;
+const specimen = (slug: string, name: string, ...setup: Step[]) => ({ url: `/fixture/${slug}?specimen=${name}`, setup });
+const buttonIn = (title: string, text: string) => `${demo(title)} button:has(span:text-is("${text}"))`;
 
 export default {
   style: "interfere",
   source: "Interfere design system",
   platform: "web",
+  proprietaryFonts: ["Berkeley Mono Variable Interfere"],
   theme: { mode: "media" },
   targets: [
     {
@@ -72,7 +76,7 @@ export default {
       replica: { url: "/fixture/switch" },
       parts: [
         { name: "Track", reference: "#notifications", replica: ".ui-switch" },
-        { name: "Thumb", reference: "#notifications > [data-slot=switch-thumb]", replica: ".ui-switch-thumb", ignore: ring },
+        { name: "Thumb", reference: "#notifications > [data-slot=switch-thumb]", replica: ".ui-switch-thumb" },
       ],
     },
     {
@@ -82,7 +86,7 @@ export default {
       replica: { url: "/fixture/switch?defaultChecked=true" },
       parts: [
         { name: "Track", reference: "#marketing", replica: ".ui-switch[data-checked]" },
-        { name: "Thumb", reference: "#marketing > [data-slot=switch-thumb]", replica: ".ui-switch[data-checked] .ui-switch-thumb", ignore: ring },
+        { name: "Thumb", reference: "#marketing > [data-slot=switch-thumb]", replica: ".ui-switch[data-checked] .ui-switch-thumb" },
       ],
     },
     {
@@ -107,8 +111,8 @@ export default {
       slug: "card",
       state: "subtle",
       reference: { url: `${site}/card` },
-      replica: { url: "/fixture/card" },
-      parts: [{ name: "Card", reference: "main [data-slot=card]", replica: ".ui-card", ignore: padded }],
+      replica: { url: "/fixture/card?specimen=Card" },
+      parts: [{ name: "Card", reference: "main [data-slot=card]", replica: ".ui-card" }],
     },
     {
       slug: "button",
@@ -193,72 +197,72 @@ export default {
     {
       slug: "radio-group",
       state: "rest",
-      reference: page("radio-group", away),
+      reference: page("radio-group", nested, away),
       replica: { url: "/fixture/radio-group", setup: [away] },
       parts: [
-        { name: "Checked", reference: `${radio("selected")} [data-slot=radio-group-indicator] > span > div:nth-child(2)`, replica: ".ui-radio-group-item[data-checked]" },
-        { name: "Indicator", reference: `${radio("selected")} [data-slot=radio-group-indicator] > span > div:first-child`, replica: ".ui-radio-group-indicator" },
+        { name: "Checked", reference: `${radio("selected")} [data-slot=radio-group-indicator] > span > div`, replica: ".ui-radio-group-item[data-checked]" },
+        { name: "Indicator", reference: `${radio("selected")} [data-slot=radio-group-indicator] > span > div > div`, replica: ".ui-radio-group-indicator" },
         { name: "Unchecked", reference: `${radio("unselected")} > div`, replica: ".ui-radio-group-item:not([data-checked])" },
       ],
     },
     {
       slug: "radio-group",
       state: "focus-visible",
-      reference: page("radio-group", ...keyboard(radio("selected"))),
+      reference: page("radio-group", nested, ...keyboard(radio("selected"))),
       replica: { url: "/fixture/radio-group", setup: keyboard(".ui-radio-group-item[data-checked]") },
-      parts: [{ name: "Checked", reference: radio("selected"), replica: ".ui-radio-group-item[data-checked]", ignore: ["background-color", "transition"] }],
+      parts: [{ name: "Checked", reference: radio("selected"), replica: ".ui-radio-group-item[data-checked]" }],
     },
     {
       slug: "textarea",
       state: "rest",
       reference: page("textarea", away),
       replica: { url: "/fixture/textarea?placeholder=Medium", setup: [away] },
-      parts: [{ name: "Textarea", reference: textarea, replica: ".ui-textarea", ignore: ["height"] }],
+      parts: [{ name: "Textarea", reference: textarea, replica: ".ui-textarea" }],
     },
     {
       slug: "textarea",
       state: "focus-visible",
       reference: page("textarea", ...keyboard(textarea)),
       replica: { url: "/fixture/textarea?placeholder=Medium", setup: keyboard(".ui-textarea") },
-      parts: [{ name: "Textarea", reference: textarea, replica: ".ui-textarea", ignore: ["height"] }],
+      parts: [{ name: "Textarea", reference: textarea, replica: ".ui-textarea" }],
     },
     {
       slug: "select",
       state: "rest",
       reference: page("select", away),
-      replica: { url: "/fixture/select", setup: [away] },
+      replica: { url: "/fixture/select?specimen=Select", setup: [away] },
       parts: [
         { name: "Trigger", reference: select, replica: ".ui-select-trigger" },
-        { name: "Chevron", reference: `${select} >> svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
+        { name: "Chevron", reference: `${select} >> svg`, replica: ".ui-select-trigger::after", ignore: ["background-color"] },
       ],
     },
     {
       slug: "select",
       state: "hover",
       reference: page("select", { hover: select }, { wait: 300 }),
-      replica: { url: "/fixture/select", setup: [{ hover: ".ui-select-trigger" }, { wait: 300 }] },
+      replica: { url: "/fixture/select?specimen=Select", setup: [{ hover: ".ui-select-trigger" }, { wait: 300 }] },
       parts: [
         { name: "Trigger", reference: select, replica: ".ui-select-trigger" },
-        { name: "Chevron", reference: `${select} >> svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
+        { name: "Chevron", reference: `${select} >> svg`, replica: ".ui-select-trigger::after", ignore: ["background-color"] },
       ],
     },
     {
       slug: "select",
       state: "focus-visible",
       reference: page("select", ...keyboard(select)),
-      replica: { url: "/fixture/select", setup: keyboard(".ui-select-trigger") },
+      replica: { url: "/fixture/select?specimen=Select", setup: keyboard(".ui-select-trigger") },
       parts: [
         { name: "Trigger", reference: select, replica: ".ui-select-trigger" },
-        { name: "Chevron", reference: `${select} >> svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
+        { name: "Chevron", reference: `${select} >> svg`, replica: ".ui-select-trigger::after", ignore: ["background-color"] },
       ],
     },
     {
       slug: "menu",
       state: "open",
       reference: page("menu", ...openMenu),
-      replica: { url: "/fixture/menu", setup: openReplicaMenu },
+      replica: { url: "/fixture/menu?specimen=Menu", setup: openReplicaMenu },
       parts: [
-        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
         { name: "Group", reference: "[role=menu] > [role=group] >> nth=0", replica: ".ui-menu-popup", ignore: ["height", "background-color", "box-shadow", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "transition", "transform", "opacity", "outline-width", "outline-style", "outline-color", "outline-offset"] },
         { name: "Item", reference: "[role=menu] [role=menuitem] >> nth=1", replica: ".ui-menu-item >> nth=1" },
       ],
@@ -267,14 +271,14 @@ export default {
       slug: "menu",
       state: "highlighted-focus-visible",
       reference: page("menu", ...openMenu, { press: "ArrowDown" }, { press: "ArrowDown" }, { wait: 300 }),
-      replica: { url: "/fixture/menu", setup: [...openReplicaMenu, { press: "ArrowDown" }, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { url: "/fixture/menu?specimen=Menu", setup: [...openReplicaMenu, { press: "ArrowDown" }, { press: "ArrowDown" }, { wait: 300 }] },
       parts: [        { name: "Item", reference: "[role=menu] [role=menuitem][data-highlighted]", replica: ".ui-menu-item[data-highlighted]" }],
     },
     {
       slug: "table",
       state: "rest",
       reference: page("table"),
-      replica: { url: "/fixture/table" },
+      replica: { url: "/fixture/table?specimen=Table" },
       parts: [
         { name: "HeaderRow", reference: "main [data-slot=table-header] > tr", replica: ".ui-table-header > .ui-table-row" },
         { name: "Head", reference: "main [data-slot=table-head] >> nth=0", replica: ".ui-table-head >> nth=0" },
@@ -325,11 +329,11 @@ export default {
     {
       slug: "dialog",
       state: "open",
-      reference: page("dialog", { click: "main [data-slot=dialog-trigger]" }, { waitFor: "[data-slot=dialog-content]" }, away, { wait: 600 }),
-      replica: { url: "/fixture/dialog?label=invitation-sent", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, away, { wait: 600 }] },
+      reference: page("dialog", { click: "main [data-slot=dialog-trigger]" }, { waitFor: "[data-slot=dialog-content][data-open]" }, away, { wait: 600 }),
+      replica: { url: "/fixture/dialog?specimen=Dialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, away, { wait: 600 }] },
       parts: [
-        { name: "Popup", reference: "[data-slot=dialog-content]", replica: ".ui-dialog-popup", ignore: ["height"] },
-        { name: "Title", reference: "[data-slot=dialog-title]", replica: ".ui-dialog-title" },
+        { name: "Popup", reference: "[data-slot=dialog-content][data-open]", replica: ".ui-dialog-popup" },
+        { name: "Title", reference: "[data-slot=dialog-content][data-open] [data-slot=dialog-title]", replica: ".ui-dialog-title" },
         { name: "Backdrop", reference: "[data-slot=dialog-overlay]", replica: ".ui-dialog-backdrop" },
       ],
     },
@@ -340,7 +344,7 @@ export default {
       replica: { url: "/fixture/combobox", setup: [away] },
       parts: [
         { name: "Trigger", reference: "main [data-slot=combobox-trigger] >> nth=0", replica: ".ui-combobox-trigger" },
-        { name: "Chevron", reference: "main [data-slot=combobox-trigger] >> nth=0 >> svg", replica: ".ui-combobox-trigger::after", ignore: ["background-color", "color"] },
+        { name: "Chevron", reference: "main [data-slot=combobox-trigger] >> nth=0 >> svg", replica: ".ui-combobox-trigger::after", ignore: ["background-color"] },
       ],
     },
     {
@@ -350,7 +354,7 @@ export default {
       replica: { url: "/fixture/combobox", setup: [{ hover: ".ui-combobox-trigger" }, { wait: 300 }] },
       parts: [
         { name: "Trigger", reference: "main [data-slot=combobox-trigger] >> nth=0", replica: ".ui-combobox-trigger" },
-        { name: "Chevron", reference: "main [data-slot=combobox-trigger] >> nth=0 >> svg", replica: ".ui-combobox-trigger::after", ignore: ["background-color", "color"] },
+        { name: "Chevron", reference: "main [data-slot=combobox-trigger] >> nth=0 >> svg", replica: ".ui-combobox-trigger::after", ignore: ["background-color"] },
       ],
     },
     {
@@ -360,7 +364,7 @@ export default {
       replica: { url: "/fixture/combobox", setup: keyboard(".ui-combobox-trigger") },
       parts: [
         { name: "Trigger", reference: "main [data-slot=combobox-trigger] >> nth=0", replica: ".ui-combobox-trigger" },
-        { name: "Chevron", reference: "main [data-slot=combobox-trigger] >> nth=0 >> svg", replica: ".ui-combobox-trigger::after", ignore: ["background-color", "color"] },
+        { name: "Chevron", reference: "main [data-slot=combobox-trigger] >> nth=0 >> svg", replica: ".ui-combobox-trigger::after", ignore: ["background-color"] },
       ],
     },
     {
@@ -375,14 +379,14 @@ export default {
       state: "rest",
       reference: page("accordion", away),
       replica: { url: "/fixture/accordion", setup: [away] },
-      parts: [{ name: "Trigger", reference: "main [data-slot=accordion-trigger] >> nth=0", replica: ".ui-accordion-trigger >> nth=0" }],
+      parts: [{ name: "Trigger", reference: "main [data-slot=accordion-trigger] >> nth=0", replica: ".ui-accordion-trigger >> nth=1" }],
     },
     {
       slug: "accordion",
       state: "focus-visible",
       reference: page("accordion", ...keyboard("main [data-slot=accordion-trigger] >> nth=0")),
-      replica: { url: "/fixture/accordion", setup: keyboard(".ui-accordion-trigger >> nth=0") },
-      parts: [{ name: "Trigger", reference: "main [data-slot=accordion-trigger] >> nth=0", replica: ".ui-accordion-trigger >> nth=0" }],
+      replica: { url: "/fixture/accordion", setup: keyboard(".ui-accordion-trigger >> nth=1") },
+      parts: [{ name: "Trigger", reference: "main [data-slot=accordion-trigger] >> nth=0", replica: ".ui-accordion-trigger >> nth=1" }],
     },
     {
       slug: "separator",
@@ -405,23 +409,23 @@ export default {
       slug: "popover",
       state: "open",
       reference: page("popover", { click: "main [data-slot=popover-trigger]" }, { waitFor: "[data-slot=popover-content]" }, away, { wait: 600 }),
-      replica: { url: "/fixture/popover", setup: [{ click: ".ui-button" }, { waitFor: ".ui-popover-popup" }, away, { wait: 600 }] },
-      parts: [{ name: "Popup", reference: "[data-slot=popover-content]", replica: ".ui-popover-popup", ignore: ["width", "height", "padding-top", "padding-right", "padding-bottom", "padding-left"] }],
+      replica: { url: "/fixture/popover?specimen=Popover", setup: [{ click: ".ui-button" }, { waitFor: ".ui-popover-popup" }, away, { wait: 600 }] },
+      parts: [{ name: "Popup", reference: "[data-slot=popover-content]", replica: ".ui-popover-popup" }],
     },
     {
       slug: "spinner",
       state: "rest",
-      reference: page("spinner"),
+      reference: page("spinner", freeze),
       replica: { url: "/fixture/spinner?size=16" },
-      parts: [{ name: "Spinner", reference: "main .ld-classic >> nth=1", replica: ".ui-spinner", compareWidth: true, ignore: ["background-image"] }],
+      parts: [{ name: "Spinner", reference: "main .ld-classic >> nth=1", replica: ".ui-spinner", compareWidth: true, ignore: ["marks", "background-color"] }],
     },
     {
       slug: "command-palette",
       state: "open",
       reference: page("command", { click: "main section >> nth=0 >> button >> nth=0" }, { waitFor: "[data-slot=command-dialog-frame]" }, away, { wait: 600 }),
-      replica: { url: "/fixture/command-palette", setup: [{ click: ".ui-button" }, { waitFor: ".ui-command-palette" }, { press: "ArrowDown" }, away, { wait: 600 }] },
+      replica: { url: "/fixture/command-palette?specimen=CommandPalette", setup: [{ click: ".ui-button" }, { waitFor: ".ui-command-palette" }, away, { wait: 600 }] },
       parts: [
-        { name: "Popup", reference: "[data-slot=command-dialog-frame]", replica: ".ui-command-palette", ignore: ["height", "transition"] },
+        { name: "Popup", reference: "[data-slot=command-dialog-frame]", replica: ".ui-command-palette", ignore: ["transition"] },
         { name: "Backdrop", reference: "[data-slot=dialog-overlay]", replica: ".ui-command-palette-backdrop" },
         { name: "Input", reference: "[data-slot=command-input]", replica: ".ui-command-palette-input" },
         { name: "Group Label", reference: "[cmdk-group-heading] >> nth=0", replica: ".ui-command-palette-group-label >> nth=0" },
@@ -433,9 +437,9 @@ export default {
       slug: "drawer",
       state: "open",
       reference: page("drawer", { click: "main [data-slot=drawer-trigger] >> nth=0" }, { waitFor: "[data-slot=drawer-content]" }, away, { wait: 800 }),
-      replica: { url: "/fixture/drawer", setup: [{ click: ".ui-button" }, { waitFor: ".ui-drawer-popup" }, away, { wait: 800 }] },
+      replica: { url: "/fixture/drawer?specimen=Drawer", setup: [{ click: ".ui-button" }, { waitFor: ".ui-drawer-popup" }, away, { wait: 800 }] },
       parts: [
-        { name: "Popup", reference: "[data-slot=drawer-content]", replica: ".ui-drawer-popup", ignore: ["height", ...docked] },
+        { name: "Popup", reference: "[data-slot=drawer-content]", replica: ".ui-drawer-popup" },
         { name: "Backdrop", reference: "[data-slot=drawer-overlay]", replica: ".ui-drawer-backdrop" },
         { name: "Title", reference: "[data-slot=drawer-title]", replica: ".ui-drawer-title" },
       ],
@@ -444,8 +448,8 @@ export default {
       slug: "toast",
       state: "open",
       reference: page("toast", { click: 'main button:has-text("Trigger Toast") >> nth=0' }, { waitFor: "[data-sonner-toast]" }, away, { wait: 800 }),
-      replica: { url: "/fixture/toast", setup: [{ click: ".ui-button" }, { waitFor: ".ui-toast" }, away, { wait: 800 }] },
-      parts: [{ name: "Toast", reference: "[data-sonner-toast]", replica: ".ui-toast", ignore: ["height", "transform", "padding-top", "padding-right", "padding-bottom", "padding-left"] }],
+      replica: { url: "/fixture/toast?specimen=Toast", setup: [{ click: ".ui-button" }, { waitFor: ".ui-toast" }, away, { wait: 800 }] },
+      parts: [{ name: "Toast", reference: "[data-sonner-toast]", replica: ".ui-toast", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] }],
     },
     {
       slug: "otp-field",
@@ -465,10 +469,10 @@ export default {
       slug: "scroll-area",
       state: "rest",
       reference: page("scroll-area"),
-      replica: { url: "/fixture/scroll-area" },
+      replica: { url: "/fixture/scroll-area?specimen=ScrollArea" },
       parts: [
-        { name: "Scrollbar", reference: "main [data-slot=scroll-area-scrollbar] >> nth=0", replica: ".ui-scroll-area-scrollbar >> nth=0", compareWidth: true, ignore: ["height"] },
-        { name: "Thumb", reference: "main [data-slot=scroll-area-thumb] >> nth=0", replica: ".ui-scroll-area-thumb >> nth=0", compareWidth: true, ignore: ["height"] },
+        { name: "Scrollbar", reference: "main [data-slot=scroll-area-scrollbar] >> nth=0", replica: ".ui-scroll-area-scrollbar >> nth=0", compareWidth: true },
+        { name: "Thumb", reference: "main [data-slot=scroll-area-thumb] >> nth=0", replica: ".ui-scroll-area-thumb >> nth=0", compareWidth: true },
       ],
     },
     {
@@ -477,6 +481,513 @@ export default {
       reference: page("text"),
       replica: { url: "/fixture/text?variant=body-base&children=Base%20body%20text" },
       parts: [{ name: "Text", reference: "main p.text-body-base >> nth=0", replica: ".ui-text" }],
+    },
+    {
+      slug: "button",
+      state: "variants",
+      reference: page("button", away),
+      replica: specimen("button", "ButtonVariants", away),
+      parts: [
+        { name: "Tertiary", reference: buttonIn("Variants", "Tertiary"), replica: '.ui-button[data-variant="tertiary"]' },
+        { name: "Brand", reference: buttonIn("Variants", "Brand"), replica: '.ui-button[data-variant="brand"]' },
+        { name: "Danger", reference: buttonIn("Variants", "Danger"), replica: '.ui-button[data-variant="danger"]' },
+        { name: "Danger subtle", reference: buttonIn("Variants", "Danger subtle"), replica: '.ui-button[data-variant="danger-subtle"]' },
+        { name: "Warning", reference: buttonIn("Variants", "Warning"), replica: '.ui-button[data-variant="warning"]' },
+        { name: "Transparent", reference: buttonIn("Variants", "Transparent"), replica: '.ui-button[data-variant="transparent"]' },
+      ],
+    },
+    {
+      slug: "button",
+      state: "tertiary-hover",
+      reference: page("button", { hover: buttonIn("Variants", "Tertiary") }, { wait: 300 }),
+      replica: specimen("button", "ButtonVariants", { hover: '.ui-button[data-variant="tertiary"]' }, { wait: 300 }),
+      parts: [
+        { name: "Button", reference: buttonIn("Variants", "Tertiary"), replica: '.ui-button[data-variant="tertiary"]' },
+      ],
+    },
+    {
+      slug: "button",
+      state: "brand-hover",
+      reference: page("button", { hover: buttonIn("Variants", "Brand") }, { wait: 300 }),
+      replica: specimen("button", "ButtonVariants", { hover: '.ui-button[data-variant="brand"]' }, { wait: 300 }),
+      parts: [
+        { name: "Button", reference: buttonIn("Variants", "Brand"), replica: '.ui-button[data-variant="brand"]' },
+      ],
+    },
+    {
+      slug: "button",
+      state: "danger-hover",
+      reference: page("button", { hover: buttonIn("Variants", "Danger") }, { wait: 300 }),
+      replica: specimen("button", "ButtonVariants", { hover: '.ui-button[data-variant="danger"]' }, { wait: 300 }),
+      parts: [
+        { name: "Button", reference: buttonIn("Variants", "Danger"), replica: '.ui-button[data-variant="danger"]' },
+      ],
+    },
+    {
+      slug: "button",
+      state: "danger-subtle-hover",
+      reference: page("button", { hover: buttonIn("Variants", "Danger subtle") }, { wait: 300 }),
+      replica: specimen("button", "ButtonVariants", { hover: '.ui-button[data-variant="danger-subtle"]' }, { wait: 300 }),
+      parts: [
+        { name: "Button", reference: buttonIn("Variants", "Danger subtle"), replica: '.ui-button[data-variant="danger-subtle"]' },
+      ],
+    },
+    {
+      slug: "button",
+      state: "warning-hover",
+      reference: page("button", { hover: buttonIn("Variants", "Warning") }, { wait: 300 }),
+      replica: specimen("button", "ButtonVariants", { hover: '.ui-button[data-variant="warning"]' }, { wait: 300 }),
+      parts: [
+        { name: "Button", reference: buttonIn("Variants", "Warning"), replica: '.ui-button[data-variant="warning"]' },
+      ],
+    },
+    {
+      slug: "button",
+      state: "transparent-hover",
+      reference: page("button", { hover: buttonIn("Variants", "Transparent") }, { wait: 300 }),
+      replica: specimen("button", "ButtonVariants", { hover: '.ui-button[data-variant="transparent"]' }, { wait: 300 }),
+      parts: [
+        { name: "Button", reference: buttonIn("Variants", "Transparent"), replica: '.ui-button[data-variant="transparent"]' },
+      ],
+    },
+    {
+      slug: "button",
+      state: "sizes",
+      reference: page("button", away),
+      replica: specimen("button", "ButtonSizes", away),
+      parts: [
+        { name: "Small", reference: buttonIn("Sizes", "Small"), replica: '.ui-button[data-size="sm"]' },
+        { name: "Large", reference: buttonIn("Sizes", "Large"), replica: '.ui-button[data-size="lg"]' },
+        { name: "Extra Large", reference: buttonIn("Sizes", "Extra Large"), replica: '.ui-button[data-size="xl"]' },
+      ],
+    },
+    {
+      slug: "button",
+      state: "icons",
+      reference: page("button", away),
+      replica: specimen("button", "ButtonIcons", away),
+      parts: [
+        { name: "Leading", reference: inDemo("With icon", "button", 0), replica: ".ui-button >> nth=0" },
+        { name: "Trailing", reference: inDemo("With icon", "button", 1), replica: ".ui-button >> nth=1" },
+        { name: "Icon XS", reference: `${demo("Icon only")} button[data-size="xs"][data-icon-only]:not([data-variant="transparent"])`, replica: '.ui-button[data-icon-only][data-size="xs"]' },
+        { name: "Icon SM", reference: `${demo("Icon only")} button[data-size="sm"][data-icon-only]:not([data-variant="transparent"])`, replica: '.ui-button[data-icon-only][data-size="sm"]' },
+        { name: "Icon MD", reference: `${demo("Icon only")} button[data-size="md"][data-icon-only]:not([data-variant="transparent"])`, replica: '.ui-button[data-icon-only][data-size="md"]' },
+        { name: "Icon LG", reference: `${demo("Icon only")} button[data-size="lg"][data-icon-only]:not([data-variant="transparent"])`, replica: '.ui-button[data-icon-only][data-size="lg"]' },
+        { name: "Icon XL", reference: `${demo("Icon only")} button[data-size="xl"][data-icon-only]:not([data-variant="transparent"])`, replica: '.ui-button[data-icon-only][data-size="xl"]' },
+      ],
+    },
+    {
+      slug: "button",
+      state: "states",
+      reference: page("button", freeze, away),
+      replica: specimen("button", "ButtonStates", freeze, away),
+      parts: [
+        { name: "Primary Pending", reference: inDemo("States", "button[data-variant=primary]", 1), replica: ".ui-button[data-variant=primary] >> nth=0", ignore: ["marks"] },
+        { name: "Secondary Pending", reference: inDemo("States", "button[data-variant=secondary]", 1), replica: ".ui-button[data-variant=secondary] >> nth=0", ignore: ["marks"] },
+        { name: "Primary Disabled", reference: inDemo("States", "button[data-variant=primary]", 2), replica: ".ui-button[data-variant=primary] >> nth=1" },
+        { name: "Secondary Disabled", reference: inDemo("States", "button[data-variant=secondary]", 2), replica: ".ui-button[data-variant=secondary] >> nth=1" },
+      ],
+    },
+    {
+      slug: "badge",
+      state: "variants",
+      reference: page("badge"),
+      replica: specimen("badge", "BadgeVariants"),
+      parts: [
+        { name: "Transparent", reference: `${demo("Variants")} span:has(> span:text-is("Transparent"))`, replica: ".ui-badge[data-variant=transparent]" },
+        { name: "Inverted", reference: `${demo("Variants")} span:has(> span:text-is("Inverted"))`, replica: ".ui-badge[data-variant=inverted]" },
+        { name: "Outline", reference: `${demo("Variants")} span:has(> span:text-is("Outline"))`, replica: ".ui-badge[data-variant=outline]" },
+        { name: "Danger", reference: `${demo("Variants")} span:has(> span:text-is("Danger"))`, replica: ".ui-badge[data-variant=danger]" },
+        { name: "Brand", reference: `${demo("Variants")} span:has(> span:text-is("Brand"))`, replica: ".ui-badge[data-variant=brand]" },
+      ],
+    },
+    {
+      slug: "badge",
+      state: "sizes",
+      reference: page("badge"),
+      replica: specimen("badge", "BadgeSizes"),
+      parts: [
+        { name: "Small", reference: `${demo("Sizes")} span:has(> span:text-is("Small"))`, replica: ".ui-badge >> nth=0" },
+        { name: "Large", reference: `${demo("Sizes")} span:has(> span:text-is("Large"))`, replica: ".ui-badge >> nth=1" },
+        { name: "Enterprise", reference: `${demo("Plans")} span:has(> span:text-is("Enterprise"))`, replica: ".ui-badge[data-variant=enterprise]" },
+      ],
+    },
+    {
+      slug: "card",
+      state: "surfaces",
+      reference: page("card"),
+      replica: specimen("card", "CardSurfaces"),
+      parts: [
+        { name: "Strong", reference: inDemo("Surfaces", "[data-slot=card]", 1), replica: ".ui-card[data-variant=strong]" },
+        { name: "Container", reference: inDemo("Surfaces", "[data-slot=card]", 2), replica: ".ui-card[data-variant=container]" },
+      ],
+    },
+    {
+      slug: "tabs",
+      state: "underline",
+      reference: page("tabs", away),
+      replica: specimen("tabs", "TabsUnderline", away),
+      parts: [
+        { name: "Underline List", reference: inDemo("Underline", "[data-slot=tabs-list]", 0), replica: ".ui-tabs-list >> nth=0" },
+        { name: "Underline Indicator", reference: `${inDemo("Underline", "[data-slot=tabs-list]", 0)} >> [data-slot=tabs-indicator]::after`, replica: ".ui-tabs-list >> nth=0 >> .ui-tabs-tab[data-selected]::after" },
+        { name: "Underline Tab", reference: `${inDemo("Underline", "[data-slot=tabs-list]", 0)} >> [role=tab]:not([data-active]) >> nth=0`, replica: ".ui-tabs-list >> nth=0 >> .ui-tabs-tab:not([data-selected]) >> nth=0" },
+      ],
+    },
+    {
+      slug: "tabs",
+      state: "sizes",
+      reference: page("tabs", away),
+      replica: specimen("tabs", "TabsSizes", away),
+      parts: [
+        { name: "Small List", reference: inDemo("Sizes", "[data-slot=tabs-list]", 0), replica: ".ui-tabs-list >> nth=0" },
+        { name: "Small Indicator", reference: `${inDemo("Sizes", "[data-slot=tabs-list]", 0)} >> [data-slot=tabs-indicator]::after`, replica: ".ui-tabs-list >> nth=0 >> .ui-tabs-tab[data-selected]::after" },
+        { name: "Small Tab", reference: `${inDemo("Sizes", "[data-slot=tabs-list]", 0)} >> [role=tab]:not([data-active]) >> nth=0`, replica: ".ui-tabs-list >> nth=0 >> .ui-tabs-tab:not([data-selected]) >> nth=0" },
+        { name: "Large List", reference: inDemo("Sizes", "[data-slot=tabs-list]", 2), replica: ".ui-tabs-list >> nth=1" },
+        { name: "Large Indicator", reference: `${inDemo("Sizes", "[data-slot=tabs-list]", 2)} >> [data-slot=tabs-indicator]::after`, replica: ".ui-tabs-list >> nth=1 >> .ui-tabs-tab[data-selected]::after" },
+        { name: "Large Tab", reference: `${inDemo("Sizes", "[data-slot=tabs-list]", 2)} >> [role=tab]:not([data-active]) >> nth=0`, replica: ".ui-tabs-list >> nth=1 >> .ui-tabs-tab:not([data-selected]) >> nth=0" },
+        { name: "Extra Large List", reference: inDemo("Sizes", "[data-slot=tabs-list]", 3), replica: ".ui-tabs-list >> nth=2" },
+        { name: "Extra Large Indicator", reference: `${inDemo("Sizes", "[data-slot=tabs-list]", 3)} >> [data-slot=tabs-indicator]::after`, replica: ".ui-tabs-list >> nth=2 >> .ui-tabs-tab[data-selected]::after" },
+        { name: "Extra Large Tab", reference: `${inDemo("Sizes", "[data-slot=tabs-list]", 3)} >> [role=tab]:not([data-active]) >> nth=0`, replica: ".ui-tabs-list >> nth=2 >> .ui-tabs-tab:not([data-selected]) >> nth=0" },
+        { name: "2X Large List", reference: inDemo("Sizes", "[data-slot=tabs-list]", 4), replica: ".ui-tabs-list >> nth=3" },
+        { name: "2X Large Indicator", reference: `${inDemo("Sizes", "[data-slot=tabs-list]", 4)} >> [data-slot=tabs-indicator]::after`, replica: ".ui-tabs-list >> nth=3 >> .ui-tabs-tab[data-selected]::after" },
+        { name: "2X Large Tab", reference: `${inDemo("Sizes", "[data-slot=tabs-list]", 4)} >> [role=tab]:not([data-active]) >> nth=0`, replica: ".ui-tabs-list >> nth=3 >> .ui-tabs-tab:not([data-selected]) >> nth=0" },
+      ],
+    },
+    {
+      slug: "toggle-group",
+      state: "rest",
+      reference: page("segmented-control", away),
+      replica: specimen("toggle-group", "ToggleGroup", away),
+      parts: [
+        { name: "Group", reference: "main [data-slot=segmented-control]", replica: ".ui-toggle-group-group" },
+        { name: "Indicator", reference: "main [data-slot=segmented-control-indicator]::after", replica: ".ui-toggle[data-pressed]::after" },
+        { name: "Item", reference: "main [data-slot=segmented-control] [role=radio][data-unchecked]", replica: ".ui-toggle:not([data-pressed])" },
+      ],
+    },
+    {
+      slug: "toggle-group",
+      state: "focus-visible",
+      reference: page("segmented-control", ...keyboard("main [data-slot=segmented-control] [role=radio][data-checked]")),
+      replica: specimen("toggle-group", "ToggleGroup", ...keyboard(".ui-toggle[data-pressed]")),
+      parts: [
+        { name: "Selected", reference: "main [data-slot=segmented-control] [role=radio][data-checked]", replica: ".ui-toggle[data-pressed]", ignore: ["background-color"] },
+      ],
+    },
+    {
+      slug: "collapsible",
+      state: "open",
+      reference: page("collapsible", away),
+      replica: specimen("collapsible", "Collapsible", away),
+      parts: [
+        { name: "Trigger", reference: inDemo("Initially open", "[data-slot=collapsible-trigger]"), replica: ".ui-collapsible-trigger" },
+        { name: "Panel", reference: inDemo("Initially open", "[data-slot=collapsible-content]"), replica: ".ui-collapsible-panel", ignore: ["transition"] },
+      ],
+    },
+    {
+      slug: "collapsible",
+      state: "trigger-hover",
+      reference: page("collapsible", { hover: inDemo("Initially open", "[data-slot=collapsible-trigger]") }, { wait: 300 }),
+      replica: specimen("collapsible", "Collapsible", { hover: ".ui-collapsible-trigger" }, { wait: 300 }),
+      parts: [
+        { name: "Trigger", reference: inDemo("Initially open", "[data-slot=collapsible-trigger]"), replica: ".ui-collapsible-trigger" },
+      ],
+    },
+    {
+      slug: "collapsible",
+      state: "trigger-focus-visible",
+      reference: page("collapsible", ...keyboard(inDemo("Initially open", "[data-slot=collapsible-trigger]"))),
+      replica: specimen("collapsible", "Collapsible", ...keyboard(".ui-collapsible-trigger")),
+      parts: [
+        { name: "Trigger", reference: inDemo("Initially open", "[data-slot=collapsible-trigger]"), replica: ".ui-collapsible-trigger" },
+      ],
+    },
+    {
+      slug: "context-menu",
+      state: "open",
+      reference: page("context-menu", { evaluate: `(() => { const at = document.querySelectorAll("main [data-slot=context-menu-trigger]")[1]; at.scrollIntoView({ block: "center" }); const box = at.getBoundingClientRect(); at.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: box.x + 40, clientY: box.y + 20 })); })()` }, { waitFor: "[role=menu]" }, { wait: 600 }, away, { wait: 200 }),
+      replica: specimen("context-menu", "ContextMenu", { evaluate: `(() => { const at = document.querySelectorAll(".ui-context-menu-trigger")[0]; at.scrollIntoView({ block: "center" }); const box = at.getBoundingClientRect(); at.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: box.x + 40, clientY: box.y + 20 })); })()` }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, away, { wait: 200 }),
+      parts: [
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
+        { name: "Item", reference: "[role=menu] [role=menuitem] >> nth=1", replica: ".ui-menu-item >> nth=1" },
+        { name: "Separator", reference: "[role=menu] [role=separator]", replica: ".ui-menu-separator" },
+        { name: "Disabled Item", reference: "[role=menu] [role=menuitem][data-disabled]", replica: ".ui-menu-item[data-disabled]" },
+      ],
+    },
+    {
+      slug: "menu",
+      state: "shortcuts",
+      reference: page("menu", { click: "main [data-slot=menu-trigger] >> nth=1" }, { waitFor: "[role=menu]" }, { wait: 600 }, away, { wait: 200 }),
+      replica: specimen("menu", "MenuShortcuts", ...openReplicaMenu),
+      parts: [
+        { name: "Item", reference: "[role=menu] [role=menuitem] >> nth=1", replica: ".ui-menu-item >> nth=1" },
+        { name: "Shortcut", reference: "[role=menu] [data-slot=menu-shortcut] >> nth=1", replica: ".ui-menu-shortcut >> nth=1" },
+        { name: "Separator", reference: "[role=menu] [role=separator]", replica: ".ui-menu-separator" },
+      ],
+    },
+    {
+      slug: "input",
+      state: "variants",
+      reference: page("input", away),
+      replica: specimen("input", "InputVariants", away),
+      parts: [
+        { name: "Ghost", reference: inDemo("Variants", "[data-slot=input-group]", 1), replica: ".ui-input >> nth=0" },
+        { name: "Small", reference: inDemo("Sizes", "[data-slot=input-group]", 0), replica: ".ui-input >> nth=1" },
+        { name: "Large", reference: inDemo("Sizes", "[data-slot=input-group]", 2), replica: ".ui-input >> nth=2" },
+        { name: "Extra Large", reference: inDemo("Sizes", "[data-slot=input-group]", 3), replica: ".ui-input >> nth=3" },
+        { name: "Disabled", reference: inDemo("States", "[data-slot=input-group]", 1), replica: ".ui-input >> nth=4" },
+        { name: "Invalid", reference: inDemo("States", "[data-slot=input-group]", 2), replica: ".ui-input >> nth=5" },
+      ],
+    },
+    {
+      slug: "input-group",
+      state: "rest",
+      reference: page("input", away),
+      replica: specimen("input-group", "InputGroup", away),
+      parts: [
+        { name: "Prefix", reference: inDemo("Prefix and suffix", "[data-slot=input-group]", 0), replica: ".ui-input-group >> nth=0" },
+        { name: "Suffix", reference: inDemo("Prefix and suffix", "[data-slot=input-group]", 1), replica: ".ui-input-group >> nth=1" },
+        { name: "Icon", reference: inDemo("With icon", "[data-slot=input-group]", 0), replica: ".ui-input-group >> nth=2", frame: { reference: `${demo("With icon")} div:has(> [data-slot=input-group])` } },
+      ],
+    },
+    {
+      slug: "select",
+      state: "sizes",
+      reference: page("select", away),
+      replica: specimen("select", "SelectSizes", away),
+      parts: [
+        { name: "Small", reference: inDemo("Sizes", "[data-slot=select-trigger]", 0), replica: ".ui-select-trigger >> nth=0" },
+        { name: "Small Chevron", reference: `${inDemo("Sizes", "[data-slot=select-trigger]", 0)} >> svg`, replica: ".ui-select-trigger >> nth=0::after", ignore: ["background-color"] },
+        { name: "Medium", reference: inDemo("Sizes", "[data-slot=select-trigger]", 1), replica: ".ui-select-trigger >> nth=1" },
+        { name: "Medium Chevron", reference: `${inDemo("Sizes", "[data-slot=select-trigger]", 1)} >> svg`, replica: ".ui-select-trigger >> nth=1::after", ignore: ["background-color"] },
+        { name: "Extra Large", reference: inDemo("Sizes", "[data-slot=select-trigger]", 3), replica: ".ui-select-trigger >> nth=2" },
+        { name: "Extra Large Chevron", reference: `${inDemo("Sizes", "[data-slot=select-trigger]", 3)} >> svg`, replica: ".ui-select-trigger >> nth=2::after", ignore: ["background-color"] },
+        { name: "Disabled", reference: inDemo("States", "[data-slot=select-trigger]", 1), replica: ".ui-select-trigger >> nth=3" },
+        { name: "Disabled Chevron", reference: `${inDemo("States", "[data-slot=select-trigger]", 1)} >> svg`, replica: ".ui-select-trigger >> nth=3::after", ignore: ["background-color"] },
+        { name: "Invalid", reference: inDemo("States", "[data-slot=select-trigger]", 2), replica: ".ui-select-trigger >> nth=4" },
+        { name: "Invalid Chevron", reference: `${inDemo("States", "[data-slot=select-trigger]", 2)} >> svg`, replica: ".ui-select-trigger >> nth=4::after", ignore: ["background-color"] },
+      ],
+    },
+    {
+      slug: "select",
+      state: "open",
+      reference: page("select", { click: inDemo("Danger item", "[data-slot=select-trigger]", 0) }, { waitFor: "[role=listbox]" }, { wait: 600 }, away, { wait: 200 }),
+      replica: specimen("select", "SelectOpen", { click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 600 }, away, { wait: 200 }),
+      parts: [
+        { name: "Popup", reference: "[data-slot=select-content]", replica: ".ui-select-popup" },
+        { name: "Selected", reference: "[role=option][aria-selected=true]", replica: ".ui-select-item[data-selected]" },
+        { name: "Item", reference: "[role=option][aria-selected=false] >> nth=0", replica: ".ui-select-item:not([data-selected]) >> nth=0" },
+        { name: "Separator", reference: "[data-slot=select-separator]", replica: ".ui-select-separator" },
+        { name: "Danger Item", reference: "[role=option] >> nth=5", replica: ".ui-select-item >> nth=5" },
+      ],
+    },
+    {
+      slug: "spinner",
+      state: "sizes",
+      reference: page("spinner", freeze),
+      replica: specimen("spinner", "SpinnerSizes", freeze),
+      parts: [
+        { name: "12", reference: "main .ld-classic >> nth=0", replica: ".ui-spinner >> nth=0", compareWidth: true, ignore: ["marks", "background-color"] },
+        { name: "20", reference: "main .ld-classic >> nth=2", replica: ".ui-spinner >> nth=1", compareWidth: true, ignore: ["marks", "background-color"] },
+        { name: "24", reference: "main .ld-classic >> nth=3", replica: ".ui-spinner >> nth=2", compareWidth: true, ignore: ["marks", "background-color"] },
+      ],
+    },
+    {
+      slug: "avatar",
+      state: "sizes",
+      reference: page("avatar"),
+      replica: specimen("avatar", "AvatarSizes"),
+      parts: [
+        { name: "XS", reference: inDemo("Sizes", "[data-slot=avatar]", 0), replica: ".ui-avatar >> nth=0", compareWidth: true },
+        { name: "SM", reference: inDemo("Sizes", "[data-slot=avatar]", 1), replica: ".ui-avatar >> nth=1", compareWidth: true },
+        { name: "MD", reference: inDemo("Sizes", "[data-slot=avatar]", 2), replica: ".ui-avatar >> nth=2", compareWidth: true },
+        { name: "LG", reference: inDemo("Sizes", "[data-slot=avatar]", 3), replica: ".ui-avatar >> nth=3", compareWidth: true },
+        { name: "XL", reference: inDemo("Sizes", "[data-slot=avatar]", 4), replica: ".ui-avatar >> nth=4", compareWidth: true },
+        { name: "2XL", reference: inDemo("Sizes", "[data-slot=avatar]", 5), replica: ".ui-avatar >> nth=5", compareWidth: true },
+        { name: "3XL", reference: inDemo("Sizes", "[data-slot=avatar]", 6), replica: ".ui-avatar >> nth=6", compareWidth: true },
+        { name: "4XL", reference: inDemo("Sizes", "[data-slot=avatar]", 7), replica: ".ui-avatar >> nth=7", compareWidth: true },
+        { name: "Square", reference: inDemo("Shapes", "[data-slot=avatar]", 0), replica: ".ui-avatar[data-shape=square]", compareWidth: true },
+        { name: "Image", reference: inDemo("Sizes", "[data-slot=avatar-image]", 4), replica: ".ui-avatar-image >> nth=4" },
+      ],
+    },
+    {
+      slug: "kbd",
+      state: "sizes",
+      reference: page("kbd"),
+      replica: specimen("kbd", "KbdSizes"),
+      parts: [
+        { name: "Medium", reference: inDemo("Sizes", "kbd", 1), replica: ".ui-kbd >> nth=0" },
+        { name: "Word", reference: inDemo("Long labels", "kbd", 5), replica: ".ui-kbd >> nth=1" },
+        { name: "Inverted", reference: inDemo("Inverted", "kbd", 0), replica: ".ui-kbd >> nth=2" },
+        { name: "Inverted Medium", reference: inDemo("Inverted", "kbd", 1), replica: ".ui-kbd >> nth=3" },
+      ],
+    },
+    {
+      slug: "switch",
+      state: "disabled",
+      reference: page("switch"),
+      replica: specimen("switch", "SwitchStates"),
+      parts: [
+        { name: "Off Track", reference: inDemo("States", "[data-slot=switch]", 0), replica: ".ui-switch >> nth=0" },
+        { name: "Off Thumb", reference: inDemo("States", "[data-slot=switch-thumb]", 0), replica: ".ui-switch-thumb >> nth=0" },
+        { name: "On Track", reference: inDemo("States", "[data-slot=switch]", 1), replica: ".ui-switch >> nth=1" },
+        { name: "On Thumb", reference: inDemo("States", "[data-slot=switch-thumb]", 1), replica: ".ui-switch-thumb >> nth=1" },
+      ],
+    },
+    {
+      slug: "checkbox",
+      state: "states",
+      reference: page("checkbox", away),
+      replica: specimen("checkbox", "CheckboxStates", away),
+      parts: [
+        { name: "Indeterminate", reference: inDemo("Indeterminate", "[role=checkbox]", 0), replica: ".ui-checkbox >> nth=0" },
+        { name: "Disabled", reference: inDemo("States", "[role=checkbox]", 0), replica: ".ui-checkbox >> nth=1" },
+        { name: "Disabled Checked", reference: inDemo("States", "[role=checkbox]", 1), replica: ".ui-checkbox >> nth=2" },
+        { name: "Disabled Indeterminate", reference: inDemo("States", "[role=checkbox]", 2), replica: ".ui-checkbox >> nth=3" },
+      ],
+    },
+    {
+      slug: "skeleton",
+      state: "shapes",
+      reference: page("skeleton", freeze),
+      replica: specimen("skeleton", "SkeletonShapes", freeze),
+      parts: [
+        { name: "Circle", reference: inDemo("Shapes", "[data-slot=skeleton]", 0), replica: ".ui-skeleton >> nth=0" },
+        { name: "Block", reference: inDemo("Shapes", "[data-slot=skeleton]", 2), replica: ".ui-skeleton >> nth=1" },
+        { name: "Card", reference: inDemo("Shapes", "[data-slot=skeleton]", 3), replica: ".ui-skeleton >> nth=2" },
+      ],
+    },
+    {
+      slug: "textarea",
+      state: "variants",
+      reference: page("textarea", away),
+      replica: specimen("textarea", "TextareaVariants", away),
+      parts: [
+        { name: "Ghost", reference: inDemo("Variants", "textarea", 1), replica: ".ui-textarea >> nth=0" },
+        { name: "Small", reference: inDemo("Sizes", "textarea", 0), replica: ".ui-textarea >> nth=1" },
+        { name: "Large", reference: inDemo("Sizes", "textarea", 2), replica: ".ui-textarea >> nth=2" },
+        { name: "Extra Large", reference: inDemo("Sizes", "textarea", 3), replica: ".ui-textarea >> nth=3" },
+        { name: "Disabled", reference: inDemo("States", "textarea", 1), replica: ".ui-textarea >> nth=4" },
+        { name: "Invalid", reference: inDemo("States", "textarea", 2), replica: ".ui-textarea >> nth=5" },
+      ],
+    },
+    {
+      slug: "text",
+      state: "headings",
+      reference: page("heading"),
+      replica: specimen("text", "TextScale"),
+      parts: [
+        { name: "Heading 1", reference: 'main :text-is("Heading 1")', replica: ".ui-text[data-variant=heading-1]" },
+        { name: "Heading 2", reference: 'main :text-is("Heading 2")', replica: ".ui-text[data-variant=heading-2]" },
+        { name: "Heading 3", reference: 'main :text-is("Heading 3")', replica: ".ui-text[data-variant=heading-3]" },
+        { name: "Heading 4", reference: 'main :text-is("Heading 4")', replica: ".ui-text[data-variant=heading-4]" },
+        { name: "Heading 5", reference: 'main :text-is("Heading 5")', replica: ".ui-text[data-variant=heading-5]" },
+        { name: "Heading 6", reference: 'main :text-is("Heading 6")', replica: ".ui-text[data-variant=heading-6]" },
+      ],
+    },
+    {
+      slug: "text",
+      state: "body",
+      reference: page("text"),
+      replica: specimen("text", "TextScale"),
+      parts: [
+        { name: "Large", reference: 'main p:text-is("Large body text")', replica: ".ui-text[data-variant=body-lg]" },
+        { name: "Small", reference: 'main p:text-is("Small body text")', replica: ".ui-text[data-variant=body-sm]" },
+      ],
+    },
+    {
+      slug: "text",
+      state: "captions",
+      reference: page("caption"),
+      replica: specimen("text", "TextCaptions"),
+      parts: [
+        { name: "Large", reference: 'main p:text-is("Large caption")', replica: ".ui-text[data-variant=caption-lg]" },
+        { name: "Base", reference: 'main p:text-is("Base caption")', replica: ".ui-text[data-variant=caption-base]" },
+        { name: "Small", reference: 'main p:text-is("Small caption")', replica: ".ui-text[data-variant=caption-sm]" },
+        { name: "Extra small", reference: 'main p:text-is("Extra small caption")', replica: ".ui-text[data-variant=caption-xs]" },
+      ],
+    },
+    {
+      slug: "code-block",
+      state: "rest",
+      reference: page("code-block", { wait: 900 }, away),
+      replica: specimen("code-block", "CodeBlock", away),
+      foreignFont: "Berkeley Mono",
+      parts: [
+        { name: "Block", reference: "main [data-slot=code-block] >> nth=0", replica: ".ui-code-block", ignore: ["marks"] },
+        { name: "Header", reference: "main [data-slot=code-block] >> nth=0 >> [data-slot=code-block-header]", replica: ".ui-code-block-header" },
+        { name: "Copy", reference: "main [data-slot=code-block] >> nth=0 >> button[aria-label='Copy code']", replica: ".ui-code-block-copy" },
+        { name: "Code", reference: "main [data-slot=code-block] >> nth=0 >> code", replica: ".ui-code-block-content", ignore: ["marks"] },
+        { name: "Line Number", reference: "main [data-slot=code-block] >> nth=0 >> [data-column-number] >> nth=0", replica: ".ui-code-block-line::before" },
+        { name: "Keyword", reference: "main [data-slot=code-block] >> nth=0 >> [data-line='1'] > span >> nth=0", replica: ".ui-code-block-line >> nth=0 >> .ui-code-block-token[data-token=keyword] >> nth=0", ignore: ["box"] },
+        { name: "Type", reference: "main [data-slot=code-block] >> nth=0 >> [data-line='1'] > span >> nth=2", replica: ".ui-code-block-line >> nth=0 >> .ui-code-block-token[data-token=type] >> nth=0", ignore: ["box"] },
+        { name: "String", reference: "main [data-slot=code-block] >> nth=0 >> [data-line='1'] > span >> nth=5", replica: ".ui-code-block-line >> nth=0 >> .ui-code-block-token[data-token=string] >> nth=0", ignore: ["box"] },
+        { name: "Function", reference: "main [data-slot=code-block] >> nth=0 >> [data-line='5'] > span >> nth=2", replica: ".ui-code-block-line >> nth=4 >> .ui-code-block-token[data-token=function] >> nth=0", ignore: ["box"] },
+        { name: "Tag", reference: "main [data-slot=code-block] >> nth=0 >> [data-line='7'] > span >> nth=1", replica: ".ui-code-block-line >> nth=6 >> .ui-code-block-token[data-token=tag] >> nth=0", ignore: ["box"] },
+      ],
+    },
+    {
+      slug: "toast",
+      state: "action",
+      reference: page("toast", { click: `${demo("With action")} button:has-text("Trigger Toast")` }, { waitFor: "[data-sonner-toast]" }, away, { wait: 800 }),
+      replica: specimen("toast", "ToastAction", { click: ".ui-button" }, { waitFor: ".ui-toast" }, away, { wait: 800 }),
+      parts: [
+        { name: "Toast", reference: "[data-sonner-toast]", replica: ".ui-toast", ignore: ["marks", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
+        { name: "Title", reference: "[data-sonner-toast] [data-title]", replica: ".ui-toast-title" },
+        { name: "Action", reference: "[data-sonner-toast] [data-button]", replica: ".ui-toast-action" },
+        { name: "Close", reference: "[data-sonner-toast] [aria-label='Close toast']", replica: ".ui-toast-close" },
+      ],
+    },
+    {
+      slug: "accordion",
+      state: "open",
+      reference: page("accordion", { click: "main [data-slot=accordion-trigger] >> nth=0" }, away, { wait: 500 }),
+      replica: specimen("accordion", "Accordion", away, { wait: 300 }),
+      parts: [
+        { name: "Item", reference: "main [data-slot=accordion-item] >> nth=0", replica: ".ui-accordion > * >> nth=0", ignore: ["marks"] },
+        { name: "Trigger", reference: "main [data-slot=accordion-trigger] >> nth=0", replica: ".ui-accordion-trigger >> nth=0" },
+        { name: "Panel", reference: "main [data-slot=accordion-content] >> nth=0", replica: ".ui-accordion-panel >> nth=0" },
+      ],
+    },
+    {
+      slug: "alert-dialog",
+      state: "open",
+      reference: page("dialog", { click: inDemo("Danger", "[data-slot=dialog-trigger]") }, { waitFor: "[data-slot=dialog-content][data-open]" }, away, { wait: 600 }),
+      replica: specimen("alert-dialog", "AlertDialog", { click: ".ui-button" }, { waitFor: ".ui-alert-dialog-popup" }, away, { wait: 600 }),
+      parts: [
+        { name: "Popup", reference: "[data-slot=dialog-content][data-open]", replica: ".ui-alert-dialog-popup", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
+        { name: "Title", reference: "[data-slot=dialog-content][data-open] [data-slot=dialog-title]", replica: ".ui-alert-dialog-title" },
+        { name: "Description", reference: "[data-slot=dialog-content][data-open] [data-slot=dialog-description]", replica: ".ui-alert-dialog-description" },
+        { name: "Backdrop", reference: "[data-slot=dialog-overlay]", replica: ".ui-alert-dialog-backdrop" },
+      ],
+    },
+    {
+      slug: "drawer",
+      state: "open-right",
+      reference: page("drawer", { click: 'main button:has-text("Right") >> nth=0' }, { waitFor: "[data-slot=drawer-content]" }, away, { wait: 800 }),
+      replica: specimen("drawer", "DrawerRight", { click: ".ui-button" }, { waitFor: ".ui-drawer-popup" }, away, { wait: 800 }),
+      parts: [
+        { name: "Popup", reference: "[data-slot=drawer-content]", replica: ".ui-drawer-popup" },
+        { name: "Title", reference: "[data-slot=drawer-title]", replica: ".ui-drawer-title" },
+      ],
+    },
+    {
+      slug: "otp-field",
+      state: "invalid",
+      reference: page("input-otp"),
+      replica: specimen("otp-field", "OtpFieldInvalid"),
+      parts: [{ name: "Slot", reference: inDemo("Invalid", "[data-slot=input-otp-slot]"), replica: ".ui-otp-field-input >> nth=0", compareWidth: true }],
+    },
+    {
+      slug: "radio-group",
+      state: "states",
+      reference: page("radio-group", nested, away),
+      replica: specimen("radio-group", "RadioStates", away),
+      parts: [
+        { name: "Disabled", reference: `${demo("States")} [role=radio][aria-labelledby=disabled-unselected-label] > div`, replica: ".ui-radio-group-item >> nth=0" },
+        { name: "Disabled Checked", reference: `${demo("States")} [role=radio][aria-labelledby=disabled-selected-label] [data-slot=radio-group-indicator] > span > div`, replica: ".ui-radio-group-item >> nth=1" },
+        { name: "Invalid Ring", reference: `${demo("States")} [role=radio][aria-labelledby=invalid-label] > div`, replica: ".ui-radio-group-item >> nth=2", ignore: ["background-color"] },
+        { name: "Invalid Fill", reference: `${demo("States")} [role=radio][aria-labelledby=invalid-label]`, replica: ".ui-radio-group-item >> nth=2", ignore: ["box-shadow", "transition"] },
+      ],
     },
   ],
 } satisfies StyleTargets;

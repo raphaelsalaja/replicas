@@ -18,6 +18,7 @@
     line-height: 135%;
     text-align: center;
     text-wrap: pretty;
+    white-space: pre-wrap;
     -webkit-font-smoothing: antialiased;
   }
 

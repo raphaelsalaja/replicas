@@ -56,6 +56,8 @@
   }
 
   .ui-combobox-popup {
+    --list-height: var(--available-height);
+
     box-sizing: border-box;
     min-width: max(224px, var(--anchor-width));
     max-width: var(--available-width);
@@ -79,11 +81,32 @@
       translate: 0 -2px;
     }
 
+    /* The edges fade while there is more to scroll to past them. A list that fits has no scroll timeline, so neither shows. */
+    timeline-scope: --clerk-combobox-list;
+
+    &:not(:has(> .ui-combobox-input))::before,
     &::after {
       content: "";
       position: sticky;
-      bottom: 0;
       z-index: 10;
+      display: block;
+      height: 16px;
+      opacity: 0;
+      pointer-events: none;
+      animation: clerk-listbox-fade linear both;
+      animation-timeline: --clerk-combobox-list;
+    }
+
+    &::before {
+      top: 0;
+      margin-bottom: -16px;
+      background-image: linear-gradient(in oklab, var(--clerk-docs-listbox-fade) 0%, transparent 100%);
+      animation-direction: reverse;
+    }
+
+    &::after {
+      bottom: 0;
+      margin-top: -16px;
       background-image: linear-gradient(to top in oklab, var(--clerk-docs-listbox-fade) 0%, transparent 100%);
       transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -112,10 +135,11 @@
 
   .ui-combobox-list {
     box-sizing: border-box;
+    scroll-timeline: --clerk-combobox-list block;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    max-height: min(320px, calc(var(--available-height) - 38px));
+    max-height: min(320px, calc(var(--list-height) - 38px));
     padding: 2px;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -136,7 +160,7 @@
     gap: 6px;
     padding: 4px 8px;
     border-radius: var(--clerk-radius-sm);
-    color: var(--clerk-foreground);
+    color: var(--clerk-docs-crumb-hover);
     line-height: 20px;
     cursor: pointer;
     user-select: none;
@@ -167,11 +191,18 @@
 
   .ui-combobox-indicator {
     display: flex;
-    color: var(--clerk-foreground);
+    color: var(--clerk-docs-check);
 
     & svg {
       width: 16px;
       height: 16px;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M12.1359 3.60688C12.4911 3.81999 12.6062 4.28069 12.3931 4.63587L7.89312 12.1359C7.7743 12.3339 7.57086 12.4662 7.34164 12.4944C7.11242 12.5226 6.88298 12.4436 6.71967 12.2803L3.71967 9.28033C3.42678 8.98744 3.42678 8.51256 3.71967 8.21967C4.01256 7.92678 4.48744 7.92678 4.78033 8.21967L7.1011 10.5404L11.1069 3.86413C11.32 3.50894 11.7807 3.39377 12.1359 3.60688Z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+
+      & > * {
+        display: none;
+      }
     }
   }
 

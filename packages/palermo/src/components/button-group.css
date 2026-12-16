@@ -47,8 +47,7 @@
     inset-block: 0;
     inset-inline-start: 0;
     width: 1px;
-    background-color: currentColor;
-    opacity: 0.2;
+    background-color: color-mix(in srgb, currentColor 20%, transparent);
     pointer-events: none;
   }
 

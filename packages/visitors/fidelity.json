@@ -2,7 +2,7 @@
   "accordion": {
     "source": "measured",
     "from": "The homepage FAQ accordion",
-    "note": "Closed item, trigger, hover fill, the 3px fg-4 keyboard ring and no ring after a click are checked in light and dark. The open panel's 200ms ease-out height and the purple chevron's 90 to 270 degree turn come from the same component's classes."
+    "note": "Closed item, trigger, hover fill, the 3px fg-4 keyboard ring and no ring after a click are checked in light and dark. The open panel's 200ms ease-out height comes from the same component's classes. The live chevron points down whether the item is open or closed."
   },
   "alert-dialog": {
     "source": "concept",
@@ -26,7 +26,7 @@
   "avatar": {
     "source": "measured",
     "from": "The referrer avatar on the public demo dashboard (visitors.now/s/godly.website)",
-    "note": "The xs size is checked in light and dark. The dashboard turns off the placeholder fill, so the check ignores background; the component default keeps its bg-4 placeholder. The sm, md, lg and xl sizes come from the component's size map."
+    "note": "The xs size is checked in light and dark. The bg-4 placeholder sits on the fallback, as a loaded image has no fill behind it. The sm, md, lg and xl sizes come from the component's size map."
   },
   "badge": {
     "source": "measured",
@@ -234,9 +234,9 @@
     "note": "The site line is a referrer row with its favicon, and the title underlines on hover like a bar list row."
   },
   "menu": {
-    "source": "partial",
+    "source": "measured",
     "from": "The Today period menu on the public demo dashboard (visitors.now/s/godly.website)",
-    "note": "Built differently, so it stays partial: popup, item, separator and the open motion are checked in light and dark, with Escape to close, plus the hovered item and the item ArrowDown highlights. The real highlight is a separate element painted behind the item, so those two states ignore the item's background-color; the crops show the same bg-3 grey."
+    "note": "Popup, item, separator and the open motion are checked in light and dark, with Escape to close, plus the hovered item and the item ArrowDown highlights."
   },
   "menubar": {
     "source": "concept",
@@ -423,12 +423,12 @@
   "table": {
     "source": "measured",
     "from": "The comparison table on the visitors.now homepage, as the bordered variant",
-    "note": "The row, row label and value cell are checked in light and dark. The value cells are centred on the homepage because they hold check marks, so text alignment isn't compared. The default variant still comes from the component classes."
+    "note": "The row, row label and value cell are checked in light and dark. The default variant still comes from the component classes."
   },
   "tabs": {
     "source": "measured",
     "from": "The slim tabs on the public demo dashboard (visitors.now/s/godly.website) and the homepage segmented tabs",
-    "note": "Slim list, active and inactive tabs, the hover colour, the segmented list and the keyboard rings are checked in light and dark: a 1px blue-1 outline with a 3px blue-1 ring on slim tabs, and a 1px blue-500 outline with a 30% ring on segmented tabs. Neither shows a ring after a click. The real segmented pill is a separate indicator element, so the segmented focus states compare the tab without its fill. The lined variant comes from the same component."
+    "note": "Slim list, active and inactive tabs, the hover colour, the segmented list and the keyboard rings are checked in light and dark: a 1px blue-1 outline with a 3px blue-1 ring on slim tabs, and a 1px blue-500 outline with a 30% ring on segmented tabs. Neither shows a ring after a click. The lined variant comes from the same component."
   },
   "tag": {
     "source": "concept",

@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import type { Page } from "@playwright/test";
 import { borrow, fingerprint, fit, motion, open, run, stand, type Side } from "./fingerprint.ts";
+import { inlineSprites } from "./probe.ts";
 import type { Capture, StyleTargets, Target, Theme } from "./types.ts";
 
 export const root = path.resolve(import.meta.dirname, "../..");
@@ -51,6 +52,7 @@ export async function captureSide(
   }
   await page.evaluate(() => document.fonts.ready);
   await run(page, spec.setup);
+  await page.evaluate(inlineSprites);
 
   const lead = target.parts[0];
   const texts = reference?.parts[lead.name]?.marks?.filter((mark) => mark.kind === "text").map((mark) => mark.text ?? "");

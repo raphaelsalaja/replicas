@@ -35,6 +35,11 @@
     font-size: var(--font-size-small);
   }
 
+  .ui-kbd[data-word] {
+    padding: 0 6px 1px;
+    text-transform: lowercase;
+  }
+
   .ui-kbd[data-variant="inverted"] {
     background-color: var(--color-component-on-inverted);
     color: var(--color-on-inverted-foreground);

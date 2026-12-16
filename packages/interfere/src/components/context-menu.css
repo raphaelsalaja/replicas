@@ -5,6 +5,7 @@
   }
 
   .ui-menu-popup.ui-context-menu-popup[popover] {
+    border-radius: var(--radius-lg);
     transition: none;
 
     &[data-ending-style] {
@@ -12,5 +13,10 @@
       transition-duration: var(--duration-popup);
       transition-timing-function: var(--ease-in-out);
     }
+  }
+
+  .ui-context-menu-popup > .ui-menu-separator {
+    background-color: var(--color-secondary-foreground);
+    opacity: 0.1;
   }
 }

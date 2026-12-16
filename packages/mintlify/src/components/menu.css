@@ -8,100 +8,129 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    min-width: max(var(--anchor-width, 0px), 192px);
-    max-width: 32rem;
-    max-height: min(420px, var(--available-height));
-    padding: 4px;
+    min-width: 160px;
+    max-height: max(52px, calc(round(down, var(--available-height) - 20px, 32px) + 20px));
+    padding: 2px;
     overflow-y: auto;
-    border: 1px solid var(--surface-border);
-    border-radius: var(--radius-menu);
-    background-color: var(--surface-bg);
-    box-shadow: var(--shadow-menu);
-    color: var(--surface-text);
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    border-radius: 6px;
+    background-color: var(--mint-surface-2);
+    box-shadow: var(--mint-shadow-base);
+    color: var(--mint-text-base);
     font-family: var(--font-regular);
-    font-size: var(--font-size-small);
+    font-size: 14px;
+    font-weight: var(--font-weight-normal);
     line-height: 20px;
-    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.001em;
     outline: none;
-    transform-origin: var(--transform-origin);
-    transition:
-      scale var(--duration-menu) var(--ease-out),
-      opacity var(--duration-menu) var(--ease-out);
 
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-      scale: 0.95;
+    & .ui-kbd {
+      background-color: var(--mint-surface-1);
     }
   }
 
   .ui-menu-item {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 6px;
     box-sizing: border-box;
-    border-radius: 12px;
-    color: var(--surface-text);
-    font-weight: var(--font-weight-medium);
-    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 32px 6px 6px;
+    border-radius: 4px;
+    color: var(--mint-text-base);
+    overflow-wrap: anywhere;
+    text-decoration: none;
     user-select: none;
+    cursor: default;
     outline: none;
 
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      border-radius: 12px;
+    &:has(> .ui-menu-shortcut) {
+      padding-right: 6px;
     }
 
-    &[data-highlighted]::before {
-      background-color: var(--surface-highlight);
-    }
-
-    &[data-disabled] {
-      opacity: 0.7;
-      cursor: not-allowed;
+    &[data-highlighted] {
+      background-color: var(--mint-hover-base);
+      color: var(--mint-text-strong);
     }
 
     & svg {
       width: 16px;
       height: 16px;
+      margin-block: 2px;
       flex-shrink: 0;
-      color: var(--surface-text-muted);
+      color: var(--mint-icon-base);
+    }
+
+    & .ui-menu-shortcut svg {
+      margin-block: 0;
+      color: inherit;
+    }
+
+    & .ui-kbd svg {
+      width: auto;
+      height: auto;
+    }
+
+    & .ui-checkbox svg {
+      width: 13px;
+      height: 14px;
+    }
+
+    &[data-highlighted] .ui-menu-label > svg {
+      color: var(--mint-text-strong);
+    }
+
+    &:is([data-destructive], [data-variant="destructive"]) {
+      color: var(--mint-destructive-text);
+
+      & svg {
+        color: var(--mint-icon-alert-destructive);
+      }
+
+      &[data-highlighted] {
+        background-color: var(--mint-surface-alert-destructive);
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
   }
 
   .ui-menu-label {
+    display: flex;
+    align-items: flex-start;
     flex: 1;
+    gap: 8px;
     min-width: 0;
   }
 
   .ui-menu-shortcut {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 2px;
-    margin-left: 16px;
-    color: var(--surface-text-muted);
-    font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-medium);
-    line-height: 16px;
+    height: 20px;
+    margin-left: auto;
+    padding-left: 6px;
   }
 
   .ui-menu-key {
+    color: var(--mint-text-weak);
     font-family: inherit;
-    font-size: var(--font-size-mini);
+    font-size: 13px;
     font-weight: var(--font-weight-medium);
-    line-height: 16px;
-    color: var(--surface-text-muted);
+    line-height: 20px;
+    letter-spacing: -0.001em;
   }
 
   .ui-menu-separator {
     height: 1px;
-    margin: 4px -4px;
-    background-color: var(--surface-divider);
+    margin: 4px 0;
+    flex-shrink: 0;
+    transform: scaleY(0.5);
+    transform-origin: top;
+    background: repeating-linear-gradient(90deg, var(--mint-stroke-strong) 0 4px, transparent 4px 8px) center / calc(round(down, 100% - 4px, 8px) + 4px) 100% no-repeat;
   }
 }

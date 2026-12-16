@@ -29,7 +29,7 @@
       var(--shadow-dialog);
     color: var(--text-color-kumo-default);
     font-family: var(--font-regular);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.5;
     font-feature-settings: var(--font-features);
     letter-spacing: var(--letter-spacing);
@@ -67,7 +67,9 @@
     line-height: 32px;
   }
 
-  .ui-dialog-title ~ p:not([class]) {
+  .ui-dialog-title ~ p:not([class]),
+  .ui-dialog-description {
+    margin: 0;
     color: var(--text-color-kumo-subtle);
   }
 

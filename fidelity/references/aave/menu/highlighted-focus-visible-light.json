@@ -4,15 +4,15 @@
   "state": "highlighted-focus-visible",
   "theme": "light",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T03:12:58.671Z",
+  "capturedAt": "2026-12-16T05:23:28.046Z",
   "parts": {
     "Item": {
       "box": {
-        "width": 292.38,
+        "width": 288.61,
         "height": 28
       },
       "styles": {
-        "width": "292.375px",
+        "width": "288.609px",
         "height": "28px",
         "min-height": "0px",
         "padding-top": "6px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -72,7 +75,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "292.375px",
+          "width": "288.609px",
           "height": "28px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0.04)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(0, 0, 0, 1)",
           "font-size": "14px",
           "font-weight": "500",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -130,17 +136,65 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable",
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 1 1 1)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Day / Month / Year",
+          "lines": 1,
+          "x": 6,
+          "y": 5,
+          "width": 123.5,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16.002px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "16 December 2026",
+          "lines": 1,
+          "x": 157.06,
+          "y": 5,
+          "width": 125.55,
+          "height": 17,
+          "styles": {
+            "color": "rgba(168, 168, 168, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16.002px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Label": {
       "box": {
-        "width": 280.38,
+        "width": 276.61,
         "height": 16
       },
       "styles": {
-        "width": "280.375px",
+        "width": "276.609px",
         "height": "16px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -173,6 +227,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -183,6 +239,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "\"opsz\" 14, \"wght\" 400",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -198,8 +255,7 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable",
-        "Inter Variable Text Medium"
+        "Inter Variable"
       ]
     }
   }

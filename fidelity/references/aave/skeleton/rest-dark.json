@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://pro.aave.com/explore/earn",
-  "capturedAt": "2026-11-24T15:19:23.575Z",
+  "capturedAt": "2026-12-16T04:36:42.828Z",
   "parts": {
     "Skeleton": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 0.08)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0)",
         "font-size": "12px",
         "font-weight": "400",
@@ -55,7 +57,8 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
-        "opacity": "0.999317",
+        "font-variant-numeric": "normal",
+        "opacity": "0.999326",
         "transform": "none",
         "filter": "none",
         "backdrop-filter": "none",
@@ -69,7 +72,9 @@
         "children": 0,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "color(display-p3 0.101961 0.0980392 0.0980392)",
+      "marks": []
     }
   }
 }

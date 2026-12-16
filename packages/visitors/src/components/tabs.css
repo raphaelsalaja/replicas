@@ -119,7 +119,14 @@
       color: var(--fg-4);
       transition: all var(--duration-fast) var(--ease-in-out);
 
-      &[data-selected] {
+      isolation: isolate;
+
+      &[data-selected]::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
         background-color: var(--bg-a2);
       }
 

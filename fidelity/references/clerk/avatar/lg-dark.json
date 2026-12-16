@@ -4,7 +4,7 @@
   "state": "lg",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/user-profile",
-  "capturedAt": "2026-11-24T02:24:41.404Z",
+  "capturedAt": "2026-12-16T05:41:45.977Z",
   "parts": {
     "Avatar": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 0.41)",
         "background-image": "none",
+        "background-clip": "padding-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,21 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(33, 33, 38)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "img",
+          "x": 0,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "styles": {
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

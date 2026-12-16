@@ -4,7 +4,7 @@
   "state": "open",
   "theme": "light",
   "source": "https://design.interfere.com/dialog",
-  "capturedAt": "2026-11-24T10:54:21.883Z",
+  "capturedAt": "2026-12-16T03:15:03.445Z",
   "parts": {
     "Popup": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.059) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.102) 0px 1px 1px -1px, rgba(0, 0, 0, 0.051) 0px 1px 2px 0px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0.875)",
         "font-size": "15px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,69 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "oklch(0.973 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "Invitation sent",
+          "lines": 1,
+          "x": 16,
+          "y": 14,
+          "width": 100.53,
+          "height": 19,
+          "styles": {
+            "color": "rgba(0, 0, 0, 0.875)",
+            "font-size": "15px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Your teammate will get an email with a link to join.",
+          "lines": 1,
+          "x": 16,
+          "y": 42,
+          "width": 304.69,
+          "height": 16,
+          "styles": {
+            "color": "rgba(0, 0, 0, 0.608)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss03\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 419.5,
+          "y": 19.5,
+          "width": 9,
+          "height": 9,
+          "styles": {
+            "ink": "rgba(0, 0, 0, 0.61)",
+            "opacity": "1"
+          },
+          "shape": "840000000048494000000494049400004940004940049400000494494000000049940000000049940000000494494000004940049400049400004940494000000494840000000048",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M3.64645 3.64645C3.84171 3.45118 4.15829 3.45118 4.35355 3.64645L8 7.29289L11.6464 3.64645C11.8417 3.45119 12.1583 3.45119 12.3536 3.64645C12.5488 3.84171 12.5488 4.15829 12.3536 4.35355L8.70711 8L12.3536 11.6464C12.5488 11.8417 12.5488 12.1583 12.3536 12.3536C12.1583 12.5488 11.8417 12.5488 11.6464 12.3536L8 8.70711L4.35355 12.3536C4.15829 12.5488 3.84171 12.5488 3.64645 12.3536C3.45118 12.1583 3.45118 11.8417 3.64645 11.6464L7.29289 8L3.64645 4.35355C3.45118 4.15829 3.45118 3.84171 3.64645 3.64645Z\" style=\"fill: rgba(0, 0, 0, 0.608); stroke: none; fill-rule: evenodd; clip-rule: evenodd;\"/></svg>"
+        }
       ]
     },
     "Title": {
@@ -112,6 +178,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0.875)",
         "font-size": "15px",
         "font-weight": "500",
@@ -122,6 +190,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -179,6 +248,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0.4)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0.875)",
         "font-size": "15px",
         "font-weight": "400",
@@ -189,6 +260,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

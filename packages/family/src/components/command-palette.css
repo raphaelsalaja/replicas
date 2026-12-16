@@ -11,22 +11,17 @@
     }
   }
 
-  .ui-command-palette-viewport {
+  .ui-command-palette {
+    box-sizing: border-box;
     position: fixed;
     inset: 0;
     z-index: 999;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-  }
-
-  .ui-command-palette {
-    box-sizing: border-box;
-    display: flex;
     flex-direction: column;
     width: 25rem;
-    max-width: 100%;
+    max-width: calc(100% - 2 * 1rem);
+    height: fit-content;
+    margin: auto;
     max-height: clamp(0rem, 80vh, 30rem);
     overflow: hidden;
     border-radius: var(--radius-dialog);
@@ -52,14 +47,10 @@
   .ui-command-palette-search {
     position: absolute;
     left: 1rem;
-    display: flex;
+    width: 1.25rem;
+    height: 1.25rem;
     color: var(--icon-color);
     pointer-events: none;
-
-    & svg {
-      width: 1.25rem;
-      height: 1.25rem;
-    }
   }
 
   .ui-command-palette-input {

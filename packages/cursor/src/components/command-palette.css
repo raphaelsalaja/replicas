@@ -5,23 +5,18 @@
     background-color: var(--overlay);
   }
 
-  .ui-command-palette-viewport {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 0 16px;
-  }
-
   .ui-command-palette {
     box-sizing: border-box;
+    position: fixed;
+    top: max(16px, calc(50vh - 234px));
+    right: 0;
+    left: 0;
     display: flex;
     flex-direction: column;
-    width: 100%;
+    width: calc(100% - 2 * 16px);
     max-width: 640px;
+    margin: 0 auto;
     max-height: calc(100vh - 32px);
-    margin-top: max(16px, calc(50vh - 234px));
     overflow: hidden;
     border-radius: 14px;
     background-color: var(--cursor-elevated);
@@ -37,11 +32,8 @@
   }
 
   @media (max-width: 560px) {
-    .ui-command-palette-viewport {
-      padding: 0 8px;
-    }
-
     .ui-command-palette {
+      width: calc(100% - 2 * 8px);
       max-width: none;
     }
   }

@@ -3,24 +3,24 @@
   "slug": "accordion",
   "state": "focus-visible",
   "theme": "dark",
-  "source": "https://www.mintlify.com/docs/components/accordions",
-  "capturedAt": "2026-11-24T03:40:11.866Z",
+  "source": "https://www.mintlify.design/components/accordion",
+  "capturedAt": "2026-12-16T02:21:52.958Z",
   "parts": {
-    "Trigger": {
+    "Accordion": {
       "box": {
-        "width": 646,
-        "height": 52
+        "width": 480,
+        "height": 48
       },
       "styles": {
-        "width": "646px",
-        "height": "52px",
+        "width": "480px",
+        "height": "48px",
         "min-height": "0px",
-        "padding-top": "14px",
-        "padding-right": "20px",
-        "padding-bottom": "14px",
-        "padding-left": "20px",
-        "row-gap": "12px",
-        "column-gap": "12px",
+        "padding-top": "12px",
+        "padding-right": "12px",
+        "padding-bottom": "12px",
+        "padding-left": "12px",
+        "row-gap": "normal",
+        "column-gap": "10px",
         "border-top-width": "0px",
         "border-right-width": "0px",
         "border-bottom-width": "0px",
@@ -29,32 +29,35 @@
         "border-right-style": "solid",
         "border-bottom-style": "solid",
         "border-left-style": "solid",
-        "border-top-color": "rgba(38, 40, 39, 1)",
-        "border-right-color": "rgba(38, 40, 39, 1)",
-        "border-bottom-color": "rgba(38, 40, 39, 1)",
-        "border-left-color": "rgba(38, 40, 39, 1)",
+        "border-top-color": "rgba(238, 238, 238, 1)",
+        "border-right-color": "rgba(238, 238, 238, 1)",
+        "border-bottom-color": "rgba(238, 238, 238, 1)",
+        "border-left-color": "rgba(238, 238, 238, 1)",
         "border-top-left-radius": "0px",
         "border-top-right-radius": "0px",
         "border-bottom-right-radius": "0px",
         "border-bottom-left-radius": "0px",
         "corner-shape": "superellipse(1)",
         "outline-width": "1px",
-        "outline-style": "auto",
-        "outline-color": "rgba(38, 189, 108, 1)",
+        "outline-style": "none",
+        "outline-color": "rgba(153, 200, 255, 1)",
         "outline-offset": "0px",
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
-        "color": "rgba(159, 161, 160, 1)",
-        "font-size": "16px",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
+        "color": "rgba(238, 238, 238, 1)",
+        "font-size": "15px",
         "font-weight": "400",
         "font-style": "normal",
-        "line-height": "28px",
-        "letter-spacing": "-0.2px",
+        "line-height": "24px",
+        "letter-spacing": "-0.015px",
         "text-transform": "none",
         "text-decoration-line": "none",
-        "font-feature-settings": "\"ss01\" 0, \"ss02\" 0, \"ss03\" 0",
+        "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -70,7 +73,47 @@
         "text": false
       },
       "fonts": [
-        "Inter"
+        "Inter Variable"
+      ],
+      "ground": "rgb(17, 17, 17)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 13.88,
+          "y": 21.25,
+          "width": 12.25,
+          "height": 6.63,
+          "styles": {
+            "ink": "rgba(110, 110, 110, 1)",
+            "opacity": "1"
+          },
+          "shape": "830000000047870000000077794000000596187000001881069500007950018810028700004850068300001992398000000386782000000089970000000028910000000005500000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M6 2.67 10.86 7.53a.67.67 0 0 1 0 .94L6 13.33\" style=\"fill: none; stroke: rgb(110, 110, 110); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Can I skip connecting a Git provider?",
+          "lines": 1,
+          "x": 38,
+          "y": 14,
+          "width": 258.8,
+          "height": 19,
+          "styles": {
+            "color": "rgba(238, 238, 238, 1)",
+            "font-size": "15px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "-0.015px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

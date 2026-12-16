@@ -4,15 +4,15 @@
   "state": "primary",
   "theme": "light",
   "source": "https://kumo-ui.com/components/badge",
-  "capturedAt": "2026-11-25T05:11:26.682Z",
+  "capturedAt": "2026-12-16T02:42:27.991Z",
   "parts": {
     "Badge": {
       "box": {
-        "width": 62,
+        "width": 60.67,
         "height": 20
       },
       "styles": {
-        "width": "62px",
+        "width": "60.6719px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "2px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(10, 10, 10, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "12px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "oklch(0.9875 0 0)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Primary",
+          "lines": 1,
+          "x": 8,
+          "y": 2,
+          "width": 44.67,
+          "height": 15,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

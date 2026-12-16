@@ -4,15 +4,15 @@
   "state": "slim-hover",
   "theme": "dark",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-25T05:17:50.516Z",
+  "capturedAt": "2026-12-16T03:43:23.128Z",
   "parts": {
     "Inactive": {
       "box": {
-        "width": 48.77,
+        "width": 50,
         "height": 20
       },
       "styles": {
-        "width": "48.7656px",
+        "width": "50px",
         "height": "20px",
         "min-height": "auto",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(234, 234, 235, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(20, 20, 31)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Entered",
+          "lines": 1,
+          "x": 0,
+          "y": 1,
+          "width": 50,
+          "height": 17,
+          "styles": {
+            "color": "rgba(234, 234, 235, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

@@ -4,7 +4,7 @@
   "state": "closed",
   "theme": "dark",
   "source": "https://clerk.com/docs/nextjs/getting-started/quickstart",
-  "capturedAt": "2026-11-24T13:49:39.151Z",
+  "capturedAt": "2026-12-16T04:17:30.910Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         ""
+      ],
+      "ground": "rgb(19, 19, 22)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "summary",
+          "text": "Step-by-step setup instructions",
+          "lines": 1,
+          "x": 20,
+          "y": 18,
+          "width": 192.94,
+          "height": 15,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 664,
+          "y": 22,
+          "width": 5,
+          "height": 8,
+          "styles": {
+            "ink": "rgba(116, 118, 134, 1)",
+            "opacity": "1"
+          },
+          "shape": "898500000000888973000000147988710000001899995100000026988930000000478985000000699996000037988810001888974000269999710000988951000000677300000000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M4.75 6.75L8 10.25L11.25 6.75\" style=\"fill: none; stroke: rgb(116, 118, 134); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        }
       ]
     }
   }

@@ -39,10 +39,11 @@
   }
 
   .ui-prompt-input-textarea {
-    box-sizing: border-box;
+    box-sizing: content-box;
     display: block;
     grid-column: 1;
-    width: 100%;
+    justify-self: stretch;
+    width: calc(100% - 26px);
     min-height: 40px;
     max-height: 160px;
     margin: 0;

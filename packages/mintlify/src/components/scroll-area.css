@@ -1,39 +1,48 @@
 [data-style="mintlify"] {
   .ui-scroll-area {
-    --scroll-area-thumb: var(--scroll-area-docs-thumb);
-    --scroll-area-thumb-hover: var(--scrollbar-thumb-hover);
+    position: relative;
+    display: flex;
+    border-radius: 6px;
+    background-color: var(--mint-surface-1);
 
-    box-sizing: border-box;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: var(--mint-shadow-weak);
+      pointer-events: none;
+    }
   }
 
   .ui-scroll-area-viewport {
-    box-sizing: border-box;
-    height: 100%;
-    border-radius: inherit;
+    flex: 1;
+    min-height: 0;
+    border-radius: 6px;
+    color: var(--mint-text-base);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    letter-spacing: -0.001em;
+    overscroll-behavior: contain;
     outline: none;
 
     &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-      outline-offset: -1px;
+      box-shadow: var(--mint-focus-ring);
     }
   }
 
   .ui-scroll-area-scrollbar {
-    box-sizing: border-box;
+    position: relative;
     display: flex;
-    padding: 0;
-    border-radius: 9999px;
-    background-color: var(--scroll-area-track);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--duration-short) var(--ease-in-out);
 
-    &[data-orientation="vertical"] {
-      width: 4px;
-    }
-
-    &[data-orientation="horizontal"] {
-      height: 4px;
+    &::after {
+      content: "";
+      position: absolute;
     }
 
     &[data-hovering],
@@ -45,23 +54,43 @@
     &[data-scrolling] {
       transition-duration: 0s;
     }
+
+    &[data-orientation="vertical"] {
+      justify-content: center;
+      width: 8px;
+      margin: 8px 1px;
+
+      &::after {
+        inset: 0 -4px;
+      }
+    }
+
+    &[data-orientation="horizontal"] {
+      align-items: center;
+      height: 8px;
+      margin: 1px 8px;
+
+      &::after {
+        inset: -4px 0;
+      }
+    }
   }
 
   .ui-scroll-area-thumb {
     border-radius: var(--radius-rounded);
-    background-color: var(--scroll-area-thumb);
+    background-color: var(--mint-icon-base);
+    transition: background-color var(--duration-short) var(--ease-in-out);
 
     &[data-orientation="vertical"] {
-      width: 100%;
+      width: 3px;
     }
 
     &[data-orientation="horizontal"] {
-      height: 100%;
+      height: 3px;
     }
 
-    &:hover,
-    &:active {
-      background-color: var(--scroll-area-thumb-hover);
+    .ui-scroll-area-scrollbar:is(:hover, :active) > & {
+      background-color: var(--mint-text-base);
     }
   }
 }

@@ -17,6 +17,33 @@
     box-shadow: 0 2px 4px 0 var(--shadow-secondary-btn), 0 0 0 1px var(--border-secondary-btn);
     font-family: var(--font-regular);
 
+    /* The highlight is one shape laid under the pressed item, snapped to whole pixels. */
+    @supports (left: round(anchor(left), 1px)) {
+      &:has(> .ui-toggle[data-pressed]):not(:has(> .ui-toggle[data-pressed] ~ .ui-toggle[data-pressed])) {
+        position: relative;
+        isolation: isolate;
+        anchor-scope: --aave-pressed;
+
+        &::before {
+          content: "";
+          position: absolute;
+          top: anchor(top);
+          left: round(anchor(left), 1px);
+          z-index: -1;
+          width: round(anchor-size(width), 1px);
+          height: anchor-size(height);
+          border-radius: var(--toggle-group-item-radius);
+          background-color: var(--toggle-group-highlight);
+          position-anchor: --aave-pressed;
+        }
+
+        & > .ui-toggle[data-pressed] {
+          anchor-name: --aave-pressed;
+          background-color: transparent;
+        }
+      }
+    }
+
     &[data-orientation="vertical"] {
       flex-direction: column;
       align-items: stretch;
@@ -33,6 +60,21 @@
       padding: var(--toggle-group-item-padding);
       border-radius: var(--toggle-group-item-radius);
       font-size: var(--toggle-group-item-size);
+      /* Holds the width of the pressed, heavier label, so choosing one never moves the rest. */
+      &[data-label] {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      &[data-label]::after {
+        content: attr(data-label);
+        height: 0;
+        overflow: hidden;
+        font-variation-settings: "wght" 500, "opsz" 16;
+        font-weight: var(--font-weight-medium);
+        visibility: hidden;
+      }
+
       transition:
         opacity var(--duration-quick) var(--ease-toggle),
         font-weight var(--duration-quick) var(--ease-toggle),
@@ -52,7 +94,8 @@
     }
 
     &[data-orientation="vertical"] > .ui-toggle {
-      justify-content: flex-start;
+      align-items: flex-start;
+      justify-content: center;
       border-radius: 9px;
     }
   }

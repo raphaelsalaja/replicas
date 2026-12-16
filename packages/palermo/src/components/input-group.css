@@ -74,7 +74,11 @@
     & svg {
       width: 16px;
       height: 16px;
-      color: var(--text-tertiary);
+      color: var(--text-primary);
+    }
+
+    &:has(> svg:only-child) {
+      padding: 0;
     }
   }
 

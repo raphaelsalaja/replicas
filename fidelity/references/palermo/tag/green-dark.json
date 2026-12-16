@@ -4,7 +4,7 @@
   "state": "green",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/pill-tag",
-  "capturedAt": "2026-11-24T04:15:24.857Z",
+  "capturedAt": "2026-12-16T03:29:03.792Z",
   "parts": {
     "Tag": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(3, 46, 21, 0.7)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(5, 223, 114, 1)",
         "font-size": "12px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(23, 22, 21)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Enabled",
+          "lines": 1,
+          "x": 8,
+          "y": 2,
+          "width": 45.64,
+          "height": 15,
+          "styles": {
+            "color": "rgba(5, 223, 114, 1)",
+            "font-size": "12px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Label": {
@@ -112,6 +141,8 @@
         "box-shadow": "none",
         "background-color": "rgba(3, 46, 21, 0.7)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(5, 223, 114, 1)",
         "font-size": "12px",
         "font-weight": "400",
@@ -122,6 +153,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

@@ -79,6 +79,8 @@
   }
 
   .ui-select-popup {
+    --list-height: var(--available-height);
+
     box-sizing: border-box;
     min-width: max(249px, var(--anchor-width));
     border-radius: var(--radius-12);
@@ -115,7 +117,7 @@
 
   .ui-select-list {
     box-sizing: border-box;
-    max-height: var(--available-height);
+    max-height: var(--list-height);
     padding: 4px;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -161,6 +163,13 @@
     & svg {
       width: 16px;
       height: 16px;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 14.15L10.0321 18L18 7' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+
+      & > * {
+        display: none;
+      }
     }
   }
 

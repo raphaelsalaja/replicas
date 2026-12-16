@@ -94,6 +94,7 @@ const runtimeVars = new Set([
   "--accordion-panel-height",
   "--collapsible-panel-height",
   "--anchor-width",
+  "--arrow-offset",
   "--anchor-height",
   "--available-width",
   "--available-height",

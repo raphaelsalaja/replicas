@@ -4,7 +4,7 @@
   "state": "accent-focus-visible",
   "theme": "dark",
   "source": "https://visitors.now/login",
-  "capturedAt": "2026-11-24T03:14:09.558Z",
+  "capturedAt": "2026-12-16T03:46:24.697Z",
   "parts": {
     "Link": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(44, 120, 252, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Open Runde"
+      ],
+      "ground": "rgb(20, 20, 31)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "a",
+          "text": "Register",
+          "lines": 1,
+          "x": 0,
+          "y": 1,
+          "width": 52.02,
+          "height": 17,
+          "styles": {
+            "color": "rgba(44, 120, 252, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

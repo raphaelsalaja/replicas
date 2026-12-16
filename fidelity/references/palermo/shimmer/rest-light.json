@@ -4,15 +4,15 @@
   "state": "rest",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/text-shimmer",
-  "capturedAt": "2026-11-24T14:55:03.244Z",
+  "capturedAt": "2026-12-16T03:35:16.655Z",
   "parts": {
     "Shimmer": {
       "box": {
-        "width": 174.98,
+        "width": 56.92,
         "height": 28
       },
       "styles": {
-        "width": "174.984px",
+        "width": "56.9219px",
         "height": "28px",
         "min-height": "auto",
         "padding-top": "4px",
@@ -43,8 +43,10 @@
         "outline-color": "rgba(0, 0, 0, 0)",
         "outline-offset": "0px",
         "box-shadow": "none",
-        "background-color": "rgba(0, 0, 0, 0)",
-        "background-image": "linear-gradient(90deg, rgba(0, 0, 0, 0) calc(50% - 48px), rgba(24, 24, 26, 1), rgba(0, 0, 0, 0) calc(50% + 48px)), linear-gradient(rgba(150, 150, 150, 1), rgba(150, 150, 150, 1))",
+        "background-color": "rgba(150, 150, 150, 1)",
+        "background-image": "none",
+        "background-clip": "text",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Thinking",
+          "lines": 1,
+          "x": 0,
+          "y": 5,
+          "width": 56.92,
+          "height": 17,
+          "styles": {
+            "color": "rgba(0, 0, 0, 0)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

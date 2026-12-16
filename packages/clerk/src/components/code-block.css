@@ -41,6 +41,17 @@
     display: flex;
     align-items: center;
     gap: 4px;
+    transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:focus-within {
+      transition: none;
+    }
+
+    @media (hover: hover) {
+      .ui-code-block:not(:hover) > &:not(:focus-within) {
+        opacity: 0;
+      }
+    }
   }
 
   .ui-code-block-copy {
@@ -66,6 +77,16 @@
     & svg {
       width: 16px;
       height: 16px;
+    }
+
+    &:not([data-copied]) svg {
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.25H4.75C3.64543 3.25 2.75 4.14543 2.75 5.25V11.25C2.75 12.3546 3.64543 13.25 4.75 13.25H11.25C12.3546 13.25 13.25 12.3546 13.25 11.25V5.25C13.25 4.14543 12.3546 3.25 11.25 3.25H10'/%3E%3Cpath d='M6.28576 4.0894L5.75 2.75H10.25L9.71424 4.0894C9.43385 4.79036 8.75496 5.25 8 5.25C7.24504 5.25 6.56615 4.79036 6.28576 4.0894Z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+
+      & > * {
+        display: none;
+      }
     }
 
     &:focus-visible {
@@ -97,7 +118,8 @@
     line-height: 24px;
     tab-size: 2;
     white-space: pre;
-    clip-path: inset(0 round 12px);
+    border-radius: 12px;
+    box-shadow: var(--clerk-shadow-docs-code);
     scrollbar-width: thin;
     scrollbar-color: var(--clerk-neutral-300) transparent;
     outline: none;
@@ -118,6 +140,33 @@
 
   .ui-code-block-header + .ui-code-block-content {
     margin-top: 0;
+  }
+
+  .ui-code-block-content[data-line-numbers] {
+    counter-reset: clerk-code-line;
+
+    & code {
+      padding: 0 16px 0 0;
+    }
+
+    & .ui-code-block-line {
+      display: block;
+
+      &::before {
+        content: counter(clerk-code-line);
+        counter-increment: clerk-code-line;
+        position: sticky;
+        left: 0;
+        box-sizing: border-box;
+        display: inline-block;
+        width: 44px;
+        padding-right: 16px;
+        background-image: linear-gradient(to right in oklab, var(--clerk-docs-code-bg) 80%, transparent 100%);
+        color: var(--clerk-docs-code-muted);
+        text-align: right;
+        user-select: none;
+      }
+    }
   }
 
   .ui-code-block-content[data-wrap] {

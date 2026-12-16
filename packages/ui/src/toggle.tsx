@@ -16,6 +16,7 @@ export function Toggle({ className, variant, size = "medium", iconOnly = false, 
       data-variant={variant}
       data-size={size}
       data-icon-only={iconOnly || undefined}
+      data-label={typeof props.children === "string" ? props.children : undefined}
       {...props}
     />
   );
