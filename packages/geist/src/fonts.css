@@ -1,2 +1,17 @@
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
+/* Vercel's own build of the fonts, the one vercel.com serves. Fontsource's leaves out the stylistic sets, such as the
+   slashed zero. */
+@font-face {
+  font-family: "Geist";
+  src: url("geist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("geist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
