@@ -4,7 +4,7 @@
   "state": "item-hover",
   "theme": "light",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-24T03:30:09.426Z",
+  "capturedAt": "2026-12-16T03:44:20.319Z",
   "parts": {
     "Item": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 25, 37, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,66 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "span",
+          "x": 0,
+          "y": 0,
+          "width": 210,
+          "height": 32,
+          "styles": {
+            "background-color": "rgba(240, 240, 240, 1)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(24, 25, 37, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(24, 25, 37, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(24, 25, 37, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(24, 25, 37, 1)",
+            "border-top-left-radius": "6px",
+            "border-top-right-radius": "6px",
+            "border-bottom-right-radius": "6px",
+            "border-bottom-left-radius": "6px"
+          },
+          "behind": "rgba(255, 255, 255, 1)",
+          "over": "none"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Yesterday",
+          "lines": 1,
+          "x": 8,
+          "y": 7,
+          "width": 64.03,
+          "height": 17,
+          "styles": {
+            "color": "rgba(24, 25, 37, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

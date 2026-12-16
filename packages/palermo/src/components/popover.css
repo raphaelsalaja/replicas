@@ -4,6 +4,8 @@
   }
 
   .ui-popover-popup {
+    --ghost-text: var(--popup-text);
+    --chip-text: var(--popup-text);
     box-sizing: border-box;
     display: block;
     width: 256px;

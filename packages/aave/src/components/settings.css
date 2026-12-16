@@ -85,7 +85,7 @@
   .ui-settings-text {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 0.38rem;
     min-width: 0;
   }
 

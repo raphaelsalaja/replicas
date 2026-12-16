@@ -74,15 +74,14 @@
     flex-shrink: 0;
     color: var(--purple-4);
     pointer-events: none;
-    transform: translateY(2px) rotate(90deg);
-    transition: transform var(--duration-accordion) var(--ease-in-out);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6L8 10L12 6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    /* The live chevron points down whether its item is open or closed. */
+    transform: translateY(2px);
 
-    & path {
-      stroke-width: 2;
-    }
-
-    [data-open] > & {
-      transform: translateY(2px) rotate(270deg);
+    & > * {
+      display: none;
     }
   }
 
@@ -111,7 +110,6 @@
   @media (prefers-reduced-motion: reduce) {
     .ui-accordion > *,
     .ui-accordion-trigger,
-    .ui-accordion-chevron,
     .ui-accordion-panel {
       transition-duration: 0s;
     }

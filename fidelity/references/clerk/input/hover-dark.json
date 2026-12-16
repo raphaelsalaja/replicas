@@ -4,7 +4,7 @@
   "state": "hover",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/sign-in",
-  "capturedAt": "2026-11-24T02:23:26.777Z",
+  "capturedAt": "2026-12-16T05:42:49.253Z",
   "parts": {
     "Input": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(255, 255, 255, 0.28) 0px 0px 0px 1px, rgba(255, 255, 255, 0.11) 0px 0px 1px 0px",
         "background-color": "rgba(38, 38, 43, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(255, 255, 255, 0.65)",
           "font-size": "13px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,32 @@
       },
       "fonts": [
         ".SF NS"
+      ],
+      "ground": "rgb(33, 33, 38)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "input",
+          "text": "Enter your email address",
+          "lines": 1,
+          "x": 12,
+          "y": 7.99,
+          "width": 149.72,
+          "height": 16,
+          "styles": {
+            "color": "rgba(255, 255, 255, 0.65)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

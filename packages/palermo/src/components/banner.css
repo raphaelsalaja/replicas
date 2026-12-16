@@ -55,8 +55,7 @@
   .ui-banner-icon {
     display: flex;
     flex-shrink: 0;
-    align-items: center;
-    height: 1lh;
+    align-items: flex-start;
     color: var(--banner-icon);
 
     & svg {

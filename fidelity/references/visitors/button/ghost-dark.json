@@ -4,7 +4,7 @@
   "state": "ghost",
   "theme": "dark",
   "source": "https://visitors.now/login",
-  "capturedAt": "2026-11-22T23:59:37.237Z",
+  "capturedAt": "2026-12-16T03:43:06.927Z",
   "parts": {
     "Button": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(204, 207, 255, 0.141)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(187, 188, 195, 1)",
         "font-size": "16px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(20, 20, 31)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 43.75,
+          "y": 14,
+          "width": 15.63,
+          "height": 16,
+          "styles": {
+            "ink": "rgba(143, 131, 109, 1)",
+            "opacity": "1"
+          },
+          "shape": "000489985100018999999800179873368200599400001000897000121211984000898988995000899999898000222898489400002984089974469981018999999920000378874100",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M15.68 8.18177C15.68 7.6145 15.6291 7.06905 15.5345 6.54541H8V9.64359H12.3055C12.1164 10.64 11.5491 11.4836 10.6982 12.0509V14.0654H13.2945C14.8073 12.669 15.68 10.6181 15.68 8.18177Z\" style=\"fill: rgb(88, 129, 243); stroke: none;\"/><path d=\"M7.99729 15.9998C10.1573 15.9998 11.9682 15.2871 13.2918 14.0653L10.6955 12.0507C9.98274 12.5307 9.07365 12.8216 7.99729 12.8216C5.91729 12.8216 4.15001 11.418 3.51729 9.5271H0.855469V11.5926C2.17183 14.2035 4.87001 15.9998 7.99729 15.9998Z\" style=\"fill: rgb(52, 168, 83); stroke: none;\"/><path d=\"M3.52 9.52001C3.36 9.04001 3.26545 8.53091 3.26545 8.00001C3.26545 7.4691 3.36 6.96001 3.52 6.48001V4.41455H0.858182C0.312727 5.49091 0 6.70546 0 8.00001C0 9.29455 0.312727 10.5091 0.858182 11.5855L2.93091 9.97091L3.52 9.52001Z\" style=\"fill: rgb(251, 198, 5); stroke: none;\"/><path d=\"M7.99729 3.18545C9.17547 3.18545 10.2227 3.59273 11.0591 4.37818L13.35 2.08727C11.9609 0.792727 10.1573 0 7.99729 0C4.87001 0 2.17183 1.79636 0.855469 4.41455L3.51729 6.48C4.15001 4.58909 5.91729 3.18545 7.99729 3.18545Z\" style=\"fill: rgb(234, 67, 53); stroke: none;\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Google",
+          "lines": 1,
+          "x": 67.7,
+          "y": 12,
+          "width": 52.59,
+          "height": 20,
+          "styles": {
+            "color": "rgba(187, 188, 195, 1)",
+            "font-size": "16px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

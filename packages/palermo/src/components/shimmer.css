@@ -1,39 +1,37 @@
+/* A band 30% of the text wide, plus 4em, that starts just before the text and ends just after it. */
 @keyframes palermo-shimmer-sweep {
   from {
-    background-position: 100% center;
+    background-position: calc(-42.857% - 5.714em) 0;
   }
-
   to {
-    background-position: 0% center;
+    background-position: calc(142.857% + 5.714em) 0;
   }
 }
 
 [data-style="palermo"] {
   .ui-shimmer {
-    --shimmer-spread: 16px;
     box-sizing: border-box;
     position: relative;
     display: inline-block;
     width: fit-content;
     padding-block: 4px;
-    background-image:
-      linear-gradient(
-        90deg,
-        #0000 calc(50% - var(--shimmer-spread)),
-        var(--text-primary),
-        #0000 calc(50% + var(--shimmer-spread))
-      ),
-      linear-gradient(var(--text-tertiary), var(--text-tertiary));
-    background-position: 100% center;
-    background-repeat: no-repeat, padding-box;
-    background-size: 250% 100%, auto;
+    background-color: var(--text-tertiary);
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--text-tertiary) 45%, var(--text-primary)),
+      transparent
+    );
+    background-position: calc(-42.857% - 5.714em) 0;
+    background-repeat: no-repeat;
+    background-size: calc(30% + 4em) 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     font-family: inherit;
     font-size: var(--font-size-regular);
     line-height: var(--line-height-regular);
-    animation: palermo-shimmer-sweep var(--duration-shimmer) linear infinite;
+    animation: palermo-shimmer-sweep var(--duration-shimmer) ease-in-out infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {

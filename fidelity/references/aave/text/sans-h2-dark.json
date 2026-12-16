@@ -4,7 +4,7 @@
   "state": "sans-h2",
   "theme": "dark",
   "source": "https://pro.aave.com/insights",
-  "capturedAt": "2026-11-24T14:59:33.992Z",
+  "capturedAt": "2026-12-16T04:36:26.903Z",
   "parts": {
     "Text": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "24px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -70,7 +73,33 @@
         "text": true
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.0627451 0.0588235 0.0588235)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "Protocol",
+          "lines": 1,
+          "x": 0,
+          "y": -1,
+          "width": 91.72,
+          "height": 29,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "24px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "28.8px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

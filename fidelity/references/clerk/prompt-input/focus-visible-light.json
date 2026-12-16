@@ -4,15 +4,15 @@
   "state": "focus-visible",
   "theme": "light",
   "source": "https://clerk.com/docs/nextjs/getting-started/quickstart",
-  "capturedAt": "2026-11-24T14:51:18.652Z",
+  "capturedAt": "2026-12-16T04:33:18.054Z",
   "parts": {
     "Textarea": {
       "box": {
-        "width": 404.31,
+        "width": 588.31,
         "height": 62
       },
       "styles": {
-        "width": "378.312px",
+        "width": "562.312px",
         "height": "40px",
         "min-height": "40px",
         "padding-top": "10px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(19, 19, 22, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -72,7 +75,7 @@
           "right": "auto",
           "bottom": "auto",
           "left": "auto",
-          "width": "378.312px",
+          "width": "562.312px",
           "height": "21px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(117, 117, 117, 1)",
           "font-size": "14px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -129,7 +135,33 @@
         "children": 0,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(250, 250, 251)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "textarea",
+          "text": "How do I add Clerk to Next.js?",
+          "lines": 1,
+          "x": 13,
+          "y": 13.5,
+          "width": 191.86,
+          "height": 16,
+          "styles": {
+            "color": "rgba(117, 117, 117, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "21px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

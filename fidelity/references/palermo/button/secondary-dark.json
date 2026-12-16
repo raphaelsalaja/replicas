@@ -4,15 +4,15 @@
   "state": "secondary",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/button",
-  "capturedAt": "2026-11-25T05:08:43.542Z",
+  "capturedAt": "2026-12-16T03:27:59.218Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 84,
+        "width": 83.34,
         "height": 28
       },
       "styles": {
-        "width": "84px",
+        "width": "83.3438px",
         "height": "28px",
         "min-height": "28px",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 1px 2px 0px, rgba(0, 0, 0, 0) 0px 2px 4px 0px, rgba(214, 213, 212, 0.122) 0px 0px 0px 1px",
         "background-color": "rgba(30, 29, 28, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(23, 22, 21)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Secondary",
+          "lines": 1,
+          "x": 8,
+          "y": 6,
+          "width": 67.34,
+          "height": 16,
+          "styles": {
+            "color": "rgba(236, 235, 233, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

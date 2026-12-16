@@ -17,6 +17,8 @@
   }
 
   .ui-drawer-popup {
+    --ghost-text: var(--popup-text);
+    --chip-text: var(--popup-text);
     box-sizing: border-box;
     width: 480px;
     max-width: calc(100% - 2 * 6px);

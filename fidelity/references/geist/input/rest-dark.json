@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://vercel.com/geist/input",
-  "capturedAt": "2026-12-15T15:17:22.114Z",
+  "capturedAt": "2026-12-16T02:40:22.792Z",
   "parts": {
     "Input": {
       "box": {
@@ -231,7 +231,9 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [
+        "Geist"
+      ]
     }
   }
 }

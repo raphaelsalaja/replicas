@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://pro.aave.com/watch-address",
-  "capturedAt": "2026-11-25T05:10:33.091Z",
+  "capturedAt": "2026-12-16T05:22:52.155Z",
   "parts": {
     "Input": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(99, 97, 97, 1)",
           "font-size": "14px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.101961 0.0980392 0.0980392)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "input",
+          "text": "Wallet Name",
+          "lines": 1,
+          "x": 16,
+          "y": 11.5,
+          "width": 83.24,
+          "height": 17,
+          "styles": {
+            "color": "rgba(99, 97, 97, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Frame": {
@@ -172,6 +204,8 @@
         "box-shadow": "rgba(255, 255, 255, 0.08) 0px 0px 0px 1px",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -182,6 +216,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -196,7 +231,9 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [
+        "Inter Variable"
+      ]
     }
   }
 }

@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://v0.app/",
-  "capturedAt": "2026-12-15T15:18:32.174Z",
+  "capturedAt": "2026-12-16T02:40:44.615Z",
   "parts": {
     "Frame": {
       "box": {
@@ -219,7 +219,8 @@
             "border-bottom-right-radius": "6px",
             "border-bottom-left-radius": "6px"
           },
-          "behind": "rgba(255, 255, 255, 1)"
+          "behind": "rgba(255, 255, 255, 1)",
+          "over": "none"
         },
         {
           "kind": "icon",

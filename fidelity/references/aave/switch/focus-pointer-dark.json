@@ -4,7 +4,7 @@
   "state": "focus-pointer",
   "theme": "dark",
   "source": "https://pro.aave.com/preferences",
-  "capturedAt": "2026-11-24T02:17:39.577Z",
+  "capturedAt": "2026-12-16T05:22:47.019Z",
   "parts": {
     "Track": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(147, 145, 254, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "13.3333px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(255, 255, 255, 1)",
           "font-size": "13.3333px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -164,6 +170,8 @@
           "box-shadow": "rgba(0, 0, 0, 0.149) 0px 2px 2px 0px, rgba(0, 0, 0, 0.039) 0px 1px 4px 0px",
           "background-color": "rgba(250, 250, 250, 1)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(255, 255, 255, 1)",
           "font-size": "13.3333px",
           "font-weight": "400",
@@ -174,6 +182,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "matrix(1, 0, 0, 1, 13.6, 0)",
           "filter": "none",
@@ -188,7 +197,42 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "color(display-p3 0.101961 0.0980392 0.0980392)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "button::after",
+          "x": 15.6,
+          "y": 2,
+          "width": 16,
+          "height": 16,
+          "styles": {
+            "background-color": "rgba(250, 250, 250, 1)",
+            "background-image": "none",
+            "box-shadow": "rgba(0, 0, 0, 0.149) 0px 2px 2px 0px, rgba(0, 0, 0, 0.039) 0px 1px 4px 0px",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "none",
+            "border-top-color": "rgba(255, 255, 255, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "none",
+            "border-right-color": "rgba(255, 255, 255, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "none",
+            "border-bottom-color": "rgba(255, 255, 255, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "none",
+            "border-left-color": "rgba(255, 255, 255, 1)",
+            "border-top-left-radius": "32px",
+            "border-top-right-radius": "32px",
+            "border-bottom-right-radius": "32px",
+            "border-bottom-left-radius": "32px"
+          }
+        }
+      ]
     },
     "Thumb": {
       "box": {
@@ -229,6 +273,8 @@
         "box-shadow": "rgba(0, 0, 0, 0.149) 0px 2px 2px 0px, rgba(0, 0, 0, 0.039) 0px 1px 4px 0px",
         "background-color": "rgba(250, 250, 250, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "13.3333px",
         "font-weight": "400",
@@ -239,6 +285,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "matrix(1, 0, 0, 1, 13.6, 0)",
         "filter": "none",

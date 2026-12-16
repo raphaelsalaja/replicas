@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "light",
   "source": "https://visitors.now/login",
-  "capturedAt": "2026-11-24T02:19:48.356Z",
+  "capturedAt": "2026-12-16T03:44:49.227Z",
   "parts": {
     "Input": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(218, 217, 252, 1) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(245, 245, 245, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 25, 37, 1)",
         "font-size": "16px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(179, 179, 179, 1)",
           "font-size": "16px",
           "font-weight": "500",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,32 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "input",
+          "text": "Email address",
+          "lines": 1,
+          "x": 16,
+          "y": 10,
+          "width": 102.44,
+          "height": 20,
+          "styles": {
+            "color": "rgba(179, 179, 179, 1)",
+            "font-size": "16px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

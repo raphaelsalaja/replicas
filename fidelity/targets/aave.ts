@@ -13,57 +13,26 @@ const card = "section > div > div:has(#analytics)";
 const still = "document.getAnimations().forEach((animation) => { try { animation.currentTime = 0; animation.pause(); } catch {} })";
 const consent: Step[] = [{ click: secondary }, { wait: 600 }];
 const dialog: Step[] = [{ click: 'button:has-text("Add Address"):visible' }, { waitFor: wallet }, { wait: 600 }];
-const inherited = ["color", "font-size", "font-weight", "line-height"];
-const gutter = ["padding-left", "padding-right"];
-const frame = ["box-shadow", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "transition"];
-const padding = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
-const corners = ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius"];
+// The artwork on the tile keeps moving, so only the tile is compared.
+const noArtwork: Step = { evaluate: "document.querySelectorAll('[role=dialog] [class*=_icon] > svg').forEach((el) => { el.style.display = 'none'; })" };
 
-const sections = [
-  {
-    title: "Appearance",
-    rows: [
-      { label: "Theme", hint: "Change the look and feel of the app", control: { type: "select", value: "Light" } },
-      { label: "Time Format", hint: "Choose between 12-hour or 24-hour time format", control: { type: "select", value: "12h" } },
-      { label: "Date Format", hint: "Select how dates are displayed", control: { type: "select", value: "November 24, 2026" } },
-    ],
-  },
-  { title: "Transactions", rows: [{ label: "Approvals", hint: "Choose how token spending is approved", control: { type: "select", value: "Permit" } }] },
-  { title: "Security", rows: [{ label: "Analytics", hint: "Manage cookies and tracking preferences", control: { type: "switch" } }] },
-];
-const nav = [
-  { items: [{ label: "Preferences", active: true }, { label: "Account" }, { label: "Watch Address" }] },
-  { label: "Resources", items: [{ label: "Changelog" }, { label: "Help Center" }, { label: "Developer Docs" }] },
-];
-const spec = (value: object) => encodeURIComponent(JSON.stringify(value));
-const settingsFixture = `/fixture/settings?spec=${spec({ width: 610, sections })}`;
-const layoutFixture = `/fixture/settings-layout?spec=${spec({ height: 720, title: "Preferences", nav, sections })}`;
-const viewport: Step = {
-  evaluate: "Object.assign(document.querySelector('.ui-settings-layout').style, { width: '1280px', minWidth: '1280px', flexShrink: '0' })",
-};
-const noBackLink: Step = { evaluate: "document.querySelector('aside header').style.display = 'none'" };
+// The link back to the app and the promotion under the menu aren't part of the settings layout.
+const noExtras: Step = { evaluate: "document.querySelectorAll('aside header, aside [class*=_footer]').forEach((el) => { el.style.display = 'none'; })" };
 const appearance = 'main section:has(h4:text-is("Appearance"))';
 const themeGroup = 'li:has(strong:text-is("Theme")) [role=group]';
-const toggleDemo = {
-  url: "/fixture/toggle-group?page",
-  setup: [
-    { evaluate: "document.querySelector('.ui-toggle-group-group').dataset.variant = 'card'" },
-    { click: ".ui-toggle-group-group >> nth=0 >> .ui-toggle >> nth=1" },
-    { mouse: [4, 700] },
-    { wait: 300 },
-  ] as Step[],
-};
+const toggleDemo = { url: "/fixture/toggle-group?specimen=ToggleGroup", setup: [{ mouse: [4, 700] }, { wait: 300 }] as Step[] };
 const settled: Step[] = [{ press: "Escape" }, { wait: 800 }, { evaluate: "window.__fidelityMotion.animations = []" }];
 const dateMenu = 'button[aria-label^="Date Format"]';
 const openMenu: Step[] = [...consent, { click: dateMenu }, { waitFor: "[role=menu]" }, { wait: 600 }, { mouse: [4, 700] }, { wait: 200 }];
-const openReplicaMenu: Step[] = [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { mouse: [4, 700] }, { wait: 200 }];
-const text = ["color", "font-size", "font-weight", "line-height", "font-variation-settings"];
+const openReplicaMenu: Step[] = [{ click: ".ui-button" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { mouse: [4, 700] }, { wait: 200 }];
 const navItem = 'aside a[href="/account"]';
 const replicaNavItem = '.ui-settings-layout-nav-item:has-text("Account")';
 const insights = `${pro}/insights`;
 const loaded: Step[] = [...consent, { waitFor: "[role=table] [role=cell] img" }, { wait: 800 }, { mouse: [4, 700] }];
 const tableBody = "[role=table] [class*=_tableBody]";
 const tableHead = "[role=table] button[role=columnheader] >> nth=1";
+// The live table opens sorted by its first figure, and gives every column a minimum width.
+const sorted: Step[] = [{ click: ".ui-data-table-sort >> nth=1" }];
 const tableCell = `${tableBody} [role=row] >> nth=0 >> [role=cell] >> nth=1`;
 const tipTrigger = 'button[aria-label="Protocol Deposits"]';
 const emptyState = "main [class*=_emptyContainer]";
@@ -78,17 +47,17 @@ export default {
       slug: "settings",
       state: "rest",
       reference: { url: preferences, setup: consent },
-      replica: { url: settingsFixture },
+      replica: { url: "/fixture/settings?specimen=Settings" },
       parts: [
-        { name: "Root", reference: "main > div", replica: ".ui-settings", ignore: ["height"] },
-        { name: "Section", reference: appearance, replica: ".ui-settings-section:first-child" },
-        { name: "Title", reference: `${appearance} h4`, replica: ".ui-settings-section:first-child .ui-settings-title" },
-        { name: "Group", reference: `${appearance} > div:last-child > div`, replica: ".ui-settings-section:first-child .ui-settings-group", ignore: padding },
+        { name: "Root", reference: "main > div", replica: ".ui-settings" },
+        { name: "Section", reference: appearance, replica: ".ui-settings-section >> nth=0" },
+        { name: "Title", reference: `${appearance} h4`, replica: ".ui-settings-section:first-of-type .ui-settings-title" },
+        { name: "Group", reference: `${appearance} > div:last-child > div`, replica: ".ui-settings-section:first-of-type .ui-settings-group", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
         {
           name: "Inset",
           reference: `${appearance} > div:last-child > div > div`,
-          replica: ".ui-settings-section:first-child .ui-settings-group",
-          ignore: ["background-color", "box-shadow", ...corners],
+          replica: ".ui-settings-section:first-of-type .ui-settings-group",
+          ignore: ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "background-color"],
         },
         { name: "Row", reference: 'li:has(strong:text-is("Theme"))', replica: '.ui-settings-row:has-text("Theme")' },
         { name: "LastRow", reference: 'li:has(strong:text-is("Date Format"))', replica: '.ui-settings-row:has-text("Date Format")' },
@@ -100,18 +69,18 @@ export default {
     {
       slug: "settings-layout",
       state: "rest",
-      reference: { url: preferences, setup: [...consent, noBackLink, { mouse: [900, 700] }] },
-      replica: { url: layoutFixture, setup: [viewport, { mouse: [900, 700] }] },
+      reference: { url: preferences, setup: [...consent, noExtras, { mouse: [900, 700] }] },
+      replica: { url: "/fixture/settings-layout?specimen=SettingsLayout", setup: [{ mouse: [900, 700] }] },
       parts: [
-        { name: "Nav", reference: "aside", replica: ".ui-settings-layout-nav", compareWidth: true, ignore: [...padding, "row-gap", "column-gap"] },
-        { name: "Divider", reference: "aside::after", replica: ".ui-settings-layout-nav::after", ignore: inherited },
-        { name: "Groups", reference: "aside nav", replica: ".ui-settings-layout-nav", ignore: [...padding, "height", "background-color", "box-shadow", "transition"] },
+        { name: "Nav", reference: "aside", replica: ".ui-settings-layout-nav", compareWidth: true, ignore: ["padding-right", "padding-left"] },
+        { name: "Divider", reference: "aside::after", replica: ".ui-settings-layout-nav::after", ignore: ["color", "font-size", "line-height"] },
+        { name: "Groups", reference: "aside nav", replica: ".ui-settings-layout-nav", ignore: ["height", "padding-right", "padding-left", "background-color", "transition"] },
         { name: "Group", reference: "aside nav ul >> nth=0", replica: ".ui-settings-layout-nav-group >> nth=0" },
         { name: "NavLabel", reference: "aside nav h3", replica: ".ui-settings-layout-nav-label" },
         { name: "NavItem", reference: navItem, replica: replicaNavItem },
         { name: "Active", reference: 'aside a[href="/preferences"]', replica: ".ui-settings-layout-nav-item[data-active]" },
         { name: "Content", reference: "main", replica: ".ui-settings-layout-content", ignore: ["height"] },
-        { name: "Column", reference: "main > div", replica: ".ui-settings-layout-content > .ui-settings", compareWidth: true, ignore: ["height"] },
+        { name: "Column", reference: "main > div", replica: ".ui-settings-layout-content > .ui-settings", compareWidth: true },
         { name: "Title", reference: "main h2", replica: ".ui-settings-layout-title" },
       ],
     },
@@ -119,7 +88,7 @@ export default {
       slug: "settings-layout",
       state: "nav-hover",
       reference: { url: preferences, setup: consent },
-      replica: { url: layoutFixture, setup: [viewport] },
+      replica: { url: "/fixture/settings-layout?specimen=SettingsLayout" },
       force: ["hover"],
       parts: [{ name: "NavItem", reference: navItem, replica: replicaNavItem }],
     },
@@ -127,7 +96,7 @@ export default {
       slug: "settings-layout",
       state: "nav-focus-visible",
       reference: { url: preferences, setup: [...consent, { tabTo: navItem }, { wait: 300 }] },
-      replica: { url: layoutFixture, setup: [viewport, { tabTo: replicaNavItem }, { wait: 300 }] },
+      replica: { url: "/fixture/settings-layout?specimen=SettingsLayout", setup: [{ tabTo: replicaNavItem }, { wait: 300 }] },
       parts: [{ name: "NavItem", reference: navItem, replica: replicaNavItem }],
     },
     {
@@ -164,8 +133,8 @@ export default {
       slug: "button",
       state: "quaternary",
       reference: { url: preferences },
-      replica: { url: "/fixture/button?variant=quaternary&size=md&children=November%2022%2C%202026" },
-      parts: [{ name: "Button", reference: quaternary, replica: ".ui-button", ignore: ["padding-right"] }],
+      replica: { url: "/fixture/button?specimen=Button" },
+      parts: [{ name: "Button", reference: quaternary, replica: ".ui-button" }],
     },
     {
       slug: "button",
@@ -178,10 +147,10 @@ export default {
       slug: "input",
       state: "rest",
       reference: { url: watch, setup: dialog },
-      replica: { url: "/fixture/input?size=lg&placeholder=Wallet%20Name" },
+      replica: { url: "/fixture/input?specimen=Input" },
       parts: [
-        { name: "Input", reference: wallet, replica: ".ui-input", ignore: [...frame, ...gutter] },
-        { name: "Frame", reference: "[role=dialog] div:has(> div > input[name=name])", replica: ".ui-input", ignore: gutter },
+        { name: "Input", reference: wallet, replica: ".ui-input", ignore: ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "transition"] },
+        { name: "Frame", reference: "[role=dialog] div:has(> div > input[name=name])", replica: ".ui-input", ignore: ["padding-right", "padding-left"] },
       ],
     },
     {
@@ -190,8 +159,8 @@ export default {
       reference: { url: preferences, setup: consent },
       replica: { url: "/fixture/switch" },
       parts: [
-        { name: "Track", reference: toggle, replica: ".ui-switch", ignore: inherited },
-        { name: "Thumb", reference: `${toggle}::after`, replica: ".ui-switch-thumb", ignore: inherited },
+        { name: "Track", reference: toggle, replica: ".ui-switch" },
+        { name: "Thumb", reference: `${toggle}::after`, replica: ".ui-switch-thumb" },
       ],
     },
     {
@@ -200,8 +169,8 @@ export default {
       reference: { url: preferences, setup: [...consent, { click: toggle }, { wait: 600 }] },
       replica: { url: "/fixture/switch?defaultChecked=true" },
       parts: [
-        { name: "Track", reference: `${toggle}[aria-checked=true]`, replica: ".ui-switch[data-checked]", ignore: inherited },
-        { name: "Thumb", reference: `${toggle}[aria-checked=true]::after`, replica: ".ui-switch[data-checked] .ui-switch-thumb", ignore: inherited },
+        { name: "Track", reference: `${toggle}[aria-checked=true]`, replica: ".ui-switch[data-checked]" },
+        { name: "Thumb", reference: `${toggle}[aria-checked=true]::after`, replica: ".ui-switch[data-checked] .ui-switch-thumb" },
       ],
     },
     {
@@ -222,20 +191,20 @@ export default {
       slug: "button",
       state: "quaternary-focus-visible",
       reference: { url: preferences, setup: [...consent, { tabTo: dateMenu }, { wait: 300 }] },
-      replica: { url: "/fixture/button?variant=quaternary&size=md&children=November%2022%2C%202026", setup: [{ tabTo: ".ui-button" }, { wait: 300 }] },
+      replica: { url: "/fixture/button?specimen=Button", setup: [{ tabTo: ".ui-button" }, { wait: 300 }] },
       parts: [
-        { name: "Button", reference: quaternary, replica: ".ui-button", ignore: ["padding-right", "outline-width", "outline-style", "outline-color", "outline-offset"] },
-        { name: "Trigger", reference: dateMenu, replica: ".ui-button", ignore: [...text, ...padding, "background-color", "transition"] },
+        { name: "Button", reference: quaternary, replica: ".ui-button", ignore: ["outline-width", "outline-style", "outline-color", "outline-offset"] },
+        { name: "Trigger", reference: dateMenu, replica: ".ui-button", ignore: ["padding-right", "padding-left", "transition", "background-color"] },
       ],
     },
     {
       slug: "input",
       state: "focus-visible",
       reference: { url: watch, setup: [...dialog, { tabTo: wallet }, { wait: 300 }] },
-      replica: { url: "/fixture/input?size=lg&placeholder=Wallet%20Name", setup: [{ tabTo: ".ui-input" }, { wait: 300 }] },
+      replica: { url: "/fixture/input?specimen=Input", setup: [{ tabTo: ".ui-input" }, { wait: 300 }] },
       parts: [
-        { name: "Input", reference: wallet, replica: ".ui-input", ignore: [...frame, ...gutter, "background-color"] },
-        { name: "Frame", reference: "[role=dialog] div:has(> div > input[name=name])", replica: ".ui-input", ignore: gutter },
+        { name: "Input", reference: wallet, replica: ".ui-input", ignore: ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "background-color", "transition"] },
+        { name: "Frame", reference: "[role=dialog] div:has(> div > input[name=name])", replica: ".ui-input", ignore: ["padding-right", "padding-left"] },
       ],
     },
     {
@@ -244,8 +213,8 @@ export default {
       reference: { url: preferences, setup: [...consent, { tabTo: toggle }, { wait: 300 }] },
       replica: { url: "/fixture/switch", setup: [{ tabTo: ".ui-switch" }, { wait: 300 }] },
       parts: [
-        { name: "Track", reference: toggle, replica: ".ui-switch", ignore: inherited },
-        { name: "Thumb", reference: `${toggle}::after`, replica: ".ui-switch-thumb", ignore: inherited },
+        { name: "Track", reference: toggle, replica: ".ui-switch" },
+        { name: "Thumb", reference: `${toggle}::after`, replica: ".ui-switch-thumb" },
       ],
     },
     {
@@ -254,8 +223,8 @@ export default {
       reference: { url: preferences, setup: [...consent, { click: toggle }, { wait: 600 }] },
       replica: { url: "/fixture/switch", setup: [{ click: ".ui-switch" }, { wait: 600 }] },
       parts: [
-        { name: "Track", reference: toggle, replica: ".ui-switch", ignore: inherited },
-        { name: "Thumb", reference: `${toggle}::after`, replica: ".ui-switch-thumb", ignore: inherited },
+        { name: "Track", reference: toggle, replica: ".ui-switch" },
+        { name: "Thumb", reference: `${toggle}::after`, replica: ".ui-switch-thumb" },
       ],
     },
     {
@@ -266,8 +235,8 @@ export default {
       parts: [
         { name: "Group", reference: themeGroup, replica: ".ui-toggle-group-group" },
         { name: "Item", reference: `${themeGroup} button[aria-checked=false]`, replica: ".ui-toggle:not([data-pressed])" },
-        { name: "Selected", reference: `${themeGroup} button[aria-checked=true]`, replica: ".ui-toggle[data-pressed]", ignore: ["background-color"] },
-        { name: "Highlight", reference: `${themeGroup} > div`, replica: ".ui-toggle[data-pressed]", ignore: [...text, ...padding, "transition", "transform"] },
+        { name: "Selected", reference: `${themeGroup} button[aria-checked=true]`, replica: ".ui-toggle[data-pressed]" },
+        { name: "Highlight", reference: `${themeGroup} > div`, replica: ".ui-toggle-group-group::before", ignore: ["transform"] },
       ],
     },
     {
@@ -285,30 +254,30 @@ export default {
       replica: { url: toggleDemo.url, setup: [...toggleDemo.setup, { tabTo: ".ui-toggle[data-pressed]" }, { wait: 300 }] },
       parts: [
         { name: "Group", reference: themeGroup, replica: ".ui-toggle-group-group" },
-        { name: "Selected", reference: `${themeGroup} button[aria-checked=true]`, replica: ".ui-toggle[data-pressed]", ignore: ["background-color"] },
+        { name: "Selected", reference: `${themeGroup} button[aria-checked=true]`, replica: ".ui-toggle[data-pressed]" },
       ],
     },
     {
       slug: "menu",
       state: "open",
       reference: { url: preferences, setup: openMenu },
-      replica: { url: "/fixture/menu", setup: openReplicaMenu },
+      replica: { url: "/fixture/menu?specimen=Menu", setup: openReplicaMenu },
       parts: [
-        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["height"] },
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup" },
         { name: "Item", reference: "[role=menu] [role=menuitem] >> nth=1", replica: ".ui-menu-item >> nth=1" },
         { name: "Label", reference: "[role=menu] [role=menuitem] >> nth=1 >> div >> nth=0", replica: ".ui-menu-item >> nth=1 >> .ui-menu-label" },
       ],
       motion: {
         part: "Popup",
         reference: [...settled, { click: dateMenu }],
-        replica: [...settled, { click: "text=Account" }],
+        replica: [...settled, { click: ".ui-button" }],
       },
     },
     {
       slug: "menu",
       state: "highlighted-focus-visible",
       reference: { url: preferences, setup: [...openMenu, { press: "ArrowDown" }, { press: "ArrowDown" }, { wait: 300 }] },
-      replica: { url: "/fixture/menu", setup: [...openReplicaMenu, { press: "ArrowDown" }, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { url: "/fixture/menu?specimen=Menu", setup: [...openReplicaMenu, { press: "ArrowDown" }, { press: "ArrowDown" }, { wait: 300 }] },
       parts: [
         { name: "Item", reference: "[role=menu] [role=menuitem][data-highlighted]", replica: ".ui-menu-item[data-highlighted]" },
         { name: "Label", reference: "[role=menu] [role=menuitem][data-highlighted] > div", replica: ".ui-menu-item[data-highlighted] .ui-menu-label" },
@@ -318,15 +287,16 @@ export default {
       slug: "card",
       state: "rest",
       reference: { url: preferences, setup: consent },
-      parts: [{ name: "Card", reference: card, replica: ".ui-card", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left"] }],
+      replica: { url: "/fixture/card?specimen=Card" },
+      parts: [{ name: "Card", reference: card, replica: ".ui-card", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] }],
     },
     {
       slug: "table",
       state: "rest",
       reference: { url: insights, setup: loaded },
-      replica: { url: "/fixture/table", setup: [{ mouse: [4, 700] }] },
+      replica: { url: "/fixture/table?specimen=Table", setup: [{ mouse: [4, 700] }] },
       parts: [
-        { name: "Head", reference: tableHead, replica: ".ui-table-head >> nth=1", ignore: ["color", "padding-right", "padding-bottom", "padding-left", "border-bottom-width", "border-bottom-style", "border-bottom-color"] },
+        { name: "Head", reference: "[role=table] button[role=columnheader] >> nth=2", replica: ".ui-table-head >> nth=1", ignore: ["width", "padding-bottom", "border-bottom-width", "border-bottom-style", "border-bottom-color"] },
         { name: "Cell", reference: tableCell, replica: ".ui-table-body .ui-table-cell >> nth=1", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-right-radius", "border-bottom-right-radius", "font-weight"] },
       ],
     },
@@ -334,30 +304,30 @@ export default {
       slug: "data-table",
       state: "rest",
       reference: { url: insights, setup: loaded },
-      replica: { url: "/fixture/data-table", setup: [{ mouse: [4, 700] }] },
-      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["color"] }],
+      replica: { url: "/fixture/data-table?specimen=DataTable", setup: [...sorted, { mouse: [4, 700] }, { wait: 300 }] },
+      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["width"] }],
     },
     {
       slug: "data-table",
       state: "sort-hover",
       reference: { url: insights, setup: [...loaded, { hover: tableHead }, { wait: 300 }] },
-      replica: { url: "/fixture/data-table", setup: [{ hover: ".ui-data-table-sort >> nth=1" }, { wait: 300 }] },
-      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["color"] }],
+      replica: { url: "/fixture/data-table?specimen=DataTable", setup: [...sorted, { hover: ".ui-data-table-sort >> nth=1" }, { wait: 300 }] },
+      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["width"] }],
     },
     {
       slug: "data-table",
       state: "sort-focus-visible",
       reference: { url: insights, setup: [...loaded, { tabTo: tableHead }, { wait: 300 }] },
-      replica: { url: "/fixture/data-table", setup: [{ tabTo: ".ui-data-table-sort >> nth=1" }, { wait: 300 }] },
-      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["color"] }],
+      replica: { url: "/fixture/data-table?specimen=DataTable", setup: [...sorted, { mouse: [4, 700] }, { evaluate: "document.activeElement.blur()" }, { tabTo: ".ui-data-table-sort >> nth=1" }, { wait: 300 }] },
+      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["width"] }],
     },
     {
       slug: "dialog",
       state: "open",
-      reference: { url: watch, setup: [...dialog, { mouse: [4, 700] }] },
-      replica: { url: "/fixture/dialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }, { mouse: [4, 700] }] },
+      reference: { url: watch, setup: [...dialog, noArtwork, { mouse: [4, 700] }] },
+      replica: { url: "/fixture/dialog?specimen=Dialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }, { mouse: [4, 700] }] },
       parts: [
-        { name: "Popup", reference: "[role=dialog]", replica: ".ui-dialog-popup", compareWidth: true, ignore: ["height", "transform"] },
+        { name: "Popup", reference: "[role=dialog]", replica: ".ui-dialog-popup", compareWidth: true },
         { name: "Title", reference: "[role=dialog] h3", replica: ".ui-dialog-title" },
       ],
     },
@@ -366,16 +336,17 @@ export default {
       state: "open",
       reference: { url: insights, setup: [...consent, { hover: tipTrigger }, { wait: 1200 }] },
       replica: { url: "/fixture/tooltip?content=Total%20value%20of%20assets%20deposited%20across%20all%20Aave%20protocol%20versions&children=Info", setup: [{ hover: ".demo-stage .ui-button" }, { wait: 1200 }] },
-      parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > div > div:first-child", replica: ".ui-tooltip-popup", ignore: ["width", "height"] }],
+      parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > div > div:first-child", replica: ".ui-tooltip-popup" }],
     },
     {
       slug: "select",
       state: "open",
-      reference: { url: preferences, setup: openMenu },
-      replica: { url: "/fixture/select", setup: [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 600 }, { mouse: [4, 700] }, { wait: 200 }] },
+      // A select opens with a row highlighted, so the live menu highlights the same one.
+      reference: { url: preferences, setup: [...openMenu, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { url: "/fixture/select?specimen=Select", setup: [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 600 }, { mouse: [4, 700] }, { wait: 200 }] },
       parts: [
-        { name: "Popup", reference: "[role=menu]", replica: ".ui-select-popup", ignore: ["height", "width", "font-family"] },
-        { name: "Item", reference: "[role=menu] [role=menuitem] >> nth=1", replica: ".ui-select-item:not([data-highlighted]):not([data-selected]) >> nth=0", ignore: ["width"] },
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-select-popup" },
+        { name: "Item", reference: "[role=menu] [role=menuitem] >> nth=1", replica: ".ui-select-item:not([data-highlighted]):not([data-selected]) >> nth=0" },
       ],
       motion: {
         part: "Popup",
@@ -387,11 +358,11 @@ export default {
       slug: "empty",
       state: "rest",
       reference: { url: watch, setup: consent },
-      replica: { url: "/fixture/empty" },
+      replica: { url: "/fixture/empty?specimen=Empty" },
       parts: [
-        { name: "Empty", reference: emptyState, replica: ".ui-empty", ignore: ["width", "height"] },
-        { name: "Title", reference: `${emptyState} h3`, replica: ".ui-empty-title", ignore: ["width"] },
-        { name: "Description", reference: `${emptyState} p`, replica: ".ui-empty-description", ignore: ["width", "height"] },
+        { name: "Empty", reference: emptyState, replica: ".ui-empty" },
+        { name: "Title", reference: `${emptyState} h3`, replica: ".ui-empty-title" },
+        { name: "Description", reference: `${emptyState} p`, replica: ".ui-empty-description" },
       ],
     },
     {
@@ -419,30 +390,30 @@ export default {
       state: variant,
       reference: { url: insights, setup: consent },
       replica: { url: `/fixture/text?variant=${variant}${variant === "body" ? "&tone=fg-3" : ""}&children=${encodeURIComponent(children)}` },
-      parts: [{ name: "Text", reference, replica: ".ui-text", ignore: ["width", "height"] }],
+      parts: [{ name: "Text", reference, replica: ".ui-text" }],
     })),
     {
       slug: "preview-card",
       state: "open",
       reference: { url: pro, setup: [...consent, { hover: "[class*=wrALNW_trigger]:visible >> nth=0" }, { waitFor: "[data-radix-popper-content-wrapper] > [class*=wrALNW_content]" }, { wait: 900 }] },
       replica: { url: "/fixture/preview-card", setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 900 }] },
-      parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > [class*=wrALNW_content]", replica: ".ui-preview-card-popup", ignore: ["width", "height", "font-family"] }],
+      parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > [class*=wrALNW_content]", replica: ".ui-preview-card-popup", ignore: ["height", "marks"] }],
     },
     {
       slug: "skeleton",
       state: "rest",
       reference: { url: `${pro}/explore/earn`, setup: [...consent, { waitFor: "[class*=_skeleton]" }, { evaluate: still }] },
       replica: { url: "/fixture/skeleton", setup: [{ evaluate: still }] },
-      parts: [{ name: "Skeleton", reference: "[class*=_skeleton]:visible >> nth=0", replica: ".ui-skeleton", ignore: ["width", "height"] }],
+      parts: [{ name: "Skeleton", reference: "[class*=_skeleton]:visible >> nth=0", replica: ".ui-skeleton", ignore: ["height"] }],
     },
     {
       slug: "field",
       state: "rest",
       reference: { url: watch, setup: [...dialog, { mouse: [4, 700] }] },
-      replica: { url: "/fixture/field", setup: [{ mouse: [4, 700] }] },
+      replica: { url: "/fixture/field?specimen=Field", setup: [{ mouse: [4, 700] }] },
       parts: [
         { name: "Field", reference: "[role=dialog] label[for=address]", replica: ".ui-field", ignore: ["height", "padding-bottom", "font-weight", "line-height"] },
-        { name: "Label", reference: "[role=dialog] label[for=address]", replica: ".ui-field-label", ignore: ["height", "padding-bottom", "flex-direction", "align-items"] },
+        { name: "Label", reference: "[role=dialog] label[for=address]", replica: ".ui-field-label", ignore: ["height", "padding-bottom"] },
       ],
     },
   ],

@@ -398,7 +398,7 @@ export default {
       slug: "tooltip",
       state: "open",
       reference: { setup: [...rest, { hover: actions }, { waitFor: '[role=dialog]:text-is("Page settings & actions")' }, { wait: 400 }] },
-      replica: { setup: [{ hover: '.demo-stage .ui-button:text-is("Search")' }, { waitFor: ".ui-tooltip-popup" }, { wait: 400 }] },
+      replica: { setup: [{ hover: '.demo-stage .ui-button:has(:text-is("Search"))' }, { waitFor: ".ui-tooltip-popup" }, { wait: 400 }] },
       parts: [{ name: "Popup", reference: '[role=dialog]:text-is("Page settings & actions")', replica: ".ui-tooltip-popup", ignore: ["transition"] }],
     },
     {
@@ -610,7 +610,7 @@ export default {
       slug: "tooltip",
       state: "action",
       reference: { setup: [...chat, { hover: copyResponse }, { waitFor: copyTip }, { wait: 400 }] },
-      replica: { setup: [{ hover: '.demo-stage .ui-button:text-is("Search")' }, { waitFor: ".ui-tooltip-popup" }, { wait: 400 }] },
+      replica: { setup: [{ hover: '.demo-stage .ui-button:has(:text-is("Search"))' }, { waitFor: ".ui-tooltip-popup" }, { wait: 400 }] },
       parts: [{ name: "Popup", reference: copyTip, replica: ".ui-tooltip-popup", ignore: ["transition"] }],
     },
     {

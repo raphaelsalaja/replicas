@@ -4,7 +4,7 @@
   "state": "solid-focus-visible",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/sign-in",
-  "capturedAt": "2026-11-24T02:22:56.436Z",
+  "capturedAt": "2026-12-16T05:40:42.697Z",
   "parts": {
     "Button": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(255, 255, 255, 1) 0px 0px 0px 1px, rgba(255, 255, 255, 0.071) 0px 1px 1px 0px inset, rgba(34, 42, 53, 0.2) 0px 2px 3px 0px, rgba(0, 0, 0, 0.239) 0px 1px 1px 0px, rgba(255, 255, 255, 0.15) 0px 0px 0px 4px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "linear-gradient(rgba(255, 255, 255, 0.11) 0%, rgba(0, 0, 0, 0) 100%)",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(0, 0, 0, 1)",
           "font-size": "13px",
           "font-weight": "500",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,46 @@
       },
       "fonts": [
         ".SF NS"
+      ],
+      "ground": "rgb(33, 33, 38)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Continue",
+          "lines": 1,
+          "x": 121.08,
+          "y": 7,
+          "width": 55.83,
+          "height": 16,
+          "styles": {
+            "color": "rgba(0, 0, 0, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 190.13,
+          "y": 13.25,
+          "width": 5,
+          "height": 6,
+          "styles": {
+            "ink": "rgba(0, 0, 0, 1)",
+            "opacity": "0.62"
+          },
+          "shape": "587400000000988973000000988988920000988988986200988988988951988988988987988988988987988988988951988988986200988988810000988962000000487400000000",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" style=\"fill: none; stroke: none;\"><path d=\"M9.5 8.25 6 6v4.5l3.5-2.25Z\" style=\"fill: rgb(0, 0, 0); stroke: rgb(0, 0, 0); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        }
       ]
     }
   }

@@ -4,15 +4,15 @@
   "state": "ghost-xs-disabled",
   "theme": "light",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-25T05:09:15.998Z",
+  "capturedAt": "2026-12-16T03:42:29.809Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 101.48,
+        "width": 100.59,
         "height": 24
       },
       "styles": {
-        "width": "101.484px",
+        "width": "100.594px",
         "height": "24px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(245, 245, 245, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 0.151)",
         "font-size": "12px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Performance",
+          "lines": 1,
+          "x": 8,
+          "y": 4,
+          "width": 70.59,
+          "height": 15,
+          "styles": {
+            "color": "rgba(0, 0, 0, 0.151)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

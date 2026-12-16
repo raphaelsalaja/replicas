@@ -20,6 +20,19 @@
     letter-spacing: normal;
   }
 
+  .ui-command-palette-footer .ui-kbd {
+    min-width: 0;
+    height: auto;
+    padding: 2px 6px;
+    border: 1px solid var(--color-kumo-hairline);
+    box-shadow: none;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-feature-settings: normal;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: calc(4 / 3);
+  }
+
   .ui-kbd:is([data-size="sm"], [data-size="small"]) {
     min-width: 16px;
     height: 16px;

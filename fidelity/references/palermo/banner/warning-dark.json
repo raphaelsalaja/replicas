@@ -4,7 +4,7 @@
   "state": "warning",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/banner",
-  "capturedAt": "2026-11-24T03:47:06.631Z",
+  "capturedAt": "2026-12-16T03:35:33.446Z",
   "parts": {
     "Banner": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(68, 19, 6, 0.7)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,69 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(23, 22, 21)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 14.25,
+          "y": 14.38,
+          "width": 13.5,
+          "height": 12,
+          "styles": {
+            "ink": "rgba(255, 137, 4, 1)",
+            "opacity": "1"
+          },
+          "shape": "000038830000000194491000000660066000002920029200007605506700039105501930085005500580381001100183740006600047830002200038673333333376169999999961",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M12 8.8846V11.9192M12 15H12.01M9.48223 4.43254L3.45153 14.3633C2.22395 16.3848 3.64405 19 5.9693 19H18.0307C20.3559 19 21.7761 16.3848 20.5485 14.3633L14.5178 4.43254C13.3578 2.52249 10.6422 2.52249 9.48223 4.43254ZM12.25 15C12.25 15.1381 12.1381 15.25 12 15.25C11.8619 15.25 11.75 15.1381 11.75 15C11.75 14.8619 11.8619 14.75 12 14.75C12.1381 14.75 12.25 14.8619 12.25 15Z\" style=\"fill: none; stroke: rgb(255, 137, 4); stroke-width: 2px; stroke-linecap: round;\"/></g></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Shopify is not enabled for this organization",
+          "lines": 1,
+          "x": 37,
+          "y": 14,
+          "width": 265.95,
+          "height": 16,
+          "styles": {
+            "color": "rgba(236, 235, 233, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Switch to an organization with Shopify enabled, or contact your administrator.",
+          "lines": 1,
+          "x": 37,
+          "y": 34,
+          "width": 476.5,
+          "height": 16,
+          "styles": {
+            "color": "rgba(236, 235, 233, 0.7)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Title": {
@@ -112,6 +178,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -122,6 +190,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -179,6 +248,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 0.7)",
         "font-size": "13px",
         "font-weight": "400",
@@ -189,6 +260,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

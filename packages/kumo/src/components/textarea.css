@@ -6,7 +6,7 @@
     display: block;
     width: 100%;
     min-width: 0;
-    height: calc(4 * 21px + 16px);
+    height: calc(3 * 21px + 16px);
     margin: 0;
     padding: 8px 12px;
     border: 0;
@@ -17,6 +17,7 @@
     font-family: inherit;
     font-size: 14px;
     font-weight: 400;
+    font-feature-settings: inherit;
     line-height: 1.5;
     letter-spacing: inherit;
     resize: none;

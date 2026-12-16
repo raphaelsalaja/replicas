@@ -4,7 +4,7 @@
   "state": "hover",
   "theme": "dark",
   "source": "https://vercel.com/geist/textarea",
-  "capturedAt": "2026-12-15T15:17:29.163Z",
+  "capturedAt": "2026-12-16T02:40:34.604Z",
   "parts": {
     "Frame": {
       "box": {
@@ -72,7 +72,9 @@
         "children": 1,
         "text": false
       },
-      "fonts": [],
+      "fonts": [
+        "Geist"
+      ],
       "ground": "rgb(10, 10, 10)",
       "marks": [
         {

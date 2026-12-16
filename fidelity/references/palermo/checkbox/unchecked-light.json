@@ -4,7 +4,7 @@
   "state": "unchecked",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/checkbox",
-  "capturedAt": "2026-11-24T03:46:27.467Z",
+  "capturedAt": "2026-12-16T03:28:30.049Z",
   "parts": {
     "Box": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 24, 26, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,9 @@
         "children": 0,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(255, 255, 255)",
+      "marks": []
     }
   }
 }

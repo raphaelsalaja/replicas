@@ -55,7 +55,7 @@
       }
     }
 
-    &:last-child {
+    &:last-child:hover {
       & > :first-child {
         border-bottom-left-radius: var(--clerk-radius-lg);
       }

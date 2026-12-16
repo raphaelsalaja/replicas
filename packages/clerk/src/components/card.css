@@ -59,11 +59,18 @@
   .ui-card:has(> .ui-card-footer) > :nth-last-child(2) {
     position: relative;
     z-index: 1;
+    margin-inline: -1px;
     border-radius: 0 0 var(--clerk-radius-lg) var(--clerk-radius-lg);
     box-shadow:
       var(--clerk-shadow-card-content),
       0 0 0 1px var(--clerk-neutral-50);
     clip-path: inset(0 -8px -8px);
+
+    &:first-child {
+      margin-top: -1px;
+      border-radius: var(--clerk-radius-lg);
+      clip-path: none;
+    }
   }
 
   .ui-card-footer {

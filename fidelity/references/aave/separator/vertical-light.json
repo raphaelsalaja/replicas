@@ -4,7 +4,7 @@
   "state": "vertical",
   "theme": "light",
   "source": "https://pro.aave.com/insights",
-  "capturedAt": "2026-11-24T14:59:18.349Z",
+  "capturedAt": "2026-12-16T05:23:46.496Z",
   "parts": {
     "Separator": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0.06)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 0, 0, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,9 @@
         "children": 0,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "color(display-p3 0.980392 0.980392 0.980392)",
+      "marks": []
     }
   }
 }

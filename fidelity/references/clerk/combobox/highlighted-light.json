@@ -4,7 +4,7 @@
   "state": "highlighted",
   "theme": "light",
   "source": "https://clerk.com/docs/nextjs/getting-started/quickstart",
-  "capturedAt": "2026-11-24T13:53:20.354Z",
+  "capturedAt": "2026-12-16T05:50:03.712Z",
   "parts": {
     "Item": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(19, 19, 22, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(247, 247, 248, 1)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(19, 19, 22, 1)",
           "font-size": "13px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -131,6 +137,78 @@
       },
       "fonts": [
         ""
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "div::before",
+          "x": 0,
+          "y": 1,
+          "width": 246.2,
+          "height": 26,
+          "styles": {
+            "background-color": "rgba(247, 247, 248, 1)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(217, 217, 222, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(217, 217, 222, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(217, 217, 222, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(217, 217, 222, 1)",
+            "border-top-left-radius": "4px",
+            "border-top-right-radius": "4px",
+            "border-bottom-right-radius": "4px",
+            "border-bottom-left-radius": "4px"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Next.js",
+          "lines": 1,
+          "x": 34,
+          "y": 6,
+          "width": 41.27,
+          "height": 15,
+          "styles": {
+            "color": "rgba(19, 19, 22, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 225.75,
+          "y": 9.5,
+          "width": 9,
+          "height": 9,
+          "styles": {
+            "ink": "rgba(0, 0, 0, 1)",
+            "opacity": "1"
+          },
+          "shape": "000000000077000000000597000000001992000000007950000000039810000000089400771000597000897101992000189717950000018989810000001899400000000187000000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M12.1359 3.60688C12.4911 3.81999 12.6062 4.28069 12.3931 4.63587L7.89312 12.1359C7.7743 12.3339 7.57086 12.4662 7.34164 12.4944C7.11242 12.5226 6.88298 12.4436 6.71967 12.2803L3.71967 9.28033C3.42678 8.98744 3.42678 8.51256 3.71967 8.21967C4.01256 7.92678 4.48744 7.92678 4.78033 8.21967L7.1011 10.5404L11.1069 3.86413C11.32 3.50894 11.7807 3.39377 12.1359 3.60688Z\" style=\"fill: rgb(0, 0, 0); stroke: none; fill-rule: evenodd; clip-rule: evenodd;\"/></svg>"
+        }
       ]
     }
   }

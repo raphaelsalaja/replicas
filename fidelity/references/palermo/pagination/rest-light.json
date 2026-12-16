@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://palermo.tryprofound.com/docs/pagination",
-  "capturedAt": "2026-11-24T14:54:40.007Z",
+  "capturedAt": "2026-12-16T03:29:08.583Z",
   "parts": {
     "Button": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.02) 0px 1px 2px 0px, rgba(0, 0, 0, 0.02) 0px 2px 4px 0px, rgba(0, 0, 0, 0.051) 0px 0px 0px 1px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(24, 24, 26, 1)",
         "font-size": "12px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,24 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 6.75,
+          "y": 7.88,
+          "width": 10.5,
+          "height": 8.25,
+          "styles": {
+            "ink": "rgba(24, 24, 26, 1)",
+            "opacity": "1"
+          },
+          "shape": "000182000000000681000000005930000000038400000000297000000000788888888887899888888887187000000000039600000000004830000000000792000000000061000000",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M10 6L4 12L10 18\" style=\"fill: none; stroke: rgb(24, 24, 26); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M5 12H20\" style=\"fill: none; stroke: rgb(24, 24, 26); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/></g></svg>"
+        }
+      ]
     }
   }
 }

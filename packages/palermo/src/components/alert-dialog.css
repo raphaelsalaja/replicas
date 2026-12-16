@@ -13,6 +13,8 @@
   }
 
   .ui-alert-dialog-popup {
+    --ghost-text: var(--popup-text);
+    --chip-text: var(--popup-text);
     box-sizing: border-box;
     position: fixed;
     top: 50%;

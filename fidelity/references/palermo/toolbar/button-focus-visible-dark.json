@@ -4,7 +4,7 @@
   "state": "button-focus-visible",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/toolbar",
-  "capturedAt": "2026-11-24T04:15:35.339Z",
+  "capturedAt": "2026-12-16T03:29:00.401Z",
   "parts": {
     "Button": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(56, 55, 53, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,24 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(23, 22, 21)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 9.25,
+          "y": 8,
+          "width": 9.38,
+          "height": 12,
+          "styles": {
+            "ink": "rgba(236, 235, 233, 1)",
+            "opacity": "1"
+          },
+          "shape": "589999987200973333348940960000000780960000000691960000002870986676669820986676668971960000000396960000000079960000000188973333334883589999999620",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M4 7.33268C4 7.70088 4.29848 7.99935 4.66667 7.99935H8.66667C10.1394 7.99935 11.3333 6.80542 11.3333 5.33268C11.3333 3.85992 10.1394 2.66602 8.66667 2.66602H4.66667C4.29848 2.66602 4 2.9645 4 3.33268V7.33268Z\" style=\"fill: none; stroke: rgb(236, 235, 233); stroke-width: 1.33333px; stroke-linecap: square; stroke-linejoin: round;\"/> <path d=\"M8.66667 8H9.33333C10.8061 8 12 9.19393 12 10.6667C12 12.1394 10.8061 13.3333 9.33333 13.3333H4.66667C4.29848 13.3333 4 13.0349 4 12.6667V8\" style=\"fill: none; stroke: rgb(236, 235, 233); stroke-width: 1.33333px; stroke-linecap: square; stroke-linejoin: round;\"/></g></svg>"
+        }
+      ]
     }
   }
 }

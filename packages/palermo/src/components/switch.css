@@ -14,7 +14,9 @@
     background-color: var(--switch-bg);
     cursor: pointer;
     outline: none;
-    transition: background-color var(--default-transition-duration) var(--default-transition-timing-function);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-checked]) {

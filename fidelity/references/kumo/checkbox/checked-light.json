@@ -4,7 +4,7 @@
   "state": "checked",
   "theme": "light",
   "source": "https://kumo-ui.com/components/checkbox",
-  "capturedAt": "2026-11-24T03:58:34.367Z",
+  "capturedAt": "2026-12-16T02:42:15.851Z",
   "parts": {
     "Box": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(6, 6, 6, 1) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(6, 6, 6, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(23, 23, 23, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(23, 23, 23, 1)",
           "font-size": "14px",
           "font-weight": "400",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -129,7 +135,24 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "oklch(0.9875 0 0)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 3.25,
+          "y": 4.75,
+          "width": 9.88,
+          "height": 7.25,
+          "styles": {
+            "ink": "rgba(245, 245, 245, 1)",
+            "opacity": "1"
+          },
+          "shape": "000000000046000000000296000000001891000000007830000000049400200000276000960000882000693005930000088239600000028888000000003982000000000430000000",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" style=\"fill: rgb(245, 245, 245); stroke: none;\"><path d=\"M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z\" style=\"fill: rgb(245, 245, 245); stroke: none;\"/></svg>"
+        }
+      ]
     },
     "Indicator": {
       "box": {
@@ -170,6 +193,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -180,6 +205,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

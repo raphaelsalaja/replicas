@@ -38,6 +38,8 @@
   }
 
   .ui-autocomplete-popup {
+    --list-height: var(--available-height);
+
     box-sizing: border-box;
     width: var(--anchor-width);
     min-width: 248px;
@@ -65,7 +67,7 @@
 
   .ui-autocomplete-list {
     box-sizing: border-box;
-    max-height: min(320px, var(--available-height));
+    max-height: min(320px, var(--list-height));
     padding: 5px;
     overflow-y: auto;
     overscroll-behavior: contain;

@@ -252,7 +252,7 @@ export default {
       themes,
       state: "open-highlighted",
       reference: { url: products, setup: [...consent, { focus: createMenu }, { press: "Enter" }, { waitFor: menuLayer }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
-      replica: { setup: [{ focus: "text=Account" }, { press: "Enter" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { setup: [{ focus: '.ui-button:has-text("Account")' }, { press: "Enter" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
       parts: [{ name: "Highlighted", reference: `${menuLayer} [role=menuitem]:focus`, replica: ".ui-menu-item[data-highlighted]", ignore: ["color"] }],
     },
     {

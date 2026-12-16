@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "dark",
   "source": "https://previews.clerkstage.dev/organization-profile",
-  "capturedAt": "2026-11-24T02:24:10.023Z",
+  "capturedAt": "2026-12-16T05:42:35.732Z",
   "parts": {
     "Frame": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(255, 255, 255, 0.28) 0px 0px 0px 1px, rgba(255, 255, 255, 0.11) 0px 0px 1px 0px, rgba(255, 255, 255, 0.15) 0px 0px 0px 4px",
         "background-color": "rgba(38, 38, 43, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,35 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [
+        ".SF NS"
+      ],
+      "ground": "rgb(33, 33, 38)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "input",
+          "text": "example@email.com, example2@email.com",
+          "lines": 1,
+          "x": 12,
+          "y": 8,
+          "width": 263.16,
+          "height": 16,
+          "styles": {
+            "color": "rgba(255, 255, 255, 0.65)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

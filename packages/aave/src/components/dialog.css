@@ -55,4 +55,12 @@
     font-weight: var(--font-weight-medium);
     line-height: 1.2;
   }
+
+  .ui-dialog-description {
+    margin: 0;
+    color: var(--fg-3);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 19px;
+  }
 }

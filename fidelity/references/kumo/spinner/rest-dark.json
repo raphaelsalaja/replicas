@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "dark",
   "source": "https://kumo-ui.com/components/loader",
-  "capturedAt": "2026-11-24T12:30:11.324Z",
+  "capturedAt": "2026-12-16T02:58:07.850Z",
   "parts": {
     "Spinner": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(245, 245, 245, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -66,10 +69,27 @@
       },
       "pseudo": {},
       "layout": {
-        "children": 2,
+        "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "oklch(0.1 0 0)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 20.5,
+          "y": 11,
+          "width": 2,
+          "height": 2,
+          "styles": {
+            "ink": "rgba(245, 245, 245, 1)",
+            "opacity": "1"
+          },
+          "shape": "213999987511245955955910355955955930999999999994955955955954955955955955999999999998855955955953655955955951499999999931113955955410111545932110",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Loading\" style=\"fill: rgb(0, 0, 0); stroke: rgb(245, 245, 245);\"><circle cx=\"12\" cy=\"12\" r=\"9.5\" style=\"fill: none; stroke: rgb(245, 245, 245); stroke-width: 2px; stroke-linecap: round; stroke-dasharray: 0px, 150px; transform: matrix(1, 0, 0, 1, 0, 0);\"><animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 12 12\" to=\"360 12 12\" dur=\"2s\" repeatCount=\"indefinite\" style=\"fill: none; stroke: rgb(245, 245, 245); stroke-width: 2px; stroke-linecap: round; stroke-dasharray: 0px, 150px;\"/><animate attributeName=\"stroke-dasharray\" values=\"0 150;42 150;42 150\" keyTimes=\"0;0.5;1\" dur=\"1.5s\" repeatCount=\"indefinite\" style=\"fill: none; stroke: rgb(245, 245, 245); stroke-width: 2px; stroke-linecap: round; stroke-dasharray: 0px, 150px;\"/><animate attributeName=\"stroke-dashoffset\" values=\"0;-16;-59\" keyTimes=\"0;0.5;1\" dur=\"1.5s\" repeatCount=\"indefinite\" style=\"fill: none; stroke: rgb(245, 245, 245); stroke-width: 2px; stroke-linecap: round; stroke-dasharray: 0px, 150px;\"/></circle><circle cx=\"12\" cy=\"12\" r=\"9.5\" style=\"fill: none; stroke: rgb(245, 245, 245); stroke-width: 2px; stroke-linecap: round; opacity: 0.1;\"/></svg>"
+        }
+      ]
     }
   }
 }

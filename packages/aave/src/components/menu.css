@@ -99,7 +99,7 @@
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    margin-left: 16px;
+    margin-left: 18px;
     color: var(--fg-4);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);

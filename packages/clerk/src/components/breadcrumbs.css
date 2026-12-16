@@ -47,11 +47,18 @@
 
   .ui-breadcrumbs-separator {
     display: inline-flex;
-    color: var(--clerk-neutral-400);
+    color: var(--clerk-docs-crumb-separator);
 
     & svg {
       width: 10px;
       height: 20px;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7.5.5-5 9'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+
+      & > * {
+        display: none;
+      }
     }
   }
 }

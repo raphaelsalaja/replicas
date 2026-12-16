@@ -4,7 +4,7 @@
   "state": "neutral",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/banner",
-  "capturedAt": "2026-11-24T03:47:09.177Z",
+  "capturedAt": "2026-12-16T03:35:33.448Z",
   "parts": {
     "Banner": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(30, 29, 28, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,69 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(23, 22, 21)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 14.38,
+          "y": 14.38,
+          "width": 13.25,
+          "height": 13.25,
+          "styles": {
+            "ink": "rgba(117, 115, 111, 1)",
+            "opacity": "1"
+          },
+          "shape": "001588984000028731248810186000000680570005500084830003100047820027500037920006600038840006600057580005500193086000001770018842359710000477874000",
+          "svg": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><g style=\"fill: none; stroke: none;\"><path d=\"M11 11H12V16M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z\" style=\"fill: none; stroke: rgb(117, 115, 111); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;\"/><path d=\"M12 7.25C11.5858 7.25 11.25 7.58579 11.25 8C11.25 8.41421 11.5858 8.75 12 8.75C12.4142 8.75 12.75 8.41421 12.75 8C12.75 7.58579 12.4142 7.25 12 7.25Z\" style=\"fill: rgb(117, 115, 111); stroke: rgb(117, 115, 111); stroke-width: 0.5px;\"/></g></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Migrated from Projects v1",
+          "lines": 1,
+          "x": 37,
+          "y": 14,
+          "width": 158.58,
+          "height": 16,
+          "styles": {
+            "color": "rgba(236, 235, 233, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Tasks became suggestions, chats were moved over read-only, and the report was added as context.",
+          "lines": 2,
+          "x": 37,
+          "y": 34,
+          "width": 503.25,
+          "height": 34,
+          "styles": {
+            "color": "rgba(170, 168, 165, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Title": {
@@ -112,6 +178,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -122,6 +190,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -179,6 +248,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(170, 168, 165, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -189,6 +260,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

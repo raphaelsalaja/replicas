@@ -44,6 +44,8 @@
   }
 
   .ui-autocomplete-popup {
+    --list-height: var(--available-height);
+
     box-sizing: border-box;
     min-width: max(224px, var(--anchor-width));
     max-width: var(--available-width);
@@ -67,11 +69,32 @@
       translate: 0 -2px;
     }
 
+    /* The edges fade while there is more to scroll to past them. A list that fits has no scroll timeline, so neither shows. */
+    timeline-scope: --clerk-autocomplete-list;
+
+    &::before,
     &::after {
       content: "";
       position: sticky;
-      bottom: 0;
       z-index: 10;
+      display: block;
+      height: 16px;
+      opacity: 0;
+      pointer-events: none;
+      animation: clerk-listbox-fade linear both;
+      animation-timeline: --clerk-autocomplete-list;
+    }
+
+    &::before {
+      top: 0;
+      margin-bottom: -16px;
+      background-image: linear-gradient(in oklab, var(--clerk-docs-listbox-fade) 0%, transparent 100%);
+      animation-direction: reverse;
+    }
+
+    &::after {
+      bottom: 0;
+      margin-top: -16px;
       background-image: linear-gradient(to top in oklab, var(--clerk-docs-listbox-fade) 0%, transparent 100%);
       transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -79,10 +102,11 @@
 
   .ui-autocomplete-list {
     box-sizing: border-box;
+    scroll-timeline: --clerk-autocomplete-list block;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    max-height: min(320px, var(--available-height));
+    max-height: min(320px, var(--list-height));
     padding: 2px;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -103,7 +127,7 @@
     gap: 6px;
     padding: 4px 8px;
     border-radius: var(--clerk-radius-sm);
-    color: var(--clerk-foreground);
+    color: var(--clerk-docs-crumb-hover);
     line-height: 20px;
     cursor: pointer;
     user-select: none;

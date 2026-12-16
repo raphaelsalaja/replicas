@@ -4,7 +4,7 @@
   "state": "ghost-xs-focus-visible",
   "theme": "dark",
   "source": "https://visitors.now/s/godly.website",
-  "capturedAt": "2026-11-24T02:11:53.256Z",
+  "capturedAt": "2026-12-16T03:44:30.470Z",
   "parts": {
     "Button": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 20, 31, 1) 0px 0px 0px 4px, rgba(8, 5, 71, 1) 0px 0px 0px 6px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(204, 207, 255, 0.141)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(187, 188, 195, 1)",
         "font-size": "12px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Open Runde Medium"
+      ],
+      "ground": "rgb(20, 20, 31)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Realtime",
+          "lines": 1,
+          "x": 8,
+          "y": 4,
+          "width": 47.08,
+          "height": 15,
+          "styles": {
+            "color": "rgba(187, 188, 195, 1)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "-0.32px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 62.5,
+          "y": 7.38,
+          "width": 5.25,
+          "height": 9.25,
+          "styles": {
+            "ink": "rgba(187, 188, 195, 1)",
+            "opacity": "1"
+          },
+          "shape": "998100000000479761000000006797400000000178963000000002989510000000049893000000159993000004989410000298951000017896300000679740000000876100000000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none; stroke: none;\"><path d=\"M6 12L10 8L6 4\" style=\"fill: none; stroke: rgb(187, 188, 195); stroke-width: 1.25px; stroke-linecap: round; stroke-linejoin: round;\"/></svg>"
+        }
       ]
     }
   }

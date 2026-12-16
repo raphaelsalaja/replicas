@@ -4,15 +4,15 @@
   "state": "tertiary-xl",
   "theme": "dark",
   "source": "https://pro.aave.com/watch-address",
-  "capturedAt": "2026-11-25T05:10:25.379Z",
+  "capturedAt": "2026-12-16T05:04:15.617Z",
   "parts": {
     "Button": {
       "box": {
-        "width": 85,
+        "width": 82.47,
         "height": 40
       },
       "styles": {
-        "width": "85px",
+        "width": "82.4688px",
         "height": "40px",
         "min-height": "auto",
         "padding-top": "20px",
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 2px 4px 0px, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px",
         "background-color": "rgba(42, 40, 40, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -72,7 +75,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "85px",
+          "width": "82.4688px",
           "height": "40px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -105,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(255, 255, 255, 0.06)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(255, 255, 255, 1)",
           "font-size": "14px",
           "font-weight": "500",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "0",
           "transform": "none",
           "filter": "none",
@@ -130,7 +136,33 @@
         "text": false
       },
       "fonts": [
-        "Inter Variable Text Medium"
+        "Inter Variable"
+      ],
+      "ground": "color(display-p3 0.101961 0.0980392 0.0980392)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Cancel",
+          "lines": 1,
+          "x": 18,
+          "y": 11,
+          "width": 46.47,
+          "height": 17,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "14px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

@@ -1,13 +1,6 @@
-@keyframes kumo-spinner-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 [data-style="kumo"] {
   .ui-spinner {
     --spinner-size: 24px;
-    position: relative;
     box-sizing: border-box;
     display: inline-block;
     flex-shrink: 0;
@@ -15,23 +8,13 @@
     height: var(--spinner-size);
     vertical-align: middle;
 
-    &::before,
     &::after {
       content: "";
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(currentColor, currentColor);
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E")
+      display: block;
+      height: 100%;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke-width='2' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='2s' repeatCount='indefinite'/%3E%3Canimate attributeName='stroke-dasharray' values='0 150;42 150;42 150' keyTimes='0;0.5;1' dur='1.5s' repeatCount='indefinite'/%3E%3Canimate attributeName='stroke-dashoffset' values='0;-16;-59' keyTimes='0;0.5;1' dur='1.5s' repeatCount='indefinite'/%3E%3C/circle%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' opacity='0.1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
         center / contain no-repeat;
-    }
-
-    &::before {
-      opacity: 0.1;
-    }
-
-    &::after {
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'%3E%3Canimate attributeName='stroke-dasharray' values='0 150;42 150;42 150' keyTimes='0;0.5;1' dur='1.5s' repeatCount='indefinite'/%3E%3Canimate attributeName='stroke-dashoffset' values='0;-16;-59' keyTimes='0;0.5;1' dur='1.5s' repeatCount='indefinite'/%3E%3C/circle%3E%3C/svg%3E");
-      animation: kumo-spinner-spin 2s linear infinite;
     }
   }
 
@@ -49,7 +32,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ui-spinner::after {
-      animation-duration: 4s;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke-width='2' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='4s' repeatCount='indefinite'/%3E%3Canimate attributeName='stroke-dasharray' values='0 150;42 150;42 150' keyTimes='0;0.5;1' dur='1.5s' repeatCount='indefinite'/%3E%3Canimate attributeName='stroke-dashoffset' values='0;-16;-59' keyTimes='0;0.5;1' dur='1.5s' repeatCount='indefinite'/%3E%3C/circle%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' opacity='0.1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
     }
   }
 }

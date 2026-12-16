@@ -4,7 +4,7 @@
   "state": "off",
   "theme": "dark",
   "source": "https://palermo.tryprofound.com/docs/switch",
-  "capturedAt": "2026-12-15T14:35:47.354Z",
+  "capturedAt": "2026-12-16T03:28:04.157Z",
   "parts": {
     "Track": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(90, 88, 85, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,44 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "ground": "rgb(23, 22, 21)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "span",
+          "x": 2,
+          "y": 2,
+          "width": 12,
+          "height": 12,
+          "styles": {
+            "background-color": "rgba(245, 244, 242, 1)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(236, 235, 233, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(236, 235, 233, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(236, 235, 233, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(236, 235, 233, 1)",
+            "border-top-left-radius": "3.35544e+07px",
+            "border-top-right-radius": "3.35544e+07px",
+            "border-bottom-right-radius": "3.35544e+07px",
+            "border-bottom-left-radius": "3.35544e+07px"
+          },
+          "behind": "rgba(90, 88, 85, 1)",
+          "over": "none"
+        }
+      ]
     },
     "Thumb": {
       "box": {
@@ -110,6 +150,8 @@
         "box-shadow": "none",
         "background-color": "rgba(245, 244, 242, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(236, 235, 233, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -120,6 +162,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
