@@ -351,7 +351,7 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
     );
   }
   if (marked) {
-    const [theirs, ours] = [reference.marks!, rebuild.marks!].map((marks) => joinBoxes(joinStripes(joinRuns(marks))));
+    const [theirs, ours] = [reference.marks!, rebuild.marks!].map((marks) => joinLayers(joinBoxes(joinStripes(joinRuns(marks)))));
     const expected = unfold(theirs).filter(shows);
     values.push(...compareMarks(part, expected, unfold(ours, expected).filter(shows)));
   }
@@ -421,6 +421,44 @@ function joinBoxes(marks: Mark[]) {
       (mark.over ?? "none") === "none" &&
       ["top", "right", "bottom", "left"].every((side) => hiddenBorder(mark.styles, side));
     if (fills) out[out.length - 1] = { ...last, styles: { ...last.styles, "background-color": mark.styles["background-color"] } };
+    else out.push(mark);
+  }
+  return out;
+}
+
+// A field can be drawn as a fill on a layer set inside a bordered box that has no fill of its own, as Laravel Cloud's are.
+// The two paint one box, so they read as one: the border's box, with the layer's fill and shadow.
+function joinLayers(marks: Mark[]) {
+  const out: Mark[] = [];
+  const width = (mark: Mark, side: string) => (hiddenBorder(mark.styles, side) ? 0 : parseFloat(mark.styles[`border-${side}-width`] ?? "0"));
+  const inside = (layer: Mark, frame: Mark) =>
+    layer.x !== null &&
+    layer.y !== null &&
+    frame.x !== null &&
+    frame.y !== null &&
+    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(layer.styles, side)) &&
+    rgba(frame.styles["background-color"])[3] === 0 &&
+    (frame.styles["background-image"] ?? "none") === "none" &&
+    ["top", "right", "bottom", "left"].some((side) => width(frame, side) > 0) &&
+    Math.abs(layer.x - (frame.x + width(frame, "left"))) < 0.5 &&
+    Math.abs(layer.y - (frame.y + width(frame, "top"))) < 0.5 &&
+    Math.abs(layer.width - (frame.width - width(frame, "left") - width(frame, "right"))) < 0.5 &&
+    Math.abs(layer.height - (frame.height - width(frame, "top") - width(frame, "bottom"))) < 0.5;
+  const join = (layer: Mark, frame: Mark): Mark => ({
+    ...frame,
+    styles: {
+      ...frame.styles,
+      "background-color": layer.styles["background-color"],
+      "background-image": layer.styles["background-image"] ?? "none",
+      "box-shadow": [shadowOf(layer.styles["box-shadow"]), shadowOf(frame.styles["box-shadow"])].filter((shadow) => shadow !== "none").join(", ") || "none",
+    },
+  });
+  for (const mark of marks) {
+    // A box that paints nothing, such as the bare input inside the frame, is dropped later anyway and would only part the two.
+    if (mark.kind === "box" && !mark.layer && !shows(mark)) continue;
+    const last = out.at(-1);
+    if (last?.kind === "box" && mark.kind === "box" && inside(last, mark)) out[out.length - 1] = join(last, mark);
+    else if (last?.kind === "box" && mark.kind === "box" && inside(mark, last)) out[out.length - 1] = join(mark, last);
     else out.push(mark);
   }
   return out;

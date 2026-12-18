@@ -337,7 +337,7 @@ export function marks(el: Element) {
   // An element with display: contents has no box of its own, but what it holds still shows.
   const visible = (node: Element) =>
     getComputedStyle(node).display === "contents" || node.checkVisibility({ opacityProperty: true, visibilityProperty: true });
-  // Text clipped to a pixel for screen readers (sr-only, visually hidden) paints nothing.
+  // Anything clipped to a pixel for screen readers (sr-only, visually hidden) paints nothing.
   const hidden = (node: Element) => {
     for (let at: Element | null = node; at && at !== el.parentElement; at = at.parentElement) {
       const style = getComputedStyle(at);
@@ -635,7 +635,8 @@ export function marks(el: Element) {
       const rect = child.getBoundingClientRect();
       const style = getComputedStyle(child);
       const tag = child.tagName.toLowerCase();
-      if (clippedAway(child, rect, style)) continue;
+      // A control kept for forms but clipped to a pixel, such as a native select behind a custom one, paints nothing either.
+      if (clippedAway(child, rect, style) || hidden(child)) continue;
       if (tag === "img") {
         if (rect.width > 0 && rect.height > 0) out.push({ kind: "icon", tag, ...place(rect), styles: pick(style, ["opacity"]), host: node });
         continue;
