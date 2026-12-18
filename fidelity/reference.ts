@@ -13,15 +13,22 @@ if (!config || config.platform !== "web") {
 
 const session = path.join(matchDir, "fidelity/auth", `${config.style}.json`);
 const profile = path.join(matchDir, "fidelity/profiles", config.style);
-if (config.auth && !existsSync(session) && !existsSync(profile)) {
-  console.error(`${config.style} needs a login session. Run pnpm fidelity:login ${config.style} first.`);
-  process.exit(1);
-}
-
-const browser = await chromium.launch();
 const jobs = config.targets
   .filter((target) => (!only || target.slug === only) && (!state || target.state === state))
   .flatMap((target) => themesOf(target).map((theme) => ({ target, theme })));
+// A target that renders the app's own public runtime on a data: page needs no login.
+const public_ = ({ target }: (typeof jobs)[number]) => target.reference.url?.startsWith("data:");
+if (config.auth && !existsSync(session) && !existsSync(profile)) {
+  const skipped = jobs.filter((job) => !public_(job)).length;
+  if (skipped === jobs.length) {
+    console.error(`${config.style} needs a login session. Run pnpm fidelity:login ${config.style} first.`);
+    process.exit(1);
+  }
+  if (skipped) console.log(`No ${config.style} login session, so ${skipped} captures that need one are skipped.`);
+  jobs.splice(0, jobs.length, ...jobs.filter(public_));
+}
+
+const browser = await chromium.launch();
 // A saved profile can only be open once, so those styles capture one at a time.
 const workers = existsSync(profile) ? 1 : Number(process.env.FIDELITY_WORKERS ?? 4);
 let failed = 0;

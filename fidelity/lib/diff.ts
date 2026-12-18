@@ -197,7 +197,27 @@ const lift = (fingerprint: Fingerprint): Fingerprint => {
   const [{ styles }, ...marks] = fingerprint.marks!;
   const [r, g, b, a] = rgba(styles["background-color"]);
   const fill = over([r, g, b, a * Number(styles.opacity ?? 1)], rgba(fingerprint.styles["background-color"]));
-  return { ...fingerprint, styles: { ...fingerprint.styles, "background-color": `rgba(${fill.join(", ")})` }, marks };
+  // A shadow laid over that fill on a layer of the same size, such as a pressed button's inset, is the component's own shadow too.
+  const [next] = marks;
+  const { box } = fingerprint;
+  const shade =
+    next?.kind === "box" &&
+    next.x === 0 &&
+    next.y === 0 &&
+    Math.abs(next.width - box.width) < 0.5 &&
+    Math.abs(next.height - box.height) < 0.5 &&
+    rgba(next.styles["background-color"])[3] === 0 &&
+    (next.styles["background-image"] ?? "none") === "none" &&
+    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(next.styles, side)) &&
+    shadowOf(`${next.styles["box-shadow"]}, ${next.over ?? "none"}`) !== "none"
+      ? shadowOf(`${next.styles["box-shadow"]}, ${next.over ?? "none"}`)
+      : undefined;
+  const shadow = [shadowOf(fingerprint.styles["box-shadow"]), shade ?? "none"].filter((layer) => layer !== "none").join(", ") || "none";
+  return {
+    ...fingerprint,
+    styles: { ...fingerprint.styles, "background-color": `rgba(${fill.join(", ")})`, ...(shade ? { "box-shadow": shadow } : {}) },
+    marks: shade ? marks.slice(1) : marks,
+  };
 };
 
 const family = (font: string) =>

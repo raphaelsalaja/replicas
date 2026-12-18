@@ -441,8 +441,9 @@ export function marks(el: Element) {
       for (const name of ["class", "style", "id", "aria-hidden", "data-testid", "role", "focusable", ...keep.filter((name) => !["d", "r", "cx", "cy", "x", "y", "rx", "ry"].includes(name))]) target.removeAttribute(name);
       for (const name of keep) {
         if (i === 0 && [...geometry, "opacity", "display", "visibility"].includes(name)) continue;
-        // Geometry written as an attribute is already on the copy. Only CSS-set geometry needs writing down.
-        if (geometry.includes(name) && node.hasAttribute(name)) continue;
+        // Geometry written as an attribute is already on the copy. Only CSS-set geometry needs writing down,
+        // and a path's CSS d replaces its attribute, so the drawn path is always written down.
+        if (geometry.includes(name) && name !== "d" && node.hasAttribute(name)) continue;
         const value = style.getPropertyValue(name);
         if (value && !DEFAULTS[name]?.includes(value)) (target as SVGElement).style.setProperty(name, normalize(value));
       }
@@ -595,7 +596,9 @@ export function marks(el: Element) {
   const walk = (node: Element) => {
     native(node);
     if (node.matches("input, textarea, select")) return control(node);
-    for (const child of (node.shadowRoot ?? node).childNodes) {
+    // A web component draws its light-DOM content through a slot in its shadow tree, so read what the slot shows.
+    const slotted = node instanceof HTMLSlotElement ? node.assignedNodes({ flatten: true }) : [];
+    for (const child of slotted.length ? slotted : (node.shadowRoot ?? node).childNodes) {
       if (child.nodeType === Node.TEXT_NODE) {
         // React splits "{count} items" into several text nodes. Neighbours read as one run.
         const joined = (at: Node | null) => {
@@ -611,7 +614,8 @@ export function marks(el: Element) {
           content += at.textContent ?? "";
         }
         const text = content.replace(/\s+/g, " ").trim();
-        const parent = child.parentElement;
+        // Slotted text takes its styles from the slot it shows through, not from the host it sits in.
+        const parent = (child as Text).assignedSlot ?? child.parentElement;
         if (!text || !parent || !visible(parent) || hidden(parent) || clear(parent)) continue;
         const range = document.createRange();
         // Indentation and trailing spaces draw nothing, so measure from the first letter to the last.
