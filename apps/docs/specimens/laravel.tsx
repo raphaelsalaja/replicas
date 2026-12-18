@@ -1,4 +1,4 @@
-import { Avatar, Button, Card, Drawer, Empty, Field, Input, Label, Link, Menu, Popover, PreviewCard, Select, Settings, Switch, Textarea } from "@replicas/ui";
+import { Avatar, Button, Card, CodeBlock, CommandPalette, Drawer, Empty, Field, Input, Label, Link, Menu, Popover, PreviewCard, Select, Settings, Switch, Terminal, Textarea } from "@replicas/ui";
 import type { CSSProperties } from "react";
 
 // What each Laravel Cloud example holds, rebuilt from the replicas' own parts.
@@ -369,3 +369,90 @@ export const NewSecretDrawerSpecimen = () => (
     </Drawer.Popup>
   </Drawer.Root>
 );
+
+// Cloud's MCP page shows its install command in a "Terminal" panel: one unnumbered line, the program
+// in the command colour and its arguments in the string colour. Each line is its own row, as wide as
+// its text plus a character, so a long command scrolls sideways instead of wrapping.
+const mcpCommand = ["claude", "mcp add --transport http laravel-cloud https://cloud.laravel.com/mcp"] as const;
+const shellRow: CSSProperties = { width: "max-content", minWidth: "100%", boxSizing: "border-box", padding: "0 1ch 0 16px", backgroundColor: "var(--code-background)" };
+const shellLine = (
+  <div style={shellRow}>
+    <span className="ui-code-block-token" data-token="function">
+      {mcpCommand[0]}
+    </span>{" "}
+    <span className="ui-code-block-token" data-token="string">
+      {mcpCommand[1]}
+    </span>
+  </div>
+);
+const panel: CSSProperties = { width: 464, flexShrink: 0 };
+
+export function McpCodeBlockSpecimen() {
+  return (
+    <CodeBlock.Root style={panel}>
+      <CodeBlock.Header>
+        <CodeBlock.Title>Terminal</CodeBlock.Title>
+      </CodeBlock.Header>
+      <pre className="ui-code-block-content" style={{ paddingInline: 0 }} tabIndex={0}>
+        <code>{shellLine}</code>
+      </pre>
+    </CodeBlock.Root>
+  );
+}
+
+export function McpTerminalSpecimen() {
+  return (
+    <Terminal.Root style={panel}>
+      <Terminal.Header>
+        <Terminal.Title>Terminal</Terminal.Title>
+      </Terminal.Header>
+      <Terminal.Output style={{ paddingInline: 0, whiteSpace: "pre", overflowWrap: "normal" }}>{shellLine}</Terminal.Output>
+    </Terminal.Root>
+  );
+}
+
+// Cloud's ⌘K menu: one column of 44px rows, each with a 16px line icon, under Organization and Navigation.
+// Cloud draws these icons from a commercial set, so these are the replicas' own in the same 24-unit, 1.8-wide style.
+const paletteIcons = {
+  Overview: icon("M4.75 10v9.25a1 1 0 0 0 1 1h4.5v-5.5h3.5v5.5h4.5a1 1 0 0 0 1-1V10M2.75 11.5 12 3.75l9.25 7.75"),
+  Applications: icon("M3.75 6.75a2 2 0 0 1 2-2h12.5a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2H5.75a2 2 0 0 1-2-2ZM3.75 9h16.5"),
+  Databases: icon("M19.25 6c0 1.24-3.25 2.25-7.25 2.25S4.75 7.24 4.75 6 8 3.75 12 3.75 19.25 4.76 19.25 6ZM4.75 6v12c0 1.24 3.25 2.25 7.25 2.25s7.25-1.01 7.25-2.25V6M4.75 12c0 1.24 3.25 2.25 7.25 2.25s7.25-1.01 7.25-2.25"),
+  Caches: icon("M13.25 3.75 5.75 13.25h6l-1 7 7.5-9.5h-6Z"),
+  Buckets: icon("M4.25 7.25h15.5l-1.6 11.2a2 2 0 0 1-2 1.8H7.85a2 2 0 0 1-2-1.8ZM7.75 7.25a4.25 4.25 0 0 1 8.5 0"),
+  "Websocket clusters": icon("M3.75 12h3.5l2-5.5 4 11 2-5.5h5"),
+  Email: icon("M3.75 6.75a2 2 0 0 1 2-2h12.5a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2H5.75a2 2 0 0 1-2-2ZM4.25 6.25 12 12.25l7.75-6"),
+  Usage: icon("M5.75 19.25v-6M12 19.25V4.75M18.25 19.25v-9.5"),
+  Settings: icon("M4.75 7.25h8.5M16.75 7.25h2.5M4.75 16.75h2.5M10.75 16.75h8.5M15 9.25a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM9 18.75a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"),
+  Account: person,
+  Docs: page,
+  Help: help,
+} as const;
+const paletteGroups = [
+  { value: "Organization", items: ["Overview", "Applications", "Databases", "Caches", "Buckets", "Websocket clusters", "Email", "Usage", "Settings"] },
+  { value: "Navigation", items: ["Account", "Docs", "Help"] },
+] as const;
+
+export function CommandPaletteSpecimen() {
+  return (
+    <CommandPalette.Root>
+      <CommandPalette.Trigger render={<Button variant="white" />}>Open command menu</CommandPalette.Trigger>
+      <CommandPalette.Popup items={paletteGroups}>
+        <CommandPalette.Input placeholder="Type a command or search…" aria-label="Search commands" />
+        <CommandPalette.List>
+          {(group: (typeof paletteGroups)[number]) => (
+            <CommandPalette.Group key={group.value} items={group.items}>
+              <CommandPalette.GroupLabel>{group.value}</CommandPalette.GroupLabel>
+              <CommandPalette.Collection>
+                {(label: keyof typeof paletteIcons) => (
+                  <CommandPalette.Item key={label} value={label} icon={paletteIcons[label]}>
+                    {label}
+                  </CommandPalette.Item>
+                )}
+              </CommandPalette.Collection>
+            </CommandPalette.Group>
+          )}
+        </CommandPalette.List>
+      </CommandPalette.Popup>
+    </CommandPalette.Root>
+  );
+}

@@ -375,7 +375,7 @@ export default {
       state: "open",
       themes: [...light],
       reference: { url: overview, setup: masked({ press: "ControlOrMeta+k" }, { waitFor: "[cmdk-input]" }, { wait: 500 }, { mouse: [4, 4] }) },
-      replica: { setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette-input" }, { wait: 500 }, { mouse: [4, 4] }] },
+      replica: { url: "/fixture/command-palette?specimen=CommandPalette", setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette-input" }, { wait: 500 }, { mouse: [4, 4] }] },
       parts: [
         { name: "Popup", reference: `${palette} > div`, replica: ".ui-command-palette", compareWidth: true, ignore: ["height"] },
         { name: "Surface", reference: `${palette} > div > div`, replica: ".ui-command-palette::before", ignore: ["height", "background-color"] },
@@ -462,6 +462,7 @@ export default {
       state: "rest",
       themes: [...light],
       reference: { url: mcp, setup: masked({ waitFor: terminalBlock }) },
+      replica: { url: "/fixture/terminal?specimen=McpTerminal" },
       parts: [
         { name: "Frame", reference: terminalBlock, replica: ".ui-terminal >> nth=0", ignore: ["height"] },
         { name: "Title", reference: `${terminalBlock} >> p >> nth=0`, replica: ".ui-terminal-title >> nth=0", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "height"] },
@@ -472,6 +473,7 @@ export default {
       state: "rest",
       themes: [...light],
       reference: { url: mcp, setup: masked({ waitFor: terminalBlock }) },
+      replica: { url: "/fixture/code-block?specimen=McpCodeBlock" },
       parts: [
         { name: "Frame", reference: terminalBlock, replica: ".ui-code-block >> nth=0", ignore: ["height"] },
         { name: "Title", reference: `${terminalBlock} >> p >> nth=0`, replica: ".ui-code-block-title >> nth=0", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "height"] },

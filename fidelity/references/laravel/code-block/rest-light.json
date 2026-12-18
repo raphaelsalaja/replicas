@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://cloud.laravel.com/mcp",
-  "capturedAt": "2026-12-18T04:15:05.587Z",
+  "capturedAt": "2026-12-18T09:02:20.810Z",
   "parts": {
     "Frame": {
       "box": {
@@ -98,38 +98,6 @@
             "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
             "font-variant-numeric": "normal",
             "opacity": "1"
-          }
-        },
-        {
-          "kind": "box",
-          "tag": "div",
-          "x": 1,
-          "y": 39.56,
-          "width": 608.92,
-          "height": 24,
-          "styles": {
-            "background-color": "rgba(249, 249, 251, 1)",
-            "background-image": "none",
-            "box-shadow": "none",
-            "opacity": "1",
-            "background-clip": "border-box",
-            "mix-blend-mode": "normal",
-            "border-top-width": "0px",
-            "border-top-style": "none",
-            "border-top-color": "rgba(31, 41, 55, 1)",
-            "border-right-width": "0px",
-            "border-right-style": "none",
-            "border-right-color": "rgba(31, 41, 55, 1)",
-            "border-bottom-width": "0px",
-            "border-bottom-style": "none",
-            "border-bottom-color": "rgba(31, 41, 55, 1)",
-            "border-left-width": "0px",
-            "border-left-style": "none",
-            "border-left-color": "rgba(31, 41, 55, 1)",
-            "border-top-left-radius": "0px",
-            "border-top-right-radius": "0px",
-            "border-bottom-right-radius": "0px",
-            "border-bottom-left-radius": "0px"
           }
         },
         {
