@@ -149,7 +149,7 @@ const ready = { waitFor: "#b-primary button.button" };
 const runtime = { url: harness, setup: [ready, { wait: 500 }] };
 // Polaris runs its animations inside shadow roots, which document.getAnimations() doesn't reach.
 const still =
-  "(function hold(root) { root.getAnimations().forEach((animation) => { try { animation.currentTime = 0; animation.pause(); } catch {} }); root.querySelectorAll('*').forEach((el) => el.shadowRoot && hold(el.shadowRoot)); })(document)";
+  "(function hold(root) { root.getAnimations().forEach((animation) => { try { animation.pause(); animation.playbackRate = 0; animation.currentTime = 0; } catch {} }); root.querySelectorAll('*').forEach((el) => el.shadowRoot && hold(el.shadowRoot)); })(document)";
 const content = ["width", "height"];
 const inner = ["min-height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap"];
 const padding = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
@@ -517,12 +517,13 @@ export default {
       slug: "spinner",
       state: "base",
       themes,
-      // The ring never stops turning, so both sides are held at its first frame.
-      reference: { url: harness, setup: [ready, { wait: 500 }, { evaluate: still }] },
-      replica: { url: "/fixture/spinner", setup: [{ wait: 300 }, { evaluate: still }] },
+      // The ring never stops turning, so both sides are held at its first frame, even if something plays it again.
+      reference: { url: harness, setup: [ready, { wait: 500 }, { evaluate: still }, { wait: 100 }] },
+      replica: { url: "/fixture/spinner", setup: [{ waitFor: ".ui-spinner" }, { wait: 300 }, { evaluate: still }, { wait: 100 }] },
       parts: [
         { name: "Spinner", reference: "#spinner span.spinner", replica: ".ui-spinner", compareWidth: true },
-        { name: "Ring", reference: "#spinner span.spinner > svg", replica: ".ui-spinner::before" },
+        // Polaris's ring is an svg element and the replica's the same svg as a background. The drawing is compared as the spinner's icon.
+        { name: "Ring", reference: "#spinner span.spinner > svg", replica: ".ui-spinner::before", ignore: ["background-image", "background-position", "background-size", "background-repeat"] },
       ],
     },
     {
