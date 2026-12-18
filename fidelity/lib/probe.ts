@@ -470,8 +470,10 @@ export function marks(el: Element) {
     return new XMLSerializer().serializeToString(copy);
   };
   // What already shows behind an element. A box filled with exactly that colour can't be seen.
+  // A shadow root's top elements sit on the element hosting it, so the surface under them is looked for past the root.
+  const above = (node: Element) => node.parentElement ?? (node.parentNode instanceof ShadowRoot ? node.parentNode.host : null);
   const behind = (node: Element) => {
-    for (let at = node.parentElement; at; at = at.parentElement) {
+    for (let at = above(node); at; at = above(at)) {
       const style = getComputedStyle(at);
       if (style.backgroundImage !== "none") return "";
       if (alpha(style.backgroundColor) > 0) return alpha(style.backgroundColor) === 1 ? toRgba(style.backgroundColor) : "";
@@ -529,6 +531,8 @@ export function marks(el: Element) {
           if (Number(style.opacity) > 0 && (style.backgroundImage !== "none" || alpha(style.backgroundColor) > 0)) own.layer = pick(style, BOX);
           continue;
         }
+        // One the same colour as the surface under its element paints nothing, like a line backdrop left at the code's own fill.
+        if (unseen(node, style)) continue;
         out.push({ kind: "box", tag: node.tagName.toLowerCase(), ...place(node.getBoundingClientRect()), styles: pick(style, BOX), owner: node, host: node.parentElement });
         continue;
       }
