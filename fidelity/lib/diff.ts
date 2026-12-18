@@ -23,7 +23,8 @@ function tokens(value: string): Token[] {
     else if (match[5] !== undefined) {
       const unit = match[6] ?? "";
       const number = Number(match[5]);
-      out.push(unit === "s" ? { number: number * 1000, unit: "ms" } : { number, unit });
+      // A rem comes through unresolved where an animation's element has left the page, as Radix's closed popups do. Pages keep the 16px root.
+      out.push(unit === "s" ? { number: number * 1000, unit: "ms" } : unit === "rem" ? { number: number * 16, unit: "px" } : { number, unit });
     } else out.push({ text: match[7] });
   }
   return out;

@@ -174,7 +174,7 @@ export default {
       state: "black",
       themes: [...light],
       reference: { url: overview, setup: masked() },
-      replica: { url: "/fixture/button?variant=black&children=New%20application" },
+      replica: { url: "/fixture/button?specimen=NewApplicationButton" },
       parts: [{ name: "Button", reference: "main .text-center a", replica: ".ui-button" }],
     },
     {
@@ -207,7 +207,7 @@ export default {
       state: "danger-outline",
       themes: [...light],
       reference: { url: general, setup: masked() },
-      replica: { url: "/fixture/button?variant=danger-outline&children=Delete%20organization" },
+      replica: { url: "/fixture/button?specimen=DeleteOrganizationButton" },
       parts: [{ name: "Button", reference: deleteOrg, replica: ".ui-button" }],
     },
     {
@@ -215,7 +215,7 @@ export default {
       state: "danger-outline-hover",
       themes: [...light],
       reference: { url: general, setup: masked() },
-      replica: { url: "/fixture/button?variant=danger-outline&children=Delete%20organization" },
+      replica: { url: "/fixture/button?specimen=DeleteOrganizationButton" },
       force: ["hover"],
       parts: [{ name: "Button", reference: deleteOrg, replica: ".ui-button" }],
     },
@@ -251,7 +251,7 @@ export default {
       state: "focus",
       themes: [...light],
       reference: { url: general, setup: masked({ focus: nameInput }, { wait: 300 }) },
-      replica: { url: "/fixture/input?placeholder=Organization%20name", setup: [{ focus: ".ui-input" }, { wait: 300 }] },
+      replica: { url: "/fixture/input?defaultValue=Acme%20Studio", setup: [{ focus: ".ui-input" }, { wait: 300 }] },
       parts: [{ name: "Frame", reference: nameFrame, replica: ".ui-input", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "outline-color", "outline-style", "outline-width", "outline-offset", ...inherited] }],
     },
     {
@@ -278,9 +278,10 @@ export default {
       state: "rest",
       themes: [...light],
       reference: { url: usage, setup: masked() },
-      replica: { url: "/fixture/select" },
+      replica: { url: "/fixture/select?specimen=PeriodSelect" },
       parts: [
-        { name: "Trigger", reference: `${period} > div`, replica: ".ui-select-trigger", ignore: ["background-color"] },
+        // The chevron sits in a span beside the bordered box, inside the button.
+        { name: "Trigger", reference: `${period} > div`, replica: ".ui-select-trigger", frame: { reference: period }, ignore: ["background-color"] },
         { name: "Chevron", reference: `${period} svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
       ],
     },
@@ -289,7 +290,7 @@ export default {
       state: "open",
       themes: [...light],
       reference: { url: usage, setup: masked({ click: period }, { waitFor: "[role=listbox]" }, { wait: 500 }, { mouse: [4, 4] }) },
-      replica: { url: "/fixture/select", setup: [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
+      replica: { url: "/fixture/select?specimen=PeriodSelect", setup: [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
       parts: [
         { name: "Popup", reference: "[data-radix-popper-content-wrapper] > div", replica: ".ui-select-popup", ignore: ["height"] },
         { name: "Item", reference: "[role=option][data-state=unchecked]:not([data-highlighted])", replica: ".ui-select-item:not([data-selected], [data-highlighted])" },
@@ -355,7 +356,7 @@ export default {
       state: "open",
       themes: [...light],
       reference: { url: overview, setup: masked({ click: profile }, { waitFor: "[role=menu]" }, { wait: 500 }, { mouse: [4, 4] }) },
-      replica: { url: "/fixture/menu", setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
+      replica: { url: "/fixture/menu?specimen=ProfileMenu", setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
       parts: [
         { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap"] },
         { name: "Item", reference: "[role=menu] [role=menuitem]:not([data-highlighted])", replica: ".ui-menu-item:not([data-highlighted])" },
@@ -406,7 +407,7 @@ export default {
       state: "user",
       themes: [...light],
       reference: { url: overview, setup: masked() },
-      replica: { url: "/fixture/avatar?size=large" },
+      replica: { url: "/fixture/avatar?specimen=UserAvatar" },
       parts: [{ name: "Avatar", reference: "[data-test=user-avatar]", replica: ".ui-avatar", compareWidth: true }],
     },
     {
@@ -414,7 +415,7 @@ export default {
       state: "organization",
       themes: [...light],
       reference: { url: overview, setup: masked() },
-      replica: { url: "/fixture/avatar?size=small&shape=square" },
+      replica: { url: "/fixture/avatar?specimen=OrganizationAvatar" },
       parts: [{ name: "Avatar", reference: "nav a span[data-slot=avatar] >> nth=0", replica: ".ui-avatar", compareWidth: true, ignore: hashed }],
     },
     {
@@ -478,7 +479,7 @@ export default {
       state: "rest",
       themes: [...light],
       reference: { url: general, setup: masked({ waitFor: field }) },
-      replica: { url: "/fixture/label?children=Organization%20name" },
+      replica: { url: "/fixture/label?specimen=Label" },
       parts: [{ name: "Label", reference: `${field} label >> nth=0`, replica: ".ui-label", ignore: ["height", "display"] }],
     },
     {

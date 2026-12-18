@@ -4,15 +4,15 @@
   "state": "open",
   "theme": "light",
   "source": "https://cloud.laravel.com/$LARAVEL_ORG",
-  "capturedAt": "2026-11-22T18:08:41.400Z",
+  "capturedAt": "2026-12-18T04:24:53.654Z",
   "parts": {
     "Popup": {
       "box": {
-        "width": 204.53,
+        "width": 172.53,
         "height": 202
       },
       "styles": {
-        "width": "204.531px",
+        "width": "172.531px",
         "height": "202px",
         "min-height": "0px",
         "padding-top": "0px",
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.102) 0px 1px 3px 0px, rgba(0, 0, 0, 0.09) 0px 5px 5px 0px, rgba(0, 0, 0, 0.051) 0px 11px 7px 0px, rgba(0, 0, 0, 0.012) 0px 20px 8px 0px, rgba(0, 0, 0, 0) 0px 31px 9px 0px, rgba(1, 33, 57, 0.161) 0px 0px 0px 1px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(96, 100, 108, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,13 +57,14 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
-        "transform": "none",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
         "filter": "none",
         "backdrop-filter": "none",
         "transition-property": "all",
-        "transition-duration": "0.2s",
-        "transition-timing-function": "cubic-bezier(0, 0, 0.2, 1)",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
         "transition-delay": "0s"
       },
       "pseudo": {},
@@ -71,15 +74,361 @@
       },
       "fonts": [
         "Inter Medium"
+      ],
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "span",
+          "x": 12,
+          "y": 12,
+          "width": 32,
+          "height": 32,
+          "styles": {
+            "background-color": "rgba(242, 251, 241, 1)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(41, 176, 8, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(41, 176, 8, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(41, 176, 8, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(41, 176, 8, 1)",
+            "border-top-left-radius": "3.35544e+07px",
+            "border-top-right-radius": "3.35544e+07px",
+            "border-bottom-right-radius": "3.35544e+07px",
+            "border-bottom-left-radius": "3.35544e+07px"
+          },
+          "behind": "rgba(255, 255, 255, 1)",
+          "over": "none"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 26.25,
+          "y": 26.13,
+          "width": 3.63,
+          "height": 3.5,
+          "styles": {
+            "ink": "rgba(41, 176, 8, 1)",
+            "opacity": "1"
+          },
+          "shape": "000029200000000056400000000086610000000297960000000531680000001610591000007600397000008696696200017010066400077000039900262000006920968000066963",
+          "svg": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(41, 176, 8); stroke: none;\"><text x=\"50%\" y=\"50%\" dominant-baseline=\"central\" text-anchor=\"middle\" data-fidelity-text=\"\" style=\"fill: rgb(41, 176, 8); stroke: none;\">A</text></svg>"
+        },
+        {
+          "kind": "box",
+          "tag": "span",
+          "x": 12,
+          "y": 12,
+          "width": 32,
+          "height": 32,
+          "styles": {
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "1px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(217, 241, 216, 1)",
+            "border-right-width": "1px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(217, 241, 216, 1)",
+            "border-bottom-width": "1px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(217, 241, 216, 1)",
+            "border-left-width": "1px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(217, 241, 216, 1)",
+            "border-top-left-radius": "3.35544e+07px",
+            "border-top-right-radius": "3.35544e+07px",
+            "border-bottom-right-radius": "3.35544e+07px",
+            "border-bottom-left-radius": "3.35544e+07px"
+          },
+          "behind": "rgba(242, 251, 241, 1)",
+          "over": "none"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Acme Studio",
+          "lines": 1,
+          "x": 52,
+          "y": 11,
+          "width": 84.22,
+          "height": 17,
+          "styles": {
+            "color": "rgba(28, 32, 36, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "you@example.com",
+          "lines": 1,
+          "x": 52,
+          "y": 30,
+          "width": 108.53,
+          "height": 15,
+          "styles": {
+            "color": "rgba(139, 141, 152, 1)",
+            "font-size": "12px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "16px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "box",
+          "tag": "div",
+          "x": 0,
+          "y": 56,
+          "width": 172.53,
+          "height": 1,
+          "styles": {
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "1px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(0, 0, 47, 0.149)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(0, 0, 47, 0.149)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(0, 0, 47, 0.149)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(0, 0, 47, 0.149)",
+            "border-top-left-radius": "3.35544e+07px",
+            "border-top-right-radius": "3.35544e+07px",
+            "border-bottom-right-radius": "3.35544e+07px",
+            "border-bottom-left-radius": "3.35544e+07px"
+          },
+          "behind": "rgba(255, 255, 255, 1)",
+          "over": "none"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 10.5,
+          "y": 67.5,
+          "width": 17,
+          "height": 17,
+          "styles": {
+            "ink": "rgba(105, 110, 119, 1)",
+            "opacity": "1"
+          },
+          "shape": "000589974000017720126810075015510570570195681074720450063037910370073018910078960019720014410036461686786173089600016970017731237700000478963000",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" data-slot=\"icon\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round;\"><path d=\"M5.85697 18.9157C7.17056 16.9968 9.33203 15.75 12 15.75C14.668 15.75 16.8294 16.9968 18.143 18.9157M5.85697 18.9157C7.49061 20.3679 9.6423 21.25 12 21.25C14.3577 21.25 16.5094 20.3679 18.143 18.9157M5.85697 18.9157C3.95086 17.2214 2.75 14.7509 2.75 12C2.75 6.89137 6.89137 2.75 12 2.75C17.1086 2.75 21.25 6.89137 21.25 12C21.25 14.7509 20.0491 17.2214 18.143 18.9157M15.25 10C15.25 11.7949 13.7949 13.25 12 13.25C10.2051 13.25 8.75 11.7949 8.75 10C8.75 8.20507 10.2051 6.75 12 6.75C13.7949 6.75 15.25 8.20507 15.25 10Z\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; d: path(&quot;M 5.85697 18.9157 C 7.17056 16.9968 9.33203 15.75 12 15.75 C 14.668 15.75 16.8294 16.9968 18.143 18.9157 M 5.85697 18.9157 C 7.49061 20.3679 9.6423 21.25 12 21.25 C 14.3577 21.25 16.5094 20.3679 18.143 18.9157 M 5.85697 18.9157 C 3.95086 17.2214 2.75 14.7509 2.75 12 C 2.75 6.89137 6.89137 2.75 12 2.75 C 17.1086 2.75 21.25 6.89137 21.25 12 C 21.25 14.7509 20.0491 17.2214 18.143 18.9157 M 15.25 10 C 15.25 11.7949 13.7949 13.25 12 13.25 C 10.2051 13.25 8.75 11.7949 8.75 10 C 8.75 8.20507 10.2051 6.75 12 6.75 C 13.7949 6.75 15.25 8.20507 15.25 10 Z&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Account",
+          "lines": 1,
+          "x": 37,
+          "y": 67,
+          "width": 55.19,
+          "height": 17,
+          "styles": {
+            "color": "rgba(28, 32, 36, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 12.25,
+          "y": 101.5,
+          "width": 13.5,
+          "height": 17,
+          "styles": {
+            "ink": "rgba(105, 110, 119, 1)",
+            "opacity": "1"
+          },
+          "shape": "499999940000940001996000930001937710930001952793930000378888930000000039930788600039930122100039930344443039930566665039841111111148389999999983",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" data-slot=\"icon\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round;\"><path d=\"M11.922 2.75H6.75a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2v-9.172a2 2 0 0 0-.586-1.414l-5.328-5.328a2 2 0 0 0-1.414-.586Z\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; d: path(&quot;M 11.922 2.75 H 6.75 A 2 2 0 0 0 4.75 4.75 V 19.25 A 2 2 0 0 0 6.75 21.25 H 17.25 A 2 2 0 0 0 19.25 19.25 V 10.078 A 2 2 0 0 0 18.664 8.664 L 13.336 3.336 A 2 2 0 0 0 11.922 2.75 Z&quot;);\"/><path d=\"M12.75 3.25v4a2 2 0 0 0 2 2h4\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; d: path(&quot;M 12.75 3.25 V 7.25 A 2 2 0 0 0 14.75 9.25 H 18.75&quot;);\"/><path d=\"M8.75 13.25h3.5\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; d: path(&quot;M 8.75 13.25 H 12.25&quot;);\"/><path d=\"M8.75 17.25h6.5\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; d: path(&quot;M 8.75 17.25 H 15.25&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Docs",
+          "lines": 1,
+          "x": 37,
+          "y": 101,
+          "width": 33.89,
+          "height": 17,
+          "styles": {
+            "color": "rgba(28, 32, 36, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 10.5,
+          "y": 135.5,
+          "width": 17,
+          "height": 17,
+          "styles": {
+            "ink": "rgba(105, 110, 119, 1)",
+            "opacity": "1"
+          },
+          "shape": "000589974000017720126810075000000570570059930074720061370037910001840018910005600019720002200036460005500073085000000670017731237700000478963000",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" data-slot=\"icon\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round;\"><path d=\"M9.75 9.25C9.75 8.42157 10.4216 7.75 11.25 7.75H12.4587C13.448 7.75 14.25 8.552 14.25 9.54132C14.25 10.1402 13.9507 10.6996 13.4523 11.0318L12.8906 11.4063C12.3342 11.7772 12 12.4017 12 13.0704V13.25M12 16V15.99M21.25 12C21.25 17.1086 17.1086 21.25 12 21.25C6.89137 21.25 2.75 17.1086 2.75 12C2.75 6.89137 6.89137 2.75 12 2.75C17.1086 2.75 21.25 6.89137 21.25 12ZM12.25 16C12.25 16.1381 12.1381 16.25 12 16.25C11.8619 16.25 11.75 16.1381 11.75 16C11.75 15.8619 11.8619 15.75 12 15.75C12.1381 15.75 12.25 15.8619 12.25 16Z\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; d: path(&quot;M 9.75 9.25 C 9.75 8.42157 10.4216 7.75 11.25 7.75 H 12.4587 C 13.448 7.75 14.25 8.552 14.25 9.54132 C 14.25 10.1402 13.9507 10.6996 13.4523 11.0318 L 12.8906 11.4063 C 12.3342 11.7772 12 12.4017 12 13.0704 V 13.25 M 12 16 V 15.99 M 21.25 12 C 21.25 17.1086 17.1086 21.25 12 21.25 C 6.89137 21.25 2.75 17.1086 2.75 12 C 2.75 6.89137 6.89137 2.75 12 2.75 C 17.1086 2.75 21.25 6.89137 21.25 12 Z M 12.25 16 C 12.25 16.1381 12.1381 16.25 12 16.25 C 11.8619 16.25 11.75 16.1381 11.75 16 C 11.75 15.8619 11.8619 15.75 12 15.75 C 12.1381 15.75 12.25 15.8619 12.25 16 Z&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Help",
+          "lines": 1,
+          "x": 37,
+          "y": 135,
+          "width": 30.53,
+          "height": 17,
+          "styles": {
+            "color": "rgba(28, 32, 36, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "box",
+          "tag": "div",
+          "x": 0,
+          "y": 163,
+          "width": 172.53,
+          "height": 1,
+          "styles": {
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "1px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(0, 0, 47, 0.149)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(0, 0, 47, 0.149)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(0, 0, 47, 0.149)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(0, 0, 47, 0.149)",
+            "border-top-left-radius": "3.35544e+07px",
+            "border-top-right-radius": "3.35544e+07px",
+            "border-bottom-right-radius": "3.35544e+07px",
+            "border-bottom-left-radius": "3.35544e+07px"
+          },
+          "behind": "rgba(255, 255, 255, 1)",
+          "over": "none"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 11.38,
+          "y": 175.38,
+          "width": 15.25,
+          "height": 15.25,
+          "styles": {
+            "ink": "rgba(105, 110, 119, 1)",
+            "opacity": "1"
+          },
+          "shape": "499999000000931111000000910000014000910000017600910000001760910255655696910255655796910000001860910000018600910000004000942221000000489998000000",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" data-slot=\"icon\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round;\"><path d=\"M20.25 12L9 12M20.25 12L15.75 16.5M20.25 12L15.75 7.5M11.25 20.25H5.75C4.64543 20.25 3.75 19.3546 3.75 18.25L3.75 5.75C3.75 4.64543 4.64543 3.75 5.75 3.75L11.25 3.75\" style=\"fill: none; stroke: rgb(105, 110, 119); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; d: path(&quot;M 20.25 12 L 9 12 M 20.25 12 L 15.75 16.5 M 20.25 12 L 15.75 7.5 M 11.25 20.25 H 5.75 C 4.64543 20.25 3.75 19.3546 3.75 18.25 L 3.75 5.75 C 3.75 4.64543 4.64543 3.75 5.75 3.75 L 11.25 3.75&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Sign out",
+          "lines": 1,
+          "x": 37,
+          "y": 174,
+          "width": 54.42,
+          "height": 17,
+          "styles": {
+            "color": "rgba(28, 32, 36, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Item": {
       "box": {
-        "width": 196.53,
+        "width": 164.53,
         "height": 30
       },
       "styles": {
-        "width": "196.531px",
+        "width": "164.531px",
         "height": "30px",
         "min-height": "0px",
         "padding-top": "4px",
@@ -112,6 +461,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(28, 32, 36, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -122,6 +473,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -146,25 +498,41 @@
       "property": "opacity",
       "duration": 200,
       "delay": 0,
-      "easing": "cubic-bezier(0, 0, 0.2, 1)",
+      "easing": "ease-out",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "property": "opacity",
+      "duration": 200,
+      "delay": 0,
+      "easing": "ease-out",
       "from": "0",
       "to": "1"
     },
     {
       "property": "opacity (sampled)",
-      "duration": 743,
+      "duration": 742,
       "delay": 0,
       "easing": "sampled",
       "from": "1",
       "to": "1"
     },
     {
-      "property": "translate",
+      "property": "transform",
       "duration": 200,
       "delay": 0,
-      "easing": "cubic-bezier(0, 0, 0.2, 1)",
-      "from": "0px -8px",
-      "to": "0px"
+      "easing": "ease-out",
+      "from": "translateY(-0.5rem)",
+      "to": "translateY(0px)"
+    },
+    {
+      "property": "transform",
+      "duration": 200,
+      "delay": 0,
+      "easing": "ease-out",
+      "from": "translateY(-8px)",
+      "to": "translateY(0px)"
     }
   ]
 }
