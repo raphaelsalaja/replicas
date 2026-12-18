@@ -259,7 +259,7 @@ export default {
       state: "rest",
       themes: [...light],
       reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 800 }) },
-      replica: { url: "/fixture/textarea?rows=1&placeholder=Value" },
+      replica: { url: "/fixture/textarea?specimen=SecretTextarea" },
       parts: [
         { name: "Frame", reference: secretFrame, replica: ".ui-textarea", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "line-height", ...inherited] },
         { name: "Text", reference: secretValue, replica: ".ui-textarea", ignore: [...frameOnly, "font-family", "font-feature-settings"] },
@@ -270,7 +270,7 @@ export default {
       state: "focus-visible",
       themes: [...light],
       reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 800 }, { tabTo: secretValue }, { wait: 300 }) },
-      replica: { url: "/fixture/textarea?rows=1&placeholder=Value", setup: [{ tabTo: ".ui-textarea" }, { wait: 300 }] },
+      replica: { url: "/fixture/textarea?specimen=SecretTextarea", setup: [{ tabTo: ".ui-textarea" }, { wait: 300 }] },
       parts: [{ name: "Frame", reference: secretFrame, replica: ".ui-textarea", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "line-height", ...inherited] }],
     },
     {
@@ -310,7 +310,7 @@ export default {
       parts: [
         { name: "Active", reference: `${tabs} a[aria-current=page]`, replica: ".ui-tabs-tab[data-selected]", ignore: ["padding-bottom"] },
         { name: "Tab", reference: `${tabs} a:not([aria-current])`, replica: ".ui-tabs-tab:not([data-selected])", ignore: ["padding-bottom"] },
-        { name: "Indicator", reference: `${tabs} > span[aria-hidden]`, replica: ".ui-tabs-tab[data-selected]::after", compareWidth: false, ignore: inherited },
+        { name: "Indicator", reference: `${tabs} > span[aria-hidden]`, replica: ".ui-tabs-indicator", ignore: inherited },
       ],
     },
     {
@@ -340,7 +340,7 @@ export default {
       state: "usage",
       themes: [...light],
       reference: { url: usage, setup: masked() },
-      replica: { url: "/fixture/card" },
+      replica: { url: "/fixture/card?specimen=SpendCard" },
       parts: [{ name: "Card", reference: "main .rounded-lg.ring", replica: ".ui-card", ignore: ["height"] }],
     },
     {
@@ -423,7 +423,7 @@ export default {
       state: "rest",
       themes: [...light],
       reference: { url: overview, setup: masked({ waitFor: emptyState }) },
-      replica: { url: "/fixture/empty" },
+      replica: { url: "/fixture/empty?specimen=NoApplications" },
       parts: [
         { name: "Root", reference: emptyState, replica: ".ui-empty", ignore: ["height", "row-gap", "column-gap"] },
         { name: "Title", reference: `${emptyState} .max-w-100 > * >> nth=0`, replica: ".ui-empty-title" },
@@ -443,7 +443,7 @@ export default {
       state: "open",
       themes: [...light],
       reference: { url: create, setup: masked({ waitFor: timestamp }, { hover: timestamp }, { waitFor: hoverCard }, { wait: 800 }) },
-      replica: { setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 800 }] },
+      replica: { url: "/fixture/preview-card?specimen=TimestampPreviewCard", setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 800 }] },
       parts: [{ name: "Popup", reference: hoverCard, replica: ".ui-preview-card-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "display", "flex-direction"] }],
     },
     {
@@ -451,7 +451,7 @@ export default {
       state: "open",
       themes: [...light],
       reference: { url: create, setup: masked({ waitFor: timestamp }, { hover: timestamp }, { waitFor: hoverCard }, { wait: 800 }) },
-      replica: { setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 800 }] },
+      replica: { url: "/fixture/popover?specimen=TimestampPopover", setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 800 }] },
       parts: [{ name: "Popup", reference: hoverCard, replica: ".ui-popover-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "display", "flex-direction"] }],
     },
     {

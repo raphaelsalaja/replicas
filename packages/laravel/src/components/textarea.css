@@ -46,4 +46,10 @@
       color: var(--text-color-weak);
     }
   }
+  /* Secret values and other machine text are set in IBM Plex Mono with its slashed zero. */
+  .ui-textarea[data-font="mono"] {
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
+  }
+
 }

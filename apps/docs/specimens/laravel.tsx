@@ -1,4 +1,4 @@
-import { Avatar, Button, Label, Menu, Select } from "@replicas/ui";
+import { Avatar, Button, Card, Empty, Label, Menu, Popover, PreviewCard, Select, Textarea } from "@replicas/ui";
 import type { CSSProperties } from "react";
 
 // What each Laravel Cloud example holds, rebuilt from the replicas' own parts.
@@ -117,4 +117,87 @@ export const ProfileMenuSpecimen = () => (
       </Menu.Item>
     </Menu.Popup>
   </Menu.Root>
+);
+
+// The New secret slideover's value field, which takes machine text.
+export const SecretTextareaSpecimen = () => <Textarea rows={1} placeholder="Value" data-font="mono" style={{ width: 536 }} />;
+
+// Hovering a timestamp shows it in UTC and in local time, a label on the left and the time on the right.
+const time = "Dec 18, 2026, 4:12:44 AM";
+const row = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 } as const;
+const zone = { fontWeight: "var(--font-weight-medium)", color: "var(--text-color-default)" } as const;
+const stamp = { textAlign: "right", color: "var(--text-color-weak)" } as const;
+const Timestamps = () => (
+  <div style={{ display: "flex", flexDirection: "column", gap: 6, width: "100%", fontSize: "var(--text-xs)", fontVariantNumeric: "tabular-nums" }}>
+    <div style={row}>
+      <div style={zone}>UTC</div>
+      <div style={stamp}>{time}</div>
+    </div>
+    <div style={row}>
+      <div style={zone}>
+        Local <span>UTC</span>
+      </div>
+      <div style={stamp}>{time}</div>
+    </div>
+  </div>
+);
+
+export const TimestampPreviewCardSpecimen = () => (
+  <PreviewCard.Root>
+    <PreviewCard.Trigger href="#">Created 2 hours ago</PreviewCard.Trigger>
+    <PreviewCard.Popup>
+      <Timestamps />
+    </PreviewCard.Popup>
+  </PreviewCard.Root>
+);
+
+export const TimestampPopoverSpecimen = () => (
+  <Popover.Root>
+    <Popover.Trigger render={<Button variant="white">Project status</Button>} />
+    <Popover.Popup style={{ width: 288 }}>
+      <Timestamps />
+    </Popover.Popup>
+  </Popover.Root>
+);
+
+// Cloud's overview before the first application. The illustration is drawn here, not Cloud's own: three app windows stacked in hairlines.
+const windows = encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 132" fill="none" stroke="#d9d9e0" stroke-width="1.5">` +
+    `<rect x="34" y="12" width="88" height="56" rx="8" fill="#fcfcfd"/>` +
+    `<rect x="22" y="36" width="112" height="64" rx="9" fill="#f9f9fb"/>` +
+    `<rect x="10" y="62" width="136" height="64" rx="10" fill="#fff"/>` +
+    `<path d="M10 80h136M22 71h4M30 71h4M38 71h4M26 96h48M26 108h72"/>` +
+    `</svg>`,
+);
+
+export const NoApplicationsSpecimen = () => (
+  <Empty.Root>
+    <Empty.Icon>
+      <img src={`data:image/svg+xml,${windows}`} width={156} height={132} alt="" />
+    </Empty.Icon>
+    <Empty.Title>No applications yet</Empty.Title>
+    <Empty.Description>Get started and create your first application.</Empty.Description>
+    <Empty.Actions>
+      <Button variant="black">
+        {plus}
+        New application
+      </Button>
+    </Empty.Actions>
+  </Empty.Root>
+);
+
+// The usage page's spend tile: a small label over the amount, and a note pinned to the bottom. It stands in a row of tiles as tall as the tallest.
+const small = { margin: 0, fontSize: "var(--text-xs)", lineHeight: "calc(var(--text-xs) * var(--text-xs--line-height))" } as const;
+export const SpendCardSpecimen = () => (
+  <Card.Root style={{ width: 302.7, height: 123.7 }}>
+    <div style={{ display: "flex", flex: 1, flexDirection: "column", gap: 16 }}>
+      <div>
+        <p style={{ ...small, fontWeight: "var(--font-weight-medium)", color: "var(--text-color-strong)" }}>Total spend</p>
+        <p style={{ margin: 0, fontSize: "var(--text-base)", lineHeight: "24px", fontWeight: "var(--font-weight-medium)", color: "var(--text-color-strong)" }}>$0</p>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", height: 24, marginTop: "auto" }}>
+        <p style={{ ...small, color: "var(--text-color-weak)" }}>Based on this period&apos;s usage</p>
+      </div>
+    </div>
+  </Card.Root>
 );
