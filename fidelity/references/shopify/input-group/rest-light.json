@@ -3,8 +3,8 @@
   "slug": "input-group",
   "state": "rest",
   "theme": "light",
-  "source": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%0A%3Chtml%20lang%3D%22en%22%3E%0A%3Chead%3E%0A%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22https%3A%2F%2Fcdn.shopify.com%2Fstatic%2Ffonts%2Fshopifyinter%2Fv0%2Fstyles.css%22%3E%0A%3Cscript%20src%3D%22https%3A%2F%2Fcdn.shopify.com%2Fshopifycloud%2Fpolaris-2.0.js%22%3E%3C%2Fscript%3E%0A%3Cstyle%3E%3Aroot%7B--p-font-feature-settings%3A%22calt%22%20on%2C%20%22ss03%22%20on%2C%20%22cv09%22%20on%2C%20%22cv02%22%20on%2C%20%22cv03%22%20on%2C%20%22cv04%22%20on%3B--p-color-switch-track%3A%23ddd%3B--p-color-switch-thumb%3A%23fff%3B--p-color-switch-track-border%3A%230000%3B--p-color-switch-track-engaged%3A%23ddd%3B--p-color-switch-thumb-engaged%3A%23fff%3B--p-color-switch-track-border-engaged%3A%230000%3B--p-color-switch-track-hover%3A%23d0d0d0%3B--p-color-switch-track-engaged-hover%3A%23d0d0d0%3B--p-color-switch-track-active%3A%23c0c0c0%3B--p-color-switch-track-checked%3A%23101010%3B--p-color-switch-thumb-checked%3A%23fff%3B--p-color-switch-track-checked-hover%3A%230a0a0a%3B--p-color-switch-track-checked-engaged-hover%3A%230a0a0a%3B--p-color-switch-track-disabled%3A%2300000008%3B--p-color-switch-thumb-disabled%3A%23fff%3B--p-shadow-switch-track%3Ainset%200rem%200rem%200rem%20.03125rem%20%2300000005%2C%200rem%200rem%200rem%20.0625rem%20%23ffffff8c%2C%200rem%20.0625rem%200rem%200rem%20%23fff%2C%200rem%200rem%20.5rem%200rem%20%2300000005%2C%20inset%200rem%20.0625rem%20.125rem%200rem%20%2300000005%3B--p-shadow-switch-thumb%3A0%20.0625rem%20.0625rem%20-.03125rem%20%230000000f%2C%200%20.125rem%20.125rem%20-.0625rem%20%230000000f%2C%200%20.25rem%20.25rem%20-.125rem%20%230000000f%2C%200%20.125rem%20.5rem%200%20%230000000f%7Dbody%7Bmargin%3A0%3Bpadding%3A24px%3Bbackground%3A%23f1f1f1%7D.row%7Bdisplay%3Aflex%3Bgap%3A12px%3Balign-items%3Acenter%3Bflex-wrap%3Awrap%3Bmargin-bottom%3A16px%7D%3C%2Fstyle%3E%0A%3C%2Fhead%3E%0A%3Cbody%3E%0A%3Cs-page%20heading%3D%22Products%22%3E%0A%3Cs-section%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-button%20variant%3D%22primary%22%20id%3D%22b-primary%22%3ESave%3C%2Fs-button%3E%0A%3Cs-button%20variant%3D%22primary%22%20tone%3D%22critical%22%20id%3D%22b-critical%22%3EDelete%3C%2Fs-button%3E%0A%3Cs-button%20variant%3D%22secondary%22%20tone%3D%22critical%22%20id%3D%22b-critical-secondary%22%3EDelete%3C%2Fs-button%3E%0A%3Cs-press-button%20id%3D%22pb-off%22%3EBold%3C%2Fs-press-button%3E%0A%3Cs-press-button%20pressed%20id%3D%22pb-on%22%3EBold%3C%2Fs-press-button%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-badge%20tone%3D%22info%22%20id%3D%22badge-info%22%3EInfo%3C%2Fs-badge%3E%0A%3Cs-badge%20tone%3D%22success%22%20id%3D%22badge-success%22%3EActive%3C%2Fs-badge%3E%0A%3Cs-badge%20tone%3D%22caution%22%20id%3D%22badge-caution%22%3ECaution%3C%2Fs-badge%3E%0A%3Cs-badge%20tone%3D%22warning%22%20id%3D%22badge-warning%22%3EUnfulfilled%3C%2Fs-badge%3E%0A%3Cs-badge%20tone%3D%22critical%22%20id%3D%22badge-critical%22%3EOverdue%3C%2Fs-badge%3E%0A%3Cs-spinner%20id%3D%22spinner%22%3E%3C%2Fs-spinner%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-switch%20label%3D%22Track%20quantity%22%20id%3D%22s-off%22%3E%3C%2Fs-switch%3E%0A%3Cs-choice-list%20label%3D%22Fulfillment%22%20id%3D%22radio%22%3E%3Cs-choice%20value%3D%22a%22%20selected%3EShip%3C%2Fs-choice%3E%3Cs-choice%20value%3D%22b%22%3EPickup%3C%2Fs-choice%3E%3C%2Fs-choice-list%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-text-area%20label%3D%22Description%22%20placeholder%3D%22Describe%22%20rows%3D%223%22%20id%3D%22f-area%22%3E%3C%2Fs-text-area%3E%0A%3Cs-progress%20value%3D%2240%22%20max%3D%22100%22%20id%3D%22progress%22%3E%3C%2Fs-progress%3E%0A%3C%2Fdiv%3E%0A%3Cs-banner%20heading%3D%22Order%20archived%22%20tone%3D%22info%22%20id%3D%22banner-info%22%3EThis%20order%20was%20archived.%3C%2Fs-banner%3E%0A%3Cs-banner%20heading%3D%22Payment%20captured%22%20tone%3D%22success%22%20id%3D%22banner-success%22%3EThe%20payment%20was%20captured.%3C%2Fs-banner%3E%0A%3Cs-banner%20heading%3D%22Shipping%20rates%22%20tone%3D%22warning%22%20id%3D%22banner-warning%22%3ESome%20rates%20could%20not%20load.%3C%2Fs-banner%3E%0A%3Cs-banner%20heading%3D%22Failed%22%20tone%3D%22critical%22%20id%3D%22banner-critical%22%3EThe%20store%20could%20not%20be%20saved.%3C%2Fs-banner%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-text-field%20label%3D%22Weight%22%20prefix%3D%22%E2%89%88%22%20suffix%3D%22kg%22%20details%3D%22Used%20to%20calculate%20shipping%22%20id%3D%22f-affix%22%3E%3C%2Fs-text-field%3E%0A%3Cs-number-field%20label%3D%22Quantity%22%20value%3D%223%22%20id%3D%22f-number%22%3E%3C%2Fs-number-field%3E%0A%3Cs-choice-list%20label%3D%22Notifications%22%20multiple%20id%3D%22f-multi%22%3E%3Cs-choice%20value%3D%22a%22%20selected%3EEmail%3C%2Fs-choice%3E%3Cs-choice%20value%3D%22b%22%3ESMS%3C%2Fs-choice%3E%3C%2Fs-choice-list%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-button%20commandFor%3D%22f-modal%22%20id%3D%22f-open%22%3EDiscard%3C%2Fs-button%3E%0A%3Cs-button%20commandFor%3D%22f-menu%22%20id%3D%22f-menuopen%22%3EActions%3C%2Fs-button%3E%0A%3C%2Fdiv%3E%0A%3Cs-modal%20id%3D%22f-modal%22%20heading%3D%22Discard%20changes%3F%22%20size%3D%22small%22%3E%3Cs-paragraph%3EChanges%20will%20be%20lost.%3C%2Fs-paragraph%3E%3Cs-button%20slot%3D%22primary-action%22%20variant%3D%22primary%22%20tone%3D%22critical%22%3EDiscard%3C%2Fs-button%3E%3Cs-button%20slot%3D%22secondary-actions%22%3ECancel%3C%2Fs-button%3E%3C%2Fs-modal%3E%0A%3Cs-menu%20id%3D%22f-menu%22%3E%3Cs-button%3EEdit%3C%2Fs-button%3E%3Cs-button%3EDuplicate%3C%2Fs-button%3E%3C%2Fs-menu%3E%0A%3C%2Fs-section%3E%0A%3C%2Fs-page%3E%0A%3C%2Fbody%3E%0A%3C%2Fhtml%3E",
-  "capturedAt": "2026-11-24T14:54:16.709Z",
+  "source": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%0A%3Chtml%20lang%3D%22en%22%3E%0A%3Chead%3E%0A%3Cmeta%20charset%3D%22utf-8%22%3E%0A%3Clink%20rel%3D%22stylesheet%22%20href%3D%22https%3A%2F%2Fcdn.shopify.com%2Fstatic%2Ffonts%2Fshopifyinter%2Fv0%2Fstyles.css%22%3E%0A%3Cscript%20src%3D%22https%3A%2F%2Fcdn.shopify.com%2Fshopifycloud%2Fpolaris-2.0.js%22%3E%3C%2Fscript%3E%0A%3Cstyle%3E%3Aroot%7B--p-font-feature-settings%3A%22calt%22%20on%2C%20%22ss03%22%20on%2C%20%22cv09%22%20on%2C%20%22cv02%22%20on%2C%20%22cv03%22%20on%2C%20%22cv04%22%20on%3B--p-color-switch-track%3A%23ddd%3B--p-color-switch-thumb%3A%23fff%3B--p-color-switch-track-border%3A%230000%3B--p-color-switch-track-engaged%3A%23ddd%3B--p-color-switch-thumb-engaged%3A%23fff%3B--p-color-switch-track-border-engaged%3A%230000%3B--p-color-switch-track-hover%3A%23d0d0d0%3B--p-color-switch-track-engaged-hover%3A%23d0d0d0%3B--p-color-switch-track-active%3A%23c0c0c0%3B--p-color-switch-track-checked%3A%23101010%3B--p-color-switch-thumb-checked%3A%23fff%3B--p-color-switch-track-checked-hover%3A%230a0a0a%3B--p-color-switch-track-checked-engaged-hover%3A%230a0a0a%3B--p-color-switch-track-disabled%3A%2300000008%3B--p-color-switch-thumb-disabled%3A%23fff%3B--p-shadow-switch-track%3Ainset%200rem%200rem%200rem%20.03125rem%20%2300000005%2C%200rem%200rem%200rem%20.0625rem%20%23ffffff8c%2C%200rem%20.0625rem%200rem%200rem%20%23fff%2C%200rem%200rem%20.5rem%200rem%20%2300000005%2C%20inset%200rem%20.0625rem%20.125rem%200rem%20%2300000005%3B--p-shadow-switch-thumb%3A0%20.0625rem%20.0625rem%20-.03125rem%20%230000000f%2C%200%20.125rem%20.125rem%20-.0625rem%20%230000000f%2C%200%20.25rem%20.25rem%20-.125rem%20%230000000f%2C%200%20.125rem%20.5rem%200%20%230000000f%7Dbody%7Bmargin%3A0%3Bpadding%3A24px%3Bbackground%3A%23f1f1f1%3Bfont-feature-settings%3Avar(--p-font-feature-settings)%7D.row%7Bdisplay%3Aflex%3Bgap%3A12px%3Balign-items%3Acenter%3Bflex-wrap%3Awrap%3Bmargin-bottom%3A16px%7D%3C%2Fstyle%3E%0A%3C%2Fhead%3E%0A%3Cbody%3E%0A%3Cs-page%20heading%3D%22Products%22%3E%0A%3Cs-section%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-button%20variant%3D%22primary%22%20id%3D%22b-primary%22%3ESave%3C%2Fs-button%3E%0A%3Cs-button%20variant%3D%22primary%22%20tone%3D%22critical%22%20id%3D%22b-critical%22%3EDelete%3C%2Fs-button%3E%0A%3Cs-button%20variant%3D%22secondary%22%20tone%3D%22critical%22%20id%3D%22b-critical-secondary%22%3EDelete%3C%2Fs-button%3E%0A%3Cs-press-button%20id%3D%22pb-off%22%3EBold%3C%2Fs-press-button%3E%0A%3Cs-press-button%20pressed%20id%3D%22pb-on%22%3EBold%3C%2Fs-press-button%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-badge%20tone%3D%22info%22%20id%3D%22badge-info%22%3EInfo%3C%2Fs-badge%3E%0A%3Cs-badge%20tone%3D%22success%22%20id%3D%22badge-success%22%3EActive%3C%2Fs-badge%3E%0A%3Cs-badge%20tone%3D%22caution%22%20id%3D%22badge-caution%22%3ECaution%3C%2Fs-badge%3E%0A%3Cs-badge%20tone%3D%22warning%22%20id%3D%22badge-warning%22%3EUnfulfilled%3C%2Fs-badge%3E%0A%3Cs-badge%20tone%3D%22critical%22%20id%3D%22badge-critical%22%3EOverdue%3C%2Fs-badge%3E%0A%3Cs-spinner%20id%3D%22spinner%22%3E%3C%2Fs-spinner%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-switch%20label%3D%22Track%20quantity%22%20id%3D%22s-off%22%3E%3C%2Fs-switch%3E%0A%3Cs-choice-list%20label%3D%22Fulfillment%22%20id%3D%22radio%22%3E%3Cs-choice%20value%3D%22a%22%20selected%3EShip%3C%2Fs-choice%3E%3Cs-choice%20value%3D%22b%22%3EPickup%3C%2Fs-choice%3E%3C%2Fs-choice-list%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-text-area%20label%3D%22Description%22%20placeholder%3D%22Describe%22%20rows%3D%223%22%20id%3D%22f-area%22%3E%3C%2Fs-text-area%3E%0A%3Cs-progress%20value%3D%2240%22%20max%3D%22100%22%20id%3D%22progress%22%3E%3C%2Fs-progress%3E%0A%3C%2Fdiv%3E%0A%3Cs-banner%20heading%3D%22Order%20archived%22%20tone%3D%22info%22%20id%3D%22banner-info%22%3EThis%20order%20was%20archived.%3C%2Fs-banner%3E%0A%3Cs-banner%20heading%3D%22Payment%20captured%22%20tone%3D%22success%22%20id%3D%22banner-success%22%3EThe%20payment%20was%20captured.%3C%2Fs-banner%3E%0A%3Cs-banner%20heading%3D%22Shipping%20rates%22%20tone%3D%22warning%22%20id%3D%22banner-warning%22%3ESome%20rates%20could%20not%20load.%3C%2Fs-banner%3E%0A%3Cs-banner%20heading%3D%22Failed%22%20tone%3D%22critical%22%20id%3D%22banner-critical%22%3EThe%20store%20could%20not%20be%20saved.%3C%2Fs-banner%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-text-field%20label%3D%22Weight%22%20prefix%3D%22%E2%89%88%22%20suffix%3D%22kg%22%20details%3D%22Used%20to%20calculate%20shipping%22%20id%3D%22f-affix%22%3E%3C%2Fs-text-field%3E%0A%3Cs-number-field%20label%3D%22Quantity%22%20value%3D%223%22%20id%3D%22f-number%22%3E%3C%2Fs-number-field%3E%0A%3Cs-choice-list%20label%3D%22Notifications%22%20multiple%20id%3D%22f-multi%22%3E%3Cs-choice%20value%3D%22a%22%20selected%3EEmail%3C%2Fs-choice%3E%3Cs-choice%20value%3D%22b%22%3ESMS%3C%2Fs-choice%3E%3C%2Fs-choice-list%3E%0A%3C%2Fdiv%3E%0A%3Cdiv%20class%3D%22row%22%3E%0A%3Cs-button%20commandFor%3D%22f-modal%22%20id%3D%22f-open%22%3EDiscard%3C%2Fs-button%3E%0A%3C%2Fdiv%3E%0A%3Cs-modal%20id%3D%22f-modal%22%20heading%3D%22Discard%20changes%3F%22%20size%3D%22small%22%3E%3Cs-paragraph%3EChanges%20will%20be%20lost.%3C%2Fs-paragraph%3E%3Cs-button%20slot%3D%22primary-action%22%20variant%3D%22primary%22%20tone%3D%22critical%22%3EDiscard%3C%2Fs-button%3E%3Cs-button%20slot%3D%22secondary-actions%22%3ECancel%3C%2Fs-button%3E%3C%2Fs-modal%3E%0A%3Cs-table%20id%3D%22f-page%22%20paginate%20hasNextPage%20hasPreviousPage%3E%3Cs-table-header-row%3E%3Cs-table-header%3EProduct%3C%2Fs-table-header%3E%3C%2Fs-table-header-row%3E%3Cs-table-body%3E%3Cs-table-row%3E%3Cs-table-cell%3EShirt%3C%2Fs-table-cell%3E%3C%2Fs-table-row%3E%3C%2Fs-table-body%3E%3C%2Fs-table%3E%0A%3C%2Fs-section%3E%0A%3C%2Fs-page%3E%0A%3C%2Fbody%3E%0A%3C%2Fhtml%3E",
+  "capturedAt": "2026-12-18T03:45:43.877Z",
   "parts": {
     "Group": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0.039) 0px 2px 3px -1px, rgba(0, 0, 0, 0.039) 0px 3px 4px -1.5px, rgba(0, 0, 0, 0.129) 0px 0px 0px 1px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(16, 16, 16, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -53,8 +55,9 @@
         "letter-spacing": "-0.13px",
         "text-transform": "none",
         "text-decoration-line": "none",
-        "font-feature-settings": "normal",
+        "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\", \"cv09\", \"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,55 @@
         "children": 2,
         "text": false
       },
-      "fonts": []
+      "fonts": [],
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "≈",
+          "lines": 1,
+          "x": 12,
+          "y": 7,
+          "width": 7.98,
+          "height": 16,
+          "styles": {
+            "color": "rgba(74, 74, 74, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.13px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\", \"cv09\", \"ss03\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "kg",
+          "lines": 1,
+          "x": 907.44,
+          "y": 7,
+          "width": 14.56,
+          "height": 16,
+          "styles": {
+            "color": "rgba(74, 74, 74, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "-0.13px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\", \"cv09\", \"ss03\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
     },
     "Addon": {
       "box": {
@@ -110,6 +161,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(74, 74, 74, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -118,8 +171,9 @@
         "letter-spacing": "-0.13px",
         "text-transform": "none",
         "text-decoration-line": "none",
-        "font-feature-settings": "normal",
+        "font-feature-settings": "\"calt\", \"cv02\", \"cv03\", \"cv04\", \"cv09\", \"ss03\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

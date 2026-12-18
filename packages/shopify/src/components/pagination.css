@@ -87,6 +87,33 @@
       height: 16px;
       margin: var(--p-space-050);
     }
+
+    /* Polaris draws its arrows a little larger and in the secondary icon grey, darker while hovered or focused. */
+    &[data-direction] svg {
+      color: var(--p-color-icon-secondary);
+    }
+
+    &[data-direction="previous"] svg path {
+      d: path("M10.25 3.75 5.75 8l4.5 4.25");
+    }
+
+    &[data-direction="next"] svg path {
+      d: path("M6.75 3.75 11.25 8l-4.5 4.25");
+    }
+
+    @media (hover: hover) {
+      &[data-direction]:hover:not(:disabled) svg {
+        color: var(--p-color-icon-secondary-hover);
+      }
+    }
+
+    &[data-direction]:focus-visible svg {
+      color: var(--p-color-icon-secondary-hover);
+    }
+
+    &[data-direction]:disabled svg {
+      color: var(--p-color-icon-disabled);
+    }
   }
 
   .ui-pagination-gap {

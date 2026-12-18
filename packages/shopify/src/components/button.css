@@ -68,6 +68,16 @@
     padding: var(--p-space-100) 10px;
   }
 
+  /* Inside a modal, Polaris lifts a secondary button onto white with a soft ring. */
+  :is(.ui-alert-dialog-popup, .ui-dialog-popup) .ui-button[data-variant="secondary"]:not([data-disabled]) {
+    background-color: var(--p-color-bg-surface);
+    box-shadow:
+      0 0 0 0.0625rem rgba(0, 0, 0, 0.07),
+      0 0.125rem 1.25rem 0 #00000008,
+      0 0.3125rem 1.25rem 0 #00000008,
+      0 0.5rem 3.75rem 0 #00000008;
+  }
+
   .ui-button[data-size="large"] {
     min-height: calc(var(--p-height-900) + var(--p-space-050));
     padding: 0 var(--p-space-400);

@@ -96,7 +96,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <link rel="stylesheet" href="https://cdn.shopify.com/static/fonts/shopifyinter/v0/styles.css">
 <script src="https://cdn.shopify.com/shopifycloud/polaris-2.0.js"></script>
-<style>:root{${rootTokens}}body{margin:0;padding:24px;background:#f1f1f1}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}</style>
+<style>:root{${rootTokens}}body{margin:0;padding:24px;background:#f1f1f1;font-feature-settings:var(--p-font-feature-settings)}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}</style>
 </head>
 <body>
 <s-page heading="Products">
@@ -122,7 +122,7 @@ const html = `<!doctype html>
 </div>
 <div class="row">
 <s-text-area label="Description" placeholder="Describe" rows="3" id="f-area"></s-text-area>
-<s-progress value="40" max="100" id="progress"></s-progress>
+<s-progress value="48" max="100" id="progress"></s-progress>
 </div>
 <s-banner heading="Order archived" tone="info" id="banner-info">This order was archived.</s-banner>
 <s-banner heading="Payment captured" tone="success" id="banner-success">The payment was captured.</s-banner>
@@ -147,7 +147,9 @@ const harness = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
 const themes = ["light" as const];
 const ready = { waitFor: "#b-primary button.button" };
 const runtime = { url: harness, setup: [ready, { wait: 500 }] };
-const harnessOnly = (ref: Ref) => (ref === runtime ? ["font-feature-settings"] : []);
+// Polaris runs its animations inside shadow roots, which document.getAnimations() doesn't reach.
+const still =
+  "(function hold(root) { root.getAnimations().forEach((animation) => { try { animation.currentTime = 0; animation.pause(); } catch {} }); root.querySelectorAll('*').forEach((el) => el.shadowRoot && hold(el.shadowRoot)); })(document)";
 const content = ["width", "height"];
 const inner = ["min-height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap"];
 const padding = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
@@ -160,10 +162,10 @@ const button = (state: string, ref: Ref, host: string, query: string, fill = fal
   const selector = `${host} :is(a, button).button:visible`;
   const parts = fill
     ? [
-        { name: "Button", reference: selector, replica: ".ui-button", ignore: ["background-color", "box-shadow", ...harnessOnly(ref)] },
-        { name: "Fill", reference: `${host} span.fill:visible`, replica: ".ui-button", ignore: [...inner, "transform", "color", ...harnessOnly(ref)] },
+        { name: "Button", reference: selector, replica: ".ui-button", ignore: ["background-color", "box-shadow"] },
+        { name: "Fill", reference: `${host} span.fill:visible`, replica: ".ui-button", ignore: [...inner, "transform", "color"] },
       ]
-    : [{ name: "Button", reference: selector, replica: ".ui-button", ignore: harnessOnly(ref) }];
+    : [{ name: "Button", reference: selector, replica: ".ui-button" }];
   return [
     { slug: "button", state, themes, reference: ref, replica: { url }, parts },
     {
@@ -183,7 +185,7 @@ const badge = (tone: string, ref: Ref = runtime, host = `#badge-${tone}`): Targe
   themes,
   reference: ref,
   replica: { url: `/fixture/badge?variant=${tone}&children=Label` },
-  parts: [{ name: "Badge", reference: `${host} div.badge`, replica: ".ui-badge", ignore: harnessOnly(ref) }],
+  parts: [{ name: "Badge", reference: `${host} div.badge`, replica: ".ui-badge" }],
 });
 
 const banner = (tone: string, ref: Ref = runtime, host = `#banner-${tone}`): Target => ({
@@ -191,11 +193,12 @@ const banner = (tone: string, ref: Ref = runtime, host = `#banner-${tone}`): Tar
   state: tone,
   themes,
   reference: ref,
-  replica: { url: `/fixture/banner?variant=${tone}` },
+  // The harness banners carry Polaris's tone icon, so their replicas do too.
+  replica: { url: ref === runtime ? `/fixture/banner?specimen=${tone[0].toUpperCase()}${tone.slice(1)}Banner` : `/fixture/banner?variant=${tone}` },
   parts: [
     { name: "Banner", reference: `${host} div.banner`, replica: ".ui-banner", ignore: [...content, ...padding] },
     { name: "Body", reference: `${host} div.body`, replica: ".ui-banner", ignore: [...content, "background-color", ...radius, "row-gap", "column-gap"] },
-    ...(ref === runtime ? [{ name: "Title", reference: `${host} div.banner h2`, replica: ".ui-banner-title", ignore: [...content, ...harnessOnly(ref)] }] : []),
+    ...(ref === runtime ? [{ name: "Title", reference: `${host} div.banner h2`, replica: ".ui-banner-title", ignore: content }] : []),
   ],
 });
 
@@ -313,7 +316,7 @@ export default {
       themes,
       reference: { url: harness, setup: [ready, { wait: 500 }, { click: "#b-primary button.button" }, { mouse: [4, 4] }, { wait: 400 }] },
       replica: { url: "/fixture/button?variant=primary&children=Save", setup: [{ click: ".ui-button" }, { mouse: [4, 4] }, { wait: 400 }] },
-      parts: [{ name: "Button", reference: "#b-primary button.button", replica: ".ui-button", ignore: ["font-feature-settings"] }],
+      parts: [{ name: "Button", reference: "#b-primary button.button", replica: ".ui-button" }],
     },
     {
       slug: "button",
@@ -321,7 +324,7 @@ export default {
       themes,
       reference: tab(runtime, "#b-critical"),
       replica: tabReplica("/fixture/button?variant=critical&children=Delete", ".ui-button"),
-      parts: [{ name: "Button", reference: "#b-critical button.button", replica: ".ui-button", ignore: ["font-feature-settings"] }],
+      parts: [{ name: "Button", reference: "#b-critical button.button", replica: ".ui-button" }],
     },
     {
       slug: "toggle",
@@ -330,9 +333,9 @@ export default {
       reference: tab(runtime, "#pb-off"),
       replica: tabReplica("/fixture/toggle?children=Bold", ".ui-toggle"),
       parts: [
-        { name: "Toggle", reference: "#pb-off button.button", replica: ".ui-toggle", ignore: ["background-color", "outline-style", "outline-width", "outline-color", "font-feature-settings"] },
-        { name: "Fill", reference: "#pb-off span.fill", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "outline-style", "outline-width", "outline-color", "outline-offset", "font-feature-settings"] },
-        { name: "Ring", reference: "#pb-off span.decoration", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "background-color", "box-shadow", "font-feature-settings"] },
+        { name: "Toggle", reference: "#pb-off button.button", replica: ".ui-toggle", ignore: ["background-color", "outline-style", "outline-width", "outline-color"] },
+        { name: "Fill", reference: "#pb-off span.fill", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "outline-style", "outline-width", "outline-color", "outline-offset"] },
+        { name: "Ring", reference: "#pb-off span.decoration", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "background-color", "box-shadow"] },
       ],
     },
     {
@@ -408,8 +411,8 @@ export default {
       reference: runtime,
       replica: { url: "/fixture/toggle?children=Bold" },
       parts: [
-        { name: "Toggle", reference: "#pb-off button.button", replica: ".ui-toggle", ignore: ["background-color", ...harnessOnly(runtime)] },
-        { name: "Fill", reference: "#pb-off span.fill", replica: ".ui-toggle", ignore: [...inner, "transform", "color", ...harnessOnly(runtime)] },
+        { name: "Toggle", reference: "#pb-off button.button", replica: ".ui-toggle", ignore: ["background-color"] },
+        { name: "Fill", reference: "#pb-off span.fill", replica: ".ui-toggle", ignore: [...inner, "transform", "color"] },
       ],
     },
     {
@@ -419,9 +422,9 @@ export default {
       reference: runtime,
       replica: { url: "/fixture/toggle?defaultPressed=true&children=Bold" },
       parts: [
-        { name: "Toggle", reference: "#pb-on button.button", replica: ".ui-toggle", ignore: ["background-color", "box-shadow", ...harnessOnly(runtime)] },
-        { name: "Fill", reference: "#pb-on span.fill", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "box-shadow", ...harnessOnly(runtime)] },
-        { name: "Inset", reference: "#pb-on span.decoration", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "background-color", ...harnessOnly(runtime)] },
+        { name: "Toggle", reference: "#pb-on button.button", replica: ".ui-toggle", ignore: ["background-color", "box-shadow"] },
+        { name: "Fill", reference: "#pb-on span.fill", replica: ".ui-toggle", ignore: [...inner, "transform", "color", "box-shadow"] },
+        { name: "Inset", reference: "#pb-on span.decoration", replica: ".ui-toggle::after", ignore: [...inner, "transform", "color", "background-color"] },
       ],
     },
     {
@@ -514,8 +517,9 @@ export default {
       slug: "spinner",
       state: "base",
       themes,
-      reference: runtime,
-      replica: { url: "/fixture/spinner" },
+      // The ring never stops turning, so both sides are held at its first frame.
+      reference: { url: harness, setup: [ready, { wait: 500 }, { evaluate: still }] },
+      replica: { url: "/fixture/spinner", setup: [{ wait: 300 }, { evaluate: still }] },
       parts: [
         { name: "Spinner", reference: "#spinner span.spinner", replica: ".ui-spinner", compareWidth: true },
         { name: "Ring", reference: "#spinner span.spinner > svg", replica: ".ui-spinner::before" },
@@ -609,8 +613,8 @@ export default {
       themes,
       reference: runtime,
       parts: [
-        { name: "Label", reference: "#f-affix label.label", replica: ".ui-field-label", ignore: ["font-feature-settings"] },
-        { name: "Description", reference: "#f-affix div.field-details", replica: ".ui-field-description", ignore: ["font-feature-settings"] },
+        { name: "Label", reference: "#f-affix label.label", replica: ".ui-field-label" },
+        { name: "Description", reference: "#f-affix div.field-details", replica: ".ui-field-description" },
       ],
     },
     {
@@ -619,23 +623,24 @@ export default {
       themes,
       reference: runtime,
       replica: { url: "/fixture/label?children=Weight" },
-      parts: [{ name: "Label", reference: "#f-affix label.label", replica: ".ui-label", ignore: ["font-feature-settings"] }],
+      parts: [{ name: "Label", reference: "#f-affix label.label", replica: ".ui-label" }],
     },
     {
       slug: "fieldset",
       state: "rest",
       themes,
       reference: runtime,
-      parts: [{ name: "Legend", reference: "#f-multi div.choice-list-label", replica: ".ui-fieldset-legend", ignore: ["font-feature-settings"] }],
+      parts: [{ name: "Legend", reference: "#f-multi div.choice-list-label", replica: ".ui-fieldset-legend" }],
     },
     {
       slug: "input-group",
       state: "rest",
       themes,
       reference: runtime,
+      replica: { url: "/fixture/input-group?specimen=InputGroup" },
       parts: [
-        { name: "Group", reference: "#f-affix div.input-wrapper", replica: ".ui-input-group", ignore: ["font-feature-settings"] },
-        { name: "Addon", reference: "#f-affix div.connected-right span", replica: ".ui-input-group-addon >> nth=1", ignore: ["font-feature-settings"] },
+        { name: "Group", reference: "#f-affix div.input-wrapper", replica: ".ui-input-group" },
+        { name: "Addon", reference: "#f-affix div.connected-right span", replica: ".ui-input-group-addon >> nth=1" },
       ],
     },
     {
@@ -643,15 +648,15 @@ export default {
       state: "rest",
       themes,
       reference: runtime,
-      parts: [{ name: "Group", reference: "#f-number div.input-wrapper", replica: ".ui-number-field-group", ignore: [...padding, "column-gap", "row-gap", "font-feature-settings"] }],
+      parts: [{ name: "Group", reference: "#f-number div.input-wrapper", replica: ".ui-number-field-group", ignore: [...padding, "column-gap", "row-gap"] }],
     },
     {
       slug: "alert-dialog",
       state: "open",
       themes,
       reference: { url: harness, setup: [ready, { wait: 500 }, { click: "#f-open button.button" }, { waitFor: "#f-modal dialog.modal" }, { wait: 600 }] },
-      replica: { setup: [{ click: ".ui-button" }, { waitFor: ".ui-alert-dialog-popup" }, { wait: 800 }] },
-      parts: [{ name: "Popup", reference: "#f-modal dialog.modal", replica: ".ui-alert-dialog-popup", compareWidth: true, ignore: ["height", "font-feature-settings"] }],
+      replica: { url: "/fixture/alert-dialog?specimen=AlertDialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-alert-dialog-popup" }, { wait: 800 }] },
+      parts: [{ name: "Popup", reference: "#f-modal dialog.modal", replica: ".ui-alert-dialog-popup", compareWidth: true, ignore: ["height"] }],
     },
     {
       slug: "pagination",
@@ -659,7 +664,7 @@ export default {
       themes,
       reference: runtime,
       replica: { url: pages },
-      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0", ignore: ["font-feature-settings"] }],
+      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0" }],
     },
     {
       slug: "pagination",
@@ -667,7 +672,7 @@ export default {
       themes,
       reference: { url: harness, setup: [ready, { wait: 500 }, { hover: previous }, { wait: 600 }] },
       replica: { url: pages, setup: [{ hover: ".ui-pagination-button[data-direction] >> nth=0" }, { wait: 600 }] },
-      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0", ignore: ["font-feature-settings"] }],
+      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0" }],
     },
     {
       slug: "pagination",
@@ -675,7 +680,7 @@ export default {
       themes,
       reference: tab(runtime, "#f-page"),
       replica: tabReplica(pages, ".ui-pagination-button[data-direction] >> nth=0"),
-      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0", ignore: ["font-feature-settings"] }],
+      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0" }],
     },
     {
       slug: "separator",
