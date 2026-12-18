@@ -11,6 +11,7 @@
   }
 
   .ui-settings-section {
+    box-sizing: border-box;
     display: block;
     padding: 4px;
     border-radius: var(--radius-xl);

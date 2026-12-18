@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://cloud.laravel.com/org/$LARAVEL_ORG/settings/secrets",
-  "capturedAt": "2026-12-18T04:14:30.289Z",
+  "capturedAt": "2026-12-18T04:33:37.375Z",
   "parts": {
     "Frame": {
       "box": {

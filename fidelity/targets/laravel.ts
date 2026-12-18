@@ -45,7 +45,8 @@ const upload = "form button:has-text('Upload file')";
 const deleteOrg = "main button.text-danger";
 const period = "main button[role=combobox]";
 const profile = 'button:has(span:text("Open profile menu"))';
-const slideover = "[role=dialog]";
+// Cloud keeps a "Get started" checklist open as a dialog too, so the one a click opens is told apart by its title.
+const slideover = "[role=dialog][aria-labelledby]";
 const newSecret = "main button:has-text('New secret')";
 const newCluster = "main a:has-text('New database cluster'), main button:has-text('New database cluster')";
 const palette = "[role=dialog]:has([cmdk-root])";
@@ -92,7 +93,6 @@ const layoutPage = `/fixture/settings-layout?spec=${spec({
   sections,
 })}`;
 const layoutItem = (label: string) => `.ui-settings-layout-nav-item:text-is("${label}")`;
-const settingsPage = `/fixture/settings?spec=${spec({ width: 753, sections })}`;
 const create = org("applications/create");
 const mcp = `${site}/mcp`;
 const timestamp = "main time >> nth=0";
@@ -115,7 +115,7 @@ export default {
       state: "general",
       themes: [...light],
       reference: { url: general, setup: masked({ waitFor: field }) },
-      replica: { url: settingsPage },
+      replica: { url: "/fixture/settings?specimen=GeneralSettings" },
       parts: [
         { name: "Section", reference: generalCard, replica: ".ui-settings-section >> nth=0", ignore: ["height"] },
         { name: "Header", reference: `${generalCard} [data-slot=header]`, replica: ".ui-settings-header >> nth=0", ignore: ["height"] },
@@ -242,7 +242,9 @@ export default {
       reference: { url: general, setup: masked() },
       replica: { url: "/fixture/input?defaultValue=Acme%20Studio" },
       parts: [
-        { name: "Frame", reference: nameFrame, replica: ".ui-input", ignore: ["background-color", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited] },
+        // Cloud paints the field's fill and drop shadow on a layer under this frame, so the frame has neither. The settings
+        // section compares the field with both layers joined, shadow included.
+        { name: "Frame", reference: nameFrame, replica: ".ui-input", ignore: ["background-color", "box-shadow", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited] },
         { name: "Text", reference: nameInput, replica: ".ui-input", ignore: ["height", "border-top-left-radius", "border-top-right-radius", "border-bottom-left-radius", "border-bottom-right-radius", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "background-color", "box-shadow", "outline-color", "outline-style", "outline-width", "outline-offset"] },
       ],
     },
@@ -261,7 +263,8 @@ export default {
       reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 800 }) },
       replica: { url: "/fixture/textarea?specimen=SecretTextarea" },
       parts: [
-        { name: "Frame", reference: secretFrame, replica: ".ui-textarea", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "line-height", ...inherited] },
+        // As on the input, the fill and drop shadow sit on a layer under this frame; the drawer compares them joined.
+        { name: "Frame", reference: secretFrame, replica: ".ui-textarea", ignore: ["background-color", "box-shadow", "padding-top", "padding-right", "padding-bottom", "padding-left", "line-height", ...inherited] },
         { name: "Text", reference: secretValue, replica: ".ui-textarea", ignore: [...frameOnly, "font-family", "font-feature-settings"] },
       ],
     },
@@ -271,7 +274,7 @@ export default {
       themes: [...light],
       reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 800 }, { tabTo: secretValue }, { wait: 300 }) },
       replica: { url: "/fixture/textarea?specimen=SecretTextarea", setup: [{ tabTo: ".ui-textarea" }, { wait: 300 }] },
-      parts: [{ name: "Frame", reference: secretFrame, replica: ".ui-textarea", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "line-height", ...inherited] }],
+      parts: [{ name: "Frame", reference: secretFrame, replica: ".ui-textarea", ignore: ["background-color", "box-shadow", "padding-top", "padding-right", "padding-bottom", "padding-left", "line-height", ...inherited] }],
     },
     {
       slug: "select",
@@ -348,7 +351,7 @@ export default {
       state: "section",
       themes: [...light],
       reference: { url: general, setup: masked() },
-      replica: { url: "/fixture/card?variant=section" },
+      replica: { url: "/fixture/card?specimen=GeneralCard" },
       parts: [{ name: "Card", reference: "form > div.rounded-xl", replica: ".ui-card", ignore: ["height"] }],
     },
     {
@@ -387,11 +390,11 @@ export default {
       slug: "dialog",
       state: "open",
       themes: [...light],
-      reference: { url: databases, setup: masked({ click: newCluster }, { waitFor: "[role=dialog]" }, { wait: 1000 }) },
+      reference: { url: databases, setup: masked({ click: newCluster }, { waitFor: slideover }, { wait: 1000 }) },
       replica: { setup: [{ click: "text=Remove member" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }] },
       parts: [
-        { name: "Frame", reference: "[role=dialog] > div", replica: ".ui-dialog-popup", ignore: ["height", ...inherited] },
-        { name: "Surface", reference: "[role=dialog] > div > div", replica: ".ui-dialog-popup::before", ignore: ["height", "background-color", ...inherited] },
+        { name: "Frame", reference: `${slideover} > div`, replica: ".ui-dialog-popup", ignore: ["height", ...inherited] },
+        { name: "Surface", reference: `${slideover} > div > div`, replica: ".ui-dialog-popup::before", ignore: ["height", "background-color", ...inherited] },
       ],
     },
     {
@@ -435,7 +438,7 @@ export default {
       state: "open",
       themes: [...light],
       reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 1200 }) },
-      replica: { setup: [{ click: "text=File details" }, { waitFor: ".ui-drawer-popup" }, { wait: 1200 }] },
+      replica: { url: "/fixture/drawer?specimen=NewSecretDrawer", setup: [{ click: "text=New secret" }, { waitFor: ".ui-drawer-popup" }, { wait: 1200 }] },
       parts: [{ name: "Popup", reference: slideover, replica: ".ui-drawer-popup", ignore: ["height", "display", "flex-direction", "row-gap", "column-gap", ...inherited] }],
     },
     {

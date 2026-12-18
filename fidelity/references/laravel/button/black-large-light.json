@@ -4,7 +4,7 @@
   "state": "black-large",
   "theme": "light",
   "source": "https://cloud.laravel.com/org/$LARAVEL_ORG/settings/secrets",
-  "capturedAt": "2026-12-18T04:14:20.984Z",
+  "capturedAt": "2026-12-18T04:33:52.859Z",
   "parts": {
     "Button": {
       "box": {

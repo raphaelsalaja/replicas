@@ -1,4 +1,4 @@
-import { Avatar, Button, Card, Empty, Label, Menu, Popover, PreviewCard, Select, Textarea } from "@replicas/ui";
+import { Avatar, Button, Card, Drawer, Empty, Field, Input, Label, Link, Menu, Popover, PreviewCard, Select, Settings, Switch, Textarea } from "@replicas/ui";
 import type { CSSProperties } from "react";
 
 // What each Laravel Cloud example holds, rebuilt from the replicas' own parts.
@@ -200,4 +200,172 @@ export const SpendCardSpecimen = () => (
       </div>
     </div>
   </Card.Root>
+);
+
+// General settings: each row's label and hint on the left, its control on the right.
+const rose = { "--avatar-text": "#e44e67", "--avatar-bg": "#fff1f4", "--avatar-ring": "#ffd8db" } as CSSProperties;
+const inline = { all: "unset", fontWeight: "var(--font-weight-medium)", color: "var(--text-color-default)", cursor: "default" } as const;
+
+const generalRows = (
+  <>
+    {/* The name field carries the organization's handle under it, so this row lines up at the top. */}
+    <Settings.Row style={{ alignItems: "flex-start" }}>
+      <Settings.Text>
+        <Settings.Label htmlFor="organization-name">Organization name</Settings.Label>
+        <Settings.Hint>The name used to identify your organization.</Settings.Hint>
+      </Settings.Text>
+      <Settings.Control>
+        <div style={{ width: 260 }}>
+          <Input id="organization-name" defaultValue="Acme Studio" />
+          <p className="ui-settings-hint" style={{ minHeight: 20, marginTop: 8 }}>
+            Your handle is <span>acme</span>.{" "}
+            <button type="button" style={inline}>
+              Change
+            </button>
+          </p>
+        </div>
+      </Settings.Control>
+    </Settings.Row>
+    <Settings.Row>
+      <Settings.Text>
+        <Settings.Label>Organization avatar</Settings.Label>
+        <Settings.Hint>Add an image to identify your organization.</Settings.Hint>
+      </Settings.Text>
+      <Settings.Control>
+        {/* The upload sits 40px in from the end, where Cloud keeps room for a remove button. */}
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+            {avatar("80", "square", rose)()}
+            <Button variant="white">Upload file</Button>
+          </div>
+          <div style={{ width: 32 }} />
+        </div>
+      </Settings.Control>
+    </Settings.Row>
+    <Settings.Row>
+      <Settings.Text>
+        <Settings.Label>Enforce two-factor authentication</Settings.Label>
+        <Settings.Hint>Require two-factor authentication to access Acme Studio.</Settings.Hint>
+      </Settings.Text>
+      <Settings.Control>
+        {/* Two-factor enforcement needs a paid plan, so the switch is off and disabled. Cloud sets it 1px under the row's middle. */}
+        <Switch aria-label="Enforce two-factor authentication" disabled style={{ marginTop: 8 }} />
+      </Settings.Control>
+    </Settings.Row>
+    <Settings.Row>
+      <Settings.Text>
+        <Settings.Label>Enable single sign-on</Settings.Label>
+        <Settings.Hint>Single sign-on is available as a paid upgrade.</Settings.Hint>
+      </Settings.Text>
+      <Settings.Control>
+        <Button variant="white">Contact support</Button>
+      </Settings.Control>
+    </Settings.Row>
+  </>
+);
+
+export const GeneralSettingsSpecimen = () => (
+  <Settings.Root style={{ width: 753, flexShrink: 0 }}>
+    <Settings.Section>
+      <Settings.Header>
+        <Settings.Title>General</Settings.Title>
+        <Settings.Description>General settings related to this organization.</Settings.Description>
+      </Settings.Header>
+      <Settings.Group>{generalRows}</Settings.Group>
+    </Settings.Section>
+    <Settings.Section>
+      <Settings.Header>
+        <Settings.Title>Danger</Settings.Title>
+        <Settings.Description>Destructive settings that cannot be undone.</Settings.Description>
+      </Settings.Header>
+      <Settings.Group variant="danger">
+        <Settings.Row>
+          <Settings.Text>
+            <Settings.Label>Delete organization</Settings.Label>
+            <Settings.Hint>Deleting your organization permanently deletes all of its applications, environments, and resources.</Settings.Hint>
+          </Settings.Text>
+          <Settings.Control>
+            <Button variant="danger-outline">
+              {bin}
+              Delete organization
+            </Button>
+          </Settings.Control>
+        </Settings.Row>
+      </Settings.Group>
+    </Settings.Section>
+  </Settings.Root>
+);
+
+// The same General section as a card: Cloud builds its settings sections from it.
+export const GeneralCardSpecimen = () => (
+  <Card.Root variant="section" style={{ width: 753, flexShrink: 0 }}>
+    <Card.Header>
+      <Card.Title>General</Card.Title>
+      <Card.Description>General settings related to this organization.</Card.Description>
+    </Card.Header>
+    <Card.Content style={{ padding: 0 }}>{generalRows}</Card.Content>
+  </Card.Root>
+);
+
+// The slideover Cloud opens to add a shared secret: a form, then a footer tray that the form's card overhangs.
+const environments = ["Production", "Staging"];
+
+export const NewSecretDrawerSpecimen = () => (
+  <Drawer.Root>
+    <Drawer.Trigger render={<Button variant="white">New secret</Button>} />
+    <Drawer.Popup>
+      <div className="ui-drawer-header">
+        <Drawer.Title>New secret</Drawer.Title>
+        <Drawer.Description>
+          Create a shared secret and use it across multiple environments.{" "}
+          <Link href="#" variant="brand">
+            Learn more
+          </Link>
+        </Drawer.Description>
+      </div>
+      <Drawer.Content className="ui-drawer-form">
+        <Field.Root>
+          <Field.Label>Key</Field.Label>
+          <Input size="large" placeholder="AWS_ACCESS_KEY_ID" data-font="mono" />
+        </Field.Root>
+        <Field.Root>
+          <Field.Label>Value</Field.Label>
+          <Field.Description>Values are permanently hidden after you save them.</Field.Description>
+          <Textarea rows={1} placeholder="ASIA12345678" data-size="large" data-font="mono" />
+        </Field.Root>
+        <Field.Root>
+          <Field.Label>Notes</Field.Label>
+          <Input size="large" placeholder="Optional notes" />
+        </Field.Root>
+        <Field.Root>
+          <Field.Label>Environments</Field.Label>
+          <Field.Description>Select which environments this secret is shared with.</Field.Description>
+          <Select.Root>
+            <Select.Trigger size="large">
+              <Select.Value placeholder="Select environments" />
+            </Select.Trigger>
+            <Select.Popup>
+              {environments.map((value) => (
+                <Select.Item key={value} value={value}>
+                  {value}
+                </Select.Item>
+              ))}
+            </Select.Popup>
+          </Select.Root>
+        </Field.Root>
+      </Drawer.Content>
+      <div className="ui-drawer-footer">
+        <label className="ui-drawer-toggle">
+          <Switch defaultChecked />
+          Create more
+        </label>
+        <div className="ui-drawer-actions">
+          <Drawer.Close render={<Button variant="white" size="large">Cancel</Button>} />
+          <Button variant="black" size="large">
+            Create
+          </Button>
+        </div>
+      </div>
+    </Drawer.Popup>
+  </Drawer.Root>
 );

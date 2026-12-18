@@ -8,7 +8,9 @@
     padding: 7px 11px;
     border: 1px solid var(--border-color-default);
     border-radius: var(--radius-md);
-    background-color: transparent;
+    background-color: var(--background-color-default);
+    /* Like the input, Cloud paints this fill and shadow on a layer under the border. */
+    box-shadow: var(--shadow-xs);
     color: var(--text-color-strong);
     font-family: inherit;
     font-size: var(--text-sm);

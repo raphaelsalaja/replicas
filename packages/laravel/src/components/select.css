@@ -11,7 +11,8 @@
     padding: 0 31px 0 11px;
     border: 1px solid var(--border-color-default);
     border-radius: var(--radius-md);
-    background-color: var(--background-color-default);
+    --select-fill: var(--background-color-default);
+    background-color: transparent;
     color: var(--text-color-strong);
     font-family: inherit;
     font-size: var(--text-sm);
@@ -23,6 +24,10 @@
     outline: none;
     isolation: isolate;
 
+    &[data-placeholder] {
+      color: var(--text-color-weak);
+    }
+
     /* Cloud fills the box with a layer set 1px inside the border. */
     &::before {
       content: "";
@@ -32,7 +37,7 @@
       /* Set against the padding box, so the layer lands 1px inside the border. */
       margin: -1px;
       border-radius: calc(var(--radius-md) - 1px);
-      background-color: inherit;
+      background-color: var(--select-fill);
       pointer-events: none;
     }
 
@@ -56,13 +61,13 @@
 
     &:is(:focus-visible, [data-open]) {
       border-color: var(--border-color-brand);
-      background-color: var(--background-color-brand-weaker);
+      --select-fill: var(--background-color-brand-weaker);
       box-shadow: 0 0 0 3px var(--border-color-brand-weak);
     }
 
     &[data-disabled] {
       border-color: var(--border-color-hovered);
-      background-color: var(--background-color-weak);
+      --select-fill: var(--background-color-weak);
       color: var(--text-color-weak);
     }
 

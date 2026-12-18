@@ -4,7 +4,7 @@
   "state": "danger-outline-hover",
   "theme": "light",
   "source": "https://cloud.laravel.com/org/$LARAVEL_ORG/settings/general",
-  "capturedAt": "2026-12-18T04:14:19.871Z",
+  "capturedAt": "2026-12-18T04:33:50.205Z",
   "parts": {
     "Button": {
       "box": {
