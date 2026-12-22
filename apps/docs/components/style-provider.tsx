@@ -1,12 +1,11 @@
 "use client";
 
 import { createContext, type ReactNode, use, useSyncExternalStore } from "react";
-import type { StyleId, Theme } from "@/lib/styles";
+import type { StyleId } from "@/lib/styles";
 import type { ThemeChoice } from "@/lib/theme";
 
 type StyleContext = {
   style: StyleId;
-  theme: Theme;
   themeChoice: ThemeChoice;
   setThemeChoice: (choice: ThemeChoice) => void;
 };
@@ -15,11 +14,9 @@ const Context = createContext<StyleContext | null>(null);
 
 const subscribe = (callback: () => void) => {
   const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, { attributeFilter: ["data-theme", "data-theme-choice"] });
+  observer.observe(document.documentElement, { attributeFilter: ["data-theme-choice"] });
   return () => observer.disconnect();
 };
-
-const readTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 const readChoice = (): ThemeChoice => {
   const choice = document.documentElement.dataset.themeChoice;
@@ -35,7 +32,6 @@ const withoutTransitions = (change: () => void) => {
 };
 
 export function StyleProvider({ style, children }: { style: StyleId; children: ReactNode }) {
-  const theme = useSyncExternalStore(subscribe, readTheme, () => "light" as const);
   const themeChoice = useSyncExternalStore(subscribe, readChoice, () => "system" as const);
 
   const setThemeChoice = (choice: ThemeChoice) =>
@@ -52,7 +48,7 @@ export function StyleProvider({ style, children }: { style: StyleId; children: R
       root.dataset.theme = choice;
     });
 
-  return <Context value={{ style, theme, themeChoice, setThemeChoice }}>{children}</Context>;
+  return <Context value={{ style, themeChoice, setThemeChoice }}>{children}</Context>;
 }
 
 export function useStyle() {

@@ -3,26 +3,14 @@
 import {
   Avatar,
   Badge,
-  Banner,
   Button,
-  ButtonGroup,
-  Card,
-  DataTable,
-  type DataTableColumn,
   Dialog,
   Input,
-  InputGroup,
-  Kbd,
-  Label,
-  Link,
+  Meter,
+  Progress,
   Select,
-  Skeleton,
-  Spinner,
   Switch,
-  Table,
   Tabs,
-  Text,
-  Textarea,
   Toggle,
   ToggleGroup,
 } from "@replicas/ui";
@@ -47,16 +35,6 @@ const fruits = [
   { label: "Cherry", value: "cherry" },
 ];
 
-type Row = { id: string; status: string };
-const rows: Row[] = [
-  { id: "INV-1042", status: "Paid" },
-  { id: "INV-1041", status: "Pending" },
-];
-const rowColumns: DataTableColumn<Row>[] = [
-  { id: "id", header: "Invoice", value: (row) => row.id, sortable: true },
-  { id: "status", header: "Status", value: (row) => row.status, sortable: true },
-];
-
 export const samples: Record<string, Sample> = {
   avatar: {
     render: (props) => (
@@ -70,50 +48,9 @@ export const samples: Record<string, Sample> = {
     render: (props) => <Badge {...props}>{label(props)}</Badge>,
     code: (props) => `<Badge${attrs(props)}>${label(props)}</Badge>`,
   },
-  banner: {
-    stack: true,
-    render: (props) => (
-      <Banner.Root {...props} style={{ width: "100%" }}>
-        <Banner.Content>
-          <Banner.Title>{label(props)}</Banner.Title>
-          <Banner.Description>Your workspace settings were updated.</Banner.Description>
-        </Banner.Content>
-      </Banner.Root>
-    ),
-    code: (props) =>
-      `<Banner.Root${attrs(props)}>\n  <Banner.Content>\n    <Banner.Title>${label(props)}</Banner.Title>\n    <Banner.Description>Your workspace settings were updated.</Banner.Description>\n  </Banner.Content>\n</Banner.Root>`,
-  },
   button: {
     render: (props) => <Button {...props}>{label(props)}</Button>,
     code: (props) => `<Button${attrs(props)}>${label(props)}</Button>`,
-  },
-  "button-group": {
-    render: (props) => (
-      <ButtonGroup {...props}>
-        <Button>Day</Button>
-        <Button>Week</Button>
-        <Button>Month</Button>
-      </ButtonGroup>
-    ),
-    code: (props) =>
-      `<ButtonGroup${attrs(props)}>\n  <Button>Day</Button>\n  <Button>Week</Button>\n  <Button>Month</Button>\n</ButtonGroup>`,
-  },
-  card: {
-    render: (props) => (
-      <Card.Root {...props} style={{ width: 220 }}>
-        <Card.Header>
-          <Card.Title>{label(props)}</Card.Title>
-          <Card.Description>Grouped content.</Card.Description>
-        </Card.Header>
-      </Card.Root>
-    ),
-    code: (props) =>
-      `<Card.Root${attrs(props)}>\n  <Card.Header>\n    <Card.Title>${label(props)}</Card.Title>\n    <Card.Description>Grouped content.</Card.Description>\n  </Card.Header>\n</Card.Root>`,
-  },
-  "data-table": {
-    stack: true,
-    render: (props) => <DataTable {...props} aria-label="Invoices" columns={rowColumns} data={rows} getRowId={(row) => row.id} />,
-    code: (props) => `<DataTable${attrs(props)} columns={columns} data={rows} getRowId={(row) => row.id} />`,
   },
   dialog: {
     render: (props) => (
@@ -133,31 +70,29 @@ export const samples: Record<string, Sample> = {
     render: (props) => <Input {...props} placeholder={label(props)} />,
     code: (props) => `<Input${attrs(props)} placeholder="${label(props)}" />`,
   },
-  "input-group": {
+  meter: {
+    stack: true,
     render: (props) => (
-      <InputGroup.Root {...props}>
-        <InputGroup.Addon>https://</InputGroup.Addon>
-        <InputGroup.Input placeholder={label(props)} />
-      </InputGroup.Root>
+      <Meter.Root {...props} value={64} style={{ width: 240 }}>
+        <Meter.Label>{label(props)}</Meter.Label>
+        <Meter.Value />
+        <Meter.Track />
+      </Meter.Root>
     ),
     code: (props) =>
-      `<InputGroup.Root${attrs(props)}>\n  <InputGroup.Addon>https://</InputGroup.Addon>\n  <InputGroup.Input placeholder="${label(props)}" />\n</InputGroup.Root>`,
+      `<Meter.Root${attrs(props)} value={64}>\n  <Meter.Label>${label(props)}</Meter.Label>\n  <Meter.Value />\n  <Meter.Track />\n</Meter.Root>`,
   },
-  kbd: {
-    render: (props) => <Kbd {...props}>⌘K</Kbd>,
-    code: (props) => `<Kbd${attrs(props)}>⌘K</Kbd>`,
-  },
-  label: {
-    render: (props) => <Label {...props}>{label(props)}</Label>,
-    code: (props) => `<Label${attrs(props)}>${label(props)}</Label>`,
-  },
-  link: {
+  progress: {
+    stack: true,
     render: (props) => (
-      <Link {...props} href="#">
-        {label(props)}
-      </Link>
+      <Progress.Root {...props} value={48} style={{ width: 240 }}>
+        <Progress.Label>{label(props)}</Progress.Label>
+        <Progress.Value />
+        <Progress.Track />
+      </Progress.Root>
     ),
-    code: (props) => `<Link${attrs(props)} href="#">${label(props)}</Link>`,
+    code: (props) =>
+      `<Progress.Root${attrs(props)} value={48}>\n  <Progress.Label>${label(props)}</Progress.Label>\n  <Progress.Value />\n  <Progress.Track />\n</Progress.Root>`,
   },
   select: {
     render: (props) => (
@@ -177,37 +112,9 @@ export const samples: Record<string, Sample> = {
     code: (props) =>
       `<Select.Root items={fruits} defaultValue="apple">\n  <Select.Trigger${attrs(props)}>\n    <Select.Value />\n  </Select.Trigger>\n  <Select.Popup>…</Select.Popup>\n</Select.Root>`,
   },
-  skeleton: {
-    render: (props) => <Skeleton {...props} width={props.variant === "circle" ? 32 : 120} height={32} />,
-    code: (props) => `<Skeleton${attrs(props)} />`,
-  },
-  spinner: {
-    render: (props) => <Spinner {...props} />,
-    code: (props) => `<Spinner${attrs(props)} />`,
-  },
   switch: {
     render: (props) => <Switch {...props} defaultChecked aria-label={label(props)} />,
     code: (props) => `<Switch${attrs(props)} defaultChecked />`,
-  },
-  table: {
-    stack: true,
-    render: (props) => (
-      <Table.Root {...props}>
-        <Table.Header>
-          <Table.Row>
-            <Table.Head>Invoice</Table.Head>
-            <Table.Head>Status</Table.Head>
-          </Table.Row>
-        </Table.Header>
-        <Table.Body>
-          <Table.Row>
-            <Table.Cell>INV-1042</Table.Cell>
-            <Table.Cell>Paid</Table.Cell>
-          </Table.Row>
-        </Table.Body>
-      </Table.Root>
-    ),
-    code: (props) => `<Table.Root${attrs(props)}>…</Table.Root>`,
   },
   tabs: {
     stack: true,
@@ -222,15 +129,6 @@ export const samples: Record<string, Sample> = {
     ),
     code: (props) =>
       `<Tabs.Root defaultValue="overview">\n  <Tabs.List${attrs(props)}>\n    <Tabs.Tab value="overview">Overview</Tabs.Tab>\n    <Tabs.Tab value="activity">Activity</Tabs.Tab>\n  </Tabs.List>\n</Tabs.Root>`,
-  },
-  text: {
-    stack: true,
-    render: (props) => <Text {...props}>{label(props)} text</Text>,
-    code: (props) => `<Text${attrs(props)}>${label(props)} text</Text>`,
-  },
-  textarea: {
-    render: (props) => <Textarea {...props} placeholder={label(props)} rows={3} />,
-    code: (props) => `<Textarea${attrs(props)} placeholder="${label(props)}" />`,
   },
   toggle: {
     render: (props) => <Toggle {...props}>{label(props)}</Toggle>,

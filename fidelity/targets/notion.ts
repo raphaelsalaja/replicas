@@ -7,7 +7,6 @@ const sharePopup = '[role=dialog]:has([role=tablist]):has-text("Copy link")';
 const copyLink = '[role=button][aria-label="Copy link"] >> nth=0';
 const actions = '[role=button][aria-label="Actions"]';
 const actionsPopup = '[role=dialog]:has([role=listbox]):has-text("Copy link")';
-const search = '[role=dialog][aria-label="Search Notion"]';
 const trackOff = `${settings} div:has(> input[role=switch]:not(:checked)) >> nth=0 >> div >> nth=0`;
 const thumbOff = `${settings} div:has(> input[role=switch]:not(:checked)) >> nth=0 >> div >> nth=1`;
 const trackOn = `${settings} div:has(> input[role=switch]:checked) >> nth=0 >> div >> nth=0`;
@@ -67,8 +66,6 @@ const tabText = ["height", "padding-top", "padding-right", "padding-bottom", "pa
 const chat: Step[] = [...closeAll, ...rest, { waitFor: '[aria-label="Search or ask"]' }];
 const preferredName = `${panel} label:text-is("Preferred name")`;
 const todoBox = 'li div:has(> input[type=checkbox][aria-labelledby^="agent-service-markdown-todo"]) >> nth=0';
-const codeSurface = "div:has(> pre) >> nth=0";
-const kbdHint = '[aria-label="Search or ask"] [data-sidebar-screenshot-hide] > div';
 const copyResponse = '[aria-label="Copy response"] >> nth=0';
 const copyTip = '[role=dialog]:text-is("Copy response")';
 
@@ -271,18 +268,6 @@ export default {
       parts: [{ name: "Popup", reference: sharePopup, replica: ".ui-popover-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "transition"] }],
     },
     {
-      slug: "command-palette",
-      state: "open",
-      reference: { setup: [...rest, { press: "Meta+k" }, { waitFor: search }, { wait: 1200 }, mask] },
-      replica: { setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette-input" }, { wait: 400 }] },
-      parts: [
-        { name: "Popup", reference: search, replica: ".ui-command-palette", ignore: ["height"] },
-        { name: "Input", reference: `${search} input[role=combobox]`, replica: ".ui-command-palette-input", ignore: ["height"] },
-        { name: "Item", reference: `${search} [role=option] >> nth=1`, replica: ".ui-command-palette-item:not([data-highlighted]) >> nth=0" },
-        { name: "Highlighted", reference: `${search} [role=option] >> nth=0`, replica: ".ui-command-palette-item[data-highlighted]" },
-      ],
-    },
-    {
       slug: "button",
       state: "ghost-focus-visible",
       reference: { setup: [...rest, { waitFor: share }, { tabTo: share }, { wait: 400 }] },
@@ -372,48 +357,6 @@ export default {
       reference: { setup: chat },
       replica: { url: "/fixture/checkbox" },
       parts: [{ name: "Box", reference: todoBox, replica: ".ui-checkbox" }],
-    },
-    {
-      slug: "table",
-      state: "simple",
-      reference: { setup: chat },
-      replica: { url: "/fixture/table?variant=simple" },
-      parts: [
-        { name: "Head", reference: "table th >> nth=0", replica: ".ui-table-head >> nth=0" },
-        { name: "First Cell", reference: "table td >> nth=0", replica: ".ui-table-cell >> nth=0" },
-        { name: "Cell", reference: "table td >> nth=1", replica: ".ui-table-cell >> nth=1" },
-      ],
-    },
-    {
-      slug: "code-block",
-      state: "rest",
-      reference: { setup: chat },
-      parts: [
-        { name: "Surface", reference: codeSurface, replica: ".ui-code-block", ignore: ["height", "font-family"] },
-        { name: "Content", reference: "pre", replica: ".ui-code-block-content", ignore: ["height", "padding-top", ...radii] },
-        { name: "Code", reference: "pre > code", replica: ".ui-code-block-content > code", ignore: ["height", "padding-left"] },
-      ],
-    },
-    {
-      slug: "code-block",
-      state: "copy-hover",
-      reference: { setup: [...chat, { hover: "pre" }, { wait: 400 }] },
-      replica: { setup: [{ hover: ".ui-code-block-content" }, { wait: 400 }] },
-      parts: [{ name: "Copy", reference: '[aria-label="Copy code to clipboard"]', replica: ".ui-code-block-copy" }],
-    },
-    {
-      slug: "kbd",
-      state: "sidebar",
-      reference: { setup: chat },
-      replica: { url: "/fixture/kbd?children=%E2%8C%98K" },
-      parts: [{ name: "Kbd", reference: kbdHint, replica: ".ui-kbd" }],
-    },
-    {
-      slug: "label",
-      state: "rest",
-      reference: { setup: openProfile },
-      replica: { url: "/fixture/label?children=Preferred%20name" },
-      parts: [{ name: "Label", reference: preferredName, replica: ".ui-label" }],
     },
     {
       slug: "field",

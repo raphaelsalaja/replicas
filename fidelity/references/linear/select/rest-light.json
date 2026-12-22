@@ -3,16 +3,16 @@
   "slug": "select",
   "state": "rest",
   "theme": "light",
-  "source": "https://linear.app/$LINEAR_WORKSPACE/settings/account/preferences",
-  "capturedAt": "2026-11-22T01:55:00.000Z",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-19T22:09:10.841Z",
   "parts": {
     "Trigger": {
       "box": {
-        "width": 85.09,
+        "width": 85.41,
         "height": 30
       },
       "styles": {
-        "width": "85.0859px",
+        "width": "85.4141px",
         "height": "30px",
         "min-height": "auto",
         "padding-top": "1px",
@@ -37,6 +37,7 @@
         "border-top-right-radius": "8px",
         "border-bottom-right-radius": "8px",
         "border-bottom-left-radius": "8px",
+        "corner-shape": "superellipse(1)",
         "outline-width": "3px",
         "outline-style": "none",
         "outline-color": "rgba(48, 48, 50, 1)",
@@ -44,9 +45,11 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "padding-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(48, 48, 50, 1)",
         "font-size": "13px",
-        "font-weight": "400",
+        "font-weight": "450",
         "font-style": "normal",
         "line-height": "normal",
         "letter-spacing": "normal",
@@ -54,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,7 +75,7 @@
           "right": "0px",
           "bottom": "0px",
           "left": "0px",
-          "width": "84.0859px",
+          "width": "84.4141px",
           "height": "29px",
           "min-height": "0px",
           "padding-top": "0px",
@@ -96,6 +100,7 @@
           "border-top-right-radius": "8px",
           "border-bottom-right-radius": "8px",
           "border-bottom-left-radius": "8px",
+          "corner-shape": "superellipse(1)",
           "outline-width": "3px",
           "outline-style": "none",
           "outline-color": "rgba(48, 48, 50, 1)",
@@ -103,9 +108,11 @@
           "box-shadow": "rgba(0, 0, 0, 0.088) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.02) 0px 3px 6px -2px, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(48, 48, 50, 1)",
           "font-size": "13px",
-          "font-weight": "400",
+          "font-weight": "450",
           "font-style": "normal",
           "line-height": "normal",
           "letter-spacing": "normal",
@@ -113,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "normal",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -123,7 +131,53 @@
           "transition-delay": "0s"
         }
       },
-      "fonts": []
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(100 0 282)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Sunday",
+          "lines": 1,
+          "x": 10.5,
+          "y": 7.25,
+          "width": 46.41,
+          "height": 15.5,
+          "styles": {
+            "color": "rgba(48, 48, 50, 1)",
+            "font-size": "13px",
+            "font-weight": "450",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 65.75,
+          "y": 12.63,
+          "width": 8.25,
+          "height": 4.75,
+          "styles": {
+            "ink": "rgba(94, 94, 96, 1)",
+            "opacity": "1"
+          },
+          "shape": "881000000097985000000498889100001797489500005893079820019880029860059830008993499800001897889100000498985000000088971000000048930000000006700000",
+          "svg": "<svg viewBox=\"0 0 9 5\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(94, 94, 96); stroke: none;\"><path d=\"M1.915.557a.667.667 0 0 0-.943.943l2.862 2.862a.942.942 0 0 0 1.333 0L8.028 1.5a.667.667 0 0 0-.943-.943L4.5 3.14 1.915.557Z\" style=\"fill: rgb(94, 94, 96); stroke: none; d: path(&quot;M 1.915 0.557 A 0.667 0.667 0 0 0 0.972 1.5 L 3.834 4.362 A 0.942 0.942 0 0 0 5.167 4.362 L 8.028 1.5 A 0.667 0.667 0 0 0 7.085 0.557 L 4.5 3.14 L 1.915 0.557 Z&quot;);\"/></svg>"
+        }
+      ]
     }
   }
 }

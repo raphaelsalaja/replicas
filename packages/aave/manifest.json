@@ -7,9 +7,6 @@
   "input": {
     "size": ["sm", "md", "lg", "xl"]
   },
-  "input-group": {
-    "size": ["sm", "md", "lg", "xl"]
-  },
   "select": {
     "variant": ["secondary", "tertiary", "quaternary"],
     "size": ["sm", "md"]
@@ -29,44 +26,13 @@
   "avatar": {
     "size": ["16", "20", "24", "32", "48", "64"]
   },
-  "kbd": {
-    "variant": ["key", "search"]
+  "progress": {
+    "variant": ["default", "health"]
+  },
+  "meter": {
+    "variant": ["default", "health"]
   },
   "badge": {
     "variant": ["default", "pending", "success", "error", "cancelled"]
-  },
-  "link": {
-    "variant": ["default", "dotted-underline"]
-  },
-  "text": {
-    "variant": [
-      "sans-h1",
-      "sans-h2",
-      "sans-h3",
-      "sans-h4",
-      "sans-h5",
-      "base",
-      "paragraph",
-      "caption-bold",
-      "caption",
-      "table-heading",
-      "flow-input"
-    ],
-    "tone": ["fg-1", "fg-2", "fg-3", "fg-4"]
-  },
-  "banner": {
-    "variant": ["info", "warning", "error", "danger", "success", "frozen"]
-  },
-  "card": {
-    "variant": ["default", "danger"]
-  },
-  "table": {
-    "variant": ["default", "slim", "tall"]
-  },
-  "data-table": {
-    "variant": ["default", "slim", "tall"]
-  },
-  "spinner": {
-    "size": ["16", "20", "24", "32", "48", "64"]
   }
 }

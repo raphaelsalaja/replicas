@@ -17,18 +17,13 @@ const appearance: Step[] = [...settings, { click: `${dialog} [data-settings-tab=
 const language = `${dialog} button:has-text('English')`;
 const languageMenu = "[role=menu][data-menu-panel]";
 const search = "[aria-label='Search']";
-const palette = "[role=dialog][data-analytics-name=command_menu]";
 const tooltip = "[role=presentation][data-side][data-open]:has(kbd) > *";
 const modelMenu = "[role=menu][aria-labelledby=model-select-trigger]";
 const inherited = ["color", "font-size", "font-weight", "line-height", "letter-spacing"];
 const thread = "https://grok.com/c/$GROK_CHAT";
 const reply: Step[] = [...ready, { waitFor: "table" }, { wait: 1000 }];
-const account: Step[] = [...settings, { click: `${dialog} [data-settings-tab=account]` }, { wait: 900 }];
 const connectors: Step[] = [...settings, { click: `${dialog} [data-settings-tab=connectors]` }, { wait: 900 }];
-const handle = `${dialog} a[href^='https://x.com/']`;
-const handleLink = "/fixture/link?variant=muted&href=%23&children=%40acme";
 const pills = `${dialog} [role=group][aria-label='App categories']`;
-const codeCard = "[data-code-card] >> nth=0";
 const group = ".ui-toggle-group-group[data-variant=default] >> nth=0";
 const thoughtToggle = "[data-testid=conversation-thought-toggle]";
 const profileImage = "[aria-label^='Account menu for'] img";
@@ -217,13 +212,6 @@ export default {
       ],
     },
     {
-      slug: "card",
-      state: "rest",
-      reference: { url: home, setup: ready },
-      replica: { url: "/fixture/card?children=Bring%20Grok%20to%20your%20team" },
-      parts: [{ name: "Card", reference: "[aria-label='Bring Grok to your team'][data-slot=card]", replica: ".ui-card", ignore: ["height"] }],
-    },
-    {
       slug: "tooltip",
       state: "open",
       reference: { url: home, setup: [...ready, { hover: search }, { waitFor: tooltip }, { wait: 500 }] },
@@ -231,31 +219,11 @@ export default {
       parts: [{ name: "Popup", reference: tooltip, replica: ".ui-tooltip-popup" }],
     },
     {
-      slug: "table",
-      state: "rest",
-      reference: { url: thread, setup: reply },
-      replica: { url: "/fixture/table" },
-      parts: [
-        { name: "Container", reference: "[data-markdown-table] > div >> nth=0", replica: ".ui-table-container", ignore: ["height", "max-width"] },
-        { name: "Table", reference: "table >> nth=0", replica: ".ui-table", ignore: ["height"] },
-        { name: "Head", reference: "table >> nth=0 >> th >> nth=0", replica: ".ui-table-head >> nth=0", ignore: ["height"] },
-        { name: "Row", reference: "table >> nth=0 >> tbody tr >> nth=0", replica: ".ui-table-body .ui-table-row >> nth=0", ignore: ["height"] },
-        { name: "Cell", reference: "table >> nth=0 >> tbody td >> nth=0", replica: ".ui-table-body .ui-table-cell >> nth=0", ignore: ["height", "max-width", "white-space", "font-variant-numeric"] },
-      ],
-    },
-    {
       slug: "checkbox",
       state: "rest",
       reference: { url: thread, setup: reply },
       replica: { url: "/fixture/checkbox" },
       parts: [{ name: "Checkbox", reference: "[role=checkbox]:not([data-checked]) >> nth=0", replica: ".ui-checkbox" }],
-    },
-    {
-      slug: "kbd",
-      state: "tooltip",
-      reference: { url: home, setup: [...ready, { hover: search }, { waitFor: tooltip }, { wait: 500 }] },
-      replica: { url: "/fixture/kbd?children=%E2%8C%98" },
-      parts: [{ name: "Kbd", reference: `${tooltip} kbd`, replica: ".ui-kbd" }],
     },
     {
       slug: "menu",
@@ -273,49 +241,11 @@ export default {
       },
     },
     {
-      slug: "command-palette",
-      state: "open",
-      reference: { url: home, setup: [...ready, { click: search }, { waitFor: palette }, { wait: 700 }, { mouse: [4, 4] }] },
-      replica: { setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette-input" }, { wait: 700 }, { mouse: [4, 4] }] },
-      parts: [
-        { name: "Popup", reference: palette, replica: ".ui-command-palette", compareWidth: true, ignore: ["height"] },
-        { name: "Input", reference: `${palette} input[role=combobox]`, replica: ".ui-command-palette-input", ignore: ["padding-right", "padding-left"] },
-        { name: "Item", reference: `${palette} [role=option]:not([data-highlighted])`, replica: ".ui-command-palette-item:not([data-highlighted])", ignore: ["padding-left"] },
-        { name: "Highlighted", reference: `${palette} [role=option][data-highlighted]`, replica: ".ui-command-palette-item[data-highlighted]", ignore: ["padding-left"] },
-      ],
-      motion: {
-        part: "Popup",
-        reference: [{ press: "Escape" }],
-        replica: [{ press: "Escape" }],
-      },
-    },
-    {
       slug: "dialog",
       state: "open",
       reference: { url: home, setup: settings },
       replica: { url: "/fixture/dialog?size=xl", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 700 }] },
       parts: [{ name: "Popup", reference: dialog, replica: ".ui-dialog-popup", compareWidth: true, ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", ...inherited] }],
-    },
-    {
-      slug: "link",
-      state: "muted",
-      reference: { url: home, setup: account },
-      replica: { url: handleLink },
-      parts: [{ name: "Link", reference: handle, replica: ".ui-link", ignore: ["display"] }],
-    },
-    {
-      slug: "link",
-      state: "muted-hover",
-      reference: { url: home, setup: [...account, { hover: handle }, { wait: 400 }] },
-      replica: { url: handleLink, setup: [{ hover: ".ui-link" }, { wait: 400 }] },
-      parts: [{ name: "Link", reference: handle, replica: ".ui-link", ignore: ["display"] }],
-    },
-    {
-      slug: "link",
-      state: "muted-focus-visible",
-      reference: { url: home, setup: [...account, { tabTo: handle }, { wait: 300 }] },
-      replica: { url: handleLink, setup: [{ tabTo: ".ui-link" }, { wait: 300 }] },
-      parts: [{ name: "Link", reference: handle, replica: ".ui-link", ignore: ["display"] }],
     },
     {
       slug: "toggle-group",
@@ -340,17 +270,6 @@ export default {
       reference: { url: home, setup: [...connectors, { tabTo: `${pills} [aria-pressed=true]` }, { wait: 300 }] },
       replica: { setup: [{ tabTo: `${group} >> .ui-toggle[data-pressed]` }, { wait: 300 }] },
       parts: [{ name: "Pressed", reference: `${pills} [aria-pressed=true]`, replica: `${group} >> .ui-toggle[data-pressed]` }],
-    },
-    {
-      slug: "code-block",
-      state: "rest",
-      reference: { url: thread, setup: reply },
-      replica: { url: "/fixture/code-block" },
-      parts: [
-        { name: "Card", reference: codeCard, replica: ".ui-code-block >> nth=0", ignore: ["height"] },
-        { name: "Header", reference: `${codeCard} >> xpath=./*[1]`, replica: ".ui-code-block-header >> nth=0" },
-        { name: "Content", reference: `${codeCard} >> pre`, replica: ".ui-code-block-content >> nth=0", ignore: ["height"] },
-      ],
     },
     {
       slug: "collapsible",

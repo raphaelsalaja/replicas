@@ -76,10 +76,6 @@
   --lens-avatar-bg: #f6f7f9;
   --lens-badge-testnet: color(display-p3 0.8621 0.5103 0.3136);
   --lens-placeholder: #c3c3c3;
-  --lens-skeleton-base: #ebebeb;
-  --lens-skeleton-highlight: #f5f5f5;
-  --lens-spinner: rgb(118 118 118);
-  --lens-spinner-track: rgb(0 0 0 / 10%);
   --lens-chevron: #373737;
   --lens-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23373737' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M11.75 6.25 8.25 9.75 4.75 6.25'/%3E%3C/svg%3E");
 
@@ -129,7 +125,6 @@
   --lens-box-shadow-heavy: 0 2px 12px 0 #00000014;
   --lens-box-shadow-dropdown: 0 1px 5px 0 #2c2d300d, 0 0 0 1px #2c2d300d;
   --lens-box-shadow-notifications: 0 2px 28px 0 #0000000a;
-  --lens-box-shadow-table: 0 1px 2px #00000008;
   --lens-box-shadow-thumb: 0 1px 3px #0000000d;
 
   --lens-ring-control: 0 1px 2px #00000005, 0 0 #2c2d3005, 0 0 0 1px var(--lens-hairline);
@@ -165,9 +160,7 @@
   --duration-toast: 0.4s;
   --duration-drawer: 0.5s;
   --duration-pulse: 1s;
-  --duration-skeleton: 1.5s;
   --duration-spinner: 1s;
-  --duration-spinner-large: 0.8s;
   --duration-progress: 400ms;
 
   --ease-snappy: cubic-bezier(0.175, 0.885, 0.32, 1.1);
@@ -246,9 +239,6 @@
   --input-border-hover: var(--lens-hairline-hover);
   --input-text: var(--lens-text-primary);
 
-  --card-bg: var(--lens-background-primary);
-  --card-ring: var(--lens-stroke);
-
   --status-blue: var(--lens-blue);
   --status-green: var(--lens-green);
   --status-amber: var(--lens-orange);
@@ -283,7 +273,6 @@
   --radius-control: 8px;
   --radius-menu: 8px;
   --radius-dialog: 10px;
-  --radius-kbd: 4px;
   --radius-rounded: 9999px;
 
   --speed-quick: var(--duration-overlay);
@@ -353,10 +342,6 @@
   --lens-count-bg: #2a2b2e;
   --lens-avatar-bg: #2a2b2e;
   --lens-placeholder: #6b6c70;
-  --lens-skeleton-base: #26272a;
-  --lens-skeleton-highlight: #2e2f32;
-  --lens-spinner: rgb(170 170 172);
-  --lens-spinner-track: rgb(255 255 255 / 12%);
   --lens-chevron: #c8c8ca;
   --lens-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23c8c8ca' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M11.75 6.25 8.25 9.75 4.75 6.25'/%3E%3C/svg%3E");
 
@@ -402,7 +387,6 @@
   --lens-box-shadow-heavy: 0 2px 12px 0 #00000066;
   --lens-box-shadow-dropdown: 0 1px 5px 0 #00000040, 0 0 0 1px #ffffff14;
   --lens-box-shadow-notifications: 0 2px 28px 0 #00000052;
-  --lens-box-shadow-table: 0 1px 2px #00000026;
   --lens-box-shadow-thumb: 0 1px 3px #00000040;
 
   --lens-ring-control: 0 1px 2px #00000026, 0 0 #0000, 0 0 0 1px var(--lens-hairline);

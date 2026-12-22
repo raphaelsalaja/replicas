@@ -3,8 +3,8 @@
   "slug": "avatar",
   "state": "small",
   "theme": "dark",
-  "source": "https://linear.app/$LINEAR_WORKSPACE/my-issues/assigned",
-  "capturedAt": "2026-11-22T01:55:00.000Z",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-19T22:07:34.896Z",
   "parts": {
     "Avatar": {
       "box": {
@@ -37,6 +37,7 @@
         "border-top-right-radius": "50%",
         "border-bottom-right-radius": "50%",
         "border-bottom-left-radius": "50%",
+        "corner-shape": "superellipse(1)",
         "outline-width": "3px",
         "outline-style": "none",
         "outline-color": "rgba(255, 255, 255, 1)",
@@ -44,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -54,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -64,7 +68,13 @@
         "transition-delay": "0s"
       },
       "pseudo": {},
-      "fonts": []
+      "layout": {
+        "children": 0,
+        "text": false
+      },
+      "fonts": [],
+      "ground": "lch(5.52 0.4 272)",
+      "marks": []
     }
   }
 }

@@ -1,0 +1,134 @@
+[data-style="kumo"] {
+  .ui-autocomplete-input {
+    box-sizing: border-box;
+    width: 240px;
+    height: 36px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background-color: var(--color-kumo-control);
+    box-shadow: 0 0 0 1px var(--color-kumo-line);
+    color: var(--text-color-kumo-default);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    font-feature-settings: inherit;
+    line-height: 1.5;
+    outline: none;
+
+    &::placeholder {
+      color: var(--text-color-kumo-placeholder);
+      font-feature-settings: var(--font-features);
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--color-kumo-focus) 50%, transparent);
+    }
+
+    &[data-disabled] {
+      color: var(--text-color-kumo-inactive);
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-autocomplete-positioner {
+    outline: none;
+  }
+
+  .ui-autocomplete-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: var(--anchor-width);
+    max-width: var(--available-width);
+    max-height: min(var(--available-height), 384px);
+    padding: 6px 0;
+    border-radius: 8px;
+    background-color: var(--color-kumo-control);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-lg);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: var(--font-features);
+    letter-spacing: var(--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+
+    &:has(.ui-autocomplete-list:empty):has(.ui-autocomplete-empty:empty) {
+      display: none;
+    }
+  }
+
+  .ui-autocomplete-list {
+    box-sizing: border-box;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 8px;
+    outline: none;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .ui-autocomplete-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 6px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+
+    &[data-highlighted] {
+      background-color: var(--color-kumo-tint);
+    }
+
+    &[data-selected] {
+      font-weight: 500;
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .ui-autocomplete-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-autocomplete-shortcut {
+    margin-left: auto;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+  }
+
+  .ui-autocomplete-empty:not(:empty) {
+    flex-shrink: 0;
+    margin: 0 6px;
+    padding: 8px 16px;
+    color: var(--text-color-kumo-subtle);
+    font-size: 14.8px;
+    line-height: 16px;
+  }
+
+  .ui-autocomplete-separator {
+    height: 1px;
+    margin: 4px 0;
+    background-color: var(--color-kumo-line);
+  }
+}

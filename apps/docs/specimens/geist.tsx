@@ -3,26 +3,21 @@
 import {
   Accordion,
   AlertDialog,
-  Banner,
+  Autocomplete,
   Button,
-  ButtonGroup,
-  Card,
-  CodeBlock,
   Combobox,
-  CommandPalette,
   ContextMenu,
-  DataTable,
   Dialog,
   Drawer,
   Field,
-  FileTree,
   Input,
-  InputGroup,
-  Link,
   Menu,
+  Meter,
+  PreviewCard,
+  Progress,
   ScrollArea,
   Select,
-  Text,
+  Slider,
   Toast,
   Toggle,
   ToggleGroup,
@@ -55,15 +50,6 @@ const icons = {
   stop: "M10.9 0a1 1 0 0 1 .7.3l4.1 4.1.07.07a1 1 0 0 1 .23.63v5.8a1 1 0 0 1-.3.7l-4.1 4.1a1 1 0 0 1-.7.3H5a1 1 0 0 1-.53-.23l-.08-.06-4.1-4.1A1 1 0 0 1 0 10.9V5.1a1 1 0 0 1 .3-.7L4.4.3A1 1 0 0 1 5 0h5.9M1.5 5.3v5.4l3.8 3.8h5.4l3.8-3.8V5.3l-3.8-3.8H5.3zM8 10a1 1 0 1 1 0 2 1 1 0 0 1 0-2m.75-1.25h-1.5v-5h1.5z",
 };
 
-const react = (
-  <svg viewBox="-11.5 -10.23174 23 20.46348" fill="none" stroke="currentColor" aria-hidden>
-    <circle r="2.05" fill="currentColor" stroke="none" />
-    <ellipse rx="11" ry="4.2" />
-    <ellipse rx="11" ry="4.2" transform="rotate(60)" />
-    <ellipse rx="11" ry="4.2" transform="rotate(120)" />
-  </svg>
-);
-
 const fill: CSSProperties = { width: "100%" };
 const secondary: CSSProperties = { margin: 0, color: "var(--ds-gray-900)", lineHeight: "20px" };
 
@@ -85,6 +71,24 @@ export const SelectSpecimen = () => {
     </Select.Root>
   );
 };
+
+export const SliderSpecimen = () => (
+  <Slider.Root defaultValue={50} min={0} max={100} aria-label="Value">
+    <Slider.Control />
+  </Slider.Root>
+);
+
+export const ProgressSpecimen = () => (
+  <Progress.Root value={30} aria-label="Progress" style={fill}>
+    <Progress.Track />
+  </Progress.Root>
+);
+
+export const MeterSpecimen = () => (
+  <Meter.Root value={30} aria-label="Progress" style={fill}>
+    <Meter.Track />
+  </Meter.Root>
+);
 
 export const ToggleGroupSpecimen = () => (
   <ToggleGroup size="medium" defaultValue={["source"]} aria-label="View">
@@ -112,6 +116,23 @@ export const ComboboxSpecimen = () => (
   </div>
 );
 
+export const AutocompleteSpecimen = () => (
+  <div style={{ width: 812, flexShrink: 0 }}>
+    <Autocomplete.Root items={numbers} autoHighlight>
+      <Autocomplete.Input aria-label="Search" placeholder="Search..." style={fill} />
+      <Autocomplete.Popup>
+        <Autocomplete.List>
+          {(name: string) => (
+            <Autocomplete.Item key={name} value={name}>
+              {name}
+            </Autocomplete.Item>
+          )}
+        </Autocomplete.List>
+      </Autocomplete.Popup>
+    </Autocomplete.Root>
+  </div>
+);
+
 export const AccordionSpecimen = () => (
   <Accordion.Root style={fill}>
     {["Question A"].map((title) => (
@@ -132,6 +153,17 @@ export const TooltipSpecimen = () => (
     <Tooltip content={rabbit} side="top">
       <Button variant="ghost">Search</Button>
     </Tooltip>
+  </div>
+);
+
+export const PreviewCardSpecimen = () => (
+  <div style={{ paddingTop: 120 }}>
+    <PreviewCard.Root>
+      <PreviewCard.Trigger href="#">Top</PreviewCard.Trigger>
+      <PreviewCard.Popup side="top" align="center">
+        <span style={{ color: "var(--ds-gray-1000)", fontSize: 16, lineHeight: "24px" }}>{rabbit}</span>
+      </PreviewCard.Popup>
+    </PreviewCard.Root>
   </div>
 );
 
@@ -168,15 +200,26 @@ export const AlertDialogSpecimen = () => (
           <span style={{ fontWeight: 500 }}>next-year-boilerplate</span> and all its deployments, domains, and environment variables will be
           permanently deleted.
         </AlertDialog.Description>
-        <Banner.Root
-          variant="error"
-          style={{ marginTop: 20, borderColor: "var(--ds-red-100)", backgroundColor: "var(--ds-red-200)" }}
+        <div
+          style={{
+            boxSizing: "border-box",
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            minHeight: 36,
+            marginTop: 20,
+            padding: "6px 12px",
+            border: "1px solid var(--ds-red-100)",
+            borderRadius: "var(--radius-control)",
+            backgroundColor: "var(--ds-red-200)",
+            color: "var(--ds-red-900)",
+            fontSize: 14,
+            lineHeight: "20px",
+          }}
         >
-          <Banner.Icon>{icon(icons.stop)}</Banner.Icon>
-          <Banner.Content>
-            <Banner.Description>Deleting next-year-boilerplate cannot be undone.</Banner.Description>
-          </Banner.Content>
-        </Banner.Root>
+          <span style={{ display: "flex" }}>{icon(icons.stop, 14)}</span>
+          Deleting next-year-boilerplate cannot be undone.
+        </div>
         <label htmlFor="confirm" style={{ marginTop: 24, marginBottom: 8, lineHeight: "20px", color: "var(--ds-gray-1000)" }}>
           To confirm, type the project name “<b style={{ fontWeight: 600 }}>next-year-boilerplate</b>”
         </label>
@@ -223,66 +266,6 @@ export const ToastSpecimen = () => (
   </Toast.Provider>
 );
 
-export const LinkSpecimen = () => (
-  <span style={{ fontSize: 14, lineHeight: "20px" }}>
-    <Link href="#" external>
-      Learn more
-    </Link>
-  </span>
-);
-
-export const CardSpecimen = () => (
-  <Card.Root style={fill}>
-    <Card.Header>
-      <Card.Title>Account Settings</Card.Title>
-      <Card.Description>Manage your account preferences and settings</Card.Description>
-    </Card.Header>
-    <Card.Footer>
-      <span style={{ marginRight: "auto", color: "var(--ds-gray-900)" }}>
-        Need help?{" "}
-        <a href="#" style={{ color: "light-dark(var(--ds-blue-700), var(--ds-blue-900))", textDecoration: "none" }}>
-          View documentation
-        </a>
-      </span>
-      <Button size="small" variant="primary">
-        Save Changes
-      </Button>
-    </Card.Footer>
-  </Card.Root>
-);
-
-export const BannerSpecimen = () => (
-  <Banner.Root style={fill}>
-    <Banner.Icon>{icon(icons.info)}</Banner.Icon>
-    <Banner.Content>
-      <Banner.Description>This note details some information.</Banner.Description>
-    </Banner.Content>
-    <Banner.Actions>
-      <Button size="small" variant="primary">
-        Upgrade
-      </Button>
-    </Banner.Actions>
-  </Banner.Root>
-);
-
-export const ButtonGroupSpecimen = () => (
-  <ButtonGroup aria-label="Save">
-    <Button size="small" variant="primary">
-      Save
-    </Button>
-    <Button size="small" variant="primary" iconOnly aria-label="Select save method">
-      {icon(icons.chevronDown)}
-    </Button>
-  </ButtonGroup>
-);
-
-export const InputGroupSpecimen = () => (
-  <InputGroup.Root>
-    <InputGroup.Addon>{icon(icons.search)}</InputGroup.Addon>
-    <InputGroup.Input placeholder="Enter some text..." aria-label="Search" />
-  </InputGroup.Root>
-);
-
 export const FieldSpecimen = () => (
   <Field.Root style={{ ...fill, boxSizing: "border-box", padding: 24 }}>
     <Field.Label>Email Address</Field.Label>
@@ -311,22 +294,6 @@ export const ScrollAreaSpecimen = () => (
   </ScrollArea.Root>
 );
 
-export const FileTreeSpecimen = () => (
-  <FileTree.Root style={fill}>
-    <FileTree.Folder name=".vercel" defaultOpen>
-      <FileTree.Folder name="output" defaultOpen>
-        <FileTree.Folder name="functions" defaultOpen>
-          <FileTree.Folder name="edge.func" defaultOpen>
-            <FileTree.File name=".vc-config.json" />
-            <FileTree.File name="index.js" />
-          </FileTree.Folder>
-        </FileTree.Folder>
-      </FileTree.Folder>
-    </FileTree.Folder>
-    <FileTree.Folder name="app" />
-  </FileTree.Root>
-);
-
 export const MenuSpecimen = () => (
   <Menu.Root>
     <Menu.Trigger render={<Button>Account</Button>} />
@@ -350,104 +317,3 @@ export const ContextMenuSpecimen = () => (
     </ContextMenu.Popup>
   </ContextMenu.Root>
 );
-
-const commands = [
-  { value: "Suggestions", items: ["Figma Import"] },
-  { value: "Commands", items: ["Import Extension", "Manage Extensions"] },
-  { value: "Collaboration", items: ["Flags Explorer"] },
-];
-
-export const CommandPaletteSpecimen = () => (
-  <CommandPalette.Root>
-    <CommandPalette.Trigger render={<Button />}>Open command menu</CommandPalette.Trigger>
-    <CommandPalette.Popup items={commands}>
-      <CommandPalette.Input placeholder="What do you need?" />
-      <CommandPalette.List>
-        {(group: (typeof commands)[number]) => (
-          <CommandPalette.Group key={group.value} items={group.items}>
-            <CommandPalette.GroupLabel>{group.value}</CommandPalette.GroupLabel>
-            <CommandPalette.Collection>
-              {(label: string) => (
-                <CommandPalette.Item key={label} value={label}>
-                  {label}
-                </CommandPalette.Item>
-              )}
-            </CommandPalette.Collection>
-          </CommandPalette.Group>
-        )}
-      </CommandPalette.List>
-    </CommandPalette.Popup>
-  </CommandPalette.Root>
-);
-
-const source = `// Usage:
-//   enabled by \`--debug-prerender\`
-//   route patterns: [id...] or [...id]
-//   NODE_OPTIONS='--debug-prerender' node
-function MyComponent(props) {
-  return (
-    <div>
-      <h1>Hello, {props.name}!</h1>
-      <p>This is an example React component.</p>
-    </div>
-  );
-}`;
-
-export const CodeBlockSpecimen = () => (
-  <CodeBlock.Root language="jsx" style={fill}>
-    <CodeBlock.Header>
-      <CodeBlock.Title>
-        {react}
-        Table.jsx
-      </CodeBlock.Title>
-      <CodeBlock.Actions>
-        <CodeBlock.Copy value={source} />
-      </CodeBlock.Actions>
-    </CodeBlock.Header>
-    <CodeBlock.Content lineNumbers highlight>
-      {source}
-    </CodeBlock.Content>
-  </CodeBlock.Root>
-);
-
-const rows = [1, 2, 3].map((n) => ({ id: String(n), a: `Value ${n}.1`, b: `Value ${n}.2`, c: `Value ${n}.3` }));
-
-export const DataTableSpecimen = () => (
-  <div style={{ width: 812, flexShrink: 0 }}>
-    <DataTable
-      aria-label="Rows"
-      variant="interactive"
-      data={rows}
-      getRowId={(row) => row.id}
-      columns={[
-        { id: "a", header: "Col 1", value: (row) => row.a },
-        { id: "b", header: "Col 2", value: (row) => row.b },
-        { id: "c", header: "Col 3", value: (row) => row.c },
-      ]}
-    />
-  </div>
-);
-
-const heading = (variant: string, label: string) => () => (
-  <Text variant={variant}>
-    {label} <strong>with Subtle</strong>
-  </Text>
-);
-const body = (variant: string, label: string, after = "") => () => (
-  <Text variant={variant} tone="secondary">
-    {label} <strong>with Strong</strong>
-    {after}
-  </Text>
-);
-
-export const TextHeading32Specimen = heading("heading-32", "Heading 32");
-export const TextHeading20Specimen = heading("heading-20", "Heading 20");
-export const TextHeading16Specimen = heading("heading-16", "Heading 16");
-export const TextCopy14Specimen = body("copy-14", "Copy 14");
-export const TextLabel14Specimen = body("label-14", "Label 14");
-export const TextLabel13Specimen = () => (
-  <Text variant="label-13" tone="secondary">
-    Label 13 <strong>with Strong, and Tabular (123)</strong>
-  </Text>
-);
-export const TextLabel12Specimen = body("label-12", "Label 12", ", AND CAPS");

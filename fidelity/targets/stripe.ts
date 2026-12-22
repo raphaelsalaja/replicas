@@ -22,19 +22,12 @@ const createProduct = "[data-testid=list-page-header-action-create-product]";
 const addProduct = 'a[data-type=primary]:has-text("Add a product")';
 const dialog = "[data-layer-type=dialog]";
 const openCustomer: Step[] = [...consent, { click: 'text="Add customer"' }, { waitFor: dialog }, { wait: 600 }];
-const spotlight = "#SpotlightPopover";
 const settled: Step[] = [{ press: "Escape" }, { wait: 800 }, { evaluate: "window.__fidelityMotion.animations = []" }];
 const productsTab = '[data-testid="secondary-nav-tab-products.allProducts"]';
-const learnMore = 'a[target=_blank]:has-text("Learn more about products")';
 const radar = `${app}/settings/radar`;
 const radarPage = "[data-testid=radar-settings-page]";
 const screening = `${radarPage} section >> nth=0`;
 const screeningRow = `${screening} >> span[role=separator] + div`;
-const apikeys = `${app}/apikeys`;
-const keysCard = '.Card-root:has-text("Building a new Stripe integration")';
-const paymentMethods = `${app}/settings/payment_methods`;
-const pmRow = "table tbody tr >> nth=0";
-const pmCell = `${pmRow} >> td >> nth=1`;
 const branding = `${app}/settings/branding`;
 const toggleItem = (id: string) => `label.ToggleItem:has([data-testid=${id}-preview-toggle])`;
 const toggleFrame = (id: string) => `${toggleItem(id)} .PressableCore`;
@@ -46,7 +39,6 @@ const textProps = [...inherited, "font-family", "letter-spacing", "transition", 
 const createSheet = `${products}?source=product_list&create=product`;
 const sheet = "div[role=dialog]:has(textarea)";
 const sheetReady: Step[] = [...consent, { waitFor: `${sheet} textarea` }, { wait: 800 }];
-const description = `${sheet} textarea >> nth=0`;
 
 export default {
   style: "stripe",
@@ -132,14 +124,6 @@ export default {
       parts: [{ name: "Active", reference: productsTab, replica: ".ui-tabs-tab[data-selected]", ignore: ["margin-left"] }],
     },
     {
-      slug: "link",
-      themes,
-      state: "focus-visible",
-      reference: { url: products, setup: [...consent, { waitFor: learnMore }, { tabTo: learnMore }, { wait: 300 }] },
-      replica: { url: "/fixture/link?variant=primary&href=%23&children=Learn%20more%20about%20products", setup: [{ tabTo: ".ui-link" }, { wait: 300 }] },
-      parts: [{ name: "Link", reference: learnMore, replica: ".ui-link", ignore: ["display", "height", "line-height"] }],
-    },
-    {
       slug: "menu",
       themes,
       state: "open-highlighted",
@@ -204,28 +188,12 @@ export default {
       parts: [{ name: "Badge", reference: 'span[tabindex="0"]:has-text("Global setting")', replica: ".ui-badge", ignore: ["margin-top", "transform"] }],
     },
     {
-      slug: "kbd",
-      themes,
-      state: "rest",
-      reference: { url: products, setup: [...consent, { waitFor: createProduct }] },
-      replica: { url: "/fixture/kbd?children=N" },
-      parts: [{ name: "Kbd", reference: `${createProduct} span:text-is("N")`, replica: ".ui-kbd" }],
-    },
-    {
       slug: "avatar",
       themes,
       state: "small",
       reference: { url: products, setup: [...consent, { waitFor: "[data-testid=raw-account-avatar]" }] },
       replica: { url: "/fixture/avatar?size=small" },
       parts: [{ name: "Avatar", reference: "[data-testid=raw-account-avatar]", replica: ".ui-avatar", compareWidth: true, ignore: inherited }],
-    },
-    {
-      slug: "link",
-      themes,
-      state: "primary",
-      reference: { url: products, setup: [...consent, { waitFor: 'a[target=_blank]:has-text("Learn more about products")' }] },
-      replica: { url: "/fixture/link?variant=primary&children=Learn%20more%20about%20products" },
-      parts: [{ name: "Link", reference: 'a[target=_blank]:has-text("Learn more about products")', replica: ".ui-link", ignore: ["display", "height", "line-height"] }],
     },
     {
       slug: "menu",
@@ -252,50 +220,12 @@ export default {
       parts: [{ name: "Popup", reference: "[role=tooltip]", replica: ".ui-tooltip-popup" }],
     },
     {
-      slug: "command-palette",
-      themes,
-      state: "open",
-      reference: { url: products, setup: [...consent, { click: "[data-testid=suggestion-input]" }, { waitFor: spotlight }, { wait: 600 }] },
-      replica: { setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette" }, { wait: 600 }] },
-      parts: [{ name: "Popup", reference: spotlight, replica: ".ui-command-palette", compareWidth: true, ignore: ["height", "display", "position", "flex-direction"] }],
-      motion: {
-        part: "Popup",
-        reference: [...settled, { click: "[data-testid=suggestion-input]" }],
-        replica: [...settled, { click: "text=Open command menu" }],
-      },
-    },
-    {
-      slug: "card",
-      themes,
-      state: "rest",
-      reference: { url: apikeys, setup: [...consent, { waitFor: keysCard }] },
-      replica: { url: "/fixture/card" },
-      parts: [{ name: "Card", reference: keysCard, replica: ".ui-card", ignore: ["height", ...paddings, "row-gap", "column-gap", "display", "flex-direction"] }],
-    },
-    {
       slug: "separator",
       themes,
       state: "rest",
       reference: { url: radar, setup: [...consent, { waitFor: screeningRow }] },
       replica: { url: "/fixture/separator" },
       parts: [{ name: "Separator", reference: `${screening} >> span[role=separator]`, replica: ".ui-separator" }],
-    },
-    {
-      slug: "table",
-      themes,
-      state: "rest",
-      reference: { url: paymentMethods, setup: [...consent, { waitFor: pmRow }] },
-      parts: [
-        { name: "Table", reference: "table >> nth=0", replica: ".ui-table", ignore: ["height"] },
-        { name: "Header row", reference: "table thead tr >> nth=0", replica: ".ui-table-header .ui-table-row" },
-        { name: "Head", reference: "table thead th >> nth=1", replica: ".ui-table-head >> nth=0", ignore: [...paddings, "height", "font-size", "font-weight", "font-feature-settings"] },
-        { name: "Head content", reference: "table thead th >> nth=1 >> [role=button]", replica: ".ui-table-head >> nth=0", ignore: ["height", ...frameProps.slice(1)] },
-        { name: "Head strut", reference: "table thead th >> nth=1 >> [role=button]::before", replica: ".ui-table-head >> nth=0::before" },
-        { name: "Row", reference: pmRow, replica: ".ui-table-body .ui-table-row" },
-        { name: "Cell", reference: pmCell, replica: ".ui-table-cell >> nth=0", ignore: [...paddings, "height", "font-feature-settings"] },
-        { name: "Cell content", reference: `${pmCell} >> a`, replica: ".ui-table-cell >> nth=0", ignore: ["height", ...frameProps.slice(1)] },
-        { name: "Cell strut", reference: `${pmCell} >> a::before`, replica: ".ui-table-cell >> nth=0::before" },
-      ],
     },
     {
       slug: "toggle",
@@ -353,30 +283,6 @@ export default {
       reference: { url: createSheet, setup: sheetReady },
       replica: { setup: [{ click: "text=File details" }, { waitFor: ".ui-drawer-popup" }, { wait: 800 }] },
       parts: [{ name: "Popup", reference: sheet, replica: ".ui-drawer-popup", ignore: ["height", "display", "flex-direction", ...paddings, "row-gap", "column-gap", "transition"] }],
-    },
-    {
-      slug: "textarea",
-      themes,
-      state: "rest",
-      reference: { url: createSheet, setup: sheetReady },
-      replica: { url: "/fixture/textarea?rows=3" },
-      parts: [{ name: "Textarea", reference: description, replica: ".ui-textarea" }],
-    },
-    {
-      slug: "textarea",
-      themes,
-      state: "focus-visible",
-      reference: { url: createSheet, setup: [...sheetReady, { tabTo: description }, { wait: 400 }] },
-      replica: { url: "/fixture/textarea?rows=3", setup: [{ tabTo: ".ui-textarea" }, { wait: 400 }] },
-      parts: [{ name: "Textarea", reference: description, replica: ".ui-textarea" }],
-    },
-    {
-      slug: "label",
-      themes,
-      state: "rest",
-      reference: { url: createSheet, setup: sheetReady },
-      replica: { url: "/fixture/label?children=Description" },
-      parts: [{ name: "Label", reference: `${sheet} label:has-text("Description") >> nth=0`, replica: ".ui-label", ignore: ["display", "align-items"] }],
     },
   ],
 } satisfies StyleTargets;

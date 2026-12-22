@@ -7,12 +7,6 @@
   "input": {
     "size": ["small", "medium", "large"]
   },
-  "textarea": {
-    "size": ["small", "medium", "large"]
-  },
-  "input-group": {
-    "size": ["small", "medium", "large"]
-  },
   "select": {
     "size": ["small", "medium", "large"]
   },
@@ -30,33 +24,5 @@
   },
   "badge": {
     "variant": ["neutral", "info", "positive", "negative", "warning", "urgent", "new"]
-  },
-  "label": {
-    "features": ["optional"]
-  },
-  "link": {
-    "variant": ["primary", "secondary"]
-  },
-  "text": {
-    "variant": [
-      "display-small",
-      "heading-xlarge",
-      "heading-large",
-      "heading-medium",
-      "heading-small",
-      "body-large",
-      "body-medium",
-      "body-small",
-      "label-large",
-      "label-medium",
-      "label-small"
-    ],
-    "tone": ["default", "subdued", "disabled"]
-  },
-  "banner": {
-    "variant": ["default", "caution", "critical"]
-  },
-  "spinner": {
-    "size": ["small", "medium", "large"]
   }
 }

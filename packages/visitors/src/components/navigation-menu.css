@@ -1,0 +1,193 @@
+[data-style="visitors"] {
+  .ui-navigation-menu {
+    min-width: max-content;
+    font-family: var(--font-regular);
+    letter-spacing: var(--letter-spacing);
+  }
+
+  .ui-navigation-menu-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-navigation-menu-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--fg-3);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    letter-spacing: inherit;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition: all var(--duration-fast) var(--ease-in-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        color: var(--fg-4);
+      }
+    }
+
+    &[data-open] {
+      color: var(--fg-4);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    &[data-disabled] {
+      color: var(--fg-1);
+    }
+  }
+
+  .ui-navigation-menu-positioner {
+    box-sizing: border-box;
+    width: var(--viewport-width);
+    height: var(--viewport-height);
+    max-width: var(--available-width);
+    outline: none;
+    transition:
+      top var(--duration-dialog) var(--ease-in-out),
+      left var(--duration-dialog) var(--ease-in-out);
+
+    &::before {
+      content: "";
+      position: absolute;
+    }
+
+    &[data-side="bottom"]::before {
+      top: calc(var(--side-offset) * -1);
+      right: 0;
+      left: 0;
+      height: var(--side-offset);
+    }
+
+    &[data-side="top"]::before {
+      right: 0;
+      bottom: calc(var(--side-offset) * -1);
+      left: 0;
+      height: var(--side-offset);
+    }
+
+    &[data-side="left"]::before {
+      top: 0;
+      right: calc(var(--side-offset) * -1);
+      bottom: 0;
+      width: var(--side-offset);
+    }
+
+    &[data-side="right"]::before {
+      top: 0;
+      bottom: 0;
+      left: calc(var(--side-offset) * -1);
+      width: var(--side-offset);
+    }
+  }
+
+  .ui-navigation-menu-popup {
+    box-sizing: border-box;
+    position: relative;
+    width: var(--viewport-width);
+    height: var(--viewport-height);
+    overflow: hidden;
+    border-radius: var(--radius-menu);
+    background-color: var(--background);
+    box-shadow: var(--shadow-3);
+    color: var(--fg-2);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--duration-popup) var(--ease-enter),
+      scale var(--duration-popup) var(--ease-enter),
+      width var(--duration-dialog) var(--ease-in-out),
+      height var(--duration-dialog) var(--ease-in-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  .ui-navigation-menu-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .ui-navigation-menu-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    min-width: 224px;
+    max-width: 320px;
+    padding: 5px;
+  }
+
+  .ui-navigation-menu-link {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 8px;
+    border-radius: var(--radius-3);
+    color: var(--fg-4);
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--bg-3);
+      }
+    }
+
+    &:focus-visible {
+      background-color: var(--bg-3);
+    }
+  }
+
+  .ui-navigation-menu-title {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-navigation-menu-description {
+    margin-top: 2px;
+    color: var(--fg-2);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-navigation-menu-trigger,
+    .ui-navigation-menu-positioner,
+    .ui-navigation-menu-popup {
+      transition-duration: 0s;
+    }
+  }
+}

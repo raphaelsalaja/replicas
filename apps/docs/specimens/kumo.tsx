@@ -1,27 +1,23 @@
 "use client";
 
 import {
-  Banner,
+  Autocomplete,
   Button,
-  ButtonGroup,
-  Card,
+  Checkbox,
+  CheckboxGroup,
   Collapsible,
   Combobox,
-  CommandPalette,
-  DataTable,
   Dialog,
-  InputGroup,
-  Kbd,
+  Fieldset,
   Menu,
-  Pagination,
   Popover,
   Select,
-  Table,
   Tabs,
   Toast,
+  Toolbar,
   Tooltip,
 } from "@replicas/ui";
-import { type CSSProperties, type ReactNode, useState } from "react";
+import { type CSSProperties, } from "react";
 
 // What each kumo-ui.com example holds, rebuilt from the replicas' own parts.
 
@@ -60,53 +56,12 @@ const icons = {
   filter: phosphor("M200,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H192A8,8,0,0,1,200,136Zm32-56H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16Zm-80,96H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z"),
 };
 
-const sized = (icon: ReactNode, size: number, style?: CSSProperties) => (
-  <span style={{ display: "flex", flexShrink: 0, width: size, height: size, ...style }}>{icon}</span>
-);
-
-export const BannerSpecimen = () => (
-  <div style={{ width: 519.25 }}>
-    <Banner.Root variant="info">
-      <Banner.Icon>{icons.info}</Banner.Icon>
-      <Banner.Content>
-        <Banner.Title>Update available</Banner.Title>
-        <Banner.Description>A new version is ready to install.</Banner.Description>
-      </Banner.Content>
-    </Banner.Root>
-  </div>
-);
-
-export const ButtonGroupSpecimen = () => (
-  <ButtonGroup>
-    <Button variant="primary">Deploy</Button>
-    <Button variant="primary" iconOnly aria-label="More deploy options">
-      {icons.caret}
-    </Button>
-  </ButtonGroup>
-);
-
-export const CardSpecimen = () => (
-  <Card.Root style={{ width: 250 }}>
-    <Card.Header>
-      <Card.Title>Getting Started</Card.Title>
-    </Card.Header>
-    <Card.Content>
-      <Card.Description>Quick start guide for new users</Card.Description>
-    </Card.Content>
-  </Card.Root>
-);
-
 export const CollapsibleSpecimen = () => (
   <Collapsible.Root>
     <Collapsible.Trigger>What is Kumo?</Collapsible.Trigger>
     <Collapsible.Panel>Kumo is Cloudflare's new design system.</Collapsible.Panel>
   </Collapsible.Root>
 );
-
-export const PaginationSpecimen = () => {
-  const [page, setPage] = useState(1);
-  return <Pagination page={page} pageCount={10} onPageChange={setPage} />;
-};
 
 const fruits = ["Apple", "Banana", "Cherry"];
 
@@ -145,50 +100,6 @@ export const ComboboxSpecimen = () => (
   </Combobox.Root>
 );
 
-const mails = [
-  { id: "1", subject: "Kumo v1.0.0 released", from: "Visal In", date: "5 seconds ago" },
-  { id: "2", subject: "New Job Offer", from: "Cloudflare", date: "10 minutes ago" },
-  { id: "3", subject: "Daily Email Digest", from: "Cloudflare", date: "1 hour ago" },
-];
-
-export const TableSpecimen = () => (
-  <div style={{ width: "max-content" }}>
-    <Table.Root>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head>Subject</Table.Head>
-          <Table.Head>From</Table.Head>
-          <Table.Head>Date</Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        {mails.map((mail) => (
-          <Table.Row key={mail.id}>
-            <Table.Cell>{mail.subject}</Table.Cell>
-            <Table.Cell>{mail.from}</Table.Cell>
-            <Table.Cell>{mail.date}</Table.Cell>
-          </Table.Row>
-        ))}
-      </Table.Body>
-    </Table.Root>
-  </div>
-);
-
-export const DataTableSpecimen = () => (
-  <div style={{ width: "max-content" }}>
-    <DataTable
-      aria-label="Inbox"
-      data={mails}
-      getRowId={(mail) => mail.id}
-      columns={[
-        { id: "subject", header: "Subject", value: (mail) => mail.subject },
-        { id: "from", header: "From", value: (mail) => mail.from },
-        { id: "date", header: "Date", value: (mail) => mail.date },
-      ]}
-    />
-  </div>
-);
-
 export const DialogSpecimen = () => (
   <Dialog.Root>
     <Dialog.Trigger render={<Button>Open Dialog</Button>} />
@@ -213,19 +124,24 @@ export const DialogSpecimen = () => (
   </Dialog.Root>
 );
 
-const available = (
-  <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden>
-    <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
-    <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
-  </svg>
-);
+const channels = ["Email notifications", "SMS notifications", "Push notifications"];
+const row: CSSProperties = { display: "flex", alignItems: "flex-start", gap: 8, fontSize: 14, lineHeight: 1.5 };
 
-export const InputGroupSpecimen = () => (
-  <InputGroup.Root style={{ width: 288 }}>
-    <InputGroup.Input aria-label="Subdomain" defaultValue="kumo" style={{ flex: "none", width: 48.63, paddingRight: 0 }} />
-    <span style={{ color: "var(--text-color-kumo-subtle)" }}>.workers.dev</span>
-    {sized(available, 18, { marginLeft: "auto", marginRight: 8, color: "var(--text-color-kumo-success)" })}
-  </InputGroup.Root>
+export const FieldsetSpecimen = () => (
+  <Fieldset.Root style={{ width: "max-content" }}>
+    <Fieldset.Legend>Email preferences</Fieldset.Legend>
+    <CheckboxGroup defaultValue={[channels[0]]}>
+      {channels.map((channel) => (
+        <label key={channel} style={row}>
+          <Checkbox value={channel} style={{ marginTop: 2 }} />
+          <span>{channel}</span>
+        </label>
+      ))}
+    </CheckboxGroup>
+    <p style={{ margin: 0, color: "var(--text-color-kumo-subtle)", fontSize: 13, lineHeight: 1.375 }}>
+      Choose how you'd like to receive updates
+    </p>
+  </Fieldset.Root>
 );
 
 export const MenuSpecimen = () => (
@@ -278,57 +194,23 @@ export const ToastSpecimen = () => (
   </Toast.Provider>
 );
 
-type Entry = { value: string; label: string; icon: ReactNode };
-type Group = { value: string; items: Entry[] };
-const groups: Group[] = [
-  {
-    value: "Commands",
-    items: [
-      { value: "create", label: "Create New Project", icon: icons.folder },
-      { value: "settings", label: "Open Settings", icon: icons.gear },
-      { value: "search", label: "Search Files", icon: icons.search },
-    ],
-  },
-  {
-    value: "Pages",
-    items: [
-      { value: "home", label: "Home", icon: icons.house },
-      { value: "dashboard", label: "Dashboard", icon: icons.chart },
-      { value: "users", label: "Users", icon: icons.users },
-    ],
-  },
-];
-const hint: CSSProperties = { display: "flex", alignItems: "center", gap: 8 };
+export const ToolbarSpecimen = () => (
+  <Toolbar.Root aria-label="DNS records" style={{ width: 448 }}>
+    <div className="ui-toolbar-field">
+      <span className="ui-toolbar-addon">{icons.search}</span>
+      <Toolbar.Input aria-label="Search DNS records" placeholder="Search DNS records" />
+    </div>
+    <Toolbar.Button data-icon-only aria-label="Filter">
+      {icons.filter}
+    </Toolbar.Button>
+    <Toolbar.Button data-icon-only aria-label="Settings">
+      {icons.gearSix}
+    </Toolbar.Button>
+  </Toolbar.Root>
+);
 
-export const CommandPaletteSpecimen = () => (
-  <CommandPalette.Root>
-    <CommandPalette.Trigger render={<Button />}>Open Command Palette</CommandPalette.Trigger>
-    <CommandPalette.Popup items={groups}>
-      <CommandPalette.Input placeholder="Type a command or search..." />
-      <CommandPalette.List>
-        {(group: Group) => (
-          <CommandPalette.Group key={group.value} items={group.items}>
-            <CommandPalette.GroupLabel>{group.value}</CommandPalette.GroupLabel>
-            <CommandPalette.Collection>
-              {(item: Entry) => (
-                <CommandPalette.Item key={item.value} value={item} icon={item.icon}>
-                  {item.label}
-                </CommandPalette.Item>
-              )}
-            </CommandPalette.Collection>
-          </CommandPalette.Group>
-        )}
-      </CommandPalette.List>
-      <CommandPalette.Footer>
-        <span style={hint}>
-          <Kbd>↑↓</Kbd>
-          <span>Navigate</span>
-        </span>
-        <span style={hint}>
-          <Kbd>↵</Kbd>
-          <span>Select</span>
-        </span>
-      </CommandPalette.Footer>
-    </CommandPalette.Popup>
-  </CommandPalette.Root>
+export const AutocompleteSpecimen = () => (
+  <Autocomplete.Root items={orchard}>
+    <Autocomplete.Input aria-label="Fruit" placeholder="Search fruits…" style={{ width: 519.25 }} />
+  </Autocomplete.Root>
 );

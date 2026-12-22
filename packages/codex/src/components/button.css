@@ -184,3 +184,9 @@
     }
   }
 }
+
+@keyframes codex-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

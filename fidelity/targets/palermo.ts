@@ -23,23 +23,17 @@ const offSwitch = 'label:has(span[title="Weekly email digest"]) button[role=swit
 const onSwitch = 'label:has(span[title="Slack alerts"]) button[role=switch]';
 const brand = 'input[placeholder="Acme"]';
 const badge = '[data-component-preview] span:has(> span:text-is("default"))';
-const card = '[data-component-preview] div:has(> h3:text-is("Share of voice"))';
 const review = '[role=tablist][aria-label="Review"]';
 const preview = "[data-component-preview]";
 const focused = [{ wait: 300 }];
 const away = { mouse: [0, 0] as [number, number] };
 const checkbox = (state: string) => `${preview} button[role=checkbox][data-state=${state}]:not([disabled]) >> nth=0`;
 const radio = (state: string) => `${preview} [role=radiogroup] >> nth=0 >> button[role=radio][data-state=${state}] >> nth=0`;
-const note = `${preview} textarea[placeholder="Add a note for your team"]`;
-const warning = `${preview} [role=status]:has-text("Shopify is not enabled")`;
-const neutral = `${preview} [role=status]:has-text("Migrated from Projects v1")`;
-const stage = ".demo-stage >> nth=0";
-const freeze = { evaluate: "document.getAnimations().filter((animation) => animation.timeline === document.timeline).forEach((animation) => { animation.pause(); animation.currentTime = 0; })" };
 const group = `${preview} [role=group][data-orientation=horizontal] >> nth=0`;
 const menuTrigger = `${preview} button[aria-haspopup=menu] >> nth=0`;
 const tooltip = "[data-radix-popper-content-wrapper] .backdrop-blur-xs >> nth=0";
 const popover = "[data-radix-popper-content-wrapper] [role=dialog]";
-const pageButton = `${preview} nav[aria-label=Pagination] button[aria-label="Previous page"]`;
+const hoverCard = "[data-radix-popper-content-wrapper] > div";
 const collapsible = `${preview} button[aria-expanded] >> nth=0`;
 const contextAt = (selector: string) =>
   `(() => { const el = document.querySelector(${JSON.stringify(selector)}); const r = el.getBoundingClientRect(); el.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: r.left + 24, clientY: r.top + 12 })); })()`;
@@ -142,17 +136,6 @@ export default {
       ],
     },
     {
-      slug: "card",
-      state: "primary",
-      reference: { url: `${docs}/card` },
-      replica: { url: "/fixture/card?specimen=Card" },
-      parts: [
-        { name: "Card", reference: card, replica: ".ui-card" },
-        { name: "Title", reference: `${card} > h3`, replica: ".ui-card-title" },
-        { name: "Description", reference: `${card} > p`, replica: ".ui-card-description" },
-      ],
-    },
-    {
       slug: "button",
       state: "primary-focus-visible",
       reference: { url: `${docs}/button`, setup: [{ tabTo: variant("Primary") }, ...focused] },
@@ -241,28 +224,6 @@ export default {
       ],
     },
     {
-      slug: "textarea",
-      state: "rest",
-      reference: { url: `${docs}/textarea` },
-      replica: { url: "/fixture/textarea?size=small&placeholder=Add%20a%20note%20for%20your%20team" },
-      parts: [{ name: "Textarea", reference: note, replica: ".ui-textarea", ignore: ["height"] }],
-    },
-    {
-      slug: "textarea",
-      state: "hover",
-      reference: { url: `${docs}/textarea` },
-      replica: { url: "/fixture/textarea?size=small&placeholder=Add%20a%20note%20for%20your%20team" },
-      force: ["hover"],
-      parts: [{ name: "Textarea", reference: note, replica: ".ui-textarea", ignore: ["height"] }],
-    },
-    {
-      slug: "textarea",
-      state: "focus-visible",
-      reference: { url: `${docs}/textarea`, setup: [{ tabTo: note }, ...focused] },
-      replica: { url: "/fixture/textarea?size=small&placeholder=Add%20a%20note%20for%20your%20team", setup: [{ tabTo: ".ui-textarea" }, ...focused] },
-      parts: [{ name: "Textarea", reference: note, replica: ".ui-textarea", ignore: ["height"] }],
-    },
-    {
       slug: "toggle-group",
       state: "rest",
       reference: { url: `${docs}/toggle-group` },
@@ -282,13 +243,6 @@ export default {
       ],
     },
     {
-      slug: "kbd",
-      state: "rest",
-      reference: { url: `${docs}/kbd` },
-      replica: { url: "/fixture/kbd?children=Esc" },
-      parts: [{ name: "Kbd", reference: `${preview} kbd:text-is("Esc") >> nth=0`, replica: ".ui-kbd" }],
-    },
-    {
       slug: "separator",
       state: "horizontal",
       reference: { url: `${docs}/separator` },
@@ -296,32 +250,13 @@ export default {
       parts: [{ name: "Separator", reference: `${preview} [role=separator][data-orientation=horizontal] >> nth=0`, replica: ".ui-separator" }],
     },
     {
-      slug: "skeleton",
-      state: "rect",
-      reference: { url: `${docs}/skeleton`, setup: [freeze] },
-      replica: { url: "/fixture/skeleton?variant=rect&width=120px&height=24px", setup: [freeze] },
-      parts: [{ name: "Skeleton", reference: `${preview} .animate-pulse >> nth=0`, replica: ".ui-skeleton" }],
-    },
-    {
-      slug: "banner",
-      state: "warning",
-      reference: { url: `${docs}/banner` },
-      replica: { url: "/fixture/banner?specimen=BannerWarning" },
+      slug: "progress",
+      state: "small",
+      reference: { url: `${docs}/progress-bar` },
+      replica: { url: "/fixture/progress?specimen=Progress" },
       parts: [
-        { name: "Banner", reference: warning, replica: ".ui-banner" },
-        { name: "Title", reference: `${warning} >> p`, replica: ".ui-banner-title" },
-        { name: "Description", reference: `${warning} >> p + div`, replica: ".ui-banner-description" },
-      ],
-    },
-    {
-      slug: "banner",
-      state: "neutral",
-      reference: { url: `${docs}/banner` },
-      replica: { url: "/fixture/banner?specimen=BannerNeutral" },
-      parts: [
-        { name: "Banner", reference: neutral, replica: ".ui-banner" },
-        { name: "Title", reference: `${neutral} >> p`, replica: ".ui-banner-title" },
-        { name: "Description", reference: `${neutral} >> p + div`, replica: ".ui-banner-description" },
+        { name: "Track", reference: `${preview} [role=progressbar] >> nth=0`, replica: ".ui-progress-track" },
+        { name: "Indicator", reference: `${preview} [role=progressbar] >> nth=0 >> div`, replica: ".ui-progress-indicator" },
       ],
     },
     {
@@ -361,6 +296,13 @@ export default {
       ],
     },
     {
+      slug: "preview-card",
+      state: "open",
+      reference: { url: `${docs}/hover-card`, setup: [{ hover: `${preview} a:has-text("wirecutter.com")` }, { waitFor: hoverCard }, { wait: 500 }] },
+      replica: { url: "/fixture/preview-card?specimen=PreviewCard", setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 500 }] },
+      parts: [{ name: "Popup", reference: hoverCard, replica: ".ui-preview-card-popup" }],
+    },
+    {
       slug: "dialog",
       state: "open",
       reference: { url: `${docs}/dialog`, setup: [{ click: `${preview} button:has-text("New report")` }, { waitFor: "[role=dialog]" }, { wait: 600 }] },
@@ -382,22 +324,22 @@ export default {
       ],
     },
     {
-      slug: "table",
+      slug: "toolbar",
       state: "rest",
-      reference: { url: `${docs}/table` },
-      replica: { url: "/fixture/table?page" },
+      reference: { url: `${docs}/toolbar` },
+      replica: { url: "/fixture/toolbar?specimen=Toolbar" },
       parts: [
-        { name: "Head", reference: `${preview} th >> nth=0`, replica: `${stage} >> .ui-table-head >> nth=0` },
-        { name: "Row", reference: `${preview} tbody tr >> nth=0`, replica: `${stage} >> .ui-table-body .ui-table-row >> nth=0` },
-        { name: "Cell", reference: `${preview} td >> nth=0`, replica: `${stage} >> .ui-table-cell >> nth=0` },
+        { name: "Toolbar", reference: `${preview} [role=toolbar] >> nth=0`, replica: ".ui-toolbar" },
+        { name: "Button", reference: `${preview} [role=toolbar] >> nth=0 >> button[aria-pressed=false] >> nth=0`, replica: ".ui-toolbar-button:not([data-pressed]) >> nth=0", ignore: gutter },
+        { name: "Separator", reference: `${preview} [role=toolbar] >> nth=0 >> [role=separator]`, replica: ".ui-toolbar-separator >> nth=0" },
       ],
     },
     {
-      slug: "button-group",
-      state: "rest",
-      reference: { url: `${docs}/split-button` },
-      replica: { url: "/fixture/button-group?specimen=ButtonGroup" },
-      parts: [{ name: "Group", reference: `${preview} div.flex.rounded-8.shadow-low >> nth=0`, replica: `.ui-button-group` }],
+      slug: "toolbar",
+      state: "button-focus-visible",
+      reference: { url: `${docs}/toolbar`, setup: [{ tabTo: `${preview} [role=toolbar] >> nth=0 >> button >> nth=0` }, ...focused] },
+      replica: { url: "/fixture/toolbar?specimen=Toolbar", setup: [{ tabTo: ".ui-toolbar-button >> nth=0" }, ...focused] },
+      parts: [{ name: "Button", reference: `${preview} [role=toolbar] >> nth=0 >> button >> nth=0`, replica: ".ui-toolbar-button >> nth=0", ignore: gutter }],
     },
     {
       slug: "avatar",
@@ -408,34 +350,6 @@ export default {
         { name: "Avatar", reference: `${preview} [aria-label="Maya Chen"] >> nth=3`, replica: ".ui-avatar", compareWidth: true },
         { name: "Fallback", reference: `${preview} [aria-label="Maya Chen"] >> nth=3 >> span`, replica: ".ui-avatar-fallback" },
       ],
-    },
-    {
-      slug: "spinner",
-      state: "rest",
-      reference: { url: `${docs}/spinner`, setup: [freeze] },
-      replica: { url: "/fixture/spinner", setup: [freeze] },
-      parts: [{ name: "Spinner", reference: `${preview} svg >> nth=0`, replica: ".ui-spinner", compareWidth: true, ignore: ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "background-color", "background-image"] }],
-    },
-    {
-      slug: "pagination",
-      state: "rest",
-      reference: { url: `${docs}/pagination`, setup: [away] },
-      replica: { url: "/fixture/pagination", setup: [away] },
-      parts: [{ name: "Button", reference: pageButton, replica: ".ui-pagination-button[data-direction=previous]", compareWidth: true }],
-    },
-    {
-      slug: "pagination",
-      state: "hover",
-      reference: { url: `${docs}/pagination`, setup: [{ hover: pageButton }, ...focused] },
-      replica: { url: "/fixture/pagination", setup: [{ hover: ".ui-pagination-button[data-direction=previous]" }, ...focused] },
-      parts: [{ name: "Button", reference: pageButton, replica: ".ui-pagination-button[data-direction=previous]", compareWidth: true }],
-    },
-    {
-      slug: "pagination",
-      state: "focus-visible",
-      reference: { url: `${docs}/pagination`, setup: [{ tabTo: pageButton }, ...focused] },
-      replica: { url: "/fixture/pagination", setup: [{ tabTo: ".ui-pagination-button[data-direction=previous]" }, ...focused] },
-      parts: [{ name: "Button", reference: pageButton, replica: ".ui-pagination-button[data-direction=previous]", compareWidth: true }],
     },
     {
       slug: "collapsible",
@@ -501,19 +415,6 @@ export default {
       ],
     },
     {
-      slug: "command-palette",
-      state: "open",
-      reference: { url: `${docs}/commandbar`, setup: [{ click: `${preview} button >> nth=0` }, { waitFor: "[role=dialog] [role=listbox]" }, away, { wait: 900 }] },
-      replica: { url: "/fixture/command-palette?specimen=CommandPalette", setup: [{ click: ".ui-button" }, { waitFor: ".ui-command-palette" }, away, { wait: 900 }] },
-      parts: [
-        { name: "Popup", reference: "[role=dialog]:has([role=listbox])", replica: ".ui-command-palette", compareWidth: true },
-        { name: "Input", reference: "[role=dialog] input[role=combobox]", replica: ".ui-command-palette-input" },
-        { name: "Group Label", reference: "[role=dialog] [cmdk-group-heading] >> nth=0", replica: ".ui-command-palette-group-label >> nth=0" },
-        { name: "Highlighted Item", reference: "[role=dialog] [role=option][data-selected=true]", replica: ".ui-command-palette-item[data-highlighted]" },
-        { name: "Item", reference: "[role=dialog] [role=option][data-selected=false] >> nth=0", replica: ".ui-command-palette-item:not([data-highlighted]) >> nth=0" },
-      ],
-    },
-    {
       slug: "combobox",
       state: "open",
       reference: { url: `${docs}/combobox`, setup: [{ click: `${preview} button[aria-haspopup]:has-text("Add approver")` }, { waitFor: "[data-radix-popper-content-wrapper] [role=listbox]" }, away, { wait: 600 }] },
@@ -545,52 +446,11 @@ export default {
       ],
     },
     {
-      slug: "label",
-      state: "rest",
-      reference: { url: `${docs}/input` },
-      replica: { url: "/fixture/label?children=Brand%20name" },
-      parts: [{ name: "Label", reference: `${preview} label >> nth=0`, replica: ".ui-label" }],
-    },
-    {
-      slug: "input-group",
-      state: "rest",
-      reference: { url: `${docs}/input` },
-      replica: { url: "/fixture/input-group?specimen=InputGroup" },
-      parts: [{ name: "Group", reference: `${preview} >> nth=3 >> div.relative.w-full:has(> input) >> nth=0`, replica: ".ui-input-group" }],
-    },
-    {
       slug: "checkbox-group",
       state: "rest",
       reference: { url: `${docs}/checkbox` },
       replica: { url: "/fixture/checkbox-group?specimen=CheckboxGroup" },
       parts: [{ name: "Group", reference: `${preview} div.flex.flex-col.gap-1.pl-5 >> nth=0`, replica: `.ui-checkbox-group-group` }],
-    },
-    ...(
-      [
-        ["title-regular", "text-title-regular"],
-        ["title-small", "text-title-small-semibold"],
-        ["title-mini", "text-title-mini-semibold"],
-        ["body-regular", "text-body-regular"],
-        ["body", "text-body-small-regular"],
-        ["body-mini", "text-body-mini-regular"],
-        ["body-micro", "text-body-micro-regular"],
-      ] as const
-    ).map(([variant, token]) => ({
-      slug: "text",
-      state: variant,
-      reference: { url: `${docs}/typography` },
-      replica: { url: `/fixture/text?variant=${variant}&children=Learn%20and%20control%20how%20AI%20is%20talking%20about%20you` },
-      parts: [{ name: "Text", reference: `div.text-text-primary > div.${token} >> nth=0`, replica: ".ui-text" }],
-    })),
-    {
-      slug: "file-tree",
-      state: "rest",
-      reference: { url: `${docs}/tree`, setup: [away] },
-      replica: { url: "/fixture/file-tree?specimen=FileTree", setup: [away] },
-      parts: [
-        { name: "Tree", reference: `${preview} [role=tree] >> nth=0`, replica: ".ui-file-tree" },
-        { name: "Row", reference: `${preview} [role=tree] >> nth=0 >> [data-slot=tree-item-label] >> nth=0`, replica: ".ui-file-tree-row >> nth=0" },
-      ],
     },
   ],
 } satisfies StyleTargets;

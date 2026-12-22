@@ -1,3 +1,28 @@
+/* Cloud's menus and lists fade in as they drop 8px from their trigger, over 200ms, and hold the last frame. */
+@keyframes laravel-popover-in-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes laravel-popover-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes laravel-otp-caret {
   50% {
     opacity: 0;
@@ -29,6 +54,11 @@
     :where(fieldset > legend) {
       float: left;
       padding: 0;
+    }
+
+    /* ui-sdk sets only the indicator's width inline, so it needs the track's height. */
+    :where(.ui-meter-indicator, .ui-progress-indicator) {
+      height: inherit;
     }
 
     /* ui-sdk draws OTP slots as divs over one hidden input: centre the character and draw the caret the input hides as a child, like input-otp does. */

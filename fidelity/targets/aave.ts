@@ -9,8 +9,6 @@ const quaternary = 'button[aria-label^="Date Format"] [data-variant=quaternary][
 const tertiary = '[role=dialog] button[data-variant=tertiary][data-size=xl]:has-text("Cancel")';
 const wallet = "[role=dialog] input[name=name]";
 const toggle = "button[role=switch]";
-const card = "section > div > div:has(#analytics)";
-const still = "document.getAnimations().forEach((animation) => { try { animation.currentTime = 0; animation.pause(); } catch {} })";
 const consent: Step[] = [{ click: secondary }, { wait: 600 }];
 const dialog: Step[] = [{ click: 'button:has-text("Add Address"):visible' }, { waitFor: wallet }, { wait: 600 }];
 // The artwork on the tile keeps moving, so only the tile is compared.
@@ -22,12 +20,6 @@ const dateMenu = 'button[aria-label^="Date Format"]';
 const openMenu: Step[] = [...consent, { click: dateMenu }, { waitFor: "[role=menu]" }, { wait: 600 }, { mouse: [4, 700] }, { wait: 200 }];
 const openReplicaMenu: Step[] = [{ click: ".ui-button" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { mouse: [4, 700] }, { wait: 200 }];
 const insights = `${pro}/insights`;
-const loaded: Step[] = [...consent, { waitFor: "[role=table] [role=cell] img" }, { wait: 800 }, { mouse: [4, 700] }];
-const tableBody = "[role=table] [class*=_tableBody]";
-const tableHead = "[role=table] button[role=columnheader] >> nth=1";
-// The live table opens sorted by its first figure, and gives every column a minimum width.
-const sorted: Step[] = [{ click: ".ui-data-table-sort >> nth=1" }];
-const tableCell = `${tableBody} [role=row] >> nth=0 >> [role=cell] >> nth=1`;
 const tipTrigger = 'button[aria-label="Protocol Deposits"]';
 
 export default {
@@ -221,44 +213,6 @@ export default {
       ],
     },
     {
-      slug: "card",
-      state: "rest",
-      reference: { url: preferences, setup: consent },
-      replica: { url: "/fixture/card?specimen=Card" },
-      parts: [{ name: "Card", reference: card, replica: ".ui-card", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] }],
-    },
-    {
-      slug: "table",
-      state: "rest",
-      reference: { url: insights, setup: loaded },
-      replica: { url: "/fixture/table?specimen=Table", setup: [{ mouse: [4, 700] }] },
-      parts: [
-        { name: "Head", reference: "[role=table] button[role=columnheader] >> nth=2", replica: ".ui-table-head >> nth=1", ignore: ["width", "padding-bottom", "border-bottom-width", "border-bottom-style", "border-bottom-color"] },
-        { name: "Cell", reference: tableCell, replica: ".ui-table-body .ui-table-cell >> nth=1", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-right-radius", "border-bottom-right-radius", "font-weight"] },
-      ],
-    },
-    {
-      slug: "data-table",
-      state: "rest",
-      reference: { url: insights, setup: loaded },
-      replica: { url: "/fixture/data-table?specimen=DataTable", setup: [...sorted, { mouse: [4, 700] }, { wait: 300 }] },
-      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["width"] }],
-    },
-    {
-      slug: "data-table",
-      state: "sort-hover",
-      reference: { url: insights, setup: [...loaded, { hover: tableHead }, { wait: 300 }] },
-      replica: { url: "/fixture/data-table?specimen=DataTable", setup: [...sorted, { hover: ".ui-data-table-sort >> nth=1" }, { wait: 300 }] },
-      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["width"] }],
-    },
-    {
-      slug: "data-table",
-      state: "sort-focus-visible",
-      reference: { url: insights, setup: [...loaded, { tabTo: tableHead }, { wait: 300 }] },
-      replica: { url: "/fixture/data-table?specimen=DataTable", setup: [...sorted, { mouse: [4, 700] }, { evaluate: "document.activeElement.blur()" }, { tabTo: ".ui-data-table-sort >> nth=1" }, { wait: 300 }] },
-      parts: [{ name: "Sort", reference: tableHead, replica: ".ui-data-table-sort >> nth=1", ignore: ["width"] }],
-    },
-    {
       slug: "dialog",
       state: "open",
       reference: { url: watch, setup: [...dialog, noArtwork, { mouse: [4, 700] }] },
@@ -305,25 +259,12 @@ export default {
       replica: { url: "/fixture/separator?orientation=vertical" },
       parts: [{ name: "Separator", reference: "main [class*=_separator] >> nth=0", replica: ".ui-separator", compareWidth: true, ignore: ["height"] }],
     },
-    ...(
-      [
-        ["sans-h1", "main h1 >> nth=0", "Insights"],
-        ["sans-h2", "main h2 >> nth=0", "Protocol"],
-        ["body", "main h1 >> nth=0 >> xpath=following-sibling::p[1]", "Overview of protocol activity"],
-      ] as const
-    ).map(([variant, reference, children]) => ({
-      slug: "text",
-      state: variant,
-      reference: { url: insights, setup: consent },
-      replica: { url: `/fixture/text?variant=${variant}${variant === "body" ? "&tone=fg-3" : ""}&children=${encodeURIComponent(children)}` },
-      parts: [{ name: "Text", reference, replica: ".ui-text" }],
-    })),
     {
-      slug: "skeleton",
-      state: "rest",
-      reference: { url: `${pro}/explore/earn`, setup: [...consent, { waitFor: "[class*=_skeleton]" }, { evaluate: still }] },
-      replica: { url: "/fixture/skeleton", setup: [{ evaluate: still }] },
-      parts: [{ name: "Skeleton", reference: "[class*=_skeleton]:visible >> nth=0", replica: ".ui-skeleton", ignore: ["height"] }],
+      slug: "preview-card",
+      state: "open",
+      reference: { url: pro, setup: [...consent, { hover: "[class*=wrALNW_trigger]:visible >> nth=0" }, { waitFor: "[data-radix-popper-content-wrapper] > [class*=wrALNW_content]" }, { wait: 900 }] },
+      replica: { url: "/fixture/preview-card", setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 900 }] },
+      parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > [class*=wrALNW_content]", replica: ".ui-preview-card-popup", ignore: ["height", "marks"] }],
     },
     {
       slug: "field",

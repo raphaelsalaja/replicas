@@ -230,3 +230,15 @@
     filter: blur(8px);
   }
 }
+
+@keyframes palermo-spinner-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes palermo-spinner-spin {
+  to {
+    rotate: 360deg;
+  }
+}

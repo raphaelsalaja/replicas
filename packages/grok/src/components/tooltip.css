@@ -1,4 +1,22 @@
 [data-style="grok"] {
+  .ui-tooltip-key {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--grok-control-height-xs);
+    height: var(--grok-control-height-xs);
+    padding: 0 var(--grok-space-1);
+    border-radius: var(--grok-radius-xs);
+    background-color: var(--grok-bg-tertiary);
+    color: var(--grok-text-secondary);
+    font-family: var(--grok-font-sans);
+    font-size: var(--grok-font-size-hint);
+    font-weight: var(--grok-font-weight-regular);
+    line-height: 12px;
+    letter-spacing: var(--grok-letter-spacing-hint);
+  }
+
   .ui-tooltip-popup {
     box-sizing: border-box;
     display: flex;

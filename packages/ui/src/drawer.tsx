@@ -9,16 +9,32 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@ui-sdk/react/drawer";
-import type { ComponentProps } from "react";
+import { type ComponentProps, useEffect, useState } from "react";
 import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
 type RootProps = ComponentProps<typeof SdkDrawer> & { swipeDirection?: "left" | "right" | "up" | "down" };
 
+/** A style sets its own spring with `--drawer-response` and `--drawer-damping`. Without them the kit's spring stays. */
+function useSpring(container: ReturnType<typeof usePopupContainer>) {
+  const [spring, setSpring] = useState<RootProps["physics"]>();
+
+  useEffect(() => {
+    const styles = getComputedStyle(container instanceof Element ? container : document.documentElement);
+    const response = parseFloat(styles.getPropertyValue("--drawer-response"));
+    const dampingRatio = parseFloat(styles.getPropertyValue("--drawer-damping"));
+    setSpring(response && dampingRatio ? { response, dampingRatio } : undefined);
+  }, [container]);
+
+  return spring;
+}
+
 function Root({ swipeDirection = "right", side, ...props }: RootProps) {
   const edge = side ?? (swipeDirection === "up" ? "top" : swipeDirection === "down" ? "bottom" : swipeDirection);
-  return <SdkDrawer container={usePopupContainer()} side={edge} {...props} />;
+  const container = usePopupContainer();
+  const spring = useSpring(container);
+  return <SdkDrawer container={container} side={edge} physics={spring} {...props} />;
 }
 
 function Popup({ className, children, ...props }: Omit<ComponentProps<typeof DrawerContent>, "className"> & { className?: string }) {

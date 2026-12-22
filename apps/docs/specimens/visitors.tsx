@@ -1,4 +1,4 @@
-import { Avatar, Badge, Button, Card, Menu, Select, Table, Tabs, Text } from "@replicas/ui";
+import { Avatar, Badge, Button, Menu, Select, Tabs, } from "@replicas/ui";
 import type { CSSProperties, ReactNode } from "react";
 
 // What each visitors.now example holds, rebuilt from the replicas' own parts.
@@ -8,8 +8,6 @@ const icon = (children: ReactNode, size = 16, style?: CSSProperties) => (
     {children}
   </svg>
 );
-
-const ring = <path d="M8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15Z" />;
 
 const upDown = (
   <>
@@ -78,44 +76,6 @@ export const AvatarSpecimen = () => (
   </Avatar.Root>
 );
 
-export const CardSpecimen = () => (
-  <Card.Root style={{ width: 352, height: 320 }}>
-    <Card.Header style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-      <Card.Title style={{ width: "100%" }}>Pages</Card.Title>
-      <Tabs.Root defaultValue="top">
-        <Tabs.List aria-label="Pages by">
-          <Tabs.Tab value="top">Top</Tabs.Tab>
-          <Tabs.Tab value="entered">Entered</Tabs.Tab>
-          <Tabs.Tab value="exited">Exited</Tabs.Tab>
-        </Tabs.List>
-      </Tabs.Root>
-    </Card.Header>
-    <Card.Content
-      style={{ display: "flex", flexDirection: "column", gap: 8, alignItems: "center", justifyContent: "center", height: "100%", padding: "0 8px 4px", overflow: "hidden" }}
-    >
-      <div
-        style={{
-          boxSizing: "border-box",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          width: 40,
-          height: 32,
-          border: "1px solid var(--bg-3)",
-          borderRadius: "var(--radius-rounded)",
-          color: "var(--fg-1)",
-        }}
-      >
-        {icon(
-          <path d="M8 15C4.13793 15 1 13.069 1 13.069V1.96552C1 1.96552 4.62069 2.93103 8 2.93103M8 15V2.93103M8 15C11.8621 15 15 13.069 15 13.069V1.96552M8 2.93103C10.4138 2.93103 12.1034 1 12.1034 1V12.8276C12.1034 12.8276 10.4138 14.7586 8 14.7586" />,
-          20,
-        )}
-      </div>
-      <p style={{ margin: 0, color: "var(--fg-1)", fontWeight: 500 }}>No pages found</p>
-    </Card.Content>
-  </Card.Root>
-);
-
 const periods = [
   ["Today", "Yesterday", "This week", "This month", "This year"],
   ["7 days", "30 days", "6 months", "12 months"],
@@ -165,50 +125,6 @@ export const SelectSpecimen = () => (
   </Select.Root>
 );
 
-export const TableSpecimen = () => (
-  <div style={{ width: 984 }}>
-    <Table.Root variant="bordered" style={{ tableLayout: "fixed" }}>
-      <colgroup>
-        <col style={{ width: 492 }} />
-      </colgroup>
-      <Table.Body>
-        {["GDPR compliant", "No cookies"].map((feature) => (
-          <Table.Row key={feature}>
-            <Table.Cell>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--fg-4)", fontWeight: 500 }}>
-                {icon(
-                  <path
-                    d="M14 4.08182C14 3.4321 13.5993 2.85527 13.0055 2.64981L8.46 1.07746C8.16138 0.974179 7.83862 0.974179 7.54 1.07746L2.99457 2.64981C2.40063 2.85527 2 3.4321 2 4.08182V7.83346C2 11.5863 5.09091 13.3714 8 15C10.9091 13.3714 14 11.5863 14 7.83346V4.08182Z"
-                    strokeLinecap="square"
-                  />,
-                  16,
-                  { color: "var(--fg-2)" },
-                )}
-                {feature}
-              </div>
-            </Table.Cell>
-            {[true, false, true, true].map((included, index) => (
-              <Table.Cell key={index} style={{ position: "relative", textAlign: "center", ...(index === 0 && { borderRadius: "0 0 24px 24px", backgroundColor: "var(--bg-1)" }) }}>
-                {index === 0 && (
-                  <div style={{ position: "absolute", inset: "0 0 -1px", borderInline: "2px solid var(--purple-4)", pointerEvents: "none" }} />
-                )}
-                {icon(
-                  <>
-                    {ring}
-                    {included ? <path d="M4.78516 8.69855L6.91353 10.8378L10.4608 5.54053" /> : <path d="M5 8H11" />}
-                  </>,
-                  20,
-                  { display: "inline-flex", verticalAlign: "middle", color: included ? "var(--purple-4)" : "var(--amber-4)" },
-                )}
-              </Table.Cell>
-            ))}
-          </Table.Row>
-        ))}
-      </Table.Body>
-    </Table.Root>
-  </div>
-);
-
 export const TabsSpecimen = () => (
   <Tabs.Root defaultValue="monthly">
     <Tabs.List variant="segmented" aria-label="Billing">
@@ -223,10 +139,4 @@ export const TabsSpecimen = () => (
       </Tabs.Tab>
     </Tabs.List>
   </Tabs.Root>
-);
-
-export const TextSpecimen = () => (
-  <Text variant="display" style={{ width: 512, textAlign: "center" }}>
-    Everything you need to understand your visitors
-  </Text>
 );

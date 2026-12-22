@@ -32,7 +32,7 @@
       animation: none;
     }
 
-    & .ui-kbd {
+    & kbd {
       margin-right: -4px;
       background-color: var(--mint-surface-1);
     }

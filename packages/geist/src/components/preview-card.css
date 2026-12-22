@@ -1,0 +1,103 @@
+[data-style="geist"] {
+  .ui-preview-card-trigger {
+    border-radius: var(--radius-kbd);
+    color: var(--ds-gray-1000);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    outline: none;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--ds-focus-ring);
+    }
+  }
+
+  .ui-preview-card-positioner {
+    outline: none;
+  }
+
+  .ui-preview-card-popup {
+    --tip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7' viewBox='0 0 14 7' fill='none'%3E%3Cpath d='M15 -0.5V0.5H12.9834L12.8184 0.508789C12.4377 0.550822 12.0853 0.738056 11.8359 1.03418L8.53027 4.95996C7.73114 5.90893 6.26886 5.90892 5.46973 4.95996L2.16406 1.03418C1.87905 0.695733 1.45907 0.5 1.0166 0.5H-1V-0.5H15Z' fill='%23fff' stroke='%23dbdbdb'/%3E%3C/svg%3E");
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: min(322px, var(--available-width));
+    padding: 12px;
+    border: solid transparent;
+    border-width: 0 2px 2px 0;
+    border-radius: 6px;
+    background-color: var(--ds-background-100);
+    box-shadow:
+      var(--ds-shadow-tooltip),
+      0 0 0 1px var(--ds-background-100);
+    color: var(--ds-gray-900);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transition: opacity var(--default-transition-duration) var(--ease-context-card);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: clamp(12px, calc(var(--anchor-width) / 2 - 7px), calc(100% - 26px));
+      width: 14px;
+      height: 7px;
+      background: var(--tip) center / contain no-repeat;
+    }
+
+    &[data-align="center"]::before {
+      left: calc(50% - 6px);
+    }
+
+    &[data-side="bottom"] {
+      translate: 0 8px;
+
+      &::before {
+        bottom: calc(100% + 2px);
+        rotate: 180deg;
+      }
+    }
+
+    &[data-side="top"] {
+      translate: 0 -8px;
+
+      &::before {
+        top: calc(100% + 2px);
+      }
+    }
+
+    &[data-side="left"] {
+      translate: -8px 0;
+    }
+
+    &[data-side="right"] {
+      translate: 8px 0;
+    }
+
+    &[data-side="left"],
+    &[data-side="right"] {
+      &::before {
+        display: none;
+      }
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+
+  &[data-theme="dark"] .ui-preview-card-popup {
+    --tip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7' viewBox='0 0 14 7' fill='none'%3E%3Cpath d='M15 -0.5V0.5H12.9834L12.8184 0.508789C12.4377 0.550822 12.0853 0.738056 11.8359 1.03418L8.53027 4.95996C7.73114 5.90893 6.26886 5.90892 5.46973 4.95996L2.16406 1.03418C1.87905 0.695733 1.45907 0.5 1.0166 0.5H-1V-0.5H15Z' fill='%230a0a0a' stroke='%23252525'/%3E%3C/svg%3E");
+  }
+}

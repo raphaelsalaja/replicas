@@ -5,6 +5,12 @@
     align-items: center;
     gap: 24px;
 
+    /* Cloud's header tabs reach 14px past the content on each side and 4px above it, so focus rings and the scroll fade have room, then pad back in. */
+    &:not([data-orientation="vertical"], [data-variant="segmented-control"]) {
+      margin: -4px -14px 0;
+      padding: 4px 14px 0;
+    }
+
     &[data-orientation="vertical"] {
       flex-direction: column;
       align-items: stretch;
@@ -45,19 +51,6 @@
       border-radius: var(--radius-lg);
     }
 
-    &::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: 2px;
-      border-radius: var(--radius-md);
-      transition:
-        transform var(--duration-tabs) var(--ease-in-out),
-        width var(--duration-tabs) var(--ease-in-out);
-    }
-
     &:hover:not([data-disabled], [data-selected]) {
       color: var(--text-color-default);
 
@@ -72,10 +65,6 @@
 
     &[data-selected] {
       color: var(--text-color-strong);
-
-      &::after {
-        background-color: var(--background-color-stronger);
-      }
     }
 
     &[data-disabled] {
@@ -86,6 +75,26 @@
       width: 20px;
       height: 20px;
       flex-shrink: 0;
+    }
+  }
+
+  /* Cloud's underline is its own element under the list, sliding to the selected tab and taking its width. */
+  .ui-tabs-indicator {
+    display: block !important;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--active-tab-width);
+    height: 2px;
+    border-radius: var(--radius-md);
+    background-color: var(--background-color-stronger);
+    transform: translateX(var(--active-tab-left));
+    transition:
+      transform var(--duration-tabs) var(--ease-in-out),
+      width var(--duration-tabs) var(--ease-in-out);
+
+    .ui-tabs-list:is([data-orientation="vertical"], [data-variant="segmented-control"]) > & {
+      display: none !important;
     }
   }
 

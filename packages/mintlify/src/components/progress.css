@@ -1,0 +1,60 @@
+@keyframes mintlify-progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+[data-style="mintlify"] {
+  .ui-progress {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 6px;
+    width: 240px;
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .ui-progress-label {
+    color: var(--mint-text-strong);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-progress-value {
+    color: var(--mint-text-weak);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-progress-track {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    background-color: var(--mint-sunken-2);
+  }
+
+  .ui-progress-indicator {
+    border-radius: inherit;
+    background-color: var(--mint-brand-base);
+    transition: width var(--speed-regular) var(--ease-out-quad);
+
+    &[data-indeterminate] {
+      width: 40%;
+      animation: mintlify-progress-indeterminate 1.2s var(--ease-in-out-quad) infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-progress-indicator[data-indeterminate] {
+      width: 100%;
+      animation: none;
+      opacity: 0.5;
+    }
+  }
+}

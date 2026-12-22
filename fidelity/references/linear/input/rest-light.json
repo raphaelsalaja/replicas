@@ -3,8 +3,8 @@
   "slug": "input",
   "state": "rest",
   "theme": "light",
-  "source": "https://linear.app/$LINEAR_WORKSPACE/settings/account/profile",
-  "capturedAt": "2026-11-22T01:55:00.000Z",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-19T22:09:32.081Z",
   "parts": {
     "Input": {
       "box": {
@@ -37,6 +37,7 @@
         "border-top-right-radius": "8px",
         "border-bottom-right-radius": "8px",
         "border-bottom-left-radius": "8px",
+        "corner-shape": "superellipse(1)",
         "outline-width": "3px",
         "outline-style": "none",
         "outline-color": "rgba(27, 27, 27, 1)",
@@ -44,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(27, 27, 27, 1)",
         "font-size": "13px",
         "font-weight": "400",
@@ -54,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -96,6 +100,7 @@
           "border-top-right-radius": "0px",
           "border-bottom-right-radius": "0px",
           "border-bottom-left-radius": "0px",
+          "corner-shape": "superellipse(1)",
           "outline-width": "3px",
           "outline-style": "none",
           "outline-color": "rgba(160, 160, 162, 1)",
@@ -103,6 +108,8 @@
           "box-shadow": "none",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(160, 160, 162, 1)",
           "font-size": "13px",
           "font-weight": "400",
@@ -113,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\" 0",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -123,7 +131,39 @@
           "transition-delay": "0s"
         }
       },
-      "fonts": []
+      "layout": {
+        "children": 0,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(100 0 282)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "input",
+          "text": "Software engineer",
+          "lines": 1,
+          "x": 12.5,
+          "y": 8.25,
+          "width": 112.91,
+          "height": 15.5,
+          "styles": {
+            "color": "rgba(160, 160, 162, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

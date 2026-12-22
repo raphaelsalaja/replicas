@@ -21,13 +21,11 @@ const page = (name: string): Step[] => [
 const account = page("Account");
 const general = page("General");
 const personalization = page("Personalization");
-const shortcuts = page("Keyboard shortcuts");
 const usage = page("Usage");
 const dataControls = page("Data controls");
 const deleteButton = 'button:text-is("Delete")';
 const selectTrigger = 'main button[aria-haspopup=menu]:has-text("Never") >> nth=0';
 const switchOff = 'main [role=switch][aria-label="Prevent sleep while running"]';
-const learnMore = 'main a:has-text("Learn more") >> nth=0';
 const switchOn = 'main [role=switch][aria-label="Enable ChatGPT memory"]';
 const switchLocked = 'main [role=switch][aria-label="Default permissions are always shown"]';
 const switchParts = (sw: string) => [
@@ -60,24 +58,10 @@ const usageRail = 'button[aria-label="Usage"][data-size]';
 const tooltip = "div[role=tooltip][class*=Tooltip]";
 const codexDialog = "div.codex-dialog[role=dialog]";
 const dialogOpen: Step[] = [...dataControls, { click: 'main button[aria-haspopup=dialog]:text-is("Reset")' }, { waitFor: codexDialog }, { wait: 900 }];
-const kbd = 'main kbd:text-is("⌘N")';
 const manage = 'main button:text-is("Manage")';
 const git = page("Git");
 const branchPrefix = 'main input[aria-label="Branch prefix"]';
-const commitInstructions = 'main textarea[aria-label="Commit instructions"]';
 const inputUrl = "/fixture/input?defaultValue=codex%2F&placeholder=codex%2F";
-const textareaUrl = "/fixture/textarea?placeholder=Add%20commit%20instructions";
-const browserTable: Step[] = [
-  ...page("Browser"),
-  { evaluate: "document.querySelectorAll('main table td').forEach((cell) => { const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT); while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) walker.currentNode.nodeValue = 'example.com'; })" },
-  { evaluate: "document.querySelector('main table').scrollIntoView({ block: 'center' })" },
-  { wait: 500 },
-];
-const tableParts = [
-  { name: "Head", reference: "main table th >> nth=1", replica: ".demo-stage >> nth=0 >> .ui-table-head >> nth=1", ignore: ["width", "height"] },
-  { name: "First cell", reference: "main table tbody tr >> nth=0 >> td >> nth=0", replica: ".demo-stage >> nth=0 >> .ui-table-body .ui-table-row >> nth=0 >> .ui-table-cell >> nth=0", ignore: ["width", "height"] },
-  { name: "Cell", reference: "main table tbody tr >> nth=0 >> td >> nth=1", replica: ".demo-stage >> nth=0 >> .ui-table-body .ui-table-row >> nth=0 >> .ui-table-cell >> nth=1", ignore: ["width", "height"] },
-];
 const selectParts = [
   { name: "Trigger", reference: selectTrigger, replica: ".ui-select-trigger" },
   { name: "Chevron", reference: `${selectTrigger} >> svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
@@ -89,7 +73,6 @@ const radii = ["border-top-left-radius", "border-top-right-radius", "border-bott
 const paddings = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
 const surfaceOnly = ["width", "height", ...paddings, "row-gap", "column-gap", "transition"];
 const trackOnly = [...radii, "background-color", "transition"];
-const inherited = ["height", "font-weight", "line-height"];
 
 export default {
   style: "codex",
@@ -141,22 +124,6 @@ export default {
       reference: { setup: [...general, { tabTo: switchOff }, { wait: 400 }] },
       replica: { url: "/fixture/switch?aria-label=Setting", setup: [{ tabTo: ".ui-switch" }, { wait: 400 }] },
       parts: switchParts(switchOff).map((part) => (part.name === "Track" ? { ...part, ignore: ["box-shadow"] } : part)),
-    },
-    {
-      slug: "link",
-      themes,
-      state: "default",
-      reference: { setup: personalization },
-      replica: { url: "/fixture/link?href=%23&children=Learn%20more" },
-      parts: [{ name: "Link", reference: learnMore, replica: ".ui-link", ignore: inherited }],
-    },
-    {
-      slug: "link",
-      themes,
-      state: "focus-visible",
-      reference: { setup: [...personalization, { tabTo: learnMore }, { wait: 400 }] },
-      replica: { url: "/fixture/link?href=%23&children=Learn%20more", setup: [{ tabTo: ".ui-link" }, { wait: 400 }] },
-      parts: [{ name: "Link", reference: learnMore, replica: ".ui-link", ignore: inherited }],
     },
     {
       slug: "button",
@@ -250,14 +217,6 @@ export default {
       ],
     },
     {
-      slug: "kbd",
-      themes,
-      state: "rest",
-      reference: { setup: shortcuts },
-      replica: { url: "/fixture/kbd?children=%E2%8C%98N" },
-      parts: [{ name: "Kbd", reference: kbd, replica: ".ui-kbd" }],
-    },
-    {
       slug: "button",
       themes,
       state: "secondary",
@@ -335,6 +294,14 @@ export default {
       reference: { setup: [...usage, { tabTo: segmentOn }, { wait: 400 }] },
       replica: { setup: [{ tabTo: segmentParts[1].replica }, { wait: 400 }] },
       parts: [segmentParts[1]],
+    },
+    {
+      slug: "progress",
+      themes,
+      state: "rest",
+      reference: { setup: usage },
+      replica: { url: "/fixture/progress" },
+      parts: [{ name: "Track", reference: "main progress", replica: ".ui-progress-track", ignore: ["width", "background-color"] }],
     },
     {
       slug: "combobox",
@@ -428,54 +395,6 @@ export default {
       reference: { setup: [...git, { tabTo: branchPrefix }, { wait: 400 }] },
       replica: { url: inputUrl, setup: [{ tabTo: ".ui-input" }, { wait: 400 }] },
       parts: [{ name: "Input", reference: branchPrefix, replica: ".ui-input", ignore: ["width"] }],
-    },
-    {
-      slug: "textarea",
-      themes,
-      state: "rest",
-      reference: { setup: git },
-      replica: { url: textareaUrl },
-      parts: [{ name: "Textarea", reference: commitInstructions, replica: ".ui-textarea", ignore: ["width", "height"] }],
-    },
-    {
-      slug: "textarea",
-      themes,
-      state: "hover",
-      reference: { setup: [...git, { hover: commitInstructions }, { wait: 400 }] },
-      replica: { url: textareaUrl, setup: [{ hover: ".ui-textarea" }, { wait: 400 }] },
-      parts: [{ name: "Textarea", reference: commitInstructions, replica: ".ui-textarea", ignore: ["width", "height"] }],
-    },
-    {
-      slug: "textarea",
-      themes,
-      state: "focus-visible",
-      reference: { setup: [...git, { tabTo: commitInstructions }, { wait: 400 }] },
-      replica: { url: textareaUrl, setup: [{ tabTo: ".ui-textarea" }, { wait: 400 }] },
-      parts: [{ name: "Textarea", reference: commitInstructions, replica: ".ui-textarea", ignore: ["width", "height"] }],
-    },
-    {
-      slug: "table",
-      themes,
-      state: "rest",
-      reference: { setup: browserTable },
-      replica: { url: "/fixture/table?page" },
-      parts: tableParts,
-    },
-    {
-      slug: "text",
-      themes,
-      state: "heading-app",
-      reference: { setup: account },
-      replica: { url: "/fixture/text?variant=heading-app&children=Account" },
-      parts: [{ name: "Text", reference: "h1.heading-xl", replica: ".ui-text" }],
-    },
-    {
-      slug: "label",
-      themes,
-      state: "rest",
-      reference: { setup: account },
-      replica: { url: "/fixture/label?children=Plan" },
-      parts: [{ name: "Label", reference: 'div:text-is("Plan")', replica: ".ui-label" }],
     },
   ],
 } satisfies StyleTargets;

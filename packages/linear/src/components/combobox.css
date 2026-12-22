@@ -59,7 +59,7 @@
     --list-height: var(--available-height);
 
     box-sizing: border-box;
-    min-width: 224px;
+    min-width: 207px;
     max-width: var(--available-width);
     border: 0.5px solid var(--surface-border);
     border-radius: var(--radius-menu);
@@ -85,7 +85,7 @@
     &[data-ending-style] {
       transition:
         opacity var(--duration-spring-menu-close) var(--ease-spring-menu-close-opacity),
-        scale var(--duration-spring-menu-close) var(--ease-spring-menu-close);
+        scale var(--duration-spring-menu-close-scale) var(--ease-spring-menu-close-scale);
     }
   }
 
@@ -93,17 +93,18 @@
     box-sizing: border-box;
     display: block;
     width: 100%;
-    height: 36px;
+    height: 36.5px;
     margin: 0;
-    padding: 0 14px;
+    padding: 1px 14px 0;
     border: 0;
     border-bottom: 0.5px solid var(--surface-divider);
     border-radius: 0;
     background-color: transparent;
-    color: var(--surface-text-strong);
+    color: var(--surface-text);
     font-family: inherit;
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-normal);
+    font-weight: 400;
+    line-height: normal;
     outline: none;
 
     &::placeholder {
@@ -111,9 +112,30 @@
     }
   }
 
+  /* The key that opens the picker, at the end of its search field. */
+  .ui-combobox-popup > kbd {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    padding: 2px;
+    border: 0.5px solid var(--surface-divider);
+    border-radius: var(--radius-kbd);
+    font-family: inherit;
+    font-size: var(--font-size-micro);
+    font-weight: 400;
+    line-height: 1.1;
+    font-feature-settings: "cv08", "zero";
+    color: var(--surface-text-muted);
+    position: absolute;
+    top: 9.45px;
+    right: 12px;
+  }
+
   .ui-combobox-list {
     box-sizing: border-box;
-    max-height: min(320px, calc(var(--list-height) - 36px));
+    max-height: min(320px, calc(var(--list-height) - 36.5px));
     padding: 6px 0;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -161,26 +183,41 @@
 
   .ui-combobox-label {
     flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-weight: var(--font-weight-normal);
     line-height: normal;
+
+    & svg {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      margin: 0 1px;
+    }
   }
 
   .ui-combobox-indicator {
     display: flex;
-    margin-left: 12px;
-    color: var(--surface-text);
+    margin-left: 8px;
 
     & svg {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
+    }
+
+    & path {
+      d: path("M3.75 7.75L7 11.25L12.25 4.75");
     }
   }
 
   .ui-combobox-shortcut {
-    margin-left: 16px;
+    margin-left: 9px;
     font-size: var(--font-size-micro);
     font-weight: var(--font-weight-medium);
     line-height: 1.1;
+    font-feature-settings: "cv08", "zero";
+    font-variant-numeric: tabular-nums;
     color: var(--surface-text-muted);
   }
 

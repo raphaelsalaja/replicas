@@ -1,0 +1,186 @@
+[data-style="lens"] {
+  .ui-navigation-menu {
+    min-width: max-content;
+  }
+
+  .ui-navigation-menu-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-navigation-menu-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 10px;
+    outline: none;
+    background: transparent;
+    color: var(--lens-text-secondary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: var(--lens-tracking-14);
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition: all var(--duration-popup) ease-out;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        color: var(--lens-text-primary);
+      }
+    }
+
+    &[data-open] {
+      background: var(--lens-stroke);
+      color: var(--lens-text-primary);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--lens-focus-element);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-navigation-menu-positioner {
+    z-index: 2147483647;
+    box-sizing: border-box;
+    width: var(--viewport-width);
+    height: var(--viewport-height);
+    max-width: var(--available-width);
+    outline: 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+    }
+
+    &[data-side="bottom"]::before {
+      top: calc(var(--side-offset) * -1);
+      right: 0;
+      left: 0;
+      height: var(--side-offset);
+    }
+
+    &[data-side="top"]::before {
+      right: 0;
+      bottom: calc(var(--side-offset) * -1);
+      left: 0;
+      height: var(--side-offset);
+    }
+
+    &[data-side="left"]::before {
+      top: 0;
+      right: calc(var(--side-offset) * -1);
+      bottom: 0;
+      width: var(--side-offset);
+    }
+
+    &[data-side="right"]::before {
+      top: 0;
+      bottom: 0;
+      left: calc(var(--side-offset) * -1);
+      width: var(--side-offset);
+    }
+  }
+
+  .ui-navigation-menu-popup {
+    position: relative;
+    box-sizing: border-box;
+    width: var(--viewport-width);
+    height: var(--viewport-height);
+    border: 0;
+    border-radius: 8px;
+    outline: none;
+    background: var(--lens-white);
+    box-shadow: var(--lens-ring-popup);
+    color: var(--lens-text-menu-secondary);
+    font-family: var(--font-regular);
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: var(--lens-tracking-13);
+    -webkit-font-smoothing: antialiased;
+    transform-origin: var(--transform-origin);
+    transition: all var(--duration-popup);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+
+  .ui-navigation-menu-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .ui-navigation-menu-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: max-content;
+    min-width: 200px;
+    max-width: 320px;
+    padding: 4px;
+  }
+
+  .ui-navigation-menu-link {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 30px;
+    padding: 6px 12px 6px 8px;
+    border-radius: 4px;
+    outline: none;
+    color: var(--lens-text-menu-secondary);
+    font-size: 13px;
+    font-weight: 425;
+    line-height: 20px;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition: all var(--duration-short);
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--lens-blackberry-black-a03);
+        color: var(--lens-text-menu-primary);
+      }
+    }
+
+    &:focus-visible,
+    &[data-current] {
+      background: var(--lens-blackberry-black-a03);
+      color: var(--lens-text-menu-primary);
+    }
+  }
+
+  .ui-navigation-menu-title {
+    font-weight: 425;
+  }
+
+  .ui-navigation-menu-description {
+    margin-top: 2px;
+    color: var(--lens-text-menu-tertiary);
+    font-size: 13px;
+    line-height: 20px;
+  }
+}

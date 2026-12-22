@@ -1,6 +1,6 @@
 import type { CDPSession, Locator, Page } from "@playwright/test";
-import { borrowText, fitContainer, groundOf, marks, PROPERTIES, PSEUDO_PROPERTIES, probe, rasterise, settle, standOn, startMotion, stopMotion } from "./probe.ts";
-import type { Animation, Fingerprint, Mark, Part, PseudoState, Step } from "./types.ts";
+import { borrowText, fitContainer, groundOf, marks, PROPERTIES, PSEUDO_PROPERTIES, probe, rasterise, settle, standOn, startFrames, startMotion, stopFrames, stopMotion } from "./probe.ts";
+import type { Animation, Fingerprint, Frame, Mark, Part, PseudoState, Step } from "./types.ts";
 
 const expand = (value: string) =>
   value.replace(/\$([A-Z][A-Z0-9_]*)/g, (match, name: string) => {
@@ -102,6 +102,9 @@ function maskMatrix(svg: string, size: string, position: string, width: number, 
 
 // The text each pseudo-element draws and where, in viewport pixels, by backend node id.
 async function textOf(cdp: CDPSession) {
+  // A browser started at double scale, as for `trueScale`, lays its snapshot out in screen pixels. An emulated scale doesn't.
+  const { cssLayoutViewport, layoutViewport } = await cdp.send("Page.getLayoutMetrics");
+  const scale = layoutViewport.clientWidth / cssLayoutViewport.clientWidth || 1;
   const { documents, strings } = await cdp.send("DOMSnapshot.captureSnapshot", { computedStyles: [] });
   const out = new Map<number, { text: string; x: number; y: number; width: number; height: number }>();
   const { nodes, layout, scrollOffsetX = 0, scrollOffsetY = 0 } = documents[0];
@@ -112,7 +115,7 @@ async function textOf(cdp: CDPSession) {
     const text = strings[layout.text[i]]?.trim();
     if (!text || owner === undefined) return;
     const [x, y, width, height] = layout.bounds[i];
-    out.set(owner, { text, x: x - scrollOffsetX, y: y - scrollOffsetY, width, height });
+    out.set(owner, { text, x: (x - scrollOffsetX) / scale, y: (y - scrollOffsetY) / scale, width: width / scale, height: height / scale });
   });
   return out;
 }
@@ -304,6 +307,46 @@ export async function motion(page: Page, selector: string, trigger: Step[]): Pro
   await run(page, trigger);
   await page.waitForTimeout(1200);
   return page.evaluate(stopMotion, selector);
+}
+
+export const played = (name: string, frames: Frame[]): Animation => ({
+  property: name,
+  duration: Math.round(frames.at(-1)?.[0] ?? 0),
+  delay: 0,
+  easing: "recorded",
+  from: `opacity ${frames[0]?.[1]}, scale ${frames[0]?.[2]}`,
+  to: `opacity ${frames.at(-1)?.[1]}, scale ${frames.at(-1)?.[2]}`,
+  frames,
+});
+
+// The part opening and closing, frame by frame, to set against a recording of the live app.
+export async function frames(page: Page, selector: string, opening: Step[], closing: Step[] = []): Promise<Animation[]> {
+  let out: Animation[] = [];
+  // A busy machine drops frames, and a recording with a hole in it says nothing about the part. It's made again, a few times at most.
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const { animations, stall } = await playThrough(page, selector, opening, closing);
+    out = animations;
+    if (stall <= 40) break;
+  }
+  return out;
+}
+
+async function playThrough(page: Page, selector: string, opening: Step[], closing: Step[]) {
+  const animations: Animation[] = [];
+  let stall = 0;
+  for (const [name, steps] of [["Opening", opening], ["Closing", closing]] as const) {
+    if (!steps.length) continue;
+    // The steps that put the part away first aren't what's being watched.
+    const last = name === "Opening" ? steps.findLastIndex((step) => "wait" in step) + 1 : 0;
+    await run(page, steps.slice(0, last));
+    await page.evaluate(startFrames, selector);
+    await run(page, steps.slice(last));
+    await page.waitForTimeout(1200);
+    const recorded = await page.evaluate(stopFrames);
+    animations.push(played(name, recorded.frames));
+    stall = Math.max(stall, recorded.stall);
+  }
+  return { animations, stall };
 }
 
 export async function fit(page: Page, selector: string, width: number) {

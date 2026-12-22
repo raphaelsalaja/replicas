@@ -22,6 +22,8 @@
     border: 1px solid var(--border-color-default);
     border-radius: var(--radius-md);
     background-color: var(--background-color-default);
+    /* Cloud lays its fill on a layer inside the border, with a faint drop shadow that darkens the bottom edge. */
+    box-shadow: var(--shadow-xs);
     line-height: 24px;
 
     &:hover:not([data-disabled]) {
@@ -72,5 +74,11 @@
   .ui-input[data-variant="description"] {
     color: var(--text-color-default);
     line-height: 20px;
+  }
+
+  /* Keys and other machine text are set in the mono face, as on the textarea. */
+  .ui-input[data-font="mono"] {
+    font-family: var(--font-mono);
+    font-feature-settings: var(--font-mono--font-feature-settings);
   }
 }

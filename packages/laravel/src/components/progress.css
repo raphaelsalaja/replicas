@@ -1,0 +1,68 @@
+@keyframes laravel-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes laravel-progress-indeterminate {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+[data-style="laravel"] {
+  .ui-progress {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 8px;
+    width: 240px;
+    max-width: 100%;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-progress-label {
+    color: var(--text-color-strong);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .ui-progress-value {
+    color: var(--text-color-default);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-progress-track {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    background-color: var(--background-color-weak);
+  }
+
+  .ui-progress-indicator {
+    border-radius: inherit;
+    background-color: var(--background-color-brand);
+    transform-origin: left;
+    animation: laravel-progress-fill var(--duration-progress-fill) var(--ease-out) both;
+    transition: width var(--duration-progress-fill) var(--ease-out);
+
+    &[data-indeterminate] {
+      width: 100%;
+      animation: laravel-progress-indeterminate var(--duration-pulse) var(--ease-pulse) infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-progress-indicator,
+    .ui-progress-indicator[data-indeterminate] {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[data-style="notion"] {
+  .ui-meter {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 6px;
+    width: 240px;
+    max-width: 100%;
+    font-size: var(--font-size-small);
+    line-height: 20px;
+  }
+
+  .ui-meter-label {
+    font-weight: var(--font-weight-normal);
+    color: var(--c-texPri);
+  }
+
+  .ui-meter-value {
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    color: var(--c-texSec);
+  }
+
+  .ui-meter-track {
+    grid-column: 1 / -1;
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--radius-rounded);
+    background-color: var(--ca-bacTerTra);
+  }
+
+  .ui-meter-indicator {
+    border-radius: inherit;
+    background-color: var(--c-bluBacAccPri);
+    transition: width var(--duration-popup) var(--ease-popup);
+  }
+}

@@ -65,7 +65,7 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
           />
         </PageHeader>
 
-        <Demo code={demoCode}>{demoCode ? <LazyDemo slug={slug} /> : undefined}</Demo>
+        <Demo style={style} code={demoCode}>{demoCode ? <LazyDemo slug={slug} /> : undefined}</Demo>
 
         <Examples slug={slug} statics={statics} />
 

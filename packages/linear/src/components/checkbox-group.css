@@ -3,6 +3,11 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
+
+    /* Boxes in a list of options fade. The ones in the issue list don't. */
+    & .ui-checkbox {
+      transition-property: background-color, border-color, opacity;
+    }
   }
 }

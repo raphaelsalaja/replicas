@@ -1,26 +1,19 @@
 import {
   Avatar,
   Button,
-  Card,
-  CodeBlock,
+  Autocomplete,
   Combobox,
-  CommandPalette,
   ContextMenu,
   Dialog,
   Field,
   Form,
   Input,
-  Kbd,
-  Link,
   Menu,
   Popover,
   Select,
-  Separator,
-  Spinner,
-  Table,
   Tabs,
 } from "@replicas/ui";
-import type { CSSProperties } from "react";
+import type { CSSProperties, } from "react";
 
 // What each of Clerk's live previews holds, rebuilt from the replicas' own parts.
 
@@ -64,9 +57,9 @@ const emailField = (action?: string) => (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
       <Field.Label>Email address</Field.Label>
       {action ? (
-        <Link href="#" style={{ fontSize: 12, lineHeight: "16px" }}>
+        <a href="#" style={{ display: "inline-flex", fontSize: 12, lineHeight: "16px", color: "var(--clerk-primary)", fontWeight: 500, textDecoration: "none" }}>
           {action}
-        </Link>
+        </a>
       ) : null}
     </div>
     <Input placeholder="Enter your email address" />
@@ -82,39 +75,13 @@ export const FormSpecimen = () => (
   </Form>
 );
 
-const or = (
-  <div style={{ display: "flex", alignItems: "center" }}>
-    <Separator style={{ flex: 1 }} />
-    <span style={{ margin: "0 16px", color: "var(--clerk-muted-foreground)" }}>or</span>
-    <Separator style={{ flex: 1 }} />
-  </div>
-);
-
 const signUp = (
   <>
     <span>Don’t have an account?</span>
-    <Link href="#">Sign up</Link>
+    <a href="#" style={{ display: "inline-flex", fontSize: 13, lineHeight: "18px", color: "var(--clerk-primary)", fontWeight: 500, textDecoration: "none" }}>
+      Sign up
+    </a>
   </>
-);
-
-export const CardSpecimen = () => (
-  <Card.Root style={{ width: 400 }}>
-    <Card.Content style={{ gap: 32 }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 4, textAlign: "center" }}>
-        <Card.Title>Sign in to Acme Co</Card.Title>
-        <Card.Description>Welcome back! Please sign in to continue</Card.Description>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-        {githubButton}
-        {or}
-        <Form>
-          {emailField("Use phone")}
-          {continueButton}
-        </Form>
-      </div>
-    </Card.Content>
-    <Card.Footer style={{ gap: 4 }}>{signUp}</Card.Footer>
-  </Card.Root>
 );
 
 // Clerk's dialogs and popovers hold a white sheet that covers their edge, over a tinted footer.
@@ -263,49 +230,6 @@ export const TabsSpecimen = () => (
   </Tabs.Root>
 );
 
-export const TableSpecimen = () => (
-  <div style={{ width: 589 }}>
-    <Table.Root>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head style={{ width: 151.94 }}>User</Table.Head>
-          <Table.Head style={{ width: 149.95 }}>Joined</Table.Head>
-          <Table.Head style={{ width: 118.16 }}>Role</Table.Head>
-          <Table.Head style={{ textAlign: "end" }}>Actions</Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        <Table.Row>
-          <Table.Cell colSpan={4} style={{ padding: "8px 16px" }}>
-            <Spinner style={{ display: "block", margin: "0 auto" }} />
-          </Table.Cell>
-        </Table.Row>
-      </Table.Body>
-    </Table.Root>
-  </div>
-);
-
-export const KbdSpecimen = () => (
-  <Kbd>
-    <kbd style={{ font: "inherit" }}>⌘</kbd>
-    <kbd style={{ font: "inherit" }}>K</kbd>
-  </Kbd>
-);
-
-export const CommandPaletteSpecimen = () => (
-  <CommandPalette.Root>
-    <CommandPalette.Trigger render={<Button />}>Open command menu</CommandPalette.Trigger>
-    <CommandPalette.Popup>
-      <CommandPalette.Input placeholder="Search documentation" />
-      <CommandPalette.Close aria-label="Close" style={{ position: "absolute", top: 12, right: 12, display: "flex", padding: 0, border: 0, background: "none", color: "var(--clerk-docs-crumb-hover)" }}>
-        <svg viewBox="0 0 20 20" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m6 6 8 8M14 6l-8 8" />
-        </svg>
-      </CommandPalette.Close>
-    </CommandPalette.Popup>
-  </CommandPalette.Root>
-);
-
 // The docs list their SDKs, each beside its logo. The logos are left out on both sides.
 const sdks = ["Next.js", "React", "Expo", "Express", "Astro", "Chrome Extension", "Fastify", "Go", "Nuxt", "React Router", "Remix", "Ruby", "TanStack", "Vue"];
 const logo = <span style={{ flexShrink: 0, width: 16, marginInline: 2 }} />;
@@ -329,26 +253,18 @@ export const ComboboxSpecimen = () => (
   </Combobox.Root>
 );
 
-const install = "npm create next-app@latest clerk-nextjs -- --yes\ncd clerk-nextjs";
-
-// The shared highlighter reads TypeScript, so these shell words are marked by hand.
-export const CodeBlockSpecimen = () => (
-  <CodeBlock.Root style={{ width: 622 }}>
-    <pre className="ui-code-block-content" data-line-numbers>
-      <code>
-        {install.split("\n").map((line) => (
-          <span key={line} className="ui-code-block-line">
-            {line.split(/( )/).map((word, index) => (
-              <span key={index} className="ui-code-block-token" data-token={index === 0 ? "keyword" : word === " " ? undefined : "string"}>
-                {word}
-              </span>
-            ))}
-          </span>
-        ))}
-      </code>
-    </pre>
-    <CodeBlock.Actions>
-      <CodeBlock.Copy value={install} />
-    </CodeBlock.Actions>
-  </CodeBlock.Root>
+export const AutocompleteSpecimen = () => (
+  <Autocomplete.Root items={sdks}>
+    <Autocomplete.Input placeholder="SDK" style={{ width: 250.2 }} />
+    <Autocomplete.Popup>
+      <Autocomplete.List>
+        {(sdk: string) => (
+          <Autocomplete.Item key={sdk} value={sdk}>
+            {logo}
+            {sdk}
+          </Autocomplete.Item>
+        )}
+      </Autocomplete.List>
+    </Autocomplete.Popup>
+  </Autocomplete.Root>
 );

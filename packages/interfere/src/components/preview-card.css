@@ -1,0 +1,86 @@
+[data-style="interfere"] {
+  .ui-preview-card-trigger {
+    border-radius: var(--radius-xs);
+    color: inherit;
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    outline: none;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+        text-decoration-color: var(--color-border-strong);
+        text-underline-offset: 2px;
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+  }
+
+  .ui-preview-card-positioner {
+    z-index: 50;
+    outline: none;
+  }
+
+  .ui-preview-card-popup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 384px;
+    max-width: min(calc(100vw - 2rem), var(--available-width));
+    padding: 12px;
+    border-radius: var(--radius-menu);
+    background:
+      linear-gradient(var(--color-component-on-container-subtle), var(--color-component-on-container-subtle))
+      var(--color-container);
+    box-shadow: var(--s-default);
+    color: var(--color-primary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: var(--font-features);
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition-property: opacity, transform, translate, scale;
+    transition-duration: var(--duration-popup);
+    transition-timing-function: var(--ease-in-out);
+
+    &[data-side="bottom"] {
+      margin-top: -2px;
+    }
+
+    &[data-side="top"] {
+      margin-bottom: -2px;
+    }
+
+    &[data-side="left"] {
+      margin-right: -2px;
+    }
+
+    &[data-side="right"] {
+      margin-left: -2px;
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.95;
+    }
+
+    &[data-side="top"][data-starting-style] {
+      translate: 0 -4px;
+    }
+
+    &[data-side="bottom"][data-starting-style] {
+      translate: 0 4px;
+    }
+
+    &[data-instant] {
+      transition: none;
+    }
+  }
+}

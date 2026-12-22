@@ -1,18 +1,17 @@
 export const componentGroups = [
-  { title: "Actions", slugs: ["button", "button-group", "link", "toggle", "toggle-group"] },
-  { title: "Forms", slugs: ["form", "field", "label"] },
-  { title: "Inputs", slugs: ["input", "input-group", "number-field", "otp-field", "textarea"] },
+  { title: "Actions", slugs: ["button", "toggle", "toggle-group", "toolbar"] },
+  { title: "Forms", slugs: ["form", "field", "fieldset"] },
+  { title: "Inputs", slugs: ["input", "number-field", "otp-field", "password-field"] },
   {
     title: "Selection",
-    slugs: ["checkbox", "checkbox-group", "combobox", "radio-group", "select", "switch"],
+    slugs: ["autocomplete", "checkbox", "checkbox-group", "combobox", "radio-group", "select", "slider", "switch"],
   },
-  { title: "Overlays", slugs: ["alert-dialog", "dialog", "drawer", "popover", "tooltip"] },
-  { title: "Menus", slugs: ["command-palette", "context-menu", "menu"] },
-  { title: "Navigation", slugs: ["pagination", "tabs"] },
-  { title: "Data Display", slugs: ["avatar", "badge", "code-block", "data-table", "file-tree", "kbd", "table", "text"] },
-  { title: "Charts", slugs: ["bar-chart", "line-chart"] },
-  { title: "Feedback", slugs: ["banner", "skeleton", "spinner", "toast"] },
-  { title: "Layout", slugs: ["accordion", "card", "collapsible", "scroll-area", "separator"] },
+  { title: "Overlays", slugs: ["alert-dialog", "dialog", "drawer", "popover", "preview-card", "tooltip"] },
+  { title: "Menus", slugs: ["context-menu", "menu", "menubar"] },
+  { title: "Navigation", slugs: ["navigation-menu", "tabs"] },
+  { title: "Data Display", slugs: ["avatar", "badge"] },
+  { title: "Feedback", slugs: ["meter", "progress", "toast"] },
+  { title: "Layout", slugs: ["accordion", "collapsible", "scroll-area", "separator"] },
 ];
 
 export const componentGroupOf = (slug: string) =>

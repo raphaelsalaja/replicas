@@ -1,4 +1,21 @@
 [data-style="aave"] {
+  .ui-tooltip-key {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background-color: var(--bg-4);
+    color: var(--fg-2);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
+    line-height: 1;
+  }
+
   .ui-tooltip-popup {
     box-sizing: border-box;
     display: flex;

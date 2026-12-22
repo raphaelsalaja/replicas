@@ -25,27 +25,11 @@
     "size": ["micro", "tiny", "small", "regular", "large", "xlarge", "huge"],
     "shape": ["circle", "square"]
   },
-  "kbd": {
-    "size": ["small", "normal"]
-  },
   "dialog": {
     "size": ["small", "large"]
   },
   "badge": {
     "variant": ["default", "success", "warning", "error", "info"],
     "features": ["dot"]
-  },
-  "label": {
-    "features": ["optional"]
-  },
-  "text": {
-    "variant": ["mini", "small", "small-plus", "regular", "large", "title3", "title2", "title1"],
-    "tone": ["title", "base", "muted", "faint"]
-  },
-  "banner": {
-    "variant": ["info", "success", "warning", "error"]
-  },
-  "skeleton": {
-    "variant": ["text", "circle", "rect"]
   }
 }

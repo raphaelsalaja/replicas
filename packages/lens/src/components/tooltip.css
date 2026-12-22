@@ -1,4 +1,22 @@
 [data-style="lens"] {
+  .ui-tooltip-key {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--lens-count-bg);
+    color: var(--lens-text-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    font-variant-numeric: tabular-nums;
+  }
+
   .ui-tooltip-popup {
     box-sizing: border-box;
     display: flex;

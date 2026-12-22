@@ -13,27 +13,5 @@
   },
   "badge": {
     "variant": ["primary", "secondary", "danger", "success", "warning"]
-  },
-  "label": {
-    "features": ["optional"]
-  },
-  "link": {
-    "variant": ["primary", "danger", "neutral"]
-  },
-  "text": {
-    "variant": ["h1", "h2", "h3", "subtitle", "body", "caption"],
-    "tone": ["body", "secondary", "danger", "success", "warning"]
-  },
-  "banner": {
-    "variant": ["warning", "danger", "info"]
-  },
-  "card": {
-    "variant": ["raised", "flush"]
-  },
-  "skeleton": {
-    "variant": ["line", "input"]
-  },
-  "spinner": {
-    "size": ["xs", "sm", "md", "lg", "xl"]
   }
 }

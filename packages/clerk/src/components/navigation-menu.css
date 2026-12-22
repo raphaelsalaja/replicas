@@ -1,0 +1,187 @@
+[data-style="clerk"] {
+  .ui-navigation-menu {
+    min-width: max-content;
+  }
+
+  .ui-navigation-menu-list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-navigation-menu-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: var(--clerk-radius-md);
+    background-color: transparent;
+    color: var(--clerk-muted-foreground);
+    font-family: inherit;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: 0;
+    transition-property: background-color, color;
+    transition-duration: var(--duration-controls);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--clerk-neutral-25);
+      }
+    }
+
+    &:focus-visible {
+      background-color: var(--clerk-neutral-50);
+    }
+
+    &[data-open] {
+      background-color: var(--clerk-neutral-100);
+      color: var(--clerk-primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-navigation-menu-positioner {
+    box-sizing: border-box;
+    width: var(--viewport-width);
+    height: var(--viewport-height);
+    max-width: var(--available-width);
+    outline: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+    }
+
+    &[data-side="bottom"]::before {
+      top: calc(var(--side-offset) * -1);
+      right: 0;
+      left: 0;
+      height: calc(var(--side-offset) + 4px);
+    }
+
+    &[data-side="top"]::before {
+      right: 0;
+      bottom: calc(var(--side-offset) * -1);
+      left: 0;
+      height: calc(var(--side-offset) + 4px);
+    }
+
+    &[data-side="left"]::before {
+      top: 0;
+      right: calc(var(--side-offset) * -1);
+      bottom: 0;
+      width: calc(var(--side-offset) + 4px);
+    }
+
+    &[data-side="right"]::before {
+      top: 0;
+      bottom: 0;
+      left: calc(var(--side-offset) * -1);
+      width: calc(var(--side-offset) + 4px);
+    }
+  }
+
+  .ui-navigation-menu-popup {
+    box-sizing: border-box;
+    position: relative;
+    width: var(--viewport-width);
+    height: var(--viewport-height);
+    border-radius: var(--clerk-radius-md);
+    background-color: var(--clerk-background);
+    box-shadow: var(--clerk-shadow-popover);
+    color: var(--clerk-foreground);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+    -webkit-font-smoothing: antialiased;
+    outline: none;
+    transition:
+      width var(--duration-slower) var(--ease-slow-bezier),
+      height var(--duration-slower) var(--ease-slow-bezier);
+
+    [data-side="bottom"] > & {
+      translate: 0 4px;
+    }
+
+    [data-side="top"] > & {
+      translate: 0 -4px;
+    }
+  }
+
+  .ui-navigation-menu-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .ui-navigation-menu-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: max-content;
+    min-width: 224px;
+    max-width: 320px;
+    padding: 2px;
+  }
+
+  .ui-navigation-menu-link {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 26px;
+    padding: 4px 12px;
+    border-radius: var(--clerk-radius-sm);
+    color: var(--clerk-neutral-600);
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition-property: background-color, color;
+    transition-duration: var(--duration-controls);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--clerk-neutral-50);
+        color: var(--clerk-neutral-700);
+      }
+    }
+
+    &:focus-visible {
+      background-color: var(--clerk-neutral-50);
+      color: var(--clerk-neutral-700);
+    }
+
+    &[data-current] {
+      color: var(--clerk-primary);
+    }
+  }
+
+  .ui-navigation-menu-title {
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-navigation-menu-description {
+    color: var(--clerk-muted-foreground);
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+  }
+}

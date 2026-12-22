@@ -18,7 +18,6 @@ const members = [{ click: ".cl-navbarButton__members" }, { waitFor: "[role=tab]"
 const userProfile = `${previews}/user-profile`;
 const orgProfile = `${previews}/organization-profile`;
 const invite = [...members, { click: ".cl-membersPageInviteButton" }, { waitFor: ".cl-tagInputContainer" }, { wait: 600 }];
-const signUp = ".cl-footerActionLink";
 const switchRoot = ".cl-switchRoot";
 const activeTab = "[role=tab][aria-selected=true]";
 const emailMenu = ".cl-profileSectionItem__emailAddresses .cl-menuButtonEllipsis";
@@ -30,14 +29,6 @@ const tab = (selector: string) => [{ tabTo: selector }, { wait: 400 }];
 const over = (selector: string) => [{ hover: selector }, { wait: 400 }];
 const summary = "details#manual-steps > summary";
 const closeCollapsible = [{ click: ".ui-collapsible-trigger" }, { mouse: [4, 4] as [number, number] }, { wait: 500 }];
-const figure = "figure:has(pre) >> nth=0";
-const openSteps = [{ click: summary }, { wait: 600 }];
-// Each line ends in a fade that only shows once a long line scrolls under it.
-const noFade: Step = { evaluate: `document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "figure pre code > span::after { display: none !important }" }))` };
-const copyCode = `${figure} >> button[aria-label="Copy code to clipboard"]`;
-const searchButton = "button:has(> kbd) >> nth=0";
-const openSearch = [{ click: searchButton }, { waitFor: "section[role=dialog] input" }, { wait: 800 }];
-const openPalette = [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette" }, { wait: 800 }];
 const sdkList = "[role=listbox][aria-label=Suggestions]";
 // Each SDK's own logo stands beside its name, and those aren't ours to copy.
 const noLogos: Step = { evaluate: "document.querySelectorAll('[role=listbox][aria-label=Suggestions] [role=option]').forEach((el) => { el.querySelector('svg').style.visibility = 'hidden'; })" };
@@ -184,28 +175,6 @@ export default {
       parts: [{ name: "Input", reference: "input#identifier-field", replica: ".ui-input" }],
     },
     {
-      slug: "link",
-      state: "rest",
-      reference: { url: signIn, setup: tidy },
-      replica: { url: "/fixture/link?href=%23&children=Sign%20up" },
-      parts: [{ name: "Link", reference: signUp, replica: ".ui-link" }],
-    },
-    {
-      slug: "link",
-      state: "hover",
-      reference: { url: signIn, setup: tidy },
-      replica: { url: "/fixture/link?href=%23&children=Sign%20up" },
-      force: ["hover"],
-      parts: [{ name: "Link", reference: signUp, replica: ".ui-link" }],
-    },
-    {
-      slug: "link",
-      state: "focus-visible",
-      reference: { url: signIn, setup: [...tidy, { tabTo: signUp }, { wait: 300 }] },
-      replica: { url: "/fixture/link?href=%23&children=Sign%20up", setup: [{ tabTo: ".ui-link" }, { wait: 300 }] },
-      parts: [{ name: "Link", reference: signUp, replica: ".ui-link" }],
-    },
-    {
       slug: "switch",
       state: "on-focus-visible",
       reference: { url: pricing, setup: [{ tabTo: switchRoot }, { wait: 400 }] },
@@ -298,24 +267,6 @@ export default {
       parts: [{ name: "Avatar", reference: ".cl-userPreviewAvatarBox", replica: ".ui-avatar", compareWidth: true }],
     },
     {
-      slug: "spinner",
-      state: "rest",
-      reference: { url: orgProfile, setup: [...tidy, ...members] },
-      replica: { url: "/fixture/spinner" },
-      parts: [{ name: "Spinner", reference: ".cl-spinner", replica: ".ui-spinner", compareWidth: true, ignore: ["transform"] }],
-    },
-    {
-      slug: "table",
-      state: "rest",
-      reference: { url: orgProfile, setup: [...tidy, ...members] },
-      replica: { url: "/fixture/table?specimen=Table" },
-      parts: [
-        { name: "Table", reference: ".cl-table", replica: ".ui-table" },
-        { name: "Head", reference: ".cl-tableHeaderCell >> nth=1", replica: ".ui-table-head >> nth=1" },
-        { name: "First", reference: ".cl-tableHeaderCell >> nth=0", replica: ".ui-table-head >> nth=0" },
-      ],
-    },
-    {
       slug: "dialog",
       state: "open",
       reference: { url: `${previews}/`, setup: [noExtras, { click: "text=Sign In (Modal)" }, { waitFor: ".cl-modalContent" }, { wait: 800 }] },
@@ -331,21 +282,6 @@ export default {
       reference: { url: userProfile, setup: tidy },
       replica: { url: "/fixture/badge?variant=primary&children=Primary" },
       parts: [{ name: "Badge", reference: ".cl-badge", replica: ".ui-badge" }],
-    },
-    {
-      slug: "card",
-      state: "rest",
-      reference: { url: signIn, setup: tidy },
-      replica: { url: "/fixture/card?specimen=Card" },
-      parts: [{ name: "Card", reference: ".cl-cardBox", replica: ".ui-card" }],
-    },
-    {
-      slug: "kbd",
-      state: "rest",
-      foreignFont: suisse,
-      reference: { url: docs },
-      replica: { url: "/fixture/kbd?specimen=Kbd" },
-      parts: [{ name: "Kbd", reference: `${searchButton} >> kbd >> nth=0`, replica: ".ui-kbd" }],
     },
     {
       slug: "collapsible",
@@ -382,45 +318,6 @@ export default {
       ],
     },
     {
-      slug: "code-block",
-      state: "rest",
-      foreignFont: suisse,
-      reference: { url: docs, setup: [...openSteps, noFade, { wait: 300 }] },
-      replica: { url: "/fixture/code-block?specimen=CodeBlock" },
-      parts: [
-        { name: "Block", reference: figure, replica: ".ui-code-block", ignore: ["font-family"] },
-        { name: "Content", reference: `${figure} >> pre`, replica: ".ui-code-block-content", ignore: ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "font-family"] },
-        { name: "Copy", reference: copyCode, replica: ".ui-code-block-copy", ignore: ["transition"] },
-      ],
-    },
-    {
-      slug: "code-block",
-      state: "copy-hover",
-      foreignFont: suisse,
-      reference: { url: docs, setup: [...openSteps, ...over(copyCode)] },
-      replica: { setup: over(".ui-code-block-copy") },
-      parts: [{ name: "Copy", reference: copyCode, replica: ".ui-code-block-copy", ignore: ["transition"] }],
-    },
-    {
-      slug: "code-block",
-      state: "copy-focus-visible",
-      foreignFont: suisse,
-      reference: { url: docs, setup: [...openSteps, { press: "Tab" }, { focus: copyCode }, { wait: 400 }] },
-      replica: { setup: [{ press: "Tab" }, { focus: ".ui-code-block-copy" }, { wait: 400 }] },
-      parts: [{ name: "Copy", reference: copyCode, replica: ".ui-code-block-copy", ignore: ["transition"] }],
-    },
-    {
-      slug: "command-palette",
-      state: "open",
-      foreignFont: suisse,
-      reference: { url: docs, setup: openSearch },
-      replica: { url: "/fixture/command-palette?specimen=CommandPalette", setup: openPalette },
-      parts: [
-        { name: "Popup", reference: "div[data-rac]:has(> section[role=dialog])", replica: ".ui-command-palette" },
-        { name: "Input", reference: "section[role=dialog] input", replica: ".ui-command-palette-input", ignore: ["height", "padding-right", "padding-left"] },
-      ],
-    },
-    {
       slug: "combobox",
       state: "open",
       foreignFont: suisse,
@@ -438,13 +335,6 @@ export default {
       reference: { url: docs, setup: openSdk },
       replica: { url: "/fixture/combobox?specimen=Combobox", setup: [...replicaCombobox, { hover: ".ui-combobox-item >> nth=0" }, { wait: 300 }] },
       parts: [{ name: "Item", reference: `${sdkList} [role=option][data-focused]`, replica: ".ui-combobox-item[data-highlighted]" }],
-    },
-    {
-      slug: "label",
-      state: "rest",
-      reference: { url: signUp2, setup: tidy },
-      replica: { url: "/fixture/label?children=Email%20address" },
-      parts: [{ name: "Label", reference: ".cl-formFieldLabel >> nth=0", replica: ".ui-label" }],
     },
     {
       slug: "field",
@@ -484,6 +374,17 @@ export default {
       parts: [
         { name: "Popup", reference: ".cl-menuList", replica: ".ui-menu-popup" },
         { name: "Item", reference: ".cl-menuItem", replica: ".ui-menu-item" },
+      ],
+    },
+    {
+      slug: "autocomplete",
+      state: "open",
+      foreignFont: suisse,
+      reference: { url: docs, setup: openSdk },
+      replica: { url: "/fixture/autocomplete?specimen=Autocomplete", setup: [{ click: ".ui-autocomplete-input" }, { press: "ArrowDown" }, { waitFor: ".ui-autocomplete-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
+      parts: [
+        { name: "Popup", reference: sdkList, replica: ".ui-autocomplete-popup", ignore: ["marks"] },
+        { name: "Item", reference: `${sdkList} [role=option]:not([data-focused]) >> nth=0`, replica: ".ui-autocomplete-item:not([data-highlighted]) >> nth=0" },
       ],
     },
   ],

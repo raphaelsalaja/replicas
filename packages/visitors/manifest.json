@@ -22,7 +22,10 @@
     "variant": ["default", "outline", "ghost", "muted", "success", "warning", "destructive", "admin"],
     "size": ["sm", "md", "lg"]
   },
-  "spinner": {
-    "size": ["xs", "sm", "md", "lg"]
+  "progress": {
+    "variant": ["default", "warning", "destructive"]
+  },
+  "meter": {
+    "variant": ["default", "warning", "destructive"]
   }
 }

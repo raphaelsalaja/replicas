@@ -2,18 +2,15 @@
   .ui-toast-viewport {
     position: fixed;
     z-index: 1;
-    right: 16px;
-    bottom: 16px;
-    width: 340px;
-    max-width: calc(100vw - 32px);
+    right: 24px;
+    bottom: 24px;
+    width: 384px;
+    max-width: calc(100vw - 48px);
   }
 
   .ui-toast {
     --gap: 8px;
-    --peek: 8px;
-    --scale: calc(max(0, 1 - (var(--toast-index) * 0.05)));
-    --shrink: calc(1 - var(--scale));
-    --height: var(--toast-front-height, var(--toast-height));
+    --toast-ring: lch(0% 0 0 / 0.088);
     --offset-y: calc(
       var(--toast-offset) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-y)
     );
@@ -23,30 +20,36 @@
     bottom: 0;
     z-index: calc(1000 - var(--toast-index));
     width: 100%;
-    height: var(--height);
-    border: 0.5px solid var(--surface-border);
+    height: var(--toast-height);
+    border: 0.5px solid transparent;
     border-radius: var(--radius-menu);
     background-color: var(--surface-bg);
-    box-shadow: var(--shadow-menu);
     color: var(--surface-text);
-    font-family: var(--font-regular);
+    /* Linear never sets its own font on toasts, so they show in the system one. */
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
     font-size: var(--font-size-small);
     -webkit-font-smoothing: antialiased;
     cursor: default;
     user-select: none;
-    transform-origin: bottom center;
-    transform: translateX(var(--toast-swipe-x))
-      translateY(
-        calc(var(--toast-swipe-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
-      )
-      scale(var(--scale));
+    transform: translateX(var(--toast-swipe-x)) translateY(var(--offset-y));
     transition:
       transform var(--duration-toast) ease,
       opacity var(--duration-toast) ease,
       height var(--duration-toast) ease,
       box-shadow 0.2s ease;
 
+    /* The shadow sits inside the clear border, so the ring it draws lands on the toast's own edge. */
     &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 0 0 0.5px var(--toast-ring), var(--shadow-menu);
+      pointer-events: none;
+    }
+
+    /* Keeps the pointer inside the stack as it crosses the gap between two toasts. */
+    &::before {
       content: "";
       position: absolute;
       top: 100%;
@@ -55,14 +58,10 @@
       height: calc(var(--gap) + 1px);
     }
 
-    &[data-expanded] {
-      height: var(--toast-height);
-      transform: translateX(var(--toast-swipe-x)) translateY(var(--offset-y));
-    }
-
     &[data-starting-style],
     &[data-ending-style] {
-      transform: translateY(calc(100% + 16px));
+      opacity: 0;
+      transform: translateY(calc(var(--offset-y) + 100%));
     }
 
     &[data-limited] {
@@ -70,8 +69,6 @@
     }
 
     &[data-ending-style] {
-      opacity: 0;
-
       &[data-swipe-direction] {
         transition-duration: var(--duration-toast-swipe);
         transition-timing-function: ease-out;
@@ -96,16 +93,22 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 8px 10px 14px;
-    overflow: hidden;
-    transition: opacity var(--duration-toast) ease;
+    padding: 12px;
+  }
 
-    &[data-behind] {
-      opacity: 0;
-    }
+  &[data-theme="dark"] .ui-toast {
+    --toast-ring: lch(100% 0 0 / 0.148);
+  }
 
-    &[data-expanded] {
-      opacity: 1;
+  .ui-toast-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-self: flex-start;
+    color: var(--surface-text-muted);
+
+    & svg {
+      width: 16px;
+      height: 16px;
     }
   }
 
@@ -113,15 +116,18 @@
     display: flex;
     flex: 1;
     flex-direction: column;
+    align-self: flex-start;
     gap: 2px;
     min-width: 0;
+    /* Puts its baseline on the icon's, as Linear does. */
+    margin-top: 0.08px;
   }
 
   .ui-toast-title {
     margin: 0;
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    line-height: 1.4;
+    line-height: normal;
     color: var(--surface-text-strong);
   }
 
@@ -173,6 +179,7 @@
     justify-content: center;
     width: 24px;
     height: 24px;
+    margin: -6px -4px -6px 0;
     padding: 0;
     border: none;
     border-radius: var(--radius-rounded);
@@ -183,8 +190,12 @@
       color var(--speed-highlight-fade-out);
 
     & svg {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
+    }
+
+    & path {
+      d: path("M3.5 3.5l9 9m0-9l-9 9");
     }
 
     @media (hover: hover) {

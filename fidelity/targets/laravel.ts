@@ -45,20 +45,15 @@ const upload = "form button:has-text('Upload file')";
 const deleteOrg = "main button.text-danger";
 const period = "main button[role=combobox]";
 const profile = 'button:has(span:text("Open profile menu"))';
-const slideover = "[role=dialog]";
+// Cloud keeps a "Get started" checklist open as a dialog too, so the one a click opens is told apart by its title.
+const slideover = "[role=dialog][aria-labelledby]";
 const newSecret = "main button:has-text('New secret')";
 const newCluster = "main a:has-text('New database cluster'), main button:has-text('New database cluster')";
-const palette = "[role=dialog]:has([cmdk-root])";
-const secretValue = `${slideover} textarea:not([aria-hidden])`;
-const secretFrame = `${slideover} div:has(> textarea:not([aria-hidden]))`;
-const frameOnly = ["height", "border-top-left-radius", "border-top-right-radius", "border-bottom-left-radius", "border-bottom-right-radius", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "background-color", "box-shadow", "outline-color", "outline-style", "outline-width", "outline-offset"];
 const generalCard = "form > div.rounded-xl";
 const field = `${generalCard} [data-slot=field]`;
 const create = org("applications/create");
-const mcp = `${site}/mcp`;
 const timestamp = "main time >> nth=0";
 const hoverCard = "[data-radix-popper-content-wrapper] > div[data-side]";
-const terminalBlock = "div.overflow-clip.rounded-lg.border.border-weak.bg-weak >> nth=0";
 const hashed = ["color", "background-color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color"];
 
 export default {
@@ -75,7 +70,7 @@ export default {
       state: "black",
       themes: [...light],
       reference: { url: overview, setup: masked() },
-      replica: { url: "/fixture/button?variant=black&children=New%20application" },
+      replica: { url: "/fixture/button?specimen=NewApplicationButton" },
       parts: [{ name: "Button", reference: "main .text-center a", replica: ".ui-button" }],
     },
     {
@@ -108,7 +103,7 @@ export default {
       state: "danger-outline",
       themes: [...light],
       reference: { url: general, setup: masked() },
-      replica: { url: "/fixture/button?variant=danger-outline&children=Delete%20organization" },
+      replica: { url: "/fixture/button?specimen=DeleteOrganizationButton" },
       parts: [{ name: "Button", reference: deleteOrg, replica: ".ui-button" }],
     },
     {
@@ -116,7 +111,7 @@ export default {
       state: "danger-outline-hover",
       themes: [...light],
       reference: { url: general, setup: masked() },
-      replica: { url: "/fixture/button?variant=danger-outline&children=Delete%20organization" },
+      replica: { url: "/fixture/button?specimen=DeleteOrganizationButton" },
       force: ["hover"],
       parts: [{ name: "Button", reference: deleteOrg, replica: ".ui-button" }],
     },
@@ -143,7 +138,9 @@ export default {
       reference: { url: general, setup: masked() },
       replica: { url: "/fixture/input?defaultValue=Acme%20Studio" },
       parts: [
-        { name: "Frame", reference: nameFrame, replica: ".ui-input", ignore: ["background-color", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited] },
+        // Cloud paints the field's fill and drop shadow on a layer under this frame, so the frame has neither. The settings
+        // section compares the field with both layers joined, shadow included.
+        { name: "Frame", reference: nameFrame, replica: ".ui-input", ignore: ["background-color", "box-shadow", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited] },
         { name: "Text", reference: nameInput, replica: ".ui-input", ignore: ["height", "border-top-left-radius", "border-top-right-radius", "border-bottom-left-radius", "border-bottom-right-radius", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "background-color", "box-shadow", "outline-color", "outline-style", "outline-width", "outline-offset"] },
       ],
     },
@@ -152,36 +149,18 @@ export default {
       state: "focus",
       themes: [...light],
       reference: { url: general, setup: masked({ focus: nameInput }, { wait: 300 }) },
-      replica: { url: "/fixture/input?placeholder=Organization%20name", setup: [{ focus: ".ui-input" }, { wait: 300 }] },
+      replica: { url: "/fixture/input?defaultValue=Acme%20Studio", setup: [{ focus: ".ui-input" }, { wait: 300 }] },
       parts: [{ name: "Frame", reference: nameFrame, replica: ".ui-input", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "outline-color", "outline-style", "outline-width", "outline-offset", ...inherited] }],
-    },
-    {
-      slug: "textarea",
-      state: "rest",
-      themes: [...light],
-      reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 800 }) },
-      replica: { url: "/fixture/textarea?rows=1&placeholder=Value" },
-      parts: [
-        { name: "Frame", reference: secretFrame, replica: ".ui-textarea", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "line-height", ...inherited] },
-        { name: "Text", reference: secretValue, replica: ".ui-textarea", ignore: [...frameOnly, "font-family", "font-feature-settings"] },
-      ],
-    },
-    {
-      slug: "textarea",
-      state: "focus-visible",
-      themes: [...light],
-      reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 800 }, { tabTo: secretValue }, { wait: 300 }) },
-      replica: { url: "/fixture/textarea?rows=1&placeholder=Value", setup: [{ tabTo: ".ui-textarea" }, { wait: 300 }] },
-      parts: [{ name: "Frame", reference: secretFrame, replica: ".ui-textarea", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "line-height", ...inherited] }],
     },
     {
       slug: "select",
       state: "rest",
       themes: [...light],
       reference: { url: usage, setup: masked() },
-      replica: { url: "/fixture/select" },
+      replica: { url: "/fixture/select?specimen=PeriodSelect" },
       parts: [
-        { name: "Trigger", reference: `${period} > div`, replica: ".ui-select-trigger", ignore: ["background-color"] },
+        // The chevron sits in a span beside the bordered box, inside the button.
+        { name: "Trigger", reference: `${period} > div`, replica: ".ui-select-trigger", frame: { reference: period }, ignore: ["background-color"] },
         { name: "Chevron", reference: `${period} svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
       ],
     },
@@ -190,7 +169,7 @@ export default {
       state: "open",
       themes: [...light],
       reference: { url: usage, setup: masked({ click: period }, { waitFor: "[role=listbox]" }, { wait: 500 }, { mouse: [4, 4] }) },
-      replica: { url: "/fixture/select", setup: [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
+      replica: { url: "/fixture/select?specimen=PeriodSelect", setup: [{ click: ".ui-select-trigger" }, { waitFor: ".ui-select-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
       parts: [
         { name: "Popup", reference: "[data-radix-popper-content-wrapper] > div", replica: ".ui-select-popup", ignore: ["height"] },
         { name: "Item", reference: "[role=option][data-state=unchecked]:not([data-highlighted])", replica: ".ui-select-item:not([data-selected], [data-highlighted])" },
@@ -210,7 +189,7 @@ export default {
       parts: [
         { name: "Active", reference: `${tabs} a[aria-current=page]`, replica: ".ui-tabs-tab[data-selected]", ignore: ["padding-bottom"] },
         { name: "Tab", reference: `${tabs} a:not([aria-current])`, replica: ".ui-tabs-tab:not([data-selected])", ignore: ["padding-bottom"] },
-        { name: "Indicator", reference: `${tabs} > span[aria-hidden]`, replica: ".ui-tabs-tab[data-selected]::after", compareWidth: false, ignore: inherited },
+        { name: "Indicator", reference: `${tabs} > span[aria-hidden]`, replica: ".ui-tabs-indicator", ignore: inherited },
       ],
     },
     {
@@ -236,27 +215,11 @@ export default {
       ],
     },
     {
-      slug: "card",
-      state: "usage",
-      themes: [...light],
-      reference: { url: usage, setup: masked() },
-      replica: { url: "/fixture/card" },
-      parts: [{ name: "Card", reference: "main .rounded-lg.ring", replica: ".ui-card", ignore: ["height"] }],
-    },
-    {
-      slug: "card",
-      state: "section",
-      themes: [...light],
-      reference: { url: general, setup: masked() },
-      replica: { url: "/fixture/card?variant=section" },
-      parts: [{ name: "Card", reference: "form > div.rounded-xl", replica: ".ui-card", ignore: ["height"] }],
-    },
-    {
       slug: "menu",
       state: "open",
       themes: [...light],
       reference: { url: overview, setup: masked({ click: profile }, { waitFor: "[role=menu]" }, { wait: 500 }, { mouse: [4, 4] }) },
-      replica: { url: "/fixture/menu", setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
+      replica: { url: "/fixture/menu?specimen=ProfileMenu", setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
       parts: [
         { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap"] },
         { name: "Item", reference: "[role=menu] [role=menuitem]:not([data-highlighted])", replica: ".ui-menu-item:not([data-highlighted])" },
@@ -268,46 +231,22 @@ export default {
       },
     },
     {
-      slug: "command-palette",
-      state: "open",
-      themes: [...light],
-      reference: { url: overview, setup: masked({ press: "ControlOrMeta+k" }, { waitFor: "[cmdk-input]" }, { wait: 500 }, { mouse: [4, 4] }) },
-      replica: { setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette-input" }, { wait: 500 }, { mouse: [4, 4] }] },
-      parts: [
-        { name: "Popup", reference: `${palette} > div`, replica: ".ui-command-palette", compareWidth: true, ignore: ["height"] },
-        { name: "Surface", reference: `${palette} > div > div`, replica: ".ui-command-palette::before", ignore: ["height", "background-color"] },
-        { name: "Body", reference: `${palette} > div > div > div`, replica: ".ui-command-palette::before", ignore: ["height", "box-shadow"] },
-        { name: "Input", reference: "[cmdk-input]", replica: ".ui-command-palette-input" },
-        { name: "Heading", reference: "[cmdk-group-heading]", replica: ".ui-command-palette-group-label" },
-        { name: "Item", reference: "[cmdk-item][data-selected=false]", replica: ".ui-command-palette-item:not([data-highlighted])" },
-        { name: "Highlighted", reference: "[cmdk-item][data-selected=true]", replica: ".ui-command-palette-item[data-highlighted]" },
-      ],
-    },
-    {
       slug: "dialog",
       state: "open",
       themes: [...light],
-      reference: { url: databases, setup: masked({ click: newCluster }, { waitFor: "[role=dialog]" }, { wait: 1000 }) },
+      reference: { url: databases, setup: masked({ click: newCluster }, { waitFor: slideover }, { wait: 1000 }) },
       replica: { setup: [{ click: "text=Remove member" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }] },
       parts: [
-        { name: "Frame", reference: "[role=dialog] > div", replica: ".ui-dialog-popup", ignore: ["height", ...inherited] },
-        { name: "Surface", reference: "[role=dialog] > div > div", replica: ".ui-dialog-popup::before", ignore: ["height", "background-color", ...inherited] },
+        { name: "Frame", reference: `${slideover} > div`, replica: ".ui-dialog-popup", ignore: ["height", ...inherited] },
+        { name: "Surface", reference: `${slideover} > div > div`, replica: ".ui-dialog-popup::before", ignore: ["height", "background-color", ...inherited] },
       ],
-    },
-    {
-      slug: "kbd",
-      state: "rest",
-      themes: [...light],
-      reference: { url: overview, setup: masked() },
-      replica: { url: "/fixture/kbd?children=%E2%8C%98K" },
-      parts: [{ name: "Kbd", reference: 'kbd:has-text("⌘K")', replica: ".ui-kbd" }],
     },
     {
       slug: "avatar",
       state: "user",
       themes: [...light],
       reference: { url: overview, setup: masked() },
-      replica: { url: "/fixture/avatar?size=large" },
+      replica: { url: "/fixture/avatar?specimen=UserAvatar" },
       parts: [{ name: "Avatar", reference: "[data-test=user-avatar]", replica: ".ui-avatar", compareWidth: true }],
     },
     {
@@ -315,7 +254,7 @@ export default {
       state: "organization",
       themes: [...light],
       reference: { url: overview, setup: masked() },
-      replica: { url: "/fixture/avatar?size=small&shape=square" },
+      replica: { url: "/fixture/avatar?specimen=OrganizationAvatar" },
       parts: [{ name: "Avatar", reference: "nav a span[data-slot=avatar] >> nth=0", replica: ".ui-avatar", compareWidth: true, ignore: hashed }],
     },
     {
@@ -323,34 +262,24 @@ export default {
       state: "open",
       themes: [...light],
       reference: { url: secrets, setup: masked({ click: newSecret }, { waitFor: slideover }, { wait: 1200 }) },
-      replica: { setup: [{ click: "text=File details" }, { waitFor: ".ui-drawer-popup" }, { wait: 1200 }] },
+      replica: { url: "/fixture/drawer?specimen=NewSecretDrawer", setup: [{ click: "text=New secret" }, { waitFor: ".ui-drawer-popup" }, { wait: 1200 }] },
       parts: [{ name: "Popup", reference: slideover, replica: ".ui-drawer-popup", ignore: ["height", "display", "flex-direction", "row-gap", "column-gap", ...inherited] }],
+    },
+    {
+      slug: "preview-card",
+      state: "open",
+      themes: [...light],
+      reference: { url: create, setup: masked({ waitFor: timestamp }, { hover: timestamp }, { waitFor: hoverCard }, { wait: 800 }) },
+      replica: { url: "/fixture/preview-card?specimen=TimestampPreviewCard", setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 800 }] },
+      parts: [{ name: "Popup", reference: hoverCard, replica: ".ui-preview-card-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "display", "flex-direction"] }],
     },
     {
       slug: "popover",
       state: "open",
       themes: [...light],
       reference: { url: create, setup: masked({ waitFor: timestamp }, { hover: timestamp }, { waitFor: hoverCard }, { wait: 800 }) },
-      replica: { setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 800 }] },
+      replica: { url: "/fixture/popover?specimen=TimestampPopover", setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 800 }] },
       parts: [{ name: "Popup", reference: hoverCard, replica: ".ui-popover-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "display", "flex-direction"] }],
-    },
-    {
-      slug: "code-block",
-      state: "rest",
-      themes: [...light],
-      reference: { url: mcp, setup: masked({ waitFor: terminalBlock }) },
-      parts: [
-        { name: "Frame", reference: terminalBlock, replica: ".ui-code-block >> nth=0", ignore: ["height"] },
-        { name: "Title", reference: `${terminalBlock} >> p >> nth=0`, replica: ".ui-code-block-title >> nth=0", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "height"] },
-      ],
-    },
-    {
-      slug: "label",
-      state: "rest",
-      themes: [...light],
-      reference: { url: general, setup: masked({ waitFor: field }) },
-      replica: { url: "/fixture/label?children=Organization%20name" },
-      parts: [{ name: "Label", reference: `${field} label >> nth=0`, replica: ".ui-label", ignore: ["height", "display"] }],
     },
     {
       slug: "field",

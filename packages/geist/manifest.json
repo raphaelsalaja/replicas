@@ -7,12 +7,6 @@
   "input": {
     "size": ["small", "medium", "large"]
   },
-  "textarea": {
-    "size": ["small", "medium", "large"]
-  },
-  "input-group": {
-    "size": ["small", "medium", "large"]
-  },
   "select": {
     "size": ["small", "medium", "large"]
   },
@@ -32,8 +26,8 @@
   "avatar": {
     "size": ["16", "24", "32", "48"]
   },
-  "kbd": {
-    "size": ["small", "medium"]
+  "progress": {
+    "variant": ["default", "success", "error", "warning", "secondary"]
   },
   "badge": {
     "variant": [
@@ -59,38 +53,5 @@
       "pill"
     ],
     "size": ["sm", "md", "lg"]
-  },
-  "banner": {
-    "variant": ["default", "success", "error", "warning", "secondary", "violet", "cyan"]
-  },
-  "card": {
-    "variant": ["base", "small", "medium", "large"]
-  },
-  "table": {
-    "variant": ["default", "striped", "bordered", "interactive"]
-  },
-  "data-table": {
-    "variant": ["default", "striped", "bordered", "interactive"]
-  },
-  "skeleton": {
-    "variant": ["default", "pill", "rounded", "squared"]
-  },
-  "text": {
-    "variant": [
-      "heading-32",
-      "heading-24",
-      "heading-20",
-      "heading-16",
-      "heading-14",
-      "copy-16",
-      "copy-14",
-      "copy-13",
-      "label-14",
-      "label-13",
-      "label-12"
-    ]
-  },
-  "spinner": {
-    "size": ["sm", "md", "lg", "xl", "2xl", "3xl", "4xl"]
   }
 }

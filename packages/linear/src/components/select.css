@@ -1,77 +1,47 @@
 [data-style="linear"] {
   .ui-select-trigger {
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     height: 24px;
     margin: 0;
-    padding: 0 8px;
-    border: 0;
-    border-radius: var(--radius-rounded);
-    background-color: var(--chip-bg);
-    box-shadow:
-      0 0 0 0.5px var(--chip-ring),
-      var(--shadow-low);
-    color: var(--chip-text);
+    padding: 1px 18px 1px 8px;
+    border: 0.5px solid transparent;
+    border-radius: var(--radius-control);
+    background-color: var(--select-secondary-bg, var(--surface-chip));
+    background-clip: padding-box;
+    color: var(--surface-text);
     font-family: inherit;
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-normal);
-    line-height: 1;
+    line-height: normal;
     white-space: nowrap;
     user-select: none;
     cursor: default;
     transition:
       background-color var(--speed-highlight-fade-out),
-      box-shadow var(--speed-highlight-fade-out),
-      color var(--speed-highlight-fade-out);
-
-    @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        background-color: var(--chip-bg-hover);
-        box-shadow:
-          0 0 0 0.5px var(--chip-ring-hover),
-          var(--shadow-low);
-      }
-    }
-
-    &[data-open] {
-      background-color: var(--chip-bg-hover);
-      box-shadow:
-        0 0 0 0.5px var(--chip-ring-hover),
-        var(--shadow-low);
-    }
-
-    &:focus-visible {
-      outline: 1px solid var(--focus-ring);
-    }
-
-    &[data-disabled] {
-      opacity: 0.6;
-    }
-
-    &[data-size="normal"] {
-      height: 32px;
-      padding: 0 12px;
-      font-size: var(--font-size-small);
-    }
-  }
-
-  .ui-select-trigger[data-variant="secondary"] {
-    position: relative;
-    height: 30px;
-    padding: 1px 28px 1px 10px;
-    border: 0.5px solid transparent;
-    border-radius: var(--radius-control);
-    background-color: var(--select-secondary-bg, var(--button-secondary-bg));
-    box-shadow: none;
-    color: var(--text-secondary);
-    font-size: var(--font-size-small);
-    line-height: normal;
-    transition:
-      background-color var(--speed-highlight-fade-out),
       border var(--speed-highlight-fade-out),
       color var(--speed-highlight-fade-out);
+
+    /* Keeps the caret off the text when the trigger is only as wide as its value. */
+    &:not([data-variant="secondary"], [data-size="normal"]) > span {
+      margin-right: 4px;
+    }
+
+    /* The caret. */
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(50% - 2.78px);
+      right: 6px;
+      width: 10px;
+      height: 5.56px;
+      background-color: var(--surface-text-muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.44 1.03L4.5 4.09L7.56 1.03'/%3E%3C/svg%3E") center / contain no-repeat;
+      pointer-events: none;
+    }
 
     &::after {
       content: "";
@@ -87,8 +57,12 @@
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--button-secondary-bg-hover);
-        box-shadow: none;
+        background-color: var(--chip-bg-hover);
+        transition-duration: var(--speed-highlight-fade-in);
+
+        &:not([data-variant="secondary"], [data-size="normal"]) {
+          color: var(--surface-text-strong);
+        }
 
         &::after {
           box-shadow:
@@ -99,13 +73,32 @@
     }
 
     &[data-open] {
-      background-color: var(--button-secondary-bg-hover);
-      box-shadow: none;
+      background-color: var(--chip-bg-hover);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+    }
+
+    &[data-disabled] {
+      opacity: 0.6;
+    }
+
+    &:is([data-size="normal"], [data-variant="secondary"]) {
+      height: 30px;
+      padding: 1px 28px 1px 10px;
+      font-size: var(--font-size-small);
+
+      &::before {
+        right: 10px;
+      }
     }
   }
 
   &[data-theme="dark"] .ui-select-trigger {
-    --select-secondary-bg: lch(13.773% 1.397 285.8);
+    --select-secondary-bg: lch(17.574% 1.589 272);
+    --button-ring: var(--chip-ring);
+    --button-ring-hover: var(--chip-ring-hover);
   }
 
   .ui-select-positioner {
@@ -118,13 +111,16 @@
   }
 
   &[data-theme="dark"] .ui-select-popup {
-    --select-popup-bg: lch(16.543% 1.483 266.5);
-    --select-popup-ring: lch(38.134% 2.054 260.9);
+    --select-popup-bg: lch(20.145% 1.75 272);
+    --select-popup-ring: lch(41.745% 2.83 272);
+    --surface-highlight: lch(29.402% 2.425 272);
+    --surface-text: lch(91.929% 1.875 272);
+    --surface-text-muted: lch(67.716% 1.875 272);
   }
 
   .ui-select-popup {
     box-sizing: border-box;
-    min-width: 224px;
+    min-width: var(--anchor-width);
     border: 0;
     border-radius: var(--radius-menu);
     background-color: var(--select-popup-bg, var(--surface-bg));
@@ -140,7 +136,7 @@
     transform-origin: var(--transform-origin);
     transition:
       opacity var(--duration-spring-menu-open-opacity) var(--ease-spring-menu-open-opacity),
-      scale var(--duration-spring-menu-open) var(--ease-spring-menu-open);
+      scale var(--duration-spring-popover-open-scale) var(--ease-spring-popover-open-scale);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -150,18 +146,18 @@
 
     &[data-ending-style] {
       transition:
-        opacity var(--duration-spring-menu-close) var(--ease-spring-menu-close-opacity),
-        scale var(--duration-spring-menu-close) var(--ease-spring-menu-close);
+        opacity var(--duration-spring-popover-close) var(--ease-spring-popover-close-opacity),
+        scale var(--duration-spring-popover-close-scale) var(--ease-spring-popover-close-scale);
     }
   }
 
   .ui-select-list {
     box-sizing: border-box;
     max-height: var(--list-height);
-    padding: 6px 0;
+    padding: 4px 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scroll-padding-block: 6px;
+    scroll-padding-block: 4px;
     outline: none;
   }
 
@@ -186,8 +182,6 @@
     }
 
     &[data-highlighted] {
-      color: var(--surface-text-strong);
-
       &::before {
         background-color: var(--surface-highlight);
       }
@@ -205,13 +199,18 @@
   }
 
   .ui-select-indicator {
+    position: absolute;
+    right: 12.5px;
     display: flex;
-    margin-left: 12px;
-    color: var(--surface-text);
+    color: var(--surface-text-muted);
 
     & svg {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
+    }
+
+    & path {
+      d: path("M3.75 7.75L7 11.25L12.25 4.75");
     }
   }
 

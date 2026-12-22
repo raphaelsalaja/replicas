@@ -1,16 +1,14 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { defaultStyle } from "@/lib/styles";
 import { themeScript } from "@/lib/theme";
 
 export const metadata: Metadata = { title: "Not Found · Replicas" };
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" data-style={defaultStyle} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link rel="stylesheet" href={`/styles/${defaultStyle}.css`} />
       </head>
       <body>
         <main className="content">

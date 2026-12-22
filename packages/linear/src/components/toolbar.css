@@ -1,0 +1,180 @@
+[data-style="linear"] {
+  .ui-toolbar {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--dialog-bg);
+    box-shadow: var(--shadow-menu);
+    color: var(--text-primary);
+    font-size: var(--font-size-mini);
+    line-height: 18px;
+
+    /* What the bar acts on, such as "1 selected". */
+    & > span:not([class]) {
+      padding: 0 2px 0 12px;
+      font-weight: 400;
+    }
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+      border-radius: 22px;
+    }
+  }
+
+  .ui-toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .ui-toolbar-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 6px;
+    height: 28px;
+    min-width: 28px;
+    margin: 0;
+    padding: 0 10px;
+    border: 0.5px solid transparent;
+    border-radius: var(--radius-rounded);
+    background-color: var(--dialog-chip);
+    background-clip: padding-box;
+    color: var(--surface-text-strong);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: normal;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    transition:
+      background-color var(--speed-highlight-fade-out),
+      color var(--speed-highlight-fade-out),
+      opacity var(--speed-highlight-fade-out);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow:
+        0 0 0 0.5px var(--chip-ring),
+        var(--shadow-low);
+      pointer-events: none;
+    }
+
+    /* A button with only an icon has no chip behind it. Its name is in the label. */
+    &[aria-label] {
+      padding: 0;
+      color: var(--dialog-text-muted);
+      background-color: transparent;
+      background-clip: border-box;
+
+      &::after {
+        content: none;
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--dialog-chip-hover);
+        transition-duration: var(--speed-highlight-fade-in);
+
+        &::after {
+          box-shadow:
+            0 0 0 0.5px var(--dialog-ring-hover),
+            var(--shadow-low);
+        }
+
+        &[aria-label] {
+          background-color: var(--dialog-ghost-hover);
+          color: var(--surface-text);
+        }
+      }
+    }
+
+    &[data-open] {
+      background-color: var(--surface-highlight);
+      color: var(--surface-text-strong);
+    }
+
+    &[data-disabled] {
+      opacity: 0.6;
+    }
+
+    & svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--surface-text);
+    }
+
+    &[aria-label] svg {
+      color: inherit;
+    }
+  }
+
+  .ui-toolbar-input {
+    box-sizing: border-box;
+    height: 28px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 10px;
+    border: none;
+    border-radius: var(--radius-rounded);
+    background-color: transparent;
+    color: var(--surface-text-strong);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    outline: none;
+    transition: background-color var(--speed-highlight-fade-out);
+
+    &::placeholder {
+      color: var(--text-quaternary);
+    }
+
+    &:focus {
+      background-color: var(--surface-highlight);
+    }
+
+    &[data-disabled] {
+      opacity: 0.6;
+    }
+  }
+
+  .ui-toolbar-separator {
+    flex-shrink: 0;
+    border: 0 solid var(--surface-divider);
+
+    &[data-orientation="vertical"] {
+      width: 0;
+      height: 16px;
+      margin: 0 4px;
+      border-left-width: 0.5px;
+    }
+
+    &[data-orientation="horizontal"] {
+      height: 0;
+      margin: 4px 0;
+      border-bottom-width: 0.5px;
+    }
+  }
+}

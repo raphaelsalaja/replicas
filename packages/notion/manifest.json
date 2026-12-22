@@ -8,9 +8,6 @@
     "variant": ["default", "title"],
     "size": ["medium", "large"]
   },
-  "input-group": {
-    "size": ["medium", "large"]
-  },
   "select": {
     "variant": ["default", "ghost"]
   },
@@ -25,39 +22,11 @@
     "size": ["small", "medium", "large", "xlarge"],
     "shape": ["circle", "square"]
   },
-  "kbd": {
-    "variant": ["default", "plain"]
-  },
   "dialog": {
     "size": ["small", "large"]
   },
   "badge": {
     "variant": ["default", "blue", "green", "yellow", "red"],
     "features": ["dot"]
-  },
-  "label": {
-    "features": ["required", "optional"]
-  },
-  "link": {
-    "variant": ["default", "accent"]
-  },
-  "text": {
-    "variant": ["title", "heading-1", "heading-2", "heading-3", "text", "small", "caption"],
-    "tone": ["secondary", "tertiary"]
-  },
-  "banner": {
-    "variant": ["gray", "blue", "green", "yellow", "red"]
-  },
-  "card": {
-    "variant": ["default", "outline"]
-  },
-  "table": {
-    "variant": ["default", "simple"]
-  },
-  "skeleton": {
-    "variant": ["text", "circle", "rect"]
-  },
-  "spinner": {
-    "size": ["medium"]
   }
 }

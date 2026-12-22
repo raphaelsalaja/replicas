@@ -1,9 +1,10 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Page } from "@playwright/test";
-import { borrow, fingerprint, fit, motion, open, run, stand, type Side } from "./fingerprint.ts";
+import { borrow, fingerprint, fit, frames, motion, open, played, run, stand, type Side } from "./fingerprint.ts";
 import { inlineSprites } from "./probe.ts";
-import type { Capture, StyleTargets, Target, Theme } from "./types.ts";
+import { openSaved } from "./saved.ts";
+import type { Capture, Frame, StyleTargets, Target, Theme } from "./types.ts";
 
 export const root = path.resolve(import.meta.dirname, "../..");
 export const referencesDir = process.env.FIDELITY_REFERENCES ? path.resolve(process.env.FIDELITY_REFERENCES) : path.join(root, "fidelity/references");
@@ -14,6 +15,9 @@ export const themesOf = (target: Target): Theme[] => target.themes ?? ["light", 
 export const fileOf = (target: Target, theme: Theme) => `${target.state}-${theme}`;
 export const referenceFile = (style: string, target: Target, theme: Theme, ext: "json" | "png") =>
   path.join(referencesDir, style, target.slug, `${fileOf(target, theme)}.${ext}`);
+
+// Both sides have to draw at the same scale, or their borders round differently.
+export const launchOptions = (config: StyleTargets) => (config.trueScale ? { args: ["--force-device-scale-factor=2"] } : {});
 
 export async function applyTheme(page: Page, config: StyleTargets, theme: Theme, side: Side) {
   await page.emulateMedia({ colorScheme: theme });
@@ -30,6 +34,14 @@ export async function applyTheme(page: Page, config: StyleTargets, theme: Theme,
   }
 }
 
+const recording = (style: string, name: string) => {
+  const file = path.join(root, "fidelity/motion", `${style}.json`);
+  const recorded: Record<string, { open?: Frame[]; close?: Frame[] }> = JSON.parse(readFileSync(file, "utf8"));
+  if (!recorded[name]) throw new Error(`No recording called "${name}" in ${file}`);
+  const { open, close } = recorded[name];
+  return [...(open ? [played("Opening", open)] : []), ...(close ? [played("Closing", close)] : [])];
+};
+
 export async function captureSide(
   page: Page,
   config: StyleTargets,
@@ -42,12 +54,13 @@ export async function captureSide(
   const spec = side === "reference" ? target.reference : (target.replica ?? {});
   const url = side === "reference" ? spec.url : (spec.url ?? `/fixture/${target.slug}?page`);
 
-  if (url) await open(page, side === "replica" ? `/${config.style}${url.startsWith("/") ? url : `/${url}`}` : url);
+  const saved = side === "reference" && spec.page ? await openSaved(page, config.style, spec.page, theme) : undefined;
+  if (url && !saved) await open(page, side === "replica" ? `/${config.style}${url.startsWith("/") ? url : `/${url}`}` : url);
   if (side === "replica") {
     await page.evaluate((value) => {
       document.documentElement.dataset.theme = value;
     }, theme);
-  } else if (config.theme.mode === "steps") {
+  } else if (config.theme.mode === "steps" && !saved) {
     await run(page, config.theme[theme]);
   }
   await page.evaluate(() => document.fonts.ready);
@@ -80,7 +93,12 @@ export async function captureSide(
   if (fallback) throw new Error(`text drew in ${fallback.fonts[0]}, a fallback font. Capture this reference on a Mac.`);
 
   let animations: Capture["motion"];
-  if (target.motion) {
+  // A saved page has no scripts left to animate it, so its motion comes from a recording of the live app, or from steps where the stylesheet alone moves it.
+  if (target.motion?.recorded) {
+    const part = target.parts.find(({ name }) => name === target.motion?.part);
+    if (side === "reference") animations = recording(config.style, target.motion.recorded);
+    else if (part) animations = await frames(page, part.replica, target.motion.replica, target.motion.close);
+  } else if (target.motion && (!saved || target.motion.reference.length)) {
     const part = target.parts.find(({ name }) => name === target.motion?.part);
     if (part) animations = await motion(page, part[side].replace(/::(before|after)$/, ""), target.motion[side]);
   }
@@ -91,7 +109,7 @@ export async function captureSide(
     state: target.state,
     theme,
     source: side === "reference" ? (url ?? config.source) : page.url(),
-    capturedAt: new Date().toISOString(),
+    capturedAt: saved?.at ?? new Date().toISOString(),
     parts,
     ...(animations ? { motion: animations } : {}),
     ...(borrowed ? { borrowed } : {}),

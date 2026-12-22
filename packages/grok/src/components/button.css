@@ -257,3 +257,9 @@
     }
   }
 }
+
+@keyframes grok-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,15 +1,9 @@
 [data-style="linear"] {
   .ui-field {
-    --field-error: lch(56% 64 30);
-
     display: flex;
     flex-direction: column;
     gap: 8px;
     min-width: 0;
-  }
-
-  &[data-theme="dark"] .ui-field {
-    --field-error: lch(62% 58 30);
   }
 
   .ui-field-label {
@@ -39,15 +33,15 @@
     margin: 0;
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-normal);
-    line-height: 1.4;
+    line-height: normal;
     color: var(--text-tertiary);
   }
 
   .ui-field-error {
-    font-size: var(--font-size-mini);
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
-    line-height: 1.4;
-    color: var(--field-error);
+    line-height: normal;
+    color: var(--danger);
   }
 
   .ui-field-item {

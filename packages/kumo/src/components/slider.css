@@ -1,0 +1,99 @@
+[data-style="kumo"] {
+  .ui-slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 8px;
+    width: 240px;
+    max-width: 100%;
+    font-size: 13px;
+    line-height: calc(20 / 14);
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-slider-label {
+    color: var(--text-color-kumo-default);
+    font-weight: 500;
+  }
+
+  .ui-slider-value {
+    color: var(--text-color-kumo-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-slider-control {
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: stretch;
+    height: 32px;
+    padding: 3px;
+    border-radius: 8px;
+    background-color: var(--color-kumo-recessed);
+    box-shadow: 0 0 0 1px var(--color-kumo-line);
+    touch-action: none;
+    user-select: none;
+  }
+
+  .ui-slider[data-size="sm"] .ui-slider-control {
+    height: 24px;
+    border-radius: 6px;
+  }
+
+  .ui-slider-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ui-slider-indicator {
+    box-sizing: content-box;
+    height: 100%;
+    padding-right: 8px;
+    border-radius: 6px;
+    background-color: var(--color-kumo-overlay);
+    box-shadow:
+      0 0 0 1px var(--color-kumo-line),
+      var(--shadow-sm);
+
+    .ui-slider[data-size="sm"] & {
+      border-radius: 4px;
+    }
+  }
+
+  .ui-slider-thumb {
+    box-sizing: border-box;
+    width: 16px;
+    height: 100%;
+    border-radius: 6px;
+    cursor: grab;
+    outline: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2px;
+      height: 50%;
+      border-radius: 9999px;
+      background-color: color-mix(in oklab, var(--color-kumo-contrast) 25%, transparent);
+      translate: -50% -50%;
+    }
+
+    &:has(:focus-visible) {
+      box-shadow: 0 0 0 2px var(--color-kumo-focus);
+    }
+
+    &[data-dragging] {
+      cursor: grabbing;
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+  }
+}

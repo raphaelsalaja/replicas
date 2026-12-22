@@ -330,9 +330,6 @@
   --input-border-hover: var(--border-color-hovered);
   --input-text: var(--text-color-strong);
 
-  --card-bg: var(--background-color-default);
-  --card-ring: var(--border-color-weak);
-
   --status-blue: var(--text-color-brand);
   --status-green: var(--text-color-success);
   --status-amber: var(--text-color-warning);
@@ -365,7 +362,6 @@
   --radius-control: var(--radius-md);
   --radius-menu: var(--radius-lg);
   --radius-dialog: var(--radius-2xl);
-  --radius-kbd: var(--radius-sm);
   --radius-rounded: 9999px;
 
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
@@ -496,7 +492,6 @@
 [data-style="laravel"] {
   --code-background: var(--background-color-weak);
   --code-foreground: #1f2937;
-  --code-command: #0e7c9b;
   --code-string: #1f9d57;
   --code-keyword: #a63df1;
   --code-number: #c1852b;
@@ -504,7 +499,6 @@
   --code-comment: #8b8d98;
   --code-line-number: #8b8d98;
   --code-selection: #e8e8ec;
-  --command-argument: #f67e35;
 
   --deployment-disc: var(--white);
   --deployment-disc-ring: #01213921;
@@ -524,7 +518,6 @@
 
 [data-style="laravel"][data-theme="dark"] {
   --code-foreground: #f9fafb;
-  --code-command: #ffb054;
   --code-string: #7cd827;
   --code-keyword: #ff9d00;
   --code-number: #ff628c;

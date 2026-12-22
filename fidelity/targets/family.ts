@@ -27,16 +27,7 @@ const paste = 'button[aria-label="Paste From Clipboard"][data-variant="primary"]
 const secondary = 'button[data-variant="secondary"][data-size="md"]:has-text("Edit Details")';
 const logout = 'button#button-logout[data-variant="secondary"][data-size="lg"]';
 const inherited = ["color", "font-size", "font-weight", "line-height"];
-const hideWallets = `for (const li of document.querySelectorAll('ul[data-variant="dashboard-item"] li')) {
-  if (!/Test Wallet/.test(li.textContent)) { li.remove(); continue; }
-  const walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) walker.currentNode.nodeValue = walker.currentNode.nodeValue.replace(/0[x×][0-9a-f]+(\\.{3}|…)[0-9a-f]+/gi, "0×0000...0000").replace(/\\$[\\d,.]+/g, "$0.00");
-}`;
 const frame = ["box-shadow", "background-color", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "transition"];
-const footerLink = 'aside a[href="https://family.co/privacy"]';
-const mutedLink = "/fixture/link?variant=muted&href=%23&children=Privacy";
-const search = 'main input[type="search"]';
-const searchFrame = '[class*="EkH3Mq__inputContainer"]:has(input[type="search"])';
 const accountAvatar = 'aside[class*="8Bqjaq__sidebar"] [class*="rINl7W__avatar"]:visible';
 
 export default {
@@ -169,16 +160,6 @@ export default {
       ],
     },
     {
-      slug: "textarea",
-      state: "focus",
-      reference: { url: importer, setup: [{ focus: "textarea#secret-recovery-phrase" }, { wait: 300 }] },
-      replica: { url: "/fixture/textarea?placeholder=Secret%20Recovery%20Phrase", setup: [{ focus: ".ui-textarea" }, { wait: 300 }] },
-      parts: [
-        { name: "Textarea", reference: "textarea#secret-recovery-phrase", replica: ".ui-textarea", ignore: [...frame, "height", "min-height"] },
-        { name: "Frame", reference: "div:has(> textarea#secret-recovery-phrase)", replica: ".ui-textarea", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "height", "min-height", ...inherited, "letter-spacing"] },
-      ],
-    },
-    {
       slug: "switch",
       state: "off",
       reference: { url: security },
@@ -210,55 +191,6 @@ export default {
       ],
     },
     {
-      slug: "link",
-      state: "muted",
-      reference: { url: account },
-      replica: { url: mutedLink },
-      parts: [{ name: "Link", reference: footerLink, replica: ".ui-link" }],
-    },
-    {
-      slug: "link",
-      state: "muted-hover",
-      reference: { url: account },
-      replica: { url: mutedLink },
-      force: ["hover"],
-      parts: [{ name: "Link", reference: footerLink, replica: ".ui-link" }],
-    },
-    {
-      slug: "link",
-      state: "muted-focus-visible",
-      reference: { url: account, setup: [{ tabTo: footerLink }, { wait: 300 }] },
-      replica: { url: mutedLink, setup: [{ tabTo: ".ui-link" }, { wait: 300 }] },
-      parts: [{ name: "Link", reference: footerLink, replica: ".ui-link" }],
-    },
-    {
-      slug: "input-group",
-      state: "rest",
-      reference: { url: contacts },
-      replica: { url: "/fixture/input-group" },
-      parts: [
-        { name: "Frame", reference: searchFrame, replica: ".ui-input-group" },
-        { name: "Input", reference: search, replica: ".ui-input-group-input", ignore: ["padding-left", "padding-right"] },
-      ],
-    },
-    {
-      slug: "input-group",
-      state: "focus-visible",
-      reference: { url: contacts, setup: [{ tabTo: search }, { wait: 300 }] },
-      replica: { url: "/fixture/input-group", setup: [{ tabTo: ".ui-input-group-input" }, { wait: 300 }] },
-      parts: [
-        { name: "Frame", reference: searchFrame, replica: ".ui-input-group" },
-        { name: "Input", reference: search, replica: ".ui-input-group-input", ignore: ["padding-left", "padding-right"] },
-      ],
-    },
-    {
-      slug: "text",
-      state: "body",
-      reference: { url: connections, setup: [{ waitFor: disconnect }, { wait: 600 }] },
-      replica: { url: "/fixture/text?children=app.aave.com" },
-      parts: [{ name: "Text", reference: 'main li h2:text-is("app.aave.com")', replica: ".ui-text" }],
-    },
-    {
       slug: "tooltip",
       state: "open",
       reference: { url: connections, setup: [{ hover: disconnect }, { waitFor: "[data-radix-popper-content-wrapper]" }, { wait: 600 }, markTip] },
@@ -284,20 +216,6 @@ export default {
           reference: 'li p > span:text-is("Current Device")',
           replica: ".ui-badge",
           ignore: ["width", "height", "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "background-color", "line-height"],
-        },
-      ],
-    },
-    {
-      slug: "card",
-      state: "rest",
-      reference: { url: home, setup: [{ waitFor: 'ul[data-variant="dashboard-item"] li' }, { evaluate: hideWallets }] },
-      replica: { url: "/fixture/card" },
-      parts: [
-        {
-          name: "Card",
-          reference: 'div:has(> div > div > ul[data-variant="dashboard-item"])',
-          replica: ".ui-card",
-          ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", ...inherited],
         },
       ],
     },
@@ -329,13 +247,6 @@ export default {
       reference: { url: home, setup: editWallet },
       replica: { url: "/fixture/field" },
       parts: [{ name: "Label", reference: "label[for=wallet-name]", replica: ".ui-field-label", ignore: ["width"] }],
-    },
-    {
-      slug: "label",
-      state: "rest",
-      reference: { url: home, setup: editWallet },
-      replica: { url: "/fixture/label?children=Wallet%20Name" },
-      parts: [{ name: "Label", reference: "label[for=wallet-name]", replica: ".ui-label", ignore: ["width", "height", "padding-bottom"] }],
     },
     {
       slug: "toast",

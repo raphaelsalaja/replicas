@@ -26,6 +26,10 @@ export type Part = {
 
 export type Side = {
   url?: string;
+  /** A page saved from a signed-in app, in .match/fidelity/pages/<style>/<page>-<theme>.json, opened instead of a url. */
+  page?: string;
+  /** The url needs no login, though the app does, such as a page on its public website. */
+  public?: boolean;
   setup?: Step[];
 };
 
@@ -33,8 +37,15 @@ export type Motion = {
   part: string;
   reference: Step[];
   replica: Step[];
+  /** Closes the part again, so how it leaves is compared too. Only used with `recorded`. */
+  close?: Step[];
+  /** The name of a recording in fidelity/motion/<style>.json, made in the live app with `recordMotion`. Compared frame by frame. */
+  recorded?: string;
   ignore?: string[];
 };
+
+/** One frame of a moving part: milliseconds, opacity, scale. */
+export type Frame = [number, number, number];
 
 export type Target = {
   slug: string;
@@ -65,6 +76,8 @@ export type StyleTargets = {
   env?: string[];
   proprietaryFonts?: string[];
   theme: ThemeSwitch;
+  /** Draw at a true 2x scale, where a 0.5px border stays 0.5px. An emulated 2x rounds it up to 1px. */
+  trueScale?: boolean;
   desktop?: { app: string; executable: string; args?: string[]; page?: string };
   targets: Target[];
 };
@@ -111,6 +124,7 @@ export type Animation = {
   easing: string;
   from: string;
   to: string;
+  frames?: Frame[];
 };
 
 export type Capture = {

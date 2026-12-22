@@ -174,25 +174,7 @@
   --ds-tooltip-text: hsl(0 0% 93%);
   --ds-tooltip-kbd: hsl(0 0% 18%);
 
-  --ds-composer-border: var(--ds-gray-400);
-  --ds-composer-border-focus: var(--ds-gray-500);
-  --ds-composer-ease: cubic-bezier(0.31, 0.1, 0.08, 0.96);
   --ds-material-menu-border: var(--ds-gray-alpha-400);
-
-  --ds-message-user-bg: var(--ds-gray-1000);
-  --ds-message-user-text: var(--ds-background-100);
-
-  --ds-terminal-bg: hsl(0 0% 9%);
-  --ds-terminal-ring: var(--ds-gray-alpha-400);
-  --ds-terminal-divider: #ffffff24;
-  --ds-terminal-text: hsl(0 0% 93%);
-  --ds-terminal-muted: hsl(0 0% 63%);
-  --ds-terminal-faint: hsl(0 0% 49%);
-  --ds-terminal-hover: #ffffff17;
-  --ds-terminal-green: oklch(73.1% 0.2158 148.29);
-  --ds-terminal-red: oklch(69.96% 0.2136 22.03);
-
-  --ds-shimmer-spread: 40px;
 
   --ds-switch-thumb-border: transparent;
   --ds-switch-thumb-shadow:
@@ -240,8 +222,6 @@
   --duration-drawer: 0.5s;
   --duration-spinner: 1s;
   --duration-progress-loading: 1.1s;
-  --duration-skeleton: 1.5s;
-  --duration-shimmer: 2s;
   --duration-spring-clearable-input: 0.56104s;
 
   --bg-primary: var(--ds-background-200);
@@ -551,15 +531,7 @@
   --ds-tooltip-text: hsl(0 0% 9%);
   --ds-tooltip-kbd: hsl(0 0% 92%);
 
-  --ds-composer-border: var(--ds-gray-400);
-  --ds-composer-border-focus: var(--ds-gray-500);
   --ds-material-menu-border: var(--ds-gray-300);
-
-  --ds-message-user-bg: var(--ds-gray-100);
-  --ds-message-user-text: var(--ds-gray-1000);
-
-  --ds-terminal-bg: hsl(0 0% 4%);
-  --ds-terminal-ring: var(--ds-gray-alpha-400);
 
   --ds-switch-thumb-border: var(--ds-gray-alpha-600);
   --ds-slider-thumb-ring: #000;

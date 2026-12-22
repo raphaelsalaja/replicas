@@ -4,7 +4,7 @@
   "state": "black",
   "theme": "light",
   "source": "https://cloud.laravel.com/$LARAVEL_ORG",
-  "capturedAt": "2026-11-22T18:10:32.911Z",
+  "capturedAt": "2026-12-18T04:33:45.778Z",
   "parts": {
     "Button": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -105,6 +108,8 @@
           "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.031) 0px 0px 1px 0px, rgba(0, 0, 0, 0.059) 0px 1px 2px 0px",
           "background-color": "rgba(17, 17, 19, 1)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(255, 255, 255, 1)",
           "font-size": "14px",
           "font-weight": "500",
@@ -115,6 +120,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -164,6 +170,8 @@
           "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.149) 0px 1px 0px 0px inset",
           "background-color": "rgba(0, 0, 0, 0)",
           "background-image": "none",
+          "background-clip": "border-box",
+          "mix-blend-mode": "normal",
           "color": "rgba(255, 255, 255, 1)",
           "font-size": "14px",
           "font-weight": "500",
@@ -174,6 +182,7 @@
           "text-decoration-line": "none",
           "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
           "font-variation-settings": "normal",
+          "font-variant-numeric": "normal",
           "opacity": "1",
           "transform": "none",
           "filter": "none",
@@ -190,6 +199,69 @@
       },
       "fonts": [
         "Inter Medium"
+      ],
+      "ground": "rgb(252, 252, 253)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 15.88,
+          "y": 10.88,
+          "width": 10.25,
+          "height": 10.25,
+          "styles": {
+            "ink": "rgba(255, 255, 255, 1)",
+            "opacity": "1"
+          },
+          "shape": "000006600000000008800000000008800000000008800000000008800000688887888885688888988885000008800000000008800000000008800000000008800000000005500000",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" data-slot=\"icon\" style=\"fill: none; stroke: rgb(255, 255, 255); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round;\"><path d=\"M12 6.75V12M12 12V17.25M12 12H6.75M12 12H17.25\" style=\"fill: none; stroke: rgb(255, 255, 255); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; d: path(&quot;M 12 6.75 V 12 M 12 12 V 17.25 M 12 12 H 6.75 M 12 12 H 17.25&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "New",
+          "lines": 1,
+          "x": 37,
+          "y": 7,
+          "width": 30.19,
+          "height": 17,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "application",
+          "lines": 1,
+          "x": 70.92,
+          "y": 7,
+          "width": 74.92,
+          "height": 17,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

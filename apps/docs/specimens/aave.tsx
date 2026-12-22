@@ -1,4 +1,4 @@
-import { Button, Card, DataTable, Dialog, Field, Input, Menu, Select, Switch, Table, Toggle, ToggleGroup } from "@replicas/ui";
+import { Button, Dialog, Field, Input, Menu, Select, Toggle, ToggleGroup } from "@replicas/ui";
 import { useEffect, useState } from "react";
 
 // What each pro.aave.com example holds, rebuilt from the replicas' own parts.
@@ -44,16 +44,6 @@ function Theme() {
 
 export const ToggleGroupSpecimen = () => <Theme />;
 
-export const CardSpecimen = () => (
-  <Card.Root style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", width: 610, padding: "4px 20px" }}>
-    <div style={{ display: "flex", flexDirection: "column", gap: "0.38rem", minWidth: 0, paddingBlock: "0.91rem" }}>
-      <Card.Title>Analytics</Card.Title>
-      <Card.Description>Manage cookies and tracking preferences</Card.Description>
-    </div>
-    <Switch aria-label="Analytics" />
-  </Card.Root>
-);
-
 const formats = [
   ["Month / Day / Year", "December 16, 2026"],
   ["Day / Month / Year", "16 December 2026"],
@@ -86,40 +76,6 @@ export const SelectSpecimen = () => (
       ))}
     </Select.Popup>
   </Select.Root>
-);
-
-const assets = [
-  { asset: "Ethereum", deposits: 12 },
-  { asset: "Tether", deposits: 9 },
-];
-
-export const DataTableSpecimen = () => (
-  <DataTable
-    aria-label="Markets"
-    data={assets}
-    getRowId={(asset) => asset.asset}
-    columns={[
-      { id: "asset", header: "Asset", value: (asset) => asset.asset, sortable: true },
-      { id: "deposits", header: "Total Deposits", value: (asset) => asset.deposits, sortable: true },
-    ]}
-  />
-);
-
-export const TableSpecimen = () => (
-  <Table.Root>
-    <Table.Header>
-      <Table.Row>
-        <Table.Head>Asset</Table.Head>
-        <Table.Head style={{ paddingInline: 0 }}>Deposit APY</Table.Head>
-      </Table.Row>
-    </Table.Header>
-    <Table.Body>
-      <Table.Row>
-        <Table.Cell>Ethereum</Table.Cell>
-        <Table.Cell>3.2%</Table.Cell>
-      </Table.Row>
-    </Table.Body>
-  </Table.Root>
 );
 
 export const DialogSpecimen = () => (

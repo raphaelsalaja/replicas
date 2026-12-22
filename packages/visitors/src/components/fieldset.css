@@ -1,0 +1,25 @@
+[data-style="visitors"] {
+  .ui-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--font-regular);
+    letter-spacing: var(--letter-spacing);
+  }
+
+  .ui-fieldset-legend {
+    padding: 0 0 8px;
+    color: var(--fg-4);
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-medium);
+    line-height: 24px;
+
+    &[data-disabled] {
+      color: var(--fg-1);
+    }
+  }
+}

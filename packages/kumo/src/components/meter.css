@@ -1,0 +1,49 @@
+[data-style="kumo"] {
+  .ui-meter {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px 16px;
+    width: 100%;
+    max-width: 320px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ui-meter-label {
+    color: var(--text-color-kumo-subtle);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .ui-meter-value {
+    color: var(--text-color-kumo-default);
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: calc(20 / 14);
+  }
+
+  .ui-meter-track {
+    position: relative;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--color-kumo-fill);
+  }
+
+  .ui-meter-indicator {
+    height: 100%;
+    border-radius: 9999px;
+    background-image: linear-gradient(to right, var(--color-kumo-brand) 0%, var(--color-kumo-brand) 50%, var(--color-kumo-brand) 100%);
+    transition: width var(--duration-meter) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-meter-indicator {
+      transition: none;
+    }
+  }
+}

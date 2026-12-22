@@ -38,8 +38,8 @@ export function CodeBlock({
   const button = (
     <button
       type="button"
-      className="ui-button docs-button code-copy"
-      data-variant={title ? "primary" : "secondary"}
+      className="docs-button code-copy"
+      data-variant={title ? "primary" : undefined}
       data-size="small"
       data-titled={title ? "" : undefined}
       onClick={copy}
@@ -67,7 +67,7 @@ export function CodeBlock({
         </pre>
         {foldable && (
           <button type="button" className="code-fold" aria-expanded={open} onClick={() => setOpen(!open)}>
-            <span className="ui-button docs-button code-fold-pill" data-variant="secondary" data-size="small">
+            <span className="docs-button code-fold-pill" data-size="small">
               <ArrowRightIcon />
               {open ? foldLabels[1] : foldLabels[0]}
             </span>

@@ -1,0 +1,77 @@
+@keyframes geist-progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(300%);
+  }
+}
+
+[data-style="geist"] {
+  .ui-progress {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 8px;
+    width: 240px;
+    max-width: 100%;
+    font-size: var(--font-size-mini);
+    line-height: 1.5;
+  }
+
+  .ui-progress-label {
+    font-weight: var(--font-weight-normal);
+    color: var(--ds-gray-900);
+  }
+
+  .ui-progress-value {
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    color: var(--ds-gray-1000);
+  }
+
+  .ui-progress-track {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: var(--ds-gray-200);
+  }
+
+  .ui-progress-indicator {
+    border-radius: inherit;
+    background-color: var(--ds-gray-1000);
+    transition: width var(--default-transition-duration) var(--ease-in-out);
+
+    &[data-indeterminate] {
+      width: 25%;
+      animation: geist-progress-indeterminate var(--duration-progress-loading) var(--ease-in-out-quad) infinite;
+    }
+  }
+
+  .ui-progress[data-variant="success"] .ui-progress-indicator {
+    background-color: var(--ds-blue-700);
+  }
+
+  .ui-progress[data-variant="error"] .ui-progress-indicator {
+    background-color: var(--ds-red-700);
+  }
+
+  .ui-progress[data-variant="warning"] .ui-progress-indicator {
+    background-color: var(--ds-amber-700);
+  }
+
+  .ui-progress[data-variant="secondary"] .ui-progress-indicator {
+    background-color: var(--ds-gray-700);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-progress-indicator[data-indeterminate] {
+      width: 100%;
+      animation: none;
+      opacity: 0.5;
+    }
+  }
+}

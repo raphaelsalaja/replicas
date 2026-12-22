@@ -10,8 +10,11 @@
   "avatar": {
     "size": ["small-200", "small", "base", "large", "large-200"]
   },
-  "kbd": {
-    "size": ["small", "base"]
+  "progress": {
+    "variant": ["auto", "info", "success", "caution", "warning", "critical"]
+  },
+  "meter": {
+    "variant": ["auto", "info", "success", "caution", "warning", "critical"]
   },
   "dialog": {
     "size": ["small", "base", "large"]
@@ -19,34 +22,5 @@
   "badge": {
     "variant": ["neutral", "info", "success", "caution", "warning", "critical"],
     "features": ["dot"]
-  },
-  "label": {
-    "features": ["required"]
-  },
-  "link": {
-    "variant": ["auto", "neutral"]
-  },
-  "text": {
-    "variant": [
-      "body-small",
-      "body-medium",
-      "body-large",
-      "strong",
-      "heading-medium",
-      "heading-large",
-      "display-small",
-      "display-medium",
-      "display-large"
-    ],
-    "tone": ["subdued", "success", "caution", "warning", "critical"]
-  },
-  "banner": {
-    "variant": ["info", "success", "warning", "critical"]
-  },
-  "skeleton": {
-    "variant": ["text", "circle", "rect"]
-  },
-  "spinner": {
-    "size": ["base", "large"]
   }
 }
