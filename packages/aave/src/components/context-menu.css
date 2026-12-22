@@ -1,0 +1,19 @@
+[data-style="aave"] {
+  .ui-context-menu-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 280px;
+    max-width: 100%;
+    height: 140px;
+    border-radius: var(--card-radius);
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-card);
+    color: var(--fg-3);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}

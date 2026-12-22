@@ -10,6 +10,7 @@ import {
   Collapsible,
   Combobox,
   CommandPalette,
+  ContextMenu,
   Dialog,
   Drawer,
   Field,
@@ -404,6 +405,22 @@ const entry = (icon: ReactNode, name: string) => (
   </span>
 );
 const danger = { color: "var(--color-fill-red)" };
+
+export const ContextMenuSpecimen = () => (
+  <ContextMenu.Root>
+    <ContextMenu.Trigger style={{ padding: 40 }}>Right-click</ContextMenu.Trigger>
+    <ContextMenu.Popup>
+      <ContextMenu.Item>{entry(icons.open, "Open")}</ContextMenu.Item>
+      <ContextMenu.Item>{entry(icons.external, "Open in new tab")}</ContextMenu.Item>
+      <ContextMenu.Separator />
+      <ContextMenu.Item>{entry(icons.pencil, "Rename")}</ContextMenu.Item>
+      <ContextMenu.Item>{entry(icons.duplicate, "Duplicate")}</ContextMenu.Item>
+      <ContextMenu.Item>{entry(icons.share, "Share")}</ContextMenu.Item>
+      <ContextMenu.Separator />
+      <ContextMenu.Item style={danger}>{entry(icons.trash, "Delete")}</ContextMenu.Item>
+    </ContextMenu.Popup>
+  </ContextMenu.Root>
+);
 
 export const MenuSpecimen = () => (
   <Menu.Root>

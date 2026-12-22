@@ -24,6 +24,11 @@
     "from": "Visitors' badge colours and card radius",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). Visitors has no banner. Each tone uses the badge's alpha fill and colour on a 12px radius."
   },
+  "bar-chart": {
+    "source": "partial",
+    "from": "The demo dashboard's realtime bars and its chart tooltip",
+    "note": "The fully rounded bars and the tooltip are measured. The realtime chart has one series; the grey second series, the hover band and the grid are derived from the main chart."
+  },
   "button": {
     "source": "measured",
     "from": "The Today, Realtime, Performance and Start trial buttons on the public demo dashboard (visitors.now/s/godly.website), and the login page buttons",
@@ -68,6 +73,11 @@
     "source": "partial",
     "from": "Visitors' command component classes",
     "note": "Not on any public page (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register). Read from the command component in the bundle; it isn't reachable on the public pages, so nothing was checked live."
+  },
+  "context-menu": {
+    "source": "concept",
+    "from": "Visitors' dropdown menu",
+    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). No context menu in the product; it reuses the measured menu surface and items."
   },
   "data-table": {
     "source": "concept",
@@ -117,6 +127,11 @@
     "source": "partial",
     "from": "Visitors' shipped component classes for the label",
     "note": "Not on any public page (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register). Type and colour are from the label component; required and optional markers are derived."
+  },
+  "line-chart": {
+    "source": "partial",
+    "from": "The demo dashboard's main chart lines, hover line and tooltip",
+    "note": "Line width, colours, hover line and tooltip are measured from the area chart. Visitors has no multi-line chart, so the third series and the dashed style are derived."
   },
   "link": {
     "source": "measured",

@@ -9,6 +9,7 @@ import {
   CodeBlock,
   Collapsible,
   CommandPalette,
+  ContextMenu,
   Dialog,
   Drawer,
   Input,
@@ -586,6 +587,28 @@ export const CollapsibleSpecimen = () => (
       </Collapsible.Panel>
     </Collapsible.Root>
   </div>
+);
+
+export const ContextMenuSpecimen = () => (
+  <ContextMenu.Root>
+    <ContextMenu.Trigger style={{ width: 300, height: 120 }}>Right-click</ContextMenu.Trigger>
+    <ContextMenu.Popup style={{ width: 224 }}>
+      <p style={menuLabel}>Problem</p>
+      <ContextMenu.Item>
+        {icons.copy}
+        Copy link
+      </ContextMenu.Item>
+      <ContextMenu.Item>
+        {icons.open}
+        Open in new tab
+      </ContextMenu.Item>
+      <ContextMenu.Separator />
+      <ContextMenu.Item disabled>
+        {icons.trash}
+        Delete
+      </ContextMenu.Item>
+    </ContextMenu.Popup>
+  </ContextMenu.Root>
 );
 
 export const MenuShortcutsSpecimen = () => (

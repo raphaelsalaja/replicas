@@ -4,8 +4,8 @@ import { extras, type Part } from "./extras";
 
 const uiSrc = path.join(process.cwd(), "../../packages/ui/src");
 const sdkDocs = path.join(process.cwd(), "node_modules/@ui-sdk/react/docs/components");
-// Shared helpers, not components.
-const skipped = new Set(["portal.tsx", "utils.tsx", "items.tsx", "popup.tsx"]);
+// Shared helpers, not components. chart.tsx backs the chart pages, which are listed from their extras.
+const skipped = new Set(["portal.tsx", "utils.tsx", "items.tsx", "popup.tsx", "chart.tsx"]);
 
 export type ComponentDoc = {
   slug: string;
@@ -39,6 +39,7 @@ export const getComponents = () => {
 
 async function loadComponents(): Promise<ComponentDoc[]> {
   const files = (await readdir(uiSrc)).filter((file) => file.endsWith(".tsx") && !skipped.has(file));
+  // Components with no wrapper file of their own (the charts) are documented in the extras alone.
   const slugs = [...new Set([...files.map((file) => file.slice(0, -4)), ...Object.keys(extras)])];
   const docs = await Promise.all(
     slugs.map(async (slug) => {

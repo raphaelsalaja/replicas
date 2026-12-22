@@ -7,9 +7,10 @@ export const componentGroups = [
     slugs: ["checkbox", "checkbox-group", "combobox", "radio-group", "select", "switch"],
   },
   { title: "Overlays", slugs: ["alert-dialog", "dialog", "drawer", "popover", "tooltip"] },
-  { title: "Menus", slugs: ["command-palette", "menu"] },
+  { title: "Menus", slugs: ["command-palette", "context-menu", "menu"] },
   { title: "Navigation", slugs: ["pagination", "tabs"] },
   { title: "Data Display", slugs: ["avatar", "badge", "code-block", "data-table", "file-tree", "kbd", "table", "text"] },
+  { title: "Charts", slugs: ["bar-chart", "line-chart"] },
   { title: "Feedback", slugs: ["banner", "skeleton", "spinner", "toast"] },
   { title: "Layout", slugs: ["accordion", "card", "collapsible", "scroll-area", "separator"] },
 ];

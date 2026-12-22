@@ -48,6 +48,13 @@ const replicaCombobox: Step[] = [{ click: ".ui-combobox-input" }, { waitFor: ".u
 const inherited = ["color", "font-size", "font-weight", "line-height"];
 const radii = ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius"];
 const textareaWrapper = ["height", "min-height", "background-color", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited];
+const rightClick = (selector: string): Step[] => [
+  {
+    evaluate: `(() => { const t = document.querySelector(${JSON.stringify(selector)}); const r = t.getBoundingClientRect(); t.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.x + 10, clientY: r.y + 10, button: 2 })); })()`,
+  },
+  { waitFor: "[role=menu]" },
+  { wait: 500 },
+];
 const footerLink = 'section:has(#informational) a:has-text("Learn more")';
 const fieldset = "section:has(#default) [data-geist-fieldset]";
 const split = "section:has(#default) div:has(> [data-geist-menu-button]) >> nth=0";
@@ -644,6 +651,23 @@ export default {
       reference: { url: `${geist}/file-tree`, setup: focus(treeFolder) },
       replica: { url: specimen("file-tree", "FileTree"), setup: focus(replicaFolder) },
       parts: [{ name: "Folder", reference: treeFolder, replica: replicaFolder, ignore: ["row-gap", "column-gap"] }],
+    },
+    {
+      slug: "context-menu",
+      state: "open",
+      reference: { url: `${geist}/context-menu`, setup: rightClick("section:has(#default) span[data-state] > div") },
+      replica: { url: specimen("context-menu", "ContextMenu"), setup: rightClick(".ui-context-menu-trigger") },
+      parts: [
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup" },
+        { name: "Item", reference: "[role=menuitem]:not([data-highlighted]) >> nth=1", replica: ".ui-menu-item:not([data-highlighted]) >> nth=1" },
+      ],
+    },
+    {
+      slug: "context-menu",
+      state: "highlighted",
+      reference: { url: `${geist}/context-menu`, setup: [...rightClick("section:has(#default) span[data-state] > div"), { press: "ArrowDown" }, { wait: 300 }] },
+      replica: { url: specimen("context-menu", "ContextMenu"), setup: [...rightClick(".ui-context-menu-trigger"), { press: "ArrowDown" }, { wait: 300 }] },
+      parts: [{ name: "Item", reference: "[role=menuitem][data-highlighted]", replica: ".ui-menu-item[data-highlighted]" }],
     },
     {
       slug: "command-palette",

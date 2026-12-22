@@ -41,6 +41,10 @@ const tooltip = "[data-radix-popper-content-wrapper] .backdrop-blur-xs >> nth=0"
 const popover = "[data-radix-popper-content-wrapper] [role=dialog]";
 const pageButton = `${preview} nav[aria-label=Pagination] button[aria-label="Previous page"]`;
 const collapsible = `${preview} button[aria-expanded] >> nth=0`;
+const contextAt = (selector: string) =>
+  `(() => { const el = document.querySelector(${JSON.stringify(selector)}); const r = el.getBoundingClientRect(); el.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: r.left + 24, clientY: r.top + 12 })); })()`;
+const openContext = contextAt("[data-component-preview] [data-state=closed]");
+const openReplicaContext = contextAt(".ui-context-menu-trigger");
 
 export default {
   style: "palermo",
@@ -483,6 +487,17 @@ export default {
       parts: [
         { name: "Popup", reference: "[role=dialog][data-state=open]", replica: ".ui-drawer-popup", compareWidth: true },
         { name: "Title", reference: "[role=dialog][data-state=open] h2:not(.sr-only)", replica: ".ui-drawer-title" },
+      ],
+    },
+    {
+      slug: "context-menu",
+      state: "open",
+      reference: { url: `${docs}/context-menu`, setup: [{ evaluate: openContext }, { waitFor: "[role=menu]" }, away, { wait: 600 }] },
+      replica: { url: "/fixture/context-menu?specimen=ContextMenu", setup: [{ evaluate: openReplicaContext }, { waitFor: ".ui-menu-popup" }, away, { wait: 600 }] },
+      parts: [
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup" },
+        { name: "Item", reference: "[role=menu] [role=menuitem] >> nth=0", replica: ".ui-menu-popup .ui-menu-item >> nth=0" },
+        { name: "Separator", reference: "[role=menu] [role=separator] >> nth=0", replica: ".ui-menu-popup .ui-menu-separator >> nth=0" },
       ],
     },
     {

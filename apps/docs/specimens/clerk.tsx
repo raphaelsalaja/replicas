@@ -5,6 +5,7 @@ import {
   CodeBlock,
   Combobox,
   CommandPalette,
+  ContextMenu,
   Dialog,
   Field,
   Form,
@@ -211,6 +212,15 @@ export const MenuSpecimen = () => (
       <Menu.Item data-variant="danger">Remove email</Menu.Item>
     </Menu.Popup>
   </Menu.Root>
+);
+
+export const ContextMenuSpecimen = () => (
+  <ContextMenu.Root>
+    <ContextMenu.Trigger>example@personal.com</ContextMenu.Trigger>
+    <ContextMenu.Popup>
+      <ContextMenu.Item data-variant="danger">Remove email</ContextMenu.Item>
+    </ContextMenu.Popup>
+  </ContextMenu.Root>
 );
 
 export const SelectSpecimen = () => (

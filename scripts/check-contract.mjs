@@ -45,6 +45,7 @@ const sheets = {
   "data-table": ["table", "data-table"],
   "toggle-group": ["toggle-group", "toggle"],
   textarea: ["textarea", "input"],
+  "context-menu": ["context-menu", "menu"],
 };
 
 const focusable = [
@@ -54,6 +55,7 @@ const focusable = [
   "collapsible",
   "combobox",
   "command-palette",
+  "context-menu",
   "file-tree",
   "input",
   "input-group",

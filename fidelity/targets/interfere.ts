@@ -682,6 +682,18 @@ export default {
       ],
     },
     {
+      slug: "context-menu",
+      state: "open",
+      reference: page("context-menu", { evaluate: `(() => { const at = document.querySelectorAll("main [data-slot=context-menu-trigger]")[1]; at.scrollIntoView({ block: "center" }); const box = at.getBoundingClientRect(); at.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: box.x + 40, clientY: box.y + 20 })); })()` }, { waitFor: "[role=menu]" }, { wait: 600 }, away, { wait: 200 }),
+      replica: specimen("context-menu", "ContextMenu", { evaluate: `(() => { const at = document.querySelectorAll(".ui-context-menu-trigger")[0]; at.scrollIntoView({ block: "center" }); const box = at.getBoundingClientRect(); at.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: box.x + 40, clientY: box.y + 20 })); })()` }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, away, { wait: 200 }),
+      parts: [
+        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
+        { name: "Item", reference: "[role=menu] [role=menuitem] >> nth=1", replica: ".ui-menu-item >> nth=1" },
+        { name: "Separator", reference: "[role=menu] [role=separator]", replica: ".ui-menu-separator" },
+        { name: "Disabled Item", reference: "[role=menu] [role=menuitem][data-disabled]", replica: ".ui-menu-item[data-disabled]" },
+      ],
+    },
+    {
       slug: "menu",
       state: "shortcuts",
       reference: page("menu", { click: "main [data-slot=menu-trigger] >> nth=1" }, { waitFor: "[role=menu]" }, { wait: 600 }, away, { wait: 200 }),

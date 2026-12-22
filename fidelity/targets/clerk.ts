@@ -469,5 +469,22 @@ export default {
       replica: { url: "/fixture/form?specimen=Form" },
       parts: [{ name: "Form", reference: ".cl-form >> nth=0", replica: ".ui-form" }],
     },
+    {
+      slug: "context-menu",
+      state: "open",
+      reference: { url: userProfile, setup: [...tidy, { click: emailMenu }, { waitFor: ".cl-menuList" }, { wait: 600 }, { mouse: [4, 4] }] },
+      replica: {
+        url: "/fixture/context-menu?specimen=ContextMenu",
+        setup: [
+          { evaluate: `(() => { const t = document.querySelector(".ui-context-menu-trigger"); const r = t.getBoundingClientRect(); t.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.x + 10, clientY: r.y + 10, button: 2 })); })()` },
+          { waitFor: ".ui-menu-popup" },
+          { wait: 600 },
+        ],
+      },
+      parts: [
+        { name: "Popup", reference: ".cl-menuList", replica: ".ui-menu-popup" },
+        { name: "Item", reference: ".cl-menuItem", replica: ".ui-menu-item" },
+      ],
+    },
   ],
 } satisfies StyleTargets;

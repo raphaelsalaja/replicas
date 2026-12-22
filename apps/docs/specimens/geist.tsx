@@ -10,6 +10,7 @@ import {
   CodeBlock,
   Combobox,
   CommandPalette,
+  ContextMenu,
   DataTable,
   Dialog,
   Drawer,
@@ -337,6 +338,17 @@ export const MenuSpecimen = () => (
       <Menu.Item style={{ color: "var(--ds-red-900)" }}>Delete</Menu.Item>
     </Menu.Popup>
   </Menu.Root>
+);
+
+export const ContextMenuSpecimen = () => (
+  <ContextMenu.Root>
+    <ContextMenu.Trigger style={{ padding: 40 }}>Right click here</ContextMenu.Trigger>
+    <ContextMenu.Popup style={{ width: 160 }}>
+      {["Item one", "Item Two", "Item Three", "Item Four"].map((label) => (
+        <ContextMenu.Item key={label}>{label}</ContextMenu.Item>
+      ))}
+    </ContextMenu.Popup>
+  </ContextMenu.Root>
 );
 
 const commands = [
