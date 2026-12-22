@@ -4,7 +4,7 @@ Checks each replica against the real app it copies, value by value.
 
 - `targets/<style>.ts` lists the states to compare: where the real element lives, how to reach the state, and the matching replica element. A part selector can end in `::before` or `::after` when one side draws that part with a pseudo-element.
 - `references/<style>/<slug>/<state>-<theme>.json` holds the computed values read from the real app. The cropped `.png` next to it stays out of git, because screenshots of logged-in apps can show account details. Find it locally or in the capture run's `references-<style>` artifact.
-- The `Fidelity` workflow diffs every replica against those references on each pull request, comments a summary and uploads side-by-side compare pages in the `fidelity-report` artifact. Running the workflow by hand recaptures the references and opens a pull request when the real apps change.
+- The `Fidelity` workflow diffs every replica against those references on each pull request, comments a summary and uploads side-by-side compare pages in the `fidelity-report` artifact. Running the workflow by hand recaptures the references and opens a pull request when the real apps change. The captures and the diff run on macOS, because many styles set text in its system font.
 
 ## Matching a style exactly
 
@@ -69,7 +69,7 @@ Many apps move their popups from a script, so a saved page can't replay them. Re
 3. Run `recordMotion.stop()`. It returns the opacity and scale of every frame, opening and closing, as JSON.
 4. Put that in `fidelity/motion/<style>.json`, and point a target at it with `motion: { part: "Popup", reference: [], replica: [steps that open it], close: [steps that close it], recorded: "menu" }`.
 
-The check plays the replica and sets it against the recording. Every frame the app drew has to be a value the replica passes through within 17 ms of that moment, give or take 0.04 of opacity and 0.0012 of scale. When the browser drops frames, the replica is played again.
+The check plays the replica and sets it against the recording. Every frame the app drew has to be a value the replica passes through within 17 ms of that moment, give or take 0.04 of opacity and 0.0012 of scale. When the browser drops a frame, the replica is played again, and the smoothest take counts.
 
 ## Desktop apps
 
@@ -85,8 +85,8 @@ Each run starts a separate instance of the app with remote debugging on, using i
 - Cursor starts signed out in that profile, so only the sign-in screen is captured until you sign in there once.
 - Codex reads its login from `~/.codex`, so it opens signed in.
 - Neither app follows an emulated colour scheme, so desktop targets are light only. Dark needs a theme switch inside the app.
-- The references are captured on macOS, and CI runs on Linux, which can't render the system font. So CI marks the rendered font of desktop targets, and of any web reference rendered in a macOS system font such as SF or Menlo, as not verified and still compares every other value. `pnpm fidelity:check` on a Mac compares the font too.
-- A font the replica can't ship, such as Grok's X VF, goes in the style's `proprietaryFonts`. Its rendered font is not verified on any platform. The replica falls back to the system font, so text can wrap differently on Linux and CI marks heights in those targets as not verified. Where only some of a site's pages use such a font, as Clerk's docs do, name it in the target's `foreignFont` instead: the position and size of each piece of text, and of the parts themselves, are then not verified, while the words, size, weight, colour, icons and boxes still have to match.
+- The references are captured on macOS, and CI compares them there, fonts included. Linux can't render the system font, so a diff run there marks the rendered font of desktop targets, and of any web reference rendered in a macOS system font such as SF or Menlo, as not verified. Text in those fonts is wider there too, so its sizes differ.
+- A font the replica can't ship, such as Grok's X VF, goes in the style's `proprietaryFonts`. Its rendered font is not verified on any platform. The replica falls back to the system font, so text can wrap differently on Linux, where heights in those targets are not verified. Where only some of a site's pages use such a font, as Clerk's docs do, name it in the target's `foreignFont` instead: the position and size of each piece of text, and of the parts themselves, are then not verified, while the words, size, weight, colour, icons and boxes still have to match.
 - An `outline: auto` focus ring draws in the platform's own colour, so its colour isn't compared when both sides use it.
 
 ## Working locally

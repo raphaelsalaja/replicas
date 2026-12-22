@@ -231,13 +231,14 @@ export default {
       },
     },
     {
+      // The only dialog Cloud opens on a free plan is an upgrade prompt around its own illustration, which isn't ours to copy.
       slug: "dialog",
       state: "open",
       themes: [...light],
       reference: { url: databases, setup: masked({ click: newCluster }, { waitFor: slideover }, { wait: 1000 }) },
       replica: { setup: [{ click: "text=Remove member" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }] },
       parts: [
-        { name: "Frame", reference: `${slideover} > div`, replica: ".ui-dialog-popup", ignore: ["height", ...inherited] },
+        { name: "Frame", reference: `${slideover} > div`, replica: ".ui-dialog-popup", ignore: ["marks", "height", ...inherited] },
         { name: "Surface", reference: `${slideover} > div > div`, replica: ".ui-dialog-popup::before", ignore: ["height", "background-color", ...inherited] },
       ],
     },

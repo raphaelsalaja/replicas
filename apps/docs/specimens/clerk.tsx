@@ -78,7 +78,7 @@ export const FormSpecimen = () => (
 const signUp = (
   <>
     <span>Don’t have an account?</span>
-    <a href="#" style={{ display: "inline-flex", fontSize: 13, lineHeight: "18px", color: "var(--clerk-primary)", fontWeight: 500, textDecoration: "none" }}>
+    <a href="#" style={{ display: "inline-flex", color: "var(--clerk-primary)", fontWeight: 500, textDecoration: "none" }}>
       Sign up
     </a>
   </>

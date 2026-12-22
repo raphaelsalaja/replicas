@@ -321,14 +321,14 @@ export const played = (name: string, frames: Frame[]): Animation => ({
 
 // The part opening and closing, frame by frame, to set against a recording of the live app.
 export async function frames(page: Page, selector: string, opening: Step[], closing: Step[] = []): Promise<Animation[]> {
-  let out: Animation[] = [];
-  // A busy machine drops frames, and a recording with a hole in it says nothing about the part. It's made again, a few times at most.
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const { animations, stall } = await playThrough(page, selector, opening, closing);
-    out = animations;
-    if (stall <= 40) break;
+  let best = await playThrough(page, selector, opening, closing);
+  // A busy machine drops frames, and a recording with a hole in it says nothing about the part. It's made again when even
+  // one is missing, a few times at most, and the take with the smallest hole counts.
+  for (let attempt = 1; attempt < 5 && best.stall > 25; attempt++) {
+    const take = await playThrough(page, selector, opening, closing);
+    if (take.stall < best.stall) best = take;
   }
-  return out;
+  return best.animations;
 }
 
 async function playThrough(page: Page, selector: string, opening: Step[], closing: Step[]) {
