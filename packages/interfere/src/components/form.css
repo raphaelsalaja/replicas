@@ -1,9 +1,0 @@
-[data-style="interfere"] {
-  .ui-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    font-family: var(--font-regular);
-    font-feature-settings: var(--font-features);
-  }
-}

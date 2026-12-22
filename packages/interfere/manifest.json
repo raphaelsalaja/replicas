@@ -29,10 +29,6 @@
     "variant": ["default", "separated", "underline"],
     "size": ["sm", "md", "lg", "xl", "2xl"]
   },
-  "toggle": {
-    "size": ["sm", "md", "lg"],
-    "features": ["iconOnly"]
-  },
   "toggle-group": {
     "size": ["sm", "md", "lg", "xl", "2xl"]
   },

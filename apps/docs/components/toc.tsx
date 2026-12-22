@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { StyleId } from "@/lib/styles";
 import { type ExampleEntry, exampleIndex } from "./examples";
 import { useStyle } from "./style-provider";
 import { OtherStyles } from "./style-switcher";
@@ -49,11 +50,13 @@ export function Toc({
   examples,
   before,
   after,
+  others,
 }: {
   slug?: string;
   examples?: ExampleEntry[];
   before: Entry[];
   after?: Entry[];
+  others?: StyleId[];
 }) {
   const { style } = useStyle();
   const shown = slug && examples ? exampleIndex(style, slug, examples) : [];
@@ -79,7 +82,7 @@ export function Toc({
           ))}
         </ul>
       )}
-      <OtherStyles />
+      <OtherStyles ids={others} />
     </aside>
   );
 }

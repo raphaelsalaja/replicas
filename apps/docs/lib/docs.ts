@@ -1,6 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { extras, type Part } from "./extras";
+import { hasComponent } from "./fidelity";
+import type { StyleId } from "./styles";
 
 const uiSrc = path.join(process.cwd(), "../../packages/ui/src");
 const sdkDocs = path.join(process.cwd(), "node_modules/@ui-sdk/react/docs/components");
@@ -36,6 +38,12 @@ export const getComponents = () => {
   components ??= loadComponents();
   return components;
 };
+
+export async function getStyleComponents(style: StyleId) {
+  const components = await getComponents();
+  const has = await Promise.all(components.map(({ slug }) => hasComponent(style, slug)));
+  return components.filter((_, index) => has[index]);
+}
 
 async function loadComponents(): Promise<ComponentDoc[]> {
   const files = (await readdir(uiSrc)).filter((file) => file.endsWith(".tsx") && !skipped.has(file));

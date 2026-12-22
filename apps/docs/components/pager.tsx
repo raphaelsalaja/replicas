@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { getNeighbours } from "@/lib/navigation";
+import type { StyleId } from "@/lib/styles";
 import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
 
-export async function Pager({ href }: { href: string }) {
-  const { previous, next } = await getNeighbours(href);
+export async function Pager({ style, href }: { style: StyleId; href: string }) {
+  const { previous, next } = await getNeighbours(style, href);
   if (!previous && !next) return null;
 
   return (
