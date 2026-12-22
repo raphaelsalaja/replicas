@@ -2,35 +2,22 @@
 
 import {
   Autocomplete,
-  Banner,
-  Breadcrumbs,
   Button,
-  ButtonGroup,
-  Card,
   Checkbox,
   CheckboxGroup,
   Collapsible,
   Combobox,
-  CommandPalette,
-  DataTable,
   Dialog,
-  Empty,
   Fieldset,
-  InputGroup,
-  Kbd,
   Menu,
-  Pagination,
   Popover,
   Select,
-  SettingsLayout,
-  Table,
   Tabs,
-  TagInput,
   Toast,
   Toolbar,
   Tooltip,
 } from "@replicas/ui";
-import { type CSSProperties, type ReactNode, useState } from "react";
+import { type CSSProperties, } from "react";
 
 // What each kumo-ui.com example holds, rebuilt from the replicas' own parts.
 
@@ -69,69 +56,12 @@ const icons = {
   filter: phosphor("M200,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H192A8,8,0,0,1,200,136Zm32-56H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16Zm-80,96H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z"),
 };
 
-const sized = (icon: ReactNode, size: number, style?: CSSProperties) => (
-  <span style={{ display: "flex", flexShrink: 0, width: size, height: size, ...style }}>{icon}</span>
-);
-
-export const BannerSpecimen = () => (
-  <div style={{ width: 519.25 }}>
-    <Banner.Root variant="info">
-      <Banner.Icon>{icons.info}</Banner.Icon>
-      <Banner.Content>
-        <Banner.Title>Update available</Banner.Title>
-        <Banner.Description>A new version is ready to install.</Banner.Description>
-      </Banner.Content>
-    </Banner.Root>
-  </div>
-);
-
-export const ButtonGroupSpecimen = () => (
-  <ButtonGroup>
-    <Button variant="primary">Deploy</Button>
-    <Button variant="primary" iconOnly aria-label="More deploy options">
-      {icons.caret}
-    </Button>
-  </ButtonGroup>
-);
-
-export const CardSpecimen = () => (
-  <Card.Root style={{ width: 250 }}>
-    <Card.Header>
-      <Card.Title>Getting Started</Card.Title>
-    </Card.Header>
-    <Card.Content>
-      <Card.Description>Quick start guide for new users</Card.Description>
-    </Card.Content>
-  </Card.Root>
-);
-
 export const CollapsibleSpecimen = () => (
   <Collapsible.Root>
     <Collapsible.Trigger>What is Kumo?</Collapsible.Trigger>
     <Collapsible.Panel>Kumo is Cloudflare's new design system.</Collapsible.Panel>
   </Collapsible.Root>
 );
-
-export const BreadcrumbsSpecimen = () => (
-  <Breadcrumbs.Root style={{ width: 503.25 }}>
-    <Breadcrumbs.Item>
-      <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    </Breadcrumbs.Item>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Item>
-      <Breadcrumbs.Link href="#">Docs</Breadcrumbs.Link>
-    </Breadcrumbs.Item>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Item>
-      <Breadcrumbs.Page>Breadcrumbs</Breadcrumbs.Page>
-    </Breadcrumbs.Item>
-  </Breadcrumbs.Root>
-);
-
-export const PaginationSpecimen = () => {
-  const [page, setPage] = useState(1);
-  return <Pagination page={page} pageCount={10} onPageChange={setPage} />;
-};
 
 const fruits = ["Apple", "Banana", "Cherry"];
 
@@ -170,56 +100,6 @@ export const ComboboxSpecimen = () => (
   </Combobox.Root>
 );
 
-export const TagInputSpecimen = () => (
-  <div style={{ width: 359.11 }}>
-    <TagInput aria-label="Recipients" items={["ava@cloudflare.com"]} defaultValue={["ava@cloudflare.com"]} placeholder="name@example.com" keepPlaceholder />
-  </div>
-);
-
-const mails = [
-  { id: "1", subject: "Kumo v1.0.0 released", from: "Visal In", date: "5 seconds ago" },
-  { id: "2", subject: "New Job Offer", from: "Cloudflare", date: "10 minutes ago" },
-  { id: "3", subject: "Daily Email Digest", from: "Cloudflare", date: "1 hour ago" },
-];
-
-export const TableSpecimen = () => (
-  <div style={{ width: "max-content" }}>
-    <Table.Root>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head>Subject</Table.Head>
-          <Table.Head>From</Table.Head>
-          <Table.Head>Date</Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        {mails.map((mail) => (
-          <Table.Row key={mail.id}>
-            <Table.Cell>{mail.subject}</Table.Cell>
-            <Table.Cell>{mail.from}</Table.Cell>
-            <Table.Cell>{mail.date}</Table.Cell>
-          </Table.Row>
-        ))}
-      </Table.Body>
-    </Table.Root>
-  </div>
-);
-
-export const DataTableSpecimen = () => (
-  <div style={{ width: "max-content" }}>
-    <DataTable
-      aria-label="Inbox"
-      data={mails}
-      getRowId={(mail) => mail.id}
-      columns={[
-        { id: "subject", header: "Subject", value: (mail) => mail.subject },
-        { id: "from", header: "From", value: (mail) => mail.from },
-        { id: "date", header: "Date", value: (mail) => mail.date },
-      ]}
-    />
-  </div>
-);
-
 export const DialogSpecimen = () => (
   <Dialog.Root>
     <Dialog.Trigger render={<Button>Open Dialog</Button>} />
@@ -244,15 +124,6 @@ export const DialogSpecimen = () => (
   </Dialog.Root>
 );
 
-export const EmptySpecimen = () => (
-  <div style={{ width: 519.25 }}>
-    <Empty.Root>
-      <Empty.Title>No results found</Empty.Title>
-      <Empty.Description>Try adjusting your search or filter to find what you're looking for.</Empty.Description>
-    </Empty.Root>
-  </div>
-);
-
 const channels = ["Email notifications", "SMS notifications", "Push notifications"];
 const row: CSSProperties = { display: "flex", alignItems: "flex-start", gap: 8, fontSize: 14, lineHeight: 1.5 };
 
@@ -271,21 +142,6 @@ export const FieldsetSpecimen = () => (
       Choose how you'd like to receive updates
     </p>
   </Fieldset.Root>
-);
-
-const available = (
-  <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden>
-    <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
-    <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
-  </svg>
-);
-
-export const InputGroupSpecimen = () => (
-  <InputGroup.Root style={{ width: 288 }}>
-    <InputGroup.Input aria-label="Subdomain" defaultValue="kumo" style={{ flex: "none", width: 48.63, paddingRight: 0 }} />
-    <span style={{ color: "var(--text-color-kumo-subtle)" }}>.workers.dev</span>
-    {sized(available, 18, { marginLeft: "auto", marginRight: 8, color: "var(--text-color-kumo-success)" })}
-  </InputGroup.Root>
 );
 
 export const MenuSpecimen = () => (
@@ -340,10 +196,10 @@ export const ToastSpecimen = () => (
 
 export const ToolbarSpecimen = () => (
   <Toolbar.Root aria-label="DNS records" style={{ width: 448 }}>
-    <InputGroup.Root>
-      <InputGroup.Addon>{icons.search}</InputGroup.Addon>
+    <div className="ui-toolbar-field">
+      <span className="ui-toolbar-addon">{icons.search}</span>
       <Toolbar.Input aria-label="Search DNS records" placeholder="Search DNS records" />
-    </InputGroup.Root>
+    </div>
     <Toolbar.Button data-icon-only aria-label="Filter">
       {icons.filter}
     </Toolbar.Button>
@@ -357,164 +213,4 @@ export const AutocompleteSpecimen = () => (
   <Autocomplete.Root items={orchard}>
     <Autocomplete.Input aria-label="Fruit" placeholder="Search fruits…" style={{ width: 519.25 }} />
   </Autocomplete.Root>
-);
-
-type Entry = { value: string; label: string; icon: ReactNode };
-type Group = { value: string; items: Entry[] };
-const groups: Group[] = [
-  {
-    value: "Commands",
-    items: [
-      { value: "create", label: "Create New Project", icon: icons.folder },
-      { value: "settings", label: "Open Settings", icon: icons.gear },
-      { value: "search", label: "Search Files", icon: icons.search },
-    ],
-  },
-  {
-    value: "Pages",
-    items: [
-      { value: "home", label: "Home", icon: icons.house },
-      { value: "dashboard", label: "Dashboard", icon: icons.chart },
-      { value: "users", label: "Users", icon: icons.users },
-    ],
-  },
-];
-const hint: CSSProperties = { display: "flex", alignItems: "center", gap: 8 };
-
-export const CommandPaletteSpecimen = () => (
-  <CommandPalette.Root>
-    <CommandPalette.Trigger render={<Button />}>Open Command Palette</CommandPalette.Trigger>
-    <CommandPalette.Popup items={groups}>
-      <CommandPalette.Input placeholder="Type a command or search..." />
-      <CommandPalette.List>
-        {(group: Group) => (
-          <CommandPalette.Group key={group.value} items={group.items}>
-            <CommandPalette.GroupLabel>{group.value}</CommandPalette.GroupLabel>
-            <CommandPalette.Collection>
-              {(item: Entry) => (
-                <CommandPalette.Item key={item.value} value={item} icon={item.icon}>
-                  {item.label}
-                </CommandPalette.Item>
-              )}
-            </CommandPalette.Collection>
-          </CommandPalette.Group>
-        )}
-      </CommandPalette.List>
-      <CommandPalette.Footer>
-        <span style={hint}>
-          <Kbd>↑↓</Kbd>
-          <span>Navigate</span>
-        </span>
-        <span style={hint}>
-          <Kbd>↵</Kbd>
-          <span>Select</span>
-        </span>
-      </CommandPalette.Footer>
-    </CommandPalette.Popup>
-  </CommandPalette.Root>
-);
-
-const line = "var(--color-kumo-line)";
-const faded: CSSProperties = { opacity: 0.4 };
-const subitem: CSSProperties = { gap: 8 };
-const beta = (
-  <span
-    style={{
-      display: "inline-flex",
-      alignItems: "center",
-      padding: "2px 6px",
-      border: `1px dashed ${line}`,
-      borderRadius: 9999,
-      color: "var(--text-color-kumo-strong)",
-      fontSize: 11,
-      lineHeight: 1,
-    }}
-  >
-    Beta
-  </span>
-);
-const tail = (turned?: boolean) => sized(icons.rightBold, 12, { ...faded, marginLeft: "auto", rotate: turned ? "90deg" : undefined });
-const entry = (label: string, icon: ReactNode, rest?: ReactNode, active?: boolean) => (
-  <SettingsLayout.NavItem href="#" icon={icon} active={active}>
-    <span>{label}</span>
-    {rest}
-  </SettingsLayout.NavItem>
-);
-
-export const SettingsLayoutSpecimen = () => (
-  <SettingsLayout.Root style={{ height: 538, borderRadius: 0, boxShadow: "none" }}>
-    <SettingsLayout.Nav style={{ position: "relative" }}>
-      <div
-        style={{
-          boxSizing: "border-box",
-          display: "flex",
-          flexShrink: 0,
-          alignItems: "center",
-          height: 58,
-          margin: "-12px -14px 12px",
-          padding: "0 12px",
-          borderBottom: `1px solid ${line}`,
-        }}
-      >
-        <div style={{ display: "flex", flex: 1, alignItems: "center", gap: 8, padding: "8px 12px", fontSize: 13, fontWeight: 500, lineHeight: 1.4286 }}>
-          {sized(icons.cube, 16, { color: "var(--text-color-kumo-brand)" })}
-          <span>Company</span>
-          {sized(icons.updown, 16, { marginLeft: "auto", color: "var(--text-color-kumo-subtle)" })}
-        </div>
-      </div>
-      <SettingsLayout.NavGroup style={{ paddingBottom: 12 }}>
-        <SettingsLayout.NavItem
-          href="#"
-          icon={icons.search}
-          style={{ boxShadow: "0 0 0 1px var(--color-kumo-line)", color: "var(--text-color-kumo-default)" }}
-        >
-          <span>Quick search…</span>
-        </SettingsLayout.NavItem>
-      </SettingsLayout.NavGroup>
-      <SettingsLayout.NavGroup>
-        {entry("Home", icons.house, null, true)}
-        {entry("Analytics & Logs", icons.bars)}
-        {entry("Domains", icons.globe)}
-      </SettingsLayout.NavGroup>
-      <SettingsLayout.NavGroup>
-        <SettingsLayout.NavLabel>Build</SettingsLayout.NavLabel>
-        {entry("Compute", icons.code, tail(true))}
-        <div style={{ position: "relative", display: "flex", flexDirection: "column", rowGap: 1, margin: "-1px 0 0", paddingLeft: 28 }}>
-          <i style={{ position: "absolute", inset: "1px auto 1px 19px", width: 1, background: line }} />
-          <SettingsLayout.NavItem href="#" style={subitem}>
-            <span>Workers & Pages</span>
-            {tail()}
-          </SettingsLayout.NavItem>
-          <SettingsLayout.NavItem href="#" style={subitem}>
-            <span>Durable Objects</span>
-          </SettingsLayout.NavItem>
-          <SettingsLayout.NavItem href="#" style={subitem}>
-            <span>Containers</span>
-            {beta}
-          </SettingsLayout.NavItem>
-        </div>
-        {entry("Storage", icons.database)}
-      </SettingsLayout.NavGroup>
-      <SettingsLayout.NavGroup>
-        <SettingsLayout.NavLabel>Protect & Connect</SettingsLayout.NavLabel>
-        {entry("Security", icons.shield)}
-        {entry("Zero Trust", icons.lock, <span style={{ display: "flex", marginLeft: -2 }}>{beta}</span>)}
-      </SettingsLayout.NavGroup>
-      <div style={{ position: "absolute", inset: "auto -1px 0 0", boxSizing: "border-box", height: 48, borderTop: `1px solid ${line}`, background: "var(--color-kumo-base) padding-box" }}>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="var(--text-color-kumo-subtle)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{ position: "absolute", left: 19, top: 14.5, width: 18, height: 18 }}
-          aria-hidden
-        >
-          <path d="M21.25 6.72v10.56a2.97 2.97 0 0 1-2.97 2.97H5.72a2.97 2.97 0 0 1-2.97-2.97V6.72a2.97 2.97 0 0 1 2.97-2.97h12.56a2.97 2.97 0 0 1 2.97 2.97" />
-          <path d="M6.25 7.25v9.5" />
-        </svg>
-      </div>
-    </SettingsLayout.Nav>
-  </SettingsLayout.Root>
 );

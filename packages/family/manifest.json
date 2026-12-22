@@ -7,20 +7,7 @@
   "input": {
     "size": ["small", "medium", "large"]
   },
-  "input-group": {
-    "size": ["small", "medium", "large"]
-  },
   "badge": {
     "variant": ["default"]
-  },
-  "text": {
-    "variant": ["title", "heading", "body", "paragraph", "caption"],
-    "tone": ["default", "muted", "danger"]
-  },
-  "banner": {
-    "variant": ["info", "success", "warning", "danger"]
-  },
-  "link": {
-    "variant": ["muted"]
   }
 }

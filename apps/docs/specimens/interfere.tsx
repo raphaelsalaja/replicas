@@ -4,30 +4,20 @@ import {
   Avatar,
   Badge,
   Button,
-  Card,
   Checkbox,
-  CodeBlock,
   Collapsible,
-  CommandPalette,
   ContextMenu,
   Dialog,
   Drawer,
   Input,
-  InputGroup,
-  Kbd,
   Menu,
   OtpField,
   Popover,
   RadioGroup,
   ScrollArea,
   Select,
-  Skeleton,
-  Spinner,
   Switch,
-  Table,
   Tabs,
-  Text,
-  Textarea,
   Toast,
   Toggle,
   ToggleGroup,
@@ -155,12 +145,6 @@ const sized = (icon: ReactNode, size: number, style?: CSSProperties) => (
 
 const body: CSSProperties = { margin: 0, fontSize: "var(--font-size-small)", fontWeight: "var(--font-weight-normal)", lineHeight: "20px" };
 
-export const CardSpecimen = () => (
-  <Card.Root style={{ width: 234.66, padding: 16 }}>
-    <p style={body}>Subtle</p>
-  </Card.Root>
-);
-
 const frameworks = [
   { value: "react", label: "React" },
   { value: "vue", label: "Vue" },
@@ -205,36 +189,6 @@ export const MenuSpecimen = () => (
       <Menu.Item style={{ color: "var(--tomato-a11)" }}>Delete</Menu.Item>
     </Menu.Popup>
   </Menu.Root>
-);
-
-const issues = [
-  ["Checkout fails with an expired card", "Active", "38", "2 days ago"],
-  ["Search results load twice", "In Recovery", "112", "5 days ago"],
-  ["Invite link opens the wrong workspace", "Needs attention", "9", "1 week ago"],
-  ["Avatar upload times out", "Resolved", "4", "3 weeks ago"],
-];
-
-export const TableSpecimen = () => (
-  <div style={{ width: 728 }}>
-    <Table.Root>
-      <Table.Header>
-        <Table.Row>
-          {["Problem", "Status", "Sessions", "First seen"].map((name) => (
-            <Table.Head key={name}>{name}</Table.Head>
-          ))}
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        {issues.map((cells) => (
-          <Table.Row key={cells[0]}>
-            {cells.map((cell) => (
-              <Table.Cell key={cell}>{cell}</Table.Cell>
-            ))}
-          </Table.Row>
-        ))}
-      </Table.Body>
-    </Table.Root>
-  </div>
 );
 
 export const DialogSpecimen = () => (
@@ -352,72 +306,6 @@ export const ToastSpecimen = () => (
   </Toast.Provider>
 );
 
-type Entry = { value: string; label: string; icon: ReactNode; keys: string };
-type Group = { value: string; items: Entry[] };
-const groups: Group[] = [
-  {
-    value: "Navigation",
-    items: [
-      { value: "inbox", label: "Go to inbox", icon: icons.inbox, keys: "GH" },
-      { value: "users", label: "Go to users", icon: icons.users, keys: "GU" },
-      { value: "companies", label: "Go to companies", icon: icons.companies, keys: "GC" },
-      { value: "services", label: "Go to services", icon: icons.services, keys: "GF" },
-    ],
-  },
-  {
-    value: "Settings",
-    items: [
-      { value: "profile", label: "Profile", icon: icons.profile, keys: "GP" },
-      { value: "workspace", label: "Workspace", icon: icons.workspace, keys: "GW" },
-      { value: "team", label: "Team", icon: icons.team, keys: "GT" },
-    ],
-  },
-  { value: "Help", items: [{ value: "help", label: "Open Help Center", icon: icons.help, keys: "GS" }] },
-];
-
-const hint = (keys: ReactNode, label: string) => (
-  <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-    <span style={{ display: "flex", gap: 2 }}>{keys}</span>
-    <span>{label}</span>
-  </span>
-);
-
-export const CommandPaletteSpecimen = () => (
-  <CommandPalette.Root>
-    <CommandPalette.Trigger render={<Button />}>Search</CommandPalette.Trigger>
-    <CommandPalette.Popup items={groups}>
-      <CommandPalette.Input placeholder="Type a command or search…" />
-      <CommandPalette.List>
-        {(group: Group) => (
-          <CommandPalette.Group key={group.value} items={group.items}>
-            <CommandPalette.GroupLabel>{group.value}</CommandPalette.GroupLabel>
-            <CommandPalette.Collection>
-              {(item: Entry) => (
-                <CommandPalette.Item
-                  key={item.value}
-                  value={item}
-                  icon={item.icon}
-                  shortcut={[...item.keys].map((key) => (
-                    <Kbd key={key}>{key}</Kbd>
-                  ))}
-                >
-                  {item.label}
-                </CommandPalette.Item>
-              )}
-            </CommandPalette.Collection>
-          </CommandPalette.Group>
-        )}
-      </CommandPalette.List>
-      <CommandPalette.Footer>
-        {hint([<Kbd key="up">↑</Kbd>, <Kbd key="down">↓</Kbd>], "Navigate")}
-        {hint(<Kbd>{sized(icons.enter, 12)}</Kbd>, "Select")}
-        {hint(<Kbd style={{ padding: "0 6px 1px", textTransform: "lowercase" }}>esc</Kbd>, "Close")}
-        {sized(icons.logo, 28, { alignItems: "center", boxSizing: "border-box", height: 14, width: 18.67, margin: "0 4.67px 0 auto", color: "var(--gray-a7)" })}
-      </CommandPalette.Footer>
-    </CommandPalette.Popup>
-  </CommandPalette.Root>
-);
-
 export const ScrollAreaSpecimen = () => (
   <ScrollArea.Root style={{ width: 728, height: 192 }}>
     <ScrollArea.Viewport>
@@ -526,16 +414,6 @@ export const BadgeSizesSpecimen = () => (
   </div>
 );
 
-export const CardSurfacesSpecimen = () => (
-  <div style={{ display: "flex", gap: 12 }}>
-    {["strong", "container"].map((variant) => (
-      <Card.Root key={variant} variant={variant} style={{ width: 234.66, padding: 16 }}>
-        <p style={body}>{variant}</p>
-      </Card.Root>
-    ))}
-  </div>
-);
-
 export const TabsUnderlineSpecimen = () => (
   <div style={{ width: 728 }}>
     <Tabs.Root defaultValue="overview">
@@ -636,23 +514,6 @@ export const InputVariantsSpecimen = () => (
   </div>
 );
 
-export const InputGroupSpecimen = () => (
-  <div style={{ ...column, width: 320 }}>
-    <InputGroup.Root size="lg">
-      <InputGroup.Addon>https://</InputGroup.Addon>
-      <InputGroup.Input placeholder="example.com" />
-    </InputGroup.Root>
-    <InputGroup.Root size="lg">
-      <InputGroup.Input defaultValue="30" />
-      <InputGroup.Addon>seconds</InputGroup.Addon>
-    </InputGroup.Root>
-    <InputGroup.Root size="lg">
-      <InputGroup.Addon>{icons.search}</InputGroup.Addon>
-      <InputGroup.Input placeholder="Search…" />
-    </InputGroup.Root>
-  </div>
-);
-
 export const SelectSizesSpecimen = () => (
   <div style={{ ...column, width: 320 }}>
     {["sm", "md", "xl"].map((size) => (
@@ -698,14 +559,6 @@ export const SelectOpenSpecimen = () => (
   </div>
 );
 
-export const SpinnerSizesSpecimen = () => (
-  <div style={inline}>
-    {["12", "20", "24"].map((size) => (
-      <Spinner key={size} size={size} />
-    ))}
-  </div>
-);
-
 const photo = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23999'/%3E%3C/svg%3E";
 
 export const AvatarSizesSpecimen = () => (
@@ -718,17 +571,6 @@ export const AvatarSizesSpecimen = () => (
     <Avatar.Root size="xl" shape="square">
       <Avatar.Image src={photo} alt="Jakub Krehel" />
     </Avatar.Root>
-  </div>
-);
-
-export const KbdSizesSpecimen = () => (
-  <div style={inline}>
-    <Kbd size="md">K</Kbd>
-    <Kbd size="md">Backspace</Kbd>
-    <Kbd variant="inverted">K</Kbd>
-    <Kbd variant="inverted" size="md">
-      K
-    </Kbd>
   </div>
 );
 
@@ -745,73 +587,6 @@ export const CheckboxStatesSpecimen = () => (
     <Checkbox disabled aria-label="Disabled" />
     <Checkbox disabled defaultChecked aria-label="Disabled checked" />
     <Checkbox disabled defaultChecked="indeterminate" aria-label="Disabled indeterminate" />
-  </div>
-);
-
-export const SkeletonShapesSpecimen = () => (
-  <div style={{ ...column, width: 728 }}>
-    <Skeleton variant="circle" width={40} height={40} />
-    <Skeleton variant="block" width="100%" height={32} />
-    <Skeleton variant="card" width="100%" height={64} />
-  </div>
-);
-
-export const TextareaVariantsSpecimen = () => (
-  <div style={{ ...column, width: 728 }}>
-    <Textarea variant="ghost" placeholder="Ghost" />
-    <Textarea size="sm" placeholder="Small" />
-    <Textarea size="lg" placeholder="Large" />
-    <Textarea size="xl" placeholder="Extra Large" />
-    <Textarea placeholder="Disabled" disabled />
-    <Textarea placeholder="Invalid" aria-invalid />
-  </div>
-);
-
-export const TextScaleSpecimen = () => (
-  <div style={{ ...column, alignItems: "flex-start" }}>
-    {["heading-1", "heading-2", "heading-3", "heading-4", "heading-5", "heading-6", "body-lg", "body-sm"].map((variant) => (
-      <Text key={variant} variant={variant}>
-        {variant}
-      </Text>
-    ))}
-  </div>
-);
-
-export const TextCaptionsSpecimen = () => (
-  <div style={{ ...column, alignItems: "flex-start" }}>
-    {["caption-lg", "caption-base", "caption-sm", "caption-xs"].map((variant) => (
-      <Text key={variant} variant={variant}>
-        {variant}
-      </Text>
-    ))}
-  </div>
-);
-
-const app = `import { InterfereProvider } from "@interfere/react/provider";
-
-import { Dashboard } from "./dashboard";
-
-export function App() {
-  return (
-    <InterfereProvider>
-      <Dashboard />
-    </InterfereProvider>
-  );
-}`;
-
-export const CodeBlockSpecimen = () => (
-  <div style={{ width: 728 }}>
-    <CodeBlock.Root language="tsx">
-      <CodeBlock.Header>
-        <CodeBlock.Title>app.tsx</CodeBlock.Title>
-        <CodeBlock.Actions>
-          <CodeBlock.Copy value={app} />
-        </CodeBlock.Actions>
-      </CodeBlock.Header>
-      <CodeBlock.Content lineNumbers highlight>
-        {app}
-      </CodeBlock.Content>
-    </CodeBlock.Root>
   </div>
 );
 

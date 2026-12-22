@@ -61,7 +61,6 @@ const title = 's-internal-text-field[name="title"] div.input-wrapper';
 const storeMenu = "button[aria-controls]:has(s-avatar)";
 const addCustomer = 's-internal-button[variant="primary"]:has-text("Add customer")';
 const addDefinition = 's-internal-button[variant="secondary"]:has-text("Add definition")';
-const shopLink = 's-internal-link[href="https://www.shopify.com/shop"] a.link';
 const inventorySwitch = 's-internal-switch[label="Inventory tracked"]';
 const contactChoice = 's-choice-list[name="customerContactMethod"]';
 
@@ -124,10 +123,6 @@ const html = `<!doctype html>
 <s-text-area label="Description" placeholder="Describe" rows="3" id="f-area"></s-text-area>
 <s-progress value="48" max="100" id="progress"></s-progress>
 </div>
-<s-banner heading="Order archived" tone="info" id="banner-info">This order was archived.</s-banner>
-<s-banner heading="Payment captured" tone="success" id="banner-success">The payment was captured.</s-banner>
-<s-banner heading="Shipping rates" tone="warning" id="banner-warning">Some rates could not load.</s-banner>
-<s-banner heading="Failed" tone="critical" id="banner-critical">The store could not be saved.</s-banner>
 <div class="row">
 <s-text-field label="Weight" prefix="≈" suffix="kg" details="Used to calculate shipping" id="f-affix"></s-text-field>
 <s-number-field label="Quantity" value="3" id="f-number"></s-number-field>
@@ -147,9 +142,6 @@ const harness = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
 const themes = ["light" as const];
 const ready = { waitFor: "#b-primary button.button" };
 const runtime = { url: harness, setup: [ready, { wait: 500 }] };
-// Polaris runs its animations inside shadow roots, which document.getAnimations() doesn't reach.
-const still =
-  "(function hold(root) { root.getAnimations().forEach((animation) => { try { animation.pause(); animation.playbackRate = 0; animation.currentTime = 0; } catch {} }); root.querySelectorAll('*').forEach((el) => el.shadowRoot && hold(el.shadowRoot)); })(document)";
 const content = ["width", "height"];
 const inner = ["min-height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap"];
 const padding = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
@@ -188,58 +180,13 @@ const badge = (tone: string, ref: Ref = runtime, host = `#badge-${tone}`): Targe
   parts: [{ name: "Badge", reference: `${host} div.badge`, replica: ".ui-badge" }],
 });
 
-const banner = (tone: string, ref: Ref = runtime, host = `#banner-${tone}`): Target => ({
-  slug: "banner",
-  state: tone,
-  themes,
-  reference: ref,
-  // The harness banners carry Polaris's tone icon, so their replicas do too.
-  replica: { url: ref === runtime ? `/fixture/banner?specimen=${tone[0].toUpperCase()}${tone.slice(1)}Banner` : `/fixture/banner?variant=${tone}` },
-  parts: [
-    { name: "Banner", reference: `${host} div.banner`, replica: ".ui-banner", ignore: [...content, ...padding] },
-    { name: "Body", reference: `${host} div.body`, replica: ".ui-banner", ignore: [...content, "background-color", ...radius, "row-gap", "column-gap"] },
-    ...(ref === runtime ? [{ name: "Title", reference: `${host} div.banner h2`, replica: ".ui-banner-title", ignore: content }] : []),
-  ],
-});
-
 const productsPage = page(products, addProduct);
 const createPage = page(create, title);
 const generalPage = page(general, viewBenefits);
 const customersPage = page(customers, `${addCustomer} button.button:visible`);
 const checkoutPage = page(checkout, `${contactChoice} input.radio`);
-const notificationsPage = page(notifications, 's-internal-banner[tone="info"] div.banner');
-
-const spec = (value: unknown) => encodeURIComponent(JSON.stringify(value));
-const sections = [
-  {
-    title: "Business details",
-    description: "Business entity used for financial products, markets, apps, and taxes in this shop",
-    rows: [{ label: "Store - entity", hint: "Ireland" }],
-  },
-  {
-    title: "Store contact details",
-    rows: [
-      { label: "Store", hint: "owner@example.com · No phone number" },
-      { label: "Store address", hint: "Ireland" },
-    ],
-  },
-  { title: "Store defaults", rows: [{ label: "Currency display", hint: "To manage the currencies customers see, go to Markets" }] },
-];
-const settings = `/fixture/settings?spec=${spec({ width: 784, sections })}`;
-const layout = `/fixture/settings-layout?spec=${spec({
-  height: 720,
-  title: "My Store",
-  nav: [{ items: ["General", "Plan", "Billing", "Users", "Payments", "Checkout"].map((label) => ({ label, active: label === "General" || undefined })) }],
-  sections: sections.slice(0, 1),
-})}`;
-const navLink = (path: string) => `nav[aria-label="Shop settings menu"] a[href$="/settings/${path}"]`;
-const navItem = (name: string) => `.ui-settings-layout-nav-item:has-text("${name}")`;
-const nthSection = (n: number) => `.ui-settings-section:nth-child(${n})`;
-const labelWeight = ["font-weight"];
 const unitSelect = 's-internal-select[name="currency.unitSystem"]';
 const offCheckbox = ".Polaris-Checkbox:has(input:not(:checked))";
-const pages = "/fixture/pagination?page=4&pageCount=12";
-const previous = "#f-page button.pagination-button >> nth=0";
 const tab = (ref: Ref, host: string): Ref => ({ url: ref.url, setup: [...ref.setup, { tabTo: host }, { wait: 300 }] });
 const tabReplica = (url: string, selector: string) => ({ url, setup: [{ tabTo: selector }, { wait: 300 }] });
 
@@ -252,55 +199,6 @@ export default {
   env: ["SHOPIFY_STORE"],
   theme: { mode: "media" },
   targets: [
-    {
-      slug: "settings",
-      state: "rest",
-      themes,
-      reference: generalPage,
-      replica: { url: settings },
-      parts: [
-        { name: "Header", reference: "#business-details div.header-inline-start", replica: `${nthSection(1)} .ui-settings-header` },
-        { name: "Title", reference: "#business-details h2.heading", replica: `${nthSection(1)} .ui-settings-title` },
-        { name: "Description", reference: "#business-details div.section-subheading", replica: `${nthSection(1)} .ui-settings-description` },
-        { name: "Group", reference: "#store-details section.level-2", replica: `${nthSection(2)} .ui-settings-group` },
-        { name: "Row", reference: '#store-details [role="listitem"]:last-child [class*="SettingsItem__wrapper"]', replica: `${nthSection(2)} .ui-settings-row:last-child` },
-        { name: "First row", reference: '#store-details [role="listitem"]:first-child [class*="SettingsItem__wrapper"]', replica: `${nthSection(2)} .ui-settings-row:first-child` },
-        { name: "Single row", reference: '#currency [role="listitem"] [class*="SettingsItem__wrapper"]', replica: `${nthSection(3)} .ui-settings-row` },
-        { name: "Divider", reference: '#store-details [class*="_ListDivider"] hr', replica: `${nthSection(2)} .ui-settings-row:last-child::before` },
-        { name: "Label", reference: '#currency [role="listitem"] span.Polaris-Text--root', replica: `${nthSection(3)} .ui-settings-label` },
-        { name: "Hint", reference: '#currency [class*="SettingsItem__Subtitle"]', replica: `${nthSection(3)} .ui-settings-hint`, ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      state: "rest",
-      themes,
-      reference: generalPage,
-      replica: { url: layout },
-      parts: [
-        { name: "Nav", reference: 'nav[aria-label="Shop settings menu"]', replica: ".ui-settings-layout-nav", ignore: ["height", "padding-top", "padding-bottom"] },
-        { name: "NavItem content", reference: `${navLink("plan")} > div`, replica: navItem("Plan"), ignore: labelWeight },
-        { name: "Panel", reference: "main#AppFrameMain", replica: ".ui-settings-layout-content", ignore: ["height", ...padding, "transition"] },
-        { name: "Column", reference: "s-internal-page div.page-content", replica: ".ui-settings-layout-content > .ui-settings", ignore: ["height"] },
-        { name: "Title", reference: "s-internal-page h1.page-heading", replica: ".ui-settings-layout-title" },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      state: "item-focus-visible",
-      themes,
-      reference: { url: general, setup: [...generalPage.setup, { tabTo: navLink("plan") }, { wait: 300 }] },
-      replica: { url: layout, setup: [{ tabTo: navItem("Plan") }, { wait: 300 }] },
-      parts: [{ name: "NavItem content", reference: `${navLink("plan")} > div`, replica: navItem("Plan"), ignore: labelWeight }],
-    },
-    {
-      slug: "settings-layout",
-      state: "item-active",
-      themes,
-      reference: generalPage,
-      replica: { url: layout },
-      parts: [{ name: "NavItem content", reference: `${navLink("general")} > div`, replica: navItem("General"), ignore: labelWeight }],
-    },
     ...button("primary", customersPage, addCustomer, "variant=primary&children=Add%20customer"),
     {
       slug: "button",
@@ -358,14 +256,6 @@ export default {
       parts: [{ name: "Checked", reference: "#radio input.radio:checked", replica: ".ui-radio-group-item[data-checked]" }],
     },
     {
-      slug: "textarea",
-      state: "focus-visible",
-      themes,
-      reference: tab(runtime, "#f-area"),
-      replica: tabReplica("/fixture/textarea?placeholder=Describe&rows=3", ".ui-textarea"),
-      parts: [{ name: "Textarea", reference: "#f-area div.input-wrapper", replica: ".ui-textarea", ignore: ["height", "padding-top", "padding-bottom"] }],
-    },
-    {
       slug: "input",
       state: "focus-visible",
       themes,
@@ -391,14 +281,6 @@ export default {
       reference: tab(generalPage, `${offCheckbox} input`),
       replica: tabReplica("/fixture/checkbox", ".ui-checkbox"),
       parts: [{ name: "Checkbox", reference: `${offCheckbox} .Polaris-Checkbox__Backdrop`, replica: ".ui-checkbox" }],
-    },
-    {
-      slug: "link",
-      state: "focus-visible",
-      themes,
-      reference: tab(checkoutPage, 's-internal-link[href="https://www.shopify.com/shop"]'),
-      replica: tabReplica("/fixture/link?children=Markets&href=%23", ".ui-link"),
-      parts: [{ name: "Link", reference: shopLink, replica: ".ui-link", ignore: content }],
     },
     ...button("secondary", createPage, addDefinition, "variant=secondary&children=Add%20definition", true),
     ...button("tertiary", generalPage, 's-internal-button[variant="tertiary"]:has-text("View benefits")', "variant=tertiary&children=View%20benefits"),
@@ -498,73 +380,12 @@ export default {
     badge("warning"),
     badge("critical"),
     {
-      slug: "tag",
-      state: "rest",
-      themes,
-      reference: createPage,
-      replica: { url: "/fixture/tag?children=Add%20tags" },
-      parts: [{ name: "Tag", reference: 's-clickable-chip[aria-label="Tags"] div.clickable-chip', replica: ".ui-tag", ignore: ["padding-left"] }],
-    },
-    {
       slug: "avatar",
       state: "base",
       themes,
       reference: generalPage,
       replica: { url: "/fixture/avatar" },
       parts: [{ name: "Avatar", reference: 's-avatar[size="base"] span.avatar', replica: ".ui-avatar", compareWidth: true, ignore: ["background-color", "color"] }],
-    },
-    {
-      slug: "spinner",
-      state: "base",
-      themes,
-      // The ring never stops turning, so both sides are held at its first frame, even if something plays it again.
-      reference: { url: harness, setup: [ready, { wait: 500 }, { evaluate: still }, { wait: 100 }] },
-      replica: { url: "/fixture/spinner", setup: [{ waitFor: ".ui-spinner" }, { wait: 300 }, { evaluate: still }, { wait: 100 }] },
-      parts: [
-        { name: "Spinner", reference: "#spinner span.spinner", replica: ".ui-spinner", compareWidth: true },
-        // Polaris's ring is an svg element and the replica's the same svg as a background. The drawing is compared as the spinner's icon.
-        { name: "Ring", reference: "#spinner span.spinner > svg", replica: ".ui-spinner::before", ignore: ["background-image", "background-position", "background-size", "background-repeat"] },
-      ],
-    },
-    {
-      slug: "link",
-      state: "rest",
-      themes,
-      reference: checkoutPage,
-      replica: { url: "/fixture/link?children=Markets" },
-      parts: [{ name: "Link", reference: shopLink, replica: ".ui-link", ignore: content }],
-    },
-    {
-      slug: "link",
-      state: "hover",
-      themes,
-      reference: { url: checkout, setup: [...checkoutPage.setup, { hover: shopLink }, { wait: 400 }] },
-      replica: { url: "/fixture/link?children=Markets", setup: [{ hover: ".ui-link" }, { wait: 400 }] },
-      parts: [{ name: "Link", reference: shopLink, replica: ".ui-link", ignore: content }],
-    },
-    banner("info", notificationsPage, 's-internal-banner[tone="info"]'),
-    banner("success"),
-    banner("warning"),
-    banner("critical"),
-    {
-      slug: "card",
-      state: "rest",
-      themes,
-      reference: createPage,
-      replica: { url: "/fixture/card" },
-      parts: [{ name: "Card", reference: 's-internal-section:has(s-internal-text-field[name="title"]) div.card', replica: ".ui-card", ignore: [...content, ...padding, "row-gap", "column-gap"] }],
-    },
-    {
-      slug: "table",
-      state: "rest",
-      themes,
-      reference: createPage,
-      replica: { url: "/fixture/table" },
-      parts: [
-        { name: "Head", reference: ".Polaris-Table-TableHeadingCell:not(.Polaris-Table-TableHeadingCell__Reserved)", replica: ".ui-table-head", ignore: content },
-        { name: "Cell", reference: ".Polaris-Table-TableCell", replica: ".ui-table-cell", ignore: [...content, ...padding, "min-height", "font-size", "line-height", "font-weight", "letter-spacing", "color"] },
-        { name: "Content", reference: ".Polaris-Table-TableCell__TableCellContent", replica: ".ui-table-cell", ignore: [...content, "min-height", "corner-shape", "background-color", "border-bottom-width", "border-bottom-style", "border-bottom-color"] },
-      ],
     },
     {
       slug: "tabs",
@@ -590,14 +411,6 @@ export default {
       ],
     },
     {
-      slug: "textarea",
-      state: "rest",
-      themes,
-      reference: runtime,
-      replica: { url: "/fixture/textarea?placeholder=Describe&rows=3" },
-      parts: [{ name: "Textarea", reference: "#f-area div.input-wrapper", replica: ".ui-textarea", ignore: ["height", "padding-top", "padding-bottom"] }],
-    },
-    {
       slug: "progress",
       state: "rest",
       themes,
@@ -619,30 +432,11 @@ export default {
       ],
     },
     {
-      slug: "label",
-      state: "rest",
-      themes,
-      reference: runtime,
-      replica: { url: "/fixture/label?children=Weight" },
-      parts: [{ name: "Label", reference: "#f-affix label.label", replica: ".ui-label" }],
-    },
-    {
       slug: "fieldset",
       state: "rest",
       themes,
       reference: runtime,
       parts: [{ name: "Legend", reference: "#f-multi div.choice-list-label", replica: ".ui-fieldset-legend" }],
-    },
-    {
-      slug: "input-group",
-      state: "rest",
-      themes,
-      reference: runtime,
-      replica: { url: "/fixture/input-group?specimen=InputGroup" },
-      parts: [
-        { name: "Group", reference: "#f-affix div.input-wrapper", replica: ".ui-input-group" },
-        { name: "Addon", reference: "#f-affix div.connected-right span", replica: ".ui-input-group-addon >> nth=1" },
-      ],
     },
     {
       slug: "number-field",
@@ -660,60 +454,12 @@ export default {
       parts: [{ name: "Popup", reference: "#f-modal dialog.modal", replica: ".ui-alert-dialog-popup", compareWidth: true, ignore: ["height"] }],
     },
     {
-      slug: "pagination",
-      state: "rest",
-      themes,
-      reference: runtime,
-      replica: { url: pages },
-      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0" }],
-    },
-    {
-      slug: "pagination",
-      state: "hover",
-      themes,
-      reference: { url: harness, setup: [ready, { wait: 500 }, { hover: previous }, { wait: 600 }] },
-      replica: { url: pages, setup: [{ hover: ".ui-pagination-button[data-direction] >> nth=0" }, { wait: 600 }] },
-      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0" }],
-    },
-    {
-      slug: "pagination",
-      state: "focus-visible",
-      themes,
-      reference: tab(runtime, "#f-page"),
-      replica: tabReplica(pages, ".ui-pagination-button[data-direction] >> nth=0"),
-      parts: [{ name: "Previous", reference: previous, replica: ".ui-pagination-button[data-direction] >> nth=0" }],
-    },
-    {
       slug: "separator",
       state: "horizontal",
       themes,
       reference: generalPage,
       replica: { url: "/fixture/separator?orientation=horizontal" },
       parts: [{ name: "Separator", reference: "s-divider hr:visible", replica: ".ui-separator" }],
-    },
-    {
-      slug: "text",
-      state: "body",
-      themes,
-      reference: generalPage,
-      replica: { url: "/fixture/text?children=Body%20text" },
-      parts: [{ name: "Text", reference: "s-internal-paragraph:not([color]) p.paragraph", replica: ".ui-text", ignore: content }],
-    },
-    {
-      slug: "text",
-      state: "heading",
-      themes,
-      reference: createPage,
-      replica: { url: "/fixture/text?variant=heading&children=Inventory" },
-      parts: [{ name: "Text", reference: 's-internal-heading[level="2"]:not([fontsize]) h2.heading', replica: ".ui-text", ignore: content }],
-    },
-    {
-      slug: "text",
-      state: "heading-large",
-      themes,
-      reference: generalPage,
-      replica: { url: "/fixture/text?variant=heading-large&children=Business%20details" },
-      parts: [{ name: "Text", reference: 's-heading[fontsize="large"] h2.heading', replica: ".ui-text", ignore: content }],
     },
     {
       slug: "popover",
@@ -749,14 +495,6 @@ export default {
       reference: page(products, addProduct, [{ click: importButton }, { waitFor: ".Polaris-Modal-Dialog__Modal" }]),
       replica: { url: "/fixture/dialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 800 }] },
       parts: [{ name: "Popup", reference: ".Polaris-Modal-Dialog__Modal", replica: ".ui-dialog-popup", ignore: ["height", ...padding] }],
-    },
-    {
-      slug: "command-palette",
-      state: "open",
-      themes,
-      reference: page(products, addProduct, [{ click: 'button[aria-label="Search"][aria-keyshortcuts]' }, { waitFor: '[class*="_AdminSearch_"]' }]),
-      replica: { setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette" }, { wait: 600 }] },
-      parts: [{ name: "Popup", reference: '[class*="_AdminSearch_"]', replica: ".ui-command-palette", compareWidth: true, ignore: ["height", "display", "position", "flex-direction"] }],
     },
   ],
 } satisfies StyleTargets;

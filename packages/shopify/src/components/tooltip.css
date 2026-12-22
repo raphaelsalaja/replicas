@@ -1,4 +1,22 @@
 [data-style="shopify"] {
+  .ui-tooltip-key {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--p-height-700);
+    height: var(--p-height-700);
+    padding: 0 var(--p-space-200);
+    border-radius: var(--p-border-radius-100);
+    background-color: var(--p-color-bg-surface-tertiary);
+    color: var(--p-color-text-secondary);
+    font-family: var(--p-font-family-sans);
+    font-size: var(--p-font-size-350);
+    font-weight: var(--p-font-weight-medium);
+    line-height: var(--p-height-700);
+    user-select: none;
+  }
+
   .ui-tooltip-popup {
     box-sizing: border-box;
     display: flex;

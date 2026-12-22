@@ -8,13 +8,6 @@
     "variant": ["default", "error"],
     "size": ["xs", "sm", "base", "lg"]
   },
-  "textarea": {
-    "variant": ["default", "error"],
-    "size": ["xs", "sm", "base", "lg"]
-  },
-  "input-group": {
-    "size": ["xs", "sm", "base", "lg"]
-  },
   "select": {
     "size": ["xs", "sm", "base", "lg"]
   },
@@ -49,37 +42,5 @@
       "blue"
     ],
     "features": ["dot"]
-  },
-  "tag": {
-    "features": ["remove"]
-  },
-  "label": {
-    "features": ["optional"]
-  },
-  "link": {
-    "variant": ["inline", "current", "plain"]
-  },
-  "text": {
-    "variant": [
-      "heading",
-      "heading1",
-      "heading2",
-      "heading3",
-      "body",
-      "secondary",
-      "success",
-      "error",
-      "mono",
-      "mono-secondary"
-    ]
-  },
-  "banner": {
-    "variant": ["default", "alert", "error", "secondary"]
-  },
-  "table": {
-    "variant": ["default", "compact"]
-  },
-  "spinner": {
-    "size": ["sm", "base", "lg"]
   }
 }

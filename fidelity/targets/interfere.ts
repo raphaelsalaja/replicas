@@ -12,7 +12,6 @@ const primary = button("primary", "Primary");
 const inputGroup = "main [data-slot=input-group][data-size=md]";
 const box = (label: string) => `main [role=checkbox][aria-labelledby=${label}-label]`;
 const radio = (label: string) => `main [role=radio][aria-labelledby=${label}-label]`;
-const textarea = 'main textarea[placeholder="Medium"] >> nth=0';
 const select = "main [data-slot=select-trigger] >> nth=0";
 const freeze: Step = { evaluate: "document.getAnimations().filter((animation) => animation.timeline === document.timeline).forEach((animation) => { animation.pause(); animation.currentTime = 0; })" };
 // The radio's dot sits beside its fill instead of inside it, so they are nested to be read as one.
@@ -106,13 +105,6 @@ export default {
       reference: { url: `${site}/input` },
       replica: { url: "/fixture/input?size=md&placeholder=Medium" },
       parts: [{ name: "Input", reference: "main [data-slot=input-group][data-size=md]", replica: ".ui-input" }],
-    },
-    {
-      slug: "card",
-      state: "subtle",
-      reference: { url: `${site}/card` },
-      replica: { url: "/fixture/card?specimen=Card" },
-      parts: [{ name: "Card", reference: "main [data-slot=card]", replica: ".ui-card" }],
     },
     {
       slug: "button",
@@ -213,20 +205,6 @@ export default {
       parts: [{ name: "Checked", reference: radio("selected"), replica: ".ui-radio-group-item[data-checked]" }],
     },
     {
-      slug: "textarea",
-      state: "rest",
-      reference: page("textarea", away),
-      replica: { url: "/fixture/textarea?placeholder=Medium", setup: [away] },
-      parts: [{ name: "Textarea", reference: textarea, replica: ".ui-textarea" }],
-    },
-    {
-      slug: "textarea",
-      state: "focus-visible",
-      reference: page("textarea", ...keyboard(textarea)),
-      replica: { url: "/fixture/textarea?placeholder=Medium", setup: keyboard(".ui-textarea") },
-      parts: [{ name: "Textarea", reference: textarea, replica: ".ui-textarea" }],
-    },
-    {
       slug: "select",
       state: "rest",
       reference: page("select", away),
@@ -275,56 +253,11 @@ export default {
       parts: [        { name: "Item", reference: "[role=menu] [role=menuitem][data-highlighted]", replica: ".ui-menu-item[data-highlighted]" }],
     },
     {
-      slug: "table",
-      state: "rest",
-      reference: page("table"),
-      replica: { url: "/fixture/table?specimen=Table" },
-      parts: [
-        { name: "HeaderRow", reference: "main [data-slot=table-header] > tr", replica: ".ui-table-header > .ui-table-row" },
-        { name: "Head", reference: "main [data-slot=table-head] >> nth=0", replica: ".ui-table-head >> nth=0" },
-        { name: "Cell", reference: "main [data-slot=table-cell] >> nth=0", replica: ".ui-table-cell >> nth=0" },
-      ],
-    },
-    {
-      slug: "skeleton",
-      state: "line",
-      reference: page("skeleton", freeze),
-      replica: { url: "/fixture/skeleton?variant=text&width=200px&height=16px", setup: [freeze] },
-      parts: [{ name: "Line", reference: "main [data-slot=skeleton].h-4", replica: ".ui-skeleton" }],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "rest",
-      reference: page("breadcrumb"),
-      replica: { url: "/fixture/breadcrumbs" },
-      parts: [
-        { name: "List", reference: "main [data-slot=breadcrumb-list] >> nth=0", replica: ".ui-breadcrumbs-list" },
-        { name: "Link", reference: "main [data-slot=breadcrumb-link] >> nth=0", replica: ".ui-breadcrumbs-link >> nth=0" },
-        { name: "Separator", reference: "main [data-slot=breadcrumb-separator] >> nth=0", replica: ".ui-breadcrumbs-separator >> nth=0" },
-        { name: "Page", reference: "main [data-slot=breadcrumb-page] >> nth=0", replica: ".ui-breadcrumbs-page" },
-      ],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "link-hover",
-      reference: page("breadcrumb"),
-      replica: { url: "/fixture/breadcrumbs" },
-      force: ["hover"],
-      parts: [{ name: "Link", reference: "main [data-slot=breadcrumb-link] >> nth=0", replica: ".ui-breadcrumbs-link >> nth=0" }],
-    },
-    {
       slug: "tooltip",
       state: "open",
       reference: page("tooltip", { hover: "main [data-slot=tooltip-trigger]" }, { waitFor: "[data-slot=tooltip-content]" }, { wait: 600 }),
       replica: { url: "/fixture/tooltip", setup: [{ hover: ".ui-button" }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
       parts: [{ name: "Popup", reference: "[data-slot=tooltip-content]", replica: ".ui-tooltip-popup" }],
-    },
-    {
-      slug: "kbd",
-      state: "rest",
-      reference: page("kbd"),
-      replica: { url: "/fixture/kbd?children=K" },
-      parts: [{ name: "Kbd", reference: "main kbd >> nth=0", replica: ".ui-kbd" }],
     },
     {
       slug: "dialog",
@@ -368,13 +301,6 @@ export default {
       ],
     },
     {
-      slug: "label",
-      state: "rest",
-      reference: page("label"),
-      replica: { url: "/fixture/label?children=Accept%20terms%20and%20conditions" },
-      parts: [{ name: "Label", reference: "main [data-slot=label] >> nth=0", replica: ".ui-label" }],
-    },
-    {
       slug: "accordion",
       state: "rest",
       reference: page("accordion", away),
@@ -411,27 +337,6 @@ export default {
       reference: page("popover", { click: "main [data-slot=popover-trigger]" }, { waitFor: "[data-slot=popover-content]" }, away, { wait: 600 }),
       replica: { url: "/fixture/popover?specimen=Popover", setup: [{ click: ".ui-button" }, { waitFor: ".ui-popover-popup" }, away, { wait: 600 }] },
       parts: [{ name: "Popup", reference: "[data-slot=popover-content]", replica: ".ui-popover-popup" }],
-    },
-    {
-      slug: "spinner",
-      state: "rest",
-      reference: page("spinner", freeze),
-      replica: { url: "/fixture/spinner?size=16" },
-      parts: [{ name: "Spinner", reference: "main .ld-classic >> nth=1", replica: ".ui-spinner", compareWidth: true, ignore: ["marks", "background-color"] }],
-    },
-    {
-      slug: "command-palette",
-      state: "open",
-      reference: page("command", { click: "main section >> nth=0 >> button >> nth=0" }, { waitFor: "[data-slot=command-dialog-frame]" }, away, { wait: 600 }),
-      replica: { url: "/fixture/command-palette?specimen=CommandPalette", setup: [{ click: ".ui-button" }, { waitFor: ".ui-command-palette" }, away, { wait: 600 }] },
-      parts: [
-        { name: "Popup", reference: "[data-slot=command-dialog-frame]", replica: ".ui-command-palette", ignore: ["transition"] },
-        { name: "Backdrop", reference: "[data-slot=dialog-overlay]", replica: ".ui-command-palette-backdrop" },
-        { name: "Input", reference: "[data-slot=command-input]", replica: ".ui-command-palette-input" },
-        { name: "Group Label", reference: "[cmdk-group-heading] >> nth=0", replica: ".ui-command-palette-group-label >> nth=0" },
-        { name: "Highlighted Item", reference: "[data-slot=command-item] >> nth=0", replica: ".ui-command-palette-item[data-highlighted]" },
-        { name: "Item", reference: "[data-slot=command-item] >> nth=1", replica: ".ui-command-palette-item:not([data-highlighted]) >> nth=0" },
-      ],
     },
     {
       slug: "drawer",
@@ -474,13 +379,6 @@ export default {
         { name: "Scrollbar", reference: "main [data-slot=scroll-area-scrollbar] >> nth=0", replica: ".ui-scroll-area-scrollbar >> nth=0", compareWidth: true },
         { name: "Thumb", reference: "main [data-slot=scroll-area-thumb] >> nth=0", replica: ".ui-scroll-area-thumb >> nth=0", compareWidth: true },
       ],
-    },
-    {
-      slug: "text",
-      state: "rest",
-      reference: page("text"),
-      replica: { url: "/fixture/text?variant=body-base&children=Base%20body%20text" },
-      parts: [{ name: "Text", reference: "main p.text-body-base >> nth=0", replica: ".ui-text" }],
     },
     {
       slug: "button",
@@ -613,16 +511,6 @@ export default {
       ],
     },
     {
-      slug: "card",
-      state: "surfaces",
-      reference: page("card"),
-      replica: specimen("card", "CardSurfaces"),
-      parts: [
-        { name: "Strong", reference: inDemo("Surfaces", "[data-slot=card]", 1), replica: ".ui-card[data-variant=strong]" },
-        { name: "Container", reference: inDemo("Surfaces", "[data-slot=card]", 2), replica: ".ui-card[data-variant=container]" },
-      ],
-    },
-    {
       slug: "tabs",
       state: "underline",
       reference: page("tabs", away),
@@ -739,17 +627,6 @@ export default {
       ],
     },
     {
-      slug: "input-group",
-      state: "rest",
-      reference: page("input", away),
-      replica: specimen("input-group", "InputGroup", away),
-      parts: [
-        { name: "Prefix", reference: inDemo("Prefix and suffix", "[data-slot=input-group]", 0), replica: ".ui-input-group >> nth=0" },
-        { name: "Suffix", reference: inDemo("Prefix and suffix", "[data-slot=input-group]", 1), replica: ".ui-input-group >> nth=1" },
-        { name: "Icon", reference: inDemo("With icon", "[data-slot=input-group]", 0), replica: ".ui-input-group >> nth=2", frame: { reference: `${demo("With icon")} div:has(> [data-slot=input-group])` } },
-      ],
-    },
-    {
       slug: "select",
       state: "sizes",
       reference: page("select", away),
@@ -781,17 +658,6 @@ export default {
       ],
     },
     {
-      slug: "spinner",
-      state: "sizes",
-      reference: page("spinner", freeze),
-      replica: specimen("spinner", "SpinnerSizes", freeze),
-      parts: [
-        { name: "12", reference: "main .ld-classic >> nth=0", replica: ".ui-spinner >> nth=0", compareWidth: true, ignore: ["marks", "background-color"] },
-        { name: "20", reference: "main .ld-classic >> nth=2", replica: ".ui-spinner >> nth=1", compareWidth: true, ignore: ["marks", "background-color"] },
-        { name: "24", reference: "main .ld-classic >> nth=3", replica: ".ui-spinner >> nth=2", compareWidth: true, ignore: ["marks", "background-color"] },
-      ],
-    },
-    {
       slug: "avatar",
       state: "sizes",
       reference: page("avatar"),
@@ -807,18 +673,6 @@ export default {
         { name: "4XL", reference: inDemo("Sizes", "[data-slot=avatar]", 7), replica: ".ui-avatar >> nth=7", compareWidth: true },
         { name: "Square", reference: inDemo("Shapes", "[data-slot=avatar]", 0), replica: ".ui-avatar[data-shape=square]", compareWidth: true },
         { name: "Image", reference: inDemo("Sizes", "[data-slot=avatar-image]", 4), replica: ".ui-avatar-image >> nth=4" },
-      ],
-    },
-    {
-      slug: "kbd",
-      state: "sizes",
-      reference: page("kbd"),
-      replica: specimen("kbd", "KbdSizes"),
-      parts: [
-        { name: "Medium", reference: inDemo("Sizes", "kbd", 1), replica: ".ui-kbd >> nth=0" },
-        { name: "Word", reference: inDemo("Long labels", "kbd", 5), replica: ".ui-kbd >> nth=1" },
-        { name: "Inverted", reference: inDemo("Inverted", "kbd", 0), replica: ".ui-kbd >> nth=2" },
-        { name: "Inverted Medium", reference: inDemo("Inverted", "kbd", 1), replica: ".ui-kbd >> nth=3" },
       ],
     },
     {
@@ -843,86 +697,6 @@ export default {
         { name: "Disabled", reference: inDemo("States", "[role=checkbox]", 0), replica: ".ui-checkbox >> nth=1" },
         { name: "Disabled Checked", reference: inDemo("States", "[role=checkbox]", 1), replica: ".ui-checkbox >> nth=2" },
         { name: "Disabled Indeterminate", reference: inDemo("States", "[role=checkbox]", 2), replica: ".ui-checkbox >> nth=3" },
-      ],
-    },
-    {
-      slug: "skeleton",
-      state: "shapes",
-      reference: page("skeleton", freeze),
-      replica: specimen("skeleton", "SkeletonShapes", freeze),
-      parts: [
-        { name: "Circle", reference: inDemo("Shapes", "[data-slot=skeleton]", 0), replica: ".ui-skeleton >> nth=0" },
-        { name: "Block", reference: inDemo("Shapes", "[data-slot=skeleton]", 2), replica: ".ui-skeleton >> nth=1" },
-        { name: "Card", reference: inDemo("Shapes", "[data-slot=skeleton]", 3), replica: ".ui-skeleton >> nth=2" },
-      ],
-    },
-    {
-      slug: "textarea",
-      state: "variants",
-      reference: page("textarea", away),
-      replica: specimen("textarea", "TextareaVariants", away),
-      parts: [
-        { name: "Ghost", reference: inDemo("Variants", "textarea", 1), replica: ".ui-textarea >> nth=0" },
-        { name: "Small", reference: inDemo("Sizes", "textarea", 0), replica: ".ui-textarea >> nth=1" },
-        { name: "Large", reference: inDemo("Sizes", "textarea", 2), replica: ".ui-textarea >> nth=2" },
-        { name: "Extra Large", reference: inDemo("Sizes", "textarea", 3), replica: ".ui-textarea >> nth=3" },
-        { name: "Disabled", reference: inDemo("States", "textarea", 1), replica: ".ui-textarea >> nth=4" },
-        { name: "Invalid", reference: inDemo("States", "textarea", 2), replica: ".ui-textarea >> nth=5" },
-      ],
-    },
-    {
-      slug: "text",
-      state: "headings",
-      reference: page("heading"),
-      replica: specimen("text", "TextScale"),
-      parts: [
-        { name: "Heading 1", reference: 'main :text-is("Heading 1")', replica: ".ui-text[data-variant=heading-1]" },
-        { name: "Heading 2", reference: 'main :text-is("Heading 2")', replica: ".ui-text[data-variant=heading-2]" },
-        { name: "Heading 3", reference: 'main :text-is("Heading 3")', replica: ".ui-text[data-variant=heading-3]" },
-        { name: "Heading 4", reference: 'main :text-is("Heading 4")', replica: ".ui-text[data-variant=heading-4]" },
-        { name: "Heading 5", reference: 'main :text-is("Heading 5")', replica: ".ui-text[data-variant=heading-5]" },
-        { name: "Heading 6", reference: 'main :text-is("Heading 6")', replica: ".ui-text[data-variant=heading-6]" },
-      ],
-    },
-    {
-      slug: "text",
-      state: "body",
-      reference: page("text"),
-      replica: specimen("text", "TextScale"),
-      parts: [
-        { name: "Large", reference: 'main p:text-is("Large body text")', replica: ".ui-text[data-variant=body-lg]" },
-        { name: "Small", reference: 'main p:text-is("Small body text")', replica: ".ui-text[data-variant=body-sm]" },
-      ],
-    },
-    {
-      slug: "text",
-      state: "captions",
-      reference: page("caption"),
-      replica: specimen("text", "TextCaptions"),
-      parts: [
-        { name: "Large", reference: 'main p:text-is("Large caption")', replica: ".ui-text[data-variant=caption-lg]" },
-        { name: "Base", reference: 'main p:text-is("Base caption")', replica: ".ui-text[data-variant=caption-base]" },
-        { name: "Small", reference: 'main p:text-is("Small caption")', replica: ".ui-text[data-variant=caption-sm]" },
-        { name: "Extra small", reference: 'main p:text-is("Extra small caption")', replica: ".ui-text[data-variant=caption-xs]" },
-      ],
-    },
-    {
-      slug: "code-block",
-      state: "rest",
-      reference: page("code-block", { wait: 900 }, away),
-      replica: specimen("code-block", "CodeBlock", away),
-      foreignFont: "Berkeley Mono",
-      parts: [
-        { name: "Block", reference: "main [data-slot=code-block] >> nth=0", replica: ".ui-code-block", ignore: ["marks"] },
-        { name: "Header", reference: "main [data-slot=code-block] >> nth=0 >> [data-slot=code-block-header]", replica: ".ui-code-block-header" },
-        { name: "Copy", reference: "main [data-slot=code-block] >> nth=0 >> button[aria-label='Copy code']", replica: ".ui-code-block-copy" },
-        { name: "Code", reference: "main [data-slot=code-block] >> nth=0 >> code", replica: ".ui-code-block-content", ignore: ["marks"] },
-        { name: "Line Number", reference: "main [data-slot=code-block] >> nth=0 >> [data-column-number] >> nth=0", replica: ".ui-code-block-line::before" },
-        { name: "Keyword", reference: "main [data-slot=code-block] >> nth=0 >> [data-line='1'] > span >> nth=0", replica: ".ui-code-block-line >> nth=0 >> .ui-code-block-token[data-token=keyword] >> nth=0", ignore: ["box"] },
-        { name: "Type", reference: "main [data-slot=code-block] >> nth=0 >> [data-line='1'] > span >> nth=2", replica: ".ui-code-block-line >> nth=0 >> .ui-code-block-token[data-token=type] >> nth=0", ignore: ["box"] },
-        { name: "String", reference: "main [data-slot=code-block] >> nth=0 >> [data-line='1'] > span >> nth=5", replica: ".ui-code-block-line >> nth=0 >> .ui-code-block-token[data-token=string] >> nth=0", ignore: ["box"] },
-        { name: "Function", reference: "main [data-slot=code-block] >> nth=0 >> [data-line='5'] > span >> nth=2", replica: ".ui-code-block-line >> nth=4 >> .ui-code-block-token[data-token=function] >> nth=0", ignore: ["box"] },
-        { name: "Tag", reference: "main [data-slot=code-block] >> nth=0 >> [data-line='7'] > span >> nth=1", replica: ".ui-code-block-line >> nth=6 >> .ui-code-block-token[data-token=tag] >> nth=0", ignore: ["box"] },
       ],
     },
     {

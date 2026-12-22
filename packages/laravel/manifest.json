@@ -27,32 +27,5 @@
     "variant": ["gray", "brand", "brand-strong", "brand-weaker", "danger", "danger-strong", "info", "warning", "warning-strong", "success"],
     "size": ["default", "small"],
     "features": ["dot"]
-  },
-  "tag": {
-    "variant": ["gray", "brand", "danger", "info", "warning", "success"],
-    "size": ["default", "small"],
-    "features": ["color", "remove"]
-  },
-  "label": {
-    "features": ["required", "optional"]
-  },
-  "link": {
-    "variant": ["brand", "info", "danger", "strong", "default", "weak", "warning", "white"]
-  },
-  "text": {
-    "variant": ["2xs", "xs", "sm", "base", "xl"],
-    "tone": ["strong", "default", "weak", "weaker"]
-  },
-  "banner": {
-    "variant": ["info", "warning", "danger"]
-  },
-  "card": {
-    "variant": ["default", "section"]
-  },
-  "table": {
-    "variant": ["default", "dense"]
-  },
-  "skeleton": {
-    "variant": ["text", "circle", "rect"]
   }
 }

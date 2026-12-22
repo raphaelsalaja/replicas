@@ -121,8 +121,6 @@
   --brand-soft-bg-hover: #e0f0ff;
   --link-text: rgb(44 98 185);
   --link-text-hover: #0285ff;
-  --citation-text: #7849d1;
-  --citation-text-hover: #643cae;
 
   --chip-bg: rgb(255 255 255 / 0.96);
   --chip-bg-hover: rgb(13 13 13 / 0.06);
@@ -174,9 +172,6 @@
   --input-soft-border-focus: rgb(13 13 13 / 0.2);
   --input-text: rgb(26 28 31);
 
-  --card-bg: rgb(255 255 255 / 0.96);
-  --card-ring: rgb(13 13 13 / 0.087);
-
   --status-blue: #0285ff;
   --status-green: #04b84c;
   --status-amber: #ffc300;
@@ -223,17 +218,7 @@
 
   --codex-description: rgb(21 28 42 / 0.65);
   --border-strong: rgb(13 13 13 / 0.118);
-  --shimmer-base: rgb(26 28 31 / 0.385);
-  --shimmer-sweep: rgb(255 255 255 / 0.75);
-  --message-user-bg: #ede5fc;
   --menu-bg-translucent: rgb(255 255 255 / 0.9);
-  --diff-added: #00a240;
-  --diff-deleted: #ba2623;
-  --card-tile-bg: rgb(243 244 247 / 0.92);
-  --card-accent: #7849d1;
-  --card-pin: #7849d1;
-  --code-block-bg: linear-gradient(rgb(26 28 31 / 0.055), rgb(26 28 31 / 0.055)) var(--bg-primary);
-  --code-block-border: rgb(26 28 31 / 0.047);
   --code-keyword: #ab4f7a;
   --code-string: #3a843f;
   --code-number: #ac4f23;
@@ -243,12 +228,6 @@
   --menu-item-highlight: rgb(26 28 31 / 0.08);
   --ink-surface: #1a1c1f;
   --ink-text: #ffffff;
-  --composer-bg: #ffffff;
-  --composer-tray-bg: #f6f6f6;
-  --composer-submit-bg: #8952ee;
-  --composer-submit-bg-hover: #7849d1;
-  --composer-submit-text: #ffffff;
-  --attachment-remove-bg: #1a1c1f;
 
   --tooltip-bg: rgb(26 28 31);
   --tooltip-text: #ffffff;
@@ -310,7 +289,6 @@
   --radius-control: var(--radius-lg);
   --radius-menu: var(--radius-2xl);
   --radius-dialog: calc(20px * var(--radius-scale));
-  --radius-kbd: var(--radius-xs);
   --radius-rounded: 9999px;
   --radius-composer: 22px;
 
@@ -362,7 +340,6 @@
   --duration-collapse: var(--transition-duration-relaxed);
   --ease-collapse: var(--cubic-enter);
   --duration-plan-expand: 0.45s;
-  --duration-shimmer: 2s;
 
   --speed-quick: var(--transition-duration-basic);
   --speed-highlight-fade-out: var(--transition-duration-basic);
@@ -465,8 +442,6 @@
   --brand-soft-bg-hover: #0e2a45;
   --link-text: #83c3ff;
   --link-text-hover: #cce6ff;
-  --citation-text: #a6cbed;
-  --citation-text-hover: #c0daf2;
 
   --chip-bg: rgb(255 255 255 / 0.032);
   --chip-bg-hover: rgb(255 255 255 / 0.078);
@@ -518,9 +493,6 @@
   --input-soft-border-focus: rgb(255 255 255 / 0.2);
   --input-text: #ffffff;
 
-  --card-bg: rgb(54 54 54 / 0.96);
-  --card-ring: rgb(255 255 255 / 0.084);
-
   --status-blue: #339cff;
   --status-green: #04b84c;
   --status-amber: #ffc300;
@@ -567,16 +539,7 @@
 
   --codex-description: rgb(255 255 255 / 0.7);
   --border-strong: rgb(255 255 255 / 0.157);
-  --shimmer-base: rgb(255 255 255 / 0.315);
-  --shimmer-sweep: rgb(0 0 0 / 0.6);
-  --message-user-bg: rgb(255 255 255 / 0.05);
   --menu-bg-translucent: rgb(45 45 45 / 0.9);
-  --diff-added: #00a240;
-  --diff-deleted: #e02e2a;
-  --card-tile-bg: rgb(13 13 13 / 0.6);
-  --card-accent: #a6cbed;
-  --code-block-bg: linear-gradient(rgb(252 252 252 / 0.08), rgb(252 252 252 / 0.08)) var(--bg-primary);
-  --code-block-border: rgb(252 252 252 / 0.043);
   --code-keyword: #e59cc0;
   --code-string: #8fd394;
   --code-number: #f1a37a;
@@ -586,12 +549,6 @@
   --menu-item-highlight: rgb(255 255 255 / 0.08);
   --ink-surface: #2d2d2d;
   --ink-text: #ffffff;
-  --composer-bg: #2d2d2d;
-  --composer-tray-bg: #212121;
-  --composer-submit-bg: #fcfcfc;
-  --composer-submit-bg-hover: #ededed;
-  --composer-submit-text: #262626;
-  --attachment-remove-bg: #1a1c1f;
 
   --tooltip-bg: #2d2d2d;
   --tooltip-text: #ffffff;

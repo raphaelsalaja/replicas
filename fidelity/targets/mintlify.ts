@@ -75,12 +75,6 @@ const padding = ["padding-top", "padding-right", "padding-bottom", "padding-left
 const label = ["padding-left", "padding-right"];
 // What a toast paints sits on a card inside the part that moves.
 const moving = ["transition", "transition-property", "transition-duration", "transition-timing-function", "transition-delay"];
-// A browser draws the real caret itself, so it isn't among the page's values. The replica draws its own.
-// Mentha writes its line numbers as one block of text. One element per line draws the same and compares line by line.
-const number: Step = {
-  evaluate: `document.querySelectorAll("[data-component-item=code-block-gutter] > span").forEach((gutter) =>
-    gutter.replaceChildren(...gutter.textContent.trim().split("\\n").map((line) => Object.assign(document.createElement("div"), { textContent: line }))))`,
-};
 const uncaret: Step = { evaluate: `document.head.insertAdjacentHTML("beforeend", "<style>.ui-otp-field-caret{display:none}</style>")` };
 // The marker is measured as the page loads, before the example moves to the frame's edge. Choosing again measures it there.
 const reselect = (selector: string): Step[] => [{ click: `${selector} >> button >> nth=1` }, { wait: 400 }, { click: `${selector} >> button >> nth=0` }, { wait: 600 }, ...still];
@@ -97,16 +91,10 @@ export default {
     ),
     example({ slug: "button", state: "sizes", heading: "Sizes and icons", specimen: "ButtonSizes", real: "> div", ours: "[data-specimen]" }),
     example({ slug: "button", state: "shortcut", heading: "Shortcut", specimen: "ButtonShortcut", real: "> div", ours: "[data-specimen]" }),
-    example({ slug: "button-group", specimen: "ButtonGroup", real: item("button-group"), ours: ".ui-button-group" }),
-    example({ slug: "button-group", state: "split", heading: "Split button", specimen: "ButtonGroupSplit", real: item("button-group"), ours: ".ui-button-group" }),
     example({ slug: "badge", state: "alert", heading: "Alert colors", specimen: "BadgeAlert", real: "> div", ours: "[data-specimen]" }),
     example({ slug: "badge", state: "palette", heading: "Palette colors", specimen: "BadgePalette", real: "> div", ours: "[data-specimen]" }),
     example({ slug: "avatar", state: "sizes", heading: "Sizes", specimen: "AvatarSizes", real: "> div", ours: "[data-specimen]" }),
-    example({ slug: "kbd", heading: "Modifiers and named keys", specimen: "Kbd", real: "> *", ours: "[data-specimen]" }),
-    ...every({ slug: "link", specimen: "Link", real: item("link-box"), ours: ".ui-link", control: { real: item("link"), ours: ".ui-link" } }),
     example({ slug: "separator", page: "divider", specimen: "Separator", real: item("divider-line"), ours: ".ui-separator" }),
-    example({ slug: "spinner", page: "button", heading: "Loading", specimen: "Spinner", real: item("button"), ours: ".ui-button", act: (selector) => [{ click: selector }, { wait: 500 }] }),
-    example({ slug: "skeleton", specimen: "Skeleton", real: "> div", ours: "[data-specimen]" }),
     example({ slug: "switch", specimen: "Switch", real: item("switch-field"), ours: ".ui-field" }),
     example({ slug: "switch", state: "list", heading: "Settings list", specimen: "SwitchList", real: "> div", ours: "[data-specimen]" }),
     example({ slug: "switch", state: "focus-visible", specimen: "Switch", real: item("switch-track"), ours: ".ui-switch", act: focus, control: { real: item("switch"), ours: ".ui-switch" } }),
@@ -119,15 +107,12 @@ export default {
     ...every({ slug: "input", specimen: "Field", real: item("input-group"), ours: ".ui-input", control: { real: item("input-control"), ours: ".ui-input" }, ignore: padding }),
     example({ slug: "field", page: "input", specimen: "Field", real: item("input"), ours: ".ui-field" }),
     example({ slug: "field", state: "invalid", page: "input", heading: "Validation", specimen: "FieldInvalid", real: item("input"), ours: ".ui-field" }),
-    example({ slug: "label", page: "input", specimen: "Field", real: item("input-label"), ours: ".ui-field-label" }),
-    ...every({ slug: "input-group", page: "input", heading: "Search with a shortcut", specimen: "InputGroup", real: item("input-group"), ours: ".ui-input-group", control: { real: item("input-control"), ours: ".ui-input-group-input" } }),
-    ...every({ slug: "textarea", specimen: "Textarea", real: item("textarea-group"), ours: ".ui-textarea", control: { real: item("textarea-control"), ours: ".ui-textarea" }, ignore: padding }),
     ...every({ slug: "number-field", page: "number-input", specimen: "NumberField", real: item("number-input-group"), ours: ".ui-number-field-group", control: { real: item("number-input-control"), ours: ".ui-number-field-input" } }),
     example({ slug: "otp-field", page: "otp-input", specimen: "OtpField", real: item("otp-input-group"), ours: ".ui-otp-field" }),
     example({ slug: "otp-field", state: "focus-visible", page: "otp-input", specimen: "OtpField", real: item("otp-input-slot"), ours: ".ui-otp-field-input >> nth=0", act: (selector) => [uncaret, ...focus(selector)], control: { real: item("otp-input-slot"), ours: ".ui-otp-field input" } }),
     ...every({ slug: "select", specimen: "Select", real: item("select-trigger"), ours: ".ui-select-trigger" }),
     example({ slug: "select", state: "open", specimen: "Select", real: item("select-popup"), ours: ".ui-select-popup", act: choose, opener: { real: item("select-trigger"), ours: ".ui-select-trigger" } }),
-    ...every({ slug: "combobox", specimen: "Combobox", real: item("combobox-input-group"), ours: ".ui-input-group", control: { real: item("combobox-input"), ours: ".ui-combobox-input" } }),
+    ...every({ slug: "combobox", specimen: "Combobox", real: item("combobox-input-group"), ours: ".ui-combobox-field", control: { real: item("combobox-input"), ours: ".ui-combobox-input" } }),
     example({ slug: "combobox", state: "open", specimen: "Combobox", real: item("combobox-popup"), ours: ".ui-combobox-popup", act: open, opener: { real: item("combobox-input"), ours: ".ui-combobox-input" } }),
     example({ slug: "tabs", specimen: "Tabs", real: item("tabs-list"), ours: ".ui-tabs-list" }),
     example({ slug: "tabs", state: "hover", specimen: "Tabs", real: item("tabs-tab", 1), ours: ".ui-tabs-tab >> nth=1", act: point, ignore: label }),
@@ -140,11 +125,6 @@ export default {
     example({ slug: "accordion", state: "hover", specimen: "Accordion", real: item("accordion-trigger", 1), ours: ".ui-accordion-trigger >> nth=1", act: point }),
     example({ slug: "accordion", state: "focus-visible", specimen: "Accordion", real: item("accordion-trigger"), ours: ".ui-accordion-trigger >> nth=0", act: focus }),
     example({ slug: "collapsible", heading: "With an icon", specimen: "Collapsible", real: item("collapsible"), ours: ".ui-collapsible" }),
-    ...every({ slug: "card", specimen: "Card", real: item("card"), ours: ".ui-card", control: { real: item("card-link"), ours: ".ui-card a" } }),
-    example({ slug: "banner", specimen: "Banner", real: item("alert"), ours: ".ui-banner", page: "alert" }),
-    ...["default", "info", "success", "warning", "destructive"].map((variant, index) =>
-      example({ slug: "banner", state: variant, page: "alert", heading: "Variants", specimen: "BannerVariants", real: item("alert", index), ours: `.ui-banner[data-variant=${variant}]` }),
-    ),
     example({ slug: "dialog", state: "open", specimen: "Dialog", real: item("dialog-popup"), ours: ".ui-dialog-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
     example({ slug: "alert-dialog", state: "open", specimen: "AlertDialog", real: item("alert-dialog-popup"), ours: ".ui-alert-dialog-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
     example({ slug: "drawer", state: "open", specimen: "Drawer", real: item("drawer-popup"), ours: ".ui-drawer-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
@@ -154,35 +134,13 @@ export default {
     example({ slug: "menu", state: "checkbox", heading: "Checkbox items", specimen: "MenuCheckbox", real: item("menu-popup"), ours: ".ui-menu-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
     example({ slug: "menu", state: "highlighted", heading: "Icons and shortcuts", specimen: "Menu", real: item("menu-item", 1), ours: ".ui-menu-item >> nth=1", act: (selector) => [{ click: selector }, { wait: 600 }, { press: "ArrowDown" }, { press: "ArrowDown" }, { wait: 300 }], opener: { real: "button", ours: ".ui-button" } }),
     example({ slug: "toast", state: "open", heading: "With an action", specimen: "Toast", real: item("toast-card"), ours: ".ui-toast", ignore: moving, act: (selector) => [{ click: selector }, { wait: 900 }], opener: { real: "button", ours: ".ui-button" } }),
-    example({ slug: "command-palette", state: "open", page: "command", heading: "Grouped results", specimen: "CommandPalette", real: item("command-popup"), ours: ".ui-command-palette", act: open, opener: { real: "button", ours: ".ui-button" } }),
-    example({ slug: "data-table", page: "table", specimen: "DataTable", real: item("table"), ours: ".ui-data-table" }),
-    example({ slug: "table", page: "docs-table", specimen: "Table", real: item("docs-table"), ours: ".ui-table" }),
-    example({ slug: "pagination", specimen: "Pagination", real: item("pagination-list"), ours: ".ui-pagination" }),
     example({ slug: "scroll-area", specimen: "ScrollArea", real: item("scroll-area"), ours: ".ui-scroll-area", act: point }),
-    example({ slug: "file-tree", page: "tree", specimen: "FileTree", real: item("tree"), ours: ".ui-file-tree" }),
-    example({ slug: "file-tree", state: "hover", page: "tree", specimen: "FileTree", real: item("tree-row"), ours: ".ui-file-tree-file >> nth=0", act: point }),
-    example({ slug: "file-tree", state: "focus-visible", page: "tree", specimen: "FileTree", real: item("tree-row"), ours: ".ui-file-tree-file >> nth=0", act: focus, control: { real: item("tree-item"), ours: ".ui-file-tree-file >> nth=0" } }),
-    example({ slug: "code-block", specimen: "CodeBlock", real: item("code-block"), ours: ".ui-code-block", act: () => [number] }),
     {
       slug: "form",
       state: "rest",
       reference: { url: login, setup: blur },
       replica: { url: "/fixture/form?specimen=LoginForm" },
       parts: [{ name: "Form", reference: `form:has(${email})`, replica: ".ui-form" }],
-    },
-    {
-      slug: "text",
-      state: "text-14",
-      reference: { url: login, setup: blur },
-      replica: { url: "/fixture/text?specimen=LoginSignUp" },
-      parts: [{ name: "Text", reference: "p.text-14-regular >> nth=0", replica: ".ui-text" }],
-    },
-    {
-      slug: "text",
-      state: "text-13",
-      reference: { url: login, setup: blur },
-      replica: { url: "/fixture/text?specimen=LoginForgot" },
-      parts: [{ name: "Text", reference: "a.text-13-regular >> nth=0", replica: ".ui-link" }],
     },
   ],
 } satisfies StyleTargets;

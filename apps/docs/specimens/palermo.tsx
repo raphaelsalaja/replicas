@@ -1,25 +1,16 @@
 import {
   AlertDialog,
   Avatar,
-  Banner,
-  Breadcrumbs,
   Button,
-  ButtonGroup,
-  Card,
   Checkbox,
   CheckboxGroup,
   Collapsible,
   Combobox,
-  CommandPalette,
   ContextMenu,
   Dialog,
   Drawer,
-  Empty,
   Field,
-  FileTree,
   Input,
-  InputGroup,
-  Kbd,
   Menu,
   Popover,
   PreviewCard,
@@ -27,7 +18,6 @@ import {
   RadioGroup,
   ScrollArea,
   Select,
-  Textarea,
   Toast,
   Toggle,
   ToggleGroup,
@@ -264,41 +254,6 @@ export const AlertDialogSpecimen = () => (
   </AlertDialog.Root>
 );
 
-const banner = (variant: string, icon: ReactNode, title: string, description: string) => (
-  <Banner.Root variant={variant} style={{ width: 576 }}>
-    <Banner.Icon>{icon}</Banner.Icon>
-    <Banner.Content>
-      <Banner.Title>{title}</Banner.Title>
-      <Banner.Description>{description}</Banner.Description>
-    </Banner.Content>
-  </Banner.Root>
-);
-
-export const BannerWarningSpecimen = () =>
-  banner("warning", icons.warning, "Shopify is not enabled for this organization", "Switch to an organization with Shopify enabled, or contact your administrator.");
-
-export const BannerNeutralSpecimen = () =>
-  banner("neutral", icons.info, "Migrated from Projects v1", "Tasks became suggestions, chats were moved over read-only, and the report was added as context.");
-
-export const ButtonGroupSpecimen = () => (
-  <ButtonGroup variant="primary">
-    <Button>
-      {icons.plus}
-      Create
-    </Button>
-    <Button aria-label="More">{icons.chevronDown}</Button>
-  </ButtonGroup>
-);
-
-export const CardSpecimen = () => (
-  <Card.Root style={{ width: 384 }}>
-    <Card.Header>
-      <Card.Title>Share of voice</Card.Title>
-      <Card.Description>Your brand appeared in 38% of ChatGPT answers about project management tools this week.</Card.Description>
-    </Card.Header>
-  </Card.Root>
-);
-
 const engines = ["ChatGPT", "Perplexity", "Google AI Overviews", "Gemini", "Claude"];
 
 export const CheckboxGroupSpecimen = () => (
@@ -345,62 +300,6 @@ export const ComboboxSpecimen = () => (
       </Combobox.List>
     </Combobox.Popup>
   </Combobox.Root>
-);
-
-type Entry = { value: string; label: string; icon: ReactNode };
-type Group = { value: string; items: Entry[] };
-const commands: Group[] = [
-  {
-    value: "Go to",
-    items: [
-      { value: "insights", label: "Answer engine insights", icon: icons.bolt },
-      { value: "analytics", label: "Agent analytics", icon: icons.globe },
-      { value: "reports", label: "Reports", icon: icons.documents },
-    ],
-  },
-  {
-    value: "Actions",
-    items: [
-      { value: "track", label: "Track a new prompt", icon: icons.plus },
-      { value: "invite", label: "Invite a teammate", icon: icons.userPlus },
-      { value: "export", label: "Export citations as CSV", icon: icons.share },
-    ],
-  },
-];
-
-const hint = (keys: ReactNode, label: string) => (
-  <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-    <span style={{ display: "flex", gap: 4 }}>{keys}</span>
-    {label}
-  </span>
-);
-
-export const CommandPaletteSpecimen = () => (
-  <CommandPalette.Root>
-    <CommandPalette.Trigger render={<Button />}>Search</CommandPalette.Trigger>
-    <CommandPalette.Popup items={commands}>
-      <CommandPalette.Input placeholder="Search pages and actions" />
-      <CommandPalette.List>
-        {(group: Group) => (
-          <CommandPalette.Group key={group.value} items={group.items}>
-            <CommandPalette.GroupLabel>{group.value}</CommandPalette.GroupLabel>
-            <CommandPalette.Collection>
-              {(item: Entry) => (
-                <CommandPalette.Item key={item.value} value={item} icon={item.icon}>
-                  {item.label}
-                </CommandPalette.Item>
-              )}
-            </CommandPalette.Collection>
-          </CommandPalette.Group>
-        )}
-      </CommandPalette.List>
-      <CommandPalette.Footer>
-        {hint([<Kbd key="up">↑</Kbd>, <Kbd key="down">↓</Kbd>], "navigate")}
-        {hint(<Kbd>↵</Kbd>, "open")}
-        {hint(<Kbd>esc</Kbd>, "close")}
-      </CommandPalette.Footer>
-    </CommandPalette.Popup>
-  </CommandPalette.Root>
 );
 
 const entry = (icon: ReactNode, name: string) => (
@@ -504,7 +403,13 @@ export const DrawerSpecimen = () => (
         </div>
         <div style={column(8)}>
           <span style={label}>Description</span>
-          <Textarea aria-label="Description" placeholder="Founders and operators of companies with fewer than 50 employees." style={{ height: 88 }} />
+          <textarea
+            className="ui-input"
+            data-variant="default"
+            aria-label="Description"
+            placeholder="Founders and operators of companies with fewer than 50 employees."
+            style={{ height: 88, padding: 8, resize: "none", fontSize: "var(--font-size-regular)", lineHeight: "var(--line-height-regular)" }}
+          />
         </div>
       </div>
       <div style={{ ...row, justifyContent: "flex-end", padding: 16, borderTop: line }}>
@@ -515,36 +420,11 @@ export const DrawerSpecimen = () => (
   </Drawer.Root>
 );
 
-export const EmptySpecimen = () => (
-  <Empty.Root style={{ width: 310 }}>
-    <Empty.Icon>{icons.documents}</Empty.Icon>
-    <Empty.Title>No reports yet</Empty.Title>
-    <Empty.Description>Reports appear here once you schedule your first one.</Empty.Description>
-  </Empty.Root>
-);
-
 export const FieldSpecimen = () => (
   <Field.Root style={{ width: 384 }}>
     <Field.Label>Brand name</Field.Label>
     <Field.Control placeholder="Acme" />
   </Field.Root>
-);
-
-export const FileTreeSpecimen = () => (
-  <FileTree.Root style={{ width: 384 }}>
-    <FileTree.Folder name="Marketing" defaultOpen>
-      <FileTree.Folder name="Campaigns" />
-      <FileTree.File name="Brand guidelines.pdf" />
-    </FileTree.Folder>
-    <FileTree.Folder name="Research" />
-  </FileTree.Root>
-);
-
-export const InputGroupSpecimen = () => (
-  <InputGroup.Root style={{ width: 384 }}>
-    <InputGroup.Addon>{icons.search}</InputGroup.Addon>
-    <InputGroup.Input aria-label="Search" placeholder="Search prompts" />
-  </InputGroup.Root>
 );
 
 export const PopoverSpecimen = () => (

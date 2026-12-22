@@ -244,3 +244,9 @@
     }
   }
 }
+
+@keyframes shopify-spinner-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

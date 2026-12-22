@@ -97,7 +97,7 @@
     --button-shadow: var(--mint-shadow-weak-brand);
   }
 
-  .ui-button:is([data-variant="primary"], [data-variant="brand"]) .ui-kbd {
+  .ui-button:is([data-variant="primary"], [data-variant="brand"]) kbd {
     border-color: var(--mint-stroke-alpha);
     background-color: var(--mint-hover-inverse-weak);
     color: inherit;
@@ -123,7 +123,7 @@
     }
   }
 
-  .ui-button:is([data-variant="secondary"], [data-variant="destructive"], :not([data-variant])) .ui-kbd {
+  .ui-button:is([data-variant="secondary"], [data-variant="destructive"], :not([data-variant])) kbd {
     background-color: var(--mint-surface-1);
   }
 

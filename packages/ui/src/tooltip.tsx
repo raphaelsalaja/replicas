@@ -2,7 +2,6 @@
 
 import { Tooltip as SdkTooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import type { ReactElement, ReactNode } from "react";
-import { Kbd } from "./kbd";
 import { usePopupContainer } from "./popup";
 
 export function TooltipProvider({ children }: { children: ReactNode }) {
@@ -22,7 +21,7 @@ export function Tooltip({ children, content, shortcut, side = "bottom" }: Toolti
       <TooltipTrigger render={children} />
       <TooltipContent className="ui-tooltip-popup" side={side} sideOffset={8}>
         <span className="ui-tooltip-label">{content}</span>
-        {shortcut ? <Kbd>{shortcut}</Kbd> : null}
+        {shortcut ? <kbd className="ui-tooltip-key">{shortcut}</kbd> : null}
       </TooltipContent>
     </SdkTooltip>
   );

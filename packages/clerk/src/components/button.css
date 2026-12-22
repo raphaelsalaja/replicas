@@ -204,3 +204,9 @@
     animation: clerk-spinner-spin var(--duration-spinner) linear infinite;
   }
 }
+
+@keyframes clerk-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

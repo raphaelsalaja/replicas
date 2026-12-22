@@ -8,13 +8,6 @@
     "variant": ["outline", "soft"],
     "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
   },
-  "textarea": {
-    "variant": ["outline", "soft"],
-    "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
-  },
-  "input-group": {
-    "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
-  },
   "select": {
     "variant": ["outline", "soft", "ghost"],
     "size": ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"]
@@ -39,41 +32,5 @@
     "variant": ["secondary", "success", "warning", "caution", "danger", "info", "discovery"],
     "size": ["sm", "md", "lg"],
     "features": ["dot"]
-  },
-  "tag": {
-    "size": ["compact", "composer"],
-    "features": ["color", "remove"]
-  },
-  "tag-input": {
-    "size": ["compact", "composer"]
-  },
-  "pagination": {
-    "size": ["compact", "toolbar", "medium"]
-  },
-  "label": {
-    "features": ["required", "optional"]
-  },
-  "link": {
-    "variant": ["primary", "underline"]
-  },
-  "text": {
-    "variant": [
-      "heading-app",
-      "heading-lg",
-      "heading-md",
-      "heading-sm",
-      "heading-xs",
-      "text-lg",
-      "text-base",
-      "text-sm",
-      "text-xs"
-    ],
-    "tone": ["secondary", "tertiary"]
-  },
-  "banner": {
-    "variant": ["primary", "info", "success", "warning", "caution", "danger", "discovery"]
-  },
-  "skeleton": {
-    "variant": ["text", "circle", "rect"]
   }
 }

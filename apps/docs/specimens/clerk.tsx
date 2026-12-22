@@ -1,32 +1,19 @@
 import {
   Avatar,
-  Badge,
-  Breadcrumbs,
   Button,
   Autocomplete,
-  Card,
-  CodeBlock,
   Combobox,
-  CommandPalette,
   ContextMenu,
   Dialog,
   Field,
   Form,
   Input,
-  Kbd,
-  Link,
   Menu,
   Popover,
-  PromptInput,
   Select,
-  Separator,
-  Settings,
-  SettingsLayout,
-  Spinner,
-  Table,
   Tabs,
 } from "@replicas/ui";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, } from "react";
 
 // What each of Clerk's live previews holds, rebuilt from the replicas' own parts.
 
@@ -70,9 +57,9 @@ const emailField = (action?: string) => (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
       <Field.Label>Email address</Field.Label>
       {action ? (
-        <Link href="#" style={{ fontSize: 12, lineHeight: "16px" }}>
+        <a href="#" style={{ display: "inline-flex", fontSize: 12, lineHeight: "16px", color: "var(--clerk-primary)", fontWeight: 500, textDecoration: "none" }}>
           {action}
-        </Link>
+        </a>
       ) : null}
     </div>
     <Input placeholder="Enter your email address" />
@@ -88,39 +75,13 @@ export const FormSpecimen = () => (
   </Form>
 );
 
-const or = (
-  <div style={{ display: "flex", alignItems: "center" }}>
-    <Separator style={{ flex: 1 }} />
-    <span style={{ margin: "0 16px", color: "var(--clerk-muted-foreground)" }}>or</span>
-    <Separator style={{ flex: 1 }} />
-  </div>
-);
-
 const signUp = (
   <>
     <span>Don’t have an account?</span>
-    <Link href="#">Sign up</Link>
+    <a href="#" style={{ display: "inline-flex", fontSize: 13, lineHeight: "18px", color: "var(--clerk-primary)", fontWeight: 500, textDecoration: "none" }}>
+      Sign up
+    </a>
   </>
-);
-
-export const CardSpecimen = () => (
-  <Card.Root style={{ width: 400 }}>
-    <Card.Content style={{ gap: 32 }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 4, textAlign: "center" }}>
-        <Card.Title>Sign in to Acme Co</Card.Title>
-        <Card.Description>Welcome back! Please sign in to continue</Card.Description>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-        {githubButton}
-        {or}
-        <Form>
-          {emailField("Use phone")}
-          {continueButton}
-        </Form>
-      </div>
-    </Card.Content>
-    <Card.Footer style={{ gap: 4 }}>{signUp}</Card.Footer>
-  </Card.Root>
 );
 
 // Clerk's dialogs and popovers hold a white sheet that covers their edge, over a tinted footer.
@@ -269,200 +230,6 @@ export const TabsSpecimen = () => (
   </Tabs.Root>
 );
 
-export const TableSpecimen = () => (
-  <div style={{ width: 589 }}>
-    <Table.Root>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head style={{ width: 151.94 }}>User</Table.Head>
-          <Table.Head style={{ width: 149.95 }}>Joined</Table.Head>
-          <Table.Head style={{ width: 118.16 }}>Role</Table.Head>
-          <Table.Head style={{ textAlign: "end" }}>Actions</Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        <Table.Row>
-          <Table.Cell colSpan={4} style={{ padding: "8px 16px" }}>
-            <Spinner style={{ display: "block", margin: "0 auto" }} />
-          </Table.Cell>
-        </Table.Row>
-      </Table.Body>
-    </Table.Root>
-  </div>
-);
-
-const action = (label: string, plus = true) => (
-  <Button variant="ghost" size="sm" style={{ justifyContent: "flex-start", width: plus ? "100%" : undefined, height: plus ? 32 : 30, padding: "6px 12px 6px 10px", ...(plus ? { fontSize: 12, lineHeight: "16px" } : {}) }}>
-    {plus ? icon("M8 3.75V8m0 0v4.25M8 8h4.25M8 8H3.75") : null}
-    {label}
-  </Button>
-);
-
-const more = (
-  <Button variant="ghost-neutral" aria-label="More" style={{ width: 24, minWidth: 24, height: 24, padding: 2, opacity: 0.62 }}>
-    {icon("M4 8.01v.01M8 8v.01M12 8v.01", { strokeWidth: 2.5, width: 20, height: 20 })}
-  </Button>
-);
-
-const item = (content: ReactNode, trailing: ReactNode) => (
-  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", boxSizing: "border-box", minHeight: 32, padding: "4px 4px 4px 10px" }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 4 }}>{content}</div>
-    {trailing}
-  </div>
-);
-
-// Clerk writes each row's content before its label and flips them back on screen.
-const row = (label: string, control: ReactNode, top = 6, gap = 2) => (
-  <Settings.Row style={{ flexDirection: "row-reverse", alignItems: "flex-start" }}>
-    <Settings.Control style={{ flexDirection: "column", alignItems: "stretch", gap, width: 391 }}>{control}</Settings.Control>
-    <Settings.Text style={{ paddingTop: top }}>
-      <Settings.Label>{label}</Settings.Label>
-    </Settings.Text>
-  </Settings.Row>
-);
-
-const profile = (
-  <Settings.Section>
-    <Settings.Header>
-      <Settings.Title>Profile details</Settings.Title>
-    </Settings.Header>
-    <Settings.Group>
-      {row(
-        "Profile",
-        item(
-          <>
-            {avatar("lg")}
-            <span style={{ marginLeft: 12, fontWeight: 500 }}>Cameron Walker</span>
-          </>,
-          action("Update profile", false),
-        ),
-        19,
-      )}
-      {row(
-        "Email addresses",
-        <>
-          {item(
-            <>
-              example@personal.com
-              <Badge variant="primary">Primary</Badge>
-            </>,
-            more,
-          )}
-          {action("Add email address")}
-        </>,
-      )}
-      {row(
-        "Phone numbers",
-        <>
-          {item(
-            <>
-              +1 (555) 123-4567
-              <Badge variant="primary" style={{ marginLeft: 5 }}>
-                Primary
-              </Badge>
-            </>,
-            more,
-          )}
-          {action("Add phone number")}
-        </>,
-      )}
-      {row(
-        "Connected accounts",
-        <>
-          {item(
-            <>
-              Google
-              <Settings.Hint>• example@gmail.com</Settings.Hint>
-            </>,
-            more,
-          )}
-          {action("Connect account")}
-        </>,
-        6,
-        0,
-      )}
-    </Settings.Group>
-  </Settings.Section>
-);
-
-export const SettingsSpecimen = () => <div style={{ width: 590 }}>{profile}</div>;
-
-export const SettingsLayoutSpecimen = () => (
-  <SettingsLayout.Root style={{ flexShrink: 0, width: 880, height: 704 }}>
-    <SettingsLayout.Nav>
-      <SettingsLayout.Header style={{ paddingInline: 12 }}>
-        <SettingsLayout.Title>Account</SettingsLayout.Title>
-        <SettingsLayout.Description>Manage your account info.</SettingsLayout.Description>
-      </SettingsLayout.Header>
-      <SettingsLayout.NavGroup>
-        <SettingsLayout.NavItem
-          href="#"
-          active
-          icon={icon(
-            "M11.179 12.179A4.24 4.24 0 0 0 8 10.75a4.24 4.24 0 0 0-3.179 1.429m6.358 0a5.25 5.25 0 1 0-6.357 0m6.357 0A5.227 5.227 0 0 1 8 13.25c-1.195 0-2.296-.4-3.179-1.071M9.25 7a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Z",
-          )}
-        >
-          Profile
-        </SettingsLayout.NavItem>
-        <SettingsLayout.NavItem href="#" icon={icon("M13.25 5.9 8 2.75 2.75 5.9S3 12 7.25 13.25m2.5-2.4 1.4 1.4 2.1-3.5")}>
-          Security
-        </SettingsLayout.NavItem>
-        <SettingsLayout.NavItem
-          href="#"
-          icon={icon("M2.75 6.75v3.5a2 2 0 0 0 2 2h6.5a2 2 0 0 0 2-2v-3.5m-10.5 0v-1a2 2 0 0 1 2-2h6.5a2 2 0 0 1 2 2v1m-10.5 0h10.5m-7.5 2.5h.5")}
-        >
-          Billing
-        </SettingsLayout.NavItem>
-      </SettingsLayout.NavGroup>
-    </SettingsLayout.Nav>
-    <SettingsLayout.Content>
-      <div style={{ width: 590 }}>{profile}</div>
-    </SettingsLayout.Content>
-  </SettingsLayout.Root>
-);
-
-export const BreadcrumbsSpecimen = () => (
-  <Breadcrumbs.Root style={{ width: 940 }}>
-    <Breadcrumbs.Item>
-      <Breadcrumbs.Link href="#">Guides</Breadcrumbs.Link>
-    </Breadcrumbs.Item>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Item>
-      <Breadcrumbs.Link href="#">Getting started</Breadcrumbs.Link>
-    </Breadcrumbs.Item>
-  </Breadcrumbs.Root>
-);
-
-export const KbdSpecimen = () => (
-  <Kbd>
-    <kbd style={{ font: "inherit" }}>⌘</kbd>
-    <kbd style={{ font: "inherit" }}>K</kbd>
-  </Kbd>
-);
-
-export const PromptInputSpecimen = () => (
-  <PromptInput.Root style={{ width: 672 }}>
-    <PromptInput.Textarea placeholder="How do I add Clerk to Next.js?" />
-    <PromptInput.Footer>
-      <PromptInput.Submit style={{ width: 51.69 }} />
-    </PromptInput.Footer>
-  </PromptInput.Root>
-);
-
-export const CommandPaletteSpecimen = () => (
-  <CommandPalette.Root>
-    <CommandPalette.Trigger render={<Button />}>Open command menu</CommandPalette.Trigger>
-    <CommandPalette.Popup>
-      <CommandPalette.Input placeholder="Search documentation" />
-      <CommandPalette.Close aria-label="Close" style={{ position: "absolute", top: 12, right: 12, display: "flex", padding: 0, border: 0, background: "none", color: "var(--clerk-docs-crumb-hover)" }}>
-        <svg viewBox="0 0 20 20" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="m6 6 8 8M14 6l-8 8" />
-        </svg>
-      </CommandPalette.Close>
-    </CommandPalette.Popup>
-  </CommandPalette.Root>
-);
-
 // The docs list their SDKs, each beside its logo. The logos are left out on both sides.
 const sdks = ["Next.js", "React", "Expo", "Express", "Astro", "Chrome Extension", "Fastify", "Go", "Nuxt", "React Router", "Remix", "Ruby", "TanStack", "Vue"];
 const logo = <span style={{ flexShrink: 0, width: 16, marginInline: 2 }} />;
@@ -500,28 +267,4 @@ export const AutocompleteSpecimen = () => (
       </Autocomplete.List>
     </Autocomplete.Popup>
   </Autocomplete.Root>
-);
-
-const install = "npm create next-app@latest clerk-nextjs -- --yes\ncd clerk-nextjs";
-
-// The shared highlighter reads TypeScript, so these shell words are marked by hand.
-export const CodeBlockSpecimen = () => (
-  <CodeBlock.Root style={{ width: 622 }}>
-    <pre className="ui-code-block-content" data-line-numbers>
-      <code>
-        {install.split("\n").map((line) => (
-          <span key={line} className="ui-code-block-line">
-            {line.split(/( )/).map((word, index) => (
-              <span key={index} className="ui-code-block-token" data-token={index === 0 ? "keyword" : word === " " ? undefined : "string"}>
-                {word}
-              </span>
-            ))}
-          </span>
-        ))}
-      </code>
-    </pre>
-    <CodeBlock.Actions>
-      <CodeBlock.Copy value={install} />
-    </CodeBlock.Actions>
-  </CodeBlock.Root>
 );

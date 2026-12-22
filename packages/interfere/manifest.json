@@ -21,13 +21,6 @@
     "variant": ["default", "ghost", "inline"],
     "size": ["sm", "md", "lg", "xl"]
   },
-  "textarea": {
-    "variant": ["default", "ghost"],
-    "size": ["sm", "md", "lg", "xl"]
-  },
-  "input-group": {
-    "size": ["sm", "md", "lg", "xl"]
-  },
   "select": {
     "variant": ["default", "inline"],
     "size": ["sm", "md", "lg", "xl"]
@@ -50,60 +43,8 @@
     "size": ["xxs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"],
     "shape": ["circle", "square"]
   },
-  "kbd": {
-    "variant": ["default", "inverted"],
-    "size": ["sm", "md", "lg"]
-  },
   "badge": {
     "variant": ["default", "brand", "success", "warning", "danger", "enterprise", "inverted", "outline", "transparent"],
-    "size": ["sm", "md", "lg", "xl"]
-  },
-  "tag": {
-    "features": ["color", "remove"]
-  },
-  "link": {
-    "variant": ["link", "link-primary", "link-danger"]
-  },
-  "text": {
-    "variant": [
-      "heading-1",
-      "heading-2",
-      "heading-3",
-      "heading-4",
-      "heading-5",
-      "heading-6",
-      "body-lg",
-      "body-base",
-      "body-sm",
-      "caption-lg",
-      "caption-base",
-      "caption-sm",
-      "caption-xs"
-    ],
-    "tone": ["primary", "secondary", "tertiary", "disabled", "brand", "positive", "warning", "danger"]
-  },
-  "banner": {
-    "variant": ["informative", "callout", "warning", "error"]
-  },
-  "card": {
-    "variant": ["subtle", "strong", "card", "container", "transparent"]
-  },
-  "table": {
-    "variant": ["default", "striped"]
-  },
-  "data-table": {
-    "variant": ["default", "striped"]
-  },
-  "skeleton": {
-    "variant": ["block", "card", "circle", "text"]
-  },
-  "spinner": {
-    "size": ["12", "14", "16", "20", "24"]
-  },
-  "button-group": {
-    "variant": ["default", "raised"]
-  },
-  "tag-input": {
     "size": ["sm", "md", "lg", "xl"]
   }
 }

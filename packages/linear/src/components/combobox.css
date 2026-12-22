@@ -113,7 +113,21 @@
   }
 
   /* The key that opens the picker, at the end of its search field. */
-  .ui-combobox-popup > .ui-kbd {
+  .ui-combobox-popup > kbd {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    padding: 2px;
+    border: 0.5px solid var(--surface-divider);
+    border-radius: var(--radius-kbd);
+    font-family: inherit;
+    font-size: var(--font-size-micro);
+    font-weight: 400;
+    line-height: 1.1;
+    font-feature-settings: "cv08", "zero";
+    color: var(--surface-text-muted);
     position: absolute;
     top: 9.45px;
     right: 12px;

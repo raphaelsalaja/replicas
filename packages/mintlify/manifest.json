@@ -7,12 +7,6 @@
   "input": {
     "size": ["base", "small"]
   },
-  "textarea": {
-    "size": ["base", "small"]
-  },
-  "input-group": {
-    "size": ["base", "small"]
-  },
   "select": {
     "size": ["base", "small"]
   },
@@ -29,22 +23,5 @@
     "variant": ["gray", "violet", "sky", "teal", "plum", "crimson", "info", "success", "warning", "destructive"],
     "size": ["base", "inline"],
     "features": ["dot"]
-  },
-  "tag": {
-    "variant": ["info", "required"],
-    "features": ["color", "remove"]
-  },
-  "label": {
-    "features": ["required", "optional"]
-  },
-  "text": {
-    "variant": ["text-15", "text-14", "text-13"],
-    "tone": ["strong", "base", "weak"]
-  },
-  "banner": {
-    "variant": ["default", "info", "success", "warning", "destructive"]
-  },
-  "skeleton": {
-    "variant": ["text", "circle", "rect"]
   }
 }

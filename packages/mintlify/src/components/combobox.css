@@ -218,4 +218,100 @@
     transform-origin: top;
     background: repeating-linear-gradient(90deg, var(--mint-stroke-strong) 0 4px, transparent 4px 8px) center / calc(round(down, 100% - 4px, 8px) + 4px) 100% no-repeat;
   }
+
+  /* A search field that sits on the page, with a button that opens its list. */
+  .ui-combobox-field {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    border-radius: 6px;
+    background-color: var(--mint-surface-1);
+    color: var(--mint-text-strong);
+    font-family: var(--font-regular);
+    font-size: 14px;
+    font-weight: var(--font-weight-normal);
+    line-height: 20px;
+    letter-spacing: -0.001em;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      box-shadow: var(--mint-shadow-weak);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: color-mix(in srgb, var(--mint-hover-ink) 2%, var(--mint-surface-1));
+      }
+    }
+
+    &:focus-within::after {
+      box-shadow: var(--mint-shadow-weak-focus);
+    }
+
+    &:has([aria-invalid="true"], [data-invalid])::after {
+      box-shadow: var(--mint-shadow-weak-destructive);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-combobox-field .ui-combobox-input {
+    box-sizing: border-box;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    margin: 0;
+    padding: 6px 6px 6px 8px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--mint-text-strong);
+    font: inherit;
+    letter-spacing: inherit;
+    outline: none;
+
+    &::placeholder {
+      color: var(--mint-text-weak);
+      opacity: 1;
+    }
+  }
+
+  /* A button that opens a list, at the end of the field it belongs to. */
+  .ui-combobox-field .ui-combobox-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0 3px 0 0;
+    padding: 0;
+    flex-shrink: 0;
+    border-radius: 3px;
+    background: none;
+    box-shadow: none;
+    color: var(--mint-icon-weak);
+
+    & svg {
+      color: inherit;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--mint-hover-base);
+        color: var(--mint-icon-base);
+      }
+    }
+  }
 }

@@ -1,4 +1,24 @@
 [data-style="cursor"] {
+  .ui-tooltip-key {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-kbd);
+    background-color: var(--cursor-bg-quaternary);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: 16px;
+    letter-spacing: 0;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    -webkit-font-smoothing: antialiased;
+  }
+
   .ui-tooltip-popup {
     box-sizing: border-box;
     display: flex;

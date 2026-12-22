@@ -14,7 +14,6 @@ const today = 'button[data-slot=dropdown-menu-trigger]:has-text("Today")';
 const trial = 'button[data-slot=button]:has-text("Start 14 day free trial")';
 const realtime = 'button[data-slot=button]:has-text("Realtime")';
 const performance = 'button[data-slot=button]:has-text("Performance")';
-const pagesCard = "[data-slot=card] >> nth=2";
 const menuPopup = "[data-slot=dropdown-menu-content]";
 const ghostLogin = "button[data-slot=button][type=button] >> nth=0";
 const slimTab = (n: number) => `[data-slot=tabs-list] >> nth=0 >> [data-slot=tabs-trigger] >> nth=${n}`;
@@ -23,11 +22,7 @@ const closedTrigger = "[data-slot=accordion-item][data-closed] >> nth=0 >> [data
 const replicaClosedTrigger = ".ui-accordion > [data-closed] >> nth=0 >> .ui-accordion-trigger";
 const tag = (selector: string): Step => ({ evaluate: `document.querySelector('${selector}')?.setAttribute('data-probe', '')` });
 const focused: Step[] = [{ wait: 300 }];
-const register = 'a:has-text("Register")';
-const registerFixture = "/fixture/link?href=%23&variant=accent&children=Register";
-const comparisonRow = "table tbody tr >> nth=0";
 const tipReveal = "[...document.querySelectorAll('[data-slot=tooltip-trigger]')].find((el) => el.checkVisibility())?.scrollIntoView({ block: 'center' })";
-const demoRow = ".ui-table-body .ui-table-row >> nth=0";
 
 export default {
   style: "visitors",
@@ -153,17 +148,6 @@ export default {
           reference: "[data-slot=marketing-tabs-list] >> nth=0 >> [data-slot=marketing-tabs-trigger]:not([data-active]) >> nth=0",
           replica: ".ui-tabs-tab:not([data-selected])",
         },
-      ],
-    },
-    {
-      slug: "card",
-      state: "dashboard",
-      reference: page(demo),
-      replica: { url: "/fixture/card?specimen=Card" },
-      parts: [
-        { name: "Card", reference: pagesCard, replica: ".ui-card" },
-        { name: "Header", reference: `${pagesCard} >> [data-slot=card-header]`, replica: ".ui-card-header" },
-        { name: "Title", reference: `${pagesCard} >> [data-slot=card-title]`, replica: ".ui-card-title" },
       ],
     },
     {
@@ -367,39 +351,6 @@ export default {
       parts: [{ name: "Thumb", reference: "[role=slider] >> nth=0", replica: ".ui-slider-thumb" }],
     },
     {
-      slug: "link",
-      state: "accent",
-      reference: page(`${site}/login`, blur),
-      replica: { url: registerFixture },
-      parts: [{ name: "Link", reference: register, replica: ".ui-link" }],
-    },
-    {
-      slug: "link",
-      state: "accent-hover",
-      reference: page(`${site}/login`, blur),
-      replica: { url: registerFixture },
-      force: ["hover"],
-      parts: [{ name: "Link", reference: register, replica: ".ui-link" }],
-    },
-    {
-      slug: "link",
-      state: "accent-focus-visible",
-      reference: page(`${site}/login`, blur, { tabTo: register }, ...focused),
-      replica: { url: registerFixture, setup: [{ tabTo: ".ui-link" }, ...focused] },
-      parts: [{ name: "Link", reference: register, replica: ".ui-link" }],
-    },
-    {
-      slug: "table",
-      state: "bordered",
-      reference: page(site, ...reveal("table")),
-      replica: { url: "/fixture/table?specimen=Table" },
-      parts: [
-        { name: "Row", reference: comparisonRow, replica: demoRow },
-        { name: "Row Label", reference: `${comparisonRow} >> th`, replica: `${demoRow} >> .ui-table-cell >> nth=0` },
-        { name: "Cell", reference: `${comparisonRow} >> td >> nth=1`, replica: `${demoRow} >> .ui-table-cell >> nth=2` },
-      ],
-    },
-    {
       slug: "select",
       state: "rest",
       reference: page(demo),
@@ -430,20 +381,6 @@ export default {
       reference: page(site, { evaluate: tipReveal }, { wait: 400 }, { hover: "[data-slot=tooltip-trigger]:visible >> nth=0" }, { waitFor: "[data-slot=tooltip-content]" }, { wait: 600 }),
       replica: { url: "/fixture/tooltip", setup: [{ hover: ".ui-button" }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
       parts: [{ name: "Popup", reference: "[data-slot=tooltip-content]", replica: ".ui-tooltip-popup" }],
-    },
-    {
-      slug: "text",
-      state: "display",
-      reference: { url: site },
-      replica: { url: "/fixture/text?specimen=Text" },
-      parts: [{ name: "Text", reference: "h2:visible >> nth=0", replica: ".ui-text" }],
-    },
-    {
-      slug: "text",
-      state: "title",
-      reference: { url: `${site}/docs` },
-      replica: { url: "/fixture/text?variant=title&children=Prerequisites" },
-      parts: [{ name: "Text", reference: "h2:visible >> nth=0", replica: ".ui-text" }],
     },
   ],
 } satisfies StyleTargets;

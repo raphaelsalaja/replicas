@@ -23,7 +23,6 @@
   --p-border-radius-option-item: .75rem;
   --p-border-radius-popover: 1rem;
   --p-border-radius-tag: .5rem;
-  --p-border-radius-tag-inner: .375rem;
   --p-border-width-025: .0625rem;
   --p-border-width-050: .125rem;
   --p-border-width-0165: .04125rem;
@@ -341,9 +340,6 @@
   --input-border-hover: var(--p-color-input-border-hover);
   --input-text: var(--p-color-text);
 
-  --card-bg: var(--p-color-bg-surface);
-  --card-ring: var(--p-color-border);
-
   --status-blue: var(--p-color-icon-info-accent);
   --status-green: var(--p-color-icon-success-accent);
   --status-amber: var(--p-color-icon-warning-accent);
@@ -376,7 +372,6 @@
   --radius-control: var(--p-border-radius-control);
   --radius-menu: var(--p-border-radius-popover);
   --radius-dialog: var(--p-border-radius-dialog);
-  --radius-kbd: var(--p-border-radius-100);
   --radius-rounded: var(--p-border-radius-full);
 
   --ease: var(--p-motion-ease);
@@ -430,16 +425,11 @@
   --p-space-250: .625rem;
   --p-motion-duration-350: 350ms;
 
-  --p-color-bg-ai-accent: #7854f6;
-  --p-color-bg-ai-accent-hover: #672ff4;
   --p-color-bg-fill-ai: #ede6fe;
-  --p-color-bg-fill-ai-secondary: #dacff7;
   --p-color-bg-surface-ai: #ede6fe;
   --p-color-border-ai: #ede6fe;
   --p-color-icon-ai: #20016f;
   --p-color-text-ai: #20016f;
-  --p-color-text-ai-secondary: #29028d;
-  --p-color-text-ai-on-accent: #ede6fe;
   --p-color-bg-fill-secondary: #ebebeb;
   --p-color-bg-fill-secondary-hover: #ddd;
   --p-color-bg-fill-secondary-active: #d0d0d0;
@@ -448,41 +438,12 @@
   --p-color-bg-surface-secondary-hover: #f2f2f2;
   --p-color-bg-surface-tertiary-hover: #ebebeb;
   --p-color-text-link-active: rgba(13,63,170,1);
-  --sidekick-placeholder: #757575;
-  --sidekick-quota-track: #d0d0d0;
-  --sidekick-quota-stroke: #606060;
 
   --p-shadow-100: 0rem .3125rem .3125rem -.15625rem rgba(0,0,0,.03), 0rem .1875rem .1875rem -.09375rem #00000005, 0rem .125rem .125rem -.0625rem #00000005, 0rem .0625rem .0625rem -.03125rem #00000008, 0rem .03125rem .03125rem 0rem #0000000a, 0rem 0rem 0rem .0625rem #0000000f;
   --p-shadow-200: 0rem .5rem .625rem -.3125rem rgba(0,0,0,.08), 0rem .3125rem .3125rem -.15625rem #00000008, 0rem .1875rem .1875rem -.09375rem #00000005, 0rem .125rem .125rem -.0625rem #00000005, 0rem .0625rem .0625rem -.03125rem #00000008, 0rem .03125rem .03125rem 0rem #0000000a, 0rem 0rem 0rem .0625rem #0000000f;
   --p-shadow-300: 0rem .5rem 1.5rem -.5rem #00000047, 0rem .5rem 1rem -.25rem #0000000d, 0rem .1875rem .375rem 0rem #0000000d, 0rem .125rem .25rem 0rem #0000000d, 0rem .0625rem .125rem 0rem #0000000d, 0rem 0rem 0rem .0625rem #0000000f;
   --p-shadow-container: 0rem 0rem .125rem 0rem rgba(0,0,0,.24), 0rem .125rem .75rem 0rem #00000005, 0rem .25rem 1rem 0rem #00000005, 0rem .25rem 3rem 0rem #00000005;
 
-  --sidekick-text-gradient: linear-gradient(0deg, #9861ff 0%, var(--p-color-text-ai-secondary) 100%);
-  --sidekick-shimmer-highlight: color-mix(in srgb, currentcolor 10%, #fff);
-  --sidekick-header-hover-bg: color-mix(in srgb, var(--p-color-bg-surface-secondary-hover), var(--p-color-bg-surface-active));
-  --sidekick-chat-card-spacing: .625rem;
-  --sidekick-chat-card-radius: .625rem;
-  --sidekick-stroke: .09375rem;
-  --sidekick-disclosure-padding: .3125rem;
-  --sidekick-disclosure-glyph: .8125rem;
-  --sidekick-field-radius: 1.25rem;
-  --sidekick-card-radius: 1rem;
-  --sidekick-card-shadow: rgba(0,0,0,.024) 0 0 0 .0625rem, rgba(0,0,0,.03) 0 .0625rem .125rem, rgba(0,0,0,.03) 0 .125rem .25rem, rgba(0,0,0,.04) 0 .25rem .5rem;
-  --sidekick-card-shadow-hover: rgba(0,0,0,.024) 0 0 0 .0625rem, rgba(0,0,0,.03) 0 .0625rem .125rem, rgba(0,0,0,.03) 0 .125rem .25rem, rgba(0,0,0,.05) 0 .25rem .5rem, rgba(0,0,0,.03) 0 .5rem 1rem;
-  --sidekick-floating-shadow: 0 .0625rem .125rem 0 #0000001a, 0 .125rem .5rem -.0625rem #00000014, 0 .1875rem .25rem -.125rem #0000000a, 0 0 .375rem 0 #0000000a;
-  --sidekick-suggestion-hover-bg: #0000000a;
-  --sidekick-suggestion-active-bg: #0000000f;
-  --sidekick-attachment-size: 5rem;
-  --sidekick-attachment-bg: var(--p-color-bg-surface-tertiary);
-  --sidekick-attachment-bg-hover: var(--p-color-bg-surface-tertiary-hover);
-  --sidekick-todo-radius: 1.125rem;
-  --sidekick-todo-inner-radius: .875rem;
-  --sidekick-rail: var(--p-color-border-secondary);
-  --sidekick-todo-fill: var(--p-color-bg-fill-transparent);
-  --sidekick-spinner-track: var(--p-color-bg-fill-ai-secondary);
-  --sidekick-spinner-head: var(--p-color-bg-ai-accent);
-  --sidekick-card-shadow-expanded: 0 0 0 .0625rem #00000006, 0 .0625rem .125rem #00000008, 0 .25rem .5rem #0000000d, 0 .25rem .5rem #0000000d, 0 .5rem 1rem #0000000d, 0 1rem 2rem #00000008, 0 1rem 2rem #00000008;
-  --sidekick-media-scrim: #0009;
   --p-color-code-text: #303030;
   --p-color-code-text-keyword: #007cb4;
   --p-color-code-text-type: #e30c76;
@@ -490,27 +451,6 @@
   --p-color-code-text-string: #003a5a;
   --p-color-code-text-number: #003a5a;
   --p-color-code-text-comment: #616161;
-
-  --ease-sidekick-spring: cubic-bezier(.34, 2, .64, 1);
-  --ease-sidekick-settle: cubic-bezier(.32, .72, 0, 1);
-  --ease-sidekick-pop: cubic-bezier(.34, 1.56, .64, 1);
-  --ease-sidekick-expand: cubic-bezier(.22, 1, .36, 1);
-  --duration-sidekick-card: var(--p-motion-duration-400);
-  --duration-sidekick-disclosure: var(--p-motion-duration-200);
-  --duration-sidekick-chevron: var(--p-motion-duration-150);
-  --duration-sidekick-popover: var(--p-motion-duration-200);
-  --duration-sidekick-popover-exit: var(--p-motion-duration-150);
-  --duration-sidekick-shimmer: 1.5s;
-
-  --settings-frame-bg: #0a0a0a;
-  --settings-nav-text: #dcdcdc;
-  --settings-nav-text-active: #fcfcfc;
-  --settings-nav-icon: #8c8c8c;
-  --settings-nav-label: #a6a6a6;
-  --settings-nav-bg-focus: #1a1a1a;
-  --settings-nav-bg-active: #222;
-  --settings-nav-shadow-active: inset 0 0 0 1px #ffffff05, inset 0 1px 1px #ffffff0f, inset 0 0 12px 1px #ffffff0f, 0 1px 2px #0000001a, 0 0 0 1px #0000001a;
-  --settings-nav-focus: #97adff;
 }
 
 [data-style="shopify"] :where(button, input, select, textarea) {
@@ -663,16 +603,11 @@
 
   --overlay: rgb(0 0 0 / 0.5);
 
-  --p-color-bg-ai-accent: #8051ff;
-  --p-color-bg-ai-accent-hover: #5700d1;
   --p-color-bg-fill-ai: #3b0093;
-  --p-color-bg-fill-ai-secondary: #3b0093;
   --p-color-bg-surface-ai: #3b0093;
   --p-color-border-ai: #8051ff;
   --p-color-icon-ai: #aa95ff;
   --p-color-text-ai: #d4ccff;
-  --p-color-text-ai-secondary: #c7bcff;
-  --p-color-text-ai-on-accent: #fdfdff;
   --p-color-bg-fill-secondary: #373737;
   --p-color-bg-fill-secondary-hover: #414141;
   --p-color-bg-fill-secondary-active: #585858;
@@ -681,28 +616,12 @@
   --p-color-bg-surface-secondary-hover: #2f2f2f;
   --p-color-bg-surface-tertiary-hover: #373737;
   --p-color-text-link-active: #d5dcff;
-  --sidekick-placeholder: var(--p-color-icon-tertiary);
-  --sidekick-quota-track: var(--p-color-bg-fill-tertiary);
-  --sidekick-quota-stroke: var(--p-color-icon-secondary);
 
   --p-shadow-100: 0rem 0rem 0rem .0625rem #dcdcdc24, 0rem .0625rem 0rem 0rem #ffffff08, 0rem .15625rem .03125rem 0rem #00000057, 0rem .25rem .25rem -.09375rem #0000001f, 0rem .3125rem .3125rem -.15625rem #0000003d;
   --p-shadow-200: 0rem 0rem 0rem .0625rem #dcdcdc24, 0rem .0625rem .0625rem -.03125rem #0000001f, 0rem .1875rem .1875rem -.09375rem #0000001f, 0rem .5rem .625rem -.3125rem #0000003d;
   --p-shadow-300: 0rem 0rem 0rem .0625rem #dcdcdc2e, 0rem .0625rem .125rem 0rem #00000026, 0rem .1875rem .375rem -.3125rem #00000026, 0rem .5rem 1.5rem -.5rem #000000d6;
   --p-shadow-container: 0rem 0rem 0rem .0625rem #dcdcdc24, 0rem .0625rem 0rem 0rem #ffffff08, 0rem .15625rem .03125rem 0rem #00000057, 0rem .25rem .25rem -.09375rem #0000001f, 0rem .3125rem .3125rem -.15625rem #0000003d;
 
-  --sidekick-card-shadow: var(--p-shadow-100);
-  --sidekick-card-shadow-hover: var(--p-shadow-200);
-  --sidekick-floating-shadow: var(--p-shadow-300);
-  --sidekick-suggestion-hover-bg: #ffffff0f;
-  --sidekick-suggestion-active-bg: #ffffff17;
-  --sidekick-attachment-bg: var(--p-color-bg-surface-tertiary);
-  --sidekick-attachment-bg-hover: var(--p-color-bg-surface-tertiary-hover);
-  --sidekick-rail: var(--p-color-border);
-  --sidekick-todo-fill: var(--p-color-bg-fill-transparent-secondary);
-  --sidekick-spinner-track: var(--p-color-bg-fill-ai-secondary);
-  --sidekick-spinner-head: var(--p-color-bg-ai-accent);
-  --sidekick-card-shadow-expanded: var(--p-shadow-300);
-  --sidekick-media-scrim: #000000b3;
   --p-color-code-text: #eee;
   --p-color-code-text-keyword: #51c0ff;
   --p-color-code-text-type: #feb5ca;
@@ -710,16 +629,6 @@
   --p-color-code-text-string: #a8d8ff;
   --p-color-code-text-number: #a8d8ff;
   --p-color-code-text-comment: #aaa;
-
-  --settings-frame-bg: #000;
-  --settings-nav-text: #dcdcdc;
-  --settings-nav-text-active: #fcfcfc;
-  --settings-nav-icon: #8c8c8c;
-  --settings-nav-label: #a6a6a6;
-  --settings-nav-bg-focus: #141414;
-  --settings-nav-bg-active: #1f1f1f;
-  --settings-nav-shadow-active: inset 0 0 0 1px #ffffff05, inset 0 1px 1px #ffffff0f, inset 0 0 12px 1px #ffffff0f, 0 1px 2px #0000001a, 0 0 0 1px #0000001a;
-  --settings-nav-focus: #97adff;
 }
 
 [data-style="shopify"] .ui-tooltip-popup {

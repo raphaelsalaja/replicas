@@ -54,7 +54,6 @@
   --list-group-bg: lch(94.44% 0.5 282);
   --list-bg-hover: lch(94.44% 0.5 282);
   --list-bg-selected: lch(92.94% 0.5 282);
-  --diff-added: lch(50% 80 141.95);
   --suggestion-bg-hover: lch(90.94% 0.5 282);
   --mention-bg: lch(92.44% 0.5 282);
   --mention-border: lch(89.84% 0 282);
@@ -86,12 +85,7 @@
   --link-hover: lch(42.834% 1.176 285.395);
 
   --settings-card-bg: lch(100% 0 282);
-  --card-bg: lch(100% 0 282);
   --card-ring: lch(0% 0 0 / 0.088);
-  --card-border: lch(91.9% 0 282);
-
-  --composer-bg: lch(100% 0 282);
-  --composer-border: lch(91.9% 0 282);
 
   --composer-icon: lch(66% 1 282);
   --nav-icon-hover: lch(18.888% 1.25 282);
@@ -102,8 +96,6 @@
   --surface-chip-hover: lch(96.914% 0 282);
   --dialog-chip-hover: lch(95.886% 0 282);
   --dialog-ghost-hover: lch(96.914% 0 282);
-  --tag-bg-hover: lch(92.44% 0.5 282);
-  --tag-border-hover: var(--border-tertiary);
   --group-tint: lch(94.44% 0.5 282);
   --group-bg-hover: lch(92.44% 0.5 282);
 
@@ -126,7 +118,6 @@
 
   --fill-subtle: lch(0% 0 0 / 0.032);
   --fill-muted: lch(0% 0 0 / 0.055);
-  --bubble-bg: lch(93.143% 0 282);
   --code-bg: lch(96.2% 0.5 282);
   --code-border: lch(89.5% 0 282);
   --code-keyword: lch(48.4% 72.9 338.1);
@@ -138,9 +129,6 @@
   --code-constant: lch(48.5% 64.5 285.7);
   --code-variable: lch(52.7% 72.3 58.2);
   --code-line-number: lch(64.64% 1.25 282);
-  --terminal-red: #c2464d;
-  --terminal-green: #1e832e;
-  --terminal-yellow: #8a6e00;
   --status-yellow: lch(76% 78 82);
   --status-todo: lch(66% 1 282);
 
@@ -197,7 +185,6 @@
   --duration-toast: 0.4s;
   --duration-toast-stack: 0.5s;
   --duration-toast-swipe: 0.2s;
-  --duration-skeleton-sweep: 3s;
 
   --ease-in-quad: cubic-bezier(0.55, 0.085, 0.68, 0.53);
   --ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19);
@@ -238,8 +225,6 @@
   --duration-spring-menu-close-scale: 34ms;
   --ease-spring-popover-close-scale: linear(0, 0.0212, 0.0724, 0.1399, 0.2145, 0.2905, 0.3644, 0.4341, 0.5 100%, 1 100%);
   --duration-spring-popover-close-scale: 40ms;
-  --ease-spring-command-close-scale: linear(0, 0.0456, 0.1472, 0.2688, 0.3908, 0.5029, 0.6007, 0.6833, 0.75 100%, 1 100%);
-  --duration-spring-command-close-scale: 54ms;
   --duration-overlay-open: 400ms;
   --duration-overlay-close: 280ms;
   --duration-dialog-small: 200ms;
@@ -305,7 +290,6 @@
   --list-group-bg: lch(9.232% 0.85 272);
   --list-bg-hover: lch(9.345% 0.85 272);
   --list-bg-selected: lch(13.62% 0.85 272);
-  --diff-added: lch(80% 80 141.95);
   --suggestion-bg-hover: lch(6.42% 0.85 272);
   --mention-bg: lch(7.32% 0.85 272);
   --mention-border: lch(18.48% 1.48 272);
@@ -337,12 +321,7 @@
   --link-hover: lch(77.668% 1.141 265.878);
 
   --settings-card-bg: lch(12.945% 1.3 272);
-  --card-bg: lch(9.345% 0.85 272);
   --card-ring: lch(100% 0 0 / 0.087);
-  --card-border: lch(20.505% 2.38 272);
-
-  --composer-bg: lch(9.232% 0.85 272);
-  --composer-border: lch(16.793% 1.93 272);
 
   --composer-icon: lch(39.452% 1.425 272);
   --nav-icon-hover: lch(90.155% 1.2 272);
@@ -353,8 +332,6 @@
   --surface-chip-hover: lch(21.206% 1.043 272);
   --dialog-chip-hover: lch(18.49% 1.525 272);
   --dialog-ghost-hover: lch(17.718% 1.043 272);
-  --tag-bg-hover: lch(7.32% 0.85 272);
-  --tag-border-hover: lch(27.12% 1.48 272);
   --group-tint: lch(9.345% 0.85 272);
   --group-bg-hover: lch(20.418% 1.429 272);
 
@@ -377,7 +354,6 @@
 
   --fill-subtle: lch(100% 0 0 / 0.035);
   --fill-muted: lch(100% 0 0 / 0.065);
-  --bubble-bg: lch(13.861% 1.043 272);
   --code-bg: lch(7.9% 0.85 272);
   --code-border: lch(16.32% 1.48 272);
   --code-keyword: lch(75.5% 46.4 334.6);
@@ -389,9 +365,6 @@
   --code-constant: lch(69.1% 48.3 280.7);
   --code-variable: lch(81.6% 37.9 64.9);
   --code-line-number: lch(36.975% 1.2 272);
-  --terminal-red: #fe5c6b;
-  --terminal-green: #82cc82;
-  --terminal-yellow: #fede9e;
   --status-yellow: lch(80% 66 86);
   --status-todo: lch(56% 1.2 272);
 

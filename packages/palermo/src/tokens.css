@@ -85,7 +85,6 @@
   --color-text-red: #fb2c36;
   --color-text-tooltip: #fff;
   --color-text-tooltip-secondary: #b4b4b4;
-  --color-chart-other: #888;
 
   --color-shadow-ring-1: #00000005;
   --color-shadow-ring-2: #0000000d;
@@ -200,26 +199,6 @@
   --radius-12: 12px;
   --radius-16: 16px;
   --radius-20: 20px;
-  --radius-composer: var(--radius-20);
-
-  --line-height-chat: 22px;
-
-  --composer-working-accent: var(--color-fill-blue);
-  --composer-working-spectrum: linear-gradient(
-    90deg,
-    var(--composer-working-accent) 0%,
-    var(--composer-working-accent) 5%,
-    color-mix(in oklch, var(--composer-working-accent) 72%, var(--color-bg-base)) 16%,
-    color-mix(in oklch, var(--composer-working-accent) 28%, var(--color-bg-base)) 22%,
-    color-mix(in oklch, var(--composer-working-accent) 90%, var(--color-bg-base)) 34%,
-    color-mix(in oklch, var(--composer-working-accent) 18%, var(--color-bg-base)) 44%,
-    var(--color-bg-base) 50%,
-    color-mix(in oklch, var(--composer-working-accent) 40%, var(--color-bg-base)) 55%,
-    var(--composer-working-accent) 62%,
-    color-mix(in oklch, var(--composer-working-accent) 55%, var(--color-bg-base)) 78%,
-    color-mix(in oklch, var(--composer-working-accent) 12%, var(--color-bg-base)) 86%,
-    var(--composer-working-accent) 100%
-  );
 
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
@@ -248,7 +227,6 @@
   --duration-progress: 1.4s;
   --duration-spin-bar: 1.5s;
   --duration-pulse: 2s;
-  --duration-shimmer: 1.5s;
   --duration-working-fade: 280ms;
 
   --speed-quick: var(--duration-fast);
@@ -335,7 +313,6 @@
   --color-text-inverse: #0f0e0d;
   --color-text-red: #ff6568;
   --color-text-tooltip: #ecebe9;
-  --color-chart-other: #5b5956;
 
   --color-shadow-ring-1: #0000;
   --color-shadow-ring-2: #d6d5d41f;

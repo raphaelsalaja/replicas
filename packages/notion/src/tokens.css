@@ -65,18 +65,6 @@
   --c-purBacAccSec: #bf8eda;
   --c-oraBacAccSec: #de9255;
 
-  --tag-bg-default: #54483114;
-  --tag-bg-gray: #54483126;
-  --tag-bg-brown: #d2a28d59;
-  --tag-bg-orange: #e07c3945;
-  --tag-bg-yellow: #ecbf4263;
-  --tag-bg-green: #7bb78145;
-  --tag-bg-blue: #5da5ce45;
-  --tag-bg-purple: #a881c545;
-  --tag-bg-pink: #e188b345;
-  --tag-bg-red: #f4ab9f66;
-  --tag-text: #32302c;
-
   --ca-swiTra: #8783784d;
   --c-swiThu: #fff;
   --c-toaBac: #2c2c2b;
@@ -185,9 +173,6 @@
   --input-border-hover: var(--ca-borPriTra);
   --input-text: var(--c-texPri);
 
-  --card-bg: var(--c-bacEle);
-  --card-ring: var(--ca-borSecTra);
-
   --status-blue: var(--c-bluTexAccPri);
   --status-green: var(--c-greTexAccPri);
   --status-amber: var(--c-yelTexAccPri);
@@ -232,8 +217,6 @@
   --radius-kbd: 4px;
   --radius-rounded: 9999px;
   --radius-code: 10px;
-  --radius-composer: 16px;
-  --radius-bubble: 20px;
 
   --duration-hover: 100ms;
   --duration-highlight: 20ms;
@@ -242,15 +225,12 @@
   --duration-switch: 200ms;
   --duration-toast: 270ms;
   --duration-spin: 1.2s;
-  --duration-shimmer: 1s;
   --duration-resize: 200ms;
   --duration-drawer: 340ms;
   --duration-expand: 200ms;
   --duration-chevron: 150ms;
   --duration-checkbox: 200ms;
-  --duration-composer: 100ms;
   --duration-scroll-button: 150ms;
-  --duration-shimmer-text: 1.68s;
 
   --ease-hover: ease-in-out;
   --ease-expand: ease-in-out;
@@ -331,18 +311,6 @@
   --c-yelBacSec: #504425;
   --ca-yelBacSecTra: #ffcd4b3d;
   --ca-yelBorStrTra: #ffbc3575;
-
-  --tag-bg-default: #373737;
-  --tag-bg-gray: #2f2f2f;
-  --tag-bg-brown: #4a3228;
-  --tag-bg-orange: #5c3b23;
-  --tag-bg-yellow: #564328;
-  --tag-bg-green: #243d30;
-  --tag-bg-blue: #143a4e;
-  --tag-bg-purple: #3c2d49;
-  --tag-bg-pink: #4e2c3c;
-  --tag-bg-red: #522e2a;
-  --tag-text: #d3d3d3;
 
   --ca-swiTra: #caccce4d;
   --c-empBor: #2f2f2f;

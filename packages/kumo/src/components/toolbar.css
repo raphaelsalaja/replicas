@@ -106,8 +106,8 @@
 
   .ui-toolbar-button + .ui-toolbar-button,
   .ui-toolbar-button + .ui-toolbar-input,
-  .ui-input-group + .ui-toolbar-button,
-  .ui-toolbar-button + .ui-input-group,
+  .ui-toolbar-field + .ui-toolbar-button,
+  .ui-toolbar-button + .ui-toolbar-field,
   .ui-toolbar-input + .ui-toolbar-button {
     border-left: 1px solid var(--color-kumo-line);
   }
@@ -137,14 +137,33 @@
     }
   }
 
-  .ui-toolbar > .ui-input-group {
+  /* A search field with an icon in front of it. */
+  .ui-toolbar > .ui-toolbar-field {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
     flex: 1;
-    width: auto;
+    align-items: center;
+    min-width: 0;
+    height: 36px;
+    overflow: hidden;
     border-radius: 0;
     background-color: transparent;
 
-    &:not(:focus-within) {
-      box-shadow: none;
+    &:focus-within {
+      box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--color-kumo-focus) 50%, transparent);
+    }
+
+    & .ui-toolbar-addon {
+      display: flex;
+      flex-shrink: 0;
+      padding-left: 8px;
+      color: var(--text-color-kumo-subtle);
+
+      & svg {
+        width: 18px;
+        height: 18px;
+      }
     }
 
     & .ui-toolbar-input {

@@ -1,4 +1,28 @@
 [data-style="interfere"] {
+  .ui-tooltip-key {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 0.5px solid var(--color-border-default);
+    border-radius: var(--radius-kbd);
+    background-color: var(--color-component);
+    color: var(--color-secondary-foreground);
+    font-family: var(--font-regular);
+    font-feature-settings: "ss02";
+    font-size: var(--font-size-micro);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    text-transform: uppercase;
+    pointer-events: none;
+    user-select: none;
+  }
+
   .ui-tooltip-popup {
     box-sizing: border-box;
     display: flex;

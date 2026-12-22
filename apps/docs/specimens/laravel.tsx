@@ -1,4 +1,4 @@
-import { Avatar, Button, Card, CodeBlock, CommandPalette, Drawer, Empty, Field, Input, Label, Link, Menu, Popover, PreviewCard, Select, Settings, Switch, Terminal, Textarea } from "@replicas/ui";
+import { Avatar, Button, Drawer, Field, Input, Menu, Popover, PreviewCard, Select, Switch, } from "@replicas/ui";
 import type { CSSProperties } from "react";
 
 // What each Laravel Cloud example holds, rebuilt from the replicas' own parts.
@@ -46,14 +46,6 @@ export const OrganizationAvatarSpecimen = avatar("small", "square", {
   "--avatar-bg": "#fff1f4",
   "--avatar-ring": "#ffd8db",
 } as CSSProperties);
-
-// Cloud puts a field's hint inside its label.
-export const LabelSpecimen = () => (
-  <Label style={{ width: 357 }}>
-    Organization name
-    <span className="ui-field-description">The name used to identify your organization.</span>
-  </Label>
-);
 
 // The usage page's billing period: the dates, then the plan in a lighter grey.
 const periods = ["Jun 27 - Jul 24", "May 27 - Jun 26", "Apr 27 - May 26"];
@@ -119,9 +111,6 @@ export const ProfileMenuSpecimen = () => (
   </Menu.Root>
 );
 
-// The New secret slideover's value field, which takes machine text.
-export const SecretTextareaSpecimen = () => <Textarea rows={1} placeholder="Value" data-font="mono" style={{ width: 536 }} />;
-
 // Hovering a timestamp shows it in UTC and in local time, a label on the left and the time on the right.
 const time = "Dec 18, 2026, 4:12:44 AM";
 const row = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 } as const;
@@ -160,153 +149,6 @@ export const TimestampPopoverSpecimen = () => (
   </Popover.Root>
 );
 
-// Cloud's overview before the first application. The illustration is drawn here, not Cloud's own: three app windows stacked in hairlines.
-const windows = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 132" fill="none" stroke="#d9d9e0" stroke-width="1.5">` +
-    `<rect x="34" y="12" width="88" height="56" rx="8" fill="#fcfcfd"/>` +
-    `<rect x="22" y="36" width="112" height="64" rx="9" fill="#f9f9fb"/>` +
-    `<rect x="10" y="62" width="136" height="64" rx="10" fill="#fff"/>` +
-    `<path d="M10 80h136M22 71h4M30 71h4M38 71h4M26 96h48M26 108h72"/>` +
-    `</svg>`,
-);
-
-export const NoApplicationsSpecimen = () => (
-  <Empty.Root>
-    <Empty.Icon>
-      <img src={`data:image/svg+xml,${windows}`} width={156} height={132} alt="" />
-    </Empty.Icon>
-    <Empty.Title>No applications yet</Empty.Title>
-    <Empty.Description>Get started and create your first application.</Empty.Description>
-    <Empty.Actions>
-      <Button variant="black">
-        {plus}
-        New application
-      </Button>
-    </Empty.Actions>
-  </Empty.Root>
-);
-
-// The usage page's spend tile: a small label over the amount, and a note pinned to the bottom. It stands in a row of tiles as tall as the tallest.
-const small = { margin: 0, fontSize: "var(--text-xs)", lineHeight: "calc(var(--text-xs) * var(--text-xs--line-height))" } as const;
-export const SpendCardSpecimen = () => (
-  <Card.Root style={{ width: 302.7, height: 123.7 }}>
-    <div style={{ display: "flex", flex: 1, flexDirection: "column", gap: 16 }}>
-      <div>
-        <p style={{ ...small, fontWeight: "var(--font-weight-medium)", color: "var(--text-color-strong)" }}>Total spend</p>
-        <p style={{ margin: 0, fontSize: "var(--text-base)", lineHeight: "24px", fontWeight: "var(--font-weight-medium)", color: "var(--text-color-strong)" }}>$0</p>
-      </div>
-      <div style={{ display: "flex", alignItems: "center", height: 24, marginTop: "auto" }}>
-        <p style={{ ...small, color: "var(--text-color-weak)" }}>Based on this period&apos;s usage</p>
-      </div>
-    </div>
-  </Card.Root>
-);
-
-// General settings: each row's label and hint on the left, its control on the right.
-const rose = { "--avatar-text": "#e44e67", "--avatar-bg": "#fff1f4", "--avatar-ring": "#ffd8db" } as CSSProperties;
-const inline = { all: "unset", fontWeight: "var(--font-weight-medium)", color: "var(--text-color-default)", cursor: "default" } as const;
-
-const generalRows = (
-  <>
-    {/* The name field carries the organization's handle under it, so this row lines up at the top. */}
-    <Settings.Row style={{ alignItems: "flex-start" }}>
-      <Settings.Text>
-        <Settings.Label htmlFor="organization-name">Organization name</Settings.Label>
-        <Settings.Hint>The name used to identify your organization.</Settings.Hint>
-      </Settings.Text>
-      <Settings.Control>
-        <div style={{ width: 260 }}>
-          <Input id="organization-name" defaultValue="Acme Studio" />
-          <p className="ui-settings-hint" style={{ minHeight: 20, marginTop: 8 }}>
-            Your handle is <span>acme</span>.{" "}
-            <button type="button" style={inline}>
-              Change
-            </button>
-          </p>
-        </div>
-      </Settings.Control>
-    </Settings.Row>
-    <Settings.Row>
-      <Settings.Text>
-        <Settings.Label>Organization avatar</Settings.Label>
-        <Settings.Hint>Add an image to identify your organization.</Settings.Hint>
-      </Settings.Text>
-      <Settings.Control>
-        {/* The upload sits 40px in from the end, where Cloud keeps room for a remove button. */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-            {avatar("80", "square", rose)()}
-            <Button variant="white">Upload file</Button>
-          </div>
-          <div style={{ width: 32 }} />
-        </div>
-      </Settings.Control>
-    </Settings.Row>
-    <Settings.Row>
-      <Settings.Text>
-        <Settings.Label>Enforce two-factor authentication</Settings.Label>
-        <Settings.Hint>Require two-factor authentication to access Acme Studio.</Settings.Hint>
-      </Settings.Text>
-      <Settings.Control>
-        {/* Two-factor enforcement needs a paid plan, so the switch is off and disabled. Cloud sets it 1px under the row's middle. */}
-        <Switch aria-label="Enforce two-factor authentication" disabled style={{ marginTop: 8 }} />
-      </Settings.Control>
-    </Settings.Row>
-    <Settings.Row>
-      <Settings.Text>
-        <Settings.Label>Enable single sign-on</Settings.Label>
-        <Settings.Hint>Single sign-on is available as a paid upgrade.</Settings.Hint>
-      </Settings.Text>
-      <Settings.Control>
-        <Button variant="white">Contact support</Button>
-      </Settings.Control>
-    </Settings.Row>
-  </>
-);
-
-export const GeneralSettingsSpecimen = () => (
-  <Settings.Root style={{ width: 753, flexShrink: 0 }}>
-    <Settings.Section>
-      <Settings.Header>
-        <Settings.Title>General</Settings.Title>
-        <Settings.Description>General settings related to this organization.</Settings.Description>
-      </Settings.Header>
-      <Settings.Group>{generalRows}</Settings.Group>
-    </Settings.Section>
-    <Settings.Section>
-      <Settings.Header>
-        <Settings.Title>Danger</Settings.Title>
-        <Settings.Description>Destructive settings that cannot be undone.</Settings.Description>
-      </Settings.Header>
-      <Settings.Group variant="danger">
-        <Settings.Row>
-          <Settings.Text>
-            <Settings.Label>Delete organization</Settings.Label>
-            <Settings.Hint>Deleting your organization permanently deletes all of its applications, environments, and resources.</Settings.Hint>
-          </Settings.Text>
-          <Settings.Control>
-            <Button variant="danger-outline">
-              {bin}
-              Delete organization
-            </Button>
-          </Settings.Control>
-        </Settings.Row>
-      </Settings.Group>
-    </Settings.Section>
-  </Settings.Root>
-);
-
-// The same General section as a card: Cloud builds its settings sections from it.
-export const GeneralCardSpecimen = () => (
-  <Card.Root variant="section" style={{ width: 753, flexShrink: 0 }}>
-    <Card.Header>
-      <Card.Title>General</Card.Title>
-      <Card.Description>General settings related to this organization.</Card.Description>
-    </Card.Header>
-    <Card.Content style={{ padding: 0 }}>{generalRows}</Card.Content>
-  </Card.Root>
-);
-
 // The slideover Cloud opens to add a shared secret: a form, then a footer tray that the form's card overhangs.
 const environments = ["Production", "Staging"];
 
@@ -318,9 +160,9 @@ export const NewSecretDrawerSpecimen = () => (
         <Drawer.Title>New secret</Drawer.Title>
         <Drawer.Description>
           Create a shared secret and use it across multiple environments.{" "}
-          <Link href="#" variant="brand">
+          <a href="#" style={{ color: "var(--text-color-brand)", fontWeight: 500, textDecoration: "none" }}>
             Learn more
-          </Link>
+          </a>
         </Drawer.Description>
       </div>
       <Drawer.Content className="ui-drawer-form">
@@ -331,7 +173,7 @@ export const NewSecretDrawerSpecimen = () => (
         <Field.Root>
           <Field.Label>Value</Field.Label>
           <Field.Description>Values are permanently hidden after you save them.</Field.Description>
-          <Textarea rows={1} placeholder="ASIA12345678" data-size="large" data-font="mono" />
+          <Input size="large" placeholder="ASIA12345678" data-font="mono" />
         </Field.Root>
         <Field.Root>
           <Field.Label>Notes</Field.Label>
@@ -369,90 +211,3 @@ export const NewSecretDrawerSpecimen = () => (
     </Drawer.Popup>
   </Drawer.Root>
 );
-
-// Cloud's MCP page shows its install command in a "Terminal" panel: one unnumbered line, the program
-// in the command colour and its arguments in the string colour. Each line is its own row, as wide as
-// its text plus a character, so a long command scrolls sideways instead of wrapping.
-const mcpCommand = ["claude", "mcp add --transport http laravel-cloud https://cloud.laravel.com/mcp"] as const;
-const shellRow: CSSProperties = { width: "max-content", minWidth: "100%", boxSizing: "border-box", padding: "0 1ch 0 16px", backgroundColor: "var(--code-background)" };
-const shellLine = (
-  <div style={shellRow}>
-    <span className="ui-code-block-token" data-token="function">
-      {mcpCommand[0]}
-    </span>{" "}
-    <span className="ui-code-block-token" data-token="string">
-      {mcpCommand[1]}
-    </span>
-  </div>
-);
-const panel: CSSProperties = { width: 464, flexShrink: 0 };
-
-export function McpCodeBlockSpecimen() {
-  return (
-    <CodeBlock.Root style={panel}>
-      <CodeBlock.Header>
-        <CodeBlock.Title>Terminal</CodeBlock.Title>
-      </CodeBlock.Header>
-      <pre className="ui-code-block-content" style={{ paddingInline: 0 }} tabIndex={0}>
-        <code>{shellLine}</code>
-      </pre>
-    </CodeBlock.Root>
-  );
-}
-
-export function McpTerminalSpecimen() {
-  return (
-    <Terminal.Root style={panel}>
-      <Terminal.Header>
-        <Terminal.Title>Terminal</Terminal.Title>
-      </Terminal.Header>
-      <Terminal.Output style={{ paddingInline: 0, whiteSpace: "pre", overflowWrap: "normal" }}>{shellLine}</Terminal.Output>
-    </Terminal.Root>
-  );
-}
-
-// Cloud's ⌘K menu: one column of 44px rows, each with a 16px line icon, under Organization and Navigation.
-// Cloud draws these icons from a commercial set, so these are the replicas' own in the same 24-unit, 1.8-wide style.
-const paletteIcons = {
-  Overview: icon("M4.75 10v9.25a1 1 0 0 0 1 1h4.5v-5.5h3.5v5.5h4.5a1 1 0 0 0 1-1V10M2.75 11.5 12 3.75l9.25 7.75"),
-  Applications: icon("M3.75 6.75a2 2 0 0 1 2-2h12.5a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2H5.75a2 2 0 0 1-2-2ZM3.75 9h16.5"),
-  Databases: icon("M19.25 6c0 1.24-3.25 2.25-7.25 2.25S4.75 7.24 4.75 6 8 3.75 12 3.75 19.25 4.76 19.25 6ZM4.75 6v12c0 1.24 3.25 2.25 7.25 2.25s7.25-1.01 7.25-2.25V6M4.75 12c0 1.24 3.25 2.25 7.25 2.25s7.25-1.01 7.25-2.25"),
-  Caches: icon("M13.25 3.75 5.75 13.25h6l-1 7 7.5-9.5h-6Z"),
-  Buckets: icon("M4.25 7.25h15.5l-1.6 11.2a2 2 0 0 1-2 1.8H7.85a2 2 0 0 1-2-1.8ZM7.75 7.25a4.25 4.25 0 0 1 8.5 0"),
-  "Websocket clusters": icon("M3.75 12h3.5l2-5.5 4 11 2-5.5h5"),
-  Email: icon("M3.75 6.75a2 2 0 0 1 2-2h12.5a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2H5.75a2 2 0 0 1-2-2ZM4.25 6.25 12 12.25l7.75-6"),
-  Usage: icon("M5.75 19.25v-6M12 19.25V4.75M18.25 19.25v-9.5"),
-  Settings: icon("M4.75 7.25h8.5M16.75 7.25h2.5M4.75 16.75h2.5M10.75 16.75h8.5M15 9.25a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM9 18.75a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"),
-  Account: person,
-  Docs: page,
-  Help: help,
-} as const;
-const paletteGroups = [
-  { value: "Organization", items: ["Overview", "Applications", "Databases", "Caches", "Buckets", "Websocket clusters", "Email", "Usage", "Settings"] },
-  { value: "Navigation", items: ["Account", "Docs", "Help"] },
-] as const;
-
-export function CommandPaletteSpecimen() {
-  return (
-    <CommandPalette.Root>
-      <CommandPalette.Trigger render={<Button variant="white" />}>Open command menu</CommandPalette.Trigger>
-      <CommandPalette.Popup items={paletteGroups}>
-        <CommandPalette.Input placeholder="Type a command or search…" aria-label="Search commands" />
-        <CommandPalette.List>
-          {(group: (typeof paletteGroups)[number]) => (
-            <CommandPalette.Group key={group.value} items={group.items}>
-              <CommandPalette.GroupLabel>{group.value}</CommandPalette.GroupLabel>
-              <CommandPalette.Collection>
-                {(label: keyof typeof paletteIcons) => (
-                  <CommandPalette.Item key={label} value={label} icon={paletteIcons[label]}>
-                    {label}
-                  </CommandPalette.Item>
-                )}
-              </CommandPalette.Collection>
-            </CommandPalette.Group>
-          )}
-        </CommandPalette.List>
-      </CommandPalette.Popup>
-    </CommandPalette.Root>
-  );
-}

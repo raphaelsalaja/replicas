@@ -15,30 +15,5 @@
   },
   "badge": {
     "variant": ["count", "testnet"]
-  },
-  "tag": {
-    "features": ["remove"]
-  },
-  "link": {
-    "variant": ["back"]
-  },
-  "text": {
-    "variant": ["title", "heading", "label", "small", "caption"],
-    "tone": ["secondary", "tertiary"]
-  },
-  "banner": {
-    "variant": ["warning", "confirmation"]
-  },
-  "card": {
-    "variant": ["box", "section", "panel"]
-  },
-  "table": {
-    "variant": ["root", "summary"]
-  },
-  "spinner": {
-    "size": ["medium", "large"]
-  },
-  "skeleton": {
-    "variant": ["text", "circle", "rect"]
   }
 }

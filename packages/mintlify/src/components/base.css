@@ -36,11 +36,6 @@
       height: inherit;
     }
 
-    /* ui-sdk moves focus onto a chip when the arrow keys reach it; the styles mark it with :focus-visible instead of a ring. */
-    :where(.ui-tag-input-chip) {
-      outline: none;
-    }
-
     /* ui-sdk draws OTP slots as divs over one hidden input: centre the character and draw the caret the input hides as a child, like input-otp does. */
     :where(.ui-otp-field-input) {
       position: relative;
@@ -58,6 +53,49 @@
       @media (prefers-reduced-motion: reduce) {
         animation: none;
       }
+    }
+  }
+}
+
+/* A keyboard shortcut in a button, a menu item or a tooltip. */
+[data-style="mintlify"] {
+  kbd:is(.ui-button *, .ui-menu-shortcut *, .ui-tooltip-popup *) {
+    box-sizing: border-box;
+    display: inline-block;
+    min-width: 1.5385em;
+    height: 1.5385em;
+    padding: 0 0.3077em;
+    border: 1px solid var(--mint-stroke-weak);
+    border-radius: 0.3077em;
+    background-color: var(--mint-surface-2);
+    color: var(--mint-text-weak);
+    font-family: var(--font-regular);
+    font-size: max(13px, 0.8667em);
+    font-weight: var(--font-weight-medium);
+    line-height: calc(1.5385em - 2px);
+    letter-spacing: -0.001em;
+    text-align: center;
+    white-space: nowrap;
+    cursor: text;
+
+    & > span + span {
+      margin-left: 0.2308em;
+    }
+
+    & > svg + svg {
+      margin-left: 0.3077em;
+    }
+
+    & > svg + span {
+      margin-left: 0.2308em;
+    }
+
+    & > svg {
+      display: inline-block;
+      translate: 0 -0.0769em;
+      vertical-align: middle;
+      overflow: visible;
+      color: inherit;
     }
   }
 }

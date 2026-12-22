@@ -7,7 +7,6 @@ const sharePopup = '[role=dialog]:has([role=tablist]):has-text("Copy link")';
 const copyLink = '[role=button][aria-label="Copy link"] >> nth=0';
 const actions = '[role=button][aria-label="Actions"]';
 const actionsPopup = '[role=dialog]:has([role=listbox]):has-text("Copy link")';
-const search = '[role=dialog][aria-label="Search Notion"]';
 const trackOff = `${settings} div:has(> input[role=switch]:not(:checked)) >> nth=0 >> div >> nth=0`;
 const thumbOff = `${settings} div:has(> input[role=switch]:not(:checked)) >> nth=0 >> div >> nth=1`;
 const trackOn = `${settings} div:has(> input[role=switch]:checked) >> nth=0 >> div >> nth=0`;
@@ -43,14 +42,6 @@ const openSettings: Step[] = [
   { mouse: [1350, 920] },
 ];
 const openProfile: Step[] = [...openSettings, { click: "[data-testid=settings-tab-profile]" }, { wait: 800 }, { mouse: [1350, 920] }, mask];
-const openPrefs: Step[] = [
-  ...openSettings,
-  { click: "[data-testid=settings-tab-user_settings]" },
-  { wait: 800 },
-  { evaluate: "document.activeElement?.blur()" },
-  { mouse: [1350, 920] },
-  { wait: 300 },
-];
 
 const openMembers: Step[] = [
   ...openSettings,
@@ -72,91 +63,11 @@ const itemBox = ["font-size", "line-height", "padding-top", "padding-right", "pa
 const itemContent = ["min-height", "background-color", "box-shadow", ...radii, "outline-style", "outline-width", "outline-color", "outline-offset", "transition"];
 const tabText = ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", ...radii, "background-color", "box-shadow", "transition"];
 
-const prefs = `${panel} section`;
-const navTab = "[data-testid=settings-tab-notifications]";
-const navActive = "[data-testid=settings-tab-user_settings]";
-const fixture = (slug: string, spec: unknown) => `/fixture/${slug}?spec=${encodeURIComponent(JSON.stringify(spec))}`;
-const appearance = {
-  title: "Appearance",
-  rows: [
-    { label: "Theme", hint: "Choose a theme for Notion on this device", control: { type: "select", value: "Use system setting" } },
-    { label: "High contrast", hint: "Increase contrast for improved visibility", control: { type: "select", value: "Use system setting" } },
-  ],
-};
-const settingsSpec = fixture("settings", { width: 800, sections: [appearance] });
-const dangerSpec = fixture("settings", {
-  width: 800,
-  sections: [
-    {
-      title: "Devices",
-      variant: "danger",
-      rows: [
-        {
-          label: "Log out of all devices",
-          hint: "Log out of active sessions on all your devices, other than this one",
-          control: { type: "button", label: "Log out of all devices", variant: "danger" },
-        },
-      ],
-    },
-  ],
-});
-const layoutSpec = fixture("settings-layout", {
-  height: 825,
-  title: "Preferences",
-  description: "Choose how you want Notion to look and behave",
-  nav: [
-    { label: "Account", items: [{ label: "Profile" }, { label: "Preferences", active: true }, { label: "Notifications" }, { label: "Mail & Calendar" }] },
-    { label: "Workspace", items: [{ label: "General" }, { label: "People" }, { label: "Sidebar" }, { label: "Import" }] },
-  ],
-  sections: [appearance],
-});
-const navText = ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "background-color", "box-shadow", "outline-style", "outline-width", "outline-color", "transition"];
-const navBox = ["color", "font-size", "font-weight", "line-height"];
-const navItem = (name: string, reference: string, replica: string, label: string) => [
-  { name, reference, replica, ignore: navBox },
-  { name: `${name} Text`, reference: `${reference} div:text-is("${label}")`, replica, ignore: navText },
-];
-const layoutParts = [
-  { name: "Surface", reference: settings, replica: ".ui-settings-layout" },
-  { name: "Nav", reference: `${settings} div:has(> [role=tablist])`, replica: ".ui-settings-layout-nav", ignore: ["background-color", "height"] },
-  { name: "Nav Surface", reference: `${settings} [role=presentation] > div:first-child`, replica: ".ui-settings-layout-nav", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
-  { name: "Nav List", reference: `${settings} [role=tablist]`, replica: ".ui-settings-layout-nav", ignore: ["background-color", "height", "padding-top", "padding-right", "padding-bottom", "padding-left"] },
-  { name: "Nav Group", reference: `${settings} [role=tablist] > div >> nth=0`, replica: ".ui-settings-layout-nav-group >> nth=0" },
-  { name: "Nav Label", reference: `${settings} [role=tablist] div:text-is("Account")`, replica: ".ui-settings-layout-nav-label >> nth=0" },
-  ...navItem("Nav Item", navTab, '.ui-settings-layout-nav-item:text-is("Notifications")', "Notifications"),
-  ...navItem("Nav Active", navActive, ".ui-settings-layout-nav-item[data-active]", "Preferences"),
-  { name: "Content", reference: `${panel} .notion-scroller`, replica: ".ui-settings-layout-content", ignore: ["background-color"] },
-  { name: "Content Surface", reference: `${panel} > div`, replica: ".ui-settings-layout-content", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
-  { name: "Header", reference: `${panel} header > div`, replica: ".ui-settings-layout-header" },
-  { name: "Title", reference: `${panel} header div:text-is("Preferences")`, replica: ".ui-settings-layout-title" },
-  { name: "Description", reference: `${panel} header div:text-is("Choose how you want Notion to look and behave")`, replica: ".ui-settings-layout-description" },
-];
-
 const chat: Step[] = [...closeAll, ...rest, { waitFor: '[aria-label="Search or ask"]' }];
 const preferredName = `${panel} label:text-is("Preferred name")`;
 const todoBox = 'li div:has(> input[type=checkbox][aria-labelledby^="agent-service-markdown-todo"]) >> nth=0';
-const codeSurface = "div:has(> pre) >> nth=0";
-const kbdHint = '[aria-label="Search or ask"] [data-sidebar-screenshot-hide] > div';
-const crumb = '[role=button]:has(> div:text-is("Notion AI"))';
-const modelButton = "[data-testid=agent-chat-model-button]";
-
-const bubble = 'div[style*="min-width: 40px; min-height: 40px"] >> nth=0';
 const copyResponse = '[aria-label="Copy response"] >> nth=0';
 const copyTip = '[role=dialog]:text-is("Copy response")';
-const worked = 'div[style*="color: var(--c-texSec)"]:text-is("Worked for 14s")';
-const workedRow = 'div[style*="min-height: 20px; gap: 6px"]:has(div:text-is("Worked for 14s")) >> nth=-1';
-const firstStep = 'div[style*="color: var(--c-texSec)"]:text-is("Searching for Notion templates")';
-const openWorked: Step[] = [
-  ...chat,
-  { evaluate: `(() => { const has = [...document.querySelectorAll("div")].some((d) => d.textContent.trim() === "Searching for Notion templates"); if (!has) [...document.querySelectorAll("div")].find((d) => d.textContent.trim() === "Worked for 14s" && d.getAttribute("style")?.includes("--c-texSec"))?.click(); })()` },
-  { waitFor: firstStep },
-  { wait: 600 },
-  { mouse: [20, 900] },
-];
-const citation = 'a[aria-label^="Citation:"] >> nth=-1';
-const composerBox = "[data-content-editable-leaf=true][role=textbox] >> nth=-1";
-const composer = 'div[style*="border-radius: 16px"]:has([data-content-editable-leaf=true][role=textbox]) >> nth=-1';
-const chatCited: Step[] = [...chat, { waitFor: citation }, { wait: 400 }];
 
 export default {
   style: "notion",
@@ -169,58 +80,6 @@ export default {
     page: "app.notion.com",
   },
   targets: [
-    {
-      slug: "settings",
-      state: "preferences",
-      reference: { setup: openPrefs },
-      replica: { url: settingsSpec },
-      parts: [
-        { name: "Section Title", reference: `${prefs} > div:text-is("Appearance")`, replica: ".ui-settings-header >> nth=0" },
-        { name: "Group", reference: `${prefs} > div:has(> div:has-text("Choose a theme for Notion")) >> nth=0`, replica: ".ui-settings-group >> nth=0" },
-        { name: "Row", reference: `${prefs} > div > div:has-text("Choose a theme for Notion") >> nth=0`, replica: ".ui-settings-row >> nth=0" },
-        { name: "Label", reference: `${panel} div:text-is("Theme")`, replica: ".ui-settings-label >> nth=0" },
-        { name: "Hint", reference: `${panel} div:text-is("Choose a theme for Notion on this device")`, replica: ".ui-settings-hint >> nth=0" },
-      ],
-    },
-    {
-      slug: "settings",
-      state: "danger",
-      reference: { setup: openProfile },
-      replica: { url: dangerSpec },
-      parts: [
-        { name: "Section Title", reference: `${panel} section > div:has(> div:text-is("Devices"))`, replica: ".ui-settings-header >> nth=0" },
-        { name: "Row", reference: `${panel} section > div:has-text("Log out of active sessions")`, replica: ".ui-settings-row >> nth=0" },
-        { name: "Danger Button", reference: `${panel} [role=button]:text-is("Log out of all devices")`, replica: ".ui-settings-group[data-variant=danger] .ui-button" },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      state: "preferences",
-      reference: { setup: openPrefs },
-      replica: { url: layoutSpec },
-      parts: layoutParts,
-    },
-    {
-      slug: "settings-layout",
-      state: "item-hover",
-      reference: { setup: [...openPrefs, { hover: navTab }, { wait: 400 }] },
-      replica: { url: layoutSpec, setup: [{ hover: '.ui-settings-layout-nav-item:text-is("Notifications")' }, { wait: 400 }] },
-      parts: navItem("Nav Item", navTab, '.ui-settings-layout-nav-item:text-is("Notifications")', "Notifications"),
-    },
-    {
-      slug: "settings-layout",
-      state: "item-focus-visible",
-      reference: { setup: [...openPrefs, { tabTo: navTab }, { wait: 400 }] },
-      replica: { url: layoutSpec, setup: [{ tabTo: '.ui-settings-layout-nav-item:text-is("Notifications")' }, { wait: 400 }] },
-      parts: navItem("Nav Item", navTab, '.ui-settings-layout-nav-item:text-is("Notifications")', "Notifications"),
-    },
-    {
-      slug: "settings-layout",
-      state: "item-focus-pointer",
-      reference: { setup: [...openPrefs, { click: navActive }, { mouse: [1350, 920] }, { wait: 400 }] },
-      replica: { url: layoutSpec, setup: [{ click: ".ui-settings-layout-nav-item[data-active]" }, { mouse: [1270, 10] }, { wait: 400 }] },
-      parts: navItem("Nav Active", navActive, ".ui-settings-layout-nav-item[data-active]", "Preferences"),
-    },
     {
       slug: "button",
       state: "ghost",
@@ -409,18 +268,6 @@ export default {
       parts: [{ name: "Popup", reference: sharePopup, replica: ".ui-popover-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "transition"] }],
     },
     {
-      slug: "command-palette",
-      state: "open",
-      reference: { setup: [...rest, { press: "Meta+k" }, { waitFor: search }, { wait: 1200 }, mask] },
-      replica: { setup: [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette-input" }, { wait: 400 }] },
-      parts: [
-        { name: "Popup", reference: search, replica: ".ui-command-palette", ignore: ["height"] },
-        { name: "Input", reference: `${search} input[role=combobox]`, replica: ".ui-command-palette-input", ignore: ["height"] },
-        { name: "Item", reference: `${search} [role=option] >> nth=1`, replica: ".ui-command-palette-item:not([data-highlighted]) >> nth=0" },
-        { name: "Highlighted", reference: `${search} [role=option] >> nth=0`, replica: ".ui-command-palette-item[data-highlighted]" },
-      ],
-    },
-    {
       slug: "button",
       state: "ghost-focus-visible",
       reference: { setup: [...rest, { waitFor: share }, { tabTo: share }, { wait: 400 }] },
@@ -512,99 +359,10 @@ export default {
       parts: [{ name: "Box", reference: todoBox, replica: ".ui-checkbox" }],
     },
     {
-      slug: "table",
-      state: "simple",
-      reference: { setup: chat },
-      replica: { url: "/fixture/table?variant=simple" },
-      parts: [
-        { name: "Head", reference: "table th >> nth=0", replica: ".ui-table-head >> nth=0" },
-        { name: "First Cell", reference: "table td >> nth=0", replica: ".ui-table-cell >> nth=0" },
-        { name: "Cell", reference: "table td >> nth=1", replica: ".ui-table-cell >> nth=1" },
-      ],
-    },
-    {
-      slug: "code-block",
-      state: "rest",
-      reference: { setup: chat },
-      parts: [
-        { name: "Surface", reference: codeSurface, replica: ".ui-code-block", ignore: ["height", "font-family"] },
-        { name: "Content", reference: "pre", replica: ".ui-code-block-content", ignore: ["height", "padding-top", ...radii] },
-        { name: "Code", reference: "pre > code", replica: ".ui-code-block-content > code", ignore: ["height", "padding-left"] },
-      ],
-    },
-    {
-      slug: "code-block",
-      state: "copy-hover",
-      reference: { setup: [...chat, { hover: "pre" }, { wait: 400 }] },
-      replica: { setup: [{ hover: ".ui-code-block-content" }, { wait: 400 }] },
-      parts: [{ name: "Copy", reference: '[aria-label="Copy code to clipboard"]', replica: ".ui-code-block-copy" }],
-    },
-    {
-      slug: "kbd",
-      state: "sidebar",
-      reference: { setup: chat },
-      replica: { url: "/fixture/kbd?children=%E2%8C%98K" },
-      parts: [{ name: "Kbd", reference: kbdHint, replica: ".ui-kbd" }],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "rest",
-      reference: { setup: chat },
-      parts: [{ name: "Link", reference: crumb, replica: ".ui-breadcrumbs-link >> nth=0" }],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "link-hover",
-      reference: { setup: [...chat, { hover: crumb }, { wait: 400 }] },
-      replica: { setup: [{ hover: ".ui-breadcrumbs-link >> nth=0" }, { wait: 400 }] },
-      parts: [{ name: "Link", reference: crumb, replica: ".ui-breadcrumbs-link >> nth=0" }],
-    },
-    {
-      slug: "model-selector",
-      state: "trigger",
-      reference: { setup: chat },
-      parts: [{ name: "Trigger", reference: modelButton, replica: ".ui-model-selector-trigger >> nth=0", ignore: ["color", "font-size", "font-weight", "line-height"] }],
-    },
-    {
-      slug: "label",
-      state: "rest",
-      reference: { setup: openProfile },
-      replica: { url: "/fixture/label?children=Preferred%20name" },
-      parts: [{ name: "Label", reference: preferredName, replica: ".ui-label" }],
-    },
-    {
       slug: "field",
       state: "rest",
       reference: { setup: openProfile },
       parts: [{ name: "Label", reference: preferredName, replica: ".ui-field-label" }],
-    },
-    {
-      slug: "message",
-      state: "user",
-      reference: { setup: chat },
-      replica: { url: "/fixture/message" },
-      parts: [{ name: "Bubble", reference: bubble, replica: '.ui-message[data-from="user"] .ui-message-content', ignore: ["height", "font-size", "line-height"] }],
-    },
-    {
-      slug: "message",
-      state: "action",
-      reference: { setup: chat },
-      replica: { url: "/fixture/message" },
-      parts: [{ name: "Action", reference: copyResponse, replica: ".ui-message-action >> nth=0" }],
-    },
-    {
-      slug: "message",
-      state: "action-hover",
-      reference: { setup: [...chat, { hover: copyResponse }, { wait: 500 }] },
-      replica: { url: "/fixture/message", setup: [{ hover: ".ui-message-action >> nth=0" }, { wait: 500 }] },
-      parts: [{ name: "Action", reference: copyResponse, replica: ".ui-message-action >> nth=0" }],
-    },
-    {
-      slug: "message",
-      state: "action-focus-visible",
-      reference: { setup: [...chat, { tabTo: copyResponse }, { wait: 400 }] },
-      replica: { url: "/fixture/message", setup: [{ tabTo: ".ui-message-action >> nth=0" }, { wait: 400 }] },
-      parts: [{ name: "Action", reference: copyResponse, replica: ".ui-message-action >> nth=0" }],
     },
     {
       slug: "tooltip",
@@ -612,55 +370,6 @@ export default {
       reference: { setup: [...chat, { hover: copyResponse }, { waitFor: copyTip }, { wait: 400 }] },
       replica: { setup: [{ hover: '.demo-stage .ui-button:has(:text-is("Search"))' }, { waitFor: ".ui-tooltip-popup" }, { wait: 400 }] },
       parts: [{ name: "Popup", reference: copyTip, replica: ".ui-tooltip-popup", ignore: ["transition"] }],
-    },
-    {
-      slug: "reasoning",
-      state: "rest",
-      reference: { setup: chat },
-      replica: { url: "/fixture/reasoning" },
-      parts: [
-        { name: "Trigger", reference: workedRow, replica: ".ui-reasoning-trigger" },
-        { name: "Title", reference: worked, replica: ".ui-reasoning-title" },
-      ],
-    },
-    {
-      slug: "chain-of-thought",
-      state: "open",
-      reference: { setup: openWorked },
-      replica: { url: "/fixture/chain-of-thought" },
-      parts: [
-        { name: "Title", reference: worked, replica: ".ui-chain-of-thought-title" },
-        { name: "Step Label", reference: firstStep, replica: ".ui-chain-of-thought-step-label >> nth=0" },
-      ],
-    },
-    {
-      slug: "inline-citation",
-      state: "rest",
-      reference: { setup: chatCited },
-      replica: { url: "/fixture/inline-citation" },
-      parts: [{ name: "Icon", reference: `${citation} >> img`, replica: ".ui-inline-citation-trigger :is(svg, img) >> nth=0" }],
-    },
-    {
-      slug: "prompt-input",
-      state: "rest",
-      reference: { setup: chat },
-      replica: { url: "/fixture/prompt-input" },
-      parts: [
-        { name: "Surface", reference: composer, replica: ".ui-prompt-input", ignore: ["height", "font-family"] },
-        { name: "Textarea", reference: composerBox, replica: ".ui-prompt-input-textarea", ignore: ["padding-top"] },
-        { name: "Placeholder", reference: `${composerBox}::after`, replica: ".ui-prompt-input-textarea", ignore: ["height", "min-height", "padding-top", "padding-right", "padding-left"] },
-      ],
-    },
-    {
-      slug: "prompt-input",
-      state: "focus-visible",
-      reference: { setup: [...chat, { tabTo: composerBox }, { wait: 400 }] },
-      replica: { url: "/fixture/prompt-input", setup: [{ tabTo: ".ui-prompt-input-textarea" }, { wait: 400 }] },
-      parts: [
-        { name: "Surface", reference: composer, replica: ".ui-prompt-input", ignore: ["height", "font-family"] },
-        { name: "Textarea", reference: composerBox, replica: ".ui-prompt-input-textarea", ignore: ["padding-top"] },
-        { name: "Placeholder", reference: `${composerBox}::after`, replica: ".ui-prompt-input-textarea", ignore: ["height", "min-height", "padding-top", "padding-right", "padding-left"] },
-      ],
     },
   ],
 } satisfies StyleTargets;

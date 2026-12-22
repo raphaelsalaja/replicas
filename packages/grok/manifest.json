@@ -8,12 +8,6 @@
     "variant": ["default", "flat"],
     "size": ["lg", "xl", "2xl"]
   },
-  "textarea": {
-    "variant": ["default", "flat", "composer"]
-  },
-  "input-group": {
-    "size": ["lg", "xl", "2xl"]
-  },
   "select": {
     "variant": ["outline", "ghost"],
     "size": ["md", "sm"]
@@ -37,29 +31,5 @@
   },
   "badge": {
     "variant": ["default", "accent", "success", "warn", "danger", "solid"]
-  },
-  "tag": {
-    "variant": ["default", "outline"],
-    "size": ["sm", "md"],
-    "features": ["remove"]
-  },
-  "link": {
-    "variant": ["default", "chrome", "accent"]
-  },
-  "text": {
-    "variant": ["hint", "section-headline", "chrome", "body", "title-small", "title-medium", "display"],
-    "tone": ["primary", "chrome", "secondary", "tertiary"]
-  },
-  "banner": {
-    "variant": ["neutral", "accent", "success", "warn", "danger"]
-  },
-  "card": {
-    "variant": ["default", "section"]
-  },
-  "skeleton": {
-    "variant": ["text", "circle", "rect"]
-  },
-  "spinner": {
-    "size": ["sm", "md", "lg"]
   }
 }

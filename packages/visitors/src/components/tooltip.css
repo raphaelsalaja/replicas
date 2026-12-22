@@ -1,4 +1,22 @@
 [data-style="visitors"] {
+  .ui-tooltip-key {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: var(--radius-2);
+    background-color: var(--bg-a2);
+    color: var(--fg-2);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: 16px;
+    letter-spacing: normal;
+  }
+
   .ui-tooltip-popup {
     --tooltip-enter-x: 0px;
     --tooltip-enter-y: 8px;

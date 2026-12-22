@@ -27,8 +27,5 @@
   },
   "meter": {
     "variant": ["default", "warning", "destructive"]
-  },
-  "spinner": {
-    "size": ["xs", "sm", "md", "lg"]
   }
 }

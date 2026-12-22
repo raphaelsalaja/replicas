@@ -161,9 +161,6 @@
   --input-border-hover: transparent;
   --input-text: var(--fg-4);
 
-  --card-bg: var(--background);
-  --card-ring: rgba(0, 0, 0, 0.02);
-
   --status-blue: var(--sky-4);
   --status-green: var(--green-4);
   --status-amber: var(--amber-4);
@@ -199,7 +196,6 @@
   --radius-control: var(--radius-5);
   --radius-menu: var(--radius-5);
   --radius-dialog: var(--radius-3xl);
-  --radius-kbd: var(--radius-2);
   --radius-rounded: 9999px;
 
   --ease-out: cubic-bezier(0, 0, 0.2, 1);

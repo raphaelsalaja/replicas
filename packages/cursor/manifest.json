@@ -8,13 +8,6 @@
     "variant": ["default", "elevated", "ghost", "unfilled"],
     "size": ["md", "lg", "xl"]
   },
-  "textarea": {
-    "variant": ["default", "elevated", "ghost", "unfilled"],
-    "size": ["md", "lg", "xl"]
-  },
-  "input-group": {
-    "size": ["md", "lg", "xl"]
-  },
   "select": {
     "variant": ["secondary", "outline", "ghost"],
     "size": ["md", "lg"]
@@ -38,10 +31,6 @@
   "avatar": {
     "size": ["xs", "sm", "md", "lg", "xl", "xxl", "xxxl", "profile", "hero"]
   },
-  "kbd": {
-    "variant": ["default", "secondary", "tertiary", "quaternary"],
-    "size": ["sm", "md", "lg"]
-  },
   "progress": {
     "variant": ["neutral", "foreground", "secondary", "primary", "yellow", "red"]
   },
@@ -55,41 +44,5 @@
     "variant": ["secondary", "accent", "success", "warning", "danger", "cyan", "purple", "magenta", "orange", "brand"],
     "size": ["sm", "md"],
     "features": ["dot"]
-  },
-  "tag": {
-    "variant": ["outline", "secondary"],
-    "size": ["sm", "md", "lg", "xl"],
-    "features": ["color", "remove"]
-  },
-  "label": {
-    "features": ["required", "optional"]
-  },
-  "text": {
-    "variant": ["default", "code"],
-    "tone": ["primary", "secondary", "tertiary", "quaternary"]
-  },
-  "banner": {
-    "variant": ["secondary", "accent", "success", "warning", "danger"]
-  },
-  "card": {
-    "variant": ["default", "borderless"]
-  },
-  "table": {
-    "variant": ["default", "pane"]
-  },
-  "data-table": {
-    "variant": ["default", "pane"]
-  },
-  "skeleton": {
-    "variant": ["text", "circle", "rect"]
-  },
-  "spinner": {
-    "size": ["xs", "sm", "base", "lg", "xl", "2xl"]
-  },
-  "button-group": {
-    "variant": ["outline", "secondary", "primary"]
-  },
-  "tag-input": {
-    "size": ["md", "lg", "xl"]
   }
 }

@@ -5,40 +5,26 @@ import {
   AlertDialog,
   Avatar,
   Badge,
-  Banner,
   Button,
-  ButtonGroup,
-  Card,
   Checkbox,
-  CodeBlock,
   Collapsible,
   Combobox,
-  CommandPalette,
-  DataTable,
   Dialog,
   Drawer,
   Field,
-  FileTree,
   Form,
   Input,
-  InputGroup,
-  Kbd,
-  Link,
   Menu,
   NumberField,
   OtpField,
-  Pagination,
+  PasswordField,
   Popover,
   RadioGroup,
   ScrollArea,
   Select,
   Separator,
-  Skeleton,
   Switch,
-  Table,
   Tabs,
-  Text,
-  Textarea,
   Toast,
   Toggle,
   ToggleGroup,
@@ -170,39 +156,23 @@ export const ButtonShortcutSpecimen = () => (
   <Example style={{ ...row, width: "fit-content" }}>
     <Button variant="primary">
       Save
-      <Kbd>
+      <kbd>
         {keys.command}
         <span>S</span>
-      </Kbd>
+      </kbd>
     </Button>
     <Button variant="secondary">
       Search
-      <Kbd>
+      <kbd>
         {keys.command}
         <span>K</span>
-      </Kbd>
+      </kbd>
     </Button>
     <Button variant="ghost">
       Close
-      <Kbd>Esc</Kbd>
+      <kbd>Esc</kbd>
     </Button>
   </Example>
-);
-
-export const ButtonGroupSpecimen = () => (
-  <ButtonGroup>
-    <Button variant="secondary">Previous</Button>
-    <Button variant="secondary">Next</Button>
-  </ButtonGroup>
-);
-
-export const ButtonGroupSplitSpecimen = () => (
-  <ButtonGroup>
-    <Button variant="primary">Publish</Button>
-    <Button variant="primary" iconOnly aria-label="More ways to publish">
-      {icons.updown}
-    </Button>
-  </ButtonGroup>
 );
 
 const alerts = [
@@ -253,28 +223,6 @@ export const AvatarSizesSpecimen = () => (
   </Example>
 );
 
-export const KbdSpecimen = () => (
-  <Example style={{ ...row, gap: 12, width: "fit-content" }}>
-    <Kbd>
-      {keys.command}
-      {keys.shift}
-      <span>P</span>
-    </Kbd>
-    <Kbd>
-      {keys.option}
-      <span>F</span>
-    </Kbd>
-    <Kbd>{keys.enter}</Kbd>
-    <Kbd>Esc</Kbd>
-  </Example>
-);
-
-export const LinkSpecimen = () => (
-  <div style={{ width: 160 }}>
-    <Link href="#domain">Custom domain setup guide</Link>
-  </div>
-);
-
 export const SeparatorSpecimen = () => (
   <div style={{ width: 320 }}>
     <Separator />
@@ -289,16 +237,6 @@ export const SpinnerSpecimen = () => {
     </Button>
   );
 };
-
-export const SkeletonSpecimen = () => (
-  <Example style={{ ...row, gap: 10, width: "fit-content" }}>
-    <Skeleton variant="circle" width={32} height={32} />
-    <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-      <Skeleton width={128} height={16} />
-      <Skeleton width={80} height={12} />
-    </div>
-  </Example>
-);
 
 export const SwitchSpecimen = () => (
   <Field.Root style={{ width: 320 }}>
@@ -412,24 +350,6 @@ export const FieldInvalidSpecimen = () => (
   </Field.Root>
 );
 
-export const InputGroupSpecimen = () => (
-  <InputGroup.Root style={{ width: 240 }}>
-    <InputGroup.Input aria-label="Search" placeholder="Search pages" />
-    <InputGroup.Addon>
-      <Kbd>
-        {keys.command}
-        <span>K</span>
-      </Kbd>
-    </InputGroup.Addon>
-  </InputGroup.Root>
-);
-
-export const TextareaSpecimen = () => (
-  <div style={{ width: 240 }}>
-    <Textarea aria-label="Description" rows={3} placeholder="What is this page about?" />
-  </div>
-);
-
 export const NumberFieldSpecimen = () => (
   <NumberField.Root defaultValue={5}>
     <NumberField.Group>
@@ -475,10 +395,10 @@ export function ComboboxSpecimen() {
   return (
   <div style={{ width: 240 }}>
     <Combobox.Root items={regions}>
-      <InputGroup.Root ref={setField}>
+      <div className="ui-combobox-field" ref={setField}>
         <Combobox.Input aria-label="Region" placeholder="Search regions" />
         <Combobox.Trigger aria-label="Show regions">{icons.updown}</Combobox.Trigger>
-      </InputGroup.Root>
+      </div>
       <Combobox.Popup anchor={field}>
         <Combobox.Empty>No regions found.</Combobox.Empty>
         <Combobox.List>
@@ -539,57 +459,6 @@ export const CollapsibleSpecimen = () => (
     <Collapsible.Trigger>Advanced options</Collapsible.Trigger>
     <Collapsible.Panel>Redirects and headers.</Collapsible.Panel>
   </Collapsible.Root>
-);
-
-export const CardSpecimen = () => (
-  <Card.Root style={{ width: 320 }}>
-    {icons.play}
-    <Card.Header>
-      <Card.Title>
-        <a href="#quickstart">Quickstart</a>
-      </Card.Title>
-      <Card.Description>Get your docs site live in minutes.</Card.Description>
-    </Card.Header>
-  </Card.Root>
-);
-
-export const BannerSpecimen = () => (
-  <Banner.Root variant="warning" style={{ width: 648 }}>
-    <Banner.Icon>{status.neutral}</Banner.Icon>
-    <Banner.Content>
-      <Banner.Title>Unpublished changes</Banner.Title>
-      <Banner.Description>Visitors see your edits after you publish.</Banner.Description>
-    </Banner.Content>
-    <Banner.Actions>
-      <Button size="small" variant="ghost">
-        Dismiss
-      </Button>
-      <Button size="small" variant="secondary">
-        Publish
-      </Button>
-    </Banner.Actions>
-  </Banner.Root>
-);
-
-export const BannerVariantsSpecimen = () => (
-  <div style={{ display: "flex", flexDirection: "column", gap: 12, width: 648 }}>
-    {(
-      [
-        ["default", status.tray, "Trial ends soon"],
-        ["info", status.info, "New CLI version"],
-        ["success", status.success, "Domain verified"],
-        ["warning", status.neutral, "Unpublished changes"],
-        ["destructive", status.destructive, "Deploy failed"],
-      ] as const
-    ).map(([variant, icon, title]) => (
-      <Banner.Root key={variant} variant={variant}>
-        <Banner.Icon>{icon}</Banner.Icon>
-        <Banner.Content>
-          <Banner.Title>{title}</Banner.Title>
-        </Banner.Content>
-      </Banner.Root>
-    ))}
-  </div>
 );
 
 const header: CSSProperties = { display: "flex", flexDirection: "column", gap: 4, padding: "16px 16px 0" };
@@ -680,10 +549,10 @@ export const TooltipSpecimen = () => (
 );
 
 const shortcut = (key: string) => (
-  <Kbd>
+  <kbd>
     {keys.command}
     <span>{key}</span>
-  </Kbd>
+  </kbd>
 );
 
 export const MenuSpecimen = () => (
@@ -751,117 +620,6 @@ export const ToastSpecimen = () => (
   </Toast.Provider>
 );
 
-type Entry = { value: string; label: string; icon: ReactNode };
-type Group = { value: string; items: Entry[] };
-const groups: Group[] = [
-  {
-    value: "Pages",
-    items: [
-      { value: "quickstart", label: "Quickstart", icon: icons.file },
-      { value: "domains", label: "Custom domains", icon: icons.file },
-      { value: "api", label: "API reference", icon: icons.file },
-    ],
-  },
-  {
-    value: "Actions",
-    items: [
-      { value: "new", label: "New page", icon: icons.plus },
-      { value: "site", label: "Open live site", icon: icons.globe },
-    ],
-  },
-];
-
-export const CommandPaletteSpecimen = () => (
-  <CommandPalette.Root>
-    <CommandPalette.Trigger render={<Button variant="secondary">Search</Button>} />
-    <CommandPalette.Popup items={groups} label="Search">
-      <CommandPalette.Input placeholder="Search pages and actions" />
-      <CommandPalette.List>
-        {(group: Group) => (
-          <CommandPalette.Group key={group.value} items={group.items}>
-            <CommandPalette.GroupLabel>{group.value}</CommandPalette.GroupLabel>
-            <CommandPalette.Collection>
-              {(entry: Entry) => (
-                <CommandPalette.Item key={entry.value} value={entry} icon={entry.icon}>
-                  {entry.label}
-                </CommandPalette.Item>
-              )}
-            </CommandPalette.Collection>
-          </CommandPalette.Group>
-        )}
-      </CommandPalette.List>
-      <CommandPalette.Footer>
-        <span>
-          <Kbd>Esc</Kbd>
-          Close
-        </span>
-        <span>
-          <Kbd>{keys.down}</Kbd>
-          <Kbd>{keys.up}</Kbd>
-          Navigate
-        </span>
-        <span>
-          <Kbd>{keys.enter}</Kbd>
-          Select
-        </span>
-      </CommandPalette.Footer>
-    </CommandPalette.Popup>
-  </CommandPalette.Root>
-);
-
-const members = [
-  { id: "1", name: "Ana Lima", email: "ana@example.com", role: "Admin" },
-  { id: "2", name: "Ben Ito", email: "ben@example.com", role: "Editor" },
-  { id: "3", name: "Cleo Hart", email: "cleo@example.com", role: "Viewer" },
-];
-
-export const DataTableSpecimen = () => (
-  <div style={{ width: 648 }}>
-    <DataTable
-      aria-label="Members"
-      data={members}
-      getRowId={(member) => member.id}
-      columns={[
-        { id: "name", header: <span style={{ display: "block", width: 258 }}>Name</span>, value: (member) => member.name },
-        { id: "email", header: <span style={{ display: "block", width: 254 }}>Email</span>, value: (member) => member.email },
-        { id: "role", header: <span style={{ display: "block", width: 68 }}>Role</span>, value: (member) => member.role },
-      ]}
-    />
-  </div>
-);
-
-const third = { width: "33.333%" };
-
-export const TableSpecimen = () => (
-  <div style={{ width: 648 }}>
-    <Table.Root style={{ tableLayout: "fixed" }}>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head style={third}>Plan</Table.Head>
-          <Table.Head style={third}>Description</Table.Head>
-          <Table.Head style={third} data-numeric>
-            Requests
-          </Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        {[
-          ["Free", "Free plan, per minute", "100"],
-          ["Pro", "Pro plan, per minute", "10,000"],
-        ].map(([plan, description, requests]) => (
-          <Table.Row key={plan}>
-            <Table.Cell>{plan}</Table.Cell>
-            <Table.Cell>{description}</Table.Cell>
-            <Table.Cell data-numeric>{requests}</Table.Cell>
-          </Table.Row>
-        ))}
-      </Table.Body>
-    </Table.Root>
-  </div>
-);
-
-export const PaginationSpecimen = () => <Pagination page={1} pageCount={10} siblings={4} onPageChange={() => {}} />;
-
 const chapters = ["Introduction", "Quickstart", "Authentication", "Webhooks", "Rate limits", "Pagination", "Errors", "Versioning", "SDKs", "Changelog"];
 
 export const ScrollAreaSpecimen = () => (
@@ -876,46 +634,6 @@ export const ScrollAreaSpecimen = () => (
     <ScrollArea.Scrollbar orientation="vertical" />
   </ScrollArea.Root>
 );
-
-const folder = stroke(
-  "M1.83 12.17v-9c0-.37.3-.67.67-.67h3.81c.22 0 .43.11.55.3l.94 1.4c.13.19.34.3.56.3h5.14c.37 0 .67.3.67.67v7a.67.67 0 0 1-.67.66h-11a.67.67 0 0 1-.67-.66z",
-);
-const folderOpen = stroke(
-  "M5.19 7.65a.67.67 0 0 1 .64-.48h8.39c.22 0 .38.21.32.42l-1.4 4.76a.67.67 0 0 1-.64.48H3.67zM3.67 12.83H2.5a.67.67 0 0 1-.67-.66v-9c0-.37.3-.67.67-.67h3.81c.22 0 .43.11.55.3L8 4.5h4.83c.37 0 .67.3.67.67v2M1.83 12.17V7.33M2.5 12.83h.67c.29 0 .55-.19.64-.48l1.47-5.02",
-);
-
-export const FileTreeSpecimen = () => (
-  <FileTree.Root style={{ width: "fit-content", maxWidth: 250 }}>
-    <FileTree.File name="docs.json" icon={icons.file} />
-    <FileTree.Folder name="guides" icon={folderOpen} defaultOpen>
-      <FileTree.File name="quickstart.mdx" icon={icons.file} />
-      <FileTree.File name="custom-domain.mdx" icon={icons.file} />
-    </FileTree.Folder>
-    <FileTree.Folder name="api-reference" icon={folder} />
-    <FileTree.File name="README.md" icon={icons.file} />
-  </FileTree.Root>
-);
-
-const source = `const res = await fetch(url);
-const page = await res.json();
-console.log(page.title);`;
-
-export const CodeBlockSpecimen = () => (
-  <CodeBlock.Root language="ts" style={{ width: 648 }}>
-    <CodeBlock.Header>
-      <CodeBlock.Title>fetch.ts</CodeBlock.Title>
-      <CodeBlock.Actions>
-        <CodeBlock.Copy value={source} />
-      </CodeBlock.Actions>
-    </CodeBlock.Header>
-    <CodeBlock.Content lineNumbers highlight>
-      {source}
-    </CodeBlock.Content>
-  </CodeBlock.Root>
-);
-
-// The sign-in page at app.mintlify.com, where Mentha is used in the product.
-const forgot: CSSProperties = { fontSize: 13, lineHeight: "20px", display: "block", padding: 0, borderRadius: 0 };
 const eye = (
   <svg viewBox="0 0 24 24" style={{ width: 16, height: 16, margin: 0, color: "var(--mint-grey-8)" }} aria-hidden>
     <mask id="eye" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
@@ -940,34 +658,17 @@ export const LoginFormSpecimen = () => (
         <label className="ui-field-label" htmlFor="password">
           Enter your password
         </label>
-        <Link href="#forgot" style={forgot}>
-          Forgot password?
-        </Link>
+        <a href="#forgot" style={{ color: "var(--mint-text-strong)", fontSize: 13, lineHeight: "20px", textDecoration: "none" }}>
+          <span style={{ paddingBottom: "0.1667em", borderBottom: "1px solid var(--mint-stroke-strong)" }}>Forgot password?</span>
+        </a>
       </div>
-      <InputGroup.Root>
-        <InputGroup.Input id="password" type="password" />
-        <InputGroup.Addon style={{ color: "var(--mint-icon-weak)" }}>{eye}</InputGroup.Addon>
-      </InputGroup.Root>
+      <PasswordField.Root>
+        <PasswordField.Input id="password" />
+        <PasswordField.Toggle>{eye}</PasswordField.Toggle>
+      </PasswordField.Root>
     </div>
     <Button variant="primary" disabled style={{ width: "100%" }}>
       Continue
     </Button>
   </Form>
-);
-
-export const LoginForgotSpecimen = () => (
-  <Example style={{ width: "fit-content" }}>
-    <Link href="#forgot" style={forgot}>
-      Forgot password?
-    </Link>
-  </Example>
-);
-
-export const LoginSignUpSpecimen = () => (
-  <Text variant="text-14" style={{ width: 388, display: "flex", justifyContent: "center", gap: 4 }}>
-    Don't have an account?
-    <Link href="#start" style={{ fontSize: 14, fontWeight: 500, lineHeight: "20px", padding: 0, borderRadius: 0 }}>
-      Get started
-    </Link>
-  </Text>
 );
