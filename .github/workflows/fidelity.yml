@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "0 5 * * *"
   workflow_dispatch:
     inputs:
       style:
@@ -16,7 +18,7 @@ concurrency:
 
 jobs:
   styles:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
@@ -106,7 +108,7 @@ jobs:
           add-paths: fidelity/references
           commit-message: "chore(fidelity): refresh references"
           title: "chore(fidelity): refresh references"
-          body: Values recaptured from the real apps by a manual run of the fidelity workflow. The screenshots are in this run's references artifacts. Merging this makes the PR diff check compare against them.
+          body: Values recaptured from the real apps by the nightly run of the fidelity workflow, or by one started by hand. The screenshots are in this run's references artifacts. Merging this makes the PR diff check compare against them.
 
   diff:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
