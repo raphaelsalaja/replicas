@@ -15,18 +15,12 @@ const consent: Step[] = [{ click: secondary }, { wait: 600 }];
 const dialog: Step[] = [{ click: 'button:has-text("Add Address"):visible' }, { waitFor: wallet }, { wait: 600 }];
 // The artwork on the tile keeps moving, so only the tile is compared.
 const noArtwork: Step = { evaluate: "document.querySelectorAll('[role=dialog] [class*=_icon] > svg').forEach((el) => { el.style.display = 'none'; })" };
-
-// The link back to the app and the promotion under the menu aren't part of the settings layout.
-const noExtras: Step = { evaluate: "document.querySelectorAll('aside header, aside [class*=_footer]').forEach((el) => { el.style.display = 'none'; })" };
-const appearance = 'main section:has(h4:text-is("Appearance"))';
 const themeGroup = 'li:has(strong:text-is("Theme")) [role=group]';
 const toggleDemo = { url: "/fixture/toggle-group?specimen=ToggleGroup", setup: [{ mouse: [4, 700] }, { wait: 300 }] as Step[] };
 const settled: Step[] = [{ press: "Escape" }, { wait: 800 }, { evaluate: "window.__fidelityMotion.animations = []" }];
 const dateMenu = 'button[aria-label^="Date Format"]';
 const openMenu: Step[] = [...consent, { click: dateMenu }, { waitFor: "[role=menu]" }, { wait: 600 }, { mouse: [4, 700] }, { wait: 200 }];
 const openReplicaMenu: Step[] = [{ click: ".ui-button" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { mouse: [4, 700] }, { wait: 200 }];
-const navItem = 'aside a[href="/account"]';
-const replicaNavItem = '.ui-settings-layout-nav-item:has-text("Account")';
 const insights = `${pro}/insights`;
 const loaded: Step[] = [...consent, { waitFor: "[role=table] [role=cell] img" }, { wait: 800 }, { mouse: [4, 700] }];
 const tableBody = "[role=table] [class*=_tableBody]";
@@ -35,7 +29,6 @@ const tableHead = "[role=table] button[role=columnheader] >> nth=1";
 const sorted: Step[] = [{ click: ".ui-data-table-sort >> nth=1" }];
 const tableCell = `${tableBody} [role=row] >> nth=0 >> [role=cell] >> nth=1`;
 const tipTrigger = 'button[aria-label="Protocol Deposits"]';
-const emptyState = "main [class*=_emptyContainer]";
 
 export default {
   style: "aave",
@@ -43,62 +36,6 @@ export default {
   platform: "web",
   theme: { mode: "storage", key: "theme", light: "light", dark: "dark" },
   targets: [
-    {
-      slug: "settings",
-      state: "rest",
-      reference: { url: preferences, setup: consent },
-      replica: { url: "/fixture/settings?specimen=Settings" },
-      parts: [
-        { name: "Root", reference: "main > div", replica: ".ui-settings" },
-        { name: "Section", reference: appearance, replica: ".ui-settings-section >> nth=0" },
-        { name: "Title", reference: `${appearance} h4`, replica: ".ui-settings-section:first-of-type .ui-settings-title" },
-        { name: "Group", reference: `${appearance} > div:last-child > div`, replica: ".ui-settings-section:first-of-type .ui-settings-group", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
-        {
-          name: "Inset",
-          reference: `${appearance} > div:last-child > div > div`,
-          replica: ".ui-settings-section:first-of-type .ui-settings-group",
-          ignore: ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "background-color"],
-        },
-        { name: "Row", reference: 'li:has(strong:text-is("Theme"))', replica: '.ui-settings-row:has-text("Theme")' },
-        { name: "LastRow", reference: 'li:has(strong:text-is("Date Format"))', replica: '.ui-settings-row:has-text("Date Format")' },
-        { name: "Text", reference: 'li:has(strong:text-is("Theme")) > div:first-child', replica: '.ui-settings-row:has-text("Theme") .ui-settings-text' },
-        { name: "Label", reference: 'strong:text-is("Theme")', replica: '.ui-settings-label:text-is("Theme")' },
-        { name: "Hint", reference: 'p:text-is("Change the look and feel of the app")', replica: '.ui-settings-hint:text-is("Change the look and feel of the app")' },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      state: "rest",
-      reference: { url: preferences, setup: [...consent, noExtras, { mouse: [900, 700] }] },
-      replica: { url: "/fixture/settings-layout?specimen=SettingsLayout", setup: [{ mouse: [900, 700] }] },
-      parts: [
-        { name: "Nav", reference: "aside", replica: ".ui-settings-layout-nav", compareWidth: true, ignore: ["padding-right", "padding-left"] },
-        { name: "Divider", reference: "aside::after", replica: ".ui-settings-layout-nav::after", ignore: ["color", "font-size", "line-height"] },
-        { name: "Groups", reference: "aside nav", replica: ".ui-settings-layout-nav", ignore: ["height", "padding-right", "padding-left", "background-color", "transition"] },
-        { name: "Group", reference: "aside nav ul >> nth=0", replica: ".ui-settings-layout-nav-group >> nth=0" },
-        { name: "NavLabel", reference: "aside nav h3", replica: ".ui-settings-layout-nav-label" },
-        { name: "NavItem", reference: navItem, replica: replicaNavItem },
-        { name: "Active", reference: 'aside a[href="/preferences"]', replica: ".ui-settings-layout-nav-item[data-active]" },
-        { name: "Content", reference: "main", replica: ".ui-settings-layout-content", ignore: ["height"] },
-        { name: "Column", reference: "main > div", replica: ".ui-settings-layout-content > .ui-settings", compareWidth: true },
-        { name: "Title", reference: "main h2", replica: ".ui-settings-layout-title" },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      state: "nav-hover",
-      reference: { url: preferences, setup: consent },
-      replica: { url: "/fixture/settings-layout?specimen=SettingsLayout" },
-      force: ["hover"],
-      parts: [{ name: "NavItem", reference: navItem, replica: replicaNavItem }],
-    },
-    {
-      slug: "settings-layout",
-      state: "nav-focus-visible",
-      reference: { url: preferences, setup: [...consent, { tabTo: navItem }, { wait: 300 }] },
-      replica: { url: "/fixture/settings-layout?specimen=SettingsLayout", setup: [{ tabTo: replicaNavItem }, { wait: 300 }] },
-      parts: [{ name: "NavItem", reference: navItem, replica: replicaNavItem }],
-    },
     {
       slug: "button",
       state: "primary",
@@ -355,17 +292,6 @@ export default {
       },
     },
     {
-      slug: "empty",
-      state: "rest",
-      reference: { url: watch, setup: consent },
-      replica: { url: "/fixture/empty?specimen=Empty" },
-      parts: [
-        { name: "Empty", reference: emptyState, replica: ".ui-empty" },
-        { name: "Title", reference: `${emptyState} h3`, replica: ".ui-empty-title" },
-        { name: "Description", reference: `${emptyState} p`, replica: ".ui-empty-description" },
-      ],
-    },
-    {
       slug: "separator",
       state: "horizontal",
       reference: { url: insights, setup: consent },
@@ -392,13 +318,6 @@ export default {
       replica: { url: `/fixture/text?variant=${variant}${variant === "body" ? "&tone=fg-3" : ""}&children=${encodeURIComponent(children)}` },
       parts: [{ name: "Text", reference, replica: ".ui-text" }],
     })),
-    {
-      slug: "preview-card",
-      state: "open",
-      reference: { url: pro, setup: [...consent, { hover: "[class*=wrALNW_trigger]:visible >> nth=0" }, { waitFor: "[data-radix-popper-content-wrapper] > [class*=wrALNW_content]" }, { wait: 900 }] },
-      replica: { url: "/fixture/preview-card", setup: [{ hover: ".ui-preview-card-trigger" }, { waitFor: ".ui-preview-card-popup" }, { wait: 900 }] },
-      parts: [{ name: "Popup", reference: "[data-radix-popper-content-wrapper] > [class*=wrALNW_content]", replica: ".ui-preview-card-popup", ignore: ["height", "marks"] }],
-    },
     {
       slug: "skeleton",
       state: "rest",

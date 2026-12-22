@@ -40,13 +40,6 @@
     "size": ["sm", "md", "lg"],
     "features": ["dot"]
   },
-  "tag": {
-    "size": ["compact", "composer"],
-    "features": ["color", "remove"]
-  },
-  "tag-input": {
-    "size": ["compact", "composer"]
-  },
   "pagination": {
     "size": ["compact", "toolbar", "medium"]
   },

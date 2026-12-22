@@ -28,11 +28,6 @@
     "size": ["default", "small"],
     "features": ["dot"]
   },
-  "tag": {
-    "variant": ["gray", "brand", "danger", "info", "warning", "success"],
-    "size": ["default", "small"],
-    "features": ["color", "remove"]
-  },
   "label": {
     "features": ["required", "optional"]
   },

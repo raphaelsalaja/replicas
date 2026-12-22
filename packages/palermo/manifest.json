@@ -38,18 +38,12 @@
   "kbd": {
     "variant": ["light", "dark"]
   },
-  "progress": {
-    "size": ["sm", "md", "lg"]
-  },
   "dialog": {
     "size": ["md", "lg", "xl"]
   },
   "badge": {
     "variant": ["default", "red", "blue", "green", "amber", "yellow", "purple", "orange", "gray", "cyan"],
     "size": ["micro", "small", "default", "large"]
-  },
-  "tag": {
-    "variant": ["fill", "outline", "green", "red", "orange", "blue", "purple", "gray"]
   },
   "text": {
     "variant": [

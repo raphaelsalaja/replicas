@@ -58,9 +58,6 @@
     "variant": ["default", "brand", "success", "warning", "danger", "enterprise", "inverted", "outline", "transparent"],
     "size": ["sm", "md", "lg", "xl"]
   },
-  "tag": {
-    "features": ["color", "remove"]
-  },
   "link": {
     "variant": ["link", "link-primary", "link-danger"]
   },
@@ -102,8 +99,5 @@
   },
   "button-group": {
     "variant": ["default", "raised"]
-  },
-  "tag-input": {
-    "size": ["sm", "md", "lg", "xl"]
   }
 }

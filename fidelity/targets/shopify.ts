@@ -205,34 +205,6 @@ const generalPage = page(general, viewBenefits);
 const customersPage = page(customers, `${addCustomer} button.button:visible`);
 const checkoutPage = page(checkout, `${contactChoice} input.radio`);
 const notificationsPage = page(notifications, 's-internal-banner[tone="info"] div.banner');
-
-const spec = (value: unknown) => encodeURIComponent(JSON.stringify(value));
-const sections = [
-  {
-    title: "Business details",
-    description: "Business entity used for financial products, markets, apps, and taxes in this shop",
-    rows: [{ label: "Store - entity", hint: "Ireland" }],
-  },
-  {
-    title: "Store contact details",
-    rows: [
-      { label: "Store", hint: "owner@example.com · No phone number" },
-      { label: "Store address", hint: "Ireland" },
-    ],
-  },
-  { title: "Store defaults", rows: [{ label: "Currency display", hint: "To manage the currencies customers see, go to Markets" }] },
-];
-const settings = `/fixture/settings?spec=${spec({ width: 784, sections })}`;
-const layout = `/fixture/settings-layout?spec=${spec({
-  height: 720,
-  title: "My Store",
-  nav: [{ items: ["General", "Plan", "Billing", "Users", "Payments", "Checkout"].map((label) => ({ label, active: label === "General" || undefined })) }],
-  sections: sections.slice(0, 1),
-})}`;
-const navLink = (path: string) => `nav[aria-label="Shop settings menu"] a[href$="/settings/${path}"]`;
-const navItem = (name: string) => `.ui-settings-layout-nav-item:has-text("${name}")`;
-const nthSection = (n: number) => `.ui-settings-section:nth-child(${n})`;
-const labelWeight = ["font-weight"];
 const unitSelect = 's-internal-select[name="currency.unitSystem"]';
 const offCheckbox = ".Polaris-Checkbox:has(input:not(:checked))";
 const pages = "/fixture/pagination?page=4&pageCount=12";
@@ -249,55 +221,6 @@ export default {
   env: ["SHOPIFY_STORE"],
   theme: { mode: "media" },
   targets: [
-    {
-      slug: "settings",
-      state: "rest",
-      themes,
-      reference: generalPage,
-      replica: { url: settings },
-      parts: [
-        { name: "Header", reference: "#business-details div.header-inline-start", replica: `${nthSection(1)} .ui-settings-header` },
-        { name: "Title", reference: "#business-details h2.heading", replica: `${nthSection(1)} .ui-settings-title` },
-        { name: "Description", reference: "#business-details div.section-subheading", replica: `${nthSection(1)} .ui-settings-description` },
-        { name: "Group", reference: "#store-details section.level-2", replica: `${nthSection(2)} .ui-settings-group` },
-        { name: "Row", reference: '#store-details [role="listitem"]:last-child [class*="SettingsItem__wrapper"]', replica: `${nthSection(2)} .ui-settings-row:last-child` },
-        { name: "First row", reference: '#store-details [role="listitem"]:first-child [class*="SettingsItem__wrapper"]', replica: `${nthSection(2)} .ui-settings-row:first-child` },
-        { name: "Single row", reference: '#currency [role="listitem"] [class*="SettingsItem__wrapper"]', replica: `${nthSection(3)} .ui-settings-row` },
-        { name: "Divider", reference: '#store-details [class*="_ListDivider"] hr', replica: `${nthSection(2)} .ui-settings-row:last-child::before` },
-        { name: "Label", reference: '#currency [role="listitem"] span.Polaris-Text--root', replica: `${nthSection(3)} .ui-settings-label` },
-        { name: "Hint", reference: '#currency [class*="SettingsItem__Subtitle"]', replica: `${nthSection(3)} .ui-settings-hint`, ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      state: "rest",
-      themes,
-      reference: generalPage,
-      replica: { url: layout },
-      parts: [
-        { name: "Nav", reference: 'nav[aria-label="Shop settings menu"]', replica: ".ui-settings-layout-nav", ignore: ["height", "padding-top", "padding-bottom"] },
-        { name: "NavItem content", reference: `${navLink("plan")} > div`, replica: navItem("Plan"), ignore: labelWeight },
-        { name: "Panel", reference: "main#AppFrameMain", replica: ".ui-settings-layout-content", ignore: ["height", ...padding, "transition"] },
-        { name: "Column", reference: "s-internal-page div.page-content", replica: ".ui-settings-layout-content > .ui-settings", ignore: ["height"] },
-        { name: "Title", reference: "s-internal-page h1.page-heading", replica: ".ui-settings-layout-title" },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      state: "item-focus-visible",
-      themes,
-      reference: { url: general, setup: [...generalPage.setup, { tabTo: navLink("plan") }, { wait: 300 }] },
-      replica: { url: layout, setup: [{ tabTo: navItem("Plan") }, { wait: 300 }] },
-      parts: [{ name: "NavItem content", reference: `${navLink("plan")} > div`, replica: navItem("Plan"), ignore: labelWeight }],
-    },
-    {
-      slug: "settings-layout",
-      state: "item-active",
-      themes,
-      reference: generalPage,
-      replica: { url: layout },
-      parts: [{ name: "NavItem content", reference: `${navLink("general")} > div`, replica: navItem("General"), ignore: labelWeight }],
-    },
     ...button("primary", customersPage, addCustomer, "variant=primary&children=Add%20customer"),
     {
       slug: "button",
@@ -495,14 +418,6 @@ export default {
     badge("warning"),
     badge("critical"),
     {
-      slug: "tag",
-      state: "rest",
-      themes,
-      reference: createPage,
-      replica: { url: "/fixture/tag?children=Add%20tags" },
-      parts: [{ name: "Tag", reference: 's-clickable-chip[aria-label="Tags"] div.clickable-chip', replica: ".ui-tag", ignore: ["padding-left"] }],
-    },
-    {
       slug: "avatar",
       state: "base",
       themes,
@@ -593,17 +508,6 @@ export default {
       parts: [{ name: "Textarea", reference: "#f-area div.input-wrapper", replica: ".ui-textarea", ignore: ["height", "padding-top", "padding-bottom"] }],
     },
     {
-      slug: "progress",
-      state: "rest",
-      themes,
-      reference: runtime,
-      replica: { url: "/fixture/progress" },
-      parts: [
-        { name: "Track", reference: "#progress div.progress", replica: ".ui-progress-track", ignore: ["width"] },
-        { name: "Indicator", reference: "#progress div.indicator", replica: ".ui-progress-indicator", ignore: ["width"] },
-      ],
-    },
-    {
       slug: "field",
       state: "rest",
       themes,
@@ -620,13 +524,6 @@ export default {
       reference: runtime,
       replica: { url: "/fixture/label?children=Weight" },
       parts: [{ name: "Label", reference: "#f-affix label.label", replica: ".ui-label", ignore: ["font-feature-settings"] }],
-    },
-    {
-      slug: "fieldset",
-      state: "rest",
-      themes,
-      reference: runtime,
-      parts: [{ name: "Legend", reference: "#f-multi div.choice-list-label", replica: ".ui-fieldset-legend", ignore: ["font-feature-settings"] }],
     },
     {
       slug: "input-group",

@@ -2,7 +2,6 @@ import {
   AlertDialog,
   Avatar,
   Banner,
-  Breadcrumbs,
   Button,
   ButtonGroup,
   Card,
@@ -11,10 +10,8 @@ import {
   Collapsible,
   Combobox,
   CommandPalette,
-  ContextMenu,
   Dialog,
   Drawer,
-  Empty,
   Field,
   FileTree,
   Input,
@@ -22,8 +19,6 @@ import {
   Kbd,
   Menu,
   Popover,
-  PreviewCard,
-  Progress,
   RadioGroup,
   ScrollArea,
   Select,
@@ -31,7 +26,6 @@ import {
   Toast,
   Toggle,
   ToggleGroup,
-  Toolbar,
   Tooltip,
 } from "@replicas/ui";
 import type { CSSProperties, ReactNode } from "react";
@@ -411,22 +405,6 @@ const entry = (icon: ReactNode, name: string) => (
 );
 const danger = { color: "var(--color-fill-red)" };
 
-export const ContextMenuSpecimen = () => (
-  <ContextMenu.Root>
-    <ContextMenu.Trigger style={{ padding: 40 }}>Right-click</ContextMenu.Trigger>
-    <ContextMenu.Popup>
-      <ContextMenu.Item>{entry(icons.open, "Open")}</ContextMenu.Item>
-      <ContextMenu.Item>{entry(icons.external, "Open in new tab")}</ContextMenu.Item>
-      <ContextMenu.Separator />
-      <ContextMenu.Item>{entry(icons.pencil, "Rename")}</ContextMenu.Item>
-      <ContextMenu.Item>{entry(icons.duplicate, "Duplicate")}</ContextMenu.Item>
-      <ContextMenu.Item>{entry(icons.share, "Share")}</ContextMenu.Item>
-      <ContextMenu.Separator />
-      <ContextMenu.Item style={danger}>{entry(icons.trash, "Delete")}</ContextMenu.Item>
-    </ContextMenu.Popup>
-  </ContextMenu.Root>
-);
-
 export const MenuSpecimen = () => (
   <Menu.Root>
     <Menu.Trigger render={<Button>Account</Button>} />
@@ -515,14 +493,6 @@ export const DrawerSpecimen = () => (
   </Drawer.Root>
 );
 
-export const EmptySpecimen = () => (
-  <Empty.Root style={{ width: 310 }}>
-    <Empty.Icon>{icons.documents}</Empty.Icon>
-    <Empty.Title>No reports yet</Empty.Title>
-    <Empty.Description>Reports appear here once you schedule your first one.</Empty.Description>
-  </Empty.Root>
-);
-
 export const FieldSpecimen = () => (
   <Field.Root style={{ width: 384 }}>
     <Field.Label>Brand name</Field.Label>
@@ -562,27 +532,6 @@ export const PopoverSpecimen = () => (
       </div>
     </Popover.Popup>
   </Popover.Root>
-);
-
-export const PreviewCardSpecimen = () => (
-  <PreviewCard.Root>
-    <PreviewCard.Trigger href="#">Wirecutter</PreviewCard.Trigger>
-    <PreviewCard.Popup>
-      <span style={{ color: "var(--text-tertiary)", fontSize: 12, fontWeight: 500, lineHeight: "16px" }}>Wirecutter</span>
-      <span style={{ color: "var(--text-primary)", fontSize: 14, fontWeight: 500, lineHeight: "20px" }}>
-        The best coffee subscriptions, tested by our editors
-      </span>
-      <span style={muted}>
-        We brewed beans from 14 roasters over three months. Northwind Coffee arrived freshest and had the most flexible delivery schedule.
-      </span>
-    </PreviewCard.Popup>
-  </PreviewCard.Root>
-);
-
-export const ProgressSpecimen = () => (
-  <Progress.Root value={25} aria-label="Progress" style={{ width: 384 }}>
-    <Progress.Track />
-  </Progress.Root>
 );
 
 export const ScrollAreaSpecimen = () => (
@@ -635,27 +584,6 @@ export const ToggleGroupSpecimen = () => (
       </Toggle>
     ))}
   </ToggleGroup>
-);
-
-const tool = (name: string, icon: ReactNode, props?: { "data-pressed"?: ""; disabled?: boolean }) => (
-  <Toolbar.Button aria-label={name} {...props}>
-    {icon}
-  </Toolbar.Button>
-);
-
-export const ToolbarSpecimen = () => (
-  <Toolbar.Root aria-label="Formatting">
-    {tool("Bold", icons.bold, { "data-pressed": "" })}
-    {tool("Italic", icons.italic)}
-    {tool("Underline", icons.underline)}
-    <Toolbar.Separator />
-    {tool("Align left", icons.alignLeft, { "data-pressed": "" })}
-    {tool("Align center", icons.alignCenter)}
-    {tool("Align right", icons.alignRight)}
-    <Toolbar.Separator />
-    {tool("Link", icons.link)}
-    {tool("Comment", icons.comment, { disabled: true })}
-  </Toolbar.Root>
 );
 
 export const TooltipSpecimen = () => (

@@ -3,36 +3,24 @@
 import {
   Accordion,
   AlertDialog,
-  Autocomplete,
   Banner,
-  Breadcrumbs,
   Button,
   ButtonGroup,
   Card,
   CodeBlock,
   Combobox,
   CommandPalette,
-  ContextMenu,
   DataTable,
   Dialog,
   Drawer,
-  Empty,
   Field,
   FileTree,
   Input,
   InputGroup,
   Link,
   Menu,
-  Meter,
-  ModelSelector,
-  PreviewCard,
-  Progress,
-  PromptInput,
   ScrollArea,
   Select,
-  Slider,
-  Suggestion,
-  Tag,
   Text,
   Toast,
   Toggle,
@@ -66,34 +54,6 @@ const icons = {
   stop: "M10.9 0a1 1 0 0 1 .7.3l4.1 4.1.07.07a1 1 0 0 1 .23.63v5.8a1 1 0 0 1-.3.7l-4.1 4.1a1 1 0 0 1-.7.3H5a1 1 0 0 1-.53-.23l-.08-.06-4.1-4.1A1 1 0 0 1 0 10.9V5.1a1 1 0 0 1 .3-.7L4.4.3A1 1 0 0 1 5 0h5.9M1.5 5.3v5.4l3.8 3.8h5.4l3.8-3.8V5.3l-3.8-3.8H5.3zM8 10a1 1 0 1 1 0 2 1 1 0 0 1 0-2m.75-1.25h-1.5v-5h1.5z",
 };
 
-// The rings light up from the inside out with the size of the model.
-const ringed = (lit: number) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-    <path
-      fill="currentColor"
-      d="M7 7.25C7 7.11193 7.11193 7 7.25 7H8.75C8.88807 7 9 7.11193 9 7.25V8.75C9 8.88807 8.88807 9 8.75 9H7.25C7.11193 9 7 8.88807 7 8.75V7.25Z"
-    />
-    <path stroke={lit > 1 ? "currentColor" : "var(--ds-gray-500)"} d="M4 6C4 4.89543 4.89543 4 6 4L10 4C11.1046 4 12 4.89543 12 6V10C12 11.1046 11.1046 12 10 12H6C4.89543 12 4 11.1046 4 10L4 6Z" />
-    <path stroke={lit > 2 ? "currentColor" : "var(--ds-gray-500)"} d="M1 5C1 2.79086 2.79086 1 5 1L11 1C13.2091 1 15 2.79086 15 5V11C15 13.2091 13.2091 15 11 15H5C2.79086 15 1 13.2091 1 11V5Z" />
-  </svg>
-);
-const model = ringed(3);
-
-const fastModel = (
-  <svg viewBox="0 0 48 48" fill="none" aria-hidden>
-    <path
-      fill="currentColor"
-      fillRule="evenodd"
-      d="M31 8.75C35.5563 8.75 39.25 12.4437 39.25 17V31C39.25 35.5563 35.5563 39.25 31 39.25H17C12.4437 39.25 8.75 35.5563 8.75 31V17C8.75 12.4437 12.4437 8.75 17 8.75H31ZM26.9844 14.0098C26.8457 14.0347 26.7183 14.1054 26.6221 14.2109L17.5342 25.5479C17.4604 25.6278 17.4061 25.7258 17.3779 25.832C17.3498 25.9382 17.348 26.05 17.3721 26.1572C17.3962 26.2644 17.446 26.3635 17.5166 26.4463C17.5873 26.5291 17.6769 26.5932 17.7773 26.6318L22.4541 27.0996L21.2676 33.2061C21.2408 33.3479 21.2597 33.495 21.3213 33.625C21.3829 33.755 21.484 33.8609 21.6094 33.9268C21.7347 33.9926 21.8779 34.0151 22.0166 33.9902C22.1551 33.9653 22.2817 33.8944 22.3779 33.7891L31.4668 22.4521C31.5392 22.3723 31.5917 22.2753 31.6191 22.1699C31.6466 22.0644 31.648 21.9531 31.624 21.8467C31.5994 21.7399 31.5502 21.6408 31.4795 21.5586C31.4087 21.4763 31.3189 21.4132 31.2188 21.375L26.5439 20.9072L27.7334 14.7939C27.7602 14.6521 27.7412 14.505 27.6797 14.375C27.618 14.245 27.517 14.1391 27.3916 14.0732C27.2662 14.0074 27.1231 13.9849 26.9844 14.0098Z"
-    />
-    <path
-      stroke="currentColor"
-      strokeWidth="4.5"
-      d="M3 15C3 8.37258 8.37258 3 15 3L33 3C39.6274 3 45 8.37258 45 15V33C45 39.6274 39.6274 45 33 45H15C8.37258 45 3 39.6274 3 33V15Z"
-    />
-  </svg>
-);
-
 const react = (
   <svg viewBox="-11.5 -10.23174 23 20.46348" fill="none" stroke="currentColor" aria-hidden>
     <circle r="2.05" fill="currentColor" stroke="none" />
@@ -125,24 +85,6 @@ export const SelectSpecimen = () => {
   );
 };
 
-export const SliderSpecimen = () => (
-  <Slider.Root defaultValue={50} min={0} max={100} aria-label="Value">
-    <Slider.Control />
-  </Slider.Root>
-);
-
-export const ProgressSpecimen = () => (
-  <Progress.Root value={30} aria-label="Progress" style={fill}>
-    <Progress.Track />
-  </Progress.Root>
-);
-
-export const MeterSpecimen = () => (
-  <Meter.Root value={30} aria-label="Progress" style={fill}>
-    <Meter.Track />
-  </Meter.Root>
-);
-
 export const ToggleGroupSpecimen = () => (
   <ToggleGroup size="medium" defaultValue={["source"]} aria-label="View">
     <Toggle value="source">Source</Toggle>
@@ -169,23 +111,6 @@ export const ComboboxSpecimen = () => (
   </div>
 );
 
-export const AutocompleteSpecimen = () => (
-  <div style={{ width: 812, flexShrink: 0 }}>
-    <Autocomplete.Root items={numbers} autoHighlight>
-      <Autocomplete.Input aria-label="Search" placeholder="Search..." style={fill} />
-      <Autocomplete.Popup>
-        <Autocomplete.List>
-          {(name: string) => (
-            <Autocomplete.Item key={name} value={name}>
-              {name}
-            </Autocomplete.Item>
-          )}
-        </Autocomplete.List>
-      </Autocomplete.Popup>
-    </Autocomplete.Root>
-  </div>
-);
-
 export const AccordionSpecimen = () => (
   <Accordion.Root style={fill}>
     {["Question A"].map((title) => (
@@ -206,17 +131,6 @@ export const TooltipSpecimen = () => (
     <Tooltip content={rabbit} side="top">
       <Button variant="ghost">Search</Button>
     </Tooltip>
-  </div>
-);
-
-export const PreviewCardSpecimen = () => (
-  <div style={{ paddingTop: 120 }}>
-    <PreviewCard.Root>
-      <PreviewCard.Trigger href="#">Top</PreviewCard.Trigger>
-      <PreviewCard.Popup side="top" align="center">
-        <span style={{ color: "var(--ds-gray-1000)", fontSize: 16, lineHeight: "24px" }}>{rabbit}</span>
-      </PreviewCard.Popup>
-    </PreviewCard.Root>
   </div>
 );
 
@@ -306,14 +220,6 @@ export const ToastSpecimen = () => (
   <Toast.Provider>
     <ShowToast />
   </Toast.Provider>
-);
-
-export const EmptySpecimen = () => (
-  <Empty.Root style={{ ...fill, boxSizing: "border-box" }}>
-    <Empty.Icon>{icon(icons.chart, 32)}</Empty.Icon>
-    <Empty.Title>Title</Empty.Title>
-    <Empty.Description>A message conveying the state of the product.</Empty.Description>
-  </Empty.Root>
 );
 
 export const LinkSpecimen = () => (
@@ -433,17 +339,6 @@ export const MenuSpecimen = () => (
   </Menu.Root>
 );
 
-export const ContextMenuSpecimen = () => (
-  <ContextMenu.Root>
-    <ContextMenu.Trigger style={{ padding: 40 }}>Right click here</ContextMenu.Trigger>
-    <ContextMenu.Popup style={{ width: 160 }}>
-      {["Item one", "Item Two", "Item Three", "Item Four"].map((label) => (
-        <ContextMenu.Item key={label}>{label}</ContextMenu.Item>
-      ))}
-    </ContextMenu.Popup>
-  </ContextMenu.Root>
-);
-
 const commands = [
   { value: "Suggestions", items: ["Figma Import"] },
   { value: "Commands", items: ["Import Extension", "Manage Extensions"] },
@@ -503,24 +398,6 @@ export const CodeBlockSpecimen = () => (
   </CodeBlock.Root>
 );
 
-export const BreadcrumbsSpecimen = () => (
-  <Breadcrumbs.Root style={fill}>
-    <Breadcrumbs.Item>
-      <Breadcrumbs.Link href="#">Home</Breadcrumbs.Link>
-    </Breadcrumbs.Item>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Item>
-      <Breadcrumbs.Page>Dashboard</Breadcrumbs.Page>
-    </Breadcrumbs.Item>
-    <Breadcrumbs.Separator />
-    <Breadcrumbs.Item>
-      <Breadcrumbs.Link href="#">Overview</Breadcrumbs.Link>
-    </Breadcrumbs.Item>
-  </Breadcrumbs.Root>
-);
-
-export const TagSpecimen = () => <Tag>Label</Tag>;
-
 const rows = [1, 2, 3].map((n) => ({ id: String(n), a: `Value ${n}.1`, b: `Value ${n}.2`, c: `Value ${n}.3` }));
 
 export const DataTableSpecimen = () => (
@@ -537,79 +414,6 @@ export const DataTableSpecimen = () => (
       ]}
     />
   </div>
-);
-
-export const SuggestionSpecimen = () => (
-  <Suggestion.List>
-    <Suggestion.Item icon={icon(icons.envelope)}>Contact Form</Suggestion.Item>
-  </Suggestion.List>
-);
-
-const V0 = ({ children }: { children: string }) => (
-  <span>
-    <span style={{ fontFeatureSettings: '"ss09"' }}>v0</span> {children}
-  </span>
-);
-
-export const PromptInputSpecimen = () => (
-  <PromptInput.Root style={fill}>
-    <PromptInput.Textarea aria-label="Message" placeholder="Ask v0 to build…" />
-    <PromptInput.Footer>
-      <PromptInput.Actions>
-        <ModelSelector.Root>
-          <ModelSelector.Trigger icon={model}>
-            <V0>Max</V0>
-          </ModelSelector.Trigger>
-        </ModelSelector.Root>
-        <PromptInput.Button iconOnly aria-label="Dictate">
-          {icon(icons.microphone)}
-        </PromptInput.Button>
-      </PromptInput.Actions>
-      <PromptInput.Submit disabled />
-    </PromptInput.Footer>
-  </PromptInput.Root>
-);
-
-const bar: CSSProperties = { display: "flex", boxSizing: "border-box", alignItems: "center", gap: 8, margin: "0 -6px" };
-const line = "1px solid var(--ds-gray-200)";
-
-export const ModelSelectorSpecimen = () => (
-  <ModelSelector.Root>
-    <ModelSelector.Trigger icon={model}>
-      <V0>Max</V0>
-    </ModelSelector.Trigger>
-    <ModelSelector.Popup>
-      <div style={{ ...bar, height: 45, marginTop: -6, marginBottom: 6, padding: "0 14px", borderBottom: line, color: "var(--ds-gray-700)" }}>
-        <span style={{ display: "flex", width: 20, justifyContent: "center", marginRight: -1, paddingLeft: 1 }}>{icon(icons.searchModels, 14)}</span>
-        <span style={{ paddingLeft: 2 }}>Search models</span>
-      </div>
-      <ModelSelector.RadioGroup value="max" style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-        <ModelSelector.Item value="mini" icon={ringed(1)}>
-          <V0>Mini</V0>
-        </ModelSelector.Item>
-        <ModelSelector.Item value="pro" icon={ringed(2)}>
-          <V0>Pro</V0>
-        </ModelSelector.Item>
-        <ModelSelector.Item value="max" icon={model}>
-          <V0>Max</V0>
-        </ModelSelector.Item>
-        <ModelSelector.Item
-          value="fast"
-          icon={fastModel}
-          badge={icon(icons.lock)}
-          disabled
-        >
-          <V0>Max Fast</V0>
-        </ModelSelector.Item>
-      </ModelSelector.RadioGroup>
-      <div style={{ ...bar, height: 49, marginTop: 6, padding: "0 14px", gap: 10, borderTop: line, fontWeight: 500 }}>
-        <span style={{ display: "flex", color: "var(--ds-gray-900)" }}>{icon(icons.plus)}</span>
-        <span style={{ flex: 1 }}>Browse models</span>
-        <span style={{ display: "flex", color: "var(--ds-gray-900)" }}>{icon(icons.chevronRight)}</span>
-      </div>
-      <div style={{ ...bar, height: 45, marginBottom: -6, padding: "0 12px", borderTop: line }}>Log in to pick more models</div>
-    </ModelSelector.Popup>
-  </ModelSelector.Root>
 );
 
 const heading = (variant: string, label: string) => () => (

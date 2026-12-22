@@ -9,20 +9,6 @@
     "from": "Visitors' dialog",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). Visitors has no separate alert dialog. It reuses the dialog surface, title and description; the actions row is derived."
   },
-  "area-chart": {
-    "source": "partial",
-    "from": "The demo dashboard's main area chart and its hover tooltip at visitors.now/s/godly.website",
-    "note": "Measured: purple and grey series, 2.5px lines, fills fading from 20% to 0, the 2px fg-3 hover line, 12px axis text and the always-dark tooltip. The real chart draws dots instead of grid lines and a gradient stroke; the faint grid lines here are derived from its hairline colour."
-  },
-  "attachment": {
-    "source": "concept",
-    "from": "Visitors' referrer badges, the avatar ring and the grey chevron buttons"
-  },
-  "autocomplete": {
-    "source": "concept",
-    "from": "Visitors' input and dropdown menu surface",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). No autocomplete in the product. The field is the measured input and the list is the measured menu surface and item."
-  },
   "avatar": {
     "source": "measured",
     "from": "The referrer avatar on the public demo dashboard (visitors.now/s/godly.website)",
@@ -38,21 +24,6 @@
     "from": "Visitors' badge colours and card radius",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). Visitors has no banner. Each tone uses the badge's alpha fill and colour on a 12px radius."
   },
-  "bar-chart": {
-    "source": "partial",
-    "from": "The demo dashboard's realtime bars and its chart tooltip",
-    "note": "The fully rounded bars and the tooltip are measured. The realtime chart has one series; the grey second series, the hover band and the grid are derived from the main chart."
-  },
-  "bar-list": {
-    "source": "partial",
-    "from": "The demo dashboard's referrer and country rows",
-    "note": "Row height, spacing, padding, the bg-a2 and bg-a3 fill, the 8px radius and the text are measured. The column header is derived from the card tabs, and the letter icons stand in for favicons."
-  },
-  "breadcrumbs": {
-    "source": "concept",
-    "from": "Visitors' header nav links",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). No breadcrumbs in the product; built from the nav link type and colours."
-  },
   "button": {
     "source": "measured",
     "from": "The Today, Realtime, Performance and Start trial buttons on the public demo dashboard (visitors.now/s/godly.website), and the login page buttons",
@@ -63,24 +34,10 @@
     "from": "Visitors' surface button",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). No button group in the product; joins surface buttons with shared edges."
   },
-  "calendar-event": {
-    "source": "concept",
-    "from": "Visitors' stat card and card footer, with the purple accent",
-    "note": "Visitors has no calendar. The date tile is a tinted well with a purple month, the rows are the stat card's grey meta lines with 16px icons, and the actions sit in the card footer."
-  },
   "card": {
     "source": "measured",
     "from": "The Pages card on the public demo dashboard (visitors.now/s/godly.website)",
     "note": "Card, header and title checked in light and dark. Content and footer spacing come from the card component's classes."
-  },
-  "chain-of-thought": {
-    "source": "concept",
-    "from": "Visitors' slim tabs, the referrer badges and the alpha grey fills"
-  },
-  "chat": {
-    "source": "concept",
-    "from": "Visitors' dashboard card with its header, the bar list fade mask and the composer",
-    "note": "One panel: the header title is the card title with two ghost icon buttons, the viewport keeps the fade mask, and the footer holds the composer and a 12px fg-1 disclaimer. The typing dots are fg-1 and bounce in turn, or sit still with reduced motion. The scroll button now sits in the viewport's grid row instead of being absolutely positioned."
   },
   "checkbox": {
     "source": "concept",
@@ -91,10 +48,6 @@
     "source": "concept",
     "from": "Visitors' checkbox concept and label type",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
-  },
-  "checkpoint": {
-    "source": "concept",
-    "from": "Visitors' menu separator, ghost button and purple accent"
   },
   "code-block": {
     "source": "concept",
@@ -116,24 +69,6 @@
     "from": "Visitors' command component classes",
     "note": "Not on any public page (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register). Read from the command component in the bundle; it isn't reachable on the public pages, so nothing was checked live."
   },
-  "confirmation": {
-    "source": "concept",
-    "from": "Visitors' card with its footer row, badge colours and the primary and surface buttons"
-  },
-  "connector": {
-    "source": "concept",
-    "from": "Visitors' integrations list: dashboard card rows, the bg-2 avatar circles and the green comparison badge",
-    "note": "Each connector is a 64px card row. The icon sits in the referrer avatar circle, turning purple when connected, and the connected status is the green comparison badge with a dot."
-  },
-  "context": {
-    "source": "concept",
-    "from": "Visitors' ghost button, progress bar and dropdown menu surface"
-  },
-  "context-menu": {
-    "source": "concept",
-    "from": "Visitors' dropdown menu",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). No context menu in the product; it reuses the measured menu surface and items."
-  },
   "data-table": {
     "source": "concept",
     "from": "Visitors' table classes",
@@ -149,54 +84,19 @@
     "from": "Visitors' realtime panel and dialog",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). No drawer in the product. 22px radius and padding follow the realtime panel; the slide uses the panel spring (0.4s, bounce 0.03)."
   },
-  "email-draft": {
-    "source": "concept",
-    "from": "Visitors' dashboard card, the referrer pill with its 16px avatar and the card footer",
-    "note": "Recipients are referrer pills, the field rows use the bar list's hairlines, and the send actions sit in the card footer."
-  },
-  "empty": {
-    "source": "partial",
-    "from": "Visitors' shipped component classes for empty states",
-    "note": "Not on any public page (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register). Read from the empty state classes in the bundle; the demo dashboard shows no data but renders no empty state component."
-  },
   "field": {
     "source": "concept",
     "from": "Visitors' label and input",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
-  },
-  "fieldset": {
-    "source": "concept",
-    "from": "Visitors' label and card type",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
   },
   "file-tree": {
     "source": "concept",
     "from": "Visitors' tinted code block well, the segmented control's raised active pill and the menu item rows"
   },
-  "files-changed": {
-    "source": "concept",
-    "from": "Visitors' bar list rows and comparison badge colours",
-    "note": "Rows are 36px bar list rows with the hover fill and underline. Additions and deletions use the green and red comparison colours, and each file's icon is coloured by its change."
-  },
-  "flight": {
-    "source": "concept",
-    "from": "Visitors' stat card values, comparison badges, the People line's sky to purple gradient and the card footer",
-    "note": "Times are stat card values. The route is the People chart's gradient line with a purple plane, the status is a comparison badge coloured by state, and the price sits in the card footer."
-  },
   "form": {
     "source": "concept",
     "from": "Visitors' login form spacing",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
-  },
-  "image-gallery": {
-    "source": "concept",
-    "from": "Visitors' 12px media radius, the referrer pill and the dialog overlay",
-    "note": "A grid of rounded tiles with a hairline ring and a slight zoom on hover. Each tile has a referrer pill for its source; the more tile uses the dialog overlay and blur."
-  },
-  "inline-citation": {
-    "source": "concept",
-    "from": "Visitors' ghost badge, the dropdown menu surface and the code block's highlighted line",
-    "note": "The trigger icon is 12px in the badge's own colour."
   },
   "input": {
     "source": "measured",
@@ -218,50 +118,15 @@
     "from": "Visitors' shipped component classes for the label",
     "note": "Not on any public page (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register). Type and colour are from the label component; required and optional markers are derived."
   },
-  "line-chart": {
-    "source": "partial",
-    "from": "The demo dashboard's main chart lines, hover line and tooltip",
-    "note": "Line width, colours, hover line and tooltip are measured from the area chart. Visitors has no multi-line chart, so the third series and the dashed style are derived."
-  },
   "link": {
     "source": "measured",
     "from": "The Register link on the login page (visitors.now/login)",
     "note": "The accent variant's sky-4 colour, sky-3 hover and the browser's own focus ring are checked in light and dark. The default, muted and underline variants follow the header nav links' fg-3 to fg-4 colours, which were not checked."
   },
-  "link-preview": {
-    "source": "concept",
-    "from": "Visitors' dashboard card, the referrer row with its favicon and the bar list's hover underline",
-    "note": "The site line is a referrer row with its favicon, and the title underlines on hover like a bar list row."
-  },
   "menu": {
     "source": "measured",
     "from": "The Today period menu on the public demo dashboard (visitors.now/s/godly.website)",
     "note": "Popup, item, separator and the open motion are checked in light and dark, with Escape to close, plus the hovered item and the item ArrowDown highlights."
-  },
-  "menubar": {
-    "source": "concept",
-    "from": "Visitors' header nav",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). Triggers use the nav link type; the menus are the measured dropdown."
-  },
-  "message": {
-    "source": "concept",
-    "from": "Visitors' input fill and type, and the code block's copy button",
-    "note": "The timestamp closes the actions row in 12px medium fg-1, like the dashboard's secondary labels."
-  },
-  "meter": {
-    "source": "concept",
-    "from": "Visitors' progress",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
-  },
-  "model-selector": {
-    "source": "concept",
-    "from": "Visitors' Today dropdown trigger and its menu, with the purple active dot",
-    "note": "The muted detail after the name uses fg-2, as Visitors uses for secondary text. The provider icon is sized like the 16px referrer avatar; no demo renders it, so it is unchecked."
-  },
-  "navigation-menu": {
-    "source": "concept",
-    "from": "Visitors' header nav and dropdown menu",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
   },
   "number-field": {
     "source": "concept",
@@ -278,67 +143,15 @@
     "from": "Visitors' ghost and surface buttons",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
   },
-  "pie-chart": {
-    "source": "concept",
-    "from": "Visitors' chart palette, tooltip and stat type",
-    "note": "Visitors has no donut. The palette extends the measured purple and grey with its sky, green and amber tokens; the centre figure uses the stat value type."
-  },
-  "place": {
-    "source": "concept",
-    "from": "Visitors' country rows, the purple live dot and ping, and the card footer",
-    "note": "The map pin is the live dot at 28px with its ping, stopped with reduced motion. Open hours use the green and red comparison colours and the actions sit in the card footer."
-  },
-  "plan": {
-    "source": "concept",
-    "from": "Visitors' dashboard card header, ghost badge, accordion chevron and live dot"
-  },
   "popover": {
     "source": "partial",
     "from": "Visitors' dropdown menu surface",
     "note": "Not on any public page (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register). The popover uses the same surface, radius and tw-animate motion as the measured menu; no popover opens on the public pages."
   },
-  "preview-card": {
-    "source": "concept",
-    "from": "Visitors' dropdown menu surface",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
-  },
-  "product-card": {
-    "source": "concept",
-    "from": "Visitors' dashboard card, the green comparison badge and the referrer row's 16px favicon",
-    "note": "The deal badge is the green comparison badge, the price is a stat card value and the seller line is a referrer row."
-  },
-  "progress": {
-    "source": "partial",
-    "from": "Visitors' shipped component classes for the progress bar",
-    "note": "Not on any public page (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register). Track, fill colours and the default, warning and destructive variants come from the component; no public page shows it."
-  },
-  "prompt-input": {
-    "source": "concept",
-    "from": "Visitors' input fill and purple focus ring, the surface and primary buttons, and the Today dropdown trigger",
-    "note": "Visitors has no AI composer. It keeps the field, attachments, attach button, model picker with its muted effort and the purple send button. The model trigger's icon is hidden because the Today dropdown it copies has none. The mode menu's label and item descriptions use the menu label and fg-2 detail styles, but the mode picker itself is hidden. The workspace and notice bars, the permissions picker, the context ring, the dictation button and the voice icon are hidden because nothing in Visitors maps to them."
-  },
-  "question": {
-    "source": "concept",
-    "from": "Visitors' segmented control well and raised pill, the Today dropdown's purple dot and the card footer",
-    "note": "Options sit in a tinted well and the chosen one is raised like the active segment, with a purple radio and shortcut key. The progress dots are purple, with the current one stretched."
-  },
-  "queue": {
-    "source": "concept",
-    "from": "Visitors' dashboard card, the dashed add-filter outline and the ghost badge"
-  },
-  "radial-chart": {
-    "source": "concept",
-    "from": "The Experience Score ring's bg-3 track, plus the chart palette and tooltip",
-    "note": "Only the track colour comes from the score ring. The rings, colours and rounding are derived."
-  },
   "radio-group": {
     "source": "concept",
     "from": "Visitors' checkbox concept and purple accent",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
-  },
-  "reasoning": {
-    "source": "concept",
-    "from": "Visitors' slim tabs colours and timing"
   },
   "scroll-area": {
     "source": "concept",
@@ -354,66 +167,15 @@
     "source": "measured",
     "from": "The Today menu separator on the /s/godly.website demo dashboard, light and dark"
   },
-  "settings": {
-    "source": "concept",
-    "from": "Visitors' Card: the 16px superellipse surface with shadow-2, 16px padding, 14/20 fg-2 descriptions, 1px bg-3 dividers and the 48px footer with the action on the right",
-    "note": "The app's route code stacks one Card per setting, so rows inside a shared card, the 72px row minimum, 240px inputs and the red-text danger button are guesses."
-  },
-  "settings-layout": {
-    "source": "concept",
-    "from": "Visitors' settings route code: a 224px nav with no background or divider, 32px text-only items in fg-2, fg-3 on hover and fg-4 when active, beside the content in a centred 768px column, 48px from the top",
-    "note": "Read from the app's shipped route code, not a rendered page. The nav group labels, the 24px medium title and the framed root are guesses."
-  },
-  "shimmer": {
-    "source": "concept",
-    "from": "Visitors' foreground greys and the skeleton's 2s pulse"
-  },
-  "shipment": {
-    "source": "concept",
-    "from": "Visitors' progress bar, the People line's sky to purple gradient, the live dot and the card footer",
-    "note": "The status is the purple live dot, pinging while out for delivery. The fill follows --progress with the People gradient, turning green when delivered and amber when delayed."
-  },
   "skeleton": {
     "source": "partial",
     "from": "Visitors' shipped component classes for the skeleton",
     "note": "Not on any public page (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register). bg-4 fill and the 2s pulse come from the component; the text, circle and rect shapes are derived."
   },
-  "slider": {
-    "source": "measured",
-    "from": "The homepage pricing slider",
-    "note": "The thumb at rest and on keyboard focus, where the real thumb shows no ring, is checked in light and dark. The dotted track and gradient fill come from the same slider's classes."
-  },
-  "sources": {
-    "source": "concept",
-    "from": "Visitors' realtime list: rows raised on a tinted well, with the bar list's hover underline"
-  },
-  "sparkline": {
-    "source": "concept",
-    "from": "The dashboard header stats and the main area chart",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). The label, change badge and fading line and fill follow the stats row and stock card. Visitors shows stats above one big chart, not as separate sparkline cards, so the card itself is derived."
-  },
   "spinner": {
     "source": "partial",
     "from": "Visitors' shipped component classes for the spinner",
     "note": "Not on any public page (home, the demo dashboard with its menus open, docs, pricing, blog, feature pages, login and register). Sizes, border widths and the 1s spin come from the component."
-  },
-  "stack-trace": {
-    "source": "concept",
-    "from": "Visitors' destructive badge colours and the docs code block's raised panel"
-  },
-  "stock": {
-    "source": "concept",
-    "from": "Visitors' stat card value and comparison badge, and its area chart's line, fading fill and dashed baseline",
-    "note": "The chart is the dashboard's area chart: a 2px line, a fill fading down from 20% and a dashed non-scaling baseline, in green, red or grey by direction. The stats grid uses the card's hairlines."
-  },
-  "subagent": {
-    "source": "concept",
-    "from": "Visitors' docs code block well, the live ping dot and the realtime list rows"
-  },
-  "suggestion": {
-    "source": "concept",
-    "from": "Visitors' surface button",
-    "note": "The leading icon is 16px fg-2, and the left padding drops to 10px when an icon is present, as on Visitors' icon buttons."
   },
   "switch": {
     "source": "partial",
@@ -429,29 +191,6 @@
     "source": "measured",
     "from": "The slim tabs on the public demo dashboard (visitors.now/s/godly.website) and the homepage segmented tabs",
     "note": "Slim list, active and inactive tabs, the hover colour, the segmented list and the keyboard rings are checked in light and dark: a 1px blue-1 outline with a 3px blue-1 ring on slim tabs, and a 1px blue-500 outline with a 30% ring on segmented tabs. Neither shows a ring after a click. The lined variant comes from the same component."
-  },
-  "tag": {
-    "source": "concept",
-    "from": "Visitors' referrer badge",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
-  },
-  "tag-input": {
-    "source": "concept",
-    "from": "Visitors' input and referrer badge",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
-  },
-  "task": {
-    "source": "concept",
-    "from": "Visitors' slim tabs and ghost badge"
-  },
-  "terminal": {
-    "source": "concept",
-    "from": "Visitors' realtime panel: the forced dark surface, 20px radius and comparison badges",
-    "note": "The Shell title is hidden because Visitors' realtime panel header has no label. The copy button copies the docs code block's: 28px, fg-2, a bg-3 hover, and a sky check that pops in."
-  },
-  "test-results": {
-    "source": "concept",
-    "from": "Visitors' dashboard card, the comparison badge colours, the ticker bar and the accordion rows"
   },
   "text": {
     "source": "partial",
@@ -478,27 +217,8 @@
     "from": "The homepage segmented tabs list",
     "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register). The group outline, padding and gap come from the measured segmented list."
   },
-  "tool": {
-    "source": "concept",
-    "from": "Visitors' accordion item, its purple chevron and the docs code block's raised panel"
-  },
-  "toolbar": {
-    "source": "concept",
-    "from": "The realtime panel's bottom nav",
-    "note": "Not in Visitors: checked the public pages (home, the /s/godly.website demo dashboard with its Today and filter menus open, docs, pricing, changelog, blog, contact, the feature and comparison pages, privacy, login and register)."
-  },
   "tooltip": {
     "source": "measured",
     "from": "The feature tooltips on the visitors.now homepage, light and dark"
-  },
-  "voice-message": {
-    "source": "concept",
-    "from": "Visitors' surface pill, the purple primary button and the bar chart's rounded bars",
-    "note": "The play button is the purple primary button as a circle. Waveform bars follow --bar-height and turn purple as they play. The speed chip is the grey badge."
-  },
-  "weather": {
-    "source": "concept",
-    "from": "Visitors' stat card value and the segmented control well",
-    "note": "The temperature is a stat card value. The forecast is a tinted well with today raised, and condition icons use the amber, sky and purple accents."
   }
 }

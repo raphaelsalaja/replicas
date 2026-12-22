@@ -17,18 +17,7 @@ const pricing = `${previews}/pricing-table`;
 const members = [{ click: ".cl-navbarButton__members" }, { waitFor: "[role=tab]" }];
 const userProfile = `${previews}/user-profile`;
 const orgProfile = `${previews}/organization-profile`;
-const spec = (value: unknown) => encodeURIComponent(JSON.stringify(value));
-const dangerSpec = spec({
-  width: 589,
-  sections: [{ variant: "danger", rows: [{ label: "Leave organization", control: { type: "button", label: "Leave organization", variant: "ghost" } }] }],
-});
-const settings = "/fixture/settings?specimen=Settings";
-const danger = `/fixture/settings?spec=${dangerSpec}`;
-const layout = "/fixture/settings-layout?specimen=SettingsLayout";
-const leave = '.cl-profileSectionPrimaryButton:has-text("Leave organization")';
-const replicaLeave = ".ui-settings-group[data-variant=danger] .ui-button";
 const invite = [...members, { click: ".cl-membersPageInviteButton" }, { waitFor: ".cl-tagInputContainer" }, { wait: 600 }];
-const blur = [{ click: ".cl-headerTitle >> nth=0" }, { wait: 300 }];
 const signUp = ".cl-footerActionLink";
 const switchRoot = ".cl-switchRoot";
 const activeTab = "[role=tab][aria-selected=true]";
@@ -39,8 +28,6 @@ const suisse = "Suisse Int'l";
 const signUp2 = `${previews}/sign-up`;
 const tab = (selector: string) => [{ tabTo: selector }, { wait: 400 }];
 const over = (selector: string) => [{ hover: selector }, { wait: 400 }];
-const docsCrumb = "nav > ol[role=list] >> nth=0 >> li >> nth=0 >> a";
-const crumbs = "/fixture/breadcrumbs?specimen=Breadcrumbs";
 const summary = "details#manual-steps > summary";
 const closeCollapsible = [{ click: ".ui-collapsible-trigger" }, { mouse: [4, 4] as [number, number] }, { wait: 500 }];
 const figure = "figure:has(pre) >> nth=0";
@@ -56,18 +43,6 @@ const sdkList = "[role=listbox][aria-label=Suggestions]";
 const noLogos: Step = { evaluate: "document.querySelectorAll('[role=listbox][aria-label=Suggestions] [role=option]').forEach((el) => { el.querySelector('svg').style.visibility = 'hidden'; })" };
 const openSdk = [{ click: 'button[aria-label="Show suggestions"]' }, { waitFor: sdkList }, { wait: 600 }, { mouse: [4, 4] as [number, number] }, noLogos];
 const replicaCombobox = [{ click: ".ui-combobox-trigger" }, { waitFor: ".ui-combobox-popup" }, { wait: 600 }, { mouse: [4, 4] as [number, number] }];
-const navItem = ".cl-navbarButton__security";
-const replicaNavItem = ".ui-settings-layout-nav-item:not([data-active])";
-const layoutParts = [
-  { name: "Layout", reference: ".cl-cardBox", replica: ".ui-settings-layout" },
-  { name: "Nav", reference: ".cl-navbar", replica: ".ui-settings-layout-nav" },
-  { name: "NavItem", reference: navItem, replica: replicaNavItem },
-  { name: "Active", reference: ".cl-navbarButton.cl-active", replica: ".ui-settings-layout-nav-item[data-active]" },
-  { name: "Content", reference: ".cl-scrollBox", replica: ".ui-settings-layout-content", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
-  { name: "Page", reference: ".cl-profilePageContent", replica: ".ui-settings-layout-content", ignore: ["height", "background-color", "box-shadow", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius"] },
-  { name: "Title", reference: ".cl-navbar h1", replica: ".ui-settings-layout-title" },
-  { name: "Description", reference: '.cl-navbar p:has-text("Manage your account info.")', replica: ".ui-settings-layout-description" },
-];
 
 export default {
   style: "clerk",
@@ -75,81 +50,6 @@ export default {
   platform: "web",
   theme: { mode: "media" },
   targets: [
-    {
-      slug: "settings",
-      state: "rest",
-      reference: { url: userProfile, setup: tidy },
-      replica: { url: settings },
-      parts: [
-        { name: "Row", reference: ".cl-profileSection__profile", replica: ".ui-settings-row" },
-        { name: "Label", reference: ".cl-profileSectionTitleText__profile", replica: ".ui-settings-label" },
-        { name: "Hint", reference: '.cl-profileSectionItem__connectedAccounts span:has-text("•")', replica: ".ui-settings-hint" },
-        { name: "Title", reference: ".cl-headerTitle", replica: ".ui-settings-title" },
-        { name: "Group", reference: ".cl-profilePage", replica: ".ui-settings-group", ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "settings",
-      state: "danger",
-      reference: { url: orgProfile, setup: tidy },
-      replica: { url: danger },
-      parts: [
-        { name: "Button", reference: leave, replica: replicaLeave },
-        { name: "Label", reference: ".cl-profileSectionTitleText >> nth=1", replica: ".ui-settings-label" },
-      ],
-    },
-    {
-      slug: "settings",
-      state: "danger-hover",
-      reference: { url: orgProfile, setup: tidy },
-      replica: { url: danger },
-      force: ["hover"],
-      parts: [{ name: "Button", reference: leave, replica: replicaLeave }],
-    },
-    {
-      slug: "settings",
-      state: "danger-focus-visible",
-      reference: { url: orgProfile, setup: [...tidy, { tabTo: leave }, { wait: 300 }] },
-      replica: { url: danger, setup: [{ tabTo: replicaLeave }, { wait: 300 }] },
-      parts: [{ name: "Button", reference: leave, replica: replicaLeave }],
-    },
-    {
-      slug: "settings-layout",
-      state: "rest",
-      reference: { url: userProfile, setup: tidy },
-      replica: { url: layout },
-      parts: layoutParts,
-    },
-    {
-      slug: "settings-layout",
-      state: "item-hover",
-      reference: { url: userProfile, setup: tidy },
-      replica: { url: layout },
-      force: ["hover"],
-      parts: [{ name: "NavItem", reference: navItem, replica: replicaNavItem }],
-    },
-    {
-      slug: "settings-layout",
-      state: "active-hover",
-      reference: { url: userProfile, setup: tidy },
-      replica: { url: layout },
-      force: ["hover"],
-      parts: [{ name: "Active", reference: ".cl-navbarButton.cl-active", replica: ".ui-settings-layout-nav-item[data-active]" }],
-    },
-    {
-      slug: "settings-layout",
-      state: "item-focus-visible",
-      reference: { url: userProfile, setup: [...tidy, { tabTo: navItem }, { wait: 300 }] },
-      replica: { url: layout, setup: [{ tabTo: replicaNavItem }, { wait: 300 }] },
-      parts: [{ name: "NavItem", reference: navItem, replica: replicaNavItem }],
-    },
-    {
-      slug: "settings-layout",
-      state: "active-focus-pointer",
-      reference: { url: userProfile, setup: [...tidy, { click: ".cl-navbarButton.cl-active" }, { wait: 300 }] },
-      replica: { url: layout, setup: [{ click: ".ui-settings-layout-nav-item[data-active]" }, { wait: 300 }] },
-      parts: [{ name: "Active", reference: ".cl-navbarButton.cl-active", replica: ".ui-settings-layout-nav-item[data-active]" }],
-    },
     {
       slug: "button",
       state: "solid",
@@ -342,23 +242,6 @@ export default {
       parts: [{ name: "Active", reference: activeTab, replica: ".ui-tabs-tab[data-selected]" }],
     },
     {
-      slug: "tag-input",
-      state: "rest",
-      reference: { url: orgProfile, setup: [...tidy, ...invite, ...blur] },
-      replica: { url: "/fixture/tag-input?placeholder=example%40email.com%2C%20example2%40email.com" },
-      parts: [
-        { name: "Frame", reference: ".cl-tagInputContainer", replica: ".ui-tag-input" },
-        { name: "Input", reference: ".cl-tagInputContainer input", replica: ".ui-tag-input-input" },
-      ],
-    },
-    {
-      slug: "tag-input",
-      state: "focus-visible",
-      reference: { url: orgProfile, setup: [...tidy, ...invite, ...blur, { tabTo: ".cl-tagInputContainer input" }, { wait: 300 }] },
-      replica: { url: "/fixture/tag-input?placeholder=example%40email.com%2C%20example2%40email.com", setup: [{ tabTo: ".ui-tag-input-input" }, { wait: 300 }] },
-      parts: [{ name: "Frame", reference: ".cl-tagInputContainer", replica: ".ui-tag-input" }],
-    },
-    {
       slug: "select",
       state: "rest",
       reference: { url: orgProfile, setup: [...tidy, ...invite] },
@@ -455,34 +338,6 @@ export default {
       reference: { url: signIn, setup: tidy },
       replica: { url: "/fixture/card?specimen=Card" },
       parts: [{ name: "Card", reference: ".cl-cardBox", replica: ".ui-card" }],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "rest",
-      foreignFont: suisse,
-      reference: { url: docs },
-      replica: { url: crumbs },
-      parts: [
-        { name: "List", reference: "nav > ol[role=list] >> nth=0", replica: ".ui-breadcrumbs-list" },
-        { name: "Crumb", reference: docsCrumb, replica: ".ui-breadcrumbs-link >> nth=0", ignore: ["transition"] },
-        { name: "Separator", reference: "nav > ol[role=list] >> nth=0 >> li svg >> nth=0", replica: ".ui-breadcrumbs-separator svg >> nth=0", ignore: ["background-color"] },
-      ],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "hover",
-      foreignFont: suisse,
-      reference: { url: docs, setup: over(docsCrumb) },
-      replica: { url: crumbs, setup: over(".ui-breadcrumbs-link >> nth=0") },
-      parts: [{ name: "Crumb", reference: docsCrumb, replica: ".ui-breadcrumbs-link >> nth=0", ignore: ["transition"] }],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "focus-visible",
-      foreignFont: suisse,
-      reference: { url: docs, setup: tab(docsCrumb) },
-      replica: { url: crumbs, setup: tab(".ui-breadcrumbs-link >> nth=0") },
-      parts: [{ name: "Crumb", reference: docsCrumb, replica: ".ui-breadcrumbs-link >> nth=0", ignore: ["transition"] }],
     },
     {
       slug: "kbd",
@@ -613,55 +468,6 @@ export default {
       reference: { url: signUp2, setup: tidy },
       replica: { url: "/fixture/form?specimen=Form" },
       parts: [{ name: "Form", reference: ".cl-form >> nth=0", replica: ".ui-form" }],
-    },
-    {
-      slug: "context-menu",
-      state: "open",
-      reference: { url: userProfile, setup: [...tidy, { click: emailMenu }, { waitFor: ".cl-menuList" }, { wait: 600 }, { mouse: [4, 4] }] },
-      replica: {
-        url: "/fixture/context-menu?specimen=ContextMenu",
-        setup: [
-          { evaluate: `(() => { const t = document.querySelector(".ui-context-menu-trigger"); const r = t.getBoundingClientRect(); t.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.x + 10, clientY: r.y + 10, button: 2 })); })()` },
-          { waitFor: ".ui-menu-popup" },
-          { wait: 600 },
-        ],
-      },
-      parts: [
-        { name: "Popup", reference: ".cl-menuList", replica: ".ui-menu-popup" },
-        { name: "Item", reference: ".cl-menuItem", replica: ".ui-menu-item" },
-      ],
-    },
-    {
-      slug: "autocomplete",
-      state: "open",
-      foreignFont: suisse,
-      reference: { url: docs, setup: openSdk },
-      replica: { url: "/fixture/autocomplete?specimen=Autocomplete", setup: [{ click: ".ui-autocomplete-input" }, { press: "ArrowDown" }, { waitFor: ".ui-autocomplete-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
-      parts: [
-        { name: "Popup", reference: sdkList, replica: ".ui-autocomplete-popup", ignore: ["marks"] },
-        { name: "Item", reference: `${sdkList} [role=option]:not([data-focused]) >> nth=0`, replica: ".ui-autocomplete-item:not([data-highlighted]) >> nth=0" },
-      ],
-    },
-    {
-      slug: "prompt-input",
-      state: "rest",
-      foreignFont: suisse,
-      reference: { url: docs, setup: [{ click: 'button:text-is("Ask AI")' }, { waitFor: 'textarea[aria-label="Ask Clerk documentation"]' }, { wait: 800 }] },
-      replica: { url: "/fixture/prompt-input?specimen=PromptInput" },
-      parts: [
-        { name: "Composer", reference: 'form:has(> textarea[aria-label="Ask Clerk documentation"])', replica: ".ui-prompt-input >> nth=0" },
-        { name: "Textarea", reference: 'textarea[aria-label="Ask Clerk documentation"]', replica: ".ui-prompt-input-textarea >> nth=0" },
-        { name: "Submit", reference: 'button[type=submit]:text-is("Ask")', replica: ".ui-prompt-input-submit >> nth=0" },
-        { name: "Submit label", reference: 'button[type=submit]:text-is("Ask")', replica: ".ui-prompt-input-submit >> nth=0::before", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "background-color", "opacity"] },
-      ],
-    },
-    {
-      slug: "prompt-input",
-      state: "focus-visible",
-      foreignFont: suisse,
-      reference: { url: docs, setup: [{ click: 'button:text-is("Ask AI")' }, { waitFor: 'textarea[aria-label="Ask Clerk documentation"]' }, { click: 'textarea[aria-label="Ask Clerk documentation"]' }, { wait: 600 }] },
-      replica: { url: "/fixture/prompt-input?specimen=PromptInput", setup: [{ click: ".ui-prompt-input-textarea >> nth=0" }, { wait: 400 }] },
-      parts: [{ name: "Textarea", reference: 'textarea[aria-label="Ask Clerk documentation"]', replica: ".ui-prompt-input-textarea >> nth=0" }],
     },
   ],
 } satisfies StyleTargets;

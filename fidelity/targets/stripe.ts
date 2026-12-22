@@ -30,38 +30,6 @@ const radar = `${app}/settings/radar`;
 const radarPage = "[data-testid=radar-settings-page]";
 const screening = `${radarPage} section >> nth=0`;
 const screeningRow = `${screening} >> span[role=separator] + div`;
-const spec = (value: object) => encodeURIComponent(JSON.stringify(value));
-const settingsPage = `/fixture/settings?spec=${spec({
-  width: 960,
-  sections: [
-    {
-      title: "Subscription fraud screening",
-      rows: [
-        {
-          label: "Skip fraud screening after consecutive Billing renewal cycles",
-          hint: "Screening all renewals.",
-          control: { type: "button", label: "Manage screening" },
-        },
-      ],
-    },
-  ],
-})}`;
-const navLink = (id: string) => `[data-testid=primary-nav-item-link-${id}]`;
-const navItem = (id: string) => `[data-testid=core-nav-item-${id}]`;
-const layoutPage = `/fixture/settings-layout?spec=${spec({
-  height: 600,
-  title: "Customers",
-  nav: [
-    { items: ["Home", "Balances", "Transactions", "Customers", "Product catalog"].map((label) => ({ label, active: label === "Customers" })) },
-    { label: "Shortcuts", items: [{ label: "Apps overview" }, { label: "Terminal" }, { label: "Radar" }] },
-  ],
-  sections: [],
-})}`;
-const layoutItem = (label: string) => `.ui-settings-layout-nav-item:text-is("${label}")`;
-const navReady: Step[] = [...consent, { waitFor: navLink("customers") }];
-const team = `${app}/settings/team`;
-const crumb = "[data-testid=breadcrumbs] a";
-const crumbReady: Step[] = [...consent, { waitFor: crumb }];
 const apikeys = `${app}/apikeys`;
 const keysCard = '.Card-root:has-text("Building a new Stripe integration")';
 const paymentMethods = `${app}/settings/payment_methods`;
@@ -79,14 +47,6 @@ const createSheet = `${products}?source=product_list&create=product`;
 const sheet = "div[role=dialog]:has(textarea)";
 const sheetReady: Step[] = [...consent, { waitFor: `${sheet} textarea` }, { wait: 800 }];
 const description = `${sheet} textarea >> nth=0`;
-const help: Step[] = [
-  ...consent,
-  { click: "[data-testid=universal-help-toolbar-button]" },
-  { waitFor: "[data-testid=text-input-container]" },
-  { wait: 1500 },
-];
-const composer = "[data-testid=text-input-container]";
-const chip = "[data-testid=chat-option] >> nth=0";
 
 export default {
   style: "stripe",
@@ -97,74 +57,6 @@ export default {
   env: ["STRIPE_ACCOUNT"],
   theme: { mode: "media" },
   targets: [
-    {
-      slug: "settings",
-      themes,
-      state: "radar",
-      reference: { url: radar, setup: [...consent, { waitFor: screeningRow }] },
-      replica: { url: settingsPage },
-      parts: [
-        { name: "Root", reference: radarPage, replica: ".ui-settings", ignore: ["height"] },
-        { name: "Section", reference: screening, replica: ".ui-settings-section >> nth=0", ignore: ["height"] },
-        { name: "Section title", reference: `${screening} >> h2`, replica: ".ui-settings-title >> nth=0" },
-        { name: "Separator", reference: `${screening} >> span[role=separator]`, replica: ".ui-settings-group >> nth=0::before" },
-        { name: "Row", reference: screeningRow, replica: ".ui-settings-row >> nth=0", ignore: ["height"] },
-        { name: "Text", reference: `${screeningRow} > div >> nth=0`, replica: ".ui-settings-text >> nth=0", ignore: ["height"] },
-        { name: "Label", reference: `${screeningRow} h3`, replica: ".ui-settings-label >> nth=0" },
-        { name: "Hint", reference: `${screeningRow} p`, replica: ".ui-settings-hint >> nth=0" },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      themes,
-      state: "customers",
-      reference: { url: customers, setup: navReady },
-      replica: { url: layoutPage },
-      parts: [
-        { name: "Nav", reference: "#primary-nav", replica: ".ui-settings-layout-nav", ignore: ["height"] },
-        { name: "Nav group", reference: "#shortcuts-nav", replica: ".ui-settings-layout-nav-group >> nth=1", ignore: ["height"] },
-        { name: "Nav label", reference: "[data-testid=shortcuts-nav]", replica: ".ui-settings-layout-nav-label" },
-        { name: "Nav item", reference: navLink("balances"), replica: layoutItem("Balances") },
-        { name: "Nav item strut", reference: `${navLink("balances")}::before`, replica: `${layoutItem("Balances")}::before` },
-        { name: "Nav item surface", reference: `${navItem("balances")}::before`, replica: `${layoutItem("Balances")}::after` },
-        { name: "Active", reference: navLink("customers"), replica: layoutItem("Customers") },
-        { name: "Active text", reference: `${navLink("customers")} span:text-is("Customers")`, replica: layoutItem("Customers"), ignore: ["height", "padding-top", "padding-bottom", "row-gap", "column-gap", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "box-shadow", "transition", "align-items"] },
-        { name: "Title", reference: "h1 >> nth=0", replica: ".ui-settings-layout-title" },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      themes,
-      state: "nav-hover",
-      reference: { url: customers, setup: [...navReady, { hover: navLink("balances") }, { wait: 400 }] },
-      replica: { url: layoutPage, setup: [{ hover: layoutItem("Balances") }, { wait: 400 }] },
-      parts: [
-        { name: "Nav item", reference: navLink("balances"), replica: layoutItem("Balances") },
-        { name: "Nav item surface", reference: `${navItem("balances")}::before`, replica: `${layoutItem("Balances")}::after` },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      themes,
-      state: "nav-focus-visible",
-      reference: { url: customers, setup: [...navReady, { tabTo: navLink("balances") }, { wait: 300 }] },
-      replica: { url: layoutPage, setup: [{ tabTo: layoutItem("Balances") }, { wait: 300 }] },
-      parts: [
-        { name: "Nav item", reference: navLink("balances"), replica: layoutItem("Balances") },
-        { name: "Nav item surface", reference: `${navItem("balances")}::before`, replica: `${layoutItem("Balances")}::after` },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      themes,
-      state: "nav-focus-pointer",
-      reference: { url: customers, setup: [...navReady, { click: navLink("customers") }, { wait: 1500 }, { mouse: [700, 500] }, { wait: 300 }] },
-      replica: { url: layoutPage, setup: [{ click: layoutItem("Customers") }, { wait: 300 }, { mouse: [700, 500] }, { wait: 300 }] },
-      parts: [
-        { name: "Active", reference: navLink("customers"), replica: layoutItem("Customers") },
-        { name: "Active surface", reference: `${navItem("customers")}::before`, replica: `${layoutItem("Customers")}::after` },
-      ],
-    },
     {
       slug: "button",
       themes,
@@ -336,16 +228,6 @@ export default {
       parts: [{ name: "Link", reference: 'a[target=_blank]:has-text("Learn more about products")', replica: ".ui-link", ignore: ["display", "height", "line-height"] }],
     },
     {
-      slug: "empty",
-      themes,
-      state: "rest",
-      reference: { url: products, setup: [...consent, { waitFor: '[data-list-view-table-scroll-container] div:text-is("Add your first test product")' }] },
-      parts: [
-        { name: "Title", reference: '[data-list-view-table-scroll-container] div:text-is("Add your first test product")', replica: ".ui-empty-title", ignore: ["margin-top", "margin-bottom"] },
-        { name: "Icon", reference: "[data-list-view-table-scroll-container] svg >> nth=0", replica: ".ui-empty-icon", ignore: ["display"] },
-      ],
-    },
-    {
       slug: "menu",
       themes,
       state: "open",
@@ -381,32 +263,6 @@ export default {
         reference: [...settled, { click: "[data-testid=suggestion-input]" }],
         replica: [...settled, { click: "text=Open command menu" }],
       },
-    },
-    {
-      slug: "breadcrumbs",
-      themes,
-      state: "rest",
-      reference: { url: team, setup: crumbReady },
-      parts: [
-        { name: "Root", reference: "[data-testid=breadcrumbs]", replica: ".ui-breadcrumbs >> nth=0", ignore: ["height"] },
-        { name: "Link", reference: crumb, replica: ".ui-breadcrumbs-link >> nth=0" },
-      ],
-    },
-    {
-      slug: "breadcrumbs",
-      themes,
-      state: "hover",
-      reference: { url: team, setup: [...crumbReady, { hover: crumb }, { wait: 400 }] },
-      replica: { setup: [{ hover: ".ui-breadcrumbs-link >> nth=0" }, { wait: 400 }] },
-      parts: [{ name: "Link", reference: crumb, replica: ".ui-breadcrumbs-link >> nth=0" }],
-    },
-    {
-      slug: "breadcrumbs",
-      themes,
-      state: "focus-visible",
-      reference: { url: team, setup: [...crumbReady, { tabTo: crumb }, { wait: 300 }] },
-      replica: { setup: [{ tabTo: ".ui-breadcrumbs-link >> nth=0" }, { wait: 300 }] },
-      parts: [{ name: "Link", reference: crumb, replica: ".ui-breadcrumbs-link >> nth=0" }],
     },
     {
       slug: "card",
@@ -521,42 +377,6 @@ export default {
       reference: { url: createSheet, setup: sheetReady },
       replica: { url: "/fixture/label?children=Description" },
       parts: [{ name: "Label", reference: `${sheet} label:has-text("Description") >> nth=0`, replica: ".ui-label", ignore: ["display", "align-items"] }],
-    },
-    {
-      slug: "prompt-input",
-      themes,
-      state: "rest",
-      reference: { url: products, setup: help },
-      parts: [
-        { name: "Composer", reference: composer, replica: ".ui-prompt-input >> nth=0", ignore: ["height"] },
-        { name: "Field", reference: "[data-testid=text-input]", replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "prompt-input",
-      themes,
-      state: "focus",
-      reference: { url: products, setup: [...help, { focus: "[data-testid=text-input]" }, { wait: 500 }] },
-      replica: { setup: [{ focus: ".ui-prompt-input-textarea >> nth=0" }, { wait: 500 }] },
-      parts: [
-        { name: "Composer", reference: composer, replica: ".ui-prompt-input >> nth=0", ignore: ["height"] },
-        { name: "Field", reference: "[data-testid=text-input]", replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "suggestion",
-      themes,
-      state: "rest",
-      reference: { url: products, setup: help },
-      parts: [{ name: "Chip", reference: chip, replica: ".ui-suggestion >> nth=0" }],
-    },
-    {
-      slug: "suggestion",
-      themes,
-      state: "hover",
-      reference: { url: products, setup: help },
-      force: ["hover"],
-      parts: [{ name: "Chip", reference: chip, replica: ".ui-suggestion >> nth=0" }],
     },
   ],
 } satisfies StyleTargets;

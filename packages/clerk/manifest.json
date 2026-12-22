@@ -14,9 +14,6 @@
   "badge": {
     "variant": ["primary", "secondary", "danger", "success", "warning"]
   },
-  "tag": {
-    "features": ["remove"]
-  },
   "label": {
     "features": ["optional"]
   },

@@ -30,10 +30,6 @@
     "size": ["base", "inline"],
     "features": ["dot"]
   },
-  "tag": {
-    "variant": ["info", "required"],
-    "features": ["color", "remove"]
-  },
   "label": {
     "features": ["required", "optional"]
   },

@@ -13,21 +13,12 @@
   "kbd": {
     "size": ["small", "base"]
   },
-  "progress": {
-    "variant": ["auto", "info", "success", "caution", "warning", "critical"]
-  },
-  "meter": {
-    "variant": ["auto", "info", "success", "caution", "warning", "critical"]
-  },
   "dialog": {
     "size": ["small", "base", "large"]
   },
   "badge": {
     "variant": ["neutral", "info", "success", "caution", "warning", "critical"],
     "features": ["dot"]
-  },
-  "tag": {
-    "features": ["color", "remove"]
   },
   "label": {
     "features": ["required"]

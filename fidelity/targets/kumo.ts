@@ -14,13 +14,6 @@ const secondary = `${demo("variant-secondary")} button[data-kumo-component=Butto
 const ghost = `${demo("variant-ghost")} button[data-kumo-component=Button]`;
 const tabs = `${demo("tabs-segmented")} [role=tablist]`;
 const card = `${demo("layer-card-basic")} astro-island > div`;
-
-const sidebar = "aside[data-variant=sidebar]";
-const sidebarItem = `${sidebar} li:has(span:text-is("Analytics & Logs")) > button`;
-const layoutFixture = "/fixture/settings-layout?specimen=SettingsLayout";
-const replicaItem = '.ui-settings-layout-nav-item:has-text("Analytics & Logs")';
-// The sidebar keeps a second pane and a folded list in the page, out of sight and inert.
-const offstage: Step = { evaluate: `document.querySelectorAll("${sidebar} [inert]").forEach((hidden) => hidden.remove())` };
 // The spinner is a bare svg, so it needs a parent to be read as a drawing.
 const boxed: Step = {
   evaluate: `document.querySelectorAll('${demo("loader-basic")} astro-island > svg').forEach((svg) => {
@@ -50,16 +43,10 @@ const freeze: Step = { evaluate: "document.getAnimations().filter((animation) =>
 const menuTrigger = `${demo("dropdown-basic")} button[aria-haspopup=menu]`;
 const menuPopup = "[role=menu][data-kumo-part=popup]";
 const menuOpen = (trigger: string): Step[] => [{ click: trigger }, { waitFor: "[role=menu]" }, away, { wait: 500 }];
-const slider = `${demo("slider-basic")} [role=group]`;
-const meter = `${demo("meter-basic")} [role=meter]`;
 const collapsibleTrigger = `${demo("collapsible-basic")} button[data-kumo-part=default-trigger]`;
-const noBubble: Step = { evaluate: `document.querySelectorAll('${demo("slider-basic")} [data-index] > span:has(output)').forEach((bubble) => bubble.remove())` };
-const crumbs = `${demo("breadcrumbs")} nav div[class*="sm:contents"]`;
 const paginationNext = `${demo("pagination-basic")} nav button:not([disabled])`;
 const table = `${demo("table-basic")} astro-island > div`;
 const banner = `${demo("banner-default")} astro-island > div`;
-const empty = `${demo("empty-basic")} astro-island > div`;
-const tagInput = `${demo("tag-input")} div.flex-wrap`;
 
 export default {
   style: "kumo",
@@ -67,41 +54,6 @@ export default {
   platform: "web",
   theme: { mode: "storage", key: "theme", light: "light", dark: "dark" },
   targets: [
-    {
-      slug: "settings-layout",
-      state: "rest",
-      reference: page("sidebar", { waitFor: sidebar }, offstage, away),
-      replica: { url: layoutFixture, setup: [away] },
-      parts: [
-        { name: "Nav", reference: `${sidebar} > div`, replica: ".ui-settings-layout-nav", compareWidth: true, ignore: [...padding, "row-gap", "column-gap", "height"] },
-        { name: "Group", reference: `${sidebar} ul:has(button[data-active=true])`, replica: ".ui-settings-layout-nav-group:has([data-active])" },
-        { name: "NavLabel", reference: `${sidebar} div:text-is("Build")`, replica: '.ui-settings-layout-nav-label:text-is("Build")' },
-        { name: "NavItem", reference: sidebarItem, replica: replicaItem },
-        { name: "Active", reference: `${sidebar} button[data-active=true]`, replica: ".ui-settings-layout-nav-item[data-active]" },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      state: "nav-hover",
-      reference: page("sidebar", { waitFor: sidebar }),
-      replica: { url: layoutFixture },
-      force: ["hover"],
-      parts: [{ name: "NavItem", reference: sidebarItem, replica: replicaItem }],
-    },
-    {
-      slug: "settings-layout",
-      state: "nav-focus-visible",
-      reference: page("sidebar", { waitFor: sidebar }, { tabTo: sidebarItem }, { wait: 300 }),
-      replica: { url: layoutFixture, setup: [{ tabTo: replicaItem }, { wait: 300 }] },
-      parts: [{ name: "NavItem", reference: sidebarItem, replica: replicaItem }],
-    },
-    {
-      slug: "settings-layout",
-      state: "nav-focus-pointer",
-      reference: page("sidebar", { waitFor: sidebar }, { click: sidebarItem }, away, { wait: 300 }),
-      replica: { url: layoutFixture, setup: [{ click: replicaItem }, away, { wait: 300 }] },
-      parts: [{ name: "NavItem", reference: sidebarItem, replica: replicaItem }],
-    },
     {
       slug: "button",
       state: "secondary",
@@ -445,53 +397,6 @@ export default {
       parts: [{ name: "Toast", reference: "[role=region] [role=dialog] [data-kumo-part=surface]", replica: ".ui-toast", ignore: ["transform", "transition"] }],
     },
     {
-      slug: "slider",
-      state: "rest",
-      reference: page("slider", ...reveal("slider-basic"), noBubble, away),
-      replica: { url: "/fixture/slider", setup: [away] },
-      parts: [
-        { name: "Label", reference: `${slider} > div:first-child`, replica: ".ui-slider-label" },
-        { name: "Control", reference: `${slider} > div:nth-child(2)`, replica: ".ui-slider-control" },
-        { name: "Indicator", reference: `${slider} [data-base-ui-slider-indicator]`, replica: ".ui-slider-indicator" },
-        { name: "Thumb", reference: `${slider} [data-index="0"]`, replica: ".ui-slider-thumb" },
-        { name: "Grip", reference: `${slider} [data-index="0"] > span:first-child`, replica: ".ui-slider-thumb::after" },
-      ],
-    },
-    {
-      slug: "slider",
-      state: "focus-visible",
-      reference: page("slider", ...reveal("slider-basic"), noBubble, ...keyboard(`${slider} input[type=range]`)),
-      replica: { url: "/fixture/slider", setup: keyboard(".ui-slider-thumb input") },
-      parts: [
-        { name: "Thumb", reference: `${slider} [data-index="0"]`, replica: ".ui-slider-thumb" },
-        { name: "Grip", reference: `${slider} [data-index="0"] > span:first-child`, replica: ".ui-slider-thumb::after" },
-      ],
-    },
-    {
-      slug: "meter",
-      state: "rest",
-      reference: page("meter", ...reveal("meter-basic")),
-      replica: { url: "/fixture/meter?label=storage-used" },
-      parts: [
-        { name: "Label", reference: `${meter} span[role=presentation]:has-text("Storage")`, replica: ".ui-meter-label" },
-        { name: "Value", reference: `${meter} span.tabular-nums`, replica: ".ui-meter-value" },
-        { name: "Track", reference: `${meter} > div.relative`, replica: ".ui-meter-track" },
-        { name: "Indicator", reference: `${meter} > div.relative > div`, replica: ".ui-meter-indicator" },
-      ],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "rest",
-      reference: page("breadcrumbs", ...reveal("breadcrumbs")),
-      replica: { url: "/fixture/breadcrumbs?specimen=Breadcrumbs" },
-      parts: [
-        { name: "List", reference: `${demo("breadcrumbs")} nav`, replica: ".ui-breadcrumbs-list" },
-        { name: "Link", reference: `${crumbs} > a`, replica: ".ui-breadcrumbs-link" },
-        { name: "Separator", reference: `${crumbs} > span`, replica: ".ui-breadcrumbs-separator" },
-        { name: "Page", reference: `${crumbs} > div`, replica: ".ui-breadcrumbs-page" },
-      ],
-    },
-    {
       slug: "pagination",
       state: "rest",
       reference: page("pagination", ...reveal("pagination-basic"), away),
@@ -514,30 +419,6 @@ export default {
       parts: [{ name: "Button", reference: paginationNext, replica: ".ui-pagination-button[data-direction=next]", ignore: ["border-top-right-radius", "border-bottom-right-radius"] }],
     },
     {
-      slug: "tag-input",
-      state: "rest",
-      reference: page("tag-input", ...reveal("tag-input"), away),
-      replica: { url: "/fixture/tag-input?specimen=TagInput", setup: [away] },
-      parts: [
-        { name: "Frame", reference: tagInput, replica: ".ui-tag-input" },
-        { name: "Chip", reference: `${tagInput} > span >> nth=0`, replica: ".ui-tag-input-chip >> nth=0" },
-      ],
-    },
-    {
-      slug: "tag-input",
-      state: "placeholder",
-      reference: page("tag-input", ...reveal("tag-input"), away),
-      replica: { url: "/fixture/tag-input?placeholder=name%40example.com", setup: [away] },
-      parts: [{ name: "Input", reference: `${tagInput} > input`, replica: ".ui-tag-input-input" }],
-    },
-    {
-      slug: "tag-input",
-      state: "focus-visible",
-      reference: page("tag-input", ...reveal("tag-input"), ...keyboard(`${tagInput} > input`)),
-      replica: { url: "/fixture/tag-input?specimen=TagInput", setup: keyboard(".ui-tag-input-input") },
-      parts: [{ name: "Frame", reference: tagInput, replica: ".ui-tag-input" }],
-    },
-    {
       slug: "table",
       state: "rest",
       reference: page("table", ...reveal("table-basic")),
@@ -557,17 +438,6 @@ export default {
         { name: "Banner", reference: banner, replica: ".ui-banner" },
         { name: "Title", reference: `${banner} p.font-medium`, replica: ".ui-banner-title" },
         { name: "Description", reference: `${banner} div.text-sm`, replica: ".ui-banner-description" },
-      ],
-    },
-    {
-      slug: "empty",
-      state: "rest",
-      reference: page("empty", ...reveal("empty-basic")),
-      replica: { url: "/fixture/empty?specimen=Empty" },
-      parts: [
-        { name: "Empty", reference: empty, replica: ".ui-empty" },
-        { name: "Title", reference: `${empty} h2`, replica: ".ui-empty-title" },
-        { name: "Description", reference: `${empty} p`, replica: ".ui-empty-description" },
       ],
     },
     {
@@ -638,20 +508,6 @@ export default {
       parts: [{ name: "Group", reference: `${demo("input-group")} [data-slot=input-group]`, replica: ".ui-input-group" }],
     },
     {
-      slug: "toolbar",
-      state: "rest",
-      reference: page("toolbar", ...reveal("toolbar")),
-      replica: { url: "/fixture/toolbar?specimen=Toolbar" },
-      parts: [{ name: "Toolbar", reference: `${demo("toolbar")} [role=toolbar]`, replica: ".ui-toolbar" }],
-    },
-    {
-      slug: "autocomplete",
-      state: "rest",
-      reference: page("autocomplete", ...reveal("autocomplete")),
-      replica: { url: "/fixture/autocomplete?specimen=Autocomplete" },
-      parts: [{ name: "Input", reference: `${demo("autocomplete")} input >> nth=0`, replica: ".ui-autocomplete-input" }],
-    },
-    {
       slug: "command-palette",
       state: "open",
       reference: page("command-palette", { click: `${demo("command-palette-basic")} button` }, { waitFor: "[role=dialog] [role=listbox]" }, away, { wait: 600 }),
@@ -671,16 +527,6 @@ export default {
       reference: page("command-palette", { click: `${demo("command-palette-basic")} button` }, { waitFor: "[role=dialog] [role=listbox]" }, away, { press: "ArrowDown" }, { wait: 400 }),
       replica: { url: "/fixture/command-palette?specimen=CommandPalette", setup: [{ click: ".ui-button" }, { waitFor: ".ui-command-palette" }, away, { press: "ArrowDown" }, { wait: 400 }] },
       parts: [{ name: "Highlighted Item", reference: "[role=dialog] [role=option][data-highlighted]", replica: ".ui-command-palette-item[data-highlighted]", ignore: ["width"] }],
-    },
-    {
-      slug: "fieldset",
-      state: "rest",
-      reference: page("checkbox", ...reveal("checkbox-group")),
-      replica: { url: "/fixture/fieldset?specimen=Fieldset" },
-      parts: [
-        { name: "Fieldset", reference: `${demo("checkbox-group")} fieldset >> nth=0`, replica: ".ui-fieldset" },
-        { name: "Legend", reference: `${demo("checkbox-group")} fieldset > :first-child`, replica: ".ui-fieldset-legend" },
-      ],
     },
     {
       slug: "data-table",

@@ -42,12 +42,6 @@
     "variant": ["default", "secondary", "tertiary", "quaternary"],
     "size": ["sm", "md", "lg"]
   },
-  "progress": {
-    "variant": ["neutral", "foreground", "secondary", "primary", "yellow", "red"]
-  },
-  "meter": {
-    "variant": ["neutral", "foreground", "secondary", "primary", "yellow", "red"]
-  },
   "dialog": {
     "size": ["sm", "md", "lg", "xl", "xxl", "xxxl"]
   },
@@ -55,11 +49,6 @@
     "variant": ["secondary", "accent", "success", "warning", "danger", "cyan", "purple", "magenta", "orange", "brand"],
     "size": ["sm", "md"],
     "features": ["dot"]
-  },
-  "tag": {
-    "variant": ["outline", "secondary"],
-    "size": ["sm", "md", "lg", "xl"],
-    "features": ["color", "remove"]
   },
   "label": {
     "features": ["required", "optional"]
@@ -88,8 +77,5 @@
   },
   "button-group": {
     "variant": ["outline", "secondary", "primary"]
-  },
-  "tag-input": {
-    "size": ["md", "lg", "xl"]
   }
 }

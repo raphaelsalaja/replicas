@@ -293,26 +293,6 @@ export default {
       parts: [{ name: "Line", reference: "main [data-slot=skeleton].h-4", replica: ".ui-skeleton" }],
     },
     {
-      slug: "breadcrumbs",
-      state: "rest",
-      reference: page("breadcrumb"),
-      replica: { url: "/fixture/breadcrumbs" },
-      parts: [
-        { name: "List", reference: "main [data-slot=breadcrumb-list] >> nth=0", replica: ".ui-breadcrumbs-list" },
-        { name: "Link", reference: "main [data-slot=breadcrumb-link] >> nth=0", replica: ".ui-breadcrumbs-link >> nth=0" },
-        { name: "Separator", reference: "main [data-slot=breadcrumb-separator] >> nth=0", replica: ".ui-breadcrumbs-separator >> nth=0" },
-        { name: "Page", reference: "main [data-slot=breadcrumb-page] >> nth=0", replica: ".ui-breadcrumbs-page" },
-      ],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "link-hover",
-      reference: page("breadcrumb"),
-      replica: { url: "/fixture/breadcrumbs" },
-      force: ["hover"],
-      parts: [{ name: "Link", reference: "main [data-slot=breadcrumb-link] >> nth=0", replica: ".ui-breadcrumbs-link >> nth=0" }],
-    },
-    {
       slug: "tooltip",
       state: "open",
       reference: page("tooltip", { hover: "main [data-slot=tooltip-trigger]" }, { waitFor: "[data-slot=tooltip-content]" }, { wait: 600 }),
@@ -699,18 +679,6 @@ export default {
       replica: specimen("collapsible", "Collapsible", ...keyboard(".ui-collapsible-trigger")),
       parts: [
         { name: "Trigger", reference: inDemo("Initially open", "[data-slot=collapsible-trigger]"), replica: ".ui-collapsible-trigger" },
-      ],
-    },
-    {
-      slug: "context-menu",
-      state: "open",
-      reference: page("context-menu", { evaluate: `(() => { const at = document.querySelectorAll("main [data-slot=context-menu-trigger]")[1]; at.scrollIntoView({ block: "center" }); const box = at.getBoundingClientRect(); at.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: box.x + 40, clientY: box.y + 20 })); })()` }, { waitFor: "[role=menu]" }, { wait: 600 }, away, { wait: 200 }),
-      replica: specimen("context-menu", "ContextMenu", { evaluate: `(() => { const at = document.querySelectorAll(".ui-context-menu-trigger")[0]; at.scrollIntoView({ block: "center" }); const box = at.getBoundingClientRect(); at.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: box.x + 40, clientY: box.y + 20 })); })()` }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, away, { wait: 200 }),
-      parts: [
-        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
-        { name: "Item", reference: "[role=menu] [role=menuitem] >> nth=1", replica: ".ui-menu-item >> nth=1" },
-        { name: "Separator", reference: "[role=menu] [role=separator]", replica: ".ui-menu-separator" },
-        { name: "Disabled Item", reference: "[role=menu] [role=menuitem][data-disabled]", replica: ".ui-menu-item[data-disabled]" },
       ],
     },
     {

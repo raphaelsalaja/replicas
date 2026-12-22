@@ -33,27 +33,6 @@ const hideWallets = `for (const li of document.querySelectorAll('ul[data-variant
   while (walker.nextNode()) walker.currentNode.nodeValue = walker.currentNode.nodeValue.replace(/0[x×][0-9a-f]+(\\.{3}|…)[0-9a-f]+/gi, "0×0000...0000").replace(/\\$[\\d,.]+/g, "$0.00");
 }`;
 const frame = ["box-shadow", "background-color", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "transition"];
-const spec = (value: unknown) => encodeURIComponent(JSON.stringify(value));
-const authentication = {
-  title: "Authentication",
-  rows: [
-    { label: "Password", control: { type: "text", value: "Enabled" } },
-    { label: "Passkey", control: { type: "text", value: "1 Passkey" } },
-  ],
-};
-const settings = `/fixture/settings?spec=${spec({ width: 472, sections: [authentication] })}`;
-const danger = `/fixture/settings?spec=${spec({ width: 472, sections: [{ variant: "danger", rows: [{ label: "Password", control: { type: "button", label: "Remove Password", variant: "secondary" } }] }] })}`;
-const layout = (active: string) =>
-  `/fixture/settings-layout?spec=${spec({
-    height: 720,
-    title: "Account",
-    nav: [{ items: ["Your Wallets", "Address Book", "Connected Apps", "Security"].map((label) => ({ label, active: label === active || undefined })) }],
-    sections: [authentication],
-  })}`;
-const section = 'section:has(h1:text-is("Authentication"))';
-const navItem = (name: string) => `aside li[id="${name}"] > a`;
-const replicaItem = (name: string) => `.ui-settings-layout-nav-item:has-text("${name}")`;
-const iconless = ["height"];
 const footerLink = 'aside a[href="https://family.co/privacy"]';
 const mutedLink = "/fixture/link?variant=muted&href=%23&children=Privacy";
 const search = 'main input[type="search"]';
@@ -67,63 +46,6 @@ export default {
   auth: true,
   theme: { mode: "storage", key: "family-global-settings", light: '{"appTheme":"light"}', dark: '{"appTheme":"dark"}' },
   targets: [
-    {
-      slug: "settings",
-      state: "rest",
-      reference: { url: account },
-      replica: { url: settings },
-      parts: [
-        { name: "Section", reference: `${section} [class*="nmw5MG__container"]`, replica: ".ui-settings-section", ignore: ["height"] },
-        { name: "Header", reference: `${section} [class*="nmw5MG__heading"]`, replica: ".ui-settings-header" },
-        { name: "Title", reference: `${section} [class*="nmw5MG__heading"] h1`, replica: ".ui-settings-title" },
-        { name: "Group", reference: `${section} [class*="WTrvUa__container"]`, replica: ".ui-settings-group" },
-        { name: "Row", reference: 'a[href="/account/password"] [class*="0wO2Nq__content"]', replica: ".ui-settings-row" },
-        { name: "Label", reference: 'a[href="/account/password"] h2', replica: ".ui-settings-label" },
-        { name: "Value", reference: 'a[href="/account/password"] [class*="0wO2Nq__action"] > span', replica: ".ui-settings-control > span" },
-      ],
-    },
-    {
-      slug: "settings",
-      state: "danger",
-      reference: { url: `${account}/password` },
-      replica: { url: danger },
-      parts: [{ name: "Danger", reference: 'a[href="/account/password/remove"]', replica: ".ui-settings-group[data-variant='danger'] .ui-button" }],
-    },
-    {
-      slug: "settings-layout",
-      state: "rest",
-      reference: { url: account },
-      replica: { url: layout("") },
-      parts: [
-        { name: "Nav", reference: 'aside[class*="8Bqjaq__sidebar"]', replica: ".ui-settings-layout-nav" },
-        { name: "NavItem", reference: navItem("Your Wallets"), replica: replicaItem("Your Wallets"), ignore: iconless },
-        { name: "Page", reference: 'main[class*="8Bqjaq__page"]', replica: ".ui-settings-layout-content", ignore: ["height", "padding-top"] },
-        { name: "Content", reference: '[class*="8Bqjaq__content"]', replica: ".ui-settings-layout-content > .ui-settings", ignore: ["height"] },
-        { name: "Title", reference: 'header[class*="8Bqjaq__topbar"] h1', replica: ".ui-settings-layout-title" },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      state: "item-hover",
-      reference: { url: account },
-      replica: { url: layout("") },
-      force: ["hover"],
-      parts: [{ name: "NavItem", reference: navItem("Your Wallets"), replica: replicaItem("Your Wallets"), ignore: iconless }],
-    },
-    {
-      slug: "settings-layout",
-      state: "item-active",
-      reference: { url: security },
-      replica: { url: layout("Security") },
-      parts: [{ name: "NavItem", reference: navItem("Security"), replica: replicaItem("Security"), ignore: iconless }],
-    },
-    {
-      slug: "settings-layout",
-      state: "item-focus-visible",
-      reference: { url: account, setup: [{ tabTo: navItem("Address Book") }, { wait: 200 }] },
-      replica: { url: layout(""), setup: [{ tabTo: replicaItem("Address Book") }, { wait: 200 }] },
-      parts: [{ name: "NavItem", reference: navItem("Address Book"), replica: replicaItem("Address Book"), ignore: iconless }],
-    },
     {
       slug: "button",
       state: "primary",

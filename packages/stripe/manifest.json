@@ -31,9 +31,6 @@
   "badge": {
     "variant": ["neutral", "info", "positive", "negative", "warning", "urgent", "new"]
   },
-  "tag": {
-    "features": ["color", "remove"]
-  },
   "label": {
     "features": ["optional"]
   },
@@ -60,9 +57,6 @@
     "variant": ["default", "caution", "critical"]
   },
   "spinner": {
-    "size": ["small", "medium", "large"]
-  },
-  "tag-input": {
     "size": ["small", "medium", "large"]
   }
 }

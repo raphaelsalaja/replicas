@@ -16,9 +16,6 @@
   "badge": {
     "variant": ["count", "testnet"]
   },
-  "tag": {
-    "features": ["remove"]
-  },
   "link": {
     "variant": ["back"]
   },

@@ -1,6 +1,4 @@
 import { aiExtras } from "./ai-extras";
-import { chartExtras } from "./chart-extras";
-import { settingsExtras } from "./settings-extras";
 
 export type Prop = { name: string; type: string; default?: string; description: string };
 export type Part = { name: string; description?: string; props: Prop[]; attributes?: Prop[] };
@@ -68,26 +66,6 @@ export const extras: Record<string, Extra> = {
       { name: "Title", description: "Renders a <p> element.", props: [className] },
       { name: "Description", description: "Renders a <p> element.", props: [className] },
       { name: "Actions", description: "Renders a <div> that holds trailing buttons.", props: [className] },
-    ],
-  },
-  breadcrumbs: {
-    title: "Breadcrumbs",
-    subtitle: "Shows where the current page sits in a hierarchy.",
-    anatomy: `<Breadcrumbs.Root>
-  <Breadcrumbs.Item>
-    <Breadcrumbs.Link />
-  </Breadcrumbs.Item>
-  <Breadcrumbs.Separator />
-  <Breadcrumbs.Item>
-    <Breadcrumbs.Page />
-  </Breadcrumbs.Item>
-</Breadcrumbs.Root>`,
-    parts: [
-      { name: "Root", description: "Renders a <nav> with an ordered list inside.", props: [className] },
-      { name: "Item", description: "Renders an <li> element.", props: [className] },
-      { name: "Link", description: "Renders an <a> element.", props: [{ name: "href", type: "string", description: "Destination." }, className] },
-      { name: "Page", description: "Renders a <span> marked as the current page.", props: [className] },
-      { name: "Separator", description: "Renders a presentational <li> with a chevron by default.", props: [children, className] },
     ],
   },
   "button-group": {
@@ -220,23 +198,6 @@ export const extras: Record<string, Extra> = {
       },
     ],
   },
-  empty: {
-    title: "Empty",
-    subtitle: "A placeholder for views that have nothing to show yet.",
-    anatomy: `<Empty.Root>
-  <Empty.Icon />
-  <Empty.Title />
-  <Empty.Description />
-  <Empty.Actions />
-</Empty.Root>`,
-    parts: [
-      { name: "Root", description: "Renders a <div> element.", props: [className] },
-      { name: "Icon", description: "Renders a <div> that holds an icon or illustration.", props: [className] },
-      { name: "Title", description: "Renders an <h3> element.", props: [className] },
-      { name: "Description", description: "Renders a <p> element.", props: [className] },
-      { name: "Actions", description: "Renders a <div> for buttons.", props: [className] },
-    ],
-  },
   "input-group": {
     title: "Input Group",
     subtitle: "An input with leading or trailing addons such as icons, units and buttons.",
@@ -365,47 +326,6 @@ export const extras: Record<string, Extra> = {
       { name: "Caption", description: "Renders a <caption> element.", props: [className] },
     ],
   },
-  tag: {
-    title: "Tag",
-    subtitle: "A label for categorising items, with an optional colour and remove button.",
-    anatomy: `<Tag color="#bb87fc" onRemove={remove}>Design</Tag>`,
-    parts: [
-      {
-        name: "Tag",
-        description: "Renders a <span> element.",
-        props: [
-          variant("default"),
-          size("medium"),
-          { name: "color", type: "string", description: "Colour of the leading dot. Exposed as --tag-color." },
-          { name: "onRemove", type: "() => void", description: "Shows a remove button and calls this when pressed." },
-          { name: "removeLabel", type: "string", default: "'Remove'", description: "Accessible label for the remove button." },
-          children,
-          className,
-        ],
-      },
-    ],
-  },
-  "tag-input": {
-    title: "Tag Input",
-    subtitle: "A field that collects several values as removable chips.",
-    anatomy: `<TagInput items={labels} defaultValue={["Bug"]} />`,
-    parts: [
-      {
-        name: "TagInput",
-        description: "A multiple-selection ui-sdk combobox with chips inside the field.",
-        props: [
-          { name: "items", type: "string[]", description: "Values to choose from." },
-          { name: "value", type: "string[]", description: "Selected values when controlled." },
-          { name: "defaultValue", type: "string[]", description: "Initially selected values." },
-          { name: "onValueChange", type: "(value: string[]) => void", description: "Called when the selection changes." },
-          { name: "placeholder", type: "string", description: "Shown while nothing is selected." },
-          { name: "emptyLabel", type: "string", default: "'No results'", description: "Shown when nothing matches." },
-          size(),
-          className,
-        ],
-      },
-    ],
-  },
   text: {
     title: "Text",
     subtitle: "Body copy, headings and captions in the style's type scale.",
@@ -436,8 +356,6 @@ export const extras: Record<string, Extra> = {
     ],
   },
   ...aiExtras,
-  ...chartExtras,
-  ...settingsExtras,
 };
 
 export const addedProps: Record<string, Record<string, Prop[]>> = {
@@ -452,8 +370,6 @@ export const addedProps: Record<string, Record<string, Prop[]>> = {
   },
   dialog: { Popup: [size()] },
   input: { Input: [variant("'default'"), size()] },
-  meter: { Root: [variant(), size()] },
-  progress: { Root: [variant(), size()] },
   select: { Trigger: [variant(), size()] },
   switch: { Root: [size()] },
   tabs: { List: [variant(), size()] },

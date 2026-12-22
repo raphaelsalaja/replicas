@@ -18,22 +18,12 @@ const page = (name: string): Step[] => [
   { wait: 1200 },
   ...away,
 ];
-const editor = '[contenteditable=true][data-codex-composer="true"]';
-const home: Step[] = [{ press: "Escape" }, { wait: 1200 }, { press: "Escape" }, { waitFor: editor }, { wait: 1200 }, ...away];
-const composerBody = 'div[class*="ComposerLayoutBody"]';
-const addFiles = 'button[aria-label="Add files and more"]';
-const modelTrigger = 'button[aria-haspopup=menu]:has([class*="ModelPickerTriggerContent"])';
-const modelPopup = '[role=menu]:has([aria-label="Select model"])';
-const modelOpen: Step[] = [{ focus: modelTrigger }, { press: "Enter" }, { waitFor: modelPopup }, { wait: 700 }];
 const account = page("Account");
 const general = page("General");
 const personalization = page("Personalization");
 const shortcuts = page("Keyboard shortcuts");
 const usage = page("Usage");
 const dataControls = page("Data controls");
-
-const row = (label: string) => `div[class*="@container/settings-row"]:has(div:text-is("${label}"))`;
-const details = 'section:has(div:text-is("Details"))';
 const deleteButton = 'button:text-is("Delete")';
 const selectTrigger = 'main button[aria-haspopup=menu]:has-text("Never") >> nth=0';
 const switchOff = 'main [role=switch][aria-label="Prevent sleep while running"]';
@@ -88,74 +78,26 @@ const tableParts = [
   { name: "First cell", reference: "main table tbody tr >> nth=0 >> td >> nth=0", replica: ".demo-stage >> nth=0 >> .ui-table-body .ui-table-row >> nth=0 >> .ui-table-cell >> nth=0", ignore: ["width", "height"] },
   { name: "Cell", reference: "main table tbody tr >> nth=0 >> td >> nth=1", replica: ".demo-stage >> nth=0 >> .ui-table-body .ui-table-row >> nth=0 >> .ui-table-cell >> nth=1", ignore: ["width", "height"] },
 ];
-const navLink = 'button[aria-label="General"]';
-const navActive = "button[aria-current=page]";
 const selectParts = [
   { name: "Trigger", reference: selectTrigger, replica: ".ui-select-trigger" },
   { name: "Chevron", reference: `${selectTrigger} >> svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
 ];
 const fixture = (slug: string, spec: unknown) => `/fixture/${slug}?spec=${encodeURIComponent(JSON.stringify(spec))}`;
-const detailsSection = {
-  title: "Details",
-  rows: [
-    { label: "Plan", hint: "The plan for your current workspace", control: { type: "text", value: "Pro" } },
-    { label: "Age", hint: "The age range used to apply account protections", control: { type: "text", value: "18 or older" } },
-  ],
-};
 const dangerSection = {
   variant: "danger",
   rows: [{ label: "Delete account", hint: "Permanently delete your account and its data", control: { type: "button", label: "Delete", variant: "danger" } }],
 };
-const settingsSpec = fixture("settings", { width: 728, sections: [detailsSection] });
 const dangerSpec = fixture("settings", { width: 728, sections: [dangerSection] });
 const manageSpec = fixture("settings", {
   width: 728,
   sections: [{ rows: [{ label: "Memory summary", hint: "View an overview of what ChatGPT has learned about you", control: { type: "button", label: "Manage", variant: "secondary" } }] }],
 });
-const layoutSpec = fixture("settings-layout", {
-  height: 720,
-  title: "Account",
-  description: "Review your account details",
-  nav: [
-    { label: "Account", items: [{ label: "Account", active: true }, { label: "Parental controls" }, { label: "Trusted contact" }, { label: "Billing" }, { label: "Usage" }] },
-    { label: "App", items: [{ label: "General" }, { label: "Appearance" }, { label: "Notifications" }, { label: "Voice" }, { label: "Configuration" }] },
-  ],
-  sections: [detailsSection],
-});
 
 const radii = ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius"];
 const paddings = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
 const surfaceOnly = ["width", "height", ...paddings, "row-gap", "column-gap", "transition"];
-const textOnly = ["height", "min-height", ...paddings, ...radii, "background-color", "box-shadow", "outline-style", "outline-width", "outline-color", "outline-offset", "transition"];
-const boxOnly = ["color", "font-size", "font-weight", "line-height"];
 const trackOnly = [...radii, "background-color", "transition"];
 const inherited = ["height", "font-weight", "line-height"];
-const navItem = (name: string, reference: string, replica: string) => [
-  { name, reference, replica, ignore: boxOnly },
-  { name: `${name} Text`, reference: `${reference} > div`, replica, ignore: textOnly },
-];
-const navParts = [
-  { name: "Nav", reference: 'div:has(> div[class*="group/nav-section"])', replica: ".ui-settings-layout-nav", ignore: ["background-color", "height", "box-shadow"] },
-  { name: "Nav List", reference: 'div[class*="group/nav-section"]:has(div:text-is("App")) > div[class*="group/nav-list"]', replica: ".ui-settings-layout-nav-group >> nth=1", ignore: ["height"] },
-  { name: "Nav Label", reference: 'div[class*="group/nav-section-title"]:has(div:text-is("App"))', replica: ".ui-settings-layout-nav-label >> nth=1", ignore: boxOnly },
-  { name: "Nav Label Text", reference: 'div[class*="group/nav-section-title"] > div:text-is("App")', replica: ".ui-settings-layout-nav-label >> nth=1", ignore: textOnly },
-];
-const layoutParts = [
-  ...navParts,
-  ...navItem("Nav Item", navLink, '.ui-settings-layout-nav-item:text-is("General")'),
-  ...navItem("Nav Active", navActive, ".ui-settings-layout-nav-item[data-active]"),
-  { name: "Header", reference: 'div[class*="titleContent"]', replica: ".ui-settings-layout-header" },
-  { name: "Title", reference: "h1.heading-xl", replica: ".ui-settings-layout-title" },
-  { name: "Description", reference: "h1.heading-xl + div", replica: ".ui-settings-layout-description" },
-];
-const composerParts = [
-  { name: "Body", reference: composerBody, replica: ".ui-prompt-input", ignore: ["width", "height"] },
-  { name: "Editor", reference: '[class*="ContainedEditor"]', replica: ".ui-prompt-input-textarea", ignore: ["width", "height"] },
-  { name: "Footer", reference: 'div[class*="ComposerLayoutFooter"]', replica: ".ui-prompt-input-footer", ignore: ["width", "height", "row-gap", "column-gap"] },
-  { name: "Tool Button", reference: addFiles, replica: ".ui-prompt-input-tools .ui-prompt-input-button >> nth=0" },
-  { name: "Model Trigger", reference: modelTrigger, replica: ".ui-prompt-input-actions .ui-model-selector-trigger", ignore: ["width", "color"] },
-];
-const modelParts = [{ name: "Trigger", reference: modelTrigger, replica: ".ui-model-selector-trigger >> nth=0", ignore: ["width", "color"] }];
 
 export default {
   style: "codex",
@@ -168,69 +110,6 @@ export default {
     page: "index.html",
   },
   targets: [
-    {
-      slug: "settings",
-      themes,
-      state: "account",
-      reference: { setup: account },
-      replica: { url: settingsSpec },
-      parts: [
-        { name: "Settings", reference: 'div[class*="settings-section-gap"]', replica: ".ui-settings", ignore: ["height"] },
-        { name: "Section", reference: details, replica: ".ui-settings-section >> nth=0", ignore: ["height"] },
-        { name: "Section Title", reference: `${details} > div:first-child`, replica: ".ui-settings-header >> nth=0" },
-        { name: "Title", reference: 'div:text-is("Details")', replica: ".ui-settings-title >> nth=0" },
-        { name: "Group", reference: `${details} > div > div`, replica: ".ui-settings-group >> nth=0", ignore: ["height"] },
-        { name: "Row", reference: row("Plan"), replica: ".ui-settings-row >> nth=0" },
-        { name: "Text", reference: `${row("Plan")} > div:first-child > div`, replica: ".ui-settings-text >> nth=0" },
-        { name: "Label", reference: 'div:text-is("Plan")', replica: ".ui-settings-label >> nth=0" },
-        { name: "Hint", reference: 'div:text-is("The plan for your current workspace")', replica: ".ui-settings-hint >> nth=0" },
-        { name: "Control", reference: `${row("Plan")} > div:last-child`, replica: ".ui-settings-control >> nth=0" },
-        { name: "Value", reference: `${row("Plan")} > div:last-child > span`, replica: ".ui-settings-control >> nth=0 >> span" },
-      ],
-    },
-    {
-      slug: "settings",
-      themes,
-      state: "danger",
-      reference: { setup: account },
-      replica: { url: dangerSpec },
-      parts: [
-        { name: "Row", reference: row("Delete account"), replica: ".ui-settings-group[data-variant=danger] .ui-settings-row" },
-        { name: "Danger Button", reference: deleteButton, replica: ".ui-settings-group[data-variant=danger] .ui-button" },
-      ],
-    },
-    {
-      slug: "settings-layout",
-      themes,
-      state: "account",
-      reference: { setup: account },
-      replica: { url: layoutSpec },
-      parts: layoutParts,
-    },
-    {
-      slug: "settings-layout",
-      themes,
-      state: "item-hover",
-      reference: { setup: [...account, { hover: navLink }, { wait: 400 }] },
-      replica: { url: layoutSpec, setup: [{ hover: '.ui-settings-layout-nav-item:text-is("General")' }, { wait: 400 }] },
-      parts: navItem("Nav Item", navLink, '.ui-settings-layout-nav-item:text-is("General")'),
-    },
-    {
-      slug: "settings-layout",
-      themes,
-      state: "item-focus-visible",
-      reference: { setup: [...account, { tabTo: navLink }, { wait: 400 }] },
-      replica: { url: layoutSpec, setup: [{ tabTo: '.ui-settings-layout-nav-item:text-is("General")' }, { wait: 400 }] },
-      parts: navItem("Nav Item", navLink, '.ui-settings-layout-nav-item:text-is("General")'),
-    },
-    {
-      slug: "settings-layout",
-      themes,
-      state: "item-focus-pointer",
-      reference: { setup: [...account, { click: navActive }, { wait: 600 }, { mouse: [1600, 1000] }, { wait: 300 }] },
-      replica: { url: layoutSpec, setup: [{ click: ".ui-settings-layout-nav-item[data-active]" }, { mouse: [1270, 10] }, { wait: 400 }] },
-      parts: navItem("Nav Active", navActive, ".ui-settings-layout-nav-item[data-active]"),
-    },
     {
       slug: "button",
       themes,
@@ -466,14 +345,6 @@ export default {
       parts: [segmentParts[1]],
     },
     {
-      slug: "progress",
-      themes,
-      state: "rest",
-      reference: { setup: usage },
-      replica: { url: "/fixture/progress" },
-      parts: [{ name: "Track", reference: "main progress", replica: ".ui-progress-track", ignore: ["width", "background-color"] }],
-    },
-    {
       slug: "combobox",
       themes,
       state: "trigger",
@@ -613,54 +484,6 @@ export default {
       reference: { setup: account },
       replica: { url: "/fixture/label?children=Plan" },
       parts: [{ name: "Label", reference: 'div:text-is("Plan")', replica: ".ui-label" }],
-    },
-    {
-      slug: "prompt-input",
-      themes,
-      state: "rest",
-      reference: { setup: home },
-      replica: { url: "/fixture/prompt-input" },
-      parts: composerParts,
-    },
-    {
-      slug: "prompt-input",
-      themes,
-      state: "focus-visible",
-      reference: { setup: [...home, { tabTo: editor }, { wait: 400 }] },
-      replica: { url: "/fixture/prompt-input", setup: [{ tabTo: ".ui-prompt-input-textarea" }, { wait: 400 }] },
-      parts: composerParts.slice(0, 2),
-    },
-    {
-      slug: "model-selector",
-      themes,
-      state: "trigger",
-      reference: { setup: home },
-      replica: { url: "/fixture/model-selector" },
-      parts: modelParts,
-    },
-    {
-      slug: "model-selector",
-      themes,
-      state: "trigger-hover",
-      reference: { setup: [...home, { hover: modelTrigger }, { wait: 400 }] },
-      replica: { url: "/fixture/model-selector", setup: [{ hover: ".ui-model-selector-trigger >> nth=0" }, { wait: 400 }] },
-      parts: modelParts,
-    },
-    {
-      slug: "model-selector",
-      themes,
-      state: "trigger-focus-visible",
-      reference: { setup: [...home, { tabTo: modelTrigger }, { wait: 400 }] },
-      replica: { url: "/fixture/model-selector", setup: [{ tabTo: ".ui-model-selector-trigger >> nth=0" }, { wait: 400 }] },
-      parts: modelParts,
-    },
-    {
-      slug: "model-selector",
-      themes,
-      state: "open",
-      reference: { setup: [...home, ...modelOpen] },
-      replica: { url: "/fixture/model-selector", setup: [{ focus: ".ui-model-selector-trigger >> nth=0" }, { press: "Enter" }, { waitFor: ".ui-model-selector-popup" }, { wait: 700 }] },
-      parts: [{ name: "Popup", reference: modelPopup, replica: ".ui-model-selector-popup", ignore: surfaceOnly }],
     },
   ],
 } satisfies StyleTargets;

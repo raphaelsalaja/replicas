@@ -38,11 +38,6 @@
   "badge": {
     "variant": ["default", "accent", "success", "warn", "danger", "solid"]
   },
-  "tag": {
-    "variant": ["default", "outline"],
-    "size": ["sm", "md"],
-    "features": ["remove"]
-  },
   "link": {
     "variant": ["default", "chrome", "accent"]
   },

@@ -70,7 +70,7 @@
     }
   }
 
-  .ui-input-group :is(.ui-input-group-input, .ui-combobox-input, .ui-autocomplete-input) {
+  .ui-input-group :is(.ui-input-group-input, .ui-combobox-input) {
     box-sizing: border-box;
     flex: 1;
     width: 100%;
@@ -93,7 +93,7 @@
     }
   }
 
-  .ui-input-group[data-size="small"] :is(.ui-input-group-input, .ui-combobox-input, .ui-autocomplete-input) {
+  .ui-input-group[data-size="small"] :is(.ui-input-group-input, .ui-combobox-input) {
     height: 28px;
     padding-block: 4px;
   }

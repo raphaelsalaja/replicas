@@ -50,9 +50,6 @@
     ],
     "features": ["dot"]
   },
-  "tag": {
-    "features": ["remove"]
-  },
   "label": {
     "features": ["optional"]
   },

@@ -35,10 +35,6 @@
     "variant": ["default", "success", "warning", "error", "info"],
     "features": ["dot"]
   },
-  "tag": {
-    "size": ["small", "medium"],
-    "features": ["color", "remove"]
-  },
   "label": {
     "features": ["optional"]
   },

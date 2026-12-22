@@ -29,7 +29,6 @@ const select = ":nth-match(section:has(#sizes) select, 2)";
 const chevron = ":nth-match(section:has(#sizes) select + span, 2)";
 const chevronPart = { name: "Chevron", reference: chevron, replica: ".ui-select-trigger::after", ignore: ["background-color", "transition"] };
 const selectPart = { name: "Trigger", reference: select, replica: ".ui-select-trigger", frame: { reference: ":nth-match(section:has(#sizes) div:has(> select), 2)" } };
-const slider = "section:has(#default) [data-slot=slider]";
 const segmented = "section:has(#default) div:has(> label > input[name=default])";
 const segmentOn = "section:has(#default) label:has(input[name=default]:checked) > div";
 const segmentOff = ":nth-match(section:has(#default) label:has(input[name=default]:not(:checked)) > div, 1)";
@@ -49,13 +48,6 @@ const replicaCombobox: Step[] = [{ click: ".ui-combobox-input" }, { waitFor: ".u
 const inherited = ["color", "font-size", "font-weight", "line-height"];
 const radii = ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius"];
 const textareaWrapper = ["height", "min-height", "background-color", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited];
-const rightClick = (selector: string): Step[] => [
-  {
-    evaluate: `(() => { const t = document.querySelector(${JSON.stringify(selector)}); const r = t.getBoundingClientRect(); t.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.x + 10, clientY: r.y + 10, button: 2 })); })()`,
-  },
-  { waitFor: "[role=menu]" },
-  { wait: 500 },
-];
 const footerLink = 'section:has(#informational) a:has-text("Learn more")';
 const fieldset = "section:has(#default) [data-geist-fieldset]";
 const split = "section:has(#default) div:has(> [data-geist-menu-button]) >> nth=0";
@@ -63,28 +55,11 @@ const search = "section:has(#default) [data-geist-input-wrapper]";
 const searchInput = `${search} input`;
 const treeFolder = "section:has(#default) li[title=app] > button";
 const replicaFolder = ".ui-file-tree-folder-trigger:not([data-open])";
-const openAutocomplete: Step[] = [{ click: ".ui-autocomplete-input" }, { press: "ArrowDown" }, { waitFor: ".ui-autocomplete-popup" }, { wait: 500 }, { mouse: [4, 4] }];
 const cmdk = "[cmdk-dialog]";
 const openCmdk: Step[] = [{ click: "section:has(#default) [data-geist-button]" }, { waitFor: cmdk }, { wait: 800 }];
 const openPalette: Step[] = [{ click: "text=Open command menu" }, { waitFor: ".ui-command-palette" }, { wait: 800 }];
-const products = 'nav[aria-label="Main navigation"] button[data-nav-id=products]';
-const workspace = ".ui-navigation-menu-trigger >> nth=0";
-const crumb = "section:has(#active) nav[aria-label=Breadcrumb] li >> nth=0";
-const contextTop = 'section:has(#default) div:has(> span:text-is("Top"))';
-const contextCard = "[class*=context-card-tip-stroke]";
 const tableRow = "section:has(#interactive-table) tbody[data-slot=table-body] tr >> nth=0";
 const dataRow = ".ui-data-table .ui-table-body .ui-table-row >> nth=0";
-const v0 = "https://v0.app/";
-const v0Form = "form[data-prompt-form]";
-const v0Editor = "[id^=prompt-composer]";
-const v0Pill = 'button:text-is("Contact Form")';
-const v0Model = 'button[aria-label^="Select model"]';
-const openModel: Step[] = [{ click: v0Model }, { waitFor: "[role=menu]" }, { wait: 500 }, { mouse: [4, 4] }];
-const replicaModel: Step[] = [{ click: ".ui-model-selector-trigger >> nth=0" }, { waitFor: ".ui-model-selector-popup" }, { wait: 500 }, { mouse: [4, 4] }];
-const navParts = [
-  { name: "Trigger", reference: `${products} > span >> nth=0`, replica: workspace },
-  { name: "Chevron", reference: `${products} span[aria-hidden]`, replica: `${workspace}::after`, compareWidth: true, ignore: ["background-color"] },
-];
 
 export default {
   style: "geist",
@@ -342,24 +317,6 @@ export default {
       parts: [{ name: "Track", reference: on, replica: ".ui-switch[data-checked]" }],
     },
     {
-      slug: "slider",
-      state: "rest",
-      reference: { url: `${geist}/slider` },
-      replica: { url: specimen("slider", "Slider") },
-      parts: [
-        { name: "Track", reference: `${slider} [data-slot=slider-track]`, replica: ".ui-slider-track" },
-        { name: "Indicator", reference: `${slider} [data-slot=slider-indicator]`, replica: ".ui-slider-indicator" },
-        { name: "Thumb", reference: `${slider} [data-slot=slider-thumb]`, replica: ".ui-slider-thumb" },
-      ],
-    },
-    {
-      slug: "slider",
-      state: "focus-visible",
-      reference: { url: `${geist}/slider`, setup: focus(`${slider} [data-slot=slider-thumb] input`) },
-      replica: { url: specimen("slider", "Slider"), setup: focus(".ui-slider-thumb input") },
-      parts: [{ name: "Thumb", reference: `${slider} [data-slot=slider-thumb]`, replica: ".ui-slider-thumb" }],
-    },
-    {
       slug: "tabs",
       state: "hover",
       reference: { url: `${geist}/tabs`, setup: hover(`${tabs} [role=tab][aria-selected=false]`) },
@@ -520,13 +477,6 @@ export default {
       parts: [{ name: "Skeleton", reference: "[data-geist-skeleton] >> nth=0", replica: ".ui-skeleton" }],
     },
     {
-      slug: "progress",
-      state: "rest",
-      reference: { url: `${geist}/progress` },
-      replica: { url: specimen("progress", "Progress") },
-      parts: [{ name: "Track", reference: "section:has(#default) progress", replica: ".ui-progress-track", ignore: inherited }],
-    },
-    {
       slug: "table",
       state: "rest",
       reference: { url: `${geist}/table` },
@@ -534,17 +484,6 @@ export default {
       parts: [
         { name: "Head", reference: "section:has(#basic-table) th >> nth=0", replica: ".ui-table-head >> nth=0" },
         { name: "Cell", reference: "section:has(#basic-table) td >> nth=0", replica: ".ui-table-cell >> nth=0" },
-      ],
-    },
-    {
-      slug: "empty",
-      state: "rest",
-      reference: { url: `${geist}/empty-state` },
-      replica: { url: specimen("empty", "Empty") },
-      parts: [
-        { name: "Frame", reference: "section:has(#blank-slate) .w-full.p-6 > div", replica: ".ui-empty" },
-        { name: "Icon", reference: "section:has(#blank-slate) div[aria-hidden=true]", replica: ".ui-empty-icon", ignore: inherited },
-        { name: "Title", reference: 'section:has(#blank-slate) div:text-is("Title")', replica: ".ui-empty-title" },
       ],
     },
     {
@@ -707,54 +646,6 @@ export default {
       parts: [{ name: "Folder", reference: treeFolder, replica: replicaFolder, ignore: ["row-gap", "column-gap"] }],
     },
     {
-      slug: "autocomplete",
-      state: "rest",
-      reference: { url: `${geist}/combobox` },
-      replica: { url: specimen("autocomplete", "Autocomplete") },
-      parts: [{ name: "Input", reference: combobox, replica: ".ui-autocomplete-input", frame: { reference: "section:has(#uncontrolled) div:has(> input)" } }],
-    },
-    {
-      slug: "autocomplete",
-      state: "focus-visible",
-      reference: { url: `${geist}/combobox`, setup: focus(combobox) },
-      replica: { url: specimen("autocomplete", "Autocomplete"), setup: focus(".ui-autocomplete-input") },
-      parts: [{ name: "Input", reference: combobox, replica: ".ui-autocomplete-input", frame: { reference: "section:has(#uncontrolled) div:has(> input)" } }],
-    },
-    {
-      slug: "autocomplete",
-      state: "open",
-      reference: { url: `${geist}/combobox`, setup: openCombobox },
-      replica: { url: specimen("autocomplete", "Autocomplete"), setup: openAutocomplete },
-      parts: [
-        { name: "Popup", reference: `${list} >> xpath=..`, replica: ".ui-autocomplete-popup", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
-        { name: "Item", reference: `${list} [role=option][aria-selected=false] >> nth=1`, replica: ".ui-autocomplete-item:not([data-highlighted]) >> nth=1" },
-      ],
-    },
-    {
-      slug: "autocomplete",
-      state: "highlighted",
-      reference: { url: `${geist}/combobox`, setup: [...openCombobox, { press: "ArrowDown" }, { wait: 300 }] },
-      replica: { url: specimen("autocomplete", "Autocomplete"), setup: [...openAutocomplete, { press: "ArrowDown" }, { wait: 300 }] },
-      parts: [{ name: "Item", reference: `${list} [role=option][aria-selected=true]`, replica: ".ui-autocomplete-item[data-highlighted]" }],
-    },
-    {
-      slug: "context-menu",
-      state: "open",
-      reference: { url: `${geist}/context-menu`, setup: rightClick("section:has(#default) span[data-state] > div") },
-      replica: { url: specimen("context-menu", "ContextMenu"), setup: rightClick(".ui-context-menu-trigger") },
-      parts: [
-        { name: "Popup", reference: "[role=menu]", replica: ".ui-menu-popup" },
-        { name: "Item", reference: "[role=menuitem]:not([data-highlighted]) >> nth=1", replica: ".ui-menu-item:not([data-highlighted]) >> nth=1" },
-      ],
-    },
-    {
-      slug: "context-menu",
-      state: "highlighted",
-      reference: { url: `${geist}/context-menu`, setup: [...rightClick("section:has(#default) span[data-state] > div"), { press: "ArrowDown" }, { wait: 300 }] },
-      replica: { url: specimen("context-menu", "ContextMenu"), setup: [...rightClick(".ui-context-menu-trigger"), { press: "ArrowDown" }, { wait: 300 }] },
-      parts: [{ name: "Item", reference: "[role=menuitem][data-highlighted]", replica: ".ui-menu-item[data-highlighted]" }],
-    },
-    {
       slug: "command-palette",
       state: "open",
       reference: { url: `${geist}/command-menu`, setup: openCmdk },
@@ -813,66 +704,6 @@ export default {
       parts: [{ name: "Copy", reference: "section:has(#default) [data-section=tabs] [data-geist-button]", replica: ".ui-code-block-copy" }],
     },
     {
-      slug: "navigation-menu",
-      state: "rest",
-      reference: { url: "https://vercel.com/" },
-      parts: navParts,
-    },
-    {
-      slug: "navigation-menu",
-      state: "hover",
-      reference: { url: "https://vercel.com/", setup: hover(products) },
-      replica: { setup: hover(workspace) },
-      parts: navParts,
-    },
-    {
-      slug: "navigation-menu",
-      state: "focus-visible",
-      reference: { url: "https://vercel.com/", setup: focus(products) },
-      replica: { setup: focus(workspace) },
-      parts: navParts,
-    },
-    {
-      slug: "navigation-menu",
-      state: "open",
-      reference: { url: "https://vercel.com/", setup: [{ click: products }, { waitFor: "#nav-panel-products a" }, { wait: 800 }] },
-      replica: { setup: [{ click: workspace }, { waitFor: ".ui-navigation-menu-popup" }, { wait: 800 }] },
-      parts: navParts,
-    },
-    {
-      slug: "breadcrumbs",
-      state: "rest",
-      reference: { url: `${geist}/breadcrumbs` },
-      replica: { url: specimen("breadcrumbs", "Breadcrumbs") },
-      parts: [
-        { name: "List", reference: "section:has(#active) nav[aria-label=Breadcrumb] ol", replica: ".ui-breadcrumbs-list" },
-        { name: "Crumb", reference: crumb, replica: ".ui-breadcrumbs-item >> nth=0", ignore: ["transition"] },
-        { name: "Current", reference: "section:has(#active) li[aria-current]", replica: ".ui-breadcrumbs-item:has(.ui-breadcrumbs-page)", ignore: ["transition"] },
-        { name: "Separator", reference: `${crumb} >> svg`, replica: ".ui-breadcrumbs-separator svg >> nth=0", ignore: ["background-color"] },
-      ],
-    },
-    {
-      slug: "breadcrumbs",
-      state: "hover",
-      reference: { url: `${geist}/breadcrumbs`, setup: hover(crumb) },
-      replica: { url: specimen("breadcrumbs", "Breadcrumbs"), setup: hover(".ui-breadcrumbs-item >> nth=0") },
-      parts: [{ name: "Crumb", reference: crumb, replica: ".ui-breadcrumbs-item >> nth=0", frame: { reference: "section:has(#active) nav[aria-label=Breadcrumb] ol", replica: ".ui-breadcrumbs-list" }, ignore: ["width", "transition"] }],
-    },
-    {
-      slug: "meter",
-      state: "rest",
-      reference: { url: `${geist}/progress` },
-      replica: { url: specimen("meter", "Meter") },
-      parts: [{ name: "Track", reference: "section:has(#default) progress", replica: ".ui-meter-track >> nth=0", ignore: inherited }],
-    },
-    {
-      slug: "tag",
-      state: "rest",
-      reference: { url: `${geist}/badge` },
-      replica: { url: specimen("tag", "Tag") },
-      parts: [{ name: "Tag", reference: "section:has(#pill) a[data-zone] >> nth=1", replica: ".ui-tag >> nth=0" }],
-    },
-    {
       slug: "data-table",
       state: "rest",
       reference: { url: `${geist}/table` },
@@ -891,94 +722,11 @@ export default {
       parts: [{ name: "Cell", reference: `${tableRow} >> td >> nth=1`, replica: `${dataRow} >> .ui-table-cell >> nth=1` }],
     },
     {
-      slug: "preview-card",
-      state: "open",
-      reference: { url: `${geist}/context-card`, setup: [...hover(contextTop), { waitFor: contextCard }, { wait: 600 }] },
-      replica: { url: specimen("preview-card", "PreviewCard"), setup: [...hover(".ui-preview-card-trigger"), { waitFor: ".ui-preview-card-popup" }, { wait: 600 }] },
-      parts: [
-        { name: "Card", reference: contextCard, replica: ".ui-preview-card-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "transform", "translate", "transition"] },
-        { name: "Content", reference: `${contextCard} div.p-3`, replica: ".ui-preview-card-popup", ignore: ["height", "background-color", "box-shadow", "row-gap", "column-gap", "transform", "translate", "transition", ...radii] },
-        { name: "Tip", reference: `${contextCard} > div:has(> svg)`, replica: ".ui-preview-card-popup >> nth=0::before", ignore: ["background-color", "background-image", "rotate", "transform", "translate"] },
-      ],
-    },
-    {
       slug: "popover",
       state: "open",
       reference: { url: `${geist}/menu`, setup: openMenu },
       replica: { setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 500 }, { mouse: [4, 4] }] },
       parts: [{ name: "Popup", reference: menu, replica: ".ui-popover-popup", ignore: ["marks", "height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap"] }],
-    },
-    {
-      slug: "prompt-input",
-      state: "rest",
-      reference: { url: v0, setup: [{ evaluate: "document.activeElement?.blur()" }, { mouse: [4, 4] }, { wait: 400 }] },
-      replica: { url: specimen("prompt-input", "PromptInput") },
-      parts: [
-        { name: "Frame", reference: v0Form, replica: ".ui-prompt-input >> nth=0", ignore: ["height", "font-family"] },
-        { name: "Textarea", reference: v0Editor, replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "prompt-input",
-      state: "focus-visible",
-      reference: { url: v0, setup: [{ click: v0Editor }, { wait: 400 }] },
-      replica: { url: specimen("prompt-input", "PromptInput"), setup: [{ click: ".ui-prompt-input-textarea >> nth=0" }, { wait: 400 }] },
-      parts: [
-        { name: "Frame", reference: v0Form, replica: ".ui-prompt-input >> nth=0", ignore: ["height", "font-family"] },
-        { name: "Textarea", reference: v0Editor, replica: ".ui-prompt-input-textarea >> nth=0", ignore: ["height"] },
-      ],
-    },
-    {
-      slug: "suggestion",
-      state: "rest",
-      reference: { url: v0 },
-      replica: { url: specimen("suggestion", "Suggestion") },
-      parts: [{ name: "Suggestion", reference: v0Pill, replica: ".ui-suggestion >> nth=0", ignore: ["transition"] }],
-    },
-    {
-      slug: "suggestion",
-      state: "hover",
-      reference: { url: v0, setup: hover(v0Pill) },
-      replica: { url: specimen("suggestion", "Suggestion"), setup: hover(".ui-suggestion >> nth=0") },
-      parts: [{ name: "Suggestion", reference: v0Pill, replica: ".ui-suggestion >> nth=0", ignore: ["transition"] }],
-    },
-    {
-      slug: "suggestion",
-      state: "focus-visible",
-      reference: { url: v0, setup: focus(v0Pill) },
-      replica: { url: specimen("suggestion", "Suggestion"), setup: focus(".ui-suggestion >> nth=0") },
-      parts: [{ name: "Suggestion", reference: v0Pill, replica: ".ui-suggestion >> nth=0", ignore: ["transition", "box-shadow"] }],
-    },
-    {
-      slug: "model-selector",
-      state: "rest",
-      reference: { url: v0 },
-      replica: { url: specimen("model-selector", "ModelSelector") },
-      parts: [{ name: "Trigger", reference: v0Model, replica: ".ui-model-selector-trigger >> nth=0", ignore: ["transition"] }],
-    },
-    {
-      slug: "model-selector",
-      state: "hover",
-      reference: { url: v0, setup: hover(v0Model) },
-      replica: { url: specimen("model-selector", "ModelSelector"), setup: hover(".ui-model-selector-trigger >> nth=0") },
-      parts: [{ name: "Trigger", reference: v0Model, replica: ".ui-model-selector-trigger >> nth=0", ignore: ["transition"] }],
-    },
-    {
-      slug: "model-selector",
-      state: "focus-visible",
-      reference: { url: v0, setup: focus(v0Model) },
-      replica: { url: specimen("model-selector", "ModelSelector"), setup: focus(".ui-model-selector-trigger >> nth=0") },
-      parts: [{ name: "Trigger", reference: v0Model, replica: ".ui-model-selector-trigger >> nth=0", ignore: ["transition", "box-shadow"] }],
-    },
-    {
-      slug: "model-selector",
-      state: "open",
-      reference: { url: v0, setup: openModel },
-      replica: { url: specimen("model-selector", "ModelSelector"), setup: replicaModel },
-      parts: [
-        { name: "Popup", reference: "[role=menu]", replica: ".ui-model-selector-popup", ignore: ["padding-top", "padding-right", "padding-bottom", "padding-left"] },
-        { name: "Item", reference: "[role=menu] [role^=menuitem] >> nth=1", replica: ".ui-model-selector-item >> nth=1", ignore: ["min-height", "padding-top", "padding-right", "padding-bottom", "padding-left", "transition"] },
-      ],
     },
     {
       slug: "text",

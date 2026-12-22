@@ -220,13 +220,6 @@ export default {
       ],
     },
     {
-      slug: "slider",
-      state: "thumb",
-      reference: page(site, ...reveal("[role=slider]")),
-      replica: { url: "/fixture/slider" },
-      parts: [{ name: "Thumb", reference: "[role=slider] >> nth=0", replica: ".ui-slider-thumb" }],
-    },
-    {
       slug: "menu",
       state: "open",
       reference: page(demo, { click: today }, { wait: 500 }),
@@ -358,13 +351,6 @@ export default {
         setup: [tag(".ui-accordion > [data-closed] .ui-accordion-trigger"), { click: "[data-probe]" }, { mouse: [0, 0] }, ...focused],
       },
       parts: [{ name: "Trigger", reference: "[data-probe]", replica: "[data-probe]" }],
-    },
-    {
-      slug: "slider",
-      state: "thumb-focus-visible",
-      reference: page(site, ...reveal("[role=slider]"), { tabTo: "[role=slider] >> nth=0" }, ...focused),
-      replica: { url: "/fixture/slider", setup: [{ tabTo: ".ui-slider-thumb" }, ...focused] },
-      parts: [{ name: "Thumb", reference: "[role=slider] >> nth=0", replica: ".ui-slider-thumb" }],
     },
     {
       slug: "link",

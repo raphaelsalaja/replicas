@@ -35,11 +35,6 @@
     "variant": ["default", "blue", "green", "yellow", "red"],
     "features": ["dot"]
   },
-  "tag": {
-    "variant": ["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"],
-    "size": ["small", "medium"],
-    "features": ["color", "remove"]
-  },
   "label": {
     "features": ["required", "optional"]
   },

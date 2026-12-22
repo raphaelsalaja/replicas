@@ -35,9 +35,6 @@
   "kbd": {
     "size": ["small", "medium"]
   },
-  "progress": {
-    "variant": ["default", "success", "error", "warning", "secondary"]
-  },
   "badge": {
     "variant": [
       "gray",

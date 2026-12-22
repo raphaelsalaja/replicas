@@ -32,12 +32,6 @@
   "kbd": {
     "variant": ["key", "search"]
   },
-  "progress": {
-    "variant": ["default", "health"]
-  },
-  "meter": {
-    "variant": ["default", "health"]
-  },
   "badge": {
     "variant": ["default", "pending", "success", "error", "cancelled"]
   },

@@ -15,16 +15,12 @@ import {
   Kbd,
   Label,
   Link,
-  Meter,
-  Progress,
   Select,
   Skeleton,
   Spinner,
   Switch,
   Table,
   Tabs,
-  Tag,
-  TagInput,
   Text,
   Textarea,
   Toggle,
@@ -163,30 +159,6 @@ export const samples: Record<string, Sample> = {
     ),
     code: (props) => `<Link${attrs(props)} href="#">${label(props)}</Link>`,
   },
-  meter: {
-    stack: true,
-    render: (props) => (
-      <Meter.Root {...props} value={64} style={{ width: 240 }}>
-        <Meter.Label>{label(props)}</Meter.Label>
-        <Meter.Value />
-        <Meter.Track />
-      </Meter.Root>
-    ),
-    code: (props) =>
-      `<Meter.Root${attrs(props)} value={64}>\n  <Meter.Label>${label(props)}</Meter.Label>\n  <Meter.Value />\n  <Meter.Track />\n</Meter.Root>`,
-  },
-  progress: {
-    stack: true,
-    render: (props) => (
-      <Progress.Root {...props} value={48} style={{ width: 240 }}>
-        <Progress.Label>{label(props)}</Progress.Label>
-        <Progress.Value />
-        <Progress.Track />
-      </Progress.Root>
-    ),
-    code: (props) =>
-      `<Progress.Root${attrs(props)} value={48}>\n  <Progress.Label>${label(props)}</Progress.Label>\n  <Progress.Value />\n  <Progress.Track />\n</Progress.Root>`,
-  },
   select: {
     render: (props) => (
       <Select.Root items={fruits} defaultValue="apple">
@@ -250,17 +222,6 @@ export const samples: Record<string, Sample> = {
     ),
     code: (props) =>
       `<Tabs.Root defaultValue="overview">\n  <Tabs.List${attrs(props)}>\n    <Tabs.Tab value="overview">Overview</Tabs.Tab>\n    <Tabs.Tab value="activity">Activity</Tabs.Tab>\n  </Tabs.List>\n</Tabs.Root>`,
-  },
-  tag: {
-    render: (props) => <Tag {...props}>{label(props)}</Tag>,
-    code: (props) => `<Tag${attrs(props)}>${label(props)}</Tag>`,
-  },
-  "tag-input": {
-    stack: true,
-    render: (props) => (
-      <TagInput {...props} items={["Design", "Marketing", "Research"]} defaultValue={["Design"]} aria-label="Tags" />
-    ),
-    code: (props) => `<TagInput${attrs(props)} items={tags} defaultValue={["Design"]} />`,
   },
   text: {
     stack: true,

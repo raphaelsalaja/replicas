@@ -31,16 +31,6 @@
       padding: 0;
     }
 
-    /* ui-sdk sets only the indicator's width inline, so it needs the track's height. */
-    :where(.ui-meter-indicator, .ui-progress-indicator) {
-      height: inherit;
-    }
-
-    /* ui-sdk moves focus onto a chip when the arrow keys reach it; the styles mark it with :focus-visible instead of a ring. */
-    :where(.ui-tag-input-chip) {
-      outline: none;
-    }
-
     /* ui-sdk draws OTP slots as divs over one hidden input: centre the character and draw the caret the input hides as a child, like input-otp does. */
     :where(.ui-otp-field-input) {
       position: relative;
