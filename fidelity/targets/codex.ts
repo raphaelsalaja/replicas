@@ -82,16 +82,8 @@ const selectParts = [
   { name: "Trigger", reference: selectTrigger, replica: ".ui-select-trigger" },
   { name: "Chevron", reference: `${selectTrigger} >> svg`, replica: ".ui-select-trigger::after", ignore: ["background-color", "color"] },
 ];
-const fixture = (slug: string, spec: unknown) => `/fixture/${slug}?spec=${encodeURIComponent(JSON.stringify(spec))}`;
-const dangerSection = {
-  variant: "danger",
-  rows: [{ label: "Delete account", hint: "Permanently delete your account and its data", control: { type: "button", label: "Delete", variant: "danger" } }],
-};
-const dangerSpec = fixture("settings", { width: 728, sections: [dangerSection] });
-const manageSpec = fixture("settings", {
-  width: 728,
-  sections: [{ rows: [{ label: "Memory summary", hint: "View an overview of what ChatGPT has learned about you", control: { type: "button", label: "Manage", variant: "secondary" } }] }],
-});
+const dangerUrl = "/fixture/button?variant=danger&size=small&children=Delete";
+const manageUrl = "/fixture/button?variant=secondary&size=small&children=Manage";
 
 const radii = ["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius"];
 const paddings = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
@@ -115,7 +107,7 @@ export default {
       themes,
       state: "danger-focus-visible",
       reference: { setup: [...account, { tabTo: deleteButton }, { wait: 400 }] },
-      replica: { url: dangerSpec, setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
+      replica: { url: dangerUrl, setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
       parts: [{ name: "Button", reference: deleteButton, replica: ".ui-button" }],
     },
     {
@@ -270,7 +262,7 @@ export default {
       themes,
       state: "secondary",
       reference: { setup: personalization },
-      replica: { url: manageSpec },
+      replica: { url: manageUrl },
       parts: [{ name: "Button", reference: manage, replica: ".ui-button" }],
     },
     {
@@ -278,7 +270,7 @@ export default {
       themes,
       state: "secondary-hover",
       reference: { setup: [...personalization, { hover: manage }, { wait: 400 }] },
-      replica: { url: manageSpec, setup: [{ hover: ".ui-button" }, { wait: 400 }] },
+      replica: { url: manageUrl, setup: [{ hover: ".ui-button" }, { wait: 400 }] },
       parts: [{ name: "Button", reference: manage, replica: ".ui-button" }],
     },
     {
@@ -286,7 +278,7 @@ export default {
       themes,
       state: "secondary-focus-visible",
       reference: { setup: [...personalization, { tabTo: manage }, { wait: 400 }] },
-      replica: { url: manageSpec, setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
+      replica: { url: manageUrl, setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
       parts: [{ name: "Button", reference: manage, replica: ".ui-button" }],
     },
     {

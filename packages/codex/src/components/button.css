@@ -83,6 +83,13 @@
     font-size: var(--font-size-small);
   }
 
+  .ui-button[data-size="small"]:is(:not([data-variant]), [data-variant="secondary"], [data-variant="danger"]) {
+    border-radius: var(--radius-lg);
+    font-weight: var(--font-weight-normal);
+    line-height: 18px;
+    transition: none;
+  }
+
   .ui-button[data-size="medium"] {
     --button-height: var(--control-md);
     --button-gutter: 16px;
