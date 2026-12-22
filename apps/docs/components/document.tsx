@@ -13,41 +13,23 @@ import "@replicas/palermo/fonts.css";
 import "@replicas/shopify/fonts.css";
 import "@replicas/stripe/fonts.css";
 import "@replicas/visitors/fonts.css";
-import "../globals.css";
-import "../view.css";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
-import { StyleProvider } from "@/components/style-provider";
-import { isStyleId, styleIds } from "@/lib/styles";
+import type { ReactNode } from "react";
+import type { StyleId } from "@/lib/styles";
 import { themeScript } from "@/lib/theme";
+import { StyleProvider } from "./style-provider";
 
-export const metadata: Metadata = {
-  title: {
-    template: "%s · Replicas",
-    default: "Replicas",
-  },
-};
-
-export const dynamicParams = false;
-
-export const generateStaticParams = () => styleIds.map((style) => ({ style }));
-
-export default async function RootLayout({ children, params }: LayoutProps<"/[style]">) {
-  const { style } = await params;
-  if (!isStyleId(style)) notFound();
-
+// `dressed` puts the style on the whole page, which only the fixtures want. Docs pages put it on each preview.
+export function Document({ style, dressed, children }: { style: StyleId; dressed?: boolean; children: ReactNode }) {
   return (
-    <html lang="en" data-style={style} suppressHydrationWarning>
+    <html lang="en" data-style={dressed ? style : undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
         <NuqsAdapter>
-          <StyleProvider style={style}>
-            {children}
-          </StyleProvider>
+          <StyleProvider style={style}>{children}</StyleProvider>
         </NuqsAdapter>
       </body>
     </html>

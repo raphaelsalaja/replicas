@@ -28,14 +28,19 @@ function blocks(css: string): string[] {
   return out;
 }
 
-// The docs nest one style inside another (home cards), so each style stops at the next [data-style] below it.
+// The theme is set once, on the root, so a dark rule looks there as well as on the styled element itself.
+const dark = '[data-theme="dark"]';
+const themed = (css: string) =>
+  css.replaceAll(`:scope${dark}`, `:is(:scope${dark}, ${dark} :scope)`).replaceAll(`&${dark}`, `:is(&${dark}, ${dark} &)`);
+
+// Fixtures nest a style inside itself, so each style stops at the next [data-style] below it.
 function scope(style: StyleId, css: string): string {
   const root = `[data-style="${style}"]`;
   const isGlobal = (block: string) => /^@(keyframes|font-face)/.test(block);
   const global = blocks(css).filter(isGlobal);
   const scoped = blocks(css)
     .filter((block) => !isGlobal(block))
-    .map((block) => block.replaceAll(root, ":scope"));
+    .map((block) => themed(block.replaceAll(root, ":scope")));
   return `${global.join("\n")}\n@scope (${root}) to ([data-style]) {\n${scoped.join("\n")}\n}\n`;
 }
 
