@@ -1,0 +1,166 @@
+{
+  "style": "linear",
+  "slug": "link-preview",
+  "state": "rest",
+  "theme": "light",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-20T00:31:11.988Z",
+  "parts": {
+    "Card": {
+      "box": {
+        "width": 521,
+        "height": 78.5
+      },
+      "styles": {
+        "width": "521px",
+        "height": "78.5px",
+        "min-height": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0.5px",
+        "border-right-width": "0.5px",
+        "border-bottom-width": "0.5px",
+        "border-left-width": "0.5px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(232, 232, 232, 1)",
+        "border-right-color": "rgba(232, 232, 232, 1)",
+        "border-bottom-color": "rgba(232, 232, 232, 1)",
+        "border-left-color": "rgba(232, 232, 232, 1)",
+        "border-top-left-radius": "8px",
+        "border-top-right-radius": "8px",
+        "border-bottom-right-radius": "8px",
+        "border-bottom-left-radius": "8px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(0, 0, 0, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0.02) 0px 3px 6px -2px, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px",
+        "background-color": "rgba(255, 255, 255, 1)",
+        "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
+        "color": "rgba(0, 0, 0, 1)",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(94.44 0.5 282)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 18.5,
+          "y": 13.5,
+          "width": 12,
+          "height": 12,
+          "styles": {
+            "ink": "rgba(27, 27, 27, 1)",
+            "opacity": "1"
+          },
+          "shape": "058999999850599999999995899999999998999999999999999999999999999999999999999999999999999999999999999999999999899999999998599999999995058999999850",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(27, 27, 27); stroke: none;\"><path d=\"M5 2h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z\" style=\"fill: rgb(27, 27, 27); stroke: none; d: path(&quot;M 5 2 H 11 A 3 3 0 0 1 14 5 V 11 A 3 3 0 0 1 11 14 H 5 A 3 3 0 0 1 2 11 V 5 A 3 3 0 0 1 5 2 Z&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "example.com",
+          "lines": 1,
+          "x": 40.5,
+          "y": 29,
+          "width": 76.35,
+          "height": 14.5,
+          "styles": {
+            "color": "rgba(94, 94, 96, 1)",
+            "font-size": "12px",
+            "font-weight": "450",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Streaming responses from the edge",
+          "lines": 1,
+          "x": 40.5,
+          "y": 11.5,
+          "width": 222.41,
+          "height": 15.5,
+          "styles": {
+            "color": "rgba(48, 48, 50, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Merged 3w ago",
+          "lines": 1,
+          "x": 40.5,
+          "y": 51.5,
+          "width": 96.86,
+          "height": 15.5,
+          "styles": {
+            "color": "rgba(94, 94, 96, 1)",
+            "font-size": "13px",
+            "font-weight": "450",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "style": "linear",
+  "slug": "empty",
+  "state": "rest",
+  "theme": "light",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-19T22:10:02.414Z",
+  "parts": {
+    "Empty": {
+      "box": {
+        "width": 360,
+        "height": 219.5
+      },
+      "styles": {
+        "width": "360px",
+        "height": "219.5px",
+        "min-height": "auto",
+        "padding-top": "32px",
+        "padding-right": "16px",
+        "padding-bottom": "32px",
+        "padding-left": "16px",
+        "row-gap": "20px",
+        "column-gap": "20px",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "none",
+        "border-right-style": "none",
+        "border-bottom-style": "none",
+        "border-left-style": "none",
+        "border-top-color": "rgba(27, 27, 27, 1)",
+        "border-right-color": "rgba(27, 27, 27, 1)",
+        "border-bottom-color": "rgba(27, 27, 27, 1)",
+        "border-left-color": "rgba(27, 27, 27, 1)",
+        "border-top-left-radius": "0px",
+        "border-top-right-radius": "0px",
+        "border-bottom-right-radius": "0px",
+        "border-bottom-left-radius": "0px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(27, 27, 27, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
+        "color": "rgba(27, 27, 27, 1)",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 2,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(97.94 0.5 282)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "No active drafts",
+          "lines": 1,
+          "x": 130.89,
+          "y": 172,
+          "width": 98.22,
+          "height": 15.5,
+          "styles": {
+            "color": "rgba(92, 92, 94, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
+    }
+  }
+}

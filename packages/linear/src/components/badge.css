@@ -1,6 +1,6 @@
 [data-style="linear"] {
   .ui-badge {
-    --badge-color: var(--text-tertiary);
+    --badge-color: var(--nav-text);
 
     box-sizing: border-box;
     display: inline-flex;
@@ -14,13 +14,18 @@
     font-family: inherit;
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
-    font-variant-numeric: tabular-nums;
     line-height: 1;
     white-space: nowrap;
   }
 
   .ui-badge[data-variant="default"] {
-    --badge-color: var(--text-tertiary);
+    height: 20px;
+    padding: 2px 8px;
+    border: 0.5px solid var(--badge-border);
+    border-radius: 999px;
+    background-color: transparent;
+    font-size: var(--font-size-small);
+    line-height: 20px;
   }
 
   .ui-badge[data-variant="info"] {

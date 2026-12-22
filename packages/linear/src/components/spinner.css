@@ -1,40 +1,47 @@
-@keyframes linear-spinner-spin {
-  to {
-    transform: rotate(360deg);
+/* Linear shows a blinking caret while something loads, not a spinning ring. */
+@keyframes linear-spinner-blink {
+  0%,
+  40%,
+  100% {
+    opacity: 1;
+  }
+
+  50%,
+  90% {
+    opacity: 0.2;
   }
 }
 
 [data-style="linear"] {
   .ui-spinner {
-    --spinner-size: 16px;
+    /* It stays out of sight for a moment, so something that loads quickly never shows it. */
+    --spinner-delay: 1s;
 
-    box-sizing: border-box;
     display: inline-block;
     flex-shrink: 0;
-    width: var(--spinner-size);
-    height: var(--spinner-size);
-    border: 1.5px solid color-mix(in lch, var(--text-tertiary) 25%, transparent);
-    border-top-color: var(--text-tertiary);
-    border-radius: var(--radius-rounded);
+    width: 8px;
+    height: 16px;
+    border-radius: 2px;
+    background-color: var(--text-secondary);
     vertical-align: middle;
-    animation: linear-spinner-spin 0.7s linear infinite;
+    opacity: 0;
+    animation: linear-spinner-blink 1s var(--ease-out-quad) var(--spinner-delay) infinite;
   }
 
   .ui-spinner[data-size="small"] {
-    --spinner-size: 12px;
-  }
-
-  .ui-spinner[data-size="medium"] {
-    --spinner-size: 16px;
+    width: 6px;
+    height: 12px;
   }
 
   .ui-spinner[data-size="large"] {
-    --spinner-size: 20px;
+    width: 10px;
+    height: 20px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ui-spinner {
-      animation-duration: 2s;
+      opacity: 1;
+      animation: none;
     }
   }
 }

@@ -1,13 +1,25 @@
 [data-style="linear"] {
   .ui-checkpoint {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     min-width: 0;
-    height: 28px;
-    color: var(--text-tertiary);
+    padding: 8px 0 8px 8px;
+    color: var(--text-quaternary);
     font-family: inherit;
     font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    line-height: normal;
+  }
+
+  .ui-checkpoint::before,
+  .ui-checkpoint-label::after {
+    content: "";
+    flex: 1;
+    min-width: 0;
+    height: 0.5px;
+    background-color: var(--checkpoint-line);
   }
 
   .ui-checkpoint-icon {
@@ -15,9 +27,9 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
-    color: var(--text-quaternary);
+    width: 14px;
+    height: 14px;
+    margin-right: -6px;
 
     & svg {
       width: 14px;
@@ -27,20 +39,10 @@
 
   .ui-checkpoint-label {
     display: flex;
-    flex: 1;
+    flex: 1 0 auto;
     align-items: center;
-    gap: 10px;
-    min-width: 0;
-    color: var(--text-tertiary);
-    font-weight: var(--font-weight-medium);
+    gap: 12px;
     white-space: nowrap;
-
-    &::after {
-      content: "";
-      flex: 1;
-      min-width: 16px;
-      border-top: 0.5px solid var(--border-tertiary);
-    }
   }
 
   .ui-checkpoint-trigger {

@@ -6,10 +6,10 @@
     gap: 12px;
     padding: 16px;
     border-radius: 10px;
-    background-color: var(--card-bg);
-    box-shadow:
-      0 0 0 0.5px var(--card-ring),
-      var(--shadow-low);
+    background-color: var(--settings-card-bg);
+    box-shadow: var(--shadow-low);
+    outline: 0.5px solid var(--card-border);
+    outline-offset: -0.5px;
     color: var(--text-secondary);
     font-family: inherit;
     font-size: var(--font-size-small);

@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import path from "node:path";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
-import type { Animation, Capture, Fingerprint, Mark, Part, Result, Target, Value } from "./types.ts";
+import type { Animation, Capture, Fingerprint, Frame, Mark, Part, Result, Target, Value } from "./types.ts";
 
 export const title = (value: string) =>
   value
@@ -520,7 +520,8 @@ const seen = (fill: string, { behind }: Mark) => (rgba(fill)[3] === 0 && behind 
 const tints = ({ styles, behind }: Mark) => {
   const fill = rgba(styles["background-color"]);
   const under = rgba(behind);
-  return fill[3] > 0 && !(fill[3] < 1 && under[3] === 1 && fill.slice(0, 3).every((value, i) => value === under[i]));
+  // A clear fill tints nothing when no channel of what lies under it moves by half a step.
+  return fill[3] > 0 && !(fill[3] < 1 && under[3] === 1 && fill.slice(0, 3).every((value, i) => Math.abs(value - under[i]) * fill[3] < 0.5));
 };
 
 // A shadow of no size, such as the ring a focused field resets, paints nothing. Neither does a box faded out completely.
@@ -589,8 +590,56 @@ function compareMarks(part: Part, reference: Mark[], rebuild: Mark[]): Value[] {
 
 const describe = (animation: Animation) => `${animation.property} ${animation.duration}ms ${animation.easing}`;
 
+// Two recordings never land on the same frames, so each of the app's frames only has to be a value the replica passes
+// through within one frame of that moment. Where the two start is found first: a click reaches each side at its own time.
+const FRAME = 17;
+export function compareFrames(a: Frame[], b: Frame[]): { off: number; at: number; start: number } {
+  const reach = [0, 0.04, 0.0012];
+  const at = (t: number, key: 1 | 2) => {
+    const next = b.findIndex(([time]) => time > t);
+    if (next === 0) return b[0][key];
+    if (next === -1) return (b.at(-1) as Frame)[key];
+    const [from, to] = [b[next - 1], b[next]];
+    return from[key] + ((to[key] - from[key]) * (t - from[0])) / (to[0] - from[0]);
+  };
+  const passes = (t: number, key: 1 | 2): [number, number] => {
+    const values = [at(t - FRAME, key), at(t + FRAME, key), ...b.filter(([time]) => Math.abs(time - t) <= FRAME).map((frame) => frame[key])];
+    return [Math.min(...values), Math.max(...values)];
+  };
+  let best = { off: Infinity, at: 0, start: 0 };
+  for (let start = -FRAME; start <= FRAME; start += 2) {
+    let worst = { off: 0, at: 0, start };
+    for (const frame of a)
+      for (const key of [1, 2] as const) {
+        const [low, high] = passes(frame[0] + start, key);
+        const off = Math.max(low - frame[key], frame[key] - high, 0) / reach[key];
+        if (off > worst.off) worst = { off, at: frame[0], start };
+      }
+    if (worst.off < best.off) best = worst;
+  }
+  return best;
+}
+
+function compareRecorded(captured: Animation[], rebuilt: Animation[]): Value[] {
+  return captured.flatMap((a) => {
+    const label = `Motion ${a.property}`;
+    const b = rebuilt.find(({ property }) => property === a.property);
+    if (!a.frames?.length) return [];
+    if (!b?.frames || b.frames.length < 2) return [{ property: label, reference: `${a.duration}ms`, rebuild: "not animated", status: "Differs" as const }];
+    const { off, at } = compareFrames(a.frames, b.frames);
+    const value = (frame: Frame) => `opacity ${frame[1]}, scale ${frame[2]}`;
+    const last = a.frames.at(-1) as Frame;
+    const ends = (x: Frame, y: Frame) => Math.abs(x[1] - y[1]) <= 0.03 && Math.abs(x[2] - y[2]) <= 0.0012;
+    return [
+      { property: `${label} To`, reference: value(last), rebuild: value(b.frames.at(-1) as Frame), status: ends(last, b.frames.at(-1) as Frame) ? ("Match" as const) : ("Differs" as const) },
+      { property: `${label} Curve`, reference: `${a.frames.length} frames, ${a.duration}ms`, rebuild: off <= 1 ? `${b.duration}ms, the same at every frame` : `${b.duration}ms, ${off.toFixed(1)}x the allowed gap at ${Math.round(at)}ms`, status: off <= 1 ? ("Match" as const) : ("Differs" as const) },
+    ];
+  });
+}
+
 function compareMotion(captured: Animation[] = [], recorded: Animation[] = [], ignore: string[] = []): Value[] {
   const values: Value[] = [];
+  if (captured.some(({ frames }) => frames)) return compareRecorded(captured, recorded);
   if (captured.length === 0)
     return [{ property: "Motion", reference: "not captured", rebuild: recorded.length ? `${recorded.length} animated` : "not animated", status: "Not Verified" }];
   const exact = new Set(captured.filter((animation) => animation.easing !== "sampled").map((animation) => animation.property));

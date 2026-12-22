@@ -11,8 +11,6 @@
     overflow: hidden;
     vertical-align: middle;
     border-radius: 50%;
-    background-color: var(--bg-tertiary);
-    box-shadow: inset 0 0 0 0.5px var(--chip-ring);
     color: var(--text-secondary);
     font-size: calc(var(--avatar-size) * 0.4);
     font-weight: var(--font-weight-medium);
@@ -63,6 +61,7 @@
   .ui-avatar-image {
     width: 100%;
     height: 100%;
+    border-radius: inherit;
     object-fit: cover;
   }
 
@@ -72,6 +71,9 @@
     justify-content: center;
     width: 100%;
     height: 100%;
+    border-radius: inherit;
+    background-color: var(--bg-tertiary);
+    box-shadow: inset 0 0 0 0.5px var(--chip-ring);
     text-transform: uppercase;
   }
 }

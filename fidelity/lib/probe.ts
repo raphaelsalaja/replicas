@@ -179,6 +179,45 @@ export async function inlineSprites() {
   }
 }
 
+// Every frame of one element's opacity and scale. fidelity/save.js records the live app the same way.
+export function startFrames(selector: string) {
+  type Frames = { on: boolean; frames: [number, number, number][]; ticks: number[] };
+  const recorder: Frames = { on: true, frames: [], ticks: [] };
+  (window as unknown as { __fidelityFrames: Frames }).__fidelityFrames = recorder;
+  const start = performance.now();
+  const tick = () => {
+    recorder.ticks.push(performance.now() - start);
+    const el = document.querySelector(selector);
+    // One kept in the page but not drawn, such as a closed tooltip, has nothing to show.
+    if (el?.checkVisibility({ visibilityProperty: true })) {
+      const { opacity, scale, transform } = getComputedStyle(el);
+      const own = scale === "none" ? 1 : parseFloat(scale);
+      recorder.frames.push([performance.now() - start, Number(opacity), new DOMMatrix(transform === "none" ? undefined : transform).a * own]);
+    }
+    if (recorder.on) requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+// The frames from the last still one before it moved to the first still one after, and the longest the browser went without drawing one.
+export function stopFrames(): { frames: [number, number, number][]; stall: number } {
+  const recorder = (window as unknown as { __fidelityFrames: { on: boolean; frames: [number, number, number][]; ticks: number[] } }).__fidelityFrames;
+  recorder.on = false;
+  const { frames, ticks } = recorder;
+  const still = (a: number, b: number) => frames[a][1] === frames[b][1] && frames[a][2] === frames[b][2];
+  let first = 0;
+  let last = frames.length - 1;
+  while (first < last && still(first, first + 1)) first++;
+  while (last > first && still(last, last - 1)) last--;
+  if (!frames.length) return { frames, stall: 0 };
+  const [from, to] = [frames[first][0], frames[last][0] + 100];
+  const stall = Math.max(0, ...ticks.map((t, i) => (i && t > from && ticks[i - 1] < to ? t - ticks[i - 1] : 0)));
+  return {
+    frames: frames.slice(first, last + 1).map(([t, opacity, scale]) => [Math.round((t - from) * 10) / 10, Math.round(opacity * 1e4) / 1e4, Math.round(scale * 1e5) / 1e5]),
+    stall,
+  };
+}
+
 export function startMotion(selector: string) {
   type Recorder = {
     on: boolean;
@@ -476,7 +515,8 @@ export function marks(el: Element) {
     for (let at = above(node); at; at = above(at)) {
       const style = getComputedStyle(at);
       if (style.backgroundImage !== "none") return "";
-      if (alpha(style.backgroundColor) > 0) return alpha(style.backgroundColor) === 1 ? toRgba(style.backgroundColor) : "";
+      // A fill this clear moves what is under it by no more than one step of 255, so the search goes on past it.
+      if (alpha(style.backgroundColor) > 0.004) return alpha(style.backgroundColor) === 1 ? toRgba(style.backgroundColor) : "";
     }
     const under = document.elementsFromPoint(Math.max(0, origin.left) + 1, Math.max(0, origin.top) + 1).find((at) => !el.contains(at) && alpha(getComputedStyle(at).backgroundColor) > 0);
     return toRgba(under ? getComputedStyle(under).backgroundColor : "Canvas");
@@ -579,7 +619,14 @@ export function marks(el: Element) {
     context.font = `${shown.fontStyle} ${shown.fontWeight} ${shown.fontSize} ${shown.fontFamily}`;
     context.letterSpacing = shown.letterSpacing === "normal" ? "0px" : shown.letterSpacing;
     const size = context.measureText(text);
-    const height = size.fontBoundingBoxAscent + size.fontBoundingBoxDescent;
+    // A canvas rounds a font's height to whole pixels, while a line of text on a true 2x page rounds to half ones.
+    const ruler = document.body.appendChild(document.createElement("span"));
+    ruler.style.cssText = `all: initial; position: absolute; visibility: hidden; white-space: pre; line-height: normal; font: ${context.font}`;
+    ruler.textContent = text;
+    const inner = document.createRange();
+    inner.selectNodeContents(ruler);
+    const height = inner.getBoundingClientRect().height || size.fontBoundingBoxAscent + size.fontBoundingBoxDescent;
+    ruler.remove();
     const rect = node.getBoundingClientRect();
     const edge = (side: string) => parseFloat(style.getPropertyValue(`padding-${side}`)) + parseFloat(style.getPropertyValue(`border-${side}-width`));
     const room = rect.height - edge("top") - edge("bottom");

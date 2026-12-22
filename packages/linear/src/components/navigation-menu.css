@@ -1,4 +1,32 @@
+/* The menu in the header of Linear's website, which has its own colours. */
 [data-style="linear"] {
+  .ui-navigation-menu,
+  .ui-navigation-menu-popup {
+    --nav-text: rgb(40 42 48);
+    --nav-title: rgb(60 65 73);
+    --nav-muted: rgb(111 110 119);
+    --nav-glass: rgb(0 0 0 / 0.08);
+    --nav-bg: rgb(255 255 255 / 0.9);
+    --nav-panel: transparent;
+    --nav-panel-ring: rgb(0 0 0 / 0.05);
+    --nav-highlight: rgb(0 0 0 / 0.04);
+    --nav-shadow: rgb(8 9 10 / 0.05) 0 8px 32px;
+    --nav-focus: rgb(94 105 209);
+    --nav-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  &[data-theme="dark"] :is(.ui-navigation-menu, .ui-navigation-menu-popup) {
+    --nav-text: rgb(247 248 248);
+    --nav-title: rgb(208 214 224);
+    --nav-muted: rgb(138 143 152);
+    --nav-glass: rgb(255 255 255 / 0.08);
+    --nav-bg: rgb(8 9 10);
+    --nav-panel: linear-gradient(rgb(255 255 255 / 0.02), rgb(255 255 255 / 0.02)), rgb(15 16 17);
+    --nav-panel-ring: rgb(255 255 255 / 0.05);
+    --nav-highlight: rgb(255 255 255 / 0.02);
+    --nav-shadow: rgb(8 9 10) 0 4px 32px;
+  }
+
   .ui-navigation-menu {
     min-width: max-content;
   }
@@ -6,7 +34,6 @@
   .ui-navigation-menu-list {
     display: flex;
     align-items: center;
-    gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -14,40 +41,43 @@
 
   .ui-navigation-menu-trigger {
     box-sizing: border-box;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    height: 28px;
+    justify-content: center;
+    height: 32px;
     margin: 0;
-    padding: 0 10px;
+    padding: 0 12px;
     border: 0;
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-rounded);
     background-color: transparent;
-    color: var(--ghost-text);
+    color: var(--nav-muted);
     font-family: inherit;
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-normal);
-    line-height: 1;
+    font-size: 13px;
+    font-weight: 400;
+    font-feature-settings: "cv01", "ss03";
+    line-height: 19.5px;
     white-space: nowrap;
     user-select: none;
-    cursor: default;
+    cursor: pointer;
     transition:
-      background-color var(--speed-highlight-fade-out),
-      color var(--speed-highlight-fade-out);
+      color 100ms var(--nav-ease),
+      background 100ms var(--nav-ease);
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--ghost-bg-hover);
-        color: var(--ghost-text-hover);
+        background-color: var(--nav-glass);
+        color: var(--nav-text);
       }
     }
 
     &[data-open] {
-      background-color: var(--ghost-bg-hover);
-      color: var(--ghost-text-hover);
+      background-color: var(--nav-glass);
+      color: var(--nav-text);
     }
 
     &:focus-visible {
-      outline: 1px solid var(--focus-ring);
+      outline: 1px solid var(--nav-focus);
+      outline-offset: 2px;
     }
 
     &[data-disabled] {
@@ -55,153 +85,133 @@
     }
   }
 
-  .ui-navigation-menu-positioner {
+  .ui-navigation-menu-popup {
+    --gap: 12px;
+
     box-sizing: border-box;
-    width: var(--viewport-width);
-    height: var(--viewport-height);
+    position: relative;
+    width: calc(var(--viewport-width) + 2px);
+    height: calc(var(--viewport-height) + 2px);
     max-width: var(--available-width);
+    border: 1px solid var(--nav-glass);
+    border-radius: 14px;
+    background-color: var(--nav-bg);
+    box-shadow: var(--nav-shadow);
+    backdrop-filter: blur(8px);
+    color: var(--nav-text);
+    font-family: var(--font-regular);
+    font-feature-settings: "cv01", "ss03";
+    font-size: 13px;
+    line-height: 19.5px;
+    -webkit-font-smoothing: antialiased;
     outline: none;
+    transform-origin: top center;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
 
     &::before {
       content: "";
       position: absolute;
+      inset: 8px;
+      border-radius: 6px;
+      background: var(--nav-panel);
+      box-shadow: inset 0 0 0 1px var(--nav-panel-ring);
     }
 
-    &[data-side="bottom"]::before {
-      top: calc(var(--side-offset) * -1);
-      right: 0;
-      left: 0;
-      height: var(--side-offset);
+    /* Keeps the menu open while the pointer crosses the gap. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: calc(var(--gap) * -1 - 1px);
+      z-index: -1;
     }
 
-    &[data-side="top"]::before {
-      right: 0;
-      bottom: calc(var(--side-offset) * -1);
-      left: 0;
-      height: var(--side-offset);
+    &[data-side="bottom"] {
+      translate: 0 calc(var(--gap) - var(--side-offset));
     }
 
-    &[data-side="left"]::before {
-      top: 0;
-      right: calc(var(--side-offset) * -1);
-      bottom: 0;
-      width: var(--side-offset);
+    &[data-side="top"] {
+      translate: 0 calc(var(--side-offset) - var(--gap));
     }
 
-    &[data-side="right"]::before {
-      top: 0;
-      bottom: 0;
-      left: calc(var(--side-offset) * -1);
-      width: var(--side-offset);
+    &[data-side="right"] {
+      translate: calc(var(--gap) - var(--side-offset)) 0;
     }
-  }
 
-  .ui-navigation-menu-popup {
-    box-sizing: border-box;
-    position: relative;
-    width: var(--viewport-width);
-    height: var(--viewport-height);
-    border: 0.5px solid var(--surface-border);
-    border-radius: var(--radius-menu);
-    background-color: var(--surface-bg);
-    box-shadow: var(--shadow-menu);
-    color: var(--surface-text);
-    font-family: var(--font-regular);
-    font-size: var(--font-size-small);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    outline: none;
-    transform-origin: var(--transform-origin);
-    transition:
-      opacity var(--duration-spring-menu-open-opacity) var(--ease-spring-menu-open-opacity),
-      scale var(--duration-spring-menu-open) var(--ease-spring-menu-open);
+    &[data-side="left"] {
+      translate: calc(var(--side-offset) - var(--gap)) 0;
+    }
 
-    &[data-starting-style],
+    &[data-starting-style] {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+
     &[data-ending-style] {
       opacity: 0;
-      scale: 0.98;
     }
-
-    &[data-ending-style] {
-      transition:
-        opacity var(--duration-spring-popover-close) var(--ease-spring-popover-close-opacity),
-        scale var(--duration-spring-popover-close) var(--ease-spring-popover-close);
-    }
-  }
-
-  .ui-navigation-menu-viewport {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
   }
 
   .ui-navigation-menu-content {
     box-sizing: border-box;
+    position: relative;
     display: flex;
     flex-direction: column;
+    gap: 1px;
     width: max-content;
-    min-width: 224px;
-    max-width: 320px;
-    padding: 6px 0;
+    min-width: 258px;
+    max-width: 360px;
+    padding: 21px;
   }
 
   .ui-navigation-menu-link {
+    box-sizing: border-box;
     position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    min-height: 32px;
-    padding: 6px 18px 6px 14px;
-    box-sizing: border-box;
-    color: var(--surface-text);
+    gap: 2px;
+    padding: 8px 24px 12px 16px;
+    border-radius: 6px;
+    color: var(--nav-text);
     text-decoration: none;
-    cursor: default;
-    user-select: none;
+    cursor: pointer;
     outline: none;
-    transition: color var(--speed-highlight-fade-out);
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0 6px;
-      z-index: -1;
-      border-radius: var(--radius-control);
-    }
+    transition:
+      background 120ms var(--nav-ease),
+      color 120ms var(--nav-ease);
 
     @media (hover: hover) {
       &:hover {
-        color: var(--surface-text-strong);
-
-        &::before {
-          background-color: var(--surface-highlight);
-        }
+        background-color: var(--nav-highlight);
+        transition: none;
       }
     }
 
     &:focus-visible {
-      color: var(--surface-text-strong);
-
-      &::before {
-        background-color: var(--surface-highlight);
-      }
-    }
-
-    &[data-current] {
-      color: var(--surface-text-strong);
+      outline: 1px solid var(--nav-focus);
+      outline-offset: 2px;
     }
   }
 
   .ui-navigation-menu-title {
-    font-weight: var(--font-weight-normal);
-    line-height: normal;
+    color: var(--nav-title);
+    font-size: 13px;
+    font-weight: 510;
+    letter-spacing: -0.13px;
+    line-height: 19.5px;
+
+    .ui-navigation-menu-link[data-current] & {
+      color: var(--nav-text);
+    }
   }
 
   .ui-navigation-menu-description {
-    margin-top: 2px;
-    font-size: var(--font-size-mini);
-    line-height: 1.4;
-    color: var(--surface-text-muted);
+    color: var(--nav-muted);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: -0.13px;
+    line-height: 19.5px;
+    transition: color 250ms;
   }
 }

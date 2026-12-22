@@ -3,26 +3,17 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    gap: 2px;
     min-width: 0;
-    overflow: hidden;
-    border-radius: 10px;
-    background-color: var(--card-bg);
-    box-shadow:
-      0 0 0 0.5px var(--card-ring),
-      var(--shadow-low);
-    color: var(--text-secondary);
+    color: var(--text-primary);
     font-family: inherit;
     font-size: var(--font-size-small);
-    line-height: 20px;
+    line-height: normal;
   }
 
   .ui-queue-section {
     display: flex;
     flex-direction: column;
-  }
-
-  .ui-queue-section + .ui-queue-section {
-    border-top: 0.5px solid var(--border-secondary);
   }
 
   .ui-queue-section-trigger {
@@ -33,22 +24,15 @@
     width: 100%;
     height: 36px;
     margin: 0;
-    padding: 0 14px 0 12px;
+    padding: 0 8px 0 10px;
     border: none;
-    background-color: var(--fill-subtle);
-    color: var(--text-primary);
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--list-group-tint) 0%, var(--list-group-bg) 100%), var(--list-group-bg);
+    color: var(--ghost-text);
     font: inherit;
     text-align: start;
     user-select: none;
     cursor: default;
-    transition: background-color var(--speed-highlight-fade-out);
-
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--fill-muted);
-        transition-duration: var(--speed-highlight-fade-in);
-      }
-    }
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
@@ -57,12 +41,13 @@
   }
 
   .ui-queue-chevron {
-    width: 8px;
-    height: 8px;
+    width: 16px;
+    height: 16px;
     flex-shrink: 0;
-    background-color: var(--text-tertiary);
-    clip-path: polygon(25% 12%, 85% 50%, 25% 88%);
-    transition: transform var(--speed-quick) ease-in-out;
+    background-color: var(--list-group-caret);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.75194 10.6239C6.41861 10.8183 6 10.5779 6 10.192V5.80802C6 5.42212 6.41861 5.18169 6.75194 5.37613L10.5096 7.56811C10.8404 7.76105 10.8404 8.23895 10.5096 8.43189L6.75194 10.6239Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: transform 0.15s;
 
     & path {
       display: none;
@@ -83,7 +68,8 @@
 
   .ui-queue-section-count {
     flex-shrink: 0;
-    color: var(--text-tertiary);
+    color: var(--list-group-count);
+    font-weight: var(--font-weight-normal);
     font-variant-numeric: tabular-nums;
   }
 
@@ -103,25 +89,35 @@
     display: flex;
     flex-direction: column;
     margin: 0;
-    padding: 0;
+    padding: 2px 0 0;
     list-style: none;
   }
 
   .ui-queue-item {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     min-width: 0;
-    height: 40px;
-    padding: 0 14px 0 28px;
-    border-top: 0.5px solid var(--border-primary);
+    height: 44px;
+    padding: 0 8px 0 35px;
     box-sizing: border-box;
-    transition: background-color var(--speed-highlight-fade-out);
+
+    /* Linear fades nothing here: the fill is there or it isn't. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 8px;
+      background-color: var(--list-bg-hover);
+      opacity: 0;
+    }
 
     @media (hover: hover) {
-      &:hover {
-        background-color: var(--fill-subtle);
-        transition-duration: var(--speed-highlight-fade-in);
+      &:hover::before {
+        opacity: 1;
       }
     }
   }
@@ -167,7 +163,6 @@
     flex-shrink: 0;
     max-width: 100%;
     overflow: hidden;
-    color: var(--text-primary);
     font-weight: var(--font-weight-medium);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -177,16 +172,9 @@
     min-width: 0;
     overflow: hidden;
     color: var(--text-tertiary);
+    font-weight: var(--font-weight-normal);
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .ui-queue-item[data-done] .ui-queue-item-label {
-    color: var(--text-tertiary);
-  }
-
-  &[data-theme="dark"] .ui-queue-item {
-    border-top-color: var(--border-secondary);
   }
 
   @media (prefers-reduced-motion: reduce) {

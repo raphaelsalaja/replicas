@@ -1,11 +1,12 @@
 [data-style="linear"] {
   .ui-number-field {
-    --number-field-ring-invalid: lch(56% 64 30);
+    --number-field-border: lch(84.44% 0 282);
+    --number-field-border-hover: lch(78.5% 0 282);
 
     display: inline-flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    gap: 6px;
+    width: 160px;
 
     &[data-disabled] {
       opacity: 0.5;
@@ -13,99 +14,104 @@
   }
 
   &[data-theme="dark"] .ui-number-field {
-    --number-field-ring-invalid: lch(62% 58 30);
+    --number-field-border: lch(27.12% 1.48 272);
+    --number-field-border-hover: lch(28.032% 6.93 272);
   }
 
   .ui-number-field-scrubArea {
+    color: var(--text-primary);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
     line-height: normal;
-    color: var(--text-primary);
     cursor: ew-resize;
     user-select: none;
 
     & label {
+      display: block;
       cursor: inherit;
     }
   }
 
   .ui-number-field-group {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    height: 32px;
-    padding: 4px;
-    border-radius: var(--radius-control);
-    background-color: var(--chip-bg);
-    box-shadow:
-      0 0 0 0.5px var(--chip-ring),
-      var(--shadow-low);
-    transition: box-shadow var(--speed-highlight-fade-out);
-
-    @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        box-shadow:
-          0 0 0 0.5px var(--chip-ring-hover),
-          var(--shadow-low);
-      }
-    }
-
-    &:has(.ui-number-field-input:focus-visible) {
-      outline: 1px solid var(--focus-ring);
-    }
-
-    &[data-invalid] {
-      box-shadow:
-        0 0 0 0.5px var(--number-field-ring-invalid),
-        var(--shadow-low);
-    }
+    position: relative;
+    min-width: 0;
   }
 
   .ui-number-field-input {
     box-sizing: border-box;
-    width: 6ch;
-    min-width: 0;
-    height: 100%;
+    width: 100%;
+    height: 32px;
     margin: 0;
-    padding: 0 4px;
-    border: none;
-    background: transparent;
+    padding: 6px 32px 6px 12px;
+    border: 0.5px solid var(--number-field-border);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     font-family: inherit;
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-normal);
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-    color: var(--text-primary);
+    font-weight: 400;
+    font-feature-settings: "tnum";
+    line-height: normal;
     outline: none;
+    transition: border var(--speed-highlight-fade-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        border-color: var(--number-field-border-hover);
+        transition-duration: 0s;
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
 
     &::placeholder {
       color: var(--text-quaternary);
     }
+
+    &[data-invalid] {
+      border-color: var(--danger-text);
+    }
   }
 
   .ui-number-field-stepper {
-    display: inline-flex;
-    flex-shrink: 0;
+    position: absolute;
+    right: 2px;
+    z-index: 1;
+    box-sizing: border-box;
+    display: flex;
     align-items: center;
     justify-content: center;
     width: 24px;
-    height: 24px;
+    height: 14px;
     margin: 0;
-    padding: 0;
-    border: none;
-    border-radius: var(--radius-kbd);
+    padding: 0 2px;
+    border: 0.5px solid transparent;
+    border-radius: 4px;
     background-color: transparent;
-    color: var(--text-tertiary);
-    cursor: default;
+    color: var(--text-secondary);
     user-select: none;
     transition:
+      border var(--speed-highlight-fade-out),
       background-color var(--speed-highlight-fade-out),
-      color var(--speed-highlight-fade-out);
+      color var(--speed-highlight-fade-out),
+      opacity var(--speed-highlight-fade-out);
+
+    &[data-step="up"] {
+      top: 2px;
+    }
+
+    &[data-step="down"] {
+      bottom: 2px;
+    }
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
-        background-color: var(--ghost-bg-hover);
-        color: var(--ghost-text-hover);
+        background-color: var(--bg-hover);
+        color: var(--text-primary);
+        transition-duration: 0s;
       }
     }
 
@@ -113,13 +119,24 @@
       outline: 1px solid var(--focus-ring);
     }
 
-    &[data-disabled] {
-      color: var(--text-quaternary);
+    & svg {
+      width: 14px;
+      height: 14px;
+      color: var(--dialog-text-muted);
     }
 
-    & svg {
-      width: 12px;
-      height: 12px;
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) svg {
+        color: inherit;
+      }
     }
+  }
+
+  .ui-number-field-stepper[data-step="up"] .ui-number-field-icon path {
+    d: path("M3 7.5l3-3 3 3");
+  }
+
+  .ui-number-field-stepper[data-step="down"] .ui-number-field-icon path {
+    d: path("M3 4.5l3 3 3-3");
   }
 }

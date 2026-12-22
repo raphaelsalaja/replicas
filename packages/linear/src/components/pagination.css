@@ -1,65 +1,70 @@
+/* The buttons that page through the changelog on Linear's website, which has its own colours. */
 [data-style="linear"] {
   .ui-pagination {
+    --page-text: rgb(40 42 48);
+    --page-muted: rgb(111 110 119);
+    --page-bg: rgb(238 237 239);
+    --page-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 6px;
     font-family: inherit;
   }
 
+  &[data-theme="dark"] .ui-pagination {
+    --page-text: rgb(247 248 248);
+    --page-muted: rgb(138 143 152);
+    --page-bg: rgb(40 40 44);
+  }
+
   .ui-pagination-button {
-    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 28px;
-    min-width: 28px;
+    height: 40px;
+    min-width: 40px;
     margin: 0;
-    padding: 0 8px;
-    border: 0.5px solid transparent;
+    padding: 0 16px;
+    border: 0;
     border-radius: var(--radius-rounded);
     background-color: transparent;
-    color: var(--text-tertiary);
+    color: var(--page-muted);
     font-family: inherit;
-    font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-medium);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-    cursor: default;
+    font-size: 15px;
+    font-weight: 510;
+    font-feature-settings: "cv01", "ss03";
+    line-height: 40px;
+    cursor: pointer;
     transition:
-      background-color var(--speed-highlight-fade-out),
-      color var(--speed-highlight-fade-out);
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-    }
+      border 160ms var(--page-ease),
+      background-color 160ms var(--page-ease),
+      color 160ms var(--page-ease),
+      box-shadow 160ms var(--page-ease),
+      opacity 160ms var(--page-ease),
+      filter 160ms var(--page-ease),
+      transform 160ms var(--page-ease);
 
     @media (hover: hover) {
-      &:hover:not(:disabled, [aria-current="page"]) {
-        background-color: var(--bg-hover);
-        color: var(--text-secondary);
-        transition-duration: var(--speed-highlight-fade-in);
+      &:hover:not(:disabled) {
+        background-color: var(--page-bg);
+        color: var(--page-text);
       }
     }
 
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
     &:focus-visible {
-      outline: 1px solid var(--focus-ring);
+      outline: 1px solid rgb(94 105 209);
       outline-offset: 2px;
     }
 
     &[aria-current="page"] {
-      background-color: var(--button-secondary-bg);
-      color: var(--text-primary);
-
-      &::after {
-        box-shadow:
-          0 0 0 0.5px var(--button-ring),
-          var(--shadow-low);
-      }
+      background-color: var(--page-bg);
+      color: var(--page-text);
     }
 
     &[data-direction] {
@@ -67,25 +72,37 @@
     }
 
     &:disabled {
-      opacity: 0.4;
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     & svg {
-      width: 14px;
-      height: 14px;
+      width: 18px;
+      height: 18px;
     }
   }
 
   .ui-pagination[data-size="small"] .ui-pagination-button {
-    height: 24px;
-    min-width: 24px;
-    padding: 0 6px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+    line-height: 32px;
+
+    &[data-direction] {
+      padding: 0;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
   }
 
   .ui-pagination-gap {
     min-width: 20px;
-    color: var(--text-quaternary);
-    font-size: var(--font-size-mini);
+    color: var(--page-muted);
+    font-size: 15px;
     text-align: center;
   }
 }

@@ -137,14 +137,15 @@ function Gradient({ color: stop, className, ...props }: GradientProps) {
   );
 }
 
-type BarShapeProps = { x?: number; y?: number; width?: number; height?: number; fill?: string; dataKey?: unknown };
+type BarShapeProps = { x?: number; y?: number; width?: number; height?: number; fill?: string; dataKey?: unknown; stacked?: boolean };
 
-function BarShape({ x = 0, y = 0, width = 0, height = 0, fill, dataKey }: BarShapeProps) {
+function BarShape({ x = 0, y = 0, width = 0, height = 0, fill, dataKey, stacked }: BarShapeProps) {
   if (!width || !height) return null;
   return (
     <rect
       className="ui-chart-bar"
       data-key={typeof dataKey === "string" ? dataKey : undefined}
+      data-stacked={stacked || undefined}
       x={x}
       y={height < 0 ? y + height : y}
       width={width}

@@ -1,0 +1,120 @@
+{
+  "style": "linear",
+  "slug": "accordion",
+  "state": "closed",
+  "theme": "dark",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-20T01:09:27.183Z",
+  "parts": {
+    "Heading": {
+      "box": {
+        "width": 372,
+        "height": 24
+      },
+      "styles": {
+        "width": "372px",
+        "height": "24px",
+        "min-height": "24px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "24px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "none",
+        "border-right-style": "none",
+        "border-bottom-style": "none",
+        "border-left-style": "none",
+        "border-top-color": "rgba(227, 228, 230, 1)",
+        "border-right-color": "rgba(227, 228, 230, 1)",
+        "border-bottom-color": "rgba(227, 228, 230, 1)",
+        "border-left-color": "rgba(227, 228, 230, 1)",
+        "border-top-left-radius": "6px",
+        "border-top-right-radius": "6px",
+        "border-bottom-right-radius": "6px",
+        "border-bottom-left-radius": "6px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(227, 228, 230, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
+        "color": "rgba(227, 228, 230, 1)",
+        "font-size": "15px",
+        "font-weight": "450",
+        "font-style": "normal",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "\"calt\"",
+        "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "background-color",
+        "transition-duration": "0.15s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(5.52 0.4 272)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 3.5,
+          "y": 9.25,
+          "width": 4.75,
+          "height": 5.5,
+          "styles": {
+            "ink": "rgba(149, 149, 151, 1)",
+            "opacity": "1"
+          },
+          "shape": "874000000000999951000000977777400000999999983000999999999851977777977776999999999997999999999620977777951000999998400000999720000000551000000000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(0, 0, 0); stroke: none;\"><path d=\"M6.75194 10.6239C6.41861 10.8183 6 10.5779 6 10.192V5.80802C6 5.42212 6.41861 5.18169 6.75194 5.37613L10.5096 7.56811C10.8404 7.76105 10.8404 8.23895 10.5096 8.43189L6.75194 10.6239Z\" style=\"fill: rgb(149, 149, 151); stroke: none; d: path(&quot;M 6.75194 10.6239 C 6.41861 10.8183 6 10.5779 6 10.192 V 5.80802 C 6 5.42212 6.41861 5.18169 6.75194 5.37613 L 10.5096 7.56811 C 10.8404 7.76105 10.8404 8.23895 10.5096 8.43189 L 6.75194 10.6239 Z&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Can I change plans later?",
+          "lines": 1,
+          "x": 24,
+          "y": 1.5,
+          "width": 206.68,
+          "height": 20.5,
+          "styles": {
+            "color": "rgba(255, 255, 255, 1)",
+            "font-size": "17px",
+            "font-weight": "600",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "0.1px",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
+    }
+  }
+}
