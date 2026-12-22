@@ -1,7 +1,7 @@
 [data-style="linear"] {
   .ui-separator {
     flex-shrink: 0;
-    border: 0 solid var(--border-secondary);
+    border: 0 solid var(--card-ring);
 
     &[data-orientation="horizontal"] {
       width: 100%;

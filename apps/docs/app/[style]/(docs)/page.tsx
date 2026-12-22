@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { PageHeader } from "@/components/page-header";
+import { Preview } from "@/components/preview";
 import { StylePreview } from "@/components/style-preview";
-import { StyleScope } from "@/components/style-scope";
 import { countMeasured } from "@/lib/fidelity";
 import { type StyleId, styleIds, styles } from "@/lib/styles";
 
@@ -23,7 +23,7 @@ export default async function Home({ params }: PageProps<"/[style]">) {
           title="Replicas"
           subtitle="Interface styles rebuilt from real apps, written for agents. Pick one to browse its components."
         >
-          <Link className="ui-button docs-button" data-variant="secondary" data-size="medium" href="/overview/quick-start">
+          <Link className="docs-button" href="/overview/quick-start">
             Quick Start
           </Link>
         </PageHeader>
@@ -33,9 +33,9 @@ export default async function Home({ params }: PageProps<"/[style]">) {
             const { measured, total } = counts[index];
             return (
               <article key={style} className="style-card" data-current={style === current || undefined}>
-                <StyleScope style={style}>
+                <Preview style={style}>
                   <StylePreview />
-                </StyleScope>
+                </Preview>
                 <div className="style-card-meta">
                   <h2>
                     <a href={`/${style}/components/button`}>{name}</a>

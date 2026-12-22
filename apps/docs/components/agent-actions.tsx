@@ -35,25 +35,25 @@ export function PageActions({ page, task, text, origin, copyLabel = "Copy Markdo
 
   return (
     <div className="split-button">
-      <button type="button" className="ui-button docs-button" data-variant="secondary" data-size="medium" onClick={() => copy(text, "Copied")}>
+      <button type="button" className="docs-button" onClick={() => copy(text, "Copied")}>
         {copied ?? copyLabel}
       </button>
       <Menu>
-        <MenuTrigger className="ui-button docs-button" data-variant="secondary" data-size="medium" aria-label="More Actions">
+        <MenuTrigger className="docs-button" aria-label="More Actions">
           <ChevronDownIcon />
         </MenuTrigger>
-        <MenuContent className="ui-menu-popup menu" sideOffset={6} align="end">
-          <MenuItem className="ui-menu-item menu-item" onClick={() => copy(`${window.location.origin}/${style}${page}`, "Link Copied")}>
+        <MenuContent className="menu" sideOffset={6} align="end">
+          <MenuItem className="menu-item" onClick={() => copy(`${window.location.origin}/${style}${page}`, "Link Copied")}>
             Copy Link
           </MenuItem>
-          <MenuItem className="ui-menu-item menu-item" render={<a href={cursorLink(prompt)} />}>
+          <MenuItem className="menu-item" render={<a href={cursorLink(prompt)} />}>
             Open in Cursor
           </MenuItem>
-          <MenuItem className="ui-menu-item menu-item" render={<a href={url} target="_blank" rel="noreferrer" />}>
+          <MenuItem className="menu-item" render={<a href={url} target="_blank" rel="noreferrer" />}>
             View as Markdown
           </MenuItem>
           {links.map(({ href, label }) => (
-            <MenuItem key={href} className="ui-menu-item menu-item" render={<a href={href} target="_blank" rel="noreferrer" />}>
+            <MenuItem key={href} className="menu-item" render={<a href={href} target="_blank" rel="noreferrer" />}>
               {label}
             </MenuItem>
           ))}
@@ -80,13 +80,11 @@ export function SkillInstall({ origin }: { origin: string }) {
         plain
       />
       <div className="agent-actions">
-        <a className="ui-button docs-button" data-variant="secondary" data-size="medium" href={`/skills/${style}/SKILL.md`} download="SKILL.md">
+        <a className="docs-button" href={`/skills/${style}/SKILL.md`} download="SKILL.md">
           Download SKILL.md
         </a>
         <a
-          className="ui-button docs-button"
-          data-variant="secondary"
-          data-size="medium"
+          className="docs-button"
           href={cursorLink(`Install the ${styles[style].name} style skill: save ${url} to .cursor/skills/${name}/SKILL.md.`)}
         >
           Open in Cursor

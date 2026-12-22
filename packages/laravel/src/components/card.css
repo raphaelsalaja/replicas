@@ -22,6 +22,7 @@
     box-shadow: var(--shadow-inner);
 
     .ui-card-header {
+      gap: 4px;
       padding: 16px 24px;
     }
 

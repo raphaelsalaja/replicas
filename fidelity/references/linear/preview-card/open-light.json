@@ -1,0 +1,448 @@
+{
+  "style": "linear",
+  "slug": "preview-card",
+  "state": "open",
+  "theme": "light",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-19T22:11:21.200Z",
+  "parts": {
+    "Popup": {
+      "box": {
+        "width": 397,
+        "height": 117.5
+      },
+      "styles": {
+        "width": "397px",
+        "height": "117.5px",
+        "min-height": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0.5px",
+        "border-right-width": "0.5px",
+        "border-bottom-width": "0.5px",
+        "border-left-width": "0.5px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(232, 232, 232, 1)",
+        "border-right-color": "rgba(232, 232, 232, 1)",
+        "border-bottom-color": "rgba(232, 232, 232, 1)",
+        "border-left-color": "rgba(232, 232, 232, 1)",
+        "border-top-left-radius": "8px",
+        "border-top-right-radius": "8px",
+        "border-bottom-right-radius": "8px",
+        "border-bottom-left-radius": "8px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(0, 0, 0, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "rgba(0, 0, 0, 0.02) 0px 3px 6px -2px, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px",
+        "background-color": "rgba(255, 255, 255, 1)",
+        "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
+        "color": "rgba(0, 0, 0, 1)",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(94.44 0.5 282)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "ENG-123",
+          "lines": 1,
+          "x": 14.5,
+          "y": 12.25,
+          "width": 50.54,
+          "height": 14.5,
+          "styles": {
+            "color": "rgba(160, 160, 162, 1)",
+            "font-size": "12px",
+            "font-weight": "450",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "img",
+          "x": 313.32,
+          "y": 11.5,
+          "width": 16,
+          "height": 16,
+          "styles": {
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "member",
+          "lines": 1,
+          "x": 335.32,
+          "y": 12.25,
+          "width": 47.18,
+          "height": 14.5,
+          "styles": {
+            "color": "rgba(48, 48, 50, 1)",
+            "font-size": "12px",
+            "font-weight": "450",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "a",
+          "text": "Polish the keyboard shortcut hints so every menu shows them in the same place",
+          "lines": 2,
+          "x": 14.5,
+          "y": 34.5,
+          "width": 350.27,
+          "height": 33.5,
+          "styles": {
+            "color": "rgba(48, 48, 50, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "box",
+          "tag": "div",
+          "x": 14.5,
+          "y": 79.5,
+          "width": 368,
+          "height": 26.5,
+          "styles": {
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0.5px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(232, 232, 232, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "none",
+            "border-right-color": "rgba(48, 48, 50, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "none",
+            "border-bottom-color": "rgba(48, 48, 50, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "none",
+            "border-left-color": "rgba(48, 48, 50, 1)",
+            "border-top-left-radius": "0px",
+            "border-top-right-radius": "0px",
+            "border-bottom-right-radius": "0px",
+            "border-bottom-left-radius": "0px"
+          },
+          "behind": "rgba(255, 255, 255, 1)",
+          "over": "none"
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 16.25,
+          "y": 92.75,
+          "width": 10.5,
+          "height": 10.5,
+          "styles": {
+            "ink": "rgba(48, 48, 50, 1)",
+            "opacity": "1"
+          },
+          "shape": "058999999850599999999995899999999998999999999999999999999999999999999999999999999999999999999999999999999999899999999998599999999995059999999950",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(48, 48, 50); stroke: none;\"><path d=\"M5 2h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z\" style=\"fill: rgb(48, 48, 50); stroke: none; d: path(&quot;M 5 2 H 11 A 3 3 0 0 1 14 5 V 11 A 3 3 0 0 1 11 14 H 5 A 3 3 0 0 1 2 11 V 5 A 3 3 0 0 1 5 2 Z&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Done",
+          "lines": 1,
+          "x": 34.5,
+          "y": 90.75,
+          "width": 30.06,
+          "height": 14.5,
+          "styles": {
+            "color": "rgba(48, 48, 50, 1)",
+            "font-size": "12px",
+            "font-weight": "450",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 82.5,
+          "y": 92,
+          "width": 12.13,
+          "height": 12,
+          "styles": {
+            "ink": "rgba(48, 48, 50, 1)",
+            "opacity": "1"
+          },
+          "shape": "058999999850699999999995999999999998999999999998999999999998999999999998999999999998999999999998999999999998999999999998699999999994058999999850",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(48, 48, 50); stroke: none;\"><path d=\"M5 2h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z\" style=\"fill: rgb(48, 48, 50); stroke: none; d: path(&quot;M 5 2 H 11 A 3 3 0 0 1 14 5 V 11 A 3 3 0 0 1 11 14 H 5 A 3 3 0 0 1 2 11 V 5 A 3 3 0 0 1 5 2 Z&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Project",
+          "lines": 1,
+          "x": 102.56,
+          "y": 90.75,
+          "width": 40.16,
+          "height": 14.5,
+          "styles": {
+            "color": "rgba(48, 48, 50, 1)",
+            "font-size": "12px",
+            "font-weight": "450",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
+    }
+  },
+  "motion": [
+    {
+      "property": "Opening",
+      "duration": 48,
+      "delay": 0,
+      "easing": "recorded",
+      "from": "opacity 0, scale 0.98",
+      "to": "opacity 1, scale 1",
+      "frames": [
+        [
+          0,
+          0,
+          0.98
+        ],
+        [
+          5.8,
+          0.2753,
+          0.98275
+        ],
+        [
+          14.6,
+          0.4183,
+          0.98418
+        ],
+        [
+          22.9,
+          0.6297,
+          0.9863
+        ],
+        [
+          31.3,
+          0.8238,
+          0.98824
+        ],
+        [
+          39.5,
+          0.9952,
+          0.98995
+        ],
+        [
+          48.1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "property": "Closing",
+      "duration": 191,
+      "delay": 0,
+      "easing": "recorded",
+      "from": "opacity 1, scale 1",
+      "to": "opacity 0.0104, scale 0.98",
+      "frames": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          7.5,
+          1,
+          0.99637
+        ],
+        [
+          16,
+          1,
+          0.99393
+        ],
+        [
+          24.8,
+          1,
+          0.99135
+        ],
+        [
+          32.9,
+          0.9114,
+          0.98
+        ],
+        [
+          40.8,
+          0.7446,
+          0.98
+        ],
+        [
+          48.2,
+          0.5901,
+          0.98
+        ],
+        [
+          57.6,
+          0.4785,
+          0.98
+        ],
+        [
+          66.2,
+          0.3674,
+          0.98
+        ],
+        [
+          74.6,
+          0.2892,
+          0.98
+        ],
+        [
+          82.5,
+          0.2274,
+          0.98
+        ],
+        [
+          90.6,
+          0.1788,
+          0.98
+        ],
+        [
+          99.2,
+          0.1443,
+          0.98
+        ],
+        [
+          107.5,
+          0.1134,
+          0.98
+        ],
+        [
+          116.1,
+          0.0891,
+          0.98
+        ],
+        [
+          124.3,
+          0.07,
+          0.98
+        ],
+        [
+          132.6,
+          0.0549,
+          0.98
+        ],
+        [
+          140.9,
+          0.0432,
+          0.98
+        ],
+        [
+          149.2,
+          0.0339,
+          0.98
+        ],
+        [
+          157.6,
+          0.0266,
+          0.98
+        ],
+        [
+          165.9,
+          0.0209,
+          0.98
+        ],
+        [
+          174.2,
+          0.0169,
+          0.98
+        ],
+        [
+          182.8,
+          0.0132,
+          0.98
+        ],
+        [
+          190.9,
+          0.0104,
+          0.98
+        ]
+      ]
+    }
+  ]
+}

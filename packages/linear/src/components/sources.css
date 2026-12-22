@@ -1,12 +1,26 @@
 [data-style="linear"] {
   .ui-sources {
+    --sources-bg: var(--surface-bg);
+    --sources-border: var(--surface-border);
+    --sources-hover: lch(94.5% 0 282);
+    --sources-text: var(--surface-text);
+    --sources-text-muted: var(--surface-text-muted);
+
     display: flex;
     flex-direction: column;
     min-width: 0;
     color: var(--text-tertiary);
     font-family: inherit;
-    font-size: var(--font-size-small);
-    line-height: 1.5;
+    font-size: var(--font-size-mini);
+    line-height: 18px;
+  }
+
+  &[data-theme="dark"] .ui-sources {
+    --sources-bg: lch(16.433% 1.3 272);
+    --sources-border: lch(29.393% 2.38 272);
+    --sources-hover: lch(18.232% 1.75 272);
+    --sources-text: lch(91.554% 1.65 272);
+    --sources-text-muted: lch(66.215% 1.65 272);
   }
 
   .ui-sources-trigger {
@@ -16,30 +30,30 @@
     align-self: flex-start;
     gap: 6px;
     max-width: 100%;
-    height: 24px;
-    margin: 0 0 0 -6px;
-    padding: 0 6px;
+    margin: 0;
+    padding: 2px 6px;
     border: none;
     border-radius: 6px;
     background-color: transparent;
     color: var(--text-tertiary);
     font: inherit;
+    font-weight: 400;
     text-align: start;
     user-select: none;
     cursor: default;
-    transition:
-      background-color var(--speed-highlight-fade-out),
-      color var(--speed-highlight-fade-out);
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
     }
 
+    &[data-open] {
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+
     @media (hover: hover) {
       &:hover {
-        background-color: var(--fill-subtle);
-        color: var(--text-secondary);
-        transition-duration: var(--speed-highlight-fade-in);
+        background-color: var(--bg-secondary);
       }
     }
   }
@@ -47,7 +61,6 @@
   .ui-sources-icon {
     display: flex;
     flex-shrink: 0;
-    color: var(--text-quaternary);
 
     & svg {
       width: 14px;
@@ -61,103 +74,91 @@
     white-space: nowrap;
   }
 
+  /* Linear's pill has no chevron: it opens its list the way a menu does. */
   .ui-sources-chevron {
-    width: 8px;
-    height: 8px;
-    flex-shrink: 0;
-    margin-left: -1px;
-    background-color: var(--text-quaternary);
-    clip-path: polygon(25% 12%, 85% 50%, 25% 88%);
-    transition: transform var(--speed-quick) ease-in-out;
-
-    & path {
-      display: none;
-    }
-
-    [data-open] > & {
-      transform: rotate(90deg);
-    }
+    display: none;
   }
 
   .ui-sources-content {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    height: var(--collapsible-panel-height);
-    padding: 6px 1px 1px;
-    overflow: hidden;
+    margin-top: 4px;
+    padding: 4px;
+    border: 0.5px solid var(--sources-border);
+    border-radius: 8px;
+    background-color: var(--sources-bg);
+    box-shadow: var(--shadow-dialog);
+    transform-origin: top left;
     transition:
-      height var(--duration-spring-collapse) var(--ease-spring-collapse),
-      padding-block var(--duration-spring-collapse) var(--ease-spring-collapse);
+      opacity var(--duration-spring-menu-open-opacity) var(--ease-spring-menu-open-opacity),
+      scale var(--duration-spring-popover-open-scale) var(--ease-spring-popover-open-scale);
 
     &[data-starting-style],
     &[data-ending-style] {
-      height: 0;
-      padding-block: 0;
+      opacity: 0;
+      scale: 0.98;
+    }
+
+    &[data-ending-style] {
+      transition:
+        opacity var(--duration-spring-popover-close) var(--ease-spring-popover-close-opacity),
+        scale var(--duration-spring-popover-close-scale) var(--ease-spring-popover-close-scale);
     }
   }
 
   .ui-sources-source {
     box-sizing: border-box;
-    display: flex;
-    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) 14px;
     align-items: center;
-    gap: 8px;
+    gap: 2px 6px;
     min-width: 0;
-    height: 36px;
-    padding: 0 10px;
-    border-radius: var(--radius-control);
-    background-color: var(--card-bg);
-    box-shadow: 0 0 0 0.5px var(--card-ring);
-    color: var(--text-secondary);
+    padding: 6px;
+    border-radius: 8px;
+    color: var(--sources-text-muted);
+    font-weight: var(--font-weight-normal);
+    line-height: normal;
     text-decoration: none;
     outline: none;
-    transition:
-      background-color var(--speed-highlight-fade-out),
-      box-shadow var(--speed-highlight-fade-out);
+    transition: color 0.15s;
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--button-secondary-bg-hover);
-        box-shadow: 0 0 0 0.5px var(--chip-ring-hover);
-        transition-duration: var(--speed-highlight-fade-in);
+        background-color: var(--sources-hover);
+        transition: none;
       }
     }
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
-      outline-offset: 1px;
     }
   }
 
   .ui-sources-source-icon {
     display: flex;
-    flex-shrink: 0;
-    color: var(--text-tertiary);
 
     & svg,
     & img {
-      width: 16px;
-      height: 16px;
+      width: 12px;
+      height: 12px;
     }
   }
 
   .ui-sources-source-title {
-    flex-shrink: 1;
+    grid-row: 2;
+    grid-column: 1 / -1;
     min-width: 0;
     overflow: hidden;
-    color: var(--text-primary);
-    font-weight: var(--font-weight-medium);
+    color: var(--sources-text);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .ui-sources-source-description {
-    flex: 1;
+    grid-column: 2;
     min-width: 0;
     overflow: hidden;
-    color: var(--text-tertiary);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -172,21 +173,18 @@
   }
 
   .ui-sources-source-arrow {
+    grid-row: 1;
+    grid-column: 3;
     width: 14px;
     height: 14px;
-    flex-shrink: 0;
-    margin-left: auto;
-    color: var(--text-quaternary);
-    transition: color var(--speed-highlight-fade-out);
 
-    .ui-sources-source:hover > & {
-      color: var(--text-secondary);
-      transition-duration: var(--speed-highlight-fade-in);
+    & path {
+      transform: translate(-1.6px, -1.6px) scale(1.2);
+      stroke-width: 1.25;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-sources-chevron,
     .ui-sources-content {
       transition: none;
     }

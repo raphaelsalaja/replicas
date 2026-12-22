@@ -24,6 +24,16 @@
       background-color: var(--accent);
     }
 
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--switch-bg-hover);
+
+        &[data-checked] {
+          background-color: var(--accent-hover);
+        }
+      }
+    }
+
     &[data-disabled] {
       opacity: 0.5;
     }

@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://cloud.laravel.com/mcp",
-  "capturedAt": "2026-11-24T13:24:32.768Z",
+  "capturedAt": "2026-12-18T09:02:20.810Z",
   "parts": {
     "Frame": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(249, 249, 251, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(96, 100, 108, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,193 @@
       },
       "fonts": [
         "Inter Medium"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Terminal",
+          "lines": 1,
+          "x": 17,
+          "y": 14,
+          "width": 54.27,
+          "height": 16,
+          "styles": {
+            "color": "rgba(28, 32, 36, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "18.5714px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "claude",
+          "lines": 1,
+          "x": 17,
+          "y": 42.56,
+          "width": 46.81,
+          "height": 17,
+          "styles": {
+            "color": "rgba(14, 124, 155, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss01\", \"ss02\", \"ss03\", \"ss05\", \"zero\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "mcp",
+          "lines": 1,
+          "x": 71.63,
+          "y": 42.56,
+          "width": 23.41,
+          "height": 17,
+          "styles": {
+            "color": "rgba(31, 157, 87, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss01\", \"ss02\", \"ss03\", \"ss05\", \"zero\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "add",
+          "lines": 1,
+          "x": 102.84,
+          "y": 42.56,
+          "width": 23.41,
+          "height": 17,
+          "styles": {
+            "color": "rgba(31, 157, 87, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss01\", \"ss02\", \"ss03\", \"ss05\", \"zero\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "--transport",
+          "lines": 1,
+          "x": 134.06,
+          "y": 42.56,
+          "width": 85.81,
+          "height": 17,
+          "styles": {
+            "color": "rgba(31, 157, 87, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss01\", \"ss02\", \"ss03\", \"ss05\", \"zero\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "http",
+          "lines": 1,
+          "x": 227.69,
+          "y": 42.56,
+          "width": 31.2,
+          "height": 17,
+          "styles": {
+            "color": "rgba(31, 157, 87, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss01\", \"ss02\", \"ss03\", \"ss05\", \"zero\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "laravel-cloud",
+          "lines": 1,
+          "x": 266.7,
+          "y": 42.56,
+          "width": 101.41,
+          "height": 17,
+          "styles": {
+            "color": "rgba(31, 157, 87, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss01\", \"ss02\", \"ss03\", \"ss05\", \"zero\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "https://cloud.laravel.com/mcp",
+          "lines": 1,
+          "x": 375.92,
+          "y": 42.56,
+          "width": 226.2,
+          "height": 17,
+          "styles": {
+            "color": "rgba(31, 157, 87, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss01\", \"ss02\", \"ss03\", \"ss05\", \"zero\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     },
     "Title": {
@@ -112,6 +302,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(28, 32, 36, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -122,6 +314,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

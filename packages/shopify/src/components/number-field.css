@@ -71,7 +71,6 @@
     font-family: inherit;
     font-size: var(--p-font-size-body-medium);
     letter-spacing: var(--p-font-letter-spacing-body-medium);
-    font-variant-numeric: tabular-nums;
     text-align: center;
     outline: none;
 
@@ -126,6 +125,66 @@
     & svg {
       width: 12px;
       height: 12px;
+    }
+  }
+
+  /* With a mouse or on a wide screen, Polaris stacks small chevrons at the field's end instead. */
+  @media (min-width: 48rem), (pointer: fine) {
+    .ui-number-field {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .ui-number-field-group {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: repeat(2, var(--p-height-300));
+      align-content: center;
+      gap: 0 var(--p-space-300);
+      padding: 0 var(--p-space-100) 0 var(--p-space-300);
+    }
+
+    .ui-number-field-input {
+      grid-row: 1 / -1;
+      grid-column: 1;
+      align-self: center;
+      width: auto;
+      height: var(--p-height-500);
+      padding: 0;
+      text-align: start;
+    }
+
+    .ui-number-field-stepper {
+      grid-column: 2;
+      width: var(--p-width-500);
+      height: var(--p-height-300);
+      border-radius: 0;
+      overflow: visible;
+
+      & path {
+        stroke-width: 1.125;
+        stroke-linejoin: round;
+      }
+    }
+
+    .ui-number-field-stepper[data-slot="number-input-increment"] {
+      grid-row: 1;
+      border-start-start-radius: var(--p-border-radius-control-inner);
+      border-start-end-radius: var(--p-border-radius-control-inner);
+
+      & path {
+        d: path("M9.19 7.69 6 4.31 2.81 7.69");
+      }
+    }
+
+    .ui-number-field-stepper[data-slot="number-input-decrement"] {
+      grid-row: 2;
+      border-end-start-radius: var(--p-border-radius-control-inner);
+      border-end-end-radius: var(--p-border-radius-control-inner);
+
+      & path {
+        d: path("M9.19 5.06 6 8.44 2.81 5.06");
+      }
     }
   }
 }

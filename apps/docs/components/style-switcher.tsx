@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
-import { Toggle, ToggleGroup } from "@replicas/ui";
+import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { useId } from "react";
 import { type StyleId, styleIds, styles } from "@/lib/styles";
 import { styleTiles } from "./style-tiles";
@@ -10,7 +10,6 @@ import { CheckIcon, ChevronUpDownIcon } from "./icons";
 import { useDocsPath } from "./nav-link";
 import { useStyle } from "./style-provider";
 
-// An image, so the selected style's button and menu rules for svg icons never reach into the tile.
 export function StyleIcon({ id }: { id: StyleId }) {
   return <img className="style-icon" src={`data:image/svg+xml,${encodeURIComponent(styleTiles[id])}`} alt="" />;
 }
@@ -33,23 +32,23 @@ export function StylePicker() {
         Select your style
       </span>
       <Menu>
-        <MenuTrigger className="ui-button docs-button style-picker" data-variant="secondary" data-size="medium" aria-labelledby={`${id}-label ${id}-value`}>
+        <MenuTrigger className="docs-button style-picker" aria-labelledby={`${id}-label ${id}-value`}>
           <StyleIcon id={style} />
           <span className="style-picker-value" id={`${id}-value`}>
             {styles[style].name}
           </span>
           <ChevronUpDownIcon />
         </MenuTrigger>
-        <MenuContent className="ui-menu-popup menu style-menu" sideOffset={6} align="start">
+        <MenuContent className="menu style-menu" sideOffset={6} align="start">
           {styleIds.map((option) => (
             <MenuItem
               key={option}
-              className="ui-menu-item menu-item"
+              className="menu-item"
               aria-current={option === style ? "true" : undefined}
               onClick={() => option !== style && switchStyle(option, path)}
             >
               <StyleIcon id={option} />
-              <span className="ui-menu-label menu-item-label">{styles[option].name}</span>
+              {styles[option].name}
               {option === style && <CheckIcon />}
             </MenuItem>
           ))}
@@ -101,7 +100,7 @@ export function ThemeSwitch() {
       onValueChange={(value: string[]) => value[0] && setThemeChoice(value[0] as ThemeChoice)}
     >
       {choices.map(({ value, label }) => (
-        <Toggle key={value} size="small" value={value}>
+        <Toggle key={value} className="docs-toggle" data-choice={value} value={value}>
           {label}
         </Toggle>
       ))}

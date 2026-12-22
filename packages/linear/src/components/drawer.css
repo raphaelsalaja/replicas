@@ -1,49 +1,59 @@
+/* The kit slides the drawer and fades its backdrop itself, with this spring. */
 [data-style="linear"] {
+  --drawer-response: 0.305;
+  --drawer-damping: 0.94;
+
   .ui-drawer-backdrop {
     position: fixed;
     inset: 0;
     background-color: var(--overlay);
-    opacity: var(--drawer-dim);
-    transition: opacity var(--duration-spring-sidebar) var(--ease-spring-sidebar);
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-    }
-
-    &[data-dragging] {
-      transition-duration: 0s;
-    }
   }
 
   .ui-drawer-popup {
+    --drawer-ring: lch(89.84% 0 282);
+
     box-sizing: border-box;
-    width: 420px;
-    max-width: calc(100% - 2 * 8px);
-    height: calc(100% - 2 * 8px);
-    margin: 8px;
-    padding: 0.5px;
+    width: 378px;
+    max-width: 100%;
+    height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border-radius: var(--radius-dialog);
-    background-color: var(--dialog-bg);
-    box-shadow: var(--shadow-dialog);
+    border-radius: 12px 0 0 12px;
+    background-color: var(--bg-primary);
+    box-shadow:
+      0 0 0 0.5px var(--drawer-ring),
+      var(--shadow-dialog);
     color: var(--dialog-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transition: transform var(--duration-spring-sidebar) var(--ease-spring-sidebar);
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      transform: translateX(calc(100% + 8px));
-    }
 
     &[data-dragging] {
-      transition-duration: 0s;
       user-select: none;
     }
+
+    &[data-side="left"] {
+      border-radius: 0 12px 12px 0;
+    }
+
+    &:is([data-side="top"], [data-side="bottom"]) {
+      width: 100%;
+      height: auto;
+      max-height: calc(100% - 48px);
+    }
+
+    &[data-side="top"] {
+      border-radius: 0 0 12px 12px;
+    }
+
+    &[data-side="bottom"] {
+      border-radius: 12px 12px 0 0;
+    }
+  }
+
+  &[data-theme="dark"] .ui-drawer-popup {
+    --drawer-ring: lch(18.48% 1.48 272);
   }
 
   .ui-drawer-title {

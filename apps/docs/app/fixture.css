@@ -1,0 +1,37 @@
+@layer ui-sdk;
+@import "./preview.css";
+
+/* Fidelity fixtures render one component on its style's own page colour, with no docs chrome. */
+:root {
+  --docs-border: var(--surface-border);
+  --docs-radius-lg: var(--radius-menu);
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 24px;
+
+  &[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-regular);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fixture {
+  box-sizing: content-box;
+  width: 48rem;
+  min-height: 100dvh;
+  padding: 64px 48px 96px;
+  font-size: 1rem;
+}

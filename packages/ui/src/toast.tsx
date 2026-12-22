@@ -6,6 +6,7 @@ import { createContext, type ReactNode, use, useState } from "react";
 type ToastOptions = {
   title: string;
   description?: string;
+  icon?: ReactNode;
   actionProps?: { children?: ReactNode };
 };
 
@@ -21,6 +22,7 @@ function Provider({ children }: { children: ReactNode }) {
     add: (toast) => {
       toaster(toast.title, {
         description: toast.description,
+        data: toast.icon,
         action: toast.actionProps?.children ? { label: toast.actionProps.children } : undefined,
       });
     },
@@ -30,9 +32,10 @@ function Provider({ children }: { children: ReactNode }) {
     <Context value={manager}>
       {children}
       <ToastRegion toaster={toaster} className="ui-toast-viewport">
-        {() => (
+        {({ data: icon }: { data?: unknown }) => (
           <SdkToast className="ui-toast">
             <div className="ui-toast-content">
+              {icon ? <span className="ui-toast-icon">{icon as ReactNode}</span> : null}
               <div className="ui-toast-text">
                 <ToastTitle className="ui-toast-title" />
                 <ToastDescription className="ui-toast-description" />

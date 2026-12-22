@@ -3,17 +3,17 @@
   "slug": "dialog",
   "state": "open",
   "theme": "dark",
-  "source": "https://linear.app/$LINEAR_WORKSPACE/my-issues/assigned",
-  "capturedAt": "2026-11-22T01:55:00.000Z",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-19T22:08:05.495Z",
   "parts": {
     "Popup": {
       "box": {
         "width": 750,
-        "height": 262
+        "height": 225
       },
       "styles": {
         "width": "750px",
-        "height": "262px",
+        "height": "225px",
         "min-height": "auto",
         "padding-top": "0.5px",
         "padding-right": "0.5px",
@@ -37,6 +37,7 @@
         "border-top-right-radius": "21px",
         "border-bottom-right-radius": "21px",
         "border-bottom-left-radius": "21px",
+        "corner-shape": "superellipse(1)",
         "outline-width": "3px",
         "outline-style": "none",
         "outline-color": "rgba(228, 229, 231, 1)",
@@ -44,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0.1) 0px 4px 40px 0px, rgba(0, 0, 0, 0.125) 0px 3px 20px 0px, rgba(0, 0, 0, 0.125) 0px 3px 12px 0px, rgba(0, 0, 0, 0.125) 0px 2px 8px 0px, rgba(0, 0, 0, 0.125) 0px 1px 1px 0px",
         "background-color": "rgba(26, 26, 27, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(228, 229, 231, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -54,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -64,7 +68,465 @@
         "transition-delay": "0s"
       },
       "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(2.595 0.4 272)",
+      "marks": []
+    },
+    "Ring": {
+      "box": {
+        "width": 750,
+        "height": 225
+      },
+      "styles": {
+        "width": "750px",
+        "height": "225px",
+        "min-height": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0.5px",
+        "border-right-width": "0.5px",
+        "border-bottom-width": "0.5px",
+        "border-left-width": "0.5px",
+        "border-top-style": "solid",
+        "border-right-style": "solid",
+        "border-bottom-style": "solid",
+        "border-left-style": "solid",
+        "border-top-color": "rgba(52, 53, 56, 1)",
+        "border-right-color": "rgba(52, 53, 56, 1)",
+        "border-bottom-color": "rgba(52, 53, 56, 1)",
+        "border-left-color": "rgba(52, 53, 56, 1)",
+        "border-top-left-radius": "21px",
+        "border-top-right-radius": "21px",
+        "border-bottom-right-radius": "21px",
+        "border-bottom-left-radius": "21px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(228, 229, 231, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
+        "color": "rgba(228, 229, 231, 1)",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 0,
+        "text": false
+      },
       "fonts": []
     }
-  }
+  },
+  "motion": [
+    {
+      "property": "Opening",
+      "duration": 311,
+      "delay": 0,
+      "easing": "recorded",
+      "from": "opacity 0, scale 0.95",
+      "to": "opacity 1, scale 1",
+      "frames": [
+        [
+          0,
+          0,
+          0.95
+        ],
+        [
+          3.4,
+          0,
+          0.95009
+        ],
+        [
+          17,
+          0.065,
+          0.95076
+        ],
+        [
+          19.5,
+          0.1409,
+          0.95635
+        ],
+        [
+          27.9,
+          0.232,
+          0.95739
+        ],
+        [
+          36.2,
+          0.3248,
+          0.9618
+        ],
+        [
+          44.5,
+          0.4155,
+          0.96688
+        ],
+        [
+          52.8,
+          0.4994,
+          0.97121
+        ],
+        [
+          63.1,
+          0.5767,
+          0.97523
+        ],
+        [
+          72.2,
+          0.6434,
+          0.98012
+        ],
+        [
+          81.3,
+          0.7009,
+          0.98355
+        ],
+        [
+          88.7,
+          0.7514,
+          0.98649
+        ],
+        [
+          95.2,
+          0.7943,
+          0.98845
+        ],
+        [
+          136.8,
+          0.8309,
+          0.99016
+        ],
+        [
+          152.7,
+          0.9388,
+          0.99634
+        ],
+        [
+          162.7,
+          0.9506,
+          0.99755
+        ],
+        [
+          167.8,
+          0.9598,
+          0.99811
+        ],
+        [
+          171.1,
+          0.9675,
+          0.99834
+        ],
+        [
+          178.1,
+          0.9739,
+          0.9985
+        ],
+        [
+          186.3,
+          0.9791,
+          0.99875
+        ],
+        [
+          194.6,
+          0.9833,
+          0.99899
+        ],
+        [
+          203.9,
+          0.9865,
+          0.99918
+        ],
+        [
+          211.3,
+          0.9891,
+          0.99935
+        ],
+        [
+          220.4,
+          0.9913,
+          0.99948
+        ],
+        [
+          227.9,
+          0.9931,
+          0.99959
+        ],
+        [
+          236.2,
+          0.9945,
+          0.99966
+        ],
+        [
+          244.5,
+          0.9956,
+          0.99973
+        ],
+        [
+          252.8,
+          0.9965,
+          0.99979
+        ],
+        [
+          261.2,
+          0.9972,
+          0.99983
+        ],
+        [
+          269.5,
+          0.9977,
+          0.99986
+        ],
+        [
+          277.9,
+          0.9982,
+          0.99989
+        ],
+        [
+          286.2,
+          0.9986,
+          0.99991
+        ],
+        [
+          294.5,
+          0.9995,
+          0.99993
+        ],
+        [
+          303,
+          1,
+          0.99995
+        ],
+        [
+          311.1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "property": "Closing",
+      "duration": 315,
+      "delay": 0,
+      "easing": "recorded",
+      "from": "opacity 1, scale 1",
+      "to": "opacity 0, scale 0.95005",
+      "frames": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          26.8,
+          0.926,
+          0.99606
+        ],
+        [
+          29.5,
+          0.8602,
+          0.99415
+        ],
+        [
+          37.9,
+          0.7691,
+          0.9926
+        ],
+        [
+          46.3,
+          0.6741,
+          0.9882
+        ],
+        [
+          56.5,
+          0.5645,
+          0.98313
+        ],
+        [
+          64.4,
+          0.4866,
+          0.97776
+        ],
+        [
+          72.8,
+          0.4112,
+          0.97383
+        ],
+        [
+          81.2,
+          0.3443,
+          0.97029
+        ],
+        [
+          89.5,
+          0.2883,
+          0.9668
+        ],
+        [
+          97.8,
+          0.2403,
+          0.96412
+        ],
+        [
+          106.2,
+          0.1989,
+          0.96181
+        ],
+        [
+          114.5,
+          0.1633,
+          0.95961
+        ],
+        [
+          122.8,
+          0.1336,
+          0.95797
+        ],
+        [
+          131.1,
+          0.1095,
+          0.95659
+        ],
+        [
+          139.5,
+          0.0896,
+          0.9553
+        ],
+        [
+          147.9,
+          0.0729,
+          0.95435
+        ],
+        [
+          156.1,
+          0.059,
+          0.95357
+        ],
+        [
+          164.5,
+          0.0476,
+          0.95285
+        ],
+        [
+          172.9,
+          0.0385,
+          0.95232
+        ],
+        [
+          181.1,
+          0.0312,
+          0.95189
+        ],
+        [
+          189.5,
+          0.0252,
+          0.9515
+        ],
+        [
+          197.9,
+          0.0201,
+          0.95122
+        ],
+        [
+          206.1,
+          0.0161,
+          0.95099
+        ],
+        [
+          214.5,
+          0.0129,
+          0.9508
+        ],
+        [
+          222.8,
+          0.0104,
+          0.95063
+        ],
+        [
+          231.2,
+          0.0083,
+          0.95051
+        ],
+        [
+          239.5,
+          0.0067,
+          0.95039
+        ],
+        [
+          247.8,
+          0.0053,
+          0.95032
+        ],
+        [
+          256.3,
+          0.0042,
+          0.95026
+        ],
+        [
+          263.3,
+          0.0034,
+          0.9502
+        ],
+        [
+          273.1,
+          0.0027,
+          0.95017
+        ],
+        [
+          281,
+          0.0022,
+          0.95013
+        ],
+        [
+          289.9,
+          0.0017,
+          0.9501
+        ],
+        [
+          298.2,
+          0.0014,
+          0.95008
+        ],
+        [
+          306.3,
+          0.0003,
+          0.95007
+        ],
+        [
+          314.5,
+          0,
+          0.95005
+        ]
+      ]
+    }
+  ]
 }

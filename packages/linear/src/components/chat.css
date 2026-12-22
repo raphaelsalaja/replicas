@@ -1,17 +1,24 @@
 [data-style="linear"] {
   .ui-chat {
+    --chat-latest-bg: lch(100% 0 282);
+    --chat-latest-ring: lch(0% 0 0 / 0.088);
+
     position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-height: 0;
     overflow: hidden;
-    border-radius: var(--radius-menu);
-    background-color: var(--card-bg);
-    box-shadow:
-      0 0 0 0.5px var(--card-ring),
-      var(--shadow-low);
+    border: 0.5px solid var(--composer-border);
+    border-radius: 10px;
+    background-color: var(--composer-bg);
+    box-shadow: var(--shadow-low);
     font-family: inherit;
+  }
+
+  &[data-theme="dark"] .ui-chat {
+    --chat-latest-bg: lch(13.861% 1.043 272);
+    --chat-latest-ring: lch(100% 0 0 / 0.143);
   }
 
   .ui-chat-header {
@@ -20,9 +27,10 @@
     flex-shrink: 0;
     align-items: center;
     gap: 2px;
-    min-height: 44px;
-    padding: 0 8px 0 16px;
-    border-bottom: 0.5px solid var(--border-secondary);
+    height: 44px;
+    padding: 0 10px 0 16px;
+    border-bottom: 0.5px solid var(--composer-border);
+    background-color: var(--composer-bg);
 
     & .ui-button[data-variant="ghost"] {
       border-color: transparent;
@@ -35,10 +43,10 @@
     min-width: 0;
     margin: 0;
     overflow: hidden;
-    color: var(--text-primary);
+    color: var(--surface-text-strong);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    line-height: 20px;
+    line-height: normal;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -96,50 +104,67 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 36px;
     padding: 20px 20px 24px;
+
+    /* The row of actions sits in the gap under its message. */
+    & > .ui-message:has(> .ui-message-actions):not(:last-child) {
+      margin-bottom: -30px;
+    }
   }
 
   .ui-chat-scroll-button {
-    position: absolute;
-    bottom: 12px;
-    left: 50%;
+    z-index: 1;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 28px;
+    align-self: center;
+    gap: 6px;
+    min-width: 28px;
     height: 28px;
-    margin: 0;
-    padding: 0;
-    border: 0.5px solid var(--surface-border);
-    border-radius: var(--radius-rounded);
-    background-color: var(--surface-bg);
-    box-shadow: var(--shadow-menu);
-    color: var(--text-tertiary);
+    margin: -40px 0 12px;
+    padding: 0 6.5px;
+    border: 0.5px solid var(--dialog-border);
+    border-radius: 15px;
+    background-color: var(--chat-latest-bg);
+    box-shadow:
+      0 0 0 0.5px var(--chat-latest-ring),
+      var(--shadow-low);
+    color: var(--dialog-text);
+    font-family: inherit;
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
     cursor: default;
-    translate: -50% 0;
     transition:
+      border var(--speed-highlight-fade-out),
       background-color var(--speed-highlight-fade-out),
-      color var(--speed-highlight-fade-out);
+      color var(--speed-highlight-fade-out),
+      opacity var(--speed-highlight-fade-out);
     animation: linear-chat-scroll-in var(--duration-spring-menu-open) var(--ease-spring-menu-open);
 
     & svg {
       width: 14px;
       height: 14px;
+      color: var(--dialog-text-muted);
+    }
+
+    &:has(> span) {
+      padding: 0 10px 0 8px;
     }
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--surface-highlight);
-        color: var(--text-primary);
+        background-color: var(--dialog-ghost-hover);
+        box-shadow:
+          0 0 0 0.5px var(--dialog-ring-hover),
+          var(--shadow-low);
         transition-duration: var(--speed-highlight-fade-in);
       }
     }
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
-      outline-offset: 2px;
     }
   }
 

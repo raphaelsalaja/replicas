@@ -4,7 +4,7 @@
   "state": "danger-outline-hover",
   "theme": "light",
   "source": "https://cloud.laravel.com/org/$LARAVEL_ORG/settings/general",
-  "capturedAt": "2026-11-22T18:10:48.503Z",
+  "capturedAt": "2026-12-18T04:33:50.205Z",
   "parts": {
     "Button": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(202, 36, 77, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,46 @@
       },
       "fonts": [
         "Inter Medium"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 13,
+          "y": 7.38,
+          "width": 16,
+          "height": 17.13,
+          "styles": {
+            "ink": "rgba(229, 70, 102, 1)",
+            "opacity": "1"
+          },
+          "shape": "000069960000111572284111898888888897190000000190091030120290082082370270082082370370083082370470063072260460064000000550055111111640028998998820",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" data-slot=\"icon\" style=\"fill: none; stroke: rgb(229, 70, 102); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round;\"><path d=\"M4.75 6.5L5.72041 20.32C5.7572 20.8439 6.19286 21.25 6.71796 21.25H17.282C17.8071 21.25 18.2428 20.8439 18.2796 20.32L19.25 6.5M3.25 5.75H20.75M8.5246 5.58289C8.73079 3.84652 10.2081 2.5 12 2.5C13.7919 2.5 15.2692 3.84652 15.4754 5.58289M10 10.5V16.25M14 10.5V16.25\" style=\"fill: none; stroke: rgb(229, 70, 102); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; d: path(&quot;M 4.75 6.5 L 5.72041 20.32 C 5.7572 20.8439 6.19286 21.25 6.71796 21.25 H 17.282 C 17.8071 21.25 18.2428 20.8439 18.2796 20.32 L 19.25 6.5 M 3.25 5.75 H 20.75 M 8.5246 5.58289 C 8.73079 3.84652 10.2081 2.5 12 2.5 C 13.7919 2.5 15.2692 3.84652 15.4754 5.58289 M 10 10.5 V 16.25 M 14 10.5 V 16.25&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Delete organization",
+          "lines": 1,
+          "x": 37,
+          "y": 7,
+          "width": 130.97,
+          "height": 17,
+          "styles": {
+            "color": "rgba(202, 36, 77, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

@@ -16,7 +16,7 @@ function Item({ className, icon, children, ...props }: ItemProps) {
           {icon}
         </span>
       ) : null}
-      {children as ReactNode}
+      <span className="ui-suggestion-label">{children as ReactNode}</span>
     </SdkButton>
   );
 }

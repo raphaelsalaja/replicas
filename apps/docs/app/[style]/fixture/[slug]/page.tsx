@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Examples } from "@/components/examples";
 import { Fixture } from "@/components/fixture";
 import { LazyDemo, LazyExample, LazySpecimen } from "@/components/lazy-demo";
+import { Preview } from "@/components/preview";
 import { StyleScope } from "@/components/style-scope";
 import { getComponents, getExamples } from "@/lib/docs";
 import { anchor, hasFeature } from "@/lib/manifests";
@@ -9,7 +10,7 @@ import type { StyleId } from "@/lib/styles";
 
 export const dynamicParams = false;
 
-export const metadata: Metadata = { title: "Fixture", robots: { index: false } };
+export const metadata: Metadata = { title: "Fixture · Replicas", robots: { index: false } };
 
 export async function generateStaticParams() {
   return (await getComponents()).map(({ slug }) => ({ slug }));
@@ -30,9 +31,9 @@ export default async function FixturePage({ params, searchParams }: PageProps<"/
     return (
       <main className="fixture" data-page="">
         <div className="example" id="demo">
-          <div className="demo-stage">
+          <Preview style={style as StyleId}>
             <LazyDemo slug={slug} />
-          </div>
+          </Preview>
         </div>
         <Examples slug={slug} statics={statics} code={false} />
       </main>

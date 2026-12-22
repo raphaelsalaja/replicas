@@ -4,7 +4,7 @@ import { type CSSProperties, type ReactNode, useState } from "react";
 import type { Brand, Logo } from "@/lib/brand";
 import { type FoundationSlug, foundationPages } from "@/lib/foundation-pages";
 import type { Motion, Token, TokenGroup, Typography } from "@/lib/foundations";
-import { styles, type StyleId, type Theme } from "@/lib/styles";
+import { styles, type StyleId } from "@/lib/styles";
 import { PageActions } from "./agent-actions";
 import { CodeBlock } from "./code-block";
 import { PageHeader } from "./page-header";
@@ -26,60 +26,71 @@ type Section = { id: string; title: string; body: ReactNode; children?: { id: st
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog";
 const label = (name: string) => name.replace(/^--/, "");
-const valueOf = (token: Token, theme: Theme) => token[theme];
 
 function family(value: string) {
   return value.split(",")[0].replace(/["']/g, "").trim();
 }
 
-function TokenMeta({ token, theme }: { token: Token; theme: Theme }) {
+function TokenMeta({ token }: { token: Token }) {
   return (
     <div className="token-meta">
       <code className="token-name">{label(token.name)}</code>
-      <span className="token-value">{valueOf(token, theme)}</span>
+      {token.light === token.dark ? (
+        <span className="token-value">{token.light}</span>
+      ) : (
+        <>
+          <span className="token-value light-only">{token.light}</span>
+          <span className="token-value dark-only">{token.dark}</span>
+        </>
+      )}
     </div>
   );
 }
 
-function Swatches({ tokens, theme, large }: { tokens: Token[]; theme: Theme; large?: boolean }) {
+function Swatches({ tokens, large }: { tokens: Token[]; large?: boolean }) {
+  const { style } = useStyle();
   return (
     <div className="swatches" data-large={large || undefined}>
       {tokens.map((token) => (
         <div key={token.name} className="swatch">
-          <div className="swatch-color" style={{ background: `var(${token.name})` }} />
-          <TokenMeta token={token} theme={theme} />
+          <div className="swatch-color" data-style={style}>
+            <span style={{ background: `var(${token.name})` }} />
+          </div>
+          <TokenMeta token={token} />
         </div>
       ))}
     </div>
   );
 }
 
-function Families({ tokens, theme }: { tokens: Token[]; theme: Theme }) {
+function Families({ tokens }: { tokens: Token[] }) {
+  const { style } = useStyle();
   return (
     <div className="foundation-list">
       {tokens.map((token) => (
         <div key={token.name} className="foundation-row">
-          <div className="type-specimen" style={{ fontFamily: `var(${token.name})` }}>
+          <div className="type-specimen" data-style={style} style={{ fontFamily: `var(${token.name})` }}>
             <span className="type-glyphs">Aa</span>
-            <span className="type-family">{family(valueOf(token, theme))}</span>
+            <span className="type-family">{family(token.light)}</span>
             <span className="type-alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</span>
           </div>
-          <TokenMeta token={token} theme={theme} />
+          <TokenMeta token={token} />
         </div>
       ))}
     </div>
   );
 }
 
-function Rows({ tokens, theme, style }: { tokens: Token[]; theme: Theme; style: (name: string) => CSSProperties }) {
+function Rows({ tokens, css }: { tokens: Token[]; css: (name: string) => CSSProperties }) {
+  const { style } = useStyle();
   return (
     <div className="foundation-list">
       {tokens.map((token) => (
         <div key={token.name} className="foundation-row">
-          <p className="type-sample" style={style(token.name)}>
+          <p className="type-sample" data-style={style} style={css(token.name)}>
             {SAMPLE}
           </p>
-          <TokenMeta token={token} theme={theme} />
+          <TokenMeta token={token} />
         </div>
       ))}
     </div>
@@ -194,7 +205,7 @@ function curvePath(value: string) {
 
 const durationMs = (value: string) => Number.parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
 
-function motionSections(motion: Motion, theme: Theme): Section[] {
+function motionSections(motion: Motion, style: StyleId): Section[] {
   const longest = Math.max(...motion.durations.map((token) => durationMs(token.light)), 1);
   const list: (Section | false)[] = [
     motion.easings.length > 0 && {
@@ -204,7 +215,7 @@ function motionSections(motion: Motion, theme: Theme): Section[] {
         <div className="tiles">
           {motion.easings.map((token) => (
             <div key={token.name} className="tile-cell easing-cell">
-              <button type="button" className="easing-stage" aria-label={`Play ${label(token.name)}`}>
+              <button type="button" className="foundation-stage easing-stage" data-style={style} aria-label={`Play ${label(token.name)}`}>
                 <svg viewBox="0 0 120 120" aria-hidden="true">
                   <path className="easing-axis" d="M20 20V100H100" />
                   <path className="easing-curve" d={curvePath(token.light)} />
@@ -213,7 +224,7 @@ function motionSections(motion: Motion, theme: Theme): Section[] {
                   <span className="easing-dot" style={{ transitionTimingFunction: `var(${token.name})` }} />
                 </span>
               </button>
-              <TokenMeta token={token} theme={theme} />
+              <TokenMeta token={token} />
             </div>
           ))}
         </div>
@@ -229,10 +240,11 @@ function motionSections(motion: Motion, theme: Theme): Section[] {
               <div className="duration-track">
                 <span
                   className="duration-bar"
+                  data-style={style}
                   style={{ width: `${(durationMs(token.light) / longest) * 100}%`, animationDuration: `var(${token.name})` }}
                 />
               </div>
-              <TokenMeta token={token} theme={theme} />
+              <TokenMeta token={token} />
             </div>
           ))}
         </div>
@@ -245,7 +257,7 @@ function motionSections(motion: Motion, theme: Theme): Section[] {
         <div className="foundation-list">
           {motion.keyframes.map(({ name, slug, css, animation }) => (
             <div key={name} className="keyframe-row">
-              <button type="button" className="keyframe-stage" aria-label={`Play ${name}`}>
+              <button type="button" className="keyframe-stage" data-style={style} aria-label={`Play ${name}`}>
                 <span className="keyframe-box" style={{ "--preview": animation ?? `${name} 1s ease both` } as CSSProperties} />
               </button>
               <div className="keyframe-detail">
@@ -284,7 +296,7 @@ function motionSections(motion: Motion, theme: Theme): Section[] {
   return list.filter((section): section is Section => Boolean(section));
 }
 
-function brandSections(data: Slice, style: StyleId, theme: Theme): Section[] {
+function brandSections(data: Slice, style: StyleId): Section[] {
   const { name, url } = styles[style];
   const identity = data.identity;
   const slug = (identity?.name ?? name).toLowerCase().replace(/\s+/g, "-");
@@ -297,7 +309,7 @@ function brandSections(data: Slice, style: StyleId, theme: Theme): Section[] {
       body: identity?.wordmark ? (
         <LogoCard logo={identity.wordmark} kind="wordmark" file={`${slug}-wordmark`} />
       ) : (
-        <div className="foundation-stage">
+        <div className="foundation-stage" data-style={style}>
           <span className="wordmark">{identity?.name ?? name}</span>
         </div>
       ),
@@ -309,14 +321,14 @@ function brandSections(data: Slice, style: StyleId, theme: Theme): Section[] {
     },
     identity?.colors.length
       ? { id: "colors", title: "Colors", body: <BrandColors colors={identity.colors} /> }
-      : { id: "core-colors", title: "Core Colors", body: <Swatches tokens={data.brand ?? []} theme={theme} large /> },
+      : { id: "core-colors", title: "Core Colors", body: <Swatches tokens={data.brand ?? []} large /> },
     {
       id: "typefaces",
       title: "Typefaces",
       body: (
         <>
           {identity?.typeface && <p>{identity.typeface} is the brand typeface. The interface uses:</p>}
-          <Families tokens={data.families ?? []} theme={theme} />
+          <Families tokens={data.families ?? []} />
         </>
       ),
     },
@@ -333,10 +345,10 @@ function brandSections(data: Slice, style: StyleId, theme: Theme): Section[] {
   return list.filter((section): section is Section => Boolean(section));
 }
 
-function sections(slug: FoundationSlug, data: Slice, style: StyleId, theme: Theme): Section[] {
+function sections(slug: FoundationSlug, data: Slice, style: StyleId): Section[] {
   switch (slug) {
     case "brand":
-      return brandSections(data, style, theme);
+      return brandSections(data, style);
     case "colors": {
       const groups = data.colors ?? [];
       return [...new Set(groups.map((group) => group.section))].map((section) => {
@@ -348,7 +360,7 @@ function sections(slug: FoundationSlug, data: Slice, style: StyleId, theme: Them
           body: members.map(({ id, title, tokens }) => (
             <div key={id} className="foundation-group">
               <h3 id={id}>{title}</h3>
-              <Swatches tokens={tokens} theme={theme} />
+              <Swatches tokens={tokens} />
             </div>
           )),
         };
@@ -365,14 +377,14 @@ function sections(slug: FoundationSlug, data: Slice, style: StyleId, theme: Them
       ];
       return [
         ...(typography.families.length
-          ? [{ id: "families", title: "Families", body: <Families tokens={typography.families} theme={theme} /> }]
+          ? [{ id: "families", title: "Families", body: <Families tokens={typography.families} /> }]
           : []),
         ...rows
           .filter(([, , tokens]) => tokens.length)
           .map(([id, heading, tokens, css]) => ({
             id,
             title: heading,
-            body: <Rows tokens={tokens} theme={theme} style={css} />,
+            body: <Rows tokens={tokens} css={css} />,
           })),
       ];
     }
@@ -385,8 +397,10 @@ function sections(slug: FoundationSlug, data: Slice, style: StyleId, theme: Them
             <div className="tiles">
               {(data.radius ?? []).map((token) => (
                 <div key={token.name} className="tile-cell">
-                  <div className="radius-tile" style={{ borderRadius: `var(${token.name})` }} />
-                  <TokenMeta token={token} theme={theme} />
+                  <div className="foundation-stage" data-style={style}>
+                    <div className="radius-tile" style={{ borderRadius: `var(${token.name})` }} />
+                  </div>
+                  <TokenMeta token={token} />
                 </div>
               ))}
             </div>
@@ -402,8 +416,10 @@ function sections(slug: FoundationSlug, data: Slice, style: StyleId, theme: Them
             <div className="tiles">
               {(data.shadows ?? []).map((token) => (
                 <div key={token.name} className="tile-cell">
-                  <div className="shadow-tile" style={{ boxShadow: `var(${token.name})` }} />
-                  <TokenMeta token={token} theme={theme} />
+                  <div className="foundation-stage" data-style={style}>
+                    <div className="shadow-tile" style={{ boxShadow: `var(${token.name})` }} />
+                  </div>
+                  <TokenMeta token={token} />
                 </div>
               ))}
             </div>
@@ -411,7 +427,7 @@ function sections(slug: FoundationSlug, data: Slice, style: StyleId, theme: Them
         },
       ];
     case "motion":
-      return data.motion ? motionSections(data.motion, theme) : [];
+      return data.motion ? motionSections(data.motion, style) : [];
   }
 }
 
@@ -428,9 +444,9 @@ export function FoundationView({
   origin: string;
   footer?: ReactNode;
 }) {
-  const { style, theme } = useStyle();
+  const { style } = useStyle();
   const { title, subtitle } = foundationPages[slug];
-  const list = sections(slug, data, style, theme);
+  const list = sections(slug, data, style);
 
   return (
     <>

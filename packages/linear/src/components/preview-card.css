@@ -26,24 +26,25 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    width: 320px;
+    gap: 6px;
+    width: 397px;
     max-width: var(--available-width);
-    padding: 12px 14px;
+    padding: 11px 14px;
     border: 0.5px solid var(--surface-border);
-    border-radius: var(--radius-menu);
+    border-radius: var(--radius-control);
     background-color: var(--surface-bg);
-    box-shadow: var(--shadow-menu);
+    box-shadow: var(--shadow-low);
     color: var(--surface-text);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
+    font-weight: var(--font-weight-normal);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     outline: none;
     transform-origin: var(--transform-origin);
     transition:
       opacity var(--duration-spring-menu-open-opacity) var(--ease-spring-menu-open-opacity),
-      scale var(--duration-spring-menu-open) var(--ease-spring-menu-open);
+      scale var(--duration-spring-popover-open-scale) var(--ease-spring-popover-open-scale);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -54,7 +55,7 @@
     &[data-ending-style] {
       transition:
         opacity var(--duration-spring-popover-close) var(--ease-spring-popover-close-opacity),
-        scale var(--duration-spring-popover-close) var(--ease-spring-popover-close);
+        scale var(--duration-spring-popover-close-scale) var(--ease-spring-popover-close-scale);
     }
   }
 }

@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://cloud.laravel.com/org/$LARAVEL_ORG/usage",
-  "capturedAt": "2026-11-22T18:08:10.921Z",
+  "capturedAt": "2026-12-18T04:23:12.582Z",
   "parts": {
     "Trigger": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(28, 32, 36, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,101 @@
       },
       "fonts": [
         "Inter"
+      ],
+      "ground": "rgb(252, 252, 253)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "button::before",
+          "x": 1,
+          "y": 1,
+          "width": 378,
+          "height": 30,
+          "styles": {
+            "background-color": "rgba(255, 255, 255, 1)",
+            "background-image": "none",
+            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(96, 100, 108, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(96, 100, 108, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(96, 100, 108, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(96, 100, 108, 1)",
+            "border-top-left-radius": "5px",
+            "border-top-right-radius": "5px",
+            "border-bottom-right-radius": "5px",
+            "border-bottom-left-radius": "5px"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Jun 27 - Jul 24",
+          "lines": 1,
+          "x": 12,
+          "y": 7,
+          "width": 100.25,
+          "height": 17,
+          "styles": {
+            "color": "rgba(28, 32, 36, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Free trial",
+          "lines": 1,
+          "x": 120.25,
+          "y": 7,
+          "width": 58.5,
+          "height": 17,
+          "styles": {
+            "color": "rgba(139, 141, 152, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 354,
+          "y": 13.63,
+          "width": 8,
+          "height": 4.75,
+          "styles": {
+            "ink": "rgba(0, 4, 29, 0.45)",
+            "opacity": "1"
+          },
+          "shape": "980000000198984000000688988100001987588600006984188910038970048960078920008995799800001988988100000588984000000188970000000048920000000006600000",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" data-slot=\"icon\" style=\"fill: none; stroke: rgba(0, 5, 29, 0.455); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round;\"><path d=\"M8 10L12 14L16 10\" style=\"fill: none; stroke: rgba(0, 5, 29, 0.455); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; d: path(&quot;M 8 10 L 12 14 L 16 10&quot;);\"/></svg>"
+        }
       ]
     },
     "Chevron": {
@@ -112,6 +210,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(0, 5, 29, 0.455)",
         "font-size": "14px",
         "font-weight": "400",
@@ -122,6 +222,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",

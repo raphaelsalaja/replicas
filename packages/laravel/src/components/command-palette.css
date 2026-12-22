@@ -87,8 +87,13 @@
     outline: none;
   }
 
+  /* Groups are 8px apart, not 16: only the last keeps padding below. */
   .ui-command-palette-group {
-    padding: 8px;
+    padding: 8px 8px 0;
+
+    &:last-child {
+      padding-bottom: 8px;
+    }
   }
 
   .ui-command-palette-group-label {
@@ -118,6 +123,10 @@
     &[data-highlighted] {
       background-color: var(--background-color-hovered);
       color: var(--text-color-strong);
+
+      & .ui-command-palette-icon {
+        color: var(--text-color-icon-strong);
+      }
     }
 
     &[data-disabled] {
@@ -132,7 +141,7 @@
     justify-content: center;
     width: 20px;
     height: 20px;
-    color: var(--text-color-icon-alpha);
+    color: inherit;
 
     & svg {
       width: 20px;

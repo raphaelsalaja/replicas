@@ -4,7 +4,7 @@
   "state": "rest",
   "theme": "light",
   "source": "https://cloud.laravel.com/org/$LARAVEL_ORG/settings/general",
-  "capturedAt": "2026-11-24T12:53:07.891Z",
+  "capturedAt": "2026-12-18T04:15:06.787Z",
   "parts": {
     "Label": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(28, 32, 36, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -72,6 +75,55 @@
       "fonts": [
         "Inter",
         "Inter Medium"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "label",
+          "text": "Organization name",
+          "lines": 1,
+          "x": 0,
+          "y": 1,
+          "width": 128.05,
+          "height": 17,
+          "styles": {
+            "color": "rgba(28, 32, 36, 1)",
+            "font-size": "14px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The name used to identify your organization.",
+          "lines": 1,
+          "x": 0,
+          "y": 25,
+          "width": 276.34,
+          "height": 16,
+          "styles": {
+            "color": "rgba(139, 141, 152, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "18.5714px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

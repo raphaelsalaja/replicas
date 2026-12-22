@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import path from "node:path";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
-import type { Animation, Capture, Fingerprint, Mark, Part, Result, Target, Value } from "./types.ts";
+import type { Animation, Capture, Fingerprint, Frame, Mark, Part, Result, Target, Value } from "./types.ts";
 
 export const title = (value: string) =>
   value
@@ -23,7 +23,8 @@ function tokens(value: string): Token[] {
     else if (match[5] !== undefined) {
       const unit = match[6] ?? "";
       const number = Number(match[5]);
-      out.push(unit === "s" ? { number: number * 1000, unit: "ms" } : { number, unit });
+      // A rem comes through unresolved where an animation's element has left the page, as Radix's closed popups do. Pages keep the 16px root.
+      out.push(unit === "s" ? { number: number * 1000, unit: "ms" } : unit === "rem" ? { number: number * 16, unit: "px" } : { number, unit });
     } else out.push({ text: match[7] });
   }
   return out;
@@ -197,7 +198,27 @@ const lift = (fingerprint: Fingerprint): Fingerprint => {
   const [{ styles }, ...marks] = fingerprint.marks!;
   const [r, g, b, a] = rgba(styles["background-color"]);
   const fill = over([r, g, b, a * Number(styles.opacity ?? 1)], rgba(fingerprint.styles["background-color"]));
-  return { ...fingerprint, styles: { ...fingerprint.styles, "background-color": `rgba(${fill.join(", ")})` }, marks };
+  // A shadow laid over that fill on a layer of the same size, such as a pressed button's inset, is the component's own shadow too.
+  const [next] = marks;
+  const { box } = fingerprint;
+  const shade =
+    next?.kind === "box" &&
+    next.x === 0 &&
+    next.y === 0 &&
+    Math.abs(next.width - box.width) < 0.5 &&
+    Math.abs(next.height - box.height) < 0.5 &&
+    rgba(next.styles["background-color"])[3] === 0 &&
+    (next.styles["background-image"] ?? "none") === "none" &&
+    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(next.styles, side)) &&
+    shadowOf(`${next.styles["box-shadow"]}, ${next.over ?? "none"}`) !== "none"
+      ? shadowOf(`${next.styles["box-shadow"]}, ${next.over ?? "none"}`)
+      : undefined;
+  const shadow = [shadowOf(fingerprint.styles["box-shadow"]), shade ?? "none"].filter((layer) => layer !== "none").join(", ") || "none";
+  return {
+    ...fingerprint,
+    styles: { ...fingerprint.styles, "background-color": `rgba(${fill.join(", ")})`, ...(shade ? { "box-shadow": shadow } : {}) },
+    marks: shade ? marks.slice(1) : marks,
+  };
 };
 
 const family = (font: string) =>
@@ -330,7 +351,7 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
     );
   }
   if (marked) {
-    const [theirs, ours] = [reference.marks!, rebuild.marks!].map((marks) => joinBoxes(joinStripes(joinRuns(marks))));
+    const [theirs, ours] = [reference.marks!, rebuild.marks!].map((marks) => joinLayers(joinBoxes(joinStripes(joinRuns(marks)))));
     const expected = unfold(theirs).filter(shows);
     values.push(...compareMarks(part, expected, unfold(ours, expected).filter(shows)));
   }
@@ -405,6 +426,44 @@ function joinBoxes(marks: Mark[]) {
   return out;
 }
 
+// A field can be drawn as a fill on a layer set inside a bordered box that has no fill of its own, as Laravel Cloud's are.
+// The two paint one box, so they read as one: the border's box, with the layer's fill and shadow.
+function joinLayers(marks: Mark[]) {
+  const out: Mark[] = [];
+  const width = (mark: Mark, side: string) => (hiddenBorder(mark.styles, side) ? 0 : parseFloat(mark.styles[`border-${side}-width`] ?? "0"));
+  const inside = (layer: Mark, frame: Mark) =>
+    layer.x !== null &&
+    layer.y !== null &&
+    frame.x !== null &&
+    frame.y !== null &&
+    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(layer.styles, side)) &&
+    rgba(frame.styles["background-color"])[3] === 0 &&
+    (frame.styles["background-image"] ?? "none") === "none" &&
+    ["top", "right", "bottom", "left"].some((side) => width(frame, side) > 0) &&
+    Math.abs(layer.x - (frame.x + width(frame, "left"))) < 0.5 &&
+    Math.abs(layer.y - (frame.y + width(frame, "top"))) < 0.5 &&
+    Math.abs(layer.width - (frame.width - width(frame, "left") - width(frame, "right"))) < 0.5 &&
+    Math.abs(layer.height - (frame.height - width(frame, "top") - width(frame, "bottom"))) < 0.5;
+  const join = (layer: Mark, frame: Mark): Mark => ({
+    ...frame,
+    styles: {
+      ...frame.styles,
+      "background-color": layer.styles["background-color"],
+      "background-image": layer.styles["background-image"] ?? "none",
+      "box-shadow": [shadowOf(layer.styles["box-shadow"]), shadowOf(frame.styles["box-shadow"])].filter((shadow) => shadow !== "none").join(", ") || "none",
+    },
+  });
+  for (const mark of marks) {
+    // A box that paints nothing, such as the bare input inside the frame, is dropped later anyway and would only part the two.
+    if (mark.kind === "box" && !mark.layer && !shows(mark)) continue;
+    const last = out.at(-1);
+    if (last?.kind === "box" && mark.kind === "box" && inside(last, mark)) out[out.length - 1] = join(last, mark);
+    else if (last?.kind === "box" && mark.kind === "box" && inside(mark, last)) out[out.length - 1] = join(mark, last);
+    else out.push(mark);
+  }
+  return out;
+}
+
 const fits = (a?: Mark, b?: Mark) =>
   a?.kind === "box" && b?.kind === "box" && (["x", "y", "width", "height"] as const).every((side) => a[side] !== null && b[side] !== null && Math.abs(a[side]! - b[side]!) < 0.5);
 
@@ -461,7 +520,8 @@ const seen = (fill: string, { behind }: Mark) => (rgba(fill)[3] === 0 && behind 
 const tints = ({ styles, behind }: Mark) => {
   const fill = rgba(styles["background-color"]);
   const under = rgba(behind);
-  return fill[3] > 0 && !(fill[3] < 1 && under[3] === 1 && fill.slice(0, 3).every((value, i) => value === under[i]));
+  // A clear fill tints nothing when no channel of what lies under it moves by half a step.
+  return fill[3] > 0 && !(fill[3] < 1 && under[3] === 1 && fill.slice(0, 3).every((value, i) => Math.abs(value - under[i]) * fill[3] < 0.5));
 };
 
 // A shadow of no size, such as the ring a focused field resets, paints nothing. Neither does a box faded out completely.
@@ -530,8 +590,56 @@ function compareMarks(part: Part, reference: Mark[], rebuild: Mark[]): Value[] {
 
 const describe = (animation: Animation) => `${animation.property} ${animation.duration}ms ${animation.easing}`;
 
+// Two recordings never land on the same frames, so each of the app's frames only has to be a value the replica passes
+// through within one frame of that moment. Where the two start is found first: a click reaches each side at its own time.
+const FRAME = 17;
+export function compareFrames(a: Frame[], b: Frame[]): { off: number; at: number; start: number } {
+  const reach = [0, 0.04, 0.0012];
+  const at = (t: number, key: 1 | 2) => {
+    const next = b.findIndex(([time]) => time > t);
+    if (next === 0) return b[0][key];
+    if (next === -1) return (b.at(-1) as Frame)[key];
+    const [from, to] = [b[next - 1], b[next]];
+    return from[key] + ((to[key] - from[key]) * (t - from[0])) / (to[0] - from[0]);
+  };
+  const passes = (t: number, key: 1 | 2): [number, number] => {
+    const values = [at(t - FRAME, key), at(t + FRAME, key), ...b.filter(([time]) => Math.abs(time - t) <= FRAME).map((frame) => frame[key])];
+    return [Math.min(...values), Math.max(...values)];
+  };
+  let best = { off: Infinity, at: 0, start: 0 };
+  for (let start = -FRAME; start <= FRAME; start += 2) {
+    let worst = { off: 0, at: 0, start };
+    for (const frame of a)
+      for (const key of [1, 2] as const) {
+        const [low, high] = passes(frame[0] + start, key);
+        const off = Math.max(low - frame[key], frame[key] - high, 0) / reach[key];
+        if (off > worst.off) worst = { off, at: frame[0], start };
+      }
+    if (worst.off < best.off) best = worst;
+  }
+  return best;
+}
+
+function compareRecorded(captured: Animation[], rebuilt: Animation[]): Value[] {
+  return captured.flatMap((a) => {
+    const label = `Motion ${a.property}`;
+    const b = rebuilt.find(({ property }) => property === a.property);
+    if (!a.frames?.length) return [];
+    if (!b?.frames || b.frames.length < 2) return [{ property: label, reference: `${a.duration}ms`, rebuild: "not animated", status: "Differs" as const }];
+    const { off, at } = compareFrames(a.frames, b.frames);
+    const value = (frame: Frame) => `opacity ${frame[1]}, scale ${frame[2]}`;
+    const last = a.frames.at(-1) as Frame;
+    const ends = (x: Frame, y: Frame) => Math.abs(x[1] - y[1]) <= 0.03 && Math.abs(x[2] - y[2]) <= 0.0012;
+    return [
+      { property: `${label} To`, reference: value(last), rebuild: value(b.frames.at(-1) as Frame), status: ends(last, b.frames.at(-1) as Frame) ? ("Match" as const) : ("Differs" as const) },
+      { property: `${label} Curve`, reference: `${a.frames.length} frames, ${a.duration}ms`, rebuild: off <= 1 ? `${b.duration}ms, the same at every frame` : `${b.duration}ms, ${off.toFixed(1)}x the allowed gap at ${Math.round(at)}ms`, status: off <= 1 ? ("Match" as const) : ("Differs" as const) },
+    ];
+  });
+}
+
 function compareMotion(captured: Animation[] = [], recorded: Animation[] = [], ignore: string[] = []): Value[] {
   const values: Value[] = [];
+  if (captured.some(({ frames }) => frames)) return compareRecorded(captured, recorded);
   if (captured.length === 0)
     return [{ property: "Motion", reference: "not captured", rebuild: recorded.length ? `${recorded.length} animated` : "not animated", status: "Not Verified" }];
   const exact = new Set(captured.filter((animation) => animation.easing !== "sampled").map((animation) => animation.property));

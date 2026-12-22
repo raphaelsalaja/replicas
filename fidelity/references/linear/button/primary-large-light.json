@@ -4,7 +4,7 @@
   "state": "primary-large",
   "theme": "light",
   "source": "https://linear.app/login",
-  "capturedAt": "2026-11-24T14:01:47.170Z",
+  "capturedAt": "2026-12-19T23:39:10.269Z",
   "parts": {
     "Button": {
       "box": {
@@ -21,10 +21,10 @@
         "padding-left": "18px",
         "row-gap": "normal",
         "column-gap": "normal",
-        "border-top-width": "1px",
-        "border-right-width": "1px",
-        "border-bottom-width": "1px",
-        "border-left-width": "1px",
+        "border-top-width": "0.5px",
+        "border-right-width": "0.5px",
+        "border-bottom-width": "0.5px",
+        "border-left-width": "0.5px",
         "border-top-style": "solid",
         "border-right-style": "solid",
         "border-bottom-style": "solid",
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0.02) 0px 3px 6px -2px, rgba(0, 0, 0, 0.039) 0px 1px 1px 0px",
         "background-color": "rgba(109, 120, 213, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(254, 254, 255, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,32 @@
       },
       "fonts": [
         "Inter Variable"
+      ],
+      "ground": "rgb(248, 248, 249)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Continue with Google",
+          "lines": 1,
+          "x": 77.09,
+          "y": 14.25,
+          "width": 133.8,
+          "height": 15.5,
+          "styles": {
+            "color": "rgba(254, 254, 255, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

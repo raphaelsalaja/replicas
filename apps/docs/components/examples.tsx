@@ -5,6 +5,7 @@ import { anchor, axes, axisTitle } from "@/lib/manifests";
 import { samples } from "@/lib/samples";
 import type { StyleId } from "@/lib/styles";
 import { CodeBlock } from "./code-block";
+import { Preview } from "./preview";
 import { useStyle } from "./style-provider";
 
 export type ExampleEntry = { id: string; title: string };
@@ -39,9 +40,9 @@ export function Examples({ slug, statics, code: showCode = true }: { slug: strin
         <section key={id} className="example-section">
           <h3 id={id}>{title}</h3>
           <div className="example">
-            <div className="demo-stage" data-stack={stack || undefined}>
+            <Preview style={style} stack={stack}>
               {node}
-            </div>
+            </Preview>
             {showCode ? <CodeBlock code={code} className="example-code" fold /> : null}
           </div>
         </section>

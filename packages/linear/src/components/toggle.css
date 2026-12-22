@@ -1,44 +1,69 @@
 [data-style="linear"] {
   .ui-toggle {
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 6px;
     margin: 0;
-    border: none;
+    border: 0.5px solid transparent;
     border-radius: var(--radius-rounded);
-    background-color: transparent;
-    color: var(--text-tertiary);
+    background-color: var(--surface-chip);
+    background-clip: padding-box;
+    color: var(--surface-text-muted);
     font-family: inherit;
     font-weight: var(--font-weight-medium);
-    line-height: 1;
+    line-height: normal;
     white-space: nowrap;
     user-select: none;
     cursor: default;
     transition:
       background-color var(--speed-highlight-fade-out),
       color var(--speed-highlight-fade-out),
-      box-shadow var(--speed-highlight-fade-out),
       opacity var(--speed-highlight-fade-out);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow:
+        0 0 0 0.5px var(--chip-ring),
+        var(--shadow-low);
+      pointer-events: none;
+      transition: box-shadow var(--speed-highlight-fade-out);
+    }
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
     }
 
     @media (hover: hover) {
+      &:hover {
+        transition-duration: var(--speed-highlight-fade-in);
+      }
+
       &:hover:not([data-disabled], [data-pressed]) {
-        background-color: var(--ghost-bg-hover);
-        color: var(--ghost-text-hover);
+        background-color: var(--surface-chip-hover);
+        color: var(--surface-text);
+
+        &::after {
+          box-shadow:
+            0 0 0 0.5px var(--chip-ring-hover),
+            var(--shadow-low);
+        }
       }
     }
 
     &[data-pressed] {
-      background-color: var(--chip-bg);
-      color: var(--text-primary);
-      box-shadow:
-        0 0 0 0.5px var(--chip-ring),
-        var(--shadow-low);
+      background-color: var(--surface-chip-active);
+      color: var(--surface-text-strong);
+
+      &::after {
+        box-shadow: 0 0 0 0.5px var(--chip-ring);
+      }
     }
 
     &[data-disabled] {

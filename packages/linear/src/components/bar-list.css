@@ -8,14 +8,14 @@
     color: var(--text-secondary);
     font-family: var(--font-regular);
     font-size: var(--font-size-small);
-    font-variant-numeric: tabular-nums;
+    --bar-list-hover: lch(96.5% 0 282);
   }
 
   .ui-bar-list-header {
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    padding: 0 8px 4px;
+    padding: 0 10px 4px;
     color: var(--text-tertiary);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
@@ -24,7 +24,7 @@
   .ui-bar-list-items {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -35,24 +35,21 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 28px;
-    padding: 0 8px;
-    border-radius: 6px;
-    isolation: isolate;
+    box-sizing: border-box;
+    height: 42px;
+    padding: 0 10px;
+    border-radius: var(--radius-control);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--bar-list-hover);
+      }
+    }
   }
 
+  /* Linear lists its breakdowns by count alone, with no bar behind them. */
   .ui-bar-list-bar {
-    position: absolute;
-    inset: 0 auto 0 0;
-    z-index: -1;
-    width: calc(var(--bar-list-share) * 100%);
-    min-width: 2px;
-    border-radius: 6px;
-    background-color: color-mix(in lch, var(--accent) 12%, transparent);
-  }
-
-  &[data-theme="dark"] .ui-bar-list-bar {
-    background-color: color-mix(in lch, var(--accent) 22%, transparent);
+    display: none;
   }
 
   .ui-bar-list-label {
@@ -61,26 +58,21 @@
     align-items: center;
     gap: 8px;
     min-width: 0;
-    color: var(--text-primary);
+    color: var(--surface-text-strong);
   }
 
   .ui-bar-list-icon {
     display: grid;
     flex: none;
     place-items: center;
-    width: 16px;
-    height: 16px;
-    border-radius: 4px;
-    background-color: var(--fill-muted);
-    color: var(--text-tertiary);
-    font-size: 10px;
-    font-weight: var(--font-weight-semibold);
+    color: var(--surface-text-muted);
+    font-weight: var(--font-weight-medium);
 
     & img,
     & svg {
-      width: 100%;
-      height: 100%;
-      border-radius: inherit;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
     }
   }
 
@@ -93,7 +85,12 @@
 
   .ui-bar-list-value {
     flex: none;
-    color: var(--text-secondary);
-    font-weight: var(--font-weight-medium);
+    color: var(--dialog-text-muted);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &[data-theme="dark"] .ui-bar-list {
+    --bar-list-hover: lch(13.058% 1.3 272);
   }
 }

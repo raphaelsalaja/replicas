@@ -28,9 +28,9 @@ function Input({ className, ...props }: Omit<ComponentProps<typeof NumberInputCo
 
 function Decrement({ className, children, ...props }: Omit<ComponentProps<typeof NumberInputDecrement>, "className"> & { className?: string }) {
   return (
-    <NumberInputDecrement className={join("ui-number-field-stepper", className)} {...props}>
+    <NumberInputDecrement data-step="down" className={join("ui-number-field-stepper", className)} {...props}>
       {children ?? (
-        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round">
+        <svg className="ui-number-field-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round">
           <path d="M2.5 6h7" />
         </svg>
       )}
@@ -40,9 +40,9 @@ function Decrement({ className, children, ...props }: Omit<ComponentProps<typeof
 
 function Increment({ className, children, ...props }: Omit<ComponentProps<typeof NumberInputIncrement>, "className"> & { className?: string }) {
   return (
-    <NumberInputIncrement className={join("ui-number-field-stepper", className)} {...props}>
+    <NumberInputIncrement data-step="up" className={join("ui-number-field-stepper", className)} {...props}>
       {children ?? (
-        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round">
+        <svg className="ui-number-field-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round">
           <path d="M2.5 6h7M6 2.5v7" />
         </svg>
       )}

@@ -80,10 +80,10 @@ export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
           <div className="sidebar-brand">
             <Logo />
           </div>
-          <button type="button" className="ui-button docs-button search-trigger" data-variant="secondary" data-size="medium" onClick={() => setSearching(true)}>
+          <button type="button" className="docs-button search-trigger" onClick={() => setSearching(true)}>
             <SearchIcon />
-            <span className="search-trigger-label">Search documentation</span>
-            <kbd className="ui-kbd">⌘K</kbd>
+            Search documentation
+            <kbd className="docs-kbd">⌘K</kbd>
           </button>
           <StylePicker />
           <nav aria-label="Overview">{primary}</nav>

@@ -1,25 +1,24 @@
 [data-style="linear"] {
   .ui-banner {
-    --banner-color: var(--status-blue);
+    --banner-color: var(--dialog-text-muted);
+    --banner-icon-bg: lch(94.5% 0 282);
+    --button-secondary-bg: var(--dialog-chip);
+    --button-secondary-bg-hover: var(--dialog-chip-hover);
 
     box-sizing: border-box;
     display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 12px 16px;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
     border-radius: 10px;
-    background-color: color-mix(in lch, var(--banner-color) 7%, var(--card-bg));
-    box-shadow:
-      0 0 0 0.5px color-mix(in lch, var(--banner-color) 30%, transparent),
-      var(--shadow-low);
+    outline: 0.5px solid var(--composer-border);
+    outline-offset: -0.5px;
+    background-color: var(--composer-bg);
+    box-shadow: var(--shadow-low);
     color: var(--text-secondary);
     font-family: inherit;
     font-size: var(--font-size-small);
-    line-height: 1.5;
-  }
-
-  .ui-banner[data-variant="info"] {
-    --banner-color: var(--status-blue);
+    line-height: normal;
   }
 
   .ui-banner[data-variant="success"] {
@@ -35,9 +34,13 @@
   }
 
   .ui-banner-icon {
-    display: flex;
+    display: grid;
     flex-shrink: 0;
-    margin-top: 2px;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background-color: var(--banner-icon-bg);
     color: var(--banner-color);
 
     & svg {
@@ -62,8 +65,10 @@
 
   .ui-banner-description {
     margin: 0;
-    color: var(--text-tertiary);
+    color: var(--dialog-text-muted);
+    font-size: var(--font-size-mini);
     font-weight: var(--font-weight-normal);
+    line-height: 18px;
   }
 
   .ui-banner-actions {
@@ -71,6 +76,9 @@
     flex-shrink: 0;
     align-items: center;
     gap: 8px;
-    align-self: center;
+  }
+
+  &[data-theme="dark"] .ui-banner {
+    --banner-icon-bg: lch(11.033% 1.3 272);
   }
 }

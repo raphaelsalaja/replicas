@@ -26,6 +26,8 @@ An `ignore` hides a difference for good, so only list a property when it differs
 
 Styles whose targets sit behind a login need a saved session before the capture job can reach them.
 
+`fidelity:login` opens Google Chrome, Vivaldi or Dia, the first one installed, in its own profile under `.match/fidelity/login`, and connects only after you press Enter. Google won't sign in to a browser that Playwright launched, so this lets Google sign-in work. Set `FIDELITY_BROWSER` to another Chromium browser's executable to use that one. With none installed, it falls back to Playwright's Chromium.
+
 ```sh
 pnpm fidelity:login linear
 base64 < .match/fidelity/auth/linear.json | gh secret set STORAGE_STATE_LINEAR
@@ -38,6 +40,36 @@ printf 'LINEAR_WORKSPACE=acme\nLINEAR_ISSUE=ENG-1\n' | gh secret set FIDELITY_EN
 ```
 
 Sessions expire. When a capture run reports the login page instead of the app, run the two commands again.
+
+## Saved pages
+
+Linear is measured from pages saved out of a signed-in browser, so nobody has to be signed in while its references are captured. A page is saved once and can be opened again offline, as often as needed.
+
+- A saved page is `.match/fidelity/pages/<style>/<page>-<theme>.json`: the page's HTML, its stylesheets and fonts, and the values typed into it. That folder stays out of git, because a page holds whatever the account holds.
+- To save one, open the app in a 1280x720 window, paste `fidelity/save.js` into the browser's console and run `savePage("issues")`. Do it once in light and once in dark, then move the two files there.
+- A target opens one with `reference: { page: "issues" }` in place of a `url`. Setup steps work as usual. Hover and keyboard focus work too, because the stylesheets are there.
+- A saved page runs no scripts. Anything the app does from a script, such as opening a menu, has to be open when the page is saved. How it moves is recorded separately, as below. Animations the stylesheet runs by itself still play, so a target's `motion` steps can replay those.
+- `trueScale: true` on a style captures at the screen's real 2x scale, where Chromium keeps half-pixel borders and text heights.
+
+Nothing personal may reach `references/`, which is public:
+
+- Swap words someone wrote for neutral ones in a setup step, before anything is measured, and give the specimen the same words. `words()` in `targets/linear.ts` does this.
+- Swap photos for a plain grey picture, with `plainPhoto`.
+- Swap the app's own icons for a plain square of the same size, with `plain()`. Their size, place and colour are then compared, but not their drawing. The small marks a component draws itself, such as a chevron or a tick, are compared in full.
+- A part that ignores `marks` keeps none, so its words aren't stored.
+
+Search the new references for names, emails and ids before committing them.
+
+## Recorded motion
+
+Many apps move their popups from a script, so a saved page can't replay them. Record them once in the live app:
+
+1. Paste `fidelity/save.js` into the console, as for saving a page.
+2. Run `recordMotion("menu", "<selector of the part that moves>")`. Open the popup, wait a moment, then close it.
+3. Run `recordMotion.stop()`. It returns the opacity and scale of every frame, opening and closing, as JSON.
+4. Put that in `fidelity/motion/<style>.json`, and point a target at it with `motion: { part: "Popup", reference: [], replica: [steps that open it], close: [steps that close it], recorded: "menu" }`.
+
+The check plays the replica and sets it against the recording. Every frame the app drew has to be a value the replica passes through within 17 ms of that moment, give or take 0.04 of opacity and 0.0012 of scale. When the browser drops frames, the replica is played again.
 
 ## Desktop apps
 
@@ -68,7 +100,7 @@ pnpm fidelity:check geist       # capture the replica and list every value that 
 
 `FIDELITY_WORKERS` sets how many pages `fidelity:reference` captures at once (4 by default).
 
-`fidelity:reference` and `fidelity:desktop` take an optional slug and state, such as `pnpm fidelity:reference geist button primary-focus-visible`, to recapture one target without rewriting the rest.
+`fidelity:check` takes any number of slugs after the style. `fidelity:reference` and `fidelity:desktop` take an optional slug and state, such as `pnpm fidelity:reference geist button primary-focus-visible`, to recapture one target without rewriting the rest.
 
 ## Focus states
 

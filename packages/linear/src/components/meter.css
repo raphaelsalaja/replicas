@@ -1,38 +1,42 @@
 [data-style="linear"] {
   .ui-meter {
     display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-    row-gap: 8px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 6px;
     width: 240px;
     max-width: 100%;
-    font-size: var(--font-size-small);
-    line-height: 1.5;
+    line-height: normal;
   }
 
   .ui-meter-label {
-    font-weight: var(--font-weight-normal);
+    overflow: hidden;
     color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-meter-value {
-    font-size: var(--font-size-mini);
+    color: var(--text-secondary);
+    font-size: var(--font-size-micro);
     font-weight: var(--font-weight-normal);
     font-variant-numeric: tabular-nums;
-    color: var(--text-tertiary);
   }
 
   .ui-meter-track {
     grid-column: 1 / -1;
-    height: 4px;
+    position: relative;
+    height: 3px;
     overflow: hidden;
-    border-radius: var(--radius-rounded);
-    background-color: var(--switch-bg);
+    border-radius: 5px;
+    background-color: var(--border-secondary);
   }
 
   .ui-meter-indicator {
-    border-radius: inherit;
-    background-color: var(--accent);
-    transition: width var(--speed-regular) var(--ease-out-quad);
+    border-radius: 5px;
+    background-color: var(--text-quaternary);
+    transition: width 0.2s var(--ease-progress);
   }
 }

@@ -7,32 +7,28 @@
     justify-content: center;
     width: 14px;
     height: 14px;
-    border-radius: var(--radius-kbd);
-    background-color: var(--chip-bg);
-    color: var(--accent-text);
-    box-shadow:
-      0 0 0 0.5px var(--chip-ring-hover),
-      var(--shadow-low);
-    transition:
-      background-color var(--duration-checkbox) ease-out,
-      box-shadow var(--duration-checkbox) ease-out,
-      opacity var(--duration-checkbox) ease-out;
-
-    @media (hover: hover) {
-      &:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
-        background-color: var(--chip-bg-hover);
-      }
-    }
+    padding: 2px;
+    border: 1px solid var(--checkbox-border);
+    border-radius: 3px;
+    background-color: transparent;
+    color: var(--switch-thumb);
+    transition: none var(--duration-checkbox) ease-out;
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
-      outline-offset: 2px;
+      outline-offset: 1px;
     }
 
     &[data-checked],
     &[data-indeterminate] {
+      border-color: var(--accent);
       background-color: var(--accent);
-      box-shadow: var(--shadow-low);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        border-color: var(--accent-hover);
+      }
     }
 
     &[data-disabled] {
@@ -46,6 +42,11 @@
     & svg {
       width: 10px;
       height: 10px;
+      stroke-width: 1.15;
+    }
+
+    & path[d="m2 5.25 2 2 4-4.5"] {
+      d: path("M1.46 5.54L3.47 7.55L8.53 2.47");
     }
   }
 }

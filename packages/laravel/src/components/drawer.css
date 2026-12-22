@@ -20,8 +20,9 @@
     box-sizing: border-box;
     width: 600px;
     max-width: calc(100% - 2 * 14px);
-    height: calc(100% - 2 * 14px);
-    margin: 14px;
+    /* Cloud drops the panel 1px below its 14px inset. */
+    height: calc(100% - 2 * 14px - 1px);
+    margin: 15px 14px 14px;
     overflow-y: auto;
     overscroll-behavior: contain;
     border-radius: var(--radius-2xl);
@@ -53,4 +54,111 @@
     font-weight: var(--font-weight-medium);
     line-height: 24px;
   }
+
+  /* Cloud's slideovers hold a form on a white card that overhangs a grey tray of actions at the bottom. */
+  .ui-drawer-popup:has(> .ui-drawer-footer) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .ui-drawer-form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 32px;
+    min-height: 0;
+    padding: 0 32px 32px;
+    overflow-y: auto;
+
+    & .ui-field {
+      gap: 6px;
+    }
+
+    & .ui-field-label + .ui-field-description {
+      margin-top: -2px;
+    }
+
+    & .ui-field-description + * {
+      margin-top: 6px;
+    }
+  }
+
+  /* The header keeps a clear rule under it that only shows once the form scrolls under it. */
+  .ui-drawer-header {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 8px;
+    padding: 32px;
+    border-bottom: 1px solid transparent;
+  }
+
+  .ui-drawer-description {
+    margin: 0;
+    color: var(--text-color-default);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-drawer-footer {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 80px;
+    box-sizing: border-box;
+    padding: 20px 32px;
+    background-color: var(--background-color-weaker);
+
+    /* The form's card ends in a rounded lip just above the tray. */
+    &::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      right: -1px;
+      left: -1px;
+      height: 12px;
+      box-sizing: border-box;
+      border: 1px solid var(--slate-light-6);
+      border-top: 0;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Fields scrolling under the lip fade out instead of meeting it at a hard edge. */
+    &::after {
+      content: "";
+      position: absolute;
+      top: -32px;
+      right: 12px;
+      left: 1px;
+      height: 31px;
+      border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+      background-color: color-mix(in srgb, var(--background-color-default) 80%, transparent);
+      mask-image: linear-gradient(transparent, black);
+      pointer-events: none;
+    }
+  }
+
+  .ui-drawer-toggle {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-color-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 24px;
+  }
+
+  .ui-drawer-actions {
+    display: flex;
+    gap: 12px;
+  }
+}
+
+[data-style="laravel"][data-theme="dark"] .ui-drawer-footer::before {
+  border-color: var(--slate-dark-6);
 }

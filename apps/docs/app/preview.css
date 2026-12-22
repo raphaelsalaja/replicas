@@ -1,0 +1,88 @@
+/*
+  Previews render the selected style, on the site's pages and on the fixture pages alike. Everything inside a
+  [data-style] element reads that style's own tokens. The frame around it reads --docs-border and --docs-radius-lg.
+*/
+
+/* No visible scrollbars anywhere in the docs, including inside component demos. */
+* {
+  scrollbar-width: none !important;
+}
+
+::-webkit-scrollbar {
+  display: none !important;
+}
+
+:is(button, a, summary, select) {
+  touch-action: manipulation;
+}
+
+/* Components wrap the way their style says, not the way the docs' prose does. */
+.preview,
+.style-scope {
+  text-wrap: wrap;
+}
+
+.style-scope {
+  border-radius: var(--docs-radius-lg);
+  box-shadow: 0 0 0 1px var(--docs-border);
+}
+
+.style-scope > .demo-stage {
+  border-radius: inherit;
+}
+
+.style-scope-portal > * {
+  z-index: 1;
+}
+
+.example {
+  overflow: hidden;
+  margin-bottom: 24px;
+  border-radius: var(--docs-radius-lg);
+  box-shadow: 0 0 0 1px var(--docs-border);
+}
+
+.example-section .demo-stage {
+  min-height: 120px;
+  padding: 40px 24px;
+}
+
+.demo-stage[data-stack] {
+  flex-direction: column;
+  align-items: stretch;
+
+  & > span {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.demo-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 180px;
+  padding: 56px 24px;
+  box-sizing: border-box;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-regular);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+}
+
+.demo-empty {
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 640px) {
+  .demo-stage {
+    justify-content: safe center;
+    overflow-x: auto;
+    padding: 40px 16px;
+  }
+}

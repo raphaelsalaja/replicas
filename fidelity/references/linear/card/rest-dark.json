@@ -3,17 +3,17 @@
   "slug": "card",
   "state": "rest",
   "theme": "dark",
-  "source": "https://linear.app/$LINEAR_WORKSPACE/settings/account/preferences",
-  "capturedAt": "2026-11-22T01:55:00.000Z",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-19T22:09:09.765Z",
   "parts": {
     "Card": {
       "box": {
         "width": 640,
-        "height": 325
+        "height": 455
       },
       "styles": {
         "width": "640px",
-        "height": "325px",
+        "height": "455px",
         "min-height": "0px",
         "padding-top": "0px",
         "padding-right": "0px",
@@ -37,13 +37,16 @@
         "border-top-right-radius": "10px",
         "border-bottom-right-radius": "10px",
         "border-bottom-left-radius": "10px",
-        "outline-width": "3px",
-        "outline-style": "none",
-        "outline-color": "rgba(255, 255, 255, 1)",
-        "outline-offset": "0px",
-        "box-shadow": "rgba(255, 255, 255, 0.083) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.3) 0px 0.5px 1px 1px",
-        "background-color": "rgba(26, 26, 27, 1)",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "0.5px",
+        "outline-style": "solid",
+        "outline-color": "rgba(48, 49, 53, 1)",
+        "outline-offset": "-0.5px",
+        "box-shadow": "rgba(0, 0, 0, 0.3) 0px 0.5px 1px 1px",
+        "background-color": "rgba(33, 33, 35, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(255, 255, 255, 1)",
         "font-size": "16px",
         "font-weight": "400",
@@ -54,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -64,7 +68,15 @@
         "transition-delay": "0s"
       },
       "pseudo": {},
-      "fonts": []
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(9.232 0.85 272)",
+      "marks": []
     }
   }
 }

@@ -1,53 +1,52 @@
 @keyframes linear-terminal-shimmer {
   from {
-    background-position: 100% 0;
+    background-position: 200%;
   }
 
   to {
-    background-position: 0 0;
+    background-position: -200%;
   }
 }
 
 [data-style="linear"] {
   .ui-terminal {
-    --terminal-tint: var(--text-tertiary);
+    --terminal-tint: inherit;
 
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-width: 0;
+    padding: 12px;
     overflow: hidden;
-    border-radius: 10px;
-    background-color: var(--card-bg);
-    box-shadow:
-      0 0 0 0.5px var(--card-ring),
-      var(--shadow-low);
+    border-radius: 8px;
+    background-color: var(--bg-primary);
     color: var(--text-secondary);
-    font-family: inherit;
-    font-size: var(--font-size-small);
+    font-family: var(--font-monospace);
+    font-size: var(--font-size-mini);
+    font-weight: 400;
+    line-height: 14.5px;
   }
 
   .ui-terminal[data-status="done"],
   .ui-terminal[data-status="success"] {
-    --terminal-tint: var(--status-green);
+    --terminal-tint: var(--terminal-green);
   }
 
   .ui-terminal[data-status="error"] {
-    --terminal-tint: var(--status-red);
+    --terminal-tint: var(--terminal-red);
   }
 
   .ui-terminal[data-status="running"] {
-    --terminal-tint: var(--status-yellow);
+    --terminal-tint: var(--terminal-yellow);
   }
 
+  /* The command is the first line of the terminal, not a bar above it. */
   .ui-terminal-header {
-    box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 40px;
-    padding: 0 8px 0 14px;
-    border-bottom: 0.5px solid var(--border-secondary);
+    gap: 8px;
+    min-width: 0;
+    height: 14.5px;
   }
 
   .ui-terminal-title {
@@ -58,56 +57,23 @@
     flex: 1;
     min-width: 0;
     overflow: hidden;
-    color: var(--text-primary);
-    font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
-    font-weight: var(--font-weight-medium);
+    font: inherit;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .ui-terminal-prompt {
-    color: var(--text-quaternary);
-    font-weight: var(--font-weight-normal);
-  }
-
   .ui-terminal[data-status="running"] .ui-terminal-command {
-    background: linear-gradient(
-        90deg,
-        var(--text-primary) 0 40%,
-        var(--text-quaternary) 50%,
-        var(--text-primary) 60% 100%
-      )
-      0 0 / 250% 100%;
+    background: linear-gradient(110deg, var(--text-secondary) 25%, var(--text-quaternary) 45% 55%, var(--text-secondary) 75%) center / 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: linear-terminal-shimmer 2.4s linear infinite;
+    animation: linear-terminal-shimmer 1.8s steps(54, end) infinite;
   }
 
   .ui-terminal-status {
-    box-sizing: border-box;
-    display: inline-flex;
     flex-shrink: 0;
-    align-items: center;
-    gap: 5px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: var(--radius-kbd);
-    background-color: color-mix(in lch, var(--terminal-tint) 13%, transparent);
     color: var(--terminal-tint);
-    font-size: var(--font-size-micro);
-    font-weight: var(--font-weight-medium);
-    font-variant-numeric: tabular-nums;
     white-space: nowrap;
-  }
-
-  .ui-terminal:not([data-status]) .ui-terminal-status {
-    background-color: var(--fill-muted);
-  }
-
-  .ui-terminal[data-status="error"] .ui-terminal-status {
-    color: var(--danger-text);
   }
 
   .ui-terminal-actions {
@@ -115,6 +81,7 @@
     flex-shrink: 0;
     align-items: center;
     gap: 2px;
+    margin-right: -4px;
 
     & .ui-button[data-variant="ghost"] {
       border-color: transparent;
@@ -126,8 +93,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     margin: 0;
     padding: 0;
     border: none;
@@ -140,8 +107,8 @@
       color var(--speed-highlight-fade-out);
 
     & svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
     }
 
     @media (hover: hover) {
@@ -158,21 +125,15 @@
     }
 
     &[data-copied] {
-      color: var(--status-green);
+      color: var(--terminal-green);
     }
   }
 
   .ui-terminal-output {
-    box-sizing: border-box;
     max-height: 280px;
-    margin: 0;
-    padding: 12px 14px 14px;
+    margin: 14.5px 0 0;
     overflow: auto;
-    background-color: var(--code-bg);
-    color: var(--text-secondary);
-    font-family: var(--font-monospace);
-    font-size: var(--font-size-mini);
-    line-height: 20px;
+    font: inherit;
     white-space: pre;
     tab-size: 2;
     outline: none;
@@ -180,14 +141,15 @@
     scrollbar-color: var(--border-tertiary) transparent;
 
     &:focus-visible {
-      box-shadow: inset 0 0 0 1px var(--focus-ring);
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 2px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ui-terminal[data-status="running"] .ui-terminal-command {
       background: none;
-      color: var(--text-primary);
+      color: inherit;
       animation: none;
     }
   }

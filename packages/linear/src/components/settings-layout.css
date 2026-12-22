@@ -18,9 +18,9 @@
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    gap: 20px;
-    width: 220px;
-    padding: 16px 8px;
+    gap: 17px;
+    width: 240px;
+    padding: 16px 16.5px 16px 16px;
     overflow-y: auto;
     background-color: var(--bg-sidebar);
     box-shadow: inset -0.5px 0 0 var(--border-primary);
@@ -33,8 +33,8 @@
   }
 
   .ui-settings-layout-nav-label {
-    padding: 0 8px 4px;
-    color: var(--text-tertiary);
+    padding: 0 0 6px 10px;
+    color: var(--nav-text);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
   }
@@ -44,38 +44,40 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    height: 28px;
-    padding: 0 8px;
-    border-radius: 6px;
-    color: var(--text-secondary);
+    min-height: 28px;
+    padding: 6px 8px;
+    border-radius: var(--radius-control);
+    color: var(--nav-text);
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     text-decoration: none;
     outline: none;
     cursor: default;
-    transition: background-color var(--speed-highlight-fade-out);
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--bg-hover);
-        color: var(--text-primary);
-        transition-duration: 0s;
+        background-color: var(--nav-bg-hover);
+        color: var(--nav-text-active);
+
+        &:not([data-active]) .ui-settings-layout-nav-icon {
+          color: var(--nav-icon-hover);
+        }
       }
     }
 
     &[data-active] {
-      background-color: var(--bg-hover);
-      color: var(--text-primary);
+      background-color: var(--nav-bg-active);
+      color: var(--nav-text-active);
     }
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--accent);
+      outline: 1px solid var(--focus-ring);
+      outline-offset: 0;
     }
   }
 
   .ui-settings-layout-nav-icon {
     display: flex;
-    color: var(--text-tertiary);
 
     & svg {
       width: 16px;
@@ -90,7 +92,7 @@
     flex-direction: column;
     gap: 32px;
     min-width: 0;
-    padding: 48px 40px;
+    padding: 64px 24px;
     overflow-y: auto;
 
     & > * {
@@ -101,9 +103,11 @@
   }
 
   .ui-settings-layout-header {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    padding: 0 16px;
   }
 
   .ui-settings-layout-title {
@@ -111,7 +115,9 @@
     color: var(--text-primary);
     font-size: var(--font-size-title2);
     font-weight: var(--font-weight-medium);
-    line-height: normal;
+    line-height: 32px;
+    letter-spacing: -0.16px;
+    text-indent: -0.06em;
   }
 
   .ui-settings-layout-description {

@@ -8,7 +8,7 @@
   .ui-command-palette {
     box-sizing: border-box;
     position: fixed;
-    top: 140px;
+    top: 13vh;
     right: 0;
     left: 0;
     display: flex;
@@ -16,7 +16,7 @@
     width: 720px;
     max-width: calc(100% - 2 * 12px);
     margin: 0 auto;
-    max-height: min(450px, calc(100dvh - 280px));
+    max-height: min(450px, calc(100dvh - 26vh));
     overflow: hidden;
     border: 0.5px solid var(--surface-border);
     border-radius: var(--radius-menu);
@@ -27,7 +27,6 @@
     font-size: var(--font-size-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform-origin: 50% 0;
     transition:
       opacity var(--duration-spring-menu-open-opacity) var(--ease-spring-menu-open-opacity),
       scale var(--duration-spring-menu-open) var(--ease-spring-menu-open);
@@ -42,7 +41,7 @@
       scale: 0.96;
       transition:
         opacity var(--duration-spring-menu-close) var(--ease-spring-menu-close-opacity),
-        scale var(--duration-spring-menu-close) var(--ease-spring-menu-close);
+        scale var(--duration-spring-command-close-scale) var(--ease-spring-command-close-scale);
     }
   }
 
@@ -83,25 +82,21 @@
     box-sizing: border-box;
     flex: 1;
     min-height: 0;
-    padding: 0 6px 6px;
+    padding: 6px 10px 6px 6px;
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding-block: 6px;
     outline: none;
   }
 
-  .ui-command-palette-group + .ui-command-palette-group {
-    margin-top: 4px;
-  }
-
   .ui-command-palette-group-label {
-    display: flex;
-    align-items: center;
-    height: 32px;
-    padding: 0 12px;
-    color: var(--text-faint);
+    box-sizing: border-box;
+    height: 30px;
+    padding: 8px 12px;
+    color: var(--surface-text-muted);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
+    line-height: normal;
   }
 
   .ui-command-palette-item {
@@ -147,11 +142,16 @@
     justify-content: center;
     width: 16px;
     height: 16px;
+    color: var(--surface-text-muted);
 
     & svg {
       width: 16px;
       height: 16px;
     }
+  }
+
+  .ui-command-palette-item[data-highlighted] .ui-command-palette-icon {
+    color: inherit;
   }
 
   .ui-command-palette-label {
@@ -184,6 +184,10 @@
       border: 0;
     }
 
+    &:not(:has(kbd)) {
+      font-feature-settings: "cv08", "zero";
+    }
+
     & kbd {
       box-sizing: border-box;
       min-width: 20px;
@@ -191,6 +195,7 @@
       border: 0.5px solid var(--surface-divider);
       border-radius: 3px;
       font: inherit;
+      font-feature-settings: "cv08", "zero";
       text-align: center;
     }
   }
