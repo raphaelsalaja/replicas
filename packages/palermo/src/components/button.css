@@ -210,6 +210,36 @@
     }
   }
 
+  .ui-button-spinner {
+    --spinner-size: 16px;
+    --spinner-ring: #e8e8e8;
+    --spinner-head: #000;
+    --spinner-inset: calc(var(--spinner-size) / 16);
+    --spinner-stroke: calc(var(--spinner-size) * 1.5 / 16);
+    box-sizing: border-box;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--spinner-size);
+    height: var(--spinner-size);
+    border-radius: var(--radius-rounded);
+    background:
+      conic-gradient(from 0deg, transparent, var(--spinner-head) 90deg, transparent 90deg),
+      var(--spinner-ring);
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--spinner-inset) - var(--spinner-stroke) - 0.5px),
+      #000 calc(100% - var(--spinner-inset) - var(--spinner-stroke)),
+      #000 calc(100% - var(--spinner-inset)),
+      transparent calc(100% - var(--spinner-inset) + 0.5px)
+    );
+    vertical-align: middle;
+    animation: palermo-spinner-spin var(--duration-spin) linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: palermo-spinner-pulse var(--duration-pulse) var(--ease-pulse) infinite;
+    }
+  }
+
   .ui-button > .ui-button-spinner {
     position: absolute;
     inset: 0;

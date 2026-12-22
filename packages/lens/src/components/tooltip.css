@@ -50,6 +50,8 @@
 
   .ui-tooltip-popup > kbd {
     margin-right: -4px;
+    background: var(--lens-white-a1);
+    color: var(--lens-white-a5);
   }
 }
 

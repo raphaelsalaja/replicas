@@ -312,6 +312,8 @@
   --duration-drawer-exit: 0.4s;
   --duration-toast: 0.4s;
   --duration-drawer: 0.4s;
+  --duration-spinner: 1.2s;
+  --duration-spinner-reduced: 3s;
   --duration-pulse: 2s;
 
   --speed-quick: var(--duration-menu);
