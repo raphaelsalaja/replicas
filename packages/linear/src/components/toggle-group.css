@@ -3,25 +3,31 @@
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 6px;
     padding: 2px;
-    border-radius: var(--radius-rounded);
-    background-color: var(--ghost-bg-hover);
+    border-radius: 5px;
+    background-color: var(--surface-bg);
+
+    & > .ui-toggle {
+      flex: 1;
+      min-width: max-content;
+
+      &[data-pressed] {
+        background-color: var(--surface-tab-active);
+
+        &::after {
+          box-shadow: 0 0 0 0.5px var(--chip-ring-hover);
+        }
+      }
+    }
 
     &[data-orientation="vertical"] {
       flex-direction: column;
       align-items: stretch;
-      border-radius: calc(var(--radius-menu) + 2px);
     }
 
     &[data-disabled] {
       opacity: 0.6;
-    }
-
-    @media (hover: hover) {
-      & > [aria-pressed]:not([data-pressed]):hover {
-        background-color: transparent;
-      }
     }
   }
 }

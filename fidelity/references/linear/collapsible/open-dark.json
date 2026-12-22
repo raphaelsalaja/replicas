@@ -1,0 +1,120 @@
+{
+  "style": "linear",
+  "slug": "collapsible",
+  "state": "open",
+  "theme": "dark",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-19T22:07:34.896Z",
+  "parts": {
+    "Row": {
+      "box": {
+        "width": 220,
+        "height": 28
+      },
+      "styles": {
+        "width": "220px",
+        "height": "28px",
+        "min-height": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "5px",
+        "row-gap": "normal",
+        "column-gap": "normal",
+        "border-top-width": "0px",
+        "border-right-width": "0px",
+        "border-bottom-width": "0px",
+        "border-left-width": "0px",
+        "border-top-style": "none",
+        "border-right-style": "none",
+        "border-bottom-style": "none",
+        "border-left-style": "none",
+        "border-top-color": "rgba(255, 255, 255, 1)",
+        "border-right-color": "rgba(255, 255, 255, 1)",
+        "border-bottom-color": "rgba(255, 255, 255, 1)",
+        "border-left-color": "rgba(255, 255, 255, 1)",
+        "border-top-left-radius": "8px",
+        "border-top-right-radius": "8px",
+        "border-bottom-right-radius": "8px",
+        "border-bottom-left-radius": "8px",
+        "corner-shape": "superellipse(1)",
+        "outline-width": "3px",
+        "outline-style": "none",
+        "outline-color": "rgba(255, 255, 255, 1)",
+        "outline-offset": "0px",
+        "box-shadow": "none",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
+        "color": "rgba(255, 255, 255, 1)",
+        "font-size": "16px",
+        "font-weight": "400",
+        "font-style": "normal",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "text-decoration-line": "none",
+        "font-feature-settings": "normal",
+        "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
+        "opacity": "1",
+        "transform": "none",
+        "filter": "none",
+        "backdrop-filter": "none",
+        "transition-property": "all",
+        "transition-duration": "0s",
+        "transition-timing-function": "ease",
+        "transition-delay": "0s"
+      },
+      "pseudo": {},
+      "layout": {
+        "children": 1,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(2.595 0.4 272)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "Workspace",
+          "lines": 1,
+          "x": 9,
+          "y": 6.75,
+          "width": 65.01,
+          "height": 14.5,
+          "styles": {
+            "color": "rgba(145, 146, 148, 1)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 81.25,
+          "y": 12.5,
+          "width": 5.5,
+          "height": 4.75,
+          "styles": {
+            "ink": "rgba(82, 82, 84, 1)",
+            "opacity": "1"
+          },
+          "shape": "899999999995797997997995397997997991087997997970057997997930017997997800004999999400000797995000000397991000000087960000000047920000000016700000",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(82, 82, 84); stroke: none;\"><path d=\"M6.75194 10.6239C6.41861 10.8183 6 10.5779 6 10.192V5.80802C6 5.42212 6.41861 5.18169 6.75194 5.37613L10.5096 7.56811C10.8404 7.76105 10.8404 8.23895 10.5096 8.43189L6.75194 10.6239Z\" style=\"fill: rgb(82, 82, 84); stroke: none; d: path(&quot;M 6.75194 10.6239 C 6.41861 10.8183 6 10.5779 6 10.192 V 5.80802 C 6 5.42212 6.41861 5.18169 6.75194 5.37613 L 10.5096 7.56811 C 10.8404 7.76105 10.8404 8.23895 10.5096 8.43189 L 6.75194 10.6239 Z&quot;);\"/></svg>"
+        }
+      ]
+    }
+  }
+}

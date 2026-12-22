@@ -4,6 +4,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 20px;
     max-width: 360px;
     margin: 0 auto;
     padding: 32px 16px;
@@ -13,25 +14,23 @@
 
   .ui-empty-icon {
     display: flex;
-    margin-bottom: 16px;
     color: var(--text-quaternary);
 
     & svg {
-      width: 48px;
-      height: 48px;
+      max-height: 120px;
     }
   }
 
   .ui-empty-title {
     margin: 0;
-    color: var(--text-primary);
-    font-size: var(--font-size-regular);
+    color: var(--text-tertiary);
+    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    line-height: 23px;
+    line-height: normal;
   }
 
   .ui-empty-description {
-    margin: 4px 0 0;
+    margin: -16px 0 0;
     color: var(--text-tertiary);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-normal);
@@ -43,6 +42,5 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
-    margin-top: 20px;
   }
 }

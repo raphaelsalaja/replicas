@@ -3,7 +3,7 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 48px;
     color: var(--text-secondary);
     font-family: inherit;
     font-size: var(--font-size-small);
@@ -13,13 +13,14 @@
   .ui-settings-section {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
   }
 
   .ui-settings-header {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
+    padding: 0 16px;
   }
 
   .ui-settings-title {
@@ -27,7 +28,7 @@
     color: var(--text-primary);
     font-size: var(--font-size-regular);
     font-weight: var(--font-weight-medium);
-    line-height: normal;
+    line-height: 23px;
   }
 
   .ui-settings-description {
@@ -41,10 +42,12 @@
     display: flex;
     flex-direction: column;
     border-radius: 10px;
-    background-color: var(--card-bg);
-    box-shadow:
-      0 0 0 0.5px var(--card-ring),
-      var(--shadow-low);
+    background-color: var(--settings-card-bg);
+    box-shadow: var(--shadow-low);
+    --bg-hover: var(--surface-chip-hover);
+
+    outline: 0.5px solid var(--card-border);
+    outline-offset: -0.5px;
 
     &[data-variant="danger"] .ui-settings-control .ui-button {
       color: var(--danger-text);
@@ -52,23 +55,28 @@
   }
 
   .ui-settings-row {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    min-height: 60px;
+    gap: 12px;
     box-sizing: border-box;
-    padding: 12px 16px;
+    padding: 16px;
 
-    & + .ui-settings-row {
-      border-top: 0.5px solid var(--border-secondary);
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset: auto 16px 0;
+      box-sizing: border-box;
+      border-bottom: 0.5px solid var(--card-ring);
+      pointer-events: none;
     }
   }
 
   .ui-settings-text {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
     min-width: 0;
   }
 
@@ -93,6 +101,11 @@
     justify-content: flex-end;
     gap: 8px;
 
+    /* A lone switch sits a little further in than a wider control. */
+    &:has(> .ui-switch):not(:has(> :not(.ui-switch, input))) {
+      padding-right: 6px;
+    }
+
     .ui-input {
       width: 220px;
     }
@@ -105,5 +118,18 @@
     gap: 16px;
     padding: 12px 16px;
     border-top: 0.5px solid var(--border-secondary);
+  }
+
+  /* Buttons on a card are lighter than the card, as they are on the page. */
+  &[data-theme="dark"] :is(.ui-settings-group, .ui-card) {
+    --button-secondary-bg: lch(17.574% 1.589 272);
+    --button-secondary-bg-hover: var(--chip-bg-hover);
+  }
+
+  /* Text on a card is a step brighter than on the page behind it. */
+  &[data-theme="dark"] .ui-settings-group {
+    --text-secondary: lch(91.201% 1.65 272);
+    --text-tertiary: lch(64.805% 1.65 272);
+    --bg-hover: lch(21.431% 1.493 272);
   }
 }

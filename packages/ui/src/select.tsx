@@ -50,12 +50,15 @@ function Popup({ className, side = "bottom", align = "start", sideOffset = 4, al
 type ItemProps = Omit<ComponentProps<typeof SelectItem>, "className"> & {
   className?: string;
   shortcut?: ReactNode;
+  /** A detail shown after the label, such as the plan beside a billing period. Typing doesn't search it. */
+  detail?: ReactNode;
 };
 
-function Item({ className, shortcut, children, ...props }: ItemProps) {
+function Item({ className, shortcut, detail, children, ...props }: ItemProps) {
   return (
     <SelectItem className={join("ui-select-item", className)} {...props}>
       <SelectItemText className="ui-select-label">{children as ReactNode}</SelectItemText>
+      {detail !== undefined ? <span className="ui-select-detail">{detail}</span> : null}
       <SelectItemIndicator className="ui-select-indicator">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden>
           <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

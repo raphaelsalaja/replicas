@@ -17,7 +17,7 @@
     transform-origin: var(--transform-origin);
     transition:
       opacity var(--duration-spring-menu-open-opacity) var(--ease-spring-menu-open-opacity),
-      scale var(--duration-spring-menu-open) var(--ease-spring-menu-open);
+      scale var(--duration-spring-popover-open-scale) var(--ease-spring-popover-open-scale);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -28,7 +28,7 @@
     &[data-ending-style] {
       transition:
         opacity var(--duration-spring-popover-close) var(--ease-spring-popover-close-opacity),
-        scale var(--duration-spring-popover-close) var(--ease-spring-popover-close);
+        scale var(--duration-spring-popover-close-scale) var(--ease-spring-popover-close-scale);
     }
   }
 

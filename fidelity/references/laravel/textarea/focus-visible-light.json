@@ -4,7 +4,7 @@
   "state": "focus-visible",
   "theme": "light",
   "source": "https://cloud.laravel.com/org/$LARAVEL_ORG/settings/secrets",
-  "capturedAt": "2026-11-24T11:46:09.975Z",
+  "capturedAt": "2026-12-18T04:33:37.366Z",
   "parts": {
     "Frame": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 121, 255, 0.149) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
         "background-color": "rgba(233, 243, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(96, 100, 108, 1)",
         "font-size": "14px",
         "font-weight": "400",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -69,7 +72,69 @@
         "children": 1,
         "text": false
       },
-      "fonts": []
+      "fonts": [
+        "IBM Plex Mono"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "box",
+          "tag": "textarea",
+          "x": 1,
+          "y": 1,
+          "width": 534,
+          "height": 38,
+          "styles": {
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 1) 0px 0px 0px 0px, rgba(21, 93, 252, 1) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "0px",
+            "border-top-style": "none",
+            "border-top-color": "rgba(21, 93, 252, 1)",
+            "border-right-width": "0px",
+            "border-right-style": "none",
+            "border-right-color": "rgba(21, 93, 252, 1)",
+            "border-bottom-width": "0px",
+            "border-bottom-style": "none",
+            "border-bottom-color": "rgba(21, 93, 252, 1)",
+            "border-left-width": "0px",
+            "border-left-style": "none",
+            "border-left-color": "rgba(21, 93, 252, 1)",
+            "border-top-left-radius": "6px",
+            "border-top-right-radius": "6px",
+            "border-bottom-right-radius": "6px",
+            "border-bottom-left-radius": "6px"
+          },
+          "behind": "rgba(233, 243, 255, 1)",
+          "over": "none"
+        },
+        {
+          "kind": "text",
+          "tag": "textarea",
+          "text": "ASIA12345678",
+          "lines": 1,
+          "x": 12,
+          "y": 11,
+          "width": 100.8,
+          "height": 18,
+          "styles": {
+            "color": "rgba(139, 141, 152, 1)",
+            "font-size": "14px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "24px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"ss01\", \"ss02\", \"ss03\", \"ss05\", \"zero\"",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

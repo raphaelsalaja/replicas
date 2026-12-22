@@ -1,6 +1,6 @@
 [data-style="linear"] {
   .ui-input {
-    --input-ring-invalid: lch(56% 64 30);
+    --input-ring-invalid: var(--danger);
 
     box-sizing: border-box;
     width: 100%;
@@ -22,8 +22,7 @@
   }
 
   &[data-theme="dark"] .ui-input {
-    --input-ring-invalid: lch(62% 58 30);
-    --input-placeholder: lch(39.447% 1.3 266.5);
+    --input-placeholder: lch(41.928% 1.65 272);
   }
 
   .ui-input[data-variant="default"] {

@@ -10,6 +10,19 @@
     line-height: 20px;
   }
 
+  /* A hint inside the label puts the label on its own line, with the hint 4px under it. */
+  .ui-label:has(> .ui-field-description) {
+    display: block;
+    gap: normal;
+  }
+
+  .ui-label > .ui-field-description {
+    display: block;
+    max-width: 490px;
+    margin-top: 4px;
+    text-wrap: pretty;
+  }
+
   .ui-label-required {
     margin-left: -4px;
     color: var(--text-color-danger);

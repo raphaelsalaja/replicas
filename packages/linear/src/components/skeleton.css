@@ -1,62 +1,37 @@
-@keyframes linear-skeleton-enter {
-  0% {
-    opacity: 0;
-  }
-
-  50% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0.3;
-  }
-}
-
-@keyframes linear-skeleton-pulse {
-  0%,
-  20% {
-    opacity: 0.3;
-  }
-
-  60% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0.3;
+@keyframes linear-skeleton-sweep {
+  to {
+    transform: translate(100%);
   }
 }
 
 [data-style="linear"] {
   .ui-skeleton {
+    position: relative;
     display: block;
-    background-color: var(--bg-tertiary);
-    opacity: 0;
-    animation:
-      linear-skeleton-enter var(--duration-skeleton-enter) ease,
-      linear-skeleton-pulse var(--duration-skeleton-pulse) ease var(--duration-skeleton-enter) infinite;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: var(--bg-secondary);
 
-    @supports (animation-delay: calc(sibling-index() * 1s)) {
-      animation-delay:
-        calc((sibling-index() - 1) * var(--duration-skeleton-stagger)),
-        calc((sibling-index() - 1) * var(--duration-skeleton-stagger) + var(--duration-skeleton-enter));
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(90deg, transparent 0, var(--border-tertiary) 50%, transparent);
+      transform: translate(-100%);
+      animation: linear-skeleton-sweep var(--duration-skeleton-sweep) infinite;
     }
   }
 
   .ui-skeleton[data-variant="text"] {
     width: 100%;
-    height: 1.2em;
-    height: 1lh;
-    border-radius: 4px;
-    background-clip: content-box;
-    padding-block: 0.25lh;
-    box-sizing: border-box;
+    height: 12px;
+    margin-block: max(0px, (1lh - 12px) / 2);
   }
 
   .ui-skeleton[data-variant="circle"] {
     width: 24px;
     height: 24px;
-    border-radius: 50%;
+    border-radius: var(--radius-rounded);
   }
 
   .ui-skeleton[data-variant="rect"] {
@@ -66,9 +41,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-skeleton {
-      opacity: 1;
-      animation: none;
+    .ui-skeleton::after {
+      animation-name: none;
     }
   }
 }

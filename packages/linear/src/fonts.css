@@ -1,1 +1,8 @@
-@import "@fontsource-variable/inter";
+/* The full Inter 4.1, which draws the key glyphs (⌘ ⇧ ⌥ ⌫) that subsets of it leave out. */
+@font-face {
+  font-family: "Linear Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./fonts/InterVariable.woff2") format("woff2");
+}

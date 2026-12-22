@@ -3,8 +3,8 @@
   "slug": "button",
   "state": "muted",
   "theme": "dark",
-  "source": "https://linear.app/$LINEAR_WORKSPACE/my-issues/assigned",
-  "capturedAt": "2026-11-22T01:55:00.000Z",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-19T22:07:34.896Z",
   "parts": {
     "Button": {
       "box": {
@@ -37,6 +37,7 @@
         "border-top-right-radius": "9999px",
         "border-bottom-right-radius": "9999px",
         "border-bottom-left-radius": "9999px",
+        "corner-shape": "superellipse(1)",
         "outline-width": "3px",
         "outline-style": "none",
         "outline-color": "rgba(149, 149, 151, 1)",
@@ -44,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(149, 149, 151, 1)",
         "font-size": "12px",
         "font-weight": "500",
@@ -54,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -64,7 +68,53 @@
         "transition-delay": "0s"
       },
       "pseudo": {},
-      "fonts": []
+      "layout": {
+        "children": 2,
+        "text": false
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(5.52 0.4 272)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 10.25,
+          "y": 8.75,
+          "width": 10.5,
+          "height": 10.5,
+          "styles": {
+            "ink": "rgba(149, 149, 151, 1)",
+            "opacity": "1"
+          },
+          "shape": "058999999850599999999995899999999998999999999999999999999999999999999999999999999999999999999999999999999999899999999998599999999995059999999950",
+          "svg": "<svg viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(149, 149, 151); stroke: none;\"><path d=\"M5 2h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z\" style=\"fill: rgb(149, 149, 151); stroke: none; d: path(&quot;M 5 2 H 11 A 3 3 0 0 1 14 5 V 11 A 3 3 0 0 1 11 14 H 5 A 3 3 0 0 1 2 11 V 5 A 3 3 0 0 1 5 2 Z&quot;);\"/></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "New issue",
+          "lines": 1,
+          "x": 28.5,
+          "y": 6.75,
+          "width": 59.29,
+          "height": 14.5,
+          "styles": {
+            "color": "rgba(149, 149, 151, 1)",
+            "font-size": "12px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

@@ -4,16 +4,16 @@
   "state": "open",
   "theme": "light",
   "source": "https://cloud.laravel.com/org/$LARAVEL_ORG/applications/create",
-  "capturedAt": "2026-11-24T12:52:44.478Z",
+  "capturedAt": "2026-12-18T04:15:01.036Z",
   "parts": {
     "Popup": {
       "box": {
         "width": 288,
-        "height": 63.13
+        "height": 68
       },
       "styles": {
         "width": "288px",
-        "height": "63.125px",
+        "height": "68px",
         "min-height": "0px",
         "padding-top": "0px",
         "padding-right": "0px",
@@ -45,8 +45,10 @@
         "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.102) 0px 1px 3px 0px, rgba(0, 0, 0, 0.09) 0px 5px 5px 0px, rgba(0, 0, 0, 0.051) 0px 11px 7px 0px, rgba(0, 0, 0, 0.012) 0px 20px 8px 0px, rgba(0, 0, 0, 0) 0px 31px 9px 0px, rgba(1, 33, 57, 0.161) 0px 0px 0px 1px",
         "background-color": "rgba(255, 255, 255, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(28, 32, 36, 1)",
-        "font-size": "14px",
+        "font-size": "13px",
         "font-weight": "400",
         "font-style": "normal",
         "line-height": "20px",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -70,7 +73,124 @@
         "text": false
       },
       "fonts": [
-        "Inter"
+        "Inter Medium"
+      ],
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "UTC",
+          "lines": 1,
+          "x": 12,
+          "y": 14,
+          "width": 27.27,
+          "height": 16,
+          "styles": {
+            "color": "rgba(96, 100, 108, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "tabular-nums",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Dec 18, 2026, 4:12:44 AM",
+          "lines": 1,
+          "x": 110.23,
+          "y": 14,
+          "width": 165.77,
+          "height": 16,
+          "styles": {
+            "color": "rgba(139, 141, 152, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "tabular-nums",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Local",
+          "lines": 1,
+          "x": 12,
+          "y": 40,
+          "width": 34.03,
+          "height": 16,
+          "styles": {
+            "color": "rgba(96, 100, 108, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "tabular-nums",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "text": "UTC",
+          "lines": 1,
+          "x": 49.52,
+          "y": 40,
+          "width": 27.27,
+          "height": 16,
+          "styles": {
+            "color": "rgba(96, 100, 108, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "tabular-nums",
+            "opacity": "1"
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "text": "Dec 18, 2026, 4:12:44 AM",
+          "lines": 1,
+          "x": 110.23,
+          "y": 40,
+          "width": 165.77,
+          "height": 16,
+          "styles": {
+            "color": "rgba(139, 141, 152, 1)",
+            "font-size": "13px",
+            "font-weight": "400",
+            "font-style": "normal",
+            "line-height": "20px",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
+            "font-variant-numeric": "tabular-nums",
+            "opacity": "1"
+          }
+        }
       ]
     }
   }

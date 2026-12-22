@@ -22,6 +22,7 @@
     border: 0.5px solid transparent;
     border-radius: var(--radius-rounded);
     background-color: var(--button-secondary-bg);
+    background-clip: padding-box;
     color: var(--text-tertiary);
     font-family: inherit;
     font-size: var(--font-size-mini);

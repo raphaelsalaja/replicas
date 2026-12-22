@@ -8,7 +8,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 6px;
     height: 28px;
     margin: 0;
     padding: 0 10px;
@@ -52,7 +52,7 @@
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
-      outline-offset: 2px;
+      outline-offset: 0;
     }
 
     &[data-disabled] {
@@ -74,6 +74,11 @@
   .ui-button[data-size="medium"] {
     height: 28px;
     padding: 0 10px;
+
+    /* A leading icon sits a little closer to the edge than text does. */
+    &:not([data-icon-only]):has(> svg:first-child) {
+      padding-left: 8px;
+    }
   }
 
   .ui-button[data-size="normal"] {
@@ -92,6 +97,11 @@
     padding: 0 18px;
     font-size: var(--font-size-small);
 
+    /* The sign-in page, the one place Linear has a button this large, writes its white a touch softer. */
+    &[data-variant="primary"] {
+      color: lch(99.7% 0.5 286.91);
+    }
+
     & svg {
       width: 16px;
       height: 16px;
@@ -100,7 +110,17 @@
 
   .ui-button:is([data-icon-only], [data-variant="circle"]) {
     aspect-ratio: 1;
-    padding: 0;
+    padding: 0 2px;
+
+    &:not([data-variant="primary"], [data-variant="dangerous"], [data-variant="dangerous-borderless"]) svg {
+      color: var(--text-tertiary);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-variant="primary"], [data-variant="dangerous"], [data-variant="dangerous-borderless"]) svg {
+        color: var(--text-primary);
+      }
+    }
   }
 
   .ui-button[data-variant="primary"] {
@@ -108,6 +128,10 @@
 
     background-color: var(--accent);
     color: var(--accent-text);
+
+    &:focus-visible {
+      outline-offset: 2px;
+    }
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
@@ -120,6 +144,7 @@
     --button-overlay: 0 0 0 0.5px var(--button-ring), var(--shadow-low);
 
     background-color: var(--button-secondary-bg);
+    background-clip: padding-box;
 
     @media (hover: hover) {
       &:hover:not([data-disabled]) {
@@ -128,10 +153,6 @@
         background-color: var(--button-secondary-bg-hover);
       }
     }
-  }
-
-  .ui-button[data-variant="secondary"]:focus-visible {
-    outline-offset: 0;
   }
 
   .ui-button[data-variant="tab"] {
@@ -197,6 +218,7 @@
 
     &:focus-visible {
       outline-color: var(--danger);
+      outline-offset: 2px;
     }
 
     @media (hover: hover) {

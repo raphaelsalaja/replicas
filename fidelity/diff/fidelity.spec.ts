@@ -9,7 +9,7 @@ import { selected } from "../targets/index.ts";
 for (const config of selected()) {
   for (const target of config.targets) {
     for (const theme of themesOf(target)) {
-      test(`${config.style} ${target.slug} ${target.state} ${theme}`, async ({ page }) => {
+      test(`${config.style} ${target.slug} ${target.state} ${theme}`, { tag: config.trueScale ? "@true-scale" : [] }, async ({ page }) => {
         const name = fileOf(target, theme);
         const out = path.join(resultsDir, config.style, target.slug, `${name}.json`);
         mkdirSync(path.dirname(out), { recursive: true });

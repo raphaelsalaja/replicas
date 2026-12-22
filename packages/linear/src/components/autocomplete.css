@@ -37,7 +37,7 @@
     --list-height: var(--available-height);
 
     box-sizing: border-box;
-    min-width: max(224px, var(--anchor-width));
+    min-width: max(192px, var(--anchor-width));
     max-width: var(--available-width);
     border: 0.5px solid var(--surface-border);
     border-radius: var(--radius-menu);
@@ -63,7 +63,7 @@
     &[data-ending-style] {
       transition:
         opacity var(--duration-spring-menu-close) var(--ease-spring-menu-close-opacity),
-        scale var(--duration-spring-menu-close) var(--ease-spring-menu-close);
+        scale var(--duration-spring-menu-close-scale) var(--ease-spring-menu-close-scale);
     }
   }
 
@@ -117,8 +117,18 @@
 
   .ui-autocomplete-label {
     flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-weight: var(--font-weight-normal);
     line-height: normal;
+
+    & svg {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: var(--surface-text-muted);
+    }
   }
 
   .ui-autocomplete-shortcut {
@@ -140,12 +150,7 @@
 
   .ui-autocomplete-separator {
     height: 0;
-    padding: 6px 0;
-
-    &::before {
-      content: "";
-      display: block;
-      border-bottom: 0.5px solid var(--surface-divider);
-    }
+    margin: 6px 0 5.5px;
+    border-bottom: 0.5px solid var(--surface-divider);
   }
 }

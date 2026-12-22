@@ -3,8 +3,8 @@
   "slug": "button",
   "state": "borderless",
   "theme": "light",
-  "source": "https://linear.app/$LINEAR_WORKSPACE/settings/account/preferences",
-  "capturedAt": "2026-11-22T01:55:00.000Z",
+  "source": "Linear web app, logged in",
+  "capturedAt": "2026-12-19T22:09:33.170Z",
   "parts": {
     "Button": {
       "box": {
@@ -37,6 +37,7 @@
         "border-top-right-radius": "9999px",
         "border-bottom-right-radius": "9999px",
         "border-bottom-left-radius": "9999px",
+        "corner-shape": "superellipse(1)",
         "outline-width": "3px",
         "outline-style": "none",
         "outline-color": "rgba(48, 48, 50, 1)",
@@ -44,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(0, 0, 0, 0)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(48, 48, 50, 1)",
         "font-size": "13px",
         "font-weight": "500",
@@ -54,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "normal",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -64,7 +68,39 @@
         "transition-delay": "0s"
       },
       "pseudo": {},
-      "fonts": []
+      "layout": {
+        "children": 1,
+        "text": true
+      },
+      "fonts": [
+        "Inter Variable"
+      ],
+      "ground": "lch(100 0 282)",
+      "marks": [
+        {
+          "kind": "text",
+          "tag": "button",
+          "text": "Customize",
+          "lines": 1,
+          "x": 12.5,
+          "y": 8.25,
+          "width": 66.02,
+          "height": 15.5,
+          "styles": {
+            "color": "rgba(48, 48, 50, 1)",
+            "font-size": "13px",
+            "font-weight": "500",
+            "font-style": "normal",
+            "line-height": "normal",
+            "letter-spacing": "normal",
+            "text-transform": "none",
+            "text-decoration-line": "none",
+            "font-feature-settings": "normal",
+            "font-variant-numeric": "normal",
+            "opacity": "1"
+          }
+        }
+      ]
     }
   }
 }

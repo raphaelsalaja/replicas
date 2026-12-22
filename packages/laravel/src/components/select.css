@@ -11,7 +11,8 @@
     padding: 0 31px 0 11px;
     border: 1px solid var(--border-color-default);
     border-radius: var(--radius-md);
-    background-color: var(--background-color-default);
+    --select-fill: var(--background-color-default);
+    background-color: transparent;
     color: var(--text-color-strong);
     font-family: inherit;
     font-size: var(--text-sm);
@@ -21,6 +22,24 @@
     user-select: none;
     cursor: default;
     outline: none;
+    isolation: isolate;
+
+    &[data-placeholder] {
+      color: var(--text-color-weak);
+    }
+
+    /* Cloud fills the box with a layer set 1px inside the border. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      z-index: -1;
+      /* Set against the padding box, so the layer lands 1px inside the border. */
+      margin: -1px;
+      border-radius: calc(var(--radius-md) - 1px);
+      background-color: var(--select-fill);
+      pointer-events: none;
+    }
 
     &::after {
       content: "";
@@ -42,13 +61,13 @@
 
     &:is(:focus-visible, [data-open]) {
       border-color: var(--border-color-brand);
-      background-color: var(--background-color-brand-weaker);
+      --select-fill: var(--background-color-brand-weaker);
       box-shadow: 0 0 0 3px var(--border-color-brand-weak);
     }
 
     &[data-disabled] {
       border-color: var(--border-color-hovered);
-      background-color: var(--background-color-weak);
+      --select-fill: var(--background-color-weak);
       color: var(--text-color-weak);
     }
 
@@ -73,18 +92,14 @@
     font-size: var(--text-sm);
     line-height: 20px;
     outline: none;
-    transition-property: var(--default-transition-property);
-    transition-duration: var(--duration-popup);
-    transition-timing-function: var(--ease-out);
+    animation: laravel-popover-in-bottom var(--duration-popup) ease-out both;
 
-    &[data-starting-style] {
-      opacity: 0;
-      translate: 0 -8px;
+    &[data-side="top"] {
+      animation-name: laravel-popover-in-top;
     }
 
     &[data-ending-style] {
       opacity: 0;
-      transition: none;
     }
   }
 
@@ -103,7 +118,7 @@
     display: grid;
     grid-template-columns: 1fr 20px;
     align-items: start;
-    column-gap: 8px;
+    gap: 8px;
     padding: 6px 8px;
     border-radius: var(--radius-sm);
     color: var(--text-color-strong);
@@ -135,6 +150,28 @@
     white-space: nowrap;
   }
 
+  /* A detail after an option's label, such as the plan beside a billing period. */
+  .ui-select-detail {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-color-weak);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-select-trigger .ui-select-detail {
+    margin-left: 8px;
+  }
+
+  .ui-select-item:has(.ui-select-detail) {
+    grid-template-columns: auto 1fr 20px;
+
+    & .ui-select-detail {
+      grid-row: 1;
+      grid-column: 2;
+    }
+  }
+
   .ui-select-indicator {
     display: flex;
     grid-column: -2;
@@ -144,9 +181,18 @@
     height: 20px;
     color: var(--text-color-icon-alpha);
 
+    /* Cloud's tick: a 24-unit line drawing, 1.8 wide with round ends. */
     & svg {
-      width: 16px;
-      height: 16px;
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      width: 20px;
+      height: 20px;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6.75 13.06 9.9 16.25l7.35-8.5' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / 20px 20px no-repeat;
     }
   }
 

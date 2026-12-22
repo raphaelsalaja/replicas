@@ -56,8 +56,8 @@
   .ui-text[data-variant="title2"] {
     font-size: var(--font-size-title2);
     font-weight: var(--font-weight-semibold);
-    line-height: 1.6;
-    letter-spacing: -0.1px;
+    line-height: 32px;
+    letter-spacing: -0.16px;
     font-feature-settings: "calt";
     font-variation-settings: "opsz" 32;
   }

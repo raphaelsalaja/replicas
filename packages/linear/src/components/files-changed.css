@@ -36,7 +36,7 @@
   }
 
   .ui-files-changed-additions {
-    color: var(--status-green);
+    color: var(--diff-added);
     font-size: var(--font-size-mini);
     font-weight: var(--font-weight-medium);
   }
@@ -61,7 +61,7 @@
 
   .ui-files-changed-list {
     margin: 0;
-    padding: 4px 0;
+    padding: 4px 9px;
     list-style: none;
   }
 
@@ -71,14 +71,19 @@
     align-items: center;
     gap: 8px;
     min-width: 0;
-    height: 32px;
-    padding: 0 14px;
-    transition: background-color var(--speed-highlight-fade-out);
+    min-height: 28px;
+    padding: 5px;
+    border-radius: 5px;
+    color: var(--text-secondary);
+    font-size: var(--font-size-mini);
+    font-weight: var(--font-weight-normal);
+    line-height: normal;
+    transition: color 0.15s;
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--fill-subtle);
-        transition-duration: var(--speed-highlight-fade-in);
+        background-color: var(--list-bg-hover);
+        transition: none;
       }
     }
   }
@@ -86,7 +91,6 @@
   .ui-files-changed-icon {
     display: inline-flex;
     flex-shrink: 0;
-    color: var(--text-quaternary);
 
     & svg {
       width: 14px;
@@ -94,51 +98,49 @@
     }
   }
 
-  .ui-files-changed-file[data-change="added"] .ui-files-changed-icon {
-    color: var(--status-green);
-  }
-
-  .ui-files-changed-file[data-change="deleted"] .ui-files-changed-icon {
-    color: var(--danger-text);
-  }
-
-  .ui-files-changed-file[data-change="renamed"] .ui-files-changed-icon {
-    color: var(--status-yellow);
-  }
-
+  /* Linear writes the file's name first, then its folder. */
   .ui-files-changed-path {
+    display: flex;
     flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ui-files-changed-directory {
+    order: 1;
     min-width: 0;
     overflow: hidden;
-    font-size: var(--font-size-small);
+    color: var(--text-tertiary);
+    font-size: var(--font-size-micro);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .ui-files-changed-directory {
-    color: var(--text-tertiary);
-  }
-
   .ui-files-changed-name {
-    color: var(--text-primary);
-    font-weight: var(--font-weight-medium);
+    flex-shrink: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ui-files-changed-file[data-change="deleted"] .ui-files-changed-name {
-    color: var(--text-tertiary);
     text-decoration: line-through;
-    text-decoration-color: var(--text-quaternary);
   }
 
   .ui-files-changed-stats {
     display: flex;
     flex-shrink: 0;
-    gap: 6px;
+    gap: 4px;
+    margin-right: 4px;
+    font-size: var(--font-size-micro);
     font-variant-numeric: tabular-nums;
 
     & .ui-files-changed-additions,
     & .ui-files-changed-deletions {
-      font-weight: var(--font-weight-normal);
+      font-size: inherit;
+      font-weight: inherit;
     }
   }
 }

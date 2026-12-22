@@ -1,8 +1,32 @@
+/* Linear's sign-in page takes its code in one box, so the characters share one here too. */
 [data-style="linear"] {
   .ui-otp-field {
-    display: flex;
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
+    width: max-content;
+    height: 44px;
+    padding: 12px;
+    border: 0.5px solid var(--input-large-border);
+    border-radius: 10px;
+    background-color: var(--input-large-bg);
+    color: var(--input-text);
+    font-size: var(--font-size-small);
+    font-weight: 400;
+    transition: border var(--speed-highlight-fade-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], :focus-within) {
+        border-color: var(--input-large-border-hover);
+        transition-duration: var(--speed-highlight-fade-in);
+      }
+    }
+
+    &:focus-within {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
 
     &[data-disabled] {
       opacity: 0.5;
@@ -10,44 +34,27 @@
   }
 
   .ui-otp-field-input {
+    --otp-caret: var(--input-text);
+
     box-sizing: border-box;
-    width: 32px;
-    height: 36px;
-    margin: 0;
-    padding: 0;
-    border: none;
-    border-radius: var(--radius-control);
-    background-color: var(--chip-bg);
-    box-shadow:
-      0 0 0 0.5px var(--chip-ring),
-      var(--shadow-low);
-    color: var(--text-primary);
-    caret-color: var(--accent);
-    --otp-caret: var(--accent);
-    font-family: inherit;
-    font-size: var(--font-size-regular);
-    font-weight: var(--font-weight-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: inherit;
+    font: inherit;
     font-variant-numeric: tabular-nums;
-    text-align: center;
-    transition: box-shadow var(--speed-highlight-fade-out);
 
-    @media (hover: hover) {
-      &:hover:not([data-disabled]) {
-        box-shadow:
-          0 0 0 0.5px var(--chip-ring-hover),
-          var(--shadow-low);
-      }
-    }
-
-    &[data-active] {
-      outline: 1px solid var(--focus-ring);
+    &:empty::before {
+      content: "";
+      width: 8px;
+      height: 1px;
+      background-color: var(--text-quaternary);
     }
   }
 
   .ui-otp-field-separator {
-    width: 6px;
-    height: 1px;
-    border-radius: var(--radius-rounded);
-    background-color: var(--text-quaternary);
+    width: 12px;
   }
 }

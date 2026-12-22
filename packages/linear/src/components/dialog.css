@@ -3,7 +3,8 @@
     position: fixed;
     inset: 0;
     background-color: var(--overlay);
-    transition: opacity var(--duration-spring-menu-open-opacity) var(--ease-spring-menu-open-opacity);
+    opacity: 0.95;
+    transition: opacity var(--duration-overlay-open) var(--ease-out-quad);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -11,14 +12,19 @@
     }
 
     &[data-ending-style] {
-      transition: opacity var(--duration-spring-menu-close) var(--ease-spring-menu-close-opacity);
+      transition-duration: var(--duration-overlay-close);
+    }
+
+    /* Both have to leave together, or the dialog shows again while its backdrop is still fading. */
+    &:has(~ .ui-dialog-popup[data-size="small"]) {
+      transition-duration: var(--duration-dialog-small);
     }
   }
 
   .ui-dialog-popup {
     box-sizing: border-box;
     position: fixed;
-    top: 140px;
+    top: 13vh;
     left: 50%;
     translate: -50% 0;
     width: calc(100vw - 24px);
@@ -32,24 +38,45 @@
     font-size: var(--font-size-small);
     -webkit-font-smoothing: antialiased;
     outline: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 0.5px solid var(--dialog-border);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
     transition:
-      opacity var(--duration-spring-menu-open-opacity) var(--ease-spring-menu-open-opacity),
-      scale var(--duration-spring-menu-open) var(--ease-spring-menu-open);
+      opacity var(--duration-spring-create-modal) var(--ease-spring-create-modal),
+      scale var(--duration-spring-create-modal) var(--ease-spring-create-modal);
 
     &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
-      scale: 0.98;
-    }
-
-    &[data-ending-style] {
-      transition:
-        opacity var(--duration-spring-menu-close) var(--ease-spring-menu-close-opacity),
-        scale var(--duration-spring-menu-close) var(--ease-spring-menu-close);
+      scale: 0.95;
     }
 
     &[data-size="small"] {
-      max-width: 440px;
+      top: calc(100vh / 3);
+      translate: -50% -33.333%;
+      max-width: 562px;
+      padding: 0;
+      border: 0.5px solid var(--dialog-border);
+      border-radius: var(--radius-menu);
+      transition:
+        opacity var(--duration-dialog-small) ease,
+        scale var(--duration-dialog-small) ease;
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        scale: 0.98;
+      }
+
+      &::after {
+        content: none;
+      }
     }
 
     &[data-size="large"] {
@@ -60,9 +87,31 @@
   .ui-dialog-title {
     margin: 0;
     font-size: var(--font-size-large);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: -0.1px;
-    line-height: 1.6;
+    font-weight: var(--font-weight-medium);
+    line-height: normal;
     color: var(--surface-text-strong);
+  }
+
+  .ui-dialog-description {
+    margin: 0;
+    font-size: var(--font-size-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: 23px;
+    color: var(--dialog-text-muted);
+  }
+
+  /* Buttons on a dialog take their fills from its surface, which is lighter than the page in dark. */
+  .ui-dialog-popup {
+    --bg-hover: var(--dialog-ghost-hover);
+    --button-secondary-bg: var(--dialog-chip);
+    --text-secondary: var(--dialog-text);
+    --text-tertiary: var(--dialog-text-muted);
+  }
+
+  &[data-theme="dark"] .ui-dialog-popup {
+    --button-secondary-bg: lch(17.574% 1.589 272);
+    --button-secondary-bg-hover: lch(22.202% 1.975 272);
+    --button-ring: lch(100% 0 0 / 0.149);
+    --button-ring-hover: lch(100% 0 0 / 0.248);
   }
 }

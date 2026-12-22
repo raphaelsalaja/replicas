@@ -4,7 +4,7 @@
   "state": "organization",
   "theme": "light",
   "source": "https://cloud.laravel.com/$LARAVEL_ORG",
-  "capturedAt": "2026-11-24T12:52:28.862Z",
+  "capturedAt": "2026-12-18T04:14:51.313Z",
   "parts": {
     "Avatar": {
       "box": {
@@ -45,6 +45,8 @@
         "box-shadow": "none",
         "background-color": "rgba(255, 241, 244, 1)",
         "background-image": "none",
+        "background-clip": "border-box",
+        "mix-blend-mode": "normal",
         "color": "rgba(228, 78, 103, 1)",
         "font-size": "14px",
         "font-weight": "500",
@@ -55,6 +57,7 @@
         "text-decoration-line": "none",
         "font-feature-settings": "\"calt\" 0, \"cv01\", \"cv02\", \"cv03\", \"cv04\", \"cv11\"",
         "font-variation-settings": "normal",
+        "font-variant-numeric": "normal",
         "opacity": "1",
         "transform": "none",
         "filter": "none",
@@ -71,6 +74,57 @@
       },
       "fonts": [
         "Inter Medium"
+      ],
+      "ground": "rgb(255, 255, 255)",
+      "marks": [
+        {
+          "kind": "icon",
+          "tag": "svg",
+          "x": 8.88,
+          "y": 8.88,
+          "width": 2.25,
+          "height": 2.13,
+          "styles": {
+            "ink": "rgba(228, 78, 103, 1)",
+            "opacity": "1"
+          },
+          "shape": "000028800000000044700000000097920000000060840000000680985000002410445000004400247000009696989300007000018400079000009860344000005460848100038484",
+          "svg": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: rgb(228, 78, 103); stroke: none;\"><text x=\"50%\" y=\"50%\" dominant-baseline=\"central\" text-anchor=\"middle\" data-fidelity-text=\"\" style=\"fill: rgb(228, 78, 103); stroke: none;\">A</text></svg>"
+        },
+        {
+          "kind": "box",
+          "tag": "span",
+          "x": 0,
+          "y": 0,
+          "width": 20,
+          "height": 20,
+          "styles": {
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "box-shadow": "none",
+            "opacity": "1",
+            "background-clip": "border-box",
+            "mix-blend-mode": "normal",
+            "border-top-width": "1px",
+            "border-top-style": "solid",
+            "border-top-color": "rgba(255, 216, 219, 1)",
+            "border-right-width": "1px",
+            "border-right-style": "solid",
+            "border-right-color": "rgba(255, 216, 219, 1)",
+            "border-bottom-width": "1px",
+            "border-bottom-style": "solid",
+            "border-bottom-color": "rgba(255, 216, 219, 1)",
+            "border-left-width": "1px",
+            "border-left-style": "solid",
+            "border-left-color": "rgba(255, 216, 219, 1)",
+            "border-top-left-radius": "4px",
+            "border-top-right-radius": "4px",
+            "border-bottom-right-radius": "4px",
+            "border-bottom-left-radius": "4px"
+          },
+          "behind": "rgba(255, 241, 244, 1)",
+          "over": "none"
+        }
       ]
     }
   }

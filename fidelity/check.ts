@@ -1,18 +1,20 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
-import { applyTheme, captureSide, fileOf, matchDir, referenceFile, themesOf } from "./lib/capture.ts";
+import { applyTheme, captureSide, fileOf, launchOptions, matchDir, referenceFile, themesOf } from "./lib/capture.ts";
 import { compare, pixels } from "./lib/diff.ts";
 import { readDump } from "./lib/dump.ts";
 import type { Capture, Target, Theme } from "./lib/types.ts";
 import { styles } from "./targets/index.ts";
 
-const [id, file] = process.argv.slice(2);
+const [id, ...rest] = process.argv.slice(2);
+const file = rest.find((arg) => arg.endsWith(".json"));
+const only = rest.filter((arg) => arg !== file);
 const config = styles.find(({ style }) => style === id);
 if (!config) {
   console.error(
     [
-      "Usage: node fidelity/check.ts <style> [dump.json]",
+      "Usage: node fidelity/check.ts <style> [slug...] [dump.json]",
       "Without a dump, the replica is captured from the docs server at FIDELITY_URL (default http://localhost:3000).",
       "A dump is window.__fidelity.dump() from fidelity/snippet.ts, run on the replica.",
     ].join("\n"),
@@ -45,10 +47,11 @@ if (file) {
     else console.log(`${entry.slug} ${entry.state} ${entry.theme}: no target`);
   }
 } else {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(launchOptions(config));
   try {
     for (const target of config.targets)
       for (const theme of themesOf(target)) {
+        if (only.length && !only.includes(target.slug)) continue;
         if (!existsSync(referenceFile(config.style, target, theme, "json"))) continue;
         const context = await browser.newContext({
           baseURL: process.env.FIDELITY_URL ?? "http://localhost:3000",

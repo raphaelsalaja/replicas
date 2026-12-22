@@ -1,5 +1,6 @@
 [data-style="shopify"] {
   .ui-toggle {
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -44,8 +45,24 @@
       background-color: var(--p-color-button-bg-fill-hover);
     }
 
+    /* Polaris draws the pressed inset on its own layer above the fill. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      transition:
+        background-color var(--duration-button) var(--ease-out-emphasized),
+        box-shadow var(--duration-button) var(--ease-out-emphasized),
+        transform var(--duration-button) var(--ease-out-emphasized);
+    }
+
     &[data-pressed] {
       background-color: var(--p-color-button-bg-fill-active);
+    }
+
+    &[data-pressed]::after {
       box-shadow: var(--p-shadow-button-inset);
     }
 
