@@ -26,6 +26,8 @@ An `ignore` hides a difference for good, so only list a property when it differs
 
 Styles whose targets sit behind a login need a saved session before the capture job can reach them.
 
+`fidelity:login` opens Google Chrome, Vivaldi or Dia, the first one installed, in its own profile under `.match/fidelity/login`, and connects only after you press Enter. Google won't sign in to a browser that Playwright launched, so this lets Google sign-in work. Set `FIDELITY_BROWSER` to another Chromium browser's executable to use that one. With none installed, it falls back to Playwright's Chromium.
+
 ```sh
 pnpm fidelity:login linear
 base64 < .match/fidelity/auth/linear.json | gh secret set STORAGE_STATE_LINEAR
