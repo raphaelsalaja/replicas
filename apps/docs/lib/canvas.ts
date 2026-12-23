@@ -6,7 +6,7 @@ const GAP = 40;
 const LABEL = 30;
 const STAGE = 48;
 // Room left around a frame. The zoom control floats over the bottom.
-const INSET = { top: 32, right: 40, bottom: 80, left: 40 };
+const INSET = { top: 32, right: 40, bottom: 88, left: 40 };
 // Small enough to take in a few rows, large enough to read.
 const READABLE = 0.7;
 const FLIGHT = 450;
@@ -276,7 +276,7 @@ export const canvas = definePrimitive({
       attrs: () => ({ "data-world": "" }),
       live: live((state, { api }) => ({
         // Labels shrink less than the canvas does, so they can still be read from far out.
-        style: `${api.viewport.style(state)};--label:${Math.min(Math.max(0.75 / state.viewport.zoom, 1), 3).toFixed(2)}`,
+        style: `${api.viewport.style(state)};--label:${Math.min(Math.max(0.75 / state.viewport.zoom, 1), 3).toFixed(2)};--zoomed:${(1 / state.viewport.zoom).toFixed(3)}`,
         "data-ready": state.ready ? "" : undefined,
       })),
     }),

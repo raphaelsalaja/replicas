@@ -1,5 +1,4 @@
-import { PageActions } from "@/components/agent-actions";
-import { PanelHead, PanelRows, PanelSection } from "@/components/panel";
+import { Panel, PanelRows, PanelSection } from "@/components/panel";
 import { PanelTokens } from "@/components/panel-tokens";
 import { countMeasured } from "@/lib/fidelity";
 import { getFoundation, getTokens } from "@/lib/foundations";
@@ -26,18 +25,18 @@ export default async function Overview({ params }: PageProps<"/[style]">) {
   const folder = `.cursor/skills/${skillName(style)}`;
 
   return (
-    <>
-      <PanelHead title={name}>
-      <PageActions
-        page="/"
-        source={source}
-        task="Use {app}'s style in this project."
-        text={skill}
-        origin={siteUrl}
-        install={`mkdir -p ${folder} && curl -fsSL ${siteUrl}${source} -o ${folder}/SKILL.md`}
-        links={[{ href: "/llms.txt", label: "llms.txt" }]}
-      />
-      </PanelHead>
+    <Panel
+      title={name}
+      actions={{
+        page: "/",
+        source,
+        task: "Use {app}'s style in this project.",
+        text: skill,
+        origin: siteUrl,
+        install: `mkdir -p ${folder} && curl -fsSL ${siteUrl}${source} -o ${folder}/SKILL.md`,
+        links: [{ href: "/llms.txt", label: "llms.txt" }],
+      }}
+    >
       <PanelSection title="Page">
         <PanelRows
           rows={[
@@ -50,6 +49,6 @@ export default async function Overview({ params }: PageProps<"/[style]">) {
       {sections.map((section) => (
         <PanelTokens key={section.title} {...section} />
       ))}
-    </>
+    </Panel>
   );
 }

@@ -10,7 +10,7 @@ const LIMIT = 9000;
 
 const cursorLink = (text: string) => `cursor://anysphere.cursor-deeplink/prompt?text=${encodeURIComponent(text)}`;
 
-type PageActionsProps = {
+export type PageActionsProps = {
   page: string;
   // Where the same prompt is served as Markdown.
   source: string;
@@ -35,15 +35,9 @@ export function PageActions({ page, source, task, text, origin, links = [], inst
   };
 
   return (
-    <div className="split-button">
-      <button type="button" className="docs-button" data-variant="primary" onClick={() => copy(text, "Copied")}>
-        <span className="copy-label" data-copied={copied ? "" : undefined}>
-          <span>Copy Prompt</span>
-          {copied && <span>{copied}</span>}
-        </span>
-      </button>
+    <div className="panel-actions">
       <Menu>
-        <MenuTrigger className="docs-button" data-variant="primary" aria-label="More Actions">
+        <MenuTrigger className="tool panel-actions-more" aria-label="More Actions">
           <ChevronDownIcon />
         </MenuTrigger>
         <MenuContent className="menu" sideOffset={6} align="end">
@@ -68,6 +62,12 @@ export function PageActions({ page, source, task, text, origin, links = [], inst
           ))}
         </MenuContent>
       </Menu>
+      <button type="button" className="copy-button" onClick={() => copy(text, "Copied")}>
+        <span className="copy-label" data-copied={copied ? "" : undefined}>
+          <span>Copy Prompt</span>
+          {copied && <span>{copied}</span>}
+        </span>
+      </button>
     </div>
   );
 }

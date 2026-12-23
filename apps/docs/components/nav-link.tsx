@@ -71,7 +71,7 @@ export function Layers({ components, foundations }: { components: NavItem[]; fou
     <nav className="side-section canvas-nav" aria-labelledby="layers">
       <h2 id="layers">Layers</h2>
       <div className="side-list">
-        <ul aria-label="Components">{layers(components, <ComponentIcon />)}</ul>
+        <ul aria-label="Components" data-components="">{layers(components, <ComponentIcon />)}</ul>
         <ul aria-label="Foundations">{layers(foundations, <FrameIcon />)}</ul>
       </div>
     </nav>

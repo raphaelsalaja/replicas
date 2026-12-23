@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageActions } from "@/components/agent-actions";
-import { PanelHead } from "@/components/panel";
+import { Panel } from "@/components/panel";
 import { foundationPages, isFoundationSlug } from "@/lib/foundation-pages";
 import { foundationMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
@@ -23,14 +22,17 @@ export default async function FoundationPage({ params }: PageProps<"/[style]/fou
   const { title, subtitle } = foundationPages[slug];
 
   return (
-    <PanelHead title={title} aside={<Link href="/">View All</Link>} note={subtitle}>
-      <PageActions
-        page={`/foundations/${slug}`}
-        source={`/foundations/${slug}.md?style=${style}`}
-        task={`Use {app}'s ${title.toLowerCase()} in this project.`}
-        text={await foundationMarkdown(style as StyleId, slug)}
-        origin={siteUrl}
-      />
-    </PanelHead>
+    <Panel
+      title={title}
+      aside={<Link href="/">View All</Link>}
+      note={subtitle}
+      actions={{
+        page: `/foundations/${slug}`,
+        source: `/foundations/${slug}.md?style=${style}`,
+        task: `Use {app}'s ${title.toLowerCase()} in this project.`,
+        text: await foundationMarkdown(style as StyleId, slug),
+        origin: siteUrl,
+      }}
+    />
   );
 }

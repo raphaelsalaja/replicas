@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { Canvas } from "@/components/canvas";
-import { CanvasBar } from "@/components/canvas-bar";
 import { ComponentFrame } from "@/components/component-frame";
 import { FoundationFrame } from "@/components/foundations";
 import { Layers } from "@/components/nav-link";
@@ -45,7 +44,7 @@ export default async function StyleLayout({ children, params }: LayoutProps<"/[s
     <>
       <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
       <Canvas
-        bar={<CanvasBar search={search} />}
+        search={search}
         nav={
           <>
             <Pages components={components} />

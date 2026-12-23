@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { SearchIcon } from "./icons";
+import { FileIcon, SearchIcon } from "./icons";
 import { Search, type SearchGroup } from "./search";
 
-export function CanvasBar({ search }: { search: SearchGroup[] }) {
+type RailProps = { search: SearchGroup[]; open: boolean; onOpenChange: (open: boolean) => void };
+
+// Stays put when the pages and layers beside it are hidden.
+export function Rail({ search, open, onOpenChange }: RailProps) {
   const [searching, setSearching] = useState(false);
 
   useEffect(() => {
@@ -21,14 +24,24 @@ export function CanvasBar({ search }: { search: SearchGroup[] }) {
   }, []);
 
   return (
-    <>
-      <Link href="/" className="logo" translate="no">
-        Replicas
+    <div className="rail">
+      <Link href="/" className="logo" aria-label="Replicas" translate="no">
+        <span aria-hidden>Replicas</span>
       </Link>
-      <button type="button" className="icon-button" aria-label="Search" title="Search ⌘K" onClick={() => setSearching(true)}>
+      <button
+        type="button"
+        className="tool rail-file"
+        aria-label="Pages and Layers"
+        aria-pressed={open}
+        title={open ? "Hide Pages and Layers" : "Show Pages and Layers"}
+        onClick={() => onOpenChange(!open)}
+      >
+        <FileIcon />
+      </button>
+      <button type="button" className="tool" aria-label="Search" title="Search ⌘K" onClick={() => setSearching(true)}>
         <SearchIcon />
       </button>
       <Search groups={search} open={searching} onOpenChange={setSearching} />
-    </>
+    </div>
   );
 }

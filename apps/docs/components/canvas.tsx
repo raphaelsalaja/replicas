@@ -3,10 +3,13 @@
 import { createParts } from "@ui-sdk/react/primitive";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useId } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { canvas } from "@/lib/canvas";
-import { MinusIcon, PlusIcon } from "./icons";
+import { styleIds } from "@/lib/styles";
+import { ComponentIcon, FitIcon, FrameIcon, MinusIcon, PlusIcon } from "./icons";
 import { useDocsPath } from "./nav-link";
+import { Rail } from "./rail";
+import type { SearchGroup } from "./search";
 import { ThemeSwitch } from "./style-switcher";
 
 const Parts = createParts(canvas, {
@@ -23,11 +26,13 @@ const Parts = createParts(canvas, {
 export function CanvasFrame({ href, title, children }: { href: string; title: string; children: ReactNode }) {
   const id = useId();
   const current = useDocsPath() === href;
+  const component = href.startsWith("/components/");
 
   return (
-    <section className="canvas-frame" data-item={href} data-current={current || undefined} aria-labelledby={id}>
+    <section className="canvas-frame" data-item={href} data-component={component || undefined} data-current={current || undefined} aria-labelledby={id}>
       <h2 id={id}>
         <Link href={href} prefetch={false} aria-current={current ? "page" : undefined}>
+          {component ? <ComponentIcon /> : <FrameIcon />}
           {title}
         </Link>
       </h2>
@@ -36,23 +41,45 @@ export function CanvasFrame({ href, title, children }: { href: string; title: st
   );
 }
 
-type CanvasProps = { bar: ReactNode; nav: ReactNode; panel: ReactNode; components: ReactNode; foundations: ReactNode };
+export function ZoomLevel() {
+  return (
+    <Parts.Level className="zoom-level" aria-label="Zoom to 100%" title="Zoom to 100%">
+      {({ zoom }) => `${zoom}%`}
+    </Parts.Level>
+  );
+}
 
-export function Canvas({ bar, nav, panel, components, foundations }: CanvasProps) {
+// Switching style replaces the page, so this is kept for the next one.
+let hidden = false;
+
+type CanvasProps = { search: SearchGroup[]; nav: ReactNode; panel: ReactNode; components: ReactNode; foundations: ReactNode };
+
+export function Canvas({ search, nav, panel, components, foundations }: CanvasProps) {
   const router = useRouter();
+  const [open, setOpen] = useState(!hidden);
 
   return (
     <Parts.Root current={useDocsPath()} onSelect={(href: string) => router.push(href)}>
-      <main className="canvas">
+      <main className="canvas" data-collapsed={!open || undefined}>
         <div className="canvas-side" data-side="left">
-          <div className="canvas-bar">{bar}</div>
-          {nav}
+          <Rail
+            search={search}
+            open={open}
+            onOpenChange={(value) => {
+              hidden = !value;
+              setOpen(value);
+            }}
+          />
+          <div className="outline">
+            <div className="outline-head">
+              <p translate="no">Replicas</p>
+              <p>{styleIds.length} Styles</p>
+            </div>
+            {nav}
+          </div>
         </div>
         <aside className="canvas-side" data-side="right" aria-label="Details">
-          <div className="canvas-bar">
-            <ThemeSwitch />
-          </div>
-          <div className="panel">{panel}</div>
+          {panel}
         </aside>
         <Parts.Surface className="canvas-surface" aria-label="Canvas">
           <Parts.Pane className="canvas-pane">
@@ -64,17 +91,19 @@ export function Canvas({ bar, nav, panel, components, foundations }: CanvasProps
             </Parts.World>
           </Parts.Pane>
         </Parts.Surface>
-        <div className="canvas-zoom" role="group" aria-label="Zoom">
-          <Parts.Out className="icon-button" aria-label="Zoom Out">
-            <MinusIcon />
-          </Parts.Out>
-          <Parts.Level className="canvas-zoom-button" aria-label="Zoom to 100%">
-            {({ zoom }) => `${zoom}%`}
-          </Parts.Level>
-          <Parts.In className="icon-button" aria-label="Zoom In">
-            <PlusIcon />
-          </Parts.In>
-          <Parts.Fit className="canvas-zoom-button">Fit</Parts.Fit>
+        <div className="toolbar">
+          <div className="toolbar-zoom" role="group" aria-label="Zoom">
+            <Parts.Fit className="tool" aria-label="Zoom to Fit" title="Zoom to Fit">
+              <FitIcon />
+            </Parts.Fit>
+            <Parts.Out className="tool" aria-label="Zoom Out" title="Zoom Out">
+              <MinusIcon />
+            </Parts.Out>
+            <Parts.In className="tool" aria-label="Zoom In" title="Zoom In">
+              <PlusIcon />
+            </Parts.In>
+          </div>
+          <ThemeSwitch />
         </div>
       </main>
     </Parts.Root>

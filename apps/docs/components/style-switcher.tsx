@@ -1,11 +1,12 @@
 "use client";
 
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
-import { useLayoutEffect, useRef } from "react";
+import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { type StyleId, styleIds, styles } from "@/lib/styles";
 import { styleTiles } from "./style-tiles";
 import type { ThemeChoice } from "@/lib/theme";
 import type { NavItem } from "@/lib/navigation";
+import { DarkIcon, LightIcon, SystemIcon } from "./icons";
 import { revealRow, useDocsPath } from "./nav-link";
 import { useStyle } from "./style-provider";
 
@@ -71,10 +72,10 @@ export function Pages({ components }: { components: NavItem[] }) {
   );
 }
 
-const choices: { value: ThemeChoice; label: string }[] = [
-  { value: "system", label: "System" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
+const choices: { value: ThemeChoice; label: string; icon: ReactNode }[] = [
+  { value: "system", label: "System Theme", icon: <SystemIcon /> },
+  { value: "light", label: "Light Theme", icon: <LightIcon /> },
+  { value: "dark", label: "Dark Theme", icon: <DarkIcon /> },
 ];
 
 export function ThemeSwitch() {
@@ -89,9 +90,9 @@ export function ThemeSwitch() {
         if (value[0]) setThemeChoice(value[0] as ThemeChoice);
       }}
     >
-      {choices.map(({ value, label }) => (
-        <Toggle key={value} className="docs-toggle" data-choice={value} value={value}>
-          {label}
+      {choices.map(({ value, label, icon }) => (
+        <Toggle key={value} className="theme-choice" data-choice={value} value={value} aria-label={label} title={label}>
+          {icon}
         </Toggle>
       ))}
     </ToggleGroup>

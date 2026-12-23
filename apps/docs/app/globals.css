@@ -3,49 +3,50 @@
 @import "./preview.css";
 
 /*
-  The site's own theme: warm neutral ink on paper in Inter, after Family's docs (family.co/docs). It never reads a
-  style's tokens, so it looks the same whichever style is selected, and the only strong colour on a page comes from the
-  frames on the canvas.
+  The site's own theme: Figma's editor, with colours, type, spacing and shadows read from its design file view in both
+  themes. It never reads a style's tokens, so it looks the same whichever style is selected.
 */
 
 :root {
   color-scheme: light dark;
 
-  --docs-bg: light-dark(#ffffff, #111111);
-  --docs-surface: light-dark(#fbfaf9, #181817);
-  --docs-raised: light-dark(#ffffff, #1f1f1f);
-  --docs-ink: light-dark(#171717, #ededed);
-  --docs-text: light-dark(#343433, #ededec);
-  --docs-body: light-dark(#474645, #b9b8b6);
-  --docs-muted: light-dark(#716f6e, #a1a09e);
-  --docs-faint: light-dark(#757372, #8f8e8c);
-  --docs-border: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1));
-  --docs-border-strong: light-dark(rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.22));
-  --docs-hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
-  --docs-selected: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.1));
+  --docs-bg: light-dark(#ffffff, #2c2c2c);
+  --docs-surface: light-dark(#e2e3e7, #1e1e1e);
+  --docs-text: light-dark(rgb(0 0 0 / 0.9), #ffffff);
+  --docs-muted: light-dark(rgb(0 0 0 / 0.5), rgb(255 255 255 / 0.7));
+  --docs-faint: light-dark(rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.4));
+  --docs-border: light-dark(#e6e6e6, #444444);
+  --docs-fill: light-dark(#f5f5f5, #383838);
+  --docs-brand: light-dark(#0d99ff, #0c8ce9);
+  --docs-brand-hover: light-dark(#007be5, #0a6dc2);
+  --docs-selected: light-dark(#e5f4ff, #394360);
+  --docs-selected-icon: light-dark(#007be5, #7cc4f8);
+  --docs-component: light-dark(#8638e5, #d1a8ff);
   --docs-tile-ring: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
   --docs-backdrop: light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.5));
 
-  --docs-shadow-control: 0 0 0 1px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1)), 0 2px 6px light-dark(rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.2));
-  --docs-shadow-popup:
-    0 0 0 1px var(--docs-border), 0 2px 4px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.3)),
-    0 8px 16px -4px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3)),
-    0 24px 48px -12px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.5));
+  --docs-elevation-toolbar: light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0)) 0 0 0.5px, light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.35)) 0 3px 8px,
+    light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5)) 0 1px 3px, inset 0 0.5px 0 light-dark(transparent, rgb(255 255 255 / 0.08)),
+    inset 0 0 0.5px light-dark(transparent, rgb(255 255 255 / 0.3));
+  --docs-elevation-menu: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0)) 0 0 0.5px, light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.35)) 0 10px 16px,
+    light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.35)) 0 2px 5px, inset 0 0.5px 0 light-dark(transparent, rgb(255 255 255 / 0.08)),
+    inset 0 0 0.5px light-dark(transparent, rgb(255 255 255 / 0.35));
 
   --docs-font: "Family Inter", "Family Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --docs-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --docs-size: 0.6875rem;
+  --docs-size-title: 0.8125rem;
   --docs-size-xs: 0.75rem;
   --docs-size-sm: 0.8125rem;
   --docs-size-base: 0.875rem;
-  --docs-size-md: 0.9375rem;
   --docs-size-body: 1rem;
   --docs-size-xl: 2rem;
+  --docs-tracking: 0.005em;
 
-  --docs-radius-sm: 4px;
-  --docs-radius: 6px;
-  --docs-radius-lg: 8px;
-  --docs-radius-pill: 32px;
-  --docs-radius-xl: 12px;
+  --docs-radius-sm: 3px;
+  --docs-radius: 5px;
+  --docs-radius-lg: 5px;
+  --docs-radius-xl: 13px;
 
   --page-padding: 24px;
 
@@ -57,7 +58,7 @@
   --sh-jsxliterals: var(--docs-text);
   --sh-string: light-dark(#1f7a35, #a5d6ff);
   --sh-keyword: light-dark(#c9303f, #ff7b72);
-  --sh-comment: var(--docs-faint);
+  --sh-comment: var(--docs-muted);
 
   &[data-theme="light"] {
     color-scheme: light;
@@ -70,11 +71,9 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --docs-body: var(--docs-text);
     --docs-muted: light-dark(#404040, #d0d0d0);
     --docs-faint: light-dark(#4d4d4d, #c0c0c0);
     --docs-border: light-dark(#8a8a8a, #808080);
-    --docs-border-strong: light-dark(#4d4d4d, #b8b8b8);
   }
 }
 
@@ -101,42 +100,22 @@ body {
 
 :is(
     .logo,
+    .tool,
+    .field,
     .side-row,
-    .panel-head a,
-    .canvas-frame > h2 > a,
-    .canvas-zoom-button,
+    .theme-choice,
+    .zoom-level,
+    .panel a,
+    .panel-tab,
     .panel-more,
-    .icon-button,
+    .copy-button,
+    .canvas-frame > h2 > a,
     .docs-button,
-    .docs-toggle,
     .easing-stage,
     .keyframe-stage
   ):focus-visible {
-  outline: 2px solid var(--docs-text);
-  outline-offset: 2px;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 34px;
-  margin: 0 -12px;
-  padding: 0 12px;
-  border-radius: var(--docs-radius);
-  color: var(--docs-ink);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-
-  &::before {
-    width: 18px;
-    height: 18px;
-    border-radius: 5px;
-    background: currentColor;
-    content: "";
-  }
+  outline: 2px solid var(--docs-selected-icon);
+  outline-offset: 1px;
 }
 
 /* Buttons */
@@ -146,63 +125,65 @@ body {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 14px;
+  height: 24px;
+  padding: 0 8px;
   border: 0;
-  border-radius: var(--docs-radius-pill);
-  background: var(--docs-raised);
-  box-shadow: var(--docs-shadow-control);
+  border-radius: var(--docs-radius);
+  background: var(--docs-bg);
+  box-shadow: inset 0 0 0 1px var(--docs-border);
   box-sizing: border-box;
   color: var(--docs-text);
-  font: 500 var(--docs-size-md) / 20px var(--docs-font);
-  letter-spacing: -0.09px;
-  text-decoration: none;
+  font: 450 var(--docs-size) / 16px var(--docs-font);
+  letter-spacing: var(--docs-tracking);
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
-  transition: background-color 100ms;
+
+  &[data-variant="primary"] {
+    background: var(--docs-brand);
+    box-shadow: none;
+    color: #ffffff;
+  }
+}
+
+/* The icon buttons in the rail, the toolbar and beside Copy Prompt. */
+.tool {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--docs-radius);
+  background: none;
+  color: var(--docs-text);
+  cursor: pointer;
 
   & svg {
     width: 16px;
     height: 16px;
-    flex-shrink: 0;
-    color: var(--docs-muted);
   }
 
-  &[data-size="small"] {
-    height: 28px;
-    padding: 0 10px;
-    font-size: var(--docs-size-xs);
-  }
-
-  &[data-variant="primary"] {
-    background: var(--docs-ink);
-    box-shadow: none;
-    color: var(--docs-bg);
-  }
-
-  &:active {
-    background: color-mix(in oklab, var(--docs-raised), var(--docs-text) 8%);
-  }
-
-  &[data-variant="primary"]:active {
-    background: color-mix(in oklab, var(--docs-ink), var(--docs-bg) 24%);
+  &[aria-pressed="true"] {
+    background: var(--docs-selected);
+    color: var(--docs-selected-icon);
   }
 }
 
-/* Style switcher */
+/* Style icons */
 
 .style-icon {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   border-radius: 25%;
   outline: 1px solid var(--docs-tile-ring);
   outline-offset: -1px;
 }
 
-/* Navigation */
+/* Pages and layers */
 
 .side-section {
   display: flex;
@@ -210,10 +191,10 @@ body {
   min-height: 0;
 
   & > h2 {
+    flex-shrink: 0;
     margin: 0;
     padding: 12px 16px;
-    color: var(--docs-text);
-    font-size: var(--docs-size-xs);
+    font-size: inherit;
     font-weight: 550;
     line-height: 16px;
     user-select: none;
@@ -222,7 +203,6 @@ body {
 
 .side-list {
   min-height: 0;
-  padding: 0 8px 8px;
   overflow-y: auto;
   overscroll-behavior: contain;
 
@@ -239,19 +219,15 @@ body {
   }
 }
 
-/* About seven pages show, and the rest scroll. */
+/* Six pages and the top of the next show, and the rest scroll. */
 .page-list {
   display: flex;
   flex-direction: column;
-  height: 204px;
+  height: 200px;
   border-bottom: 1px solid var(--docs-border);
-
-  & .style-icon {
-    width: 16px;
-    height: 16px;
-  }
 }
 
+/* A 24px row in a 32px slot, so rows never touch but there is nowhere between them to miss. */
 .side-row {
   display: flex;
   flex-shrink: 0;
@@ -259,17 +235,27 @@ body {
   gap: 8px;
   box-sizing: border-box;
   width: 100%;
-  height: 28px;
-  padding: 0 8px;
+  height: 32px;
+  padding: 4px 16px;
   border: 0;
-  border-radius: 5px;
   background: none;
-  color: var(--docs-body);
-  font: 450 var(--docs-size-xs) / 16px var(--docs-font);
+  color: var(--docs-text);
+  font: 450 var(--docs-size) / 16px var(--docs-font);
+  letter-spacing: var(--docs-tracking);
   text-align: left;
   text-decoration: none;
+  position: relative;
+  z-index: 0;
   cursor: pointer;
   user-select: none;
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: 4px 8px;
+    border-radius: var(--docs-radius);
+    content: "";
+  }
 
   & > span {
     overflow: hidden;
@@ -281,21 +267,35 @@ body {
     flex-shrink: 0;
     width: 16px;
     height: 16px;
-    color: var(--docs-faint);
+    color: var(--docs-muted);
   }
 
-  &:is([aria-current="page"], [data-pressed]) {
-    background: var(--docs-selected);
-    color: var(--docs-text);
+  [data-components] & {
+    color: var(--docs-component);
+
+    & > svg {
+      color: inherit;
+    }
+  }
+
+  &[data-pressed] {
     font-weight: 550;
+
+    &::before {
+      background: var(--docs-fill);
+    }
+  }
+
+  &[aria-current="page"]::before {
+    background: var(--docs-selected);
   }
 
   &:focus-visible {
-    outline-offset: -2px;
+    outline-offset: -4px;
   }
 
   &[data-lacking] {
-    color: var(--docs-faint);
+    color: var(--docs-muted);
 
     & .style-icon {
       opacity: 0.35;
@@ -303,93 +303,35 @@ body {
   }
 }
 
-.theme-switch {
-  display: inline-flex;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 8px;
-  background: var(--docs-selected);
-}
-
-.docs-toggle {
-  height: 28px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: var(--docs-radius);
-  background: none;
-  color: var(--docs-muted);
-  font: 500 var(--docs-size-xs) / 20px var(--docs-font);
-  cursor: pointer;
-  user-select: none;
-}
-
-/* The choice is read from the root, where the head script puts it, so the switch is right before React runs. */
-:root:not([data-theme-choice]) .docs-toggle[data-choice="system"],
-:root[data-theme-choice="light"] .docs-toggle[data-choice="light"],
-:root[data-theme-choice="dark"] .docs-toggle[data-choice="dark"] {
-  background: light-dark(var(--docs-raised), var(--docs-border-strong));
-  box-shadow: 0 1px 2px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.3));
-  color: var(--docs-text);
-}
-
-.icon-button {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--docs-radius);
-  background: none;
-  color: var(--docs-muted);
-  cursor: pointer;
-
-  & svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  &:active {
-    background: var(--docs-hover);
-  }
-}
-
-@keyframes docs-sheet-in {
-  from {
-    transform: translateX(-100%);
-  }
-}
-
-/* Menus */
+/* Menus are dark in both themes, as Figma's are. */
 
 .menu {
+  color-scheme: dark;
   box-sizing: border-box;
-  min-width: max(var(--anchor-width), 200px);
+  min-width: max(var(--anchor-width), 184px);
   max-height: min(var(--available-height), 640px);
   margin: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 6px;
+  padding: 8px;
   border: 0;
   border-radius: var(--docs-radius-xl);
-  background: var(--docs-raised);
-  box-shadow: var(--docs-shadow-popup);
-  color: var(--docs-text);
+  background: #1e1e1e;
+  box-shadow: var(--docs-elevation-menu);
+  color: #ffffff;
   outline: 0;
 }
 
 .menu-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 32px;
+  height: 24px;
   padding: 0 8px;
   border-radius: var(--docs-radius);
   box-sizing: border-box;
-  color: var(--docs-text);
-  font: 450 var(--docs-size-sm) / 20px var(--docs-font);
+  color: #ffffff;
+  font: 450 var(--docs-size) / 16px var(--docs-font);
+  letter-spacing: var(--docs-tracking);
   text-decoration: none;
   white-space: nowrap;
   outline: 0;
@@ -397,14 +339,7 @@ body {
   user-select: none;
 
   &[data-highlighted] {
-    background: var(--docs-selected);
-  }
-
-  & > svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    margin-left: auto;
+    background: var(--docs-brand);
   }
 }
 
@@ -422,15 +357,15 @@ body {
   left: 50%;
   display: flex;
   flex-direction: column;
-  width: min(560px, 100vw - 32px);
+  width: min(480px, 100vw - 32px);
   max-height: min(480px, 100dvh - 32px);
   margin: 0;
   overflow: hidden;
   padding: 0;
   border: 0;
   border-radius: var(--docs-radius-xl);
-  background: var(--docs-raised);
-  box-shadow: var(--docs-shadow-popup);
+  background: var(--docs-bg);
+  box-shadow: var(--docs-elevation-menu);
   color: var(--docs-text);
   transform: translateX(-50%);
 }
@@ -445,7 +380,7 @@ body {
   box-sizing: border-box;
   width: 100%;
   flex-shrink: 0;
-  height: 48px;
+  height: 40px;
   padding: 0 16px;
   border: 0;
   border-bottom: 1px solid var(--docs-border);
@@ -453,7 +388,7 @@ body {
   background: none;
   color: inherit;
   font: inherit;
-  font-size: var(--docs-size-body);
+  font-size: var(--docs-size-title);
 
   &::placeholder {
     color: var(--docs-faint);
@@ -465,8 +400,8 @@ body {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 6px;
-  scroll-padding-block: 6px;
+  padding: 8px;
+  scroll-padding-block: 8px;
 
   &:empty {
     display: none;
@@ -478,20 +413,20 @@ body {
 }
 
 .search-group-label {
-  padding: 6px 10px 4px;
-  color: var(--docs-faint);
-  font-size: var(--docs-size-xs);
-  font-weight: 500;
+  padding: 4px 8px;
+  color: var(--docs-muted);
+  font-size: var(--docs-size);
+  line-height: 16px;
 }
 
 .search-item {
   display: flex;
   align-items: center;
-  height: 36px;
-  padding: 0 10px;
+  height: 24px;
+  padding: 0 8px;
   border-radius: var(--docs-radius);
   color: inherit;
-  font-size: var(--docs-size-base);
+  font-size: var(--docs-size);
   font-weight: 450;
   text-decoration: none;
   cursor: pointer;
@@ -524,7 +459,7 @@ body {
 
   & p {
     margin: 16px 0 24px;
-    color: var(--docs-body);
+    color: var(--docs-muted);
   }
 
   & a {
@@ -534,22 +469,6 @@ body {
 }
 
 /* Prompt button */
-
-.split-button {
-  display: flex;
-
-  & .docs-button:first-child {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-  }
-
-  & .docs-button:last-child {
-    margin-inline-start: 1px;
-    padding: 0 10px 0 8px;
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
-  }
-}
 
 /* Both labels share a cell, so the button keeps its width when it says Copied. */
 .copy-label {
@@ -636,7 +555,7 @@ body {
   margin: 0;
   padding: 12px 16px;
   overflow: auto;
-  color: var(--docs-body);
+  color: var(--docs-text);
   font-family: var(--docs-mono);
   font-size: var(--docs-size-xs);
   line-height: 20px;
@@ -652,7 +571,7 @@ body {
 .foundation {
   padding: 32px;
   background: var(--docs-bg);
-  color: var(--docs-body);
+  color: var(--docs-text);
   font-size: var(--docs-size-base);
   line-height: 1.6;
 
@@ -680,7 +599,7 @@ body {
 
   & a {
     color: var(--docs-text);
-    text-decoration-color: var(--docs-border-strong);
+    text-decoration-color: var(--docs-faint);
     text-underline-offset: 4px;
   }
 }
@@ -756,8 +675,7 @@ body {
   }
 }
 
-.logo-actions,
-.agent-actions {
+.logo-actions {
   display: flex;
   gap: 8px;
 }
@@ -772,7 +690,7 @@ body {
     padding: 0 12px;
     border: 1px solid var(--docs-border);
     border-radius: var(--docs-radius);
-    background: var(--docs-raised);
+    background: var(--docs-bg);
     color: inherit;
     font: inherit;
     font-size: var(--docs-size-sm);
@@ -781,13 +699,9 @@ body {
     user-select: none;
 
     &:active {
-      background: var(--docs-hover);
+      background: var(--docs-fill);
     }
   }
-}
-
-.agent-actions {
-  margin: 12px 0 0;
 }
 
 .token-meta {
@@ -1115,14 +1029,26 @@ body {
 
 /* Canvas */
 
-/* The components on the left, what is chosen on the right and the canvas between them. */
+/* Pages and layers on the left, what is selected on the right and the canvas between them. */
 .canvas {
   position: relative;
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 240px;
+  grid-template-columns: 290px minmax(0, 1fr) 241px;
   height: 100dvh;
   overflow: clip;
   background: var(--docs-surface);
+  font-size: var(--docs-size);
+  line-height: 16px;
+  letter-spacing: var(--docs-tracking);
+
+  &[data-collapsed] {
+    grid-template-columns: 49px minmax(0, 1fr) 241px;
+  }
+}
+
+.canvas-surface,
+.menu {
+  letter-spacing: normal;
 }
 
 .canvas-surface {
@@ -1131,14 +1057,14 @@ body {
   overflow: clip;
   touch-action: none;
   user-select: none;
-  cursor: grab;
+  cursor: default;
 
   &:active {
     cursor: grabbing;
   }
 
   &:focus-visible {
-    outline: 2px solid var(--docs-text);
+    outline: 2px solid var(--docs-selected-icon);
     outline-offset: -2px;
   }
 }
@@ -1197,22 +1123,29 @@ body {
     align-items: flex-end;
     height: 30px;
     margin: 0;
-    font-size: calc(var(--docs-size-sm) * var(--label, 1));
-    font-weight: 500;
+    font-size: calc(var(--docs-size) * var(--label, 1));
+    font-weight: 450;
     line-height: 1.5;
+    letter-spacing: var(--docs-tracking);
     white-space: nowrap;
 
     & > a {
-      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 0.35em;
+      padding-bottom: 6px;
       color: var(--docs-muted);
       text-decoration: none;
     }
+
+    & svg {
+      width: 1.1em;
+      height: 1.1em;
+    }
   }
 
-  & > .preview,
-  & > .foundation {
-    border-radius: var(--docs-radius-xl);
-    box-shadow: 0 0 0 1px var(--docs-border);
+  &[data-component] > h2 > a {
+    color: var(--docs-component);
   }
 
   & > .preview {
@@ -1228,18 +1161,18 @@ body {
     padding: 24px;
   }
 
+  /* As thick on screen at any zoom. */
   &[data-pointed] > :is(.preview, .foundation) {
-    box-shadow: 0 0 0 calc(1.5px * var(--label, 1)) var(--docs-border-strong);
+    outline: calc(1px * var(--zoomed, 1)) solid var(--docs-brand);
   }
 
   &[data-current] {
     & > h2 > a {
-      color: var(--docs-text);
+      color: var(--docs-selected-icon);
     }
 
-    & > .preview,
-    & > .foundation {
-      box-shadow: 0 0 0 calc(1.5px * var(--label, 1)) var(--docs-text);
+    & > :is(.preview, .foundation) {
+      outline: calc(2px * var(--zoomed, 1)) solid var(--docs-brand);
     }
   }
 }
@@ -1316,10 +1249,9 @@ body {
 .canvas-side {
   display: flex;
   grid-row: 1;
-  flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background: var(--docs-raised);
+  background: var(--docs-bg);
 
   &[data-side="left"] {
     grid-column: 1;
@@ -1328,35 +1260,79 @@ body {
 
   &[data-side="right"] {
     grid-column: 3;
+    flex-direction: column;
     border-left: 1px solid var(--docs-border);
   }
 
-  & .theme-switch {
-    display: grid;
-    flex: 1;
-    grid-template-columns: repeat(3, 1fr);
+  .canvas[data-collapsed] > &[data-side="left"] {
+    border: 0;
+
+    & .outline {
+      display: none;
+    }
   }
 }
 
-.canvas-bar {
+.rail {
   display: flex;
   flex-shrink: 0;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  height: 48px;
-  padding: 0 8px;
-  border-bottom: 1px solid var(--docs-border);
+  gap: 8px;
+  box-sizing: border-box;
+  width: 49px;
+  border-right: 1px solid var(--docs-border);
+}
 
-  & .logo {
-    margin: 0;
-    padding: 0 8px;
-    font-size: var(--docs-size-base);
-    letter-spacing: -0.01em;
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 16px 0 20px;
+  border-radius: var(--docs-radius);
+  color: var(--docs-text);
+  text-decoration: none;
+
+  &::before {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: currentColor;
+    content: "";
   }
 
-  & .icon-button svg {
-    width: 16px;
-    height: 16px;
+  & > span {
+    display: none;
+  }
+}
+
+.outline {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.outline-head {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: 65px;
+  padding: 13px 16px 0;
+  border-bottom: 1px solid var(--docs-border);
+
+  & > p {
+    margin: 0;
+    color: var(--docs-muted);
+  }
+
+  & > p:first-child {
+    color: var(--docs-text);
+    font-size: var(--docs-size-title);
+    font-weight: 550;
+    line-height: 22px;
+    letter-spacing: -0.0025em;
   }
 }
 
@@ -1366,74 +1342,153 @@ body {
 
 /* Whatever is selected on the canvas, or the whole page when nothing is. */
 .panel {
+  display: flex;
   flex: 1;
+  flex-direction: column;
   min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  color: var(--docs-text);
-  font-size: var(--docs-size-xs);
-  line-height: 16px;
-
-  & > * {
-    padding: 12px 16px 16px;
-  }
-
-  & > * + * {
-    border-top: 1px solid var(--docs-border);
-  }
 
   & p {
     margin: 0;
     color: var(--docs-muted);
-    line-height: 18px;
     overflow-wrap: anywhere;
     text-wrap: pretty;
   }
 
-  & a:not(.menu-item) {
+  & a {
+    border-radius: 2px;
     color: var(--docs-muted);
     text-decoration: none;
   }
 }
 
+.panel-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 8px 0 16px;
+
+  & .style-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.panel-actions {
+  display: flex;
+}
+
+.panel-actions-more {
+  width: 24px;
+  margin-right: 4px;
+}
+
+.copy-button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--docs-radius);
+  background: var(--docs-brand);
+  color: #ffffff;
+  font: 450 var(--docs-size) / 16px var(--docs-font);
+  letter-spacing: var(--docs-tracking);
+  cursor: pointer;
+  user-select: none;
+
+  &:active {
+    background: var(--docs-brand-hover);
+  }
+}
+
+.panel-tabs {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--docs-border);
+
+  & > [role="tablist"] {
+    display: flex;
+    gap: 4px;
+  }
+}
+
+.panel-tab,
+.zoom-level {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--docs-radius);
+  background: none;
+  color: var(--docs-muted);
+  font: 550 var(--docs-size) / 16px var(--docs-font);
+  letter-spacing: var(--docs-tracking);
+  cursor: pointer;
+  user-select: none;
+}
+
+.panel-tab[aria-selected="true"] {
+  background: var(--docs-fill);
+  color: var(--docs-text);
+}
+
+.zoom-level {
+  color: var(--docs-text);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+
 .panel-title {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-}
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--docs-border);
 
-.panel-head {
   & h1 {
     margin: 0;
-    font-size: var(--docs-size-base);
-    font-weight: 600;
-    line-height: 24px;
-  }
-
-  & p {
-    margin-top: 4px;
-  }
-
-  & .split-button {
-    display: flex;
-    margin-top: 12px;
-
-    & .docs-button {
-      font-size: var(--docs-size-sm);
-    }
-
-    & .docs-button:first-child {
-      flex: 1;
-    }
+    font-size: var(--docs-size-title);
+    font-weight: 550;
+    line-height: 22px;
+    letter-spacing: -0.0025em;
   }
 }
 
-.panel-section > h2 {
-  margin: 0 0 12px;
-  font-size: var(--docs-size-xs);
-  font-weight: 550;
-  line-height: 16px;
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel-section {
+  padding: 0 16px 12px;
+  border-bottom: 1px solid var(--docs-border);
+
+  & > h2 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 550;
+    line-height: 40px;
+  }
+
+  & > p:first-child {
+    padding-top: 12px;
+  }
+}
+
+.panel-prompt {
+  margin: 0;
+  padding: 12px 16px;
+  font: 400 var(--docs-size) / 16px var(--docs-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .panel-rows {
@@ -1441,6 +1496,7 @@ body {
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 8px 16px;
   margin: 0;
+  padding: 4px 0;
 
   & > div {
     display: contents;
@@ -1461,30 +1517,54 @@ body {
   flex-direction: column;
   gap: 8px;
   margin: 0;
-  padding: 0;
+  padding: 4px 0;
   list-style: none;
+}
 
-  & > li {
-    display: flex;
-    gap: 8px;
+/* A value that copies when it is clicked. */
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--docs-radius);
+  background: var(--docs-fill);
+  color: var(--docs-text);
+  font: 450 var(--docs-size) / 16px var(--docs-font);
+  letter-spacing: var(--docs-tracking);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:has(> .field-swatch) {
+    padding-left: 4px;
+  }
+
+  & > :last-child,
+  & > :is(.light-only, .dark-only) {
+    max-width: 60%;
+    overflow: hidden;
+    color: var(--docs-muted);
+    text-overflow: ellipsis;
   }
 }
 
-/* A value too long to sit beside its name goes under it. */
-.panel-token {
-  display: flex;
+.field-name {
   flex: 1;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 12px;
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.panel-swatch {
+.field-swatch {
   position: relative;
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   overflow: hidden;
   border-radius: var(--docs-radius-sm);
   background: var(--bg-primary);
@@ -1503,65 +1583,72 @@ body {
   }
 }
 
-.panel-token > span {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  &:not(:first-child) {
-    color: var(--docs-muted);
-  }
-}
-
-.panel-tokens[data-stacked] .panel-token {
-  flex-direction: column;
-}
-
 .panel-more {
   height: 24px;
-  margin: 8px 0 -4px -8px;
+  margin: 4px 0 0 -8px;
   padding: 0 8px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--docs-radius);
   background: none;
   color: var(--docs-muted);
-  font: 450 var(--docs-size-xs) / 16px var(--docs-font);
+  font: 450 var(--docs-size) / 16px var(--docs-font);
+  letter-spacing: var(--docs-tracking);
   cursor: pointer;
 }
 
-.canvas-zoom {
+.toolbar {
   z-index: 1;
   grid-area: 1 / 2;
   place-self: end center;
-  margin-bottom: 20px;
   display: flex;
   align-items: center;
-  padding: 4px;
-  border-radius: var(--docs-radius-pill);
-  background: var(--docs-raised);
-  box-shadow: var(--docs-shadow-control);
+  height: 48px;
+  margin-bottom: 12px;
+  border-radius: var(--docs-radius-xl);
+  background: var(--docs-bg);
+  box-shadow: var(--docs-elevation-toolbar);
+}
 
-  & button {
-    border-radius: var(--docs-radius-pill);
-  }
+.toolbar-zoom {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-right: 1px solid var(--docs-border);
+}
 
-  & .icon-button svg {
+.theme-switch {
+  display: flex;
+  gap: 2px;
+  margin: 0 8px;
+  padding: 2px;
+  border-radius: var(--docs-radius);
+  background: var(--docs-fill);
+}
+
+.theme-choice {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--docs-radius-sm);
+  background: none;
+  color: var(--docs-muted);
+  cursor: pointer;
+
+  & svg {
     width: 16px;
     height: 16px;
   }
 }
 
-.canvas-zoom-button {
-  min-width: 48px;
-  height: 32px;
-  padding: 0 10px;
-  border: 0;
-  background: none;
-  color: var(--docs-text);
-  font: 500 var(--docs-size-sm) / 20px var(--docs-font);
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
+/* The choice is read from the root, where the head script puts it, so the switch is right before React runs. */
+:root:not([data-theme-choice]) .theme-choice[data-choice="system"],
+:root[data-theme-choice="light"] .theme-choice[data-choice="light"],
+:root[data-theme-choice="dark"] .theme-choice[data-choice="dark"] {
+  background: light-dark(#ffffff, #1e1e1e);
+  color: var(--docs-selected-icon);
 }
 
 /* Too small to pan around, so the frames are a list, and a component's own page shows only its frame. */
@@ -1586,46 +1673,64 @@ body {
   }
 
   .canvas-side[data-side="left"] {
+    flex-direction: column;
     gap: 8px;
     border: 0;
     background: none;
-
-    & .canvas-bar {
-      height: auto;
-      padding: 0;
-      border: 0;
-
-      & .logo {
-        padding: 0;
-      }
-    }
 
     & .side-section > h2 {
       display: none;
     }
   }
 
+  .rail {
+    flex-direction: row;
+    justify-content: space-between;
+    width: auto;
+    border: 0;
+  }
+
+  .logo {
+    gap: 8px;
+    width: auto;
+    margin: 0;
+    font-size: var(--docs-size-title);
+    font-weight: 550;
+
+    & > span {
+      display: inline;
+    }
+  }
+
+  .rail-file,
+  .outline-head {
+    display: none;
+  }
+
   /* Every page at a glance, by its icon. The details below say which one it is. */
   .page-list {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 4px;
     height: auto;
-    padding: 0;
     border: 0;
 
     & .side-row {
       justify-content: center;
       height: 44px;
-      border-radius: 10px;
+      padding: 0;
+
+      &::before {
+        inset: 0;
+      }
 
       & > span {
         display: none;
       }
 
-      &[data-pressed] {
-        background: none;
-        box-shadow: inset 0 0 0 1.5px var(--docs-text);
+      &[data-pressed]::before {
+        background: var(--docs-bg);
+        box-shadow: inset 0 0 0 1px var(--docs-brand);
       }
     }
 
@@ -1636,10 +1741,27 @@ body {
   }
 
   .canvas-side[data-side="right"] {
-    overflow: visible;
     border: 0;
     border-radius: var(--docs-radius-xl);
-    box-shadow: var(--docs-shadow-control);
+    overflow: clip;
+  }
+
+  .panel-body {
+    overflow: visible;
+  }
+
+  .panel-section:last-child {
+    border: 0;
+  }
+
+  .panel-prompt {
+    max-height: 60dvh;
+    overflow-y: auto;
+  }
+
+  .zoom-level,
+  .toolbar-zoom {
+    display: none;
   }
 
   .canvas-surface {
@@ -1674,7 +1796,7 @@ body {
   }
 
   .canvas-frame[data-current] > :is(.preview, .foundation) {
-    box-shadow: 0 0 0 1px var(--docs-border);
+    outline: 0;
   }
 
   .canvas-frame .demo-stage {
@@ -1692,8 +1814,7 @@ body {
     align-self: flex-start;
   }
 
-  .canvas-nav,
-  .canvas-zoom {
+  .canvas-nav {
     display: none;
   }
 }
@@ -1701,53 +1822,55 @@ body {
 /* States */
 
 @media (hover: hover) and (pointer: fine) {
-  .icon-button:hover,
-  .logo-actions button:hover {
-    background: var(--docs-hover);
-    color: var(--docs-text);
-  }
-
-  .panel a:not(.menu-item):hover,
+  .tool:not([aria-pressed="true"]):hover,
+  .panel-tab:not([aria-selected="true"]):hover,
+  .zoom-level:hover,
   .panel-more:hover,
-  .canvas-frame > h2 > a:hover {
+  .docs-button:not([data-variant="primary"]):hover,
+  .logo:hover,
+  .logo-actions button:hover {
+    background: var(--docs-fill);
     color: var(--docs-text);
   }
 
-  .canvas-zoom-button:hover {
-    background: var(--docs-hover);
+  .field:hover {
+    border-color: var(--docs-border);
   }
 
-  .side-row:not([aria-current="page"], [data-pressed]):hover {
-    background: var(--docs-hover);
+  .panel a:hover {
+    color: var(--docs-text);
+  }
+
+  .copy-button:hover,
+  .docs-button[data-variant="primary"]:hover {
+    background: var(--docs-brand-hover);
+  }
+
+  .side-row:not([aria-current="page"], [data-pressed]):hover::before {
+    background: var(--docs-fill);
+  }
+
+  .theme-choice:hover {
     color: var(--docs-text);
   }
 
   .code-block:hover .code-copy {
     opacity: 1;
   }
-
-  .docs-button:hover {
-    background: color-mix(in oklab, var(--docs-raised), var(--docs-text) 4%);
-  }
-
-  .docs-button[data-variant="primary"]:hover {
-    background: color-mix(in oklab, var(--docs-ink), var(--docs-bg) 14%);
-  }
-
-  .docs-toggle:hover {
-    color: var(--docs-text);
-  }
 }
 
 @media (forced-colors: active) {
   .side-row:is([aria-current="page"], [data-pressed]),
-  .docs-toggle[aria-pressed="true"],
+  .theme-choice[aria-pressed="true"],
+  .panel-tab[aria-selected="true"],
   :is(.menu-item, .search-item)[data-highlighted] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
 
+  .copy-button,
   .docs-button,
+  .toolbar,
   .menu,
   .search {
     border: 1px solid;
