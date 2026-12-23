@@ -18,7 +18,7 @@ export const generateStaticParams = () => styleIds.map((style) => ({ style }));
 
 const toSearch = ({ href, label, styles }: NavItem) => ({ value: href, label, styles });
 
-// The whole site is one canvas. Each page under it fills the top of the panel and says which frame to show.
+// The whole site is one canvas. Each page under it fills the top of the right sidebar and says which frame to show.
 export default async function StyleLayout({ children, params }: LayoutProps<"/[style]">) {
   const { style } = await params;
   if (!isStyleId(style)) notFound();
@@ -46,15 +46,22 @@ export default async function StyleLayout({ children, params }: LayoutProps<"/[s
       <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
       <Canvas
         bar={<CanvasBar search={search} />}
+        nav={
+          <>
+            <NavSection title="Components" items={components} />
+            <NavSection title="Foundations" items={foundations} />
+          </>
+        }
         panel={
           <>
             {children}
             <StyleGrid components={components} />
-            <ThemeSwitch />
-            <nav className="canvas-nav" aria-label="Main Navigation">
-              <NavSection title="Components" items={components} />
-              <NavSection title="Foundations" items={foundations} />
-            </nav>
+            <div className="control">
+              <span className="control-label" aria-hidden>
+                Theme
+              </span>
+              <ThemeSwitch />
+            </div>
           </>
         }
         components={own.map(({ slug, title }, index) => (

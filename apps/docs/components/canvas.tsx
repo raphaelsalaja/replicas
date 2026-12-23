@@ -35,16 +35,21 @@ export function CanvasFrame({ href, title, children }: { href: string; title: st
   );
 }
 
-type CanvasProps = { bar: ReactNode; panel: ReactNode; components: ReactNode; foundations: ReactNode };
+type CanvasProps = { bar: ReactNode; nav: ReactNode; panel: ReactNode; components: ReactNode; foundations: ReactNode };
 
-export function Canvas({ bar, panel, components, foundations }: CanvasProps) {
+export function Canvas({ bar, nav, panel, components, foundations }: CanvasProps) {
   const router = useRouter();
 
   return (
     <Parts.Root current={useDocsPath()} onSelect={(href: string) => router.push(href)}>
       <main className="canvas">
-        <div className="canvas-bar">{bar}</div>
-        <aside className="canvas-panel" aria-label="Style and Components">
+        <div className="canvas-side" data-side="left">
+          <div className="canvas-bar">{bar}</div>
+          <nav className="canvas-nav" aria-label="Main Navigation">
+            {nav}
+          </nav>
+        </div>
+        <aside className="canvas-side" data-side="right" aria-label="Style and Prompt">
           {panel}
         </aside>
         <Parts.Surface className="canvas-surface" aria-label="Canvas">

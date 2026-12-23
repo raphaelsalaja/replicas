@@ -5,8 +5,8 @@ const CELL = { width: 400, height: 260 };
 const GAP = 40;
 const LABEL = 30;
 const STAGE = 48;
-// What floats over the canvas. Aiming keeps frames clear of it.
-const INSET = { top: 88, right: 344, bottom: 40, left: 40 };
+// Room left around a frame. The zoom control floats over the bottom.
+const INSET = { top: 32, right: 40, bottom: 80, left: 40 };
 // Small enough to take in a few rows, large enough to read.
 const READABLE = 0.7;
 const FLIGHT = 450;
