@@ -1,12 +1,13 @@
 "use client";
 
-import { useParams } from "next/navigation";
-import { createContext, type ReactNode, use, useEffect, useSyncExternalStore } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { createContext, type ReactNode, use, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { defaultStyle, isStyleId, type StyleId } from "@/lib/styles";
 import type { ThemeChoice } from "@/lib/theme";
 
 type StyleContext = {
   style: StyleId;
+  setStyle: (style: StyleId) => void;
   themeChoice: ThemeChoice;
   setThemeChoice: (choice: ThemeChoice) => void;
 };
@@ -36,8 +37,21 @@ export function StyleProvider({ children }: { children: ReactNode }) {
   const param = useParams<{ style?: string }>().style;
   const style = isStyleId(param) ? param : defaultStyle;
 
-  useEffect(() => {
-    document.cookie = `style=${style}; path=/; max-age=31536000; samesite=lax`;
+  const router = useRouter();
+  const scroll = useRef<number>(undefined);
+
+  // The address is the same in every style, so the server reads the cookie and the page is fetched again.
+  const setStyle = (next: StyleId) => {
+    if (next === style) return;
+    document.cookie = `style=${next}; path=/; max-age=31536000; samesite=lax`;
+    scroll.current = window.scrollY;
+    router.refresh();
+  };
+
+  // Next scrolls to the top because it sees a new page. This runs after that and before the browser paints.
+  useLayoutEffect(() => {
+    if (style && scroll.current !== undefined) window.scrollTo({ top: scroll.current, behavior: "instant" });
+    scroll.current = undefined;
   }, [style]);
 
   const themeChoice = useSyncExternalStore(subscribe, readChoice, () => "system" as const);
@@ -56,7 +70,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
       root.dataset.theme = choice;
     });
 
-  return <Context value={{ style, themeChoice, setThemeChoice }}>{children}</Context>;
+  return <Context value={{ style, setStyle, themeChoice, setThemeChoice }}>{children}</Context>;
 }
 
 export function useStyle() {

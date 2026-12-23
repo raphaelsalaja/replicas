@@ -5,7 +5,7 @@ import { Pager } from "@/components/pager";
 import { Toc } from "@/components/toc";
 import { quickStartMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
-import { type StyleId, styledPath, styles } from "@/lib/styles";
+import { type StyleId, styles } from "@/lib/styles";
 
 export const metadata = { title: "Quick Start" };
 
@@ -45,7 +45,7 @@ export default async function QuickStart({ params }: PageProps<"/[style]/overvie
           <h2 id="prompts">Prompts</h2>
           <p>
             Every component page has a prompt with that component's tokens, CSS and structure in the chosen style. Copy
-            it, or open it straight in Cursor. Start with <Link href={styledPath(style, "/components/button")}>Button</Link>.
+            it, or open it straight in Cursor. Start with <Link href="/components/button">Button</Link>.
           </p>
 
           <h2 id="skills">Skills</h2>

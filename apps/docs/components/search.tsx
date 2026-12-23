@@ -3,8 +3,7 @@
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/command";
 import { Dialog, DialogBackdrop, DialogContent } from "@ui-sdk/react/dialog";
 import Link from "next/link";
-import { type StyleId, styledPath } from "@/lib/styles";
-import { useDocsPath } from "./nav-link";
+import type { StyleId } from "@/lib/styles";
 import { useStyle } from "./style-provider";
 
 export type SearchItem = { value: string; label: string; style?: boolean; styles?: StyleId[] };
@@ -13,9 +12,7 @@ export type SearchGroup = { value: string; items: SearchItem[] };
 type SearchProps = { groups: SearchGroup[]; open: boolean; onOpenChange: (open: boolean) => void };
 
 export function Search({ groups, open, onOpenChange }: SearchProps) {
-  const path = useDocsPath();
-  const { style } = useStyle();
-  const target = (item: SearchItem) => (item.style ? styledPath(item.value as StyleId, path) : styledPath(style, item.value));
+  const { style, setStyle } = useStyle();
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -34,8 +31,11 @@ export function Search({ groups, open, onOpenChange }: SearchProps) {
                     value={item.value}
                     label={item.label}
                     className="search-item"
-                    render={<Link href={target(item)} prefetch={false} />}
-                    onSelect={() => onOpenChange(false)}
+                    render={item.style ? undefined : <Link href={item.value} prefetch={false} />}
+                    onSelect={() => {
+                      if (item.style) setStyle(item.value as StyleId);
+                      onOpenChange(false);
+                    }}
                   >
                     {item.label}
                   </CommandItem>

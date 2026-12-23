@@ -27,7 +27,7 @@ export function PageActions({ page, task, text: base, origin, slug, links = [] }
   const { style } = useStyle();
   const [copied, setCopied] = useState<string | null>(null);
   const variant = slug ? "primary" : undefined;
-  const url = `/${style}${page}.md`;
+  const url = `${page}.md?style=${style}`;
   const playground = usePlayground(slug);
   const chosen = playground?.custom ? `Build this one first:\n\n\`\`\`tsx\n${playground.code(playground.settings)}\n\`\`\`` : "";
   const text = chosen ? base.replace("\n## ", () => `\n## Start Here\n\n${chosen}\n\n## `) : base;
@@ -53,7 +53,7 @@ export function PageActions({ page, task, text: base, origin, slug, links = [] }
           <ChevronDownIcon />
         </MenuTrigger>
         <MenuContent className="menu" sideOffset={6} align="end">
-          <MenuItem className="menu-item" onClick={() => copy(`${window.location.origin}/${style}${page}`, "Link Copied")}>
+          <MenuItem className="menu-item" onClick={() => copy(`${window.location.origin}${page}?style=${style}`, "Link Copied")}>
             Copy Link
           </MenuItem>
           <MenuItem className="menu-item" render={<a href={cursorLink(prompt)} />}>

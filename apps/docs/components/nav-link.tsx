@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import type { NavItem } from "@/lib/navigation-items";
-import { isStyleId, styledPath } from "@/lib/styles";
+import { isStyleId } from "@/lib/styles";
 import { useStyle } from "./style-provider";
 
+// Built pages have their style in the path and the browser's address does not, so both come out the same here.
 export function useDocsPath() {
   const pathname = usePathname();
   const [, first, ...rest] = pathname.split("/");
@@ -24,7 +25,6 @@ export function revealCurrent(container: HTMLElement | null) {
 }
 
 export function NavLink({ href, icon, children }: { href: string; icon?: ReactNode; children: ReactNode }) {
-  const { style } = useStyle();
   const active = isCurrent(useDocsPath(), href);
   const ref = useRef<HTMLAnchorElement>(null);
 
@@ -35,7 +35,7 @@ export function NavLink({ href, icon, children }: { href: string; icon?: ReactNo
   }, [active]);
 
   return (
-    <Link ref={ref} href={styledPath(style, href)} className="nav-link" aria-current={active ? "page" : undefined}>
+    <Link ref={ref} href={href} className="nav-link" aria-current={active ? "page" : undefined}>
       {icon}
       {children}
     </Link>

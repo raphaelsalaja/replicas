@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getNeighbours } from "@/lib/navigation";
-import { type StyleId, styledPath } from "@/lib/styles";
+import type { StyleId } from "@/lib/styles";
 import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
 
 export async function Pager({ style, href }: { style: StyleId; href: string }) {
@@ -10,7 +10,7 @@ export async function Pager({ style, href }: { style: StyleId; href: string }) {
   return (
     <nav className="pager" aria-label="Previous and Next">
       {previous && (
-        <Link href={styledPath(style, previous.href)} className="pager-link" rel="prev">
+        <Link href={previous.href} className="pager-link" rel="prev">
           <span className="pager-hint">
             <ArrowLeftIcon />
             Previous
@@ -19,7 +19,7 @@ export async function Pager({ style, href }: { style: StyleId; href: string }) {
         </Link>
       )}
       {next && (
-        <Link href={styledPath(style, next.href)} className="pager-link" data-next rel="next">
+        <Link href={next.href} className="pager-link" data-next rel="next">
           <span className="pager-hint">
             Next
             <ArrowRightIcon />

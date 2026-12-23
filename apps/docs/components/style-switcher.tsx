@@ -2,13 +2,11 @@
 
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { type StyleId, styledPath, styleIds, styles } from "@/lib/styles";
+import { type StyleId, styleIds, styles } from "@/lib/styles";
 import { styleTiles } from "./style-tiles";
 import type { ThemeChoice } from "@/lib/theme";
 import { ChevronDownIcon } from "./icons";
-import { useDocsPath } from "./nav-link";
 import { useDemoState } from "./demo-state";
 import { useStyle } from "./style-provider";
 
@@ -24,8 +22,7 @@ const everyStyle: StyleOption[] = styleIds.map((id) => ({ id }));
 let switched = false;
 
 export function StyleMenu({ options = everyStyle, className = "style-picker" }: { options?: StyleOption[]; className?: string }) {
-  const { style } = useStyle();
-  const path = useDocsPath();
+  const { style, setStyle } = useStyle();
   const ref = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -46,9 +43,9 @@ export function StyleMenu({ options = everyStyle, className = "style-picker" }: 
             key={id}
             className="menu-item"
             aria-current={id === style ? "true" : undefined}
-            render={<Link href={styledPath(id, path)} replace scroll={false} />}
             onClick={() => {
               switched = id !== style;
+              setStyle(id);
             }}
           >
             <StyleIcon id={id} />

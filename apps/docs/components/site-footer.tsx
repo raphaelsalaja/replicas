@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { overview } from "@/lib/navigation-items";
-import { styledPath } from "@/lib/styles";
 import { useStyle } from "./style-provider";
 
 export function SiteFooter() {
@@ -22,7 +21,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <nav className="site-footer-nav" aria-label="Footer">
-        <Link href={styledPath(style, "/")} className="logo" translate="no">
+        <Link href="/" className="logo" translate="no">
           Replicas
         </Link>
         {columns.map(({ title, links }) => (
@@ -31,7 +30,7 @@ export function SiteFooter() {
             <ul>
               {links.map(({ href, label }) => (
                 <li key={href}>
-                  {href.startsWith("/") && !href.includes(".") ? <Link href={styledPath(style, href)}>{label}</Link> : <a href={href}>{label}</a>}
+                  {href.startsWith("/") && !href.includes(".") ? <Link href={href}>{label}</Link> : <a href={href}>{label}</a>}
                 </li>
               ))}
             </ul>

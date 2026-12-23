@@ -26,7 +26,5 @@ export const defaultStyle: StyleId = "linear";
 
 export const styleIds = Object.keys(styles) as StyleId[];
 
-export const isStyleId = (value: string | undefined): value is StyleId =>
-  value !== undefined && Object.hasOwn(styles, value);
-
-export const styledPath = (style: StyleId, path: string) => `/${style}${path === "/" ? "" : path}`;
+export const isStyleId = (value: string | null | undefined): value is StyleId =>
+  value != null && Object.hasOwn(styles, value);

@@ -1,15 +1,25 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { defaultStyle, isStyleId, styledPath } from "@/lib/styles";
+import { defaultStyle, isStyleId } from "@/lib/styles";
 
-// The style is the first part of every path. One without it goes to the last style used.
+// Pages live under a style, but the address leaves it out and the cookie says which one to show. A link can pick a
+// style with `?style=`. The older links that start with one still work.
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
-  if (isStyleId(url.pathname.split("/")[1])) return NextResponse.next();
+  const [, first, ...rest] = url.pathname.split("/");
+  const legacy = isStyleId(first);
+  const picked = legacy ? first : url.searchParams.get("style");
 
-  const last = request.cookies.get("style")?.value;
-  const home = url.pathname === "/";
-  url.pathname = styledPath(isStyleId(last) ? last : defaultStyle, url.pathname);
-  return home ? NextResponse.rewrite(url) : NextResponse.redirect(url);
+  if (isStyleId(picked)) {
+    if (legacy) url.pathname = `/${rest.join("/")}`;
+    url.searchParams.delete("style");
+    const response = NextResponse.redirect(url);
+    response.cookies.set("style", picked, { path: "/", maxAge: 31536000, sameSite: "lax" });
+    return response;
+  }
+
+  const cookie = request.cookies.get("style")?.value;
+  url.pathname = `/${isStyleId(cookie) ? cookie : defaultStyle}${url.pathname}`;
+  return NextResponse.rewrite(url);
 }
 
 export const config = {
