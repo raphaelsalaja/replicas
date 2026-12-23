@@ -18,6 +18,18 @@ export function MoonIcon() {
   );
 }
 
+export function MoreIcon() {
+  return (
+    <svg {...icon}>
+      <g fill="currentColor">
+        <circle cx="8" cy="2" r="1.5" />
+        <circle cx="8" cy="8" r="1.5" />
+        <circle cx="8" cy="14" r="1.5" />
+      </g>
+    </svg>
+  );
+}
+
 export function SearchIcon() {
   return (
     <svg {...icon}>
@@ -59,26 +71,10 @@ export function CheckIcon() {
   );
 }
 
-export function ChevronLeftIcon() {
-  return (
-    <svg {...icon}>
-      <path d="M9.5 4.5L6 8L9.5 11.5" {...stroke} />
-    </svg>
-  );
-}
-
 export function ChevronRightIcon() {
   return (
     <svg {...icon}>
       <path d="M6.5 4.5L10 8L6.5 11.5" {...stroke} />
-    </svg>
-  );
-}
-
-export function ChevronUpDownIcon() {
-  return (
-    <svg {...icon}>
-      <path d="M5.5 6L8 3.5L10.5 6M5.5 10L8 12.5L10.5 10" {...stroke} />
     </svg>
   );
 }

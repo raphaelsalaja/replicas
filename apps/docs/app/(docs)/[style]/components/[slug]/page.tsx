@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { PageActions } from "@/components/agent-actions";
-import { Demo } from "@/components/demo";
 import { Examples } from "@/components/examples";
 import { LazyDemo, LazyExample } from "@/components/lazy-demo";
 import { PageHeader } from "@/components/page-header";
 import { Pager } from "@/components/pager";
+import { Playground } from "@/components/playground";
 import { StyleMenu } from "@/components/style-switcher";
 import { Toc } from "@/components/toc";
 import { componentGroupOf } from "@/lib/component-groups";
@@ -65,13 +65,12 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
   return (
     <>
       <main className="content">
-        <PageHeader title={`${name} ${title}`} subtitle={subtitle} badge={fidelityLabel(fidelity)} crumbs={crumbs} />
-
-        <Demo
-          slug={slug}
-          options={options}
-          source={describeFidelity(fidelity)}
-          actions={
+        <PageHeader
+          title={`${name} ${title}`}
+          subtitle={subtitle}
+          badge={fidelityLabel(fidelity)}
+          crumbs={crumbs}
+          action={
             <PageActions
               slug={slug}
               page={`/components/${slug}`}
@@ -82,9 +81,12 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
               links={docs ? [{ href: docs, label: "ui-sdk Docs" }] : []}
             />
           }
-        >
+        />
+
+        <Playground slug={slug} options={options}>
           <LazyDemo slug={slug} />
-        </Demo>
+        </Playground>
+        <p className="demo-source">{describeFidelity(fidelity)}</p>
 
         <Examples slug={slug} statics={statics} />
 

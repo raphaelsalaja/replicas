@@ -119,8 +119,7 @@ body {
     .style-card a,
     .docs-button,
     .docs-toggle,
-    .docs-switch,
-    .control-input,
+    .preview-options,
     .preview-theme-choice,
     .easing-stage,
     .keyframe-stage
@@ -272,13 +271,6 @@ body {
 
 /* Style switcher */
 
-.style-switch {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-}
-
 .style-picker {
   flex-shrink: 1;
   min-width: 0;
@@ -289,15 +281,6 @@ body {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.style-steps {
-  display: flex;
-
-  & .icon-button svg {
-    width: 16px;
-    height: 16px;
-  }
 }
 
 .nav-style {
@@ -648,17 +631,11 @@ html:has(.nav-sheet[open]) {
   padding-left: 16px;
   color: var(--docs-muted);
   font-size: var(--docs-size-xs);
-
-  &:last-child {
-    margin-right: 24px;
-  }
-
-  .menu-item > & + svg {
-    margin-left: 0;
-  }
 }
 
 .style-menu {
+  max-height: min(318px, var(--available-height));
+  overflow-y: auto;
   min-width: max(var(--anchor-width), 260px);
 }
 
@@ -841,8 +818,12 @@ html:has(.nav-sheet[open]) {
   margin-bottom: 28px;
 }
 
-.page-header:has(+ .demo-bar) {
-  margin-bottom: 0;
+.page-header:has(+ .playground) {
+  margin-bottom: 12px;
+}
+
+.page-title-action {
+  margin-left: auto;
 }
 
 .page-title {
@@ -1129,35 +1110,6 @@ html:has(.nav-sheet[open]) {
 
 /* Demos and code */
 
-.demo-bar {
-  position: sticky;
-  z-index: var(--z-sticky);
-  top: var(--header-height);
-  margin: -12px -1px 0;
-  padding: 12px 1px 0;
-  background: var(--docs-bg);
-
-  & + .example {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }
-}
-
-.demo-bar-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px;
-  border-radius: var(--docs-radius-lg) var(--docs-radius-lg) 0 0;
-  background: var(--docs-surface);
-  box-shadow: 0 0 0 1px var(--docs-border);
-}
-
-.content:has(> .demo-bar) :is(h2, h3) {
-  scroll-margin-top: calc(var(--header-height) + 84px);
-}
-
 .content > .demo-source {
   margin: -8px 0 0;
   color: var(--docs-muted);
@@ -1165,26 +1117,30 @@ html:has(.nav-sheet[open]) {
   line-height: 20px;
 }
 
+/* Laid out like Family's ConnectKit demo: options and theme float on the stage, everything else is a field below. */
 .playground {
   position: relative;
+  border-radius: 8px;
 
   & .demo-stage {
-    min-height: 220px;
-    padding-block: 56px;
+    min-height: 164px;
+    padding-block: 60px;
   }
 }
 
 /* Colours are written out here because the --docs ones are already resolved for the page, not for the preview. The
    icons follow the colour scheme too, so the active one is right before React runs. */
+.preview-options,
 .preview-theme {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 16px;
   display: flex;
-  padding: 2px;
-  border-radius: 999px;
+  align-items: center;
+  height: 36px;
+  border-radius: 36px;
   background: light-dark(#ffffff, #1f1f1f);
-  box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.14));
+  box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.14));
+  box-sizing: border-box;
 
   &[data-theme="light"] {
     color-scheme: light;
@@ -1193,6 +1149,38 @@ html:has(.nav-sheet[open]) {
   &[data-theme="dark"] {
     color-scheme: dark;
   }
+
+  & svg {
+    width: 16px;
+    height: 16px;
+    transition: 180ms;
+  }
+}
+
+.preview-options {
+  left: 16px;
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+  border: 0;
+  color: light-dark(#707070, #a1a1a1);
+  cursor: pointer;
+
+  &[data-open] {
+    color: light-dark(#171717, #ededed);
+  }
+}
+
+.preview-theme {
+  right: 16px;
+  gap: 6px;
+  padding: 4px 6px;
+}
+
+.preview-theme-divider {
+  width: 1px;
+  height: 10px;
+  background: light-dark(#d9d9d9, #4d4d4d);
 }
 
 .preview-theme-choice {
@@ -1203,137 +1191,135 @@ html:has(.nav-sheet[open]) {
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 100%;
   background: none;
   cursor: pointer;
+  transition: background-color 180ms;
 
   &[data-choice="light"] {
     color: light-dark(#171717, #8f8f8f);
   }
 
   &[data-choice="dark"] {
-    color: light-dark(#707070, #ededed);
+    color: light-dark(#8f8f8f, #ededed);
   }
 
-  & svg {
-    width: 16px;
-    height: 16px;
+  &[data-choice="light"] svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:active svg {
+    transform: scale(0.94);
   }
 }
 
 .controls {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  padding: 22px 24px 24px;
   border-top: 1px solid var(--docs-border);
   background: var(--docs-surface);
-}
-
-.control-fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 16px 12px;
 }
 
 .control {
   display: flex;
   flex-direction: column;
   min-width: 0;
+
+  &:only-child {
+    max-width: 220px;
+  }
 }
 
 .control-label {
-  margin-bottom: 6px;
+  margin-bottom: 7px;
   color: var(--docs-muted);
-  font-size: var(--docs-size-sm);
-  font-weight: 450;
-  line-height: 20px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 22px;
 }
 
 .control-input,
 .control-select {
   width: 100%;
-  height: 36px;
+  height: 32px;
   padding: 0 12px;
+  border-radius: 6px;
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  font: 500 14px / 20px var(--docs-font);
+  transition: outline-color 120ms ease-in-out;
+
+  &:is(:focus-visible, [data-open]) {
+    outline-color: var(--docs-text);
+    outline-offset: 0;
+  }
 }
 
 .control-input {
   border: 0;
-  border-radius: var(--docs-radius);
   background: var(--docs-raised);
   box-shadow: var(--docs-shadow-control);
   box-sizing: border-box;
   color: var(--docs-text);
-  font: 450 var(--docs-size-sm) / 20px var(--docs-font);
+  font-weight: 400;
 }
 
 .control-select {
   justify-content: flex-start;
   gap: 8px;
 
+  & .style-icon {
+    width: 18px;
+    height: 18px;
+  }
+
   & > svg:last-child {
     margin-left: auto;
   }
 
-  &:has(> .style-icon) {
-    padding-left: 8px;
+  &[data-open] > svg:last-child {
+    rotate: 180deg;
   }
 }
 
 .control-menu {
   min-width: var(--anchor-width);
-}
+  padding: 4px;
+  border-radius: 6px;
 
-.control-menu .menu-item[aria-selected="true"] {
-  background: var(--docs-selected);
-}
+  & .menu-item {
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 4px;
+    color: var(--docs-muted);
+    font-size: 14px;
+    font-weight: 500;
 
-.control-flags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-}
+    &:is([data-highlighted], [aria-current="true"], [aria-selected="true"], [data-checked]) {
+      color: var(--docs-text);
+    }
+  }
 
-.control-flag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--docs-text);
-  font-size: var(--docs-size-sm);
-  font-weight: 450;
-  line-height: 20px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.docs-switch {
-  flex-shrink: 0;
-  width: 30px;
-  height: 18px;
-  padding: 2px;
-  border: 0;
-  border-radius: 999px;
-  background: light-dark(#8f8f8f, #6e6e6e);
-  box-sizing: border-box;
-  cursor: pointer;
-  transition: background-color 150ms ease;
-
-  &[data-checked] {
-    background: var(--docs-text);
+  & .style-icon {
+    width: 18px;
+    height: 18px;
   }
 }
 
-.docs-switch-thumb {
-  display: block;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: light-dark(#ffffff, #ededed);
-  transition: translate 150ms ease;
+.options-menu {
+  min-width: 180px;
+}
 
-  &[data-checked] {
-    background: var(--docs-bg);
-    translate: 12px;
+.menu-item-check {
+  display: flex;
+  margin-left: auto;
+
+  & svg {
+    width: 16px;
+    height: 16px;
   }
 }
 
@@ -2111,6 +2097,14 @@ html:has(.nav-sheet[open]) {
 /* States */
 
 @media (hover: hover) and (pointer: fine) {
+  .preview-theme-choice:hover {
+    background: light-dark(rgb(0 0 0 / 0.02), rgb(255 255 255 / 0.04));
+  }
+
+  .preview-options:hover {
+    color: light-dark(#171717, #ededed);
+  }
+
   .icon-button:hover,
   .logo-actions button:hover {
     background: var(--docs-hover);
@@ -2236,13 +2230,15 @@ html:has(.nav-sheet[open]) {
 }
 
 @media (max-width: 640px) {
-  .copy-subject {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .page-title-action {
+    width: 100%;
+    margin-left: 0;
+  }
+
 
   .foundation-row,
   .keyframe-row,

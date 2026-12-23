@@ -46,7 +46,7 @@ export function PageActions({ page, task, text: base, origin, subject, slug, lin
     <div className="split-button">
       <button type="button" className="docs-button" data-variant={variant} onClick={() => copy(text, "Copied")}>
         <span className="copy-label" data-copied={copied ? "" : undefined}>
-          <span>Copy{subject ? <span className="copy-subject"> {subject}</span> : " Markdown"}</span>
+          <span>Copy {subject ?? "Markdown"}</span>
           {copied && <span>{copied}</span>}
         </span>
       </button>
