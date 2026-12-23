@@ -24,6 +24,9 @@ const label = (props: Props) => {
   return value[0]?.toUpperCase() + value.slice(1);
 };
 
+// Button variants and sizes shaped for an icon alone.
+const square = /^(icon|circle)/;
+
 const fruits = [
   { label: "Apple", value: "apple" },
   { label: "Banana", value: "banana" },
@@ -42,7 +45,16 @@ export const samples: Record<string, Sample> = {
     render: (props) => <Badge {...props}>{label(props)}</Badge>,
   },
   button: {
-    render: (props) => <Button {...props}>{label(props)}</Button>,
+    render: (props) =>
+      square.test(Object.values(props)[0] ?? "") ? (
+        <Button {...props} aria-label={label(props)}>
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
+            <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </Button>
+      ) : (
+        <Button {...props}>{label(props)}</Button>
+      ),
   },
   dialog: {
     render: (props) => (
