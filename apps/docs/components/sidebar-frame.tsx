@@ -2,14 +2,18 @@
 
 import Link from "next/link";
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { styledPath } from "@/lib/styles";
 import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
 import { revealCurrent, useDocsPath } from "./nav-link";
 import { Search, type SearchGroup } from "./search";
+import { useStyle } from "./style-provider";
 import { CurrentStyle, ThemeSwitch } from "./style-switcher";
 
 function Logo() {
+  const { style } = useStyle();
+
   return (
-    <Link href="/" className="logo" translate="no" aria-label="Replicas">
+    <Link href={styledPath(style, "/")} className="logo" translate="no" aria-label="Replicas">
       Replicas
     </Link>
   );
