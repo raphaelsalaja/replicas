@@ -1,4 +1,97 @@
 [data-style="palermo"] {
+  .ui-toggle {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    border: none;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      outline: 1px solid var(--focus-ring);
+      outline-offset: -1px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-pressed]) {
+        background-color: var(--ghost-bg-hover);
+        color: var(--text-primary);
+      }
+    }
+
+    &[data-pressed] {
+      background-color: var(--color-control-selected);
+      color: var(--text-primary);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ui-toggle[data-size="micro"] {
+    height: 20px;
+    min-width: 20px;
+    padding: 0 6px;
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .ui-toggle[data-size="small"] {
+    height: 24px;
+    min-width: 24px;
+    padding: 0 6px;
+    font-size: var(--font-size-mini);
+    line-height: var(--line-height-mini);
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .ui-toggle:is([data-size="medium"], [data-size="regular"]) {
+    height: 28px;
+    min-width: 28px;
+    padding: 0 8px;
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-toggle[data-size="large"] {
+    height: 38px;
+    min-width: 38px;
+    padding: 0 10px;
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+
+  .ui-toggle[data-icon-only] {
+    padding: 0;
+  }
+
   .ui-toggle-group-group {
     box-sizing: border-box;
     display: inline-flex;

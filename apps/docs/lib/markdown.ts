@@ -1,12 +1,12 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getBrands } from "./brand";
-import { getComponent, getComponents, getDemoCode } from "./docs";
-import { describeFidelity, getFidelity } from "./fidelity";
+import { getComponent, getComponents, getDemoCode, getStyleComponents } from "./docs";
+import { describeFidelity, getFidelity, hasComponent, stylesWith } from "./fidelity";
 import { type FoundationSlug, foundationPages } from "./foundation-pages";
 import { getFoundation, getTokens, type Token } from "./foundations";
 import { axes } from "./manifests";
-import { type StyleId, styles } from "./styles";
+import { type StyleId, styleIds, styles } from "./styles";
 
 const packages = path.join(process.cwd(), "..", "..", "packages");
 const read = (...parts: string[]) => readFile(path.join(packages, ...parts), "utf8").catch(() => undefined);
@@ -29,7 +29,18 @@ function tokenTable(tokens: Token[]) {
 const intro = (style: StyleId) =>
   `Measured from the running ${styles[style].name} app (${host(styles[style].url)}). Keep every value exact. Map the tokens onto the project's own theme variables instead of hard-coding them.`;
 
+async function missingMarkdown(style: StyleId, slug: string, origin: string) {
+  const [{ title }, others] = await Promise.all([getComponent(slug), stylesWith(slug)]);
+  const { name } = styles[style];
+  return [
+    `# ${name} ${title}`,
+    `${name} has no ${title}, so there is nothing to copy. These styles have one:`,
+    others.map((other) => `- [${styles[other].name}](${markdownUrl(origin, `/components/${slug}`, other)})`).join("\n"),
+  ].join("\n\n");
+}
+
 export async function componentMarkdown(style: StyleId, slug: string, origin: string) {
+  if (!(await hasComponent(style, slug))) return missingMarkdown(style, slug, origin);
   const [{ title, subtitle }, css, structure, demo, { tokens, resolved }, fidelity] = await Promise.all([
     getComponent(slug),
     read(style, "src", "components", `${slug}.css`),
@@ -50,13 +61,12 @@ export async function componentMarkdown(style: StyleId, slug: string, origin: st
     fidelity && `Fidelity: ${describeFidelity(fidelity)}`,
     variants.length && ["## Variants", variants.map(({ prop, values }) => `- \`${prop}\`: ${values.map((value) => `\`${value}\``).join(", ")}`).join("\n")].join("\n\n"),
     ["## Tokens", tokenTable(tokens.filter((token) => used.has(token.name)).map(resolved))].join("\n\n"),
-    css
-      ? [
-          "## CSS",
-          `Scoped under \`[data-style="${style}"]\`; dark rules sit under \`[data-theme="dark"]\`. The \`ui-*\` classes and data attributes match the structure below.`,
-          fence("css", css),
-        ].join("\n\n")
-      : `## CSS\n\n${name} has no ${title} of its own, so build it from the tokens above.`,
+    css &&
+      [
+        "## CSS",
+        `Scoped under \`[data-style="${style}"]\`; dark rules sit under \`[data-theme="dark"]\`. The \`ui-*\` classes and data attributes match the structure below.`,
+        fence("css", css),
+      ].join("\n\n"),
     structure && ["## Structure", "How Replicas assembles it on ui-sdk.", fence("tsx", structure)].join("\n\n"),
     demo && ["## Example", fence("tsx", demo)].join("\n\n"),
     `## Foundations\n\nThe rest of the ${name} style, as a skill: ${origin}/skills/${style}/SKILL.md`,
@@ -139,7 +149,7 @@ export async function skillMarkdown(style: StyleId, origin: string) {
   const [tokens, brand, components] = await Promise.all([
     read(style, "src", "tokens.css"),
     getBrands().then((brands) => brands[style]),
-    getComponents(),
+    getStyleComponents(style),
   ]);
 
   return [
@@ -197,10 +207,11 @@ export async function quickStartMarkdown(origin: string) {
 
 export async function llmsTxt(origin: string) {
   const components = await getComponents();
+  const having = await Promise.all(components.map(({ slug }) => stylesWith(slug)));
   const ids = Object.keys(styles) as StyleId[];
   return [
     "# Replicas",
-    "> Interface styles rebuilt from real apps, written for agents. Every page below is Markdown. Add `?style=<id>` to foundations and component pages to pick a style.",
+    "> Interface styles rebuilt from real apps, written for agents. Every page below is Markdown. Add `?style=<id>` to foundations and component pages to pick a style. A style only has the components its app has.",
     `Styles: ${ids.map((style) => `\`${style}\` (${styles[style].name})`).join(", ")}.`,
     ["## Skills", ids.map((style) => `- [${styles[style].name}](${origin}/skills/${style}/SKILL.md): the whole ${styles[style].name} style as a skill`).join("\n")].join("\n\n"),
     ["## Overview", `- [Quick Start](${markdownUrl(origin, "/overview/quick-start")})`].join("\n\n"),
@@ -212,7 +223,12 @@ export async function llmsTxt(origin: string) {
     ].join("\n\n"),
     [
       "## Components",
-      components.map(({ slug, title, subtitle }) => `- [${title}](${markdownUrl(origin, `/components/${slug}`)}): ${subtitle}`).join("\n"),
+      components
+        .map(({ slug, title, subtitle }, index) => {
+          const only = having[index].length < styleIds.length ? ` Only in ${having[index].join(", ")}.` : "";
+          return `- [${title}](${markdownUrl(origin, `/components/${slug}`)}): ${subtitle}${only}`;
+        })
+        .join("\n"),
     ].join("\n\n"),
   ].join("\n\n");
 }

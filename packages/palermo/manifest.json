@@ -14,10 +14,6 @@
   "tabs": {
     "variant": ["default", "segmented", "strip"]
   },
-  "toggle": {
-    "size": ["micro", "small", "regular", "large"],
-    "features": ["iconOnly"]
-  },
   "toggle-group": {
     "size": ["small", "regular"]
   },

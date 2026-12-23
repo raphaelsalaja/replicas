@@ -1,6 +1,6 @@
-import { getComponents } from "@/lib/docs";
+import { getStyleComponents } from "@/lib/docs";
 import { getNavigation, overview } from "@/lib/navigation";
-import { styles } from "@/lib/styles";
+import { type StyleId, styles } from "@/lib/styles";
 import { BookIcon, GridIcon } from "./icons";
 import { NavGroup, NavLink } from "./nav-link";
 import type { SearchGroup } from "./search";
@@ -8,8 +8,8 @@ import { SidebarFrame } from "./sidebar-frame";
 
 const overviewIcons: Record<string, React.ReactNode> = { "/": <GridIcon />, "/overview/quick-start": <BookIcon /> };
 
-export async function Sidebar() {
-  const [sections, components] = await Promise.all([getNavigation(), getComponents()]);
+export async function Sidebar({ style }: { style: StyleId }) {
+  const [sections, components] = await Promise.all([getNavigation(style), getStyleComponents(style)]);
   const foundations = sections.find(({ title }) => title === "Foundations")?.items ?? [];
 
   const search: SearchGroup[] = [

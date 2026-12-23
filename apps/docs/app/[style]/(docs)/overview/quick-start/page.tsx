@@ -5,11 +5,13 @@ import { Pager } from "@/components/pager";
 import { Toc } from "@/components/toc";
 import { quickStartMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
-import { styles } from "@/lib/styles";
+import { type StyleId, styles } from "@/lib/styles";
 
 export const metadata = { title: "Quick Start" };
 
-export default async function QuickStart() {
+export default async function QuickStart({ params }: PageProps<"/[style]/overview/quick-start">) {
+  const style = (await params).style as StyleId;
+
   return (
     <>
       <main className="content">
@@ -57,7 +59,7 @@ export default async function QuickStart() {
           </p>
         </div>
 
-        <Pager href="/overview/quick-start" />
+        <Pager style={style} href="/overview/quick-start" />
       </main>
       <Toc
         before={[

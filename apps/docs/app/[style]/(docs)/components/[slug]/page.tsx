@@ -9,7 +9,7 @@ import { Pager } from "@/components/pager";
 import { Toc } from "@/components/toc";
 import { componentGroupOf } from "@/lib/component-groups";
 import { getComponent, getComponents, getDemoCode, getExamples } from "@/lib/docs";
-import { describeFidelity, getFidelity } from "@/lib/fidelity";
+import { describeFidelity, getFidelity, stylesWith } from "@/lib/fidelity";
 import { anchor, hasFeature } from "@/lib/manifests";
 import { componentMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
@@ -29,14 +29,31 @@ export async function generateMetadata({ params }: PageProps<"/[style]/component
 export default async function ComponentPage({ params }: PageProps<"/[style]/components/[slug]">) {
   const { slug, style: id } = await params;
   const style = id as StyleId;
-  const [{ title, subtitle, docs }, demoCode, examples, prompt, fidelity] = await Promise.all([
+  const [{ title, subtitle, docs }, demoCode, examples, prompt, fidelity, having] = await Promise.all([
     getComponent(slug),
     getDemoCode(slug),
     getExamples(slug),
     componentMarkdown(style, slug, siteUrl),
     getFidelity(style, slug),
+    stylesWith(slug),
   ]);
   const { name } = styles[style];
+
+  if (!fidelity)
+    return (
+      <>
+        <main className="content">
+          <PageHeader
+            title={title}
+            subtitle={subtitle}
+            note={`${name} has no ${title}. Pick a style that has one: ${having.map((id) => styles[id].name).join(", ")}.`}
+            crumbs={["Components", componentGroupOf(slug)]}
+          />
+        </main>
+        <Toc before={[]} others={having} />
+      </>
+    );
+
   const statics = examples
     .filter(({ feature }) => !feature || hasFeature(style, slug, feature))
     .map(({ name: example, title: heading, code }) => ({
@@ -52,7 +69,7 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
         <PageHeader
           title={title}
           subtitle={subtitle}
-          note={fidelity && describeFidelity(fidelity)}
+          note={describeFidelity(fidelity)}
           crumbs={["Components", componentGroupOf(slug)]}
         >
           <PageActions
@@ -84,13 +101,14 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
           fold
         />
 
-        <Pager href={`/components/${slug}`} />
+        <Pager style={style} href={`/components/${slug}`} />
       </main>
       <Toc
         slug={slug}
         examples={statics.map(({ id: entry, title: heading }) => ({ id: entry, title: heading }))}
         before={[]}
         after={[{ id: "prompt", title: "Prompt" }]}
+        others={having}
       />
     </>
   );

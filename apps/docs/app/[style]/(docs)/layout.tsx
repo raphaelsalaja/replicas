@@ -24,7 +24,7 @@ export default async function DocsLayout({ children, params }: LayoutProps<"/[st
   return (
     <Document style={style}>
       <div className="shell">
-        <Sidebar />
+        <Sidebar style={style} />
         <div className="page">{children}</div>
         <SiteFooter />
       </div>

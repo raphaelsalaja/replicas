@@ -1,7 +1,0 @@
-[data-style="grok"] {
-  .ui-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--grok-space-5);
-  }
-}

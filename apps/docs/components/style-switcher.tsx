@@ -58,7 +58,7 @@ export function StylePicker() {
   );
 }
 
-export function OtherStyles() {
+export function OtherStyles({ ids = styleIds }: { ids?: StyleId[] }) {
   const { style } = useStyle();
   const path = useDocsPath();
 
@@ -66,7 +66,7 @@ export function OtherStyles() {
     <div className="other-styles">
       <span className="other-styles-title">Available in other styles</span>
       <div className="other-styles-grid">
-        {styleIds.map((id) => (
+        {ids.map((id) => (
           <a
             key={id}
             href={`/${id}${path === "/" ? "" : path}`}

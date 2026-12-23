@@ -3,14 +3,18 @@ import type { CSSProperties } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Preview } from "@/components/preview";
 import { StylePreview } from "@/components/style-preview";
-import { countMeasured } from "@/lib/fidelity";
+import { countMeasured, hasComponent } from "@/lib/fidelity";
 import { type StyleId, styleIds, styles } from "@/lib/styles";
 
 export const metadata = { title: { absolute: "Replicas" } };
 
 export default async function Home({ params }: PageProps<"/[style]">) {
   const current = (await params).style as StyleId;
-  const counts = await Promise.all(styleIds.map(countMeasured));
+  const [counts, badges, switches] = await Promise.all([
+    Promise.all(styleIds.map(countMeasured)),
+    Promise.all(styleIds.map((id) => hasComponent(id, "badge"))),
+    Promise.all(styleIds.map((id) => hasComponent(id, "switch"))),
+  ]);
 
   return (
     <>
@@ -34,7 +38,7 @@ export default async function Home({ params }: PageProps<"/[style]">) {
             return (
               <article key={style} className="style-card" data-current={style === current || undefined}>
                 <Preview style={style}>
-                  <StylePreview />
+                  <StylePreview badge={badges[index]} toggle={switches[index]} />
                 </Preview>
                 <div className="style-card-meta">
                   <h2>

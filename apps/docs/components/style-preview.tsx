@@ -2,7 +2,7 @@
 
 import { Badge, Button, Input, Switch, Tabs } from "@replicas/ui";
 
-export function StylePreview() {
+export function StylePreview({ badge, toggle }: { badge: boolean; toggle: boolean }) {
   return (
     <div className="style-preview" inert>
       <Tabs.Root defaultValue="all">
@@ -14,13 +14,17 @@ export function StylePreview() {
       </Tabs.Root>
       <Input placeholder="Search by name" aria-label="Search by name" />
       <div className="style-preview-row">
-        <Badge variant="success" dot>
-          Active
-        </Badge>
-        <label className="style-preview-switch">
-          <Switch defaultChecked />
-          Auto-save
-        </label>
+        {badge && (
+          <Badge variant="success" dot>
+            Active
+          </Badge>
+        )}
+        {toggle && (
+          <label className="style-preview-switch">
+            <Switch defaultChecked />
+            Auto-save
+          </label>
+        )}
       </div>
       <div className="style-preview-row">
         <Button>Cancel</Button>
