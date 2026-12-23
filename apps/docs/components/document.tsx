@@ -19,17 +19,17 @@ import type { StyleId } from "@/lib/styles";
 import { themeScript } from "@/lib/theme";
 import { StyleProvider } from "./style-provider";
 
-// `dressed` puts the style on the whole page, which only the fixtures want. Docs pages put it on each preview.
-export function Document({ style, dressed, children }: { style: StyleId; dressed?: boolean; children: ReactNode }) {
+// A `style` here is on the whole page, which only the fixtures want. Docs pages put it on each preview.
+export function Document({ style, children }: { style?: StyleId; children: ReactNode }) {
   return (
-    <html lang="en" data-style={dressed ? style : undefined} suppressHydrationWarning>
+    <html lang="en" data-style={style} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
+        {style && <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />}
         <NuqsAdapter>
-          <StyleProvider style={style}>{children}</StyleProvider>
+          <StyleProvider>{children}</StyleProvider>
         </NuqsAdapter>
       </body>
     </html>

@@ -7,15 +7,15 @@ import { foundationPages, isFoundationSlug } from "@/lib/foundation-pages";
 import { getFoundation } from "@/lib/foundations";
 import { foundationMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
-import type { StyleId } from "@/lib/styles";
+import { type StyleId, styles } from "@/lib/styles";
 
 export const dynamicParams = false;
 
 export const generateStaticParams = () => Object.keys(foundationPages).map((slug) => ({ slug }));
 
 export async function generateMetadata({ params }: PageProps<"/[style]/foundations/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  return { title: isFoundationSlug(slug) ? foundationPages[slug].title : undefined };
+  const { slug, style } = await params;
+  return { title: isFoundationSlug(slug) ? `${styles[style as StyleId].name} ${foundationPages[slug].title}` : undefined };
 }
 
 export default async function FoundationPage({ params }: PageProps<"/[style]/foundations/[slug]">) {

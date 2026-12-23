@@ -11,9 +11,5 @@ export default async function FixtureLayout({ children, params }: LayoutProps<"/
   const { style } = await params;
   if (!isStyleId(style)) notFound();
 
-  return (
-    <Document style={style} dressed>
-      {children}
-    </Document>
-  );
+  return <Document style={style}>{children}</Document>;
 }

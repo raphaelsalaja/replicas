@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, type ReactNode, use, useSyncExternalStore } from "react";
-import type { StyleId } from "@/lib/styles";
+import { useParams } from "next/navigation";
+import { createContext, type ReactNode, use, useEffect, useSyncExternalStore } from "react";
+import { defaultStyle, isStyleId, type StyleId } from "@/lib/styles";
 import type { ThemeChoice } from "@/lib/theme";
 
 type StyleContext = {
@@ -31,7 +32,14 @@ const withoutTransitions = (change: () => void) => {
   requestAnimationFrame(() => requestAnimationFrame(() => style.remove()));
 };
 
-export function StyleProvider({ style, children }: { style: StyleId; children: ReactNode }) {
+export function StyleProvider({ children }: { children: ReactNode }) {
+  const param = useParams<{ style?: string }>().style;
+  const style = isStyleId(param) ? param : defaultStyle;
+
+  useEffect(() => {
+    document.cookie = `style=${style}; path=/; max-age=31536000; samesite=lax`;
+  }, [style]);
+
   const themeChoice = useSyncExternalStore(subscribe, readChoice, () => "system" as const);
 
   const setThemeChoice = (choice: ThemeChoice) =>

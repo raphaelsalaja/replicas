@@ -6,6 +6,7 @@ import { styles } from "@/lib/styles";
 import { CodeBlock } from "./code-block";
 import { ChevronDownIcon } from "./icons";
 import { useStyle } from "./style-provider";
+import { StylePicker } from "./style-switcher";
 
 const LIMIT = 9000;
 
@@ -16,14 +17,16 @@ type PageActionsProps = {
   task: string;
   text: string;
   origin: string;
-  copyLabel?: string;
+  // What the main button copies, when the page is about one thing. It leads the page then.
+  subject?: string;
   links?: { href: string; label: string }[];
 };
 
-export function PageActions({ page, task, text, origin, copyLabel = "Copy Markdown", links = [] }: PageActionsProps) {
+export function PageActions({ page, task, text, origin, subject, links = [] }: PageActionsProps) {
   const { style } = useStyle();
   const [copied, setCopied] = useState<string | null>(null);
-  const url = `${page}.md?style=${style}`;
+  const variant = subject ? "primary" : undefined;
+  const url = `/${style}${page}.md`;
   const instruction = task.replace("{app}", styles[style].name);
   const prompt = encodeURIComponent(text).length <= LIMIT ? text : `${instruction} Follow the spec at ${origin}${url}`;
 
@@ -35,11 +38,14 @@ export function PageActions({ page, task, text, origin, copyLabel = "Copy Markdo
 
   return (
     <div className="split-button">
-      <button type="button" className="docs-button" onClick={() => copy(text, "Copied")}>
-        {copied ?? copyLabel}
+      <button type="button" className="docs-button" data-variant={variant} onClick={() => copy(text, "Copied")}>
+        <span className="copy-label" data-copied={copied ? "" : undefined}>
+          <span>Copy{subject ? <span className="copy-subject"> {subject}</span> : " Markdown"}</span>
+          {copied && <span>{copied}</span>}
+        </span>
       </button>
       <Menu>
-        <MenuTrigger className="docs-button" aria-label="More Actions">
+        <MenuTrigger className="docs-button" data-variant={variant} aria-label="More Actions">
           <ChevronDownIcon />
         </MenuTrigger>
         <MenuContent className="menu" sideOffset={6} align="end">
@@ -74,6 +80,7 @@ export function SkillInstall({ origin }: { origin: string }) {
         Each style is also a skill that teaches your agent the whole look: brand, tokens and a recipe for every
         component. Install the {styles[style].name} skill into a project with:
       </p>
+      <StylePicker />
       <CodeBlock
         title="Terminal"
         code={`mkdir -p .cursor/skills/${name}\ncurl -fsSL ${url} -o .cursor/skills/${name}/SKILL.md`}

@@ -10,6 +10,8 @@ const lead = {
   derived: "Derived from",
 };
 
+const labels = { measured: "Measured", partial: "Partly measured", derived: "Derived" };
+
 async function read(style: StyleId): Promise<Record<string, Fidelity>> {
   const file = path.join(process.cwd(), "..", "..", "packages", style, "fidelity.json");
   const json = await readFile(file, "utf8").catch(() => undefined);
@@ -26,6 +28,17 @@ export const hasComponent = async (style: StyleId, slug: string) => Object.hasOw
 export async function stylesWith(slug: string) {
   const has = await Promise.all(styleIds.map((style) => hasComponent(style, slug)));
   return styleIds.filter((_, index) => has[index]);
+}
+
+export const fidelityLabel = ({ source }: Fidelity) => labels[source];
+
+// The styles that have a component, each with how closely it was measured.
+export async function styleOptions(slug: string) {
+  const all = await Promise.all(styleIds.map((id) => getFidelity(id, slug)));
+  return styleIds.flatMap((id, index) => {
+    const fidelity = all[index];
+    return fidelity ? [{ id, note: fidelityLabel(fidelity) }] : [];
+  });
 }
 
 export async function countMeasured(style: StyleId) {

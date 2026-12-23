@@ -4,12 +4,13 @@ import { InfoIcon } from "./icons";
 type PageHeaderProps = {
   title: ReactNode;
   subtitle?: ReactNode;
+  badge?: ReactNode;
   note?: ReactNode;
   crumbs?: string[];
   children?: ReactNode;
 };
 
-export function PageHeader({ title, subtitle, note, crumbs, children }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, badge, note, crumbs, children }: PageHeaderProps) {
   return (
     <header className="page-header">
       {crumbs?.length ? (
@@ -21,7 +22,10 @@ export function PageHeader({ title, subtitle, note, crumbs, children }: PageHead
           </ol>
         </nav>
       ) : null}
-      <h1>{title}</h1>
+      <div className="page-title">
+        <h1>{title}</h1>
+        {badge && <span className="badge">{badge}</span>}
+      </div>
       {subtitle && <p className="subtitle">{subtitle}</p>}
       {children && <div className="page-actions">{children}</div>}
       {note && (

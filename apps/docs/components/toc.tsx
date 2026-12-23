@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { StyleId } from "@/lib/styles";
 import { type ExampleEntry, exampleIndex } from "./examples";
 import { useStyle } from "./style-provider";
-import { OtherStyles } from "./style-switcher";
 
 type Entry = { id: string; title: string; children?: { id: string; title: string }[] };
 type Item = { id: string; title: string; depth: number };
@@ -49,21 +47,16 @@ export function Toc({
   slug,
   examples,
   before,
-  after,
-  others,
 }: {
   slug?: string;
   examples?: ExampleEntry[];
   before: Entry[];
-  after?: Entry[];
-  others?: StyleId[];
 }) {
   const { style } = useStyle();
   const shown = slug && examples ? exampleIndex(style, slug, examples) : [];
   const entries = [
     ...before,
     ...(shown.length ? [{ id: "examples", title: "Examples", children: shown }] : []),
-    ...(after ?? []),
   ];
   const items: Item[] = entries.flatMap(({ id, title, children }) => [
     { id, title, depth: 0 },
@@ -82,7 +75,6 @@ export function Toc({
           ))}
         </ul>
       )}
-      <OtherStyles ids={others} />
     </aside>
   );
 }

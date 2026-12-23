@@ -1,20 +1,15 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { defaultStyle, isStyleId } from "@/lib/styles";
+import { defaultStyle, isStyleId, styledPath } from "@/lib/styles";
 
+// The style is the first part of every path. One without it goes to the last style used.
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
-  const [, first, ...rest] = url.pathname.split("/");
+  if (isStyleId(url.pathname.split("/")[1])) return NextResponse.next();
 
-  if (isStyleId(first)) {
-    url.pathname = `/${rest.join("/")}`;
-    const response = NextResponse.redirect(url);
-    response.cookies.set("style", first, { path: "/", maxAge: 31536000, sameSite: "lax" });
-    return response;
-  }
-
-  const cookie = request.cookies.get("style")?.value;
-  url.pathname = `/${isStyleId(cookie) ? cookie : defaultStyle}${url.pathname}`;
-  return NextResponse.rewrite(url);
+  const last = request.cookies.get("style")?.value;
+  const home = url.pathname === "/";
+  url.pathname = styledPath(isStyleId(last) ? last : defaultStyle, url.pathname);
+  return home ? NextResponse.rewrite(url) : NextResponse.redirect(url);
 }
 
 export const config = {

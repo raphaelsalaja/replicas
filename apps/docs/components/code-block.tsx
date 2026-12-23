@@ -12,7 +12,7 @@ type CodeBlockProps = {
   plain?: boolean;
   fold?: boolean;
   title?: string;
-  copyLabel?: string;
+  copyable?: boolean;
   foldLabels?: [string, string];
 };
 
@@ -22,7 +22,7 @@ export function CodeBlock({
   plain,
   fold,
   title,
-  copyLabel = "Copy",
+  copyable = true,
   foldLabels = ["Show code", "Hide code"],
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
@@ -35,7 +35,7 @@ export function CodeBlock({
     setTimeout(() => setCopied(false), 1500);
   };
 
-  const button = (
+  const button = copyable && (
     <button
       type="button"
       className="docs-button code-copy"
@@ -44,7 +44,7 @@ export function CodeBlock({
       data-titled={title ? "" : undefined}
       onClick={copy}
     >
-      {copied ? "Copied" : copyLabel}
+      {copied ? "Copied" : "Copy"}
     </button>
   );
 

@@ -75,7 +75,7 @@ export async function getComponent(slug: string): Promise<ComponentPageDoc> {
   return { ...listed, parts: [] };
 }
 
-export type ExampleDoc = { name: string; title: string; code: string; feature?: string };
+export type ExampleDoc = { name: string; title: string; feature?: string };
 
 const spaced = (name: string) => name.replace(/(?<=[a-z0-9])(?=[A-Z])/g, " ");
 
@@ -91,7 +91,7 @@ export async function getExamples(slug: string): Promise<ExampleDoc[]> {
     .slice(1)
     .map((chunk) => {
       const name = chunk.match(/^export function (\w+)/)?.[1] ?? "";
-      return { name, title: spaced(name), code: chunk.trim().replace(/^export /, ""), feature: features[name] };
+      return { name, title: spaced(name), feature: features[name] };
     });
 }
 

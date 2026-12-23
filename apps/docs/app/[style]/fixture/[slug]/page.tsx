@@ -30,7 +30,7 @@ export default async function FixturePage({ params, searchParams }: PageProps<"/
   if (page !== undefined) {
     const statics = (await getExamples(slug))
       .filter(({ feature }) => !feature || hasFeature(style as StyleId, slug, feature))
-      .map(({ name, title, code }) => ({ id: anchor(title), title, code, node: <LazyExample slug={slug} name={name} /> }));
+      .map(({ name, title }) => ({ id: anchor(title), title, node: <LazyExample slug={slug} name={name} /> }));
     return (
       <main className="fixture" data-page="">
         <div className="example" id="demo">
@@ -38,7 +38,7 @@ export default async function FixturePage({ params, searchParams }: PageProps<"/
             <LazyDemo slug={slug} />
           </Preview>
         </div>
-        <Examples slug={slug} statics={statics} code={false} />
+        <Examples slug={slug} statics={statics} />
       </main>
     );
   }

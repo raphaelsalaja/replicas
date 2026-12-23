@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/page-header";
 import { Preview } from "@/components/preview";
 import { StylePreview } from "@/components/style-preview";
 import { countMeasured, hasComponent } from "@/lib/fidelity";
-import { type StyleId, styleIds, styles } from "@/lib/styles";
+import { type StyleId, styledPath, styleIds, styles } from "@/lib/styles";
 
 export const metadata = { title: { absolute: "Replicas" } };
 
@@ -27,7 +27,7 @@ export default async function Home({ params }: PageProps<"/[style]">) {
           title="Replicas"
           subtitle="Interface styles rebuilt from real apps, written for agents. Pick one to browse its components."
         >
-          <Link className="docs-button" href="/overview/quick-start">
+          <Link className="docs-button" href={styledPath(current, "/overview/quick-start")}>
             Quick Start
           </Link>
         </PageHeader>
@@ -42,7 +42,9 @@ export default async function Home({ params }: PageProps<"/[style]">) {
                 </Preview>
                 <div className="style-card-meta">
                   <h2>
-                    <a href={`/${style}/components/button`}>{name}</a>
+                    <Link href={styledPath(style, "/components/button")} prefetch={false}>
+                      {name}
+                    </Link>
                   </h2>
                   {style === current && <span className="badge">Current</span>}
                   <p className="style-card-host">{url.replace(/^https:\/\/(www\.)?/, "")}</p>

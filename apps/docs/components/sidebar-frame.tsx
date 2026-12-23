@@ -5,7 +5,7 @@ import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "re
 import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
 import { revealCurrent, useDocsPath } from "./nav-link";
 import { Search, type SearchGroup } from "./search";
-import { StylePicker, ThemeSwitch } from "./style-switcher";
+import { CurrentStyle, ThemeSwitch } from "./style-switcher";
 
 function Logo() {
   return (
@@ -85,10 +85,10 @@ export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
             Search documentation
             <kbd className="docs-kbd">⌘K</kbd>
           </button>
-          <StylePicker />
           <nav aria-label="Overview">{primary}</nav>
         </div>
         <nav className="sidebar-scroll" aria-label="Main navigation">
+          <CurrentStyle />
           {children}
           <Preferences />
         </nav>
@@ -104,8 +104,8 @@ export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
           </div>
           {menu && (
             <nav className="nav-sheet-body" aria-label="Main navigation">
-              <StylePicker />
               {primary}
+              <CurrentStyle />
               {children}
             </nav>
           )}
