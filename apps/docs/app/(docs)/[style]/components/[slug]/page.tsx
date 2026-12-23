@@ -5,7 +5,7 @@ import { Examples } from "@/components/examples";
 import { LazyDemo, LazyExample } from "@/components/lazy-demo";
 import { PageHeader } from "@/components/page-header";
 import { Pager } from "@/components/pager";
-import { StylePicker } from "@/components/style-switcher";
+import { StyleMenu } from "@/components/style-switcher";
 import { Toc } from "@/components/toc";
 import { componentGroupOf } from "@/lib/component-groups";
 import { getComponent, getComponents, getExamples } from "@/lib/docs";
@@ -49,7 +49,7 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
           note={`${name} has no ${title}. Pick a style that has one.`}
           crumbs={crumbs}
         >
-          <StylePicker options={options} />
+          <StyleMenu options={options} />
         </PageHeader>
       </main>
     );
@@ -68,12 +68,12 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
         <PageHeader title={`${name} ${title}`} subtitle={subtitle} badge={fidelityLabel(fidelity)} crumbs={crumbs} />
 
         <Demo
-          style={style}
+          slug={slug}
           options={options}
-          prompt={prompt}
           source={describeFidelity(fidelity)}
           actions={
             <PageActions
+              slug={slug}
               page={`/components/${slug}`}
               task={`Build a ${title} in this project that looks and behaves like {app}'s.`}
               text={prompt}

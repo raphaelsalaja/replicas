@@ -1,39 +1,28 @@
 import type { ReactNode } from "react";
-import type { StyleId } from "@/lib/styles";
-import { CodeBlock } from "./code-block";
-import { Preview } from "./preview";
-import { type StyleOption, StylePicker } from "./style-switcher";
+import { Playground } from "./playground";
+import { type StyleOption, StyleStepper } from "./style-switcher";
 
 type DemoProps = {
-  style: StyleId;
+  slug: string;
   options: StyleOption[];
   actions: ReactNode;
-  prompt: string;
   source: string;
   children: ReactNode;
 };
 
 // One bar runs the whole page: it picks the style of the demo and every example below, and copies that same style.
-export function Demo({ style, options, actions, prompt, source, children }: DemoProps) {
+export function Demo({ slug, options, actions, source, children }: DemoProps) {
   return (
     <>
       <div className="demo-bar">
         <div className="demo-bar-row">
-          <StylePicker options={options} steps />
+          <StyleStepper options={options} />
           {actions}
         </div>
       </div>
-      <div className="example" id="demo">
-        <Preview style={style}>{children}</Preview>
-        <CodeBlock
-          code={prompt}
-          className="example-code prompt-block"
-          foldLabels={["Show what you'll copy", "Hide"]}
-          copyable={false}
-          plain
-          fold
-        />
-      </div>
+      <Playground slug={slug} options={options}>
+        {children}
+      </Playground>
       <p className="demo-source">{source}</p>
     </>
   );

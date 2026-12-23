@@ -28,10 +28,11 @@ function blocks(css: string): string[] {
   return out;
 }
 
-// The theme is set once, on the root, so a dark rule looks there as well as on the styled element itself.
+// The theme is set on the root, unless a preview sets its own. :where keeps the rule as specific as it was.
+const own = ":where(:not([data-theme]))";
 const dark = '[data-theme="dark"]';
 const themed = (css: string) =>
-  css.replaceAll(`:scope${dark}`, `:is(:scope${dark}, ${dark} :scope)`).replaceAll(`&${dark}`, `:is(&${dark}, ${dark} &)`);
+  css.replaceAll(`:scope${dark}`, `:is(:scope${dark}, ${dark} :scope${own})`).replaceAll(`&${dark}`, `:is(&${dark}, ${dark} &${own})`);
 
 // Fixtures nest a style inside itself, so each style stops at the next [data-style] below it.
 function scope(style: StyleId, css: string): string {

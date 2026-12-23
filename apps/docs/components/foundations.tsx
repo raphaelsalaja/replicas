@@ -9,7 +9,7 @@ import { PageActions } from "./agent-actions";
 import { CodeBlock } from "./code-block";
 import { PageHeader } from "./page-header";
 import { useStyle } from "./style-provider";
-import { StylePicker } from "./style-switcher";
+import { StyleMenu } from "./style-switcher";
 import { Toc } from "./toc";
 
 export type Slice = {
@@ -453,7 +453,7 @@ export function FoundationView({
     <>
       <main className="content foundation">
         <PageHeader crumbs={["Foundations"]} title={`${styles[style].name} ${title}`} subtitle={subtitle}>
-          <StylePicker />
+          <StyleMenu />
           <PageActions
             page={`/foundations/${slug}`}
             task={`Use {app}'s ${title.toLowerCase()} in this project.`}

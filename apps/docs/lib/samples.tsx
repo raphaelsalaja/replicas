@@ -15,6 +15,7 @@ import {
   ToggleGroup,
 } from "@replicas/ui";
 import type { ReactNode } from "react";
+import { isSquare, plus } from "./playgrounds";
 
 type Props = Record<string, string>;
 type Sample = { render: (props: Props) => ReactNode; stack?: boolean };
@@ -23,9 +24,6 @@ const label = (props: Props) => {
   const value = (Object.values(props)[0] ?? "").replace(/-/g, " ");
   return value[0]?.toUpperCase() + value.slice(1);
 };
-
-// Button variants and sizes shaped for an icon alone.
-const square = /^(icon|circle)/;
 
 const fruits = [
   { label: "Apple", value: "apple" },
@@ -46,11 +44,9 @@ export const samples: Record<string, Sample> = {
   },
   button: {
     render: (props) =>
-      square.test(Object.values(props)[0] ?? "") ? (
+      isSquare(Object.values(props)[0]) ? (
         <Button {...props} aria-label={label(props)}>
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
-            <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
+          {plus}
         </Button>
       ) : (
         <Button {...props}>{label(props)}</Button>

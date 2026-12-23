@@ -115,11 +115,13 @@ body {
     .icon-button,
     .pager-link,
     .toc a,
-    .code-fold,
     .site-footer a,
     .style-card a,
     .docs-button,
     .docs-toggle,
+    .docs-switch,
+    .control-input,
+    .preview-theme-choice,
     .easing-stage,
     .keyframe-stage
   ):focus-visible {
@@ -1163,54 +1165,175 @@ html:has(.nav-sheet[open]) {
   line-height: 20px;
 }
 
-.example .example-code {
-  border-top: 1px solid var(--docs-border);
+.playground {
+  position: relative;
+
+  & .demo-stage {
+    min-height: 220px;
+    padding-block: 56px;
+  }
 }
 
-.code-block[data-folded] .code {
-  max-height: 100px;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+/* Colours are written out here because the --docs ones are already resolved for the page, not for the preview. The
+   icons follow the colour scheme too, so the active one is right before React runs. */
+.preview-theme {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: light-dark(#ffffff, #1f1f1f);
+  box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.14));
+
+  &[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  &[data-theme="dark"] {
+    color-scheme: dark;
+  }
 }
 
-.prompt-block[data-folded] .code {
-  max-height: 184px;
-}
-
-.code-fold {
+.preview-theme-choice {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: 0 0 16px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
   border: 0;
+  border-radius: 999px;
   background: none;
-  color: var(--docs-body);
-  font: inherit;
-  font-size: var(--docs-size-xs);
-  line-height: 16px;
   cursor: pointer;
-  user-select: none;
 
-  & .code-fold-pill {
-    pointer-events: none;
+  &[data-choice="light"] {
+    color: light-dark(#171717, #8f8f8f);
+  }
+
+  &[data-choice="dark"] {
+    color: light-dark(#707070, #ededed);
   }
 
   & svg {
-    width: 14px;
-    height: 14px;
-    rotate: -45deg;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border-top: 1px solid var(--docs-border);
+  background: var(--docs-surface);
+}
+
+.control-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px 12px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.control-label {
+  margin-bottom: 6px;
+  color: var(--docs-muted);
+  font-size: var(--docs-size-sm);
+  font-weight: 450;
+  line-height: 20px;
+}
+
+.control-input,
+.control-select {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+}
+
+.control-input {
+  border: 0;
+  border-radius: var(--docs-radius);
+  background: var(--docs-raised);
+  box-shadow: var(--docs-shadow-control);
+  box-sizing: border-box;
+  color: var(--docs-text);
+  font: 450 var(--docs-size-sm) / 20px var(--docs-font);
+}
+
+.control-select {
+  justify-content: flex-start;
+  gap: 8px;
+
+  & > svg:last-child {
+    margin-left: auto;
   }
 
-  &[aria-expanded="true"] svg {
-    rotate: -135deg;
+  &:has(> .style-icon) {
+    padding-left: 8px;
   }
+}
 
-  .code-block[data-folded] & {
-    position: absolute;
-    inset: auto 0 0;
-    height: 100%;
-    align-items: flex-end;
+.control-menu {
+  min-width: var(--anchor-width);
+}
+
+.control-menu .menu-item[aria-selected="true"] {
+  background: var(--docs-selected);
+}
+
+.control-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.control-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--docs-text);
+  font-size: var(--docs-size-sm);
+  font-weight: 450;
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.docs-switch {
+  flex-shrink: 0;
+  width: 30px;
+  height: 18px;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: light-dark(#8f8f8f, #6e6e6e);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+
+  &[data-checked] {
+    background: var(--docs-text);
+  }
+}
+
+.docs-switch-thumb {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: light-dark(#ffffff, #ededed);
+  transition: translate 150ms ease;
+
+  &[data-checked] {
+    background: var(--docs-bg);
+    translate: 12px;
   }
 }
 
@@ -1987,10 +2110,6 @@ html:has(.nav-sheet[open]) {
 
 /* States */
 
-.prompt-block .code {
-  white-space: pre-wrap;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .icon-button:hover,
   .logo-actions button:hover {
@@ -2110,7 +2229,8 @@ html:has(.nav-sheet[open]) {
     padding-top: 64px;
   }
 
-  .search-input {
+  .search-input,
+  .control-input {
     font-size: 16px;
   }
 }

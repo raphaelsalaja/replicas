@@ -5,8 +5,9 @@ import { useState } from "react";
 import { styles } from "@/lib/styles";
 import { CodeBlock } from "./code-block";
 import { ChevronDownIcon } from "./icons";
+import { usePlayground } from "./playground";
 import { useStyle } from "./style-provider";
-import { StylePicker } from "./style-switcher";
+import { StyleMenu } from "./style-switcher";
 
 const LIMIT = 9000;
 
@@ -19,16 +20,21 @@ type PageActionsProps = {
   origin: string;
   // What the main button copies, when the page is about one thing. It leads the page then.
   subject?: string;
+  // The component whose demo settings go with the prompt.
+  slug?: string;
   links?: { href: string; label: string }[];
 };
 
-export function PageActions({ page, task, text, origin, subject, links = [] }: PageActionsProps) {
+export function PageActions({ page, task, text: base, origin, subject, slug, links = [] }: PageActionsProps) {
   const { style } = useStyle();
   const [copied, setCopied] = useState<string | null>(null);
   const variant = subject ? "primary" : undefined;
   const url = `/${style}${page}.md`;
-  const instruction = task.replace("{app}", styles[style].name);
-  const prompt = encodeURIComponent(text).length <= LIMIT ? text : `${instruction} Follow the spec at ${origin}${url}`;
+  const playground = usePlayground(slug);
+  const chosen = playground?.custom ? `Build this one first:\n\n\`\`\`tsx\n${playground.code(playground.settings)}\n\`\`\`` : "";
+  const text = chosen ? base.replace("\n## ", () => `\n## Start Here\n\n${chosen}\n\n## `) : base;
+  const instruction = `${task.replace("{app}", styles[style].name)}${chosen && ` ${chosen}`}`;
+  const prompt = encodeURIComponent(text).length <= LIMIT ? text : `${instruction}${chosen ? "\n\n" : " "}Follow the spec at ${origin}${url}`;
 
   const copy = async (value: string, label: string) => {
     await navigator.clipboard.writeText(value);
@@ -80,7 +86,7 @@ export function SkillInstall({ origin }: { origin: string }) {
         Each style is also a skill that teaches your agent the whole look: brand, tokens and a recipe for every
         component. Install the {styles[style].name} skill into a project with:
       </p>
-      <StylePicker />
+      <StyleMenu />
       <CodeBlock
         title="Terminal"
         code={`mkdir -p .cursor/skills/${name}\ncurl -fsSL ${url} -o .cursor/skills/${name}/SKILL.md`}

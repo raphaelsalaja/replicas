@@ -1,6 +1,23 @@
 const icon = { viewBox: "0 0 16 16", fill: "none", "aria-hidden": true } as const;
 const stroke = { stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
+export function SunIcon() {
+  return (
+    <svg {...icon}>
+      <circle cx="8" cy="8" r="2.75" {...stroke} />
+      <path d="M8 1.75V2.75M8 13.25V14.25M1.75 8H2.75M13.25 8H14.25M3.58 3.58L4.29 4.29M11.71 11.71L12.42 12.42M3.58 12.42L4.29 11.71M11.71 4.29L12.42 3.58" {...stroke} />
+    </svg>
+  );
+}
+
+export function MoonIcon() {
+  return (
+    <svg {...icon}>
+      <path d="M13.5 9.6A5.75 5.75 0 1 1 6.4 2.5A4.6 4.6 0 0 0 13.5 9.6Z" {...stroke} />
+    </svg>
+  );
+}
+
 export function SearchIcon() {
   return (
     <svg {...icon}>
