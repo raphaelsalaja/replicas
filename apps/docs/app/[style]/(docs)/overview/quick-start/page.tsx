@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageActions, SkillInstall } from "@/components/agent-actions";
+import { AppStrip } from "@/components/app-strip";
 import { PageHeader } from "@/components/page-header";
 import { Pager } from "@/components/pager";
 import { Toc } from "@/components/toc";
@@ -16,7 +17,6 @@ export default async function QuickStart({ params }: PageProps<"/[style]/overvie
     <>
       <main className="content">
         <PageHeader
-          crumbs={["Overview"]}
           title="Quick Start"
           subtitle="Interface styles rebuilt from real apps, written for agents."
         >
@@ -27,12 +27,13 @@ export default async function QuickStart({ params }: PageProps<"/[style]/overvie
             origin={siteUrl}
           />
         </PageHeader>
+        <AppStrip />
 
         <div className="steps">
           <h2 id="how-it-works">How It Works</h2>
           <p>
             Each style is measured from the running app: tokens, type, radius, shadows and the CSS of every component.
-            There's nothing to install. Pick a style in the sidebar, then hand your agent the parts it needs.
+            There's nothing to install. Pick an app above, then hand your agent the parts it needs.
           </p>
           <ul>
             {Object.entries(styles).map(([id, { name, url }]) => (
@@ -62,7 +63,7 @@ export default async function QuickStart({ params }: PageProps<"/[style]/overvie
         <Pager style={style} href="/overview/quick-start" />
       </main>
       <Toc
-        before={[
+        entries={[
           { id: "how-it-works", title: "How It Works" },
           { id: "prompts", title: "Prompts" },
           { id: "skills", title: "Skills" },

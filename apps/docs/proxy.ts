@@ -12,6 +12,12 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
+  // These pages show every app, so they're built once.
+  if (["", "all", "apps"].includes(first)) {
+    url.pathname = `/${defaultStyle}${url.pathname}`;
+    return NextResponse.rewrite(url);
+  }
+
   const cookie = request.cookies.get("style")?.value;
   url.pathname = `/${isStyleId(cookie) ? cookie : defaultStyle}${url.pathname}`;
   return NextResponse.rewrite(url);

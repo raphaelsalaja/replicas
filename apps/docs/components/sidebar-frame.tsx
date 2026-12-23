@@ -5,7 +5,7 @@ import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "re
 import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
 import { revealCurrent, useDocsPath } from "./nav-link";
 import { Search, type SearchGroup } from "./search";
-import { StylePicker, ThemeSwitch } from "./style-switcher";
+import { ThemeSwitch } from "./theme-switch";
 
 function Logo() {
   return (
@@ -15,18 +15,9 @@ function Logo() {
   );
 }
 
-type SidebarFrameProps = { search: SearchGroup[]; primary: ReactNode; children: ReactNode };
+type SidebarFrameProps = { search: SearchGroup[]; children: ReactNode };
 
-function Preferences() {
-  return (
-    <div className="sidebar-settings">
-      <div className="nav-heading">Preferences</div>
-      <ThemeSwitch />
-    </div>
-  );
-}
-
-export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
+export function SidebarFrame({ search, children }: SidebarFrameProps) {
   const [menu, setMenu] = useState(false);
   const [searching, setSearching] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
@@ -77,21 +68,19 @@ export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
 
       <aside className="sidebar">
         <div className="sidebar-top">
-          <div className="sidebar-brand">
-            <Logo />
-          </div>
-          <button type="button" className="docs-button search-trigger" onClick={() => setSearching(true)}>
+          <Logo />
+          <button type="button" className="search-trigger" onClick={() => setSearching(true)}>
             <SearchIcon />
-            Search documentation
+            Search
             <kbd className="docs-kbd">⌘K</kbd>
           </button>
-          <StylePicker />
-          <nav aria-label="Overview">{primary}</nav>
         </div>
         <nav className="sidebar-scroll" aria-label="Main navigation">
           {children}
-          <Preferences />
         </nav>
+        <div className="sidebar-foot">
+          <ThemeSwitch />
+        </div>
       </aside>
 
       <dialog ref={sheet} className="nav-sheet" aria-label="Menu" onClose={() => setMenu(false)} onClick={onSheetClick}>
@@ -104,8 +93,6 @@ export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
           </div>
           {menu && (
             <nav className="nav-sheet-body" aria-label="Main navigation">
-              <StylePicker />
-              {primary}
               {children}
             </nav>
           )}

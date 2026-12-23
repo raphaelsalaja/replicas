@@ -1,5 +1,6 @@
 import { componentGroups } from "./component-groups";
-import { type ComponentDoc, getStyleComponents } from "./docs";
+import { type ComponentDoc, getComponents, getStyleComponents } from "./docs";
+import { stylesWith } from "./fidelity";
 import { foundationPages } from "./foundation-pages";
 import { type NavItem, overview } from "./navigation-items";
 import type { StyleId } from "./styles";
@@ -23,6 +24,17 @@ export async function getNavigation(style: StyleId): Promise<NavSection[]> {
       items: components.filter(({ slug }) => slugs.includes(slug)).map(link),
     })),
     { title: "Other", items: components.filter(({ slug }) => !grouped.has(slug)).map(link) },
+  ].filter(({ items }) => items.length);
+}
+
+/** Every component, grouped, with the styles that have it. */
+export async function getComponentGroups() {
+  const components = await getComponents();
+  const items = await Promise.all(components.map(async ({ slug, title }) => ({ slug, title, ids: await stylesWith(slug) })));
+  const grouped = new Set(componentGroups.flatMap(({ slugs }) => slugs));
+  return [
+    ...componentGroups.map(({ title, slugs }) => ({ title, items: items.filter(({ slug }) => slugs.includes(slug)) })),
+    { title: "Other", items: items.filter(({ slug }) => !grouped.has(slug)) },
   ].filter(({ items }) => items.length);
 }
 

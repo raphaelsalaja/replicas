@@ -6,6 +6,7 @@ import { type FoundationSlug, foundationPages } from "@/lib/foundation-pages";
 import type { Motion, Token, TokenGroup, Typography } from "@/lib/foundations";
 import { styles, type StyleId } from "@/lib/styles";
 import { PageActions } from "./agent-actions";
+import { AppStrip } from "./app-strip";
 import { CodeBlock } from "./code-block";
 import { PageHeader } from "./page-header";
 import { useStyle } from "./style-provider";
@@ -451,7 +452,7 @@ export function FoundationView({
   return (
     <>
       <main className="content foundation">
-        <PageHeader crumbs={["Foundations"]} title={title} subtitle={subtitle}>
+        <PageHeader title={title} subtitle={subtitle}>
           <PageActions
             page={`/foundations/${slug}`}
             task={`Use {app}'s ${title.toLowerCase()} in this project.`}
@@ -459,6 +460,7 @@ export function FoundationView({
             origin={origin}
           />
         </PageHeader>
+        <AppStrip />
         {list.length === 0 && <p className="foundation-empty">{styles[style].name} doesn't define any of these tokens.</p>}
         {list.map(({ id, title: heading, body }) => (
           <section key={id} className="foundation-section">
@@ -468,7 +470,7 @@ export function FoundationView({
         ))}
         {footer}
       </main>
-      <Toc before={list.map(({ id, title: heading, children }) => ({ id, title: heading, children }))} />
+      <Toc entries={list.map(({ id, title: heading, children }) => ({ id, title: heading, children }))} />
     </>
   );
 }

@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
+import { homeComponent } from "@/lib/navigation-items";
 import { isStyleId } from "@/lib/styles";
-import { ChevronRightIcon } from "./icons";
 
 export function useDocsPath() {
   const pathname = usePathname();
@@ -12,7 +12,14 @@ export function useDocsPath() {
   return isStyleId(first) ? `/${rest.join("/")}` : pathname;
 }
 
-export const isCurrent = (path: string, href: string) => path === href || (href !== "/" && path.startsWith(`${href}/`));
+/** Whether a page shows one app. The rest show every app at once. */
+export const isAppPage = (path: string) => /^\/(components|foundations)\//.test(path);
+
+/** A component's page: in the current app while browsing one that has it, otherwise in every app. */
+export const componentHref = (path: string, slug: string, available: boolean) =>
+  `${isAppPage(path) && available ? "/components" : "/all"}/${slug}`;
+
+const componentAt = (path: string) => (path === "/" ? homeComponent : path.match(/^\/(?:all|components)\/([^/]+)/)?.[1]);
 
 export function revealCurrent(container: HTMLElement | null) {
   const link = container?.querySelector('[aria-current="page"]');
@@ -22,8 +29,7 @@ export function revealCurrent(container: HTMLElement | null) {
   if (top < box.top + 64 || bottom > box.bottom - 64) container.scrollTop += top - box.top - box.height / 2;
 }
 
-export function NavLink({ href, icon, children }: { href: string; icon?: ReactNode; children: ReactNode }) {
-  const active = isCurrent(useDocsPath(), href);
+function SidebarLink({ href, active, children }: { href: string; active: boolean; children: ReactNode }) {
   const ref = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -34,28 +40,29 @@ export function NavLink({ href, icon, children }: { href: string; icon?: ReactNo
 
   return (
     <Link ref={ref} href={href} className="nav-link" aria-current={active ? "page" : undefined}>
-      {icon}
       {children}
     </Link>
   );
 }
 
-export function NavGroup({ title, hrefs, children }: { title: string; hrefs: string[]; children: ReactNode }) {
-  const path = useDocsPath();
-  const current = hrefs.some((href) => isCurrent(path, href));
-  const [open, setOpen] = useState(current);
-
-  useEffect(() => {
-    if (current) setOpen(true);
-  }, [current]);
-
+export function NavLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <li className="nav-group">
-      <button type="button" className="nav-group-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {title}
-        <ChevronRightIcon />
-      </button>
-      {open && <ul className="nav-sublist">{children}</ul>}
-    </li>
+    <SidebarLink href={href} active={useDocsPath() === href}>
+      {children}
+    </SidebarLink>
+  );
+}
+
+type ComponentLinkProps = { slug: string; title: string; count: number; available: boolean };
+
+export function ComponentLink({ slug, title, count, available }: ComponentLinkProps) {
+  const path = useDocsPath();
+  return (
+    <SidebarLink href={componentHref(path, slug, available)} active={componentAt(path) === slug}>
+      {title}
+      <span className="nav-count" title={`In ${count} ${count === 1 ? "app" : "apps"}`}>
+        {count}
+      </span>
+    </SidebarLink>
   );
 }

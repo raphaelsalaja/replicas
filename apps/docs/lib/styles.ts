@@ -28,3 +28,5 @@ export const styleIds = Object.keys(styles) as StyleId[];
 
 export const isStyleId = (value: string | undefined): value is StyleId =>
   value !== undefined && Object.hasOwn(styles, value);
+
+export const styleHost = (id: StyleId) => styles[id].url.replace(/^https:\/\/(www\.)?/, "");
