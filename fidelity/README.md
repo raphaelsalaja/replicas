@@ -69,7 +69,7 @@ Many apps move their popups from a script, so a saved page can't replay them. Re
 3. Run `recordMotion.stop()`. It returns the opacity and scale of every frame, opening and closing, as JSON.
 4. Put that in `fidelity/motion/<style>.json`, and point a target at it with `motion: { part: "Popup", reference: [], replica: [steps that open it], close: [steps that close it], recorded: "menu" }`.
 
-The check plays the replica and sets it against the recording. Every frame the app drew has to be a value the replica passes through within 17 ms of that moment, give or take 0.04 of opacity and 0.0012 of scale. When the browser drops a frame, the replica is played again, and the smoothest take counts.
+The check plays the replica and sets it against the recording. Every frame the app drew has to be a value the replica passes through within 17 ms of that moment, give or take 0.04 of opacity and 0.0012 of scale. The replica is played at a tenth of its speed and timed by the clock the browser animates to, so a slow machine reads the same values as a fast one. If it still misses a frame, it's played again, and the smoothest take counts.
 
 ## Desktop apps
 
