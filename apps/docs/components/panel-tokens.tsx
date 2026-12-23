@@ -3,7 +3,8 @@
 import { useState, useSyncExternalStore } from "react";
 import type { TokenSection } from "@/lib/details";
 import { toHex } from "@/lib/hex";
-import { PanelSection } from "./panel";
+import { Field } from "./field";
+import { PanelSection } from "./panel-section";
 import { useStyle } from "./style-provider";
 
 const SHOWN = 6;
@@ -23,34 +24,25 @@ function Value({ value, color, className }: { value: string; color?: boolean; cl
 export function PanelTokens({ title, tokens, swatches }: TokenSection) {
   const { style } = useStyle();
   const [all, setAll] = useState(false);
-  const [copied, setCopied] = useState<string>();
-
-  const copy = async (name: string, light: string, dark: string) => {
-    await navigator.clipboard.writeText(document.documentElement.dataset.theme === "dark" ? dark : light);
-    setCopied(name);
-    setTimeout(() => setCopied((current) => (current === name ? undefined : current)), 1500);
-  };
 
   return (
     <PanelSection title={title}>
       <ul className="panel-tokens">
         {(all ? tokens : tokens.slice(0, SHOWN)).map(({ name, light, dark }) => (
           <li key={name}>
-            <button
-              type="button"
-              className="field"
+            <Field
+              label={name.slice(2)}
               title={light === dark ? light : `Light ${light}\nDark ${dark}`}
-              onClick={() => copy(name, light, dark)}
+              copy={() => (document.documentElement.dataset.theme === "dark" ? dark : light)}
+              swatch={
+                swatches && (
+                  <span className="field-swatch" data-style={style}>
+                    <span style={{ background: `var(${name})` }} />
+                  </span>
+                )
+              }
             >
-              {swatches && (
-                <span className="field-swatch" data-style={style}>
-                  <span style={{ background: `var(${name})` }} />
-                </span>
-              )}
-              <span className="field-name">{name.slice(2)}</span>
-              {copied === name ? (
-                <span>Copied</span>
-              ) : light === dark ? (
+              {light === dark ? (
                 <Value value={light} color={swatches} />
               ) : (
                 <>
@@ -58,7 +50,7 @@ export function PanelTokens({ title, tokens, swatches }: TokenSection) {
                   <Value className="dark-only" value={dark} color={swatches} />
                 </>
               )}
-            </button>
+            </Field>
           </li>
         ))}
       </ul>

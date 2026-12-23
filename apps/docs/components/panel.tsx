@@ -1,10 +1,11 @@
 "use client";
 
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { styles } from "@/lib/styles";
-import { PageActions, type PageActionsProps } from "./agent-actions";
+import { type PageActionsProps, setPageActions } from "./agent-actions";
 import { ZoomLevel } from "./canvas";
+import { InspectDetails, InspectHint, useDev, usePicked } from "./inspector";
 import { useStyle } from "./style-provider";
 import { StyleIcon } from "./style-switcher";
 
@@ -17,6 +18,10 @@ export function Panel({ title, aside, note, actions, children }: PanelProps) {
   const { style } = useStyle();
   const [tab, setTab] = useState(chosen);
   const { name, url } = styles[style];
+  const { dev } = useDev();
+  const picked = usePicked();
+
+  useEffect(() => setPageActions(actions), [actions]);
 
   return (
     <Tabs
@@ -28,16 +33,10 @@ export function Panel({ title, aside, note, actions, children }: PanelProps) {
         setTab(value);
       }}
     >
-      <div className="panel-bar">
-        <a className="panel-source" href={url} aria-label={`Open ${name}`} title={url.replace(/^https:\/\/(www\.)?/, "")}>
-          <StyleIcon id={style} />
-        </a>
-        {actions && <PageActions {...actions} />}
-      </div>
       <div className="panel-tabs">
         <TabsList aria-label="Details">
           <TabsTab className="panel-tab" value="design">
-            Design
+            {dev ? "Inspect" : "Design"}
           </TabsTab>
           {actions && (
             <TabsTab className="panel-tab" value="prompt">
@@ -48,16 +47,26 @@ export function Panel({ title, aside, note, actions, children }: PanelProps) {
         <ZoomLevel />
       </div>
       <header className="panel-title">
-        <h1>{title}</h1>
+        <a className="panel-source" href={url} aria-label={`Open ${name}`} title={url.replace(/^https:\/\/(www\.)?/, "")}>
+          <StyleIcon id={style} />
+        </a>
+        <h1>{picked?.name ?? title}</h1>
         {aside}
       </header>
       <TabsPanel className="panel-body" value="design">
-        {note && (
-          <div className="panel-section">
-            <p>{note}</p>
-          </div>
+        {picked ? (
+          <InspectDetails />
+        ) : (
+          <>
+            {dev && <InspectHint />}
+            {note && (
+              <div className="panel-section">
+                <p>{note}</p>
+              </div>
+            )}
+            {children}
+          </>
         )}
-        {children}
       </TabsPanel>
       {actions && (
         <TabsPanel className="panel-body" value="prompt">
@@ -65,27 +74,5 @@ export function Panel({ title, aside, note, actions, children }: PanelProps) {
         </TabsPanel>
       )}
     </Tabs>
-  );
-}
-
-export function PanelSection({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="panel-section">
-      <h2>{title}</h2>
-      {children}
-    </section>
-  );
-}
-
-export function PanelRows({ rows }: { rows: { label: string; value: ReactNode }[] }) {
-  return (
-    <dl className="panel-rows">
-      {rows.map(({ label, value }) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

@@ -12,7 +12,14 @@ const READABLE = 0.7;
 const FLIGHT = 450;
 
 type Box = { left: number; top: number; width: number; height: number };
-type CanvasOptions = { current?: string; onSelect?: (item: string) => void };
+type Point = { x: number; y: number; target: Element; deep: boolean };
+type CanvasOptions = {
+  current?: string;
+  onSelect?: (item: string) => void;
+  // A click is for looking at what is under it, so the canvas stays where it is.
+  inspecting?: boolean;
+  onInspect?: (point?: Point) => boolean;
+};
 
 // Switching style replaces the page. Once someone has moved the canvas, this puts the frame they were looking at back
 // where it was.
@@ -57,7 +64,7 @@ function scrollsItself(event: WheelEvent, world: Element) {
 
 export const canvas = definePrimitive({
   name: "canvas",
-  options: { current: "string", onSelect: "callback" },
+  options: { current: "string", onSelect: "callback", inspecting: "boolean", onInspect: "callback" },
   state: (_options: CanvasOptions) => ({ viewport: { x: INSET.left, y: INSET.top, zoom: 1 } as Viewport, ready: false }),
   live: ["viewport", "ready"],
   api: (context) => {
@@ -225,7 +232,11 @@ export const canvas = definePrimitive({
     return {
       viewport,
       start,
-      deselect,
+      // Lets go of the part first, then of its component.
+      escape: () => {
+        const { inspecting, onInspect } = context.options();
+        if (!(inspecting && onInspect?.())) deselect();
+      },
       fit: () => {
         kept = undefined;
         fly(everything(0));
@@ -234,12 +245,22 @@ export const canvas = definePrimitive({
         press = { x: event.clientX, y: event.clientY, target: event.target as Element };
       },
       // A drag ends in a click too, so only one that stayed put opens the frame under it.
-      click: (event: MouseEvent) => {
+      click: (event: MouseEvent, surface?: HTMLElement | null) => {
         if (!press || Math.hypot(event.clientX - press.x, event.clientY - press.y) > 4) return;
-        const item = press.target.closest<HTMLElement>("[data-item]")?.dataset.item;
+        const { target } = press;
+        const { current, inspecting, onInspect, onSelect } = context.options();
+        const item = target.closest<HTMLElement>("[data-item]")?.dataset.item;
         press = undefined;
+        if (inspecting) {
+          // Nothing in a frame takes focus while inspecting, and the canvas needs it to hear Escape.
+          surface?.focus({ preventScroll: true });
+          onInspect?.({ x: event.clientX, y: event.clientY, target, deep: event.metaKey || event.ctrlKey });
+        }
         if (!item) deselect();
-        else if (item !== context.options().current) context.options().onSelect?.(item);
+        else if (item !== current) {
+          staying = Boolean(inspecting);
+          onSelect?.(item);
+        }
       },
     };
   },
@@ -257,10 +278,10 @@ export const canvas = definePrimitive({
           api.press(event);
           api.viewport.pointerdown(event);
         },
-        click: (event, { api }) => api.click(event),
+        click: (event, { el, api }) => api.click(event, el),
         keydown: (event, { el, api }) => {
           if (!wide().matches || event.target !== el || api.viewport.keydown(event)) return;
-          if (event.key === "Escape") return api.deselect();
+          if (event.key === "Escape") return api.escape();
           const step = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[event.key];
           if (!step || event.metaKey || event.ctrlKey || event.altKey) return;
           event.preventDefault();

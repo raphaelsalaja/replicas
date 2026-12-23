@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Panel, PanelRows, PanelSection } from "@/components/panel";
+import { Panel } from "@/components/panel";
+import { PanelRows, PanelSection } from "@/components/panel-section";
 import { PanelTokens } from "@/components/panel-tokens";
 import { getTokensUsed } from "@/lib/details";
 import { getComponent, getComponents } from "@/lib/docs";

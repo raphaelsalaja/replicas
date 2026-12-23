@@ -7,6 +7,7 @@ import { samples } from "@/lib/samples";
 import { titleCase } from "@/lib/title-case";
 import { ButtonSheet } from "./button-sheet";
 import { CanvasFrame } from "./canvas";
+import { useDev } from "./inspector";
 import { LazyDemo, LazyExample } from "./lazy-demo";
 import { Preview } from "./preview";
 import { useStyle } from "./style-provider";
@@ -45,11 +46,12 @@ type ComponentFrameProps = { slug: string; title: string; examples: ExampleDoc[]
 export function ComponentFrame({ slug, title, examples }: ComponentFrameProps) {
   const { style } = useStyle();
   const sample = samples[slug];
+  const { dev } = useDev();
 
   return (
     <CanvasFrame href={`/components/${slug}`} title={title}>
       <Preview style={style}>
-        <div className="frame-body" data-body="">
+        <div className="frame-body" data-body="" inert={dev}>
           {slug === "button" ? (
             <ButtonSheet />
           ) : (

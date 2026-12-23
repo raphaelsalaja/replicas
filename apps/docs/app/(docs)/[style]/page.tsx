@@ -1,4 +1,5 @@
-import { Panel, PanelRows, PanelSection } from "@/components/panel";
+import { Panel } from "@/components/panel";
+import { PanelRows, PanelSection } from "@/components/panel-section";
 import { PanelTokens } from "@/components/panel-tokens";
 import { countMeasured } from "@/lib/fidelity";
 import { getFoundation, getTokens } from "@/lib/foundations";

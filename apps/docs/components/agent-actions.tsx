@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { styles } from "@/lib/styles";
 import { ChevronDownIcon } from "./icons";
 import { useStyle } from "./style-provider";
@@ -22,7 +22,40 @@ export type PageActionsProps = {
   install?: string;
 };
 
-export function PageActions({ page, source, task, text, origin, links = [], install }: PageActionsProps) {
+// The page knows what there is to copy, and the toolbar that copies it is outside of it.
+// Null until a page has said, undefined when it has nothing.
+let current: PageActionsProps | undefined | null = null;
+const listeners = new Set<() => void>();
+
+export function setPageActions(actions?: PageActionsProps) {
+  current = actions;
+  for (const listener of listeners) listener();
+}
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+export function ToolbarActions() {
+  const actions = useSyncExternalStore(
+    subscribe,
+    () => current,
+    () => null,
+  );
+
+  if (actions) return <PageActions key={actions.source} {...actions} />;
+  return (
+    <div className="toolbar-actions">
+      <button type="button" className="copy-button" disabled data-empty={actions === undefined || undefined}>
+        Copy Prompt
+      </button>
+      <span className="tool" />
+    </div>
+  );
+}
+
+function PageActions({ page, source, task, text, origin, links = [], install }: PageActionsProps) {
   const { style } = useStyle();
   const [copied, setCopied] = useState<string | null>(null);
   const instruction = `${task.replace("{app}", styles[style].name)} Follow the spec at ${origin}${source}`;
@@ -35,12 +68,18 @@ export function PageActions({ page, source, task, text, origin, links = [], inst
   };
 
   return (
-    <div className="panel-actions">
+    <div className="toolbar-actions">
+      <button type="button" className="copy-button" onClick={() => copy(text, "Copied")}>
+        <span className="copy-label" data-copied={copied ? "" : undefined}>
+          <span>Copy Prompt</span>
+          {copied && <span>{copied}</span>}
+        </span>
+      </button>
       <Menu>
-        <MenuTrigger className="tool panel-actions-more" aria-label="More Actions">
+        <MenuTrigger className="tool" aria-label="More Actions">
           <ChevronDownIcon />
         </MenuTrigger>
-        <MenuContent className="menu" sideOffset={6} align="end">
+        <MenuContent className="menu" side="top" sideOffset={14} align="end">
           <MenuItem className="menu-item" onClick={() => copy(`${window.location.origin}${page}?style=${style}`, "Link Copied")}>
             Copy Link
           </MenuItem>
@@ -62,12 +101,6 @@ export function PageActions({ page, source, task, text, origin, links = [], inst
           ))}
         </MenuContent>
       </Menu>
-      <button type="button" className="copy-button" onClick={() => copy(text, "Copied")}>
-        <span className="copy-label" data-copied={copied ? "" : undefined}>
-          <span>Copy Prompt</span>
-          {copied && <span>{copied}</span>}
-        </span>
-      </button>
     </div>
   );
 }

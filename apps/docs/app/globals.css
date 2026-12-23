@@ -104,6 +104,7 @@ body {
     .field,
     .side-row,
     .theme-choice,
+    .mode-choice,
     .zoom-level,
     .panel a,
     .panel-tab,
@@ -1361,30 +1362,6 @@ body {
   }
 }
 
-.panel-bar {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: space-between;
-  height: 48px;
-  padding: 0 8px 0 16px;
-
-  & .style-icon {
-    display: block;
-    width: 24px;
-    height: 24px;
-  }
-}
-
-.panel-actions {
-  display: flex;
-}
-
-.panel-actions-more {
-  width: 24px;
-  margin-right: 4px;
-}
-
 .copy-button {
   height: 32px;
   padding: 0 12px;
@@ -1400,13 +1377,23 @@ body {
   &:active {
     background: var(--docs-brand-hover);
   }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &[data-empty] {
+    background: var(--docs-fill);
+    color: var(--docs-muted);
+  }
 }
 
 .panel-tabs {
   display: flex;
   flex-shrink: 0;
+  align-items: center;
   justify-content: space-between;
-  height: 32px;
+  height: 48px;
   padding: 0 8px;
   border-bottom: 1px solid var(--docs-border);
 
@@ -1445,18 +1432,24 @@ body {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   height: 48px;
   padding: 0 16px;
   border-bottom: 1px solid var(--docs-border);
 
   & h1 {
+    flex: 1;
     margin: 0;
     font-size: var(--docs-size-title);
     font-weight: 550;
     line-height: 22px;
     letter-spacing: -0.0025em;
+  }
+
+  & .style-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -1544,12 +1537,30 @@ body {
     padding-left: 4px;
   }
 
-  & > :last-child,
-  & > :is(.light-only, .dark-only) {
-    max-width: 60%;
-    overflow: hidden;
-    color: var(--docs-muted);
-    text-overflow: ellipsis;
+  /* The token a value came from goes on a line of its own. */
+  &:has(> .field-token) {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 3px;
+    row-gap: 0;
+  }
+}
+
+.field-value {
+  max-width: 60%;
+  overflow: hidden;
+  color: var(--docs-muted);
+  text-overflow: ellipsis;
+}
+
+.field-token {
+  flex-basis: 100%;
+  overflow: hidden;
+  color: var(--docs-component);
+  text-overflow: ellipsis;
+
+  .field-swatch ~ & {
+    padding-left: 22px;
   }
 }
 
@@ -1583,6 +1594,101 @@ body {
   }
 }
 
+.inspect-parents {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  padding-block: 8px;
+
+  & > .panel-more {
+    margin: 0;
+
+    &:first-child {
+      margin-left: -8px;
+    }
+
+    &::after {
+      margin-left: 8px;
+      content: "/";
+    }
+  }
+}
+
+.css-code {
+  margin: 0 0 8px;
+  padding: 8px;
+  border-radius: var(--docs-radius);
+  background: var(--docs-fill);
+  font: 400 var(--docs-size) / 18px var(--docs-mono);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+
+  & code {
+    font: inherit;
+  }
+
+  /* Names have hyphens in them, which are not places to break. */
+  & :is([data-token="property"], [data-token="function"], [data-token="string"], [data-token="word"]):not([data-long]) {
+    white-space: nowrap;
+  }
+
+  & [data-token="property"] {
+    color: var(--sh-property);
+  }
+
+  & [data-token="function"] {
+    color: var(--sh-entity);
+  }
+
+  & [data-token="number"] {
+    color: var(--sh-keyword);
+  }
+
+  & [data-token="string"] {
+    color: var(--sh-string);
+  }
+
+  & [data-token="sign"] {
+    color: var(--sh-sign);
+  }
+
+  /* Moves to the next line whole when it doesn't fit after the value. */
+  & [data-token="comment"] {
+    display: inline-block;
+    color: var(--sh-comment);
+    text-indent: 0;
+  }
+}
+
+/* What doesn't fit carries on further in, so every line that starts at the edge is a new declaration. */
+.css-line {
+  display: block;
+  padding-left: 4ch;
+  text-indent: -4ch;
+}
+
+/* Drawn in the canvas and as thick on screen at any zoom. */
+.inspect-box {
+  position: absolute;
+  outline: calc(1px * var(--zoomed, 1)) solid var(--docs-brand);
+  pointer-events: none;
+
+  & > span {
+    position: absolute;
+    top: calc(100% + 6px * var(--zoomed, 1));
+    left: 50%;
+    padding: 0 4px;
+    border-radius: 2px;
+    background: var(--docs-brand);
+    color: #ffffff;
+    font: 450 var(--docs-size) / 16px var(--docs-font);
+    white-space: nowrap;
+    transform: translateX(-50%) scale(var(--zoomed, 1));
+    transform-origin: top;
+  }
+}
+
 .panel-more {
   height: 24px;
   margin: 4px 0 0 -8px;
@@ -1609,6 +1715,17 @@ body {
   box-shadow: var(--docs-elevation-toolbar);
 }
 
+.toolbar-actions {
+  display: flex;
+  padding: 8px 4px 8px 8px;
+  border-left: 1px solid var(--docs-border);
+
+  & > .tool {
+    width: 24px;
+    margin-left: 4px;
+  }
+}
+
 .toolbar-zoom {
   display: flex;
   gap: 8px;
@@ -1616,6 +1733,7 @@ body {
   border-right: 1px solid var(--docs-border);
 }
 
+.mode-switch,
 .theme-switch {
   display: flex;
   gap: 2px;
@@ -1623,6 +1741,27 @@ body {
   padding: 2px;
   border-radius: var(--docs-radius);
   background: var(--docs-fill);
+}
+
+.mode-switch + .theme-switch {
+  margin-left: 0;
+}
+
+.mode-choice {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--docs-radius-sm);
+  background: none;
+  color: var(--docs-muted);
+  font: 550 var(--docs-size) / 16px var(--docs-font);
+  letter-spacing: var(--docs-tracking);
+  cursor: pointer;
+
+  &[data-pressed] {
+    background: light-dark(#ffffff, #1e1e1e);
+    color: var(--docs-selected-icon);
+  }
 }
 
 .theme-choice {
@@ -1760,8 +1899,21 @@ body {
   }
 
   .zoom-level,
+  .mode-switch,
   .toolbar-zoom {
     display: none;
+  }
+
+  /* Stays in reach however long the list is. */
+  .toolbar {
+    position: sticky;
+    bottom: 16px;
+    align-self: center;
+    margin: 0;
+  }
+
+  .mode-switch + .theme-switch {
+    margin-left: 8px;
   }
 
   .canvas-surface {
@@ -1850,6 +2002,7 @@ body {
     background: var(--docs-fill);
   }
 
+  .mode-choice:not([data-pressed]):hover,
   .theme-choice:hover {
     color: var(--docs-text);
   }
@@ -1861,7 +2014,7 @@ body {
 
 @media (forced-colors: active) {
   .side-row:is([aria-current="page"], [data-pressed]),
-  .theme-choice[aria-pressed="true"],
+  :is(.theme-choice, .mode-choice)[data-pressed],
   .panel-tab[aria-selected="true"],
   :is(.menu-item, .search-item)[data-highlighted] {
     outline: 2px solid Highlight;
