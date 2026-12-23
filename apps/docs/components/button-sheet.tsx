@@ -3,9 +3,8 @@
 import { Button, type ButtonProps } from "@replicas/ui";
 import type { ReactNode } from "react";
 import { axes } from "@/lib/manifests";
-import { isSquare, plus } from "@/lib/playgrounds";
+import { isSquare, plus } from "@/lib/samples";
 import { titleCase } from "@/lib/title-case";
-import { CanvasFrame } from "./canvas";
 import { useStyle } from "./style-provider";
 
 type Column = { title: string; render: (props: ButtonProps, square: boolean) => ReactNode };
@@ -80,19 +79,21 @@ export function ButtonSheet() {
   return (
     <>
       {values.variant && (
-        <CanvasFrame title="Variants">
+        <div className="frame-block">
+          <h3>Variants</h3>
           <Sheet prop="variant" values={values.variant} columns={[base, withIcon, iconOnly, loading, disabled]} />
-        </CanvasFrame>
+        </div>
       )}
       {values.size && (
-        <CanvasFrame title="Sizes">
+        <div className="frame-block">
+          <h3>Sizes</h3>
           <Sheet
             prop="size"
             values={values.size}
             columns={[base, withIcon, iconOnly]}
             shared={{ variant: values.variant?.[0] }}
           />
-        </CanvasFrame>
+        </div>
       )}
     </>
   );

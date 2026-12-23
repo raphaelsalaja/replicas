@@ -1,11 +1,22 @@
-import { createViewport, css, definePrimitive, live, type Viewport } from "@ui-sdk/core";
+import { createViewport, definePrimitive, live, type Viewport } from "@ui-sdk/core";
 
-const MARGIN = 40;
-// The panel floats over the right of the canvas, so fitting keeps clear of it.
-const PANEL = 304;
+// Frames fill whole cells of one grid, so their edges line up whatever is inside them.
+const CELL = { width: 400, height: 260 };
+const GAP = 40;
+const LABEL = 30;
+const STAGE = 48;
+// What floats over the canvas. Aiming keeps frames clear of it.
+const INSET = { top: 88, right: 344, bottom: 40, left: 40 };
+// Small enough to take in a few rows, large enough to read.
+const READABLE = 0.7;
+const FLIGHT = 450;
 
-// Switching style replaces the page. This keeps the canvas where it was.
-let saved: Viewport | undefined;
+type Box = { left: number; top: number; width: number; height: number };
+type CanvasOptions = { current?: string; onSelect?: (item: string) => void };
+
+// Switching style replaces the page. Once someone has moved the canvas, this puts the frame they were looking at back
+// where it was.
+let kept: { zoom: number; item: string; x: number; y: number } | undefined;
 
 // Below this the frames are a plain list that scrolls with the page.
 const wide = () => matchMedia("(min-width: 64rem)");
@@ -25,80 +36,218 @@ const whileWide = (start: () => (() => void) | undefined) => {
   };
 };
 
+const popup = "[popover], dialog, [class*='backdrop']";
+const control = `a, button, input, textarea, select, label, [role], [tabindex], .ui-slider, .ui-scroll-area, .ui-context-menu-trigger, ${popup}`;
+
+const isControl = (target: Element, surface: Element) => {
+  const found = target.closest(control);
+  return found !== null && found !== surface && surface.contains(found);
+};
+
+// A list inside a frame scrolls first, and the canvas pans once it can't go further.
+function scrollsItself(event: WheelEvent, world: Element) {
+  if (event.ctrlKey || event.metaKey) return false;
+  for (let el = event.target as Element | null; el && el !== world; el = el.parentElement) {
+    if (el.matches(popup)) return true;
+    if (el.scrollHeight <= el.clientHeight || !/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
+    if (event.deltaY < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+  }
+  return false;
+}
+
 export const canvas = definePrimitive({
   name: "canvas",
-  state: () => ({ viewport: { x: MARGIN, y: MARGIN, zoom: 1 } as Viewport, ready: false }),
+  options: { current: "string", onSelect: "callback" },
+  state: (_options: CanvasOptions) => ({ viewport: { x: INSET.left, y: INSET.top, zoom: 1 } as Viewport, ready: false }),
   live: ["viewport", "ready"],
   api: (context) => {
-    let settling = true;
+    let boxes = new Map<string, Box>();
+    let flight = 0;
+    let press: { x: number; y: number; target: Element } | undefined;
+
     const viewport = createViewport(context, {
       key: "viewport",
       surface: () => context.element("surface"),
-      minZoom: () => 0.25,
+      minZoom: () => 0.1,
       maxZoom: () => 3,
-      set: (value) => {
-        if (!settling) saved = value;
+      set: (value, { reason }) => {
+        if (reason !== "imperative") {
+          cancelAnimationFrame(flight);
+          keep(value);
+        }
         context.store.set({ viewport: value });
         return true;
       },
     });
 
-    const fit = () => {
+    const area = () => {
       const surface = context.element("surface");
+      const width = (surface?.clientWidth ?? 0) - INSET.left - INSET.right;
+      const height = (surface?.clientHeight ?? 0) - INSET.top - INSET.bottom;
+      return { width, height, x: INSET.left + width / 2, y: INSET.top + height / 2 };
+    };
+
+    const keep = ({ x, y, zoom }: Viewport) => {
+      const middle = area();
+      let nearest = Number.POSITIVE_INFINITY;
+      for (const [item, box] of boxes) {
+        const at = { x: x + (box.left + box.width / 2) * zoom, y: y + (box.top + box.height / 2) * zoom };
+        const distance = Math.hypot(at.x - middle.x, at.y - middle.y);
+        if (distance >= nearest) continue;
+        nearest = distance;
+        kept = { zoom, item, ...at };
+      }
+    };
+
+    const pack = () => {
       const world = context.element("world");
-      if (!surface || !world) return;
-      const width = surface.clientWidth - PANEL;
-      const height = surface.clientHeight;
-      const zoom = Math.min((width - MARGIN * 2) / world.offsetWidth, (height - MARGIN * 2) / world.offsetHeight, 1);
-      viewport.setViewport({
-        zoom,
-        x: (width - world.offsetWidth * zoom) / 2,
-        y: (height - world.offsetHeight * zoom) / 2,
+      const grid = world?.querySelector<HTMLElement>("[data-grid]");
+      if (!world || !grid) return;
+      const frames = [...grid.querySelectorAll<HTMLElement>("[data-item]")];
+      const spans = frames.map((frame) => {
+        const body = frame.querySelector<HTMLElement>("[data-body]");
+        return {
+          columns: Math.ceil(((body?.offsetWidth ?? 0) + STAGE + GAP) / (CELL.width + GAP)),
+          rows: Math.ceil(((body?.offsetHeight ?? 0) + STAGE + LABEL + GAP) / (CELL.height + GAP)),
+        };
       });
+      const cells = spans.reduce((sum, { columns, rows }) => sum + columns * rows, 0);
+      const columns = Math.max(Math.ceil(Math.sqrt(cells * 1.2)), ...spans.map((span) => span.columns));
+      grid.style.gridTemplateColumns = `repeat(${columns}, ${CELL.width}px)`;
+      frames.forEach((frame, index) => {
+        frame.style.gridArea = `span ${spans[index].rows} / span ${spans[index].columns}`;
+      });
+      boxes = new Map(
+        [...world.querySelectorAll<HTMLElement>("[data-item]")].map((frame) => [
+          frame.dataset.item ?? "",
+          { left: frame.offsetLeft, top: frame.offsetTop, width: frame.offsetWidth, height: frame.offsetHeight },
+        ]),
+      );
     };
 
-    // Fits again as fonts load or the window changes, until someone moves the canvas themselves.
+    const place = (box: Box, least: number): Viewport => {
+      const { width, height, x, y } = area();
+      const zoom = Math.max(Math.min(width / box.width, height / box.height, 1), least);
+      const start = (middle: number, inset: number, room: number, offset: number, size: number) =>
+        size * zoom > room ? inset - offset * zoom : middle - (offset + size / 2) * zoom;
+      return {
+        zoom,
+        x: start(x, INSET.left, width, box.left, box.width),
+        y: start(y, INSET.top, height, box.top, box.height),
+      };
+    };
+
+    const everything = (least: number) => {
+      const grid = context.element("world")?.querySelector<HTMLElement>("[data-grid]");
+      return place({ left: 0, top: 0, width: grid?.offsetWidth ?? 1, height: grid?.offsetHeight ?? 1 }, least);
+    };
+
+    const aim = () => {
+      const box = boxes.get(context.options().current ?? "");
+      return box ? place(box, 0.6) : everything(READABLE);
+    };
+
+    const fly = (to: Viewport) => {
+      cancelAnimationFrame(flight);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        viewport.setViewport(to);
+        return;
+      }
+      const from = viewport.get();
+      const middle = area();
+      const centre = ({ x, y, zoom }: Viewport) => ({ x: (middle.x - x) / zoom, y: (middle.y - y) / zoom });
+      const [a, b] = [centre(from), centre(to)];
+      const began = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(Math.max((now - began) / FLIGHT, 0), 1);
+        const eased = 1 - (1 - t) ** 4;
+        const zoom = from.zoom * (to.zoom / from.zoom) ** eased;
+        viewport.setViewport({
+          zoom,
+          x: middle.x - (a.x + (b.x - a.x) * eased) * zoom,
+          y: middle.y - (a.y + (b.y - a.y) * eased) * zoom,
+        });
+        if (t < 1) flight = requestAnimationFrame(step);
+      };
+      flight = requestAnimationFrame(step);
+    };
+
     const settle = () => {
-      if (saved) return;
-      settling = true;
-      fit();
-      settling = false;
+      cancelAnimationFrame(flight);
+      pack();
+      const box = kept && boxes.get(kept.item);
+      if (!kept || !box) {
+        kept = undefined;
+        viewport.setViewport(aim());
+        return;
+      }
+      const { zoom, x, y } = kept;
+      viewport.setViewport({ zoom, x: x - (box.left + box.width / 2) * zoom, y: y - (box.top + box.height / 2) * zoom });
     };
 
+    // Lays out again as fonts load or the window changes.
     const start = () => {
       const surface = context.element("surface");
-      const world = context.element("world");
-      if (!surface || !world) return;
-      if (saved) viewport.setViewport(saved);
+      if (!surface) return;
       settle();
-      settling = false;
       context.store.set({ ready: true });
       const observer = new ResizeObserver(settle);
       observer.observe(surface);
-      observer.observe(world);
-      return () => observer.disconnect();
+      for (const body of surface.querySelectorAll("[data-body]")) observer.observe(body);
+      return () => {
+        observer.disconnect();
+        cancelAnimationFrame(flight);
+      };
     };
 
-    return { viewport, fit, start };
+    let { current } = context.options();
+    context.onOptions((options) => {
+      if (options.current === current) return;
+      current = options.current;
+      kept = undefined;
+      if (context.store.get().ready && wide().matches) fly(aim());
+    });
+
+    return {
+      viewport,
+      start,
+      fit: () => {
+        kept = undefined;
+        fly(everything(0));
+      },
+      press: (event: PointerEvent) => {
+        press = { x: event.clientX, y: event.clientY, target: event.target as Element };
+      },
+      // A drag ends in a click too, so only one that stayed put opens the frame under it.
+      click: (event: MouseEvent) => {
+        if (!press || Math.hypot(event.clientX - press.x, event.clientY - press.y) > 4) return;
+        const item = press.target.closest<HTMLElement>("[data-item]")?.dataset.item;
+        press = undefined;
+        if (item && item !== context.options().current) context.options().onSelect?.(item);
+      },
+    };
   },
   slots: (slot) => ({
     surface: slot({
       attrs: () => ({ tabindex: "0", role: "region" }),
       bind: (_el, { api }) => whileWide(api.start),
       on: {
-        wheel: (event, { api }) => {
-          if (wide().matches) api.viewport.wheel(event);
+        wheel: (event, { el, api }) => {
+          const world = el?.querySelector("[data-world]");
+          if (wide().matches && world && !scrollsItself(event, world)) api.viewport.wheel(event);
         },
-        pointerdown: (event, { api }) => {
-          const target = event.target as Element;
-          if (wide().matches && !target.closest("button, a, input")) api.viewport.pointerdown(event);
+        pointerdown: (event, { el, api }) => {
+          if (!el || !wide().matches || isControl(event.target as Element, el)) return;
+          api.press(event);
+          api.viewport.pointerdown(event);
         },
+        click: (event, { api }) => api.click(event),
         keydown: (event, { el, api }) => {
           if (!wide().matches || event.target !== el || api.viewport.keydown(event)) return;
           const step = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[event.key];
           if (!step || event.metaKey || event.ctrlKey || event.altKey) return;
           event.preventDefault();
-          api.viewport.panBy(step[0], step[1]);
+          api.viewport.panBy(step[0], step[1], { reason: "zoom-key" });
         },
       },
     }),
@@ -107,17 +256,25 @@ export const canvas = definePrimitive({
       bind: (el, { api }) => whileWide(() => api.viewport.bindFindable(el)),
     }),
     world: slot({
+      attrs: () => ({ "data-world": "" }),
       live: live((state, { api }) => ({
-        style: api.viewport.style(state),
+        // Labels shrink less than the canvas does, so they can still be read from far out.
+        style: `${api.viewport.style(state)};--label:${Math.min(Math.max(0.75 / state.viewport.zoom, 1), 3).toFixed(2)}`,
         "data-ready": state.ready ? "" : undefined,
       })),
     }),
-    out: slot({ attrs: () => ({ type: "button" }), press: ({ api }) => api.viewport.zoomBy(1 / 1.25) }),
-    in: slot({ attrs: () => ({ type: "button" }), press: ({ api }) => api.viewport.zoomBy(1.25) }),
+    out: slot({
+      attrs: () => ({ type: "button" }),
+      press: ({ api }) => api.viewport.zoomBy(1 / 1.25, undefined, { reason: "zoom-key" }),
+    }),
+    in: slot({
+      attrs: () => ({ type: "button" }),
+      press: ({ api }) => api.viewport.zoomBy(1.25, undefined, { reason: "zoom-key" }),
+    }),
     level: slot<{}, { zoom: number }>({
       state: ({ viewport }) => ({ zoom: Math.round(viewport.zoom * 100) }),
       attrs: () => ({ type: "button" }),
-      press: ({ api }) => api.viewport.zoomTo(1),
+      press: ({ api }) => api.viewport.zoomTo(1, undefined, { reason: "zoom-key" }),
     }),
     fit: slot({ attrs: () => ({ type: "button" }), press: ({ api }) => api.fit() }),
   }),

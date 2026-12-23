@@ -15,10 +15,19 @@ import {
   ToggleGroup,
 } from "@replicas/ui";
 import type { ReactNode } from "react";
-import { isSquare, plus } from "./playgrounds";
+
+export const plus = (
+  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
+    <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+);
+
+// Some styles have variants and sizes shaped for an icon alone.
+export const isSquare = (value: unknown) => /^(icon|circle)/.test(String(value));
 
 type Props = Record<string, string>;
-type Sample = { render: (props: Props) => ReactNode; stack?: boolean };
+// `named` samples already show which value they are.
+type Sample = { render: (props: Props) => ReactNode; stack?: boolean; named?: boolean };
 
 const label = (props: Props) => {
   const value = (Object.values(props)[0] ?? "").replace(/-/g, " ");
@@ -40,6 +49,7 @@ export const samples: Record<string, Sample> = {
     ),
   },
   badge: {
+    named: true,
     render: (props) => <Badge {...props}>{label(props)}</Badge>,
   },
   button: {
@@ -53,6 +63,7 @@ export const samples: Record<string, Sample> = {
       ),
   },
   dialog: {
+    named: true,
     render: (props) => (
       <Dialog.Root>
         <Dialog.Trigger render={<Button />}>{label(props)}</Dialog.Trigger>
@@ -65,9 +76,11 @@ export const samples: Record<string, Sample> = {
     ),
   },
   input: {
+    named: true,
     render: (props) => <Input {...props} placeholder={label(props)} />,
   },
   meter: {
+    named: true,
     stack: true,
     render: (props) => (
       <Meter.Root {...props} value={64} style={{ width: 240 }}>
@@ -78,6 +91,7 @@ export const samples: Record<string, Sample> = {
     ),
   },
   progress: {
+    named: true,
     stack: true,
     render: (props) => (
       <Progress.Root {...props} value={48} style={{ width: 240 }}>
@@ -119,6 +133,7 @@ export const samples: Record<string, Sample> = {
     ),
   },
   toggle: {
+    named: true,
     render: (props) => <Toggle {...props}>{label(props)}</Toggle>,
   },
   "toggle-group": {

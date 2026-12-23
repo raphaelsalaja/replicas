@@ -11,6 +11,8 @@ const config: NextConfig = {
     globalNotFound: true,
   },
   redirects: async () => [
+    { source: "/canvas", destination: "/", permanent: false },
+    { source: "/overview/quick-start", destination: "/", permanent: false },
     { source: "/compare/:slug", destination: "/components/:slug", permanent: true },
     { source: "/components/:slug/compare", destination: "/components/:slug", permanent: true },
   ],

@@ -17,7 +17,6 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import type { ReactNode } from "react";
 import type { StyleId } from "@/lib/styles";
 import { themeScript } from "@/lib/theme";
-import { DemoStateProvider } from "./demo-state";
 import { StyleProvider } from "./style-provider";
 
 // A `style` here is on the whole page, which only the fixtures want. Docs pages put it on each preview.
@@ -30,9 +29,7 @@ export function Document({ style, children }: { style?: StyleId; children: React
       <body>
         {style && <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />}
         <NuqsAdapter>
-          <StyleProvider>
-            <DemoStateProvider>{children}</DemoStateProvider>
-          </StyleProvider>
+          <StyleProvider>{children}</StyleProvider>
         </NuqsAdapter>
       </body>
     </html>

@@ -74,11 +74,6 @@
   line-height: 1.5;
 }
 
-.demo-empty {
-  margin: 0;
-  color: var(--text-tertiary);
-}
-
 @media (max-width: 640px) {
   .demo-stage {
     justify-content: safe center;

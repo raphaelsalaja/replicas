@@ -1,15 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { type CSSProperties, type ReactNode, useState } from "react";
 import type { Brand, Logo } from "@/lib/brand";
 import { type FoundationSlug, foundationPages } from "@/lib/foundation-pages";
 import type { Motion, Token, TokenGroup, Typography } from "@/lib/foundations";
 import { styles, type StyleId } from "@/lib/styles";
-import { PageActions } from "./agent-actions";
+import { CanvasFrame } from "./canvas";
 import { CodeBlock } from "./code-block";
-import { PageHeader } from "./page-header";
 import { useStyle } from "./style-provider";
-import { StyleMenu } from "./style-switcher";
 
 export type Slice = {
   brand?: Token[];
@@ -22,7 +21,7 @@ export type Slice = {
   identity?: Brand;
 };
 
-type Section = { id: string; title: string; body: ReactNode; children?: { id: string; title: string }[] };
+type Section = { id: string; title: string; body: ReactNode };
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog";
 const label = (name: string) => name.replace(/^--/, "");
@@ -263,9 +262,9 @@ function motionSections(motion: Motion, style: StyleId): Section[] {
               <div className="keyframe-detail">
                 <div className="token-meta">
                   <code className="token-name">{name}</code>
-                  <a className="token-value" href={`/components/${slug}`}>
+                  <Link className="token-value" href={`/components/${slug}`}>
                     {animation ?? slug}
-                  </a>
+                  </Link>
                 </div>
                 <CodeBlock code={css} />
               </div>
@@ -281,7 +280,7 @@ function motionSections(motion: Motion, style: StyleId): Section[] {
         <div className="foundation-list">
           {motion.components.map(({ slug, title, declarations }) => (
             <div key={slug} className="foundation-row motion-usage">
-              <a href={`/components/${slug}`}>{title}</a>
+              <Link href={`/components/${slug}`}>{title}</Link>
               <div className="motion-declarations">
                 {declarations.map((declaration) => (
                   <code key={declaration}>{declaration}</code>
@@ -356,10 +355,9 @@ function sections(slug: FoundationSlug, data: Slice, style: StyleId): Section[] 
         return {
           id: section.toLowerCase(),
           title: section,
-          children: members.map(({ id, title }) => ({ id, title })),
           body: members.map(({ id, title, tokens }) => (
             <div key={id} className="foundation-group">
-              <h3 id={id}>{title}</h3>
+              <h4>{title}</h4>
               <Swatches tokens={tokens} />
             </div>
           )),
@@ -431,42 +429,21 @@ function sections(slug: FoundationSlug, data: Slice, style: StyleId): Section[] 
   }
 }
 
-export function FoundationView({
-  slug,
-  data,
-  markdown,
-  origin,
-  footer,
-}: {
-  slug: FoundationSlug;
-  data: Slice;
-  markdown: string;
-  origin: string;
-  footer?: ReactNode;
-}) {
+export function FoundationFrame({ slug, data }: { slug: FoundationSlug; data: Slice }) {
   const { style } = useStyle();
-  const { title, subtitle } = foundationPages[slug];
   const list = sections(slug, data, style);
 
   return (
-    <main className="content foundation">
-      <PageHeader title={title} subtitle={subtitle}>
-        <StyleMenu />
-        <PageActions
-          page={`/foundations/${slug}`}
-          task={`Use {app}'s ${title.toLowerCase()} in this project.`}
-          text={markdown}
-          origin={origin}
-        />
-      </PageHeader>
-      {list.length === 0 && <p className="foundation-empty">{styles[style].name} doesn't define any of these tokens.</p>}
-      {list.map(({ id, title: heading, body }) => (
-        <section key={id} className="foundation-section">
-          <h2 id={id}>{heading}</h2>
-          {body}
-        </section>
-      ))}
-      {footer}
-    </main>
+    <CanvasFrame href={`/foundations/${slug}`} title={foundationPages[slug].title}>
+      <div className="foundation">
+        {list.length === 0 && <p className="foundation-empty">{styles[style].name} doesn't define any of these tokens.</p>}
+        {list.map(({ id, title, body }) => (
+          <section key={id}>
+            <h3>{title}</h3>
+            {body}
+          </section>
+        ))}
+      </div>
+    </CanvasFrame>
   );
 }

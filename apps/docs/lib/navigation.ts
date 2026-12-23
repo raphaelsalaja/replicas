@@ -1,10 +1,9 @@
 import { getComponents } from "./docs";
 import { stylesWith } from "./fidelity";
 import { foundationPages } from "./foundation-pages";
-import { type NavItem, overview } from "./navigation-items";
 import type { StyleId } from "./styles";
 
-export { type NavItem, overview };
+export type NavItem = { href: string; label: string; styles?: StyleId[] };
 
 const byLabel = (a: NavItem, b: NavItem) => a.label.localeCompare(b.label);
 
@@ -22,12 +21,4 @@ export async function getNavigation() {
     })),
   );
   return { foundations: foundations.sort(byLabel), components: components.sort(byLabel) };
-}
-
-export async function getNeighbours(style: StyleId, href: string) {
-  const { foundations, components } = await getNavigation();
-  const pages = [...overview, ...foundations, ...components].filter(({ styles }) => !styles || styles.includes(style));
-  const index = pages.findIndex((page) => page.href === href);
-  if (index === -1) return {};
-  return { previous: pages[index - 1], next: pages[index + 1] };
 }

@@ -1,66 +1,29 @@
 "use client";
 
-import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { useEffect, useRef, useState } from "react";
 import { type StyleId, styleIds, styles } from "@/lib/styles";
 import { styleTiles } from "./style-tiles";
 import type { ThemeChoice } from "@/lib/theme";
-import { ChevronDownIcon } from "./icons";
-import { useDemoState } from "./demo-state";
+import type { NavItem } from "@/lib/navigation";
+import { useDocsPath } from "./nav-link";
 import { useStyle } from "./style-provider";
 
 export function StyleIcon({ id }: { id: StyleId }) {
   return <img className="style-icon" src={`data:image/svg+xml,${encodeURIComponent(styleTiles[id])}`} alt="" />;
 }
 
-export type StyleOption = { id: StyleId; note?: string };
-
-const everyStyle: StyleOption[] = styleIds.map((id) => ({ id }));
-
-// Switching replaces the page, so the menu or grid takes focus back on the new one.
+// Switching replaces the page, so the grid takes focus back on the new one.
 let switched = false;
 
-export function StyleMenu({ options = everyStyle, className = "style-picker" }: { options?: StyleOption[]; className?: string }) {
+// Apps that lack the component on show stay in place, dimmed, so the grid never moves.
+export function StyleGrid({ components }: { components: NavItem[] }) {
   const { style, setStyle } = useStyle();
-  const ref = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (switched) ref.current?.focus({ preventScroll: true });
-    switched = false;
-  }, []);
-
-  return (
-    <Menu>
-      <MenuTrigger ref={ref} className={`docs-button ${className}`} aria-label={`Style: ${styles[style].name}`}>
-        <StyleIcon id={style} />
-        <span className="style-picker-value">{styles[style].name}</span>
-        <ChevronDownIcon />
-      </MenuTrigger>
-      <MenuContent className="menu control-menu style-menu" sideOffset={6} align="start">
-        {options.map(({ id, note }) => (
-          <MenuItem
-            key={id}
-            className="menu-item"
-            aria-current={id === style ? "true" : undefined}
-            onClick={() => {
-              switched = id !== style;
-              setStyle(id);
-            }}
-          >
-            <StyleIcon id={id} />
-            {styles[id].name}
-            {note && <span className="menu-item-note">{note}</span>}
-          </MenuItem>
-        ))}
-      </MenuContent>
-    </Menu>
-  );
-}
-
-export function StyleGrid({ options }: { options: StyleOption[] }) {
-  const { style, setStyle } = useStyle();
+  const path = useDocsPath();
+  const component = components.find(({ href }) => href === path);
+  const lacks = (id: StyleId) => component?.styles?.includes(id) === false;
   const [pointed, setPointed] = useState<StyleId>();
+  const shown = pointed ?? style;
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -72,7 +35,10 @@ export function StyleGrid({ options }: { options: StyleOption[] }) {
     <div className="control">
       <div className="style-grid-head" aria-hidden>
         <span className="control-label">Style</span>
-        <span>{styles[pointed ?? style].name}</span>
+        <span>
+          {styles[shown].name}
+          {lacks(shown) && ` has no ${component?.label}`}
+        </span>
       </div>
       <ToggleGroup
         ref={ref}
@@ -87,12 +53,13 @@ export function StyleGrid({ options }: { options: StyleOption[] }) {
         onPointerLeave={() => setPointed(undefined)}
         onBlur={() => setPointed(undefined)}
       >
-        {options.map(({ id }) => (
+        {styleIds.map((id) => (
           <Toggle
             key={id}
             className="style-grid-item"
             value={id}
-            aria-label={styles[id].name}
+            aria-label={lacks(id) ? `${styles[id].name}, no ${component?.label}` : styles[id].name}
+            data-lacking={lacks(id) || undefined}
             onPointerEnter={() => setPointed(id)}
             onFocus={() => setPointed(id)}
           >
@@ -112,7 +79,6 @@ const choices: { value: ThemeChoice; label: string }[] = [
 
 export function ThemeSwitch() {
   const { themeChoice, setThemeChoice } = useStyle();
-  const { setTheme } = useDemoState();
 
   return (
     <ToggleGroup
@@ -120,9 +86,7 @@ export function ThemeSwitch() {
       aria-label="Theme"
       value={[themeChoice]}
       onValueChange={(value: string[]) => {
-        if (!value[0]) return;
-        setThemeChoice(value[0] as ThemeChoice);
-        setTheme(undefined);
+        if (value[0]) setThemeChoice(value[0] as ThemeChoice);
       }}
     >
       {choices.map(({ value, label }) => (

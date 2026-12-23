@@ -2,12 +2,11 @@
 
 import { createParts } from "@ui-sdk/react/primitive";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { type ReactNode, useId } from "react";
 import { canvas } from "@/lib/canvas";
-import { useDemoState } from "./demo-state";
 import { MinusIcon, PlusIcon } from "./icons";
-import { Preview } from "./preview";
-import { useStyle } from "./style-provider";
+import { useDocsPath } from "./nav-link";
 
 const Parts = createParts(canvas, {
   surface: "div",
@@ -19,41 +18,45 @@ const Parts = createParts(canvas, {
   fit: "button",
 });
 
-export function CanvasFrame({ title, children }: { title: string; children: ReactNode }) {
-  const { style } = useStyle();
-  const { theme } = useDemoState();
+// The address of the page a frame belongs to is also what the canvas knows it by.
+export function CanvasFrame({ href, title, children }: { href: string; title: string; children: ReactNode }) {
   const id = useId();
+  const current = useDocsPath() === href;
 
   return (
-    <section className="canvas-frame" aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
-      <Preview style={style} theme={theme}>
-        {children}
-      </Preview>
+    <section className="canvas-frame" data-item={href} data-current={current || undefined} aria-labelledby={id}>
+      <h2 id={id}>
+        <Link href={href} prefetch={false} aria-current={current ? "page" : undefined}>
+          {title}
+        </Link>
+      </h2>
+      {children}
     </section>
   );
 }
 
-type CanvasProps = { slug: string; title: string; panel: ReactNode; children: ReactNode };
+type CanvasProps = { bar: ReactNode; panel: ReactNode; components: ReactNode; foundations: ReactNode };
 
-export function Canvas({ slug, title, panel, children }: CanvasProps) {
+export function Canvas({ bar, panel, components, foundations }: CanvasProps) {
+  const router = useRouter();
+
   return (
-    <Parts.Root>
-      <div className="canvas">
-        <Parts.Surface className="canvas-surface" aria-label={`${title} Canvas`}>
-          <Parts.Pane className="canvas-pane">
-            <Parts.World className="canvas-world">{children}</Parts.World>
-          </Parts.Pane>
-        </Parts.Surface>
-
-        <aside className="canvas-panel" aria-label="Canvas Settings">
-          <div className="canvas-panel-head">
-            <h1>{title}</h1>
-            <Link href={`/components/${slug}`}>View Page</Link>
-          </div>
+    <Parts.Root current={useDocsPath()} onSelect={(href: string) => router.push(href)}>
+      <main className="canvas">
+        <div className="canvas-bar">{bar}</div>
+        <aside className="canvas-panel" aria-label="Style and Components">
           {panel}
         </aside>
-
+        <Parts.Surface className="canvas-surface" aria-label="Canvas">
+          <Parts.Pane className="canvas-pane">
+            <Parts.World className="canvas-world">
+              <div className="canvas-grid" data-grid="">
+                {components}
+              </div>
+              <div className="canvas-foundations">{foundations}</div>
+            </Parts.World>
+          </Parts.Pane>
+        </Parts.Surface>
         <div className="canvas-zoom" role="group" aria-label="Zoom">
           <Parts.Out className="icon-button" aria-label="Zoom Out">
             <MinusIcon />
@@ -66,7 +69,7 @@ export function Canvas({ slug, title, panel, children }: CanvasProps) {
           </Parts.In>
           <Parts.Fit className="canvas-zoom-button">Fit</Parts.Fit>
         </div>
-      </div>
+      </main>
     </Parts.Root>
   );
 }

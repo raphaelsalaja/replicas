@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FoundationView, type Slice } from "@/components/foundations";
-import { Pager } from "@/components/pager";
-import { getBrands } from "@/lib/brand";
+import { PageActions } from "@/components/agent-actions";
+import { PanelHead } from "@/components/panel-head";
 import { foundationPages, isFoundationSlug } from "@/lib/foundation-pages";
-import { getFoundation } from "@/lib/foundations";
 import { foundationMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
 import { type StyleId, styles } from "@/lib/styles";
@@ -19,25 +18,19 @@ export async function generateMetadata({ params }: PageProps<"/[style]/foundatio
 }
 
 export default async function FoundationPage({ params }: PageProps<"/[style]/foundations/[slug]">) {
-  const { slug, style: id } = await params;
+  const { slug, style } = await params;
   if (!isFoundationSlug(slug)) notFound();
-  const style = id as StyleId;
-  const [foundation, identity, markdown] = await Promise.all([
-    getFoundation(style),
-    slug === "brand" ? getBrands().then((brands) => brands[style]) : undefined,
-    foundationMarkdown(style, slug),
-  ]);
-  const data: Slice =
-    slug === "brand"
-      ? { brand: foundation.brand, families: foundation.typography.families, identity }
-      : ({ [slug]: foundation[slug] } as Slice);
+  const { title, subtitle } = foundationPages[slug];
+
   return (
-    <FoundationView
-      slug={slug}
-      data={data}
-      markdown={markdown}
-      origin={siteUrl}
-      footer={<Pager style={style} href={`/foundations/${slug}`} />}
-    />
+    <PanelHead title={title} aside={<Link href="/">View All</Link>} note={subtitle}>
+      <PageActions
+        page={`/foundations/${slug}`}
+        source={`/foundations/${slug}.md?style=${style}`}
+        task={`Use {app}'s ${title.toLowerCase()} in this project.`}
+        text={await foundationMarkdown(style as StyleId, slug)}
+        origin={siteUrl}
+      />
+    </PanelHead>
   );
 }

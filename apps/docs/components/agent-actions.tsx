@@ -3,11 +3,8 @@
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
 import { useState } from "react";
 import { styles } from "@/lib/styles";
-import { CodeBlock } from "./code-block";
 import { ChevronDownIcon } from "./icons";
-import { usePlayground } from "./playground";
 import { useStyle } from "./style-provider";
-import { StyleMenu } from "./style-switcher";
 
 const LIMIT = 9000;
 
@@ -15,24 +12,21 @@ const cursorLink = (text: string) => `cursor://anysphere.cursor-deeplink/prompt?
 
 type PageActionsProps = {
   page: string;
+  // Where the same prompt is served as Markdown.
+  source: string;
   task: string;
   text: string;
   origin: string;
-  // The component whose demo settings go with the prompt. The button leads the page then.
-  slug?: string;
   links?: { href: string; label: string }[];
+  // A terminal command that installs what the page shows.
+  install?: string;
 };
 
-export function PageActions({ page, task, text: base, origin, slug, links = [] }: PageActionsProps) {
+export function PageActions({ page, source, task, text, origin, links = [], install }: PageActionsProps) {
   const { style } = useStyle();
   const [copied, setCopied] = useState<string | null>(null);
-  const variant = slug ? "primary" : undefined;
-  const url = `${page}.md?style=${style}`;
-  const playground = usePlayground(slug);
-  const chosen = playground?.custom ? `Build this one first:\n\n\`\`\`tsx\n${playground.code(playground.settings)}\n\`\`\`` : "";
-  const text = chosen ? base.replace("\n## ", () => `\n## Start Here\n\n${chosen}\n\n## `) : base;
-  const instruction = `${task.replace("{app}", styles[style].name)}${chosen && ` ${chosen}`}`;
-  const prompt = encodeURIComponent(text).length <= LIMIT ? text : `${instruction}${chosen ? "\n\n" : " "}Follow the spec at ${origin}${url}`;
+  const instruction = `${task.replace("{app}", styles[style].name)} Follow the spec at ${origin}${source}`;
+  const prompt = encodeURIComponent(text).length <= LIMIT ? text : instruction;
 
   const copy = async (value: string, label: string) => {
     await navigator.clipboard.writeText(value);
@@ -42,24 +36,29 @@ export function PageActions({ page, task, text: base, origin, slug, links = [] }
 
   return (
     <div className="split-button">
-      <button type="button" className="docs-button" data-variant={variant} onClick={() => copy(text, "Copied")}>
+      <button type="button" className="docs-button" data-variant="primary" onClick={() => copy(text, "Copied")}>
         <span className="copy-label" data-copied={copied ? "" : undefined}>
           <span>Copy Prompt</span>
           {copied && <span>{copied}</span>}
         </span>
       </button>
       <Menu>
-        <MenuTrigger className="docs-button" data-variant={variant} aria-label="More Actions">
+        <MenuTrigger className="docs-button" data-variant="primary" aria-label="More Actions">
           <ChevronDownIcon />
         </MenuTrigger>
         <MenuContent className="menu" sideOffset={6} align="end">
           <MenuItem className="menu-item" onClick={() => copy(`${window.location.origin}${page}?style=${style}`, "Link Copied")}>
             Copy Link
           </MenuItem>
+          {install && (
+            <MenuItem className="menu-item" onClick={() => copy(install, "Command Copied")}>
+              Copy Install Command
+            </MenuItem>
+          )}
           <MenuItem className="menu-item" render={<a href={cursorLink(prompt)} />}>
             Open in Cursor
           </MenuItem>
-          <MenuItem className="menu-item" render={<a href={url} target="_blank" rel="noreferrer" />}>
+          <MenuItem className="menu-item" render={<a href={source} target="_blank" rel="noreferrer" />}>
             View as Markdown
           </MenuItem>
           {links.map(({ href, label }) => (
@@ -70,37 +69,5 @@ export function PageActions({ page, task, text: base, origin, slug, links = [] }
         </MenuContent>
       </Menu>
     </div>
-  );
-}
-
-export function SkillInstall({ origin }: { origin: string }) {
-  const { style } = useStyle();
-  const name = `${style}-style`;
-  const url = `${origin}/skills/${style}/SKILL.md`;
-
-  return (
-    <>
-      <p>
-        Each style is also a skill that teaches your agent the whole look: brand, tokens and a recipe for every
-        component. Install the {styles[style].name} skill into a project with:
-      </p>
-      <StyleMenu />
-      <CodeBlock
-        title="Terminal"
-        code={`mkdir -p .cursor/skills/${name}\ncurl -fsSL ${url} -o .cursor/skills/${name}/SKILL.md`}
-        plain
-      />
-      <div className="agent-actions">
-        <a className="docs-button" href={`/skills/${style}/SKILL.md`} download="SKILL.md">
-          Download SKILL.md
-        </a>
-        <a
-          className="docs-button"
-          href={cursorLink(`Install the ${styles[style].name} style skill: save ${url} to .cursor/skills/${name}/SKILL.md.`)}
-        >
-          Open in Cursor
-        </a>
-      </div>
-    </>
   );
 }

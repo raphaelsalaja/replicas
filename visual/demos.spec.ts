@@ -13,7 +13,7 @@ for (const theme of ["light", "dark"]) {
           { name: "theme", value: theme, url: baseURL },
           { name: "style", value: style, url: baseURL },
         ]);
-        await page.goto(`/components/${slug}`);
+        await page.goto(`/fixture/${slug}?page`);
         await page.evaluate(() => document.fonts.ready);
         await expect.soft(page.locator("#demo .demo-stage")).toHaveScreenshot(`${style}/${slug}-${theme}.png`);
       }
