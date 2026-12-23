@@ -2,7 +2,7 @@
 
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type StyleId, styleIds, styles } from "@/lib/styles";
 import { styleTiles } from "./style-tiles";
 import type { ThemeChoice } from "@/lib/theme";
@@ -18,7 +18,7 @@ export type StyleOption = { id: StyleId; note?: string };
 
 const everyStyle: StyleOption[] = styleIds.map((id) => ({ id }));
 
-// Switching replaces the page, so the menu takes focus back on the new one.
+// Switching replaces the page, so the menu or grid takes focus back on the new one.
 let switched = false;
 
 export function StyleMenu({ options = everyStyle, className = "style-picker" }: { options?: StyleOption[]; className?: string }) {
@@ -55,6 +55,52 @@ export function StyleMenu({ options = everyStyle, className = "style-picker" }: 
         ))}
       </MenuContent>
     </Menu>
+  );
+}
+
+export function StyleGrid({ options }: { options: StyleOption[] }) {
+  const { style, setStyle } = useStyle();
+  const [pointed, setPointed] = useState<StyleId>();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (switched) ref.current?.querySelector<HTMLElement>("[aria-pressed=true], [aria-checked=true]")?.focus({ preventScroll: true });
+    switched = false;
+  }, []);
+
+  return (
+    <div className="control">
+      <div className="style-grid-head" aria-hidden>
+        <span className="control-label">Style</span>
+        <span>{styles[pointed ?? style].name}</span>
+      </div>
+      <ToggleGroup
+        ref={ref}
+        className="style-grid"
+        aria-label="Style"
+        value={[style]}
+        onValueChange={(value: string[]) => {
+          if (!value[0]) return;
+          switched = true;
+          setStyle(value[0] as StyleId);
+        }}
+        onPointerLeave={() => setPointed(undefined)}
+        onBlur={() => setPointed(undefined)}
+      >
+        {options.map(({ id }) => (
+          <Toggle
+            key={id}
+            className="style-grid-item"
+            value={id}
+            aria-label={styles[id].name}
+            onPointerEnter={() => setPointed(id)}
+            onFocus={() => setPointed(id)}
+          >
+            <StyleIcon id={id} />
+          </Toggle>
+        ))}
+      </ToggleGroup>
+    </div>
   );
 }
 

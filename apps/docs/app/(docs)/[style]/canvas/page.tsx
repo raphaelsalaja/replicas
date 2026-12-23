@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { PageActions } from "@/components/agent-actions";
 import { ButtonSheet } from "@/components/button-sheet";
 import { Canvas } from "@/components/canvas";
-import { StyleMenu, ThemeSwitch } from "@/components/style-switcher";
+import { StyleGrid, ThemeSwitch } from "@/components/style-switcher";
 import { getComponent } from "@/lib/docs";
 import { styleOptions } from "@/lib/fidelity";
 import { componentMarkdown } from "@/lib/markdown";
@@ -35,12 +35,7 @@ export default async function CanvasPage({ params }: PageProps<"/[style]/canvas"
           title={title}
           panel={
             <>
-              <div className="control">
-                <span className="control-label" aria-hidden>
-                  Style
-                </span>
-                <StyleMenu options={options} className="control-select" />
-              </div>
+              <StyleGrid options={options} />
               <div className="control">
                 <span className="control-label" aria-hidden>
                   Theme

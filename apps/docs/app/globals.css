@@ -117,6 +117,7 @@ body {
     .header-link,
     .canvas-panel-head a,
     .canvas-zoom-button,
+    .style-grid-item,
     .search-trigger,
     .icon-button,
     .pager-link,
@@ -339,6 +340,43 @@ body {
   border-radius: 25%;
   outline: 1px solid var(--docs-tile-ring);
   outline-offset: -1px;
+}
+
+.style-grid-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--docs-text);
+  font-size: var(--docs-size-sm);
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin-inline: -4px;
+}
+
+.style-grid-item {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+
+  & .style-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  &[data-pressed] {
+    box-shadow: inset 0 0 0 1.5px var(--docs-text);
+  }
 }
 
 /* Sidebar */
@@ -2215,6 +2253,7 @@ html:has(.nav-sheet[open]) {
     color: var(--docs-text);
   }
 
+  .style-grid-item:hover,
   .canvas-zoom-button:hover {
     background: var(--docs-hover);
   }
