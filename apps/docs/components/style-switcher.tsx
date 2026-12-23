@@ -61,17 +61,6 @@ export function StyleMenu({ options = everyStyle, className = "style-picker" }: 
   );
 }
 
-export function CurrentStyle() {
-  const { style } = useStyle();
-
-  return (
-    <div className="nav-style">
-      <StyleIcon id={style} />
-      {styles[style].name}
-    </div>
-  );
-}
-
 const choices: { value: ThemeChoice; label: string }[] = [
   { value: "system", label: "System" },
   { value: "light", label: "Light" },

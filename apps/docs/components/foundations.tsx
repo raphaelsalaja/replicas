@@ -452,7 +452,7 @@ export function FoundationView({
   return (
     <>
       <main className="content foundation">
-        <PageHeader crumbs={["Foundations"]} title={`${styles[style].name} ${title}`} subtitle={subtitle}>
+        <PageHeader crumbs={["Foundations"]} title={title} subtitle={subtitle}>
           <StyleMenu />
           <PageActions
             page={`/foundations/${slug}`}

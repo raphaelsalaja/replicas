@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef } from "react";
 import type { NavItem } from "@/lib/navigation-items";
 import { isStyleId, styledPath } from "@/lib/styles";
-import { ChevronRightIcon } from "./icons";
 import { useStyle } from "./style-provider";
 
 export function useDocsPath() {
@@ -43,34 +42,24 @@ export function NavLink({ href, icon, children }: { href: string; icon?: ReactNo
   );
 }
 
-export function NavGroup({ title, items }: { title: string; items: NavItem[] }) {
+export function NavSection({ title, items }: { title: string; items: NavItem[] }) {
   const { style } = useStyle();
-  const path = useDocsPath();
-  const shown = items.filter(({ styles }) => !styles || styles.includes(style));
-  const current = shown.some(({ href }) => isCurrent(path, href));
-  const [open, setOpen] = useState(current);
-
-  useEffect(() => {
-    if (current) setOpen(true);
-  }, [current]);
-
-  if (!shown.length) return null;
+  const id = useId();
 
   return (
-    <li className="nav-group">
-      <button type="button" className="nav-group-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+    <div className="nav-section">
+      <div id={id} className="nav-heading">
         {title}
-        <ChevronRightIcon />
-      </button>
-      {open && (
-        <ul className="nav-sublist">
-          {shown.map(({ href, label }) => (
+      </div>
+      <ul className="nav-list" aria-labelledby={id}>
+        {items
+          .filter(({ styles }) => !styles || styles.includes(style))
+          .map(({ href, label }) => (
             <li key={href}>
               <NavLink href={href}>{label}</NavLink>
             </li>
           ))}
-        </ul>
-      )}
-    </li>
+      </ul>
+    </div>
   );
 }

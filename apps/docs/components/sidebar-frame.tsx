@@ -7,7 +7,7 @@ import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
 import { revealCurrent, useDocsPath } from "./nav-link";
 import { Search, type SearchGroup } from "./search";
 import { useStyle } from "./style-provider";
-import { CurrentStyle, ThemeSwitch } from "./style-switcher";
+import { ThemeSwitch } from "./style-switcher";
 
 function Logo() {
   const { style } = useStyle();
@@ -92,7 +92,6 @@ export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
           <nav aria-label="Overview">{primary}</nav>
         </div>
         <nav className="sidebar-scroll" aria-label="Main navigation">
-          <CurrentStyle />
           {children}
           <Preferences />
         </nav>
@@ -109,7 +108,6 @@ export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
           {menu && (
             <nav className="nav-sheet-body" aria-label="Main navigation">
               {primary}
-              <CurrentStyle />
               {children}
             </nav>
           )}

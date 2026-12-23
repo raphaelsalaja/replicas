@@ -18,17 +18,15 @@ type PageActionsProps = {
   task: string;
   text: string;
   origin: string;
-  // What the main button copies, when the page is about one thing. It leads the page then.
-  subject?: string;
-  // The component whose demo settings go with the prompt.
+  // The component whose demo settings go with the prompt. The button leads the page then.
   slug?: string;
   links?: { href: string; label: string }[];
 };
 
-export function PageActions({ page, task, text: base, origin, subject, slug, links = [] }: PageActionsProps) {
+export function PageActions({ page, task, text: base, origin, slug, links = [] }: PageActionsProps) {
   const { style } = useStyle();
   const [copied, setCopied] = useState<string | null>(null);
-  const variant = subject ? "primary" : undefined;
+  const variant = slug ? "primary" : undefined;
   const url = `/${style}${page}.md`;
   const playground = usePlayground(slug);
   const chosen = playground?.custom ? `Build this one first:\n\n\`\`\`tsx\n${playground.code(playground.settings)}\n\`\`\`` : "";
@@ -46,7 +44,7 @@ export function PageActions({ page, task, text: base, origin, subject, slug, lin
     <div className="split-button">
       <button type="button" className="docs-button" data-variant={variant} onClick={() => copy(text, "Copied")}>
         <span className="copy-label" data-copied={copied ? "" : undefined}>
-          <span>Copy {subject ?? "Markdown"}</span>
+          <span>Copy Prompt</span>
           {copied && <span>{copied}</span>}
         </span>
       </button>

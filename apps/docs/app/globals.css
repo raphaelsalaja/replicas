@@ -111,7 +111,6 @@ body {
 :is(
     .logo,
     .nav-link,
-    .nav-group-toggle,
     .icon-button,
     .pager-link,
     .toc a,
@@ -283,18 +282,6 @@ body {
   text-overflow: ellipsis;
 }
 
-.nav-style {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
-  padding: 0 8px;
-  color: var(--docs-text);
-  font-size: var(--docs-size-sm);
-  font-weight: 500;
-  line-height: 20px;
-}
-
 .style-icon {
   flex-shrink: 0;
   width: 20px;
@@ -344,15 +331,13 @@ body {
   user-select: none;
 }
 
-.nav-list,
-.nav-sublist {
+.nav-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.nav-link,
-.nav-group-toggle {
+.nav-link {
   position: relative;
   display: flex;
   align-items: center;
@@ -395,47 +380,12 @@ body {
   }
 }
 
-.nav-group-toggle {
-  justify-content: space-between;
-
-  & svg {
-    color: var(--docs-faint);
-    transition: rotate 150ms ease;
-  }
-
-  &[aria-expanded="true"] svg {
-    rotate: 90deg;
-  }
+.nav-section + .nav-section {
+  margin-top: 24px;
 }
 
-.nav-sublist {
-  & li {
-    position: relative;
-
-    &::before {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 9.5px;
-      width: 1px;
-      background: var(--docs-border-strong);
-      content: "";
-    }
-  }
-
-  & .nav-link {
-    padding-left: 28px;
-
-    &[aria-current="page"]::after {
-      position: absolute;
-      top: 7px;
-      left: 9.5px;
-      width: 1px;
-      height: 20px;
-      background: var(--docs-text);
-      content: "";
-    }
-  }
+.nav-section > .nav-heading {
+  margin-bottom: 4px;
 }
 
 .sidebar-settings {
@@ -2118,7 +2068,6 @@ html:has(.nav-sheet[open]) {
   }
 
   .nav-link:not([aria-current="page"]):hover,
-  .nav-group-toggle:hover,
   .toc-list a:hover,
   .site-footer-nav a:not(.logo):hover {
     color: var(--docs-text);
@@ -2182,10 +2131,6 @@ html:has(.nav-sheet[open]) {
 
   .nav-sheet[open] {
     animation: none;
-  }
-
-  .nav-group-toggle svg {
-    transition: none;
   }
 }
 

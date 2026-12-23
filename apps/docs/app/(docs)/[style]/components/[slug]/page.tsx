@@ -7,7 +7,6 @@ import { Pager } from "@/components/pager";
 import { Playground } from "@/components/playground";
 import { StyleMenu } from "@/components/style-switcher";
 import { Toc } from "@/components/toc";
-import { componentGroupOf } from "@/lib/component-groups";
 import { getComponent, getComponents, getExamples } from "@/lib/docs";
 import { describeFidelity, fidelityLabel, getFidelity, styleOptions } from "@/lib/fidelity";
 import { anchor, hasFeature } from "@/lib/manifests";
@@ -38,7 +37,7 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
     styleOptions(slug),
   ]);
   const { name } = styles[style];
-  const crumbs = ["Components", componentGroupOf(slug)];
+  const crumbs = ["Components"];
 
   if (!fidelity)
     return (
@@ -66,7 +65,7 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
     <>
       <main className="content">
         <PageHeader
-          title={`${name} ${title}`}
+          title={title}
           subtitle={subtitle}
           badge={fidelityLabel(fidelity)}
           crumbs={crumbs}
@@ -77,7 +76,6 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
               task={`Build a ${title} in this project that looks and behaves like {app}'s.`}
               text={prompt}
               origin={siteUrl}
-              subject={`${name} ${title}`}
               links={docs ? [{ href: docs, label: "ui-sdk Docs" }] : []}
             />
           }
