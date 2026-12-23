@@ -6,7 +6,6 @@ import { PageHeader } from "@/components/page-header";
 import { Pager } from "@/components/pager";
 import { Playground } from "@/components/playground";
 import { StyleMenu } from "@/components/style-switcher";
-import { Toc } from "@/components/toc";
 import { getComponent, getComponents, getExamples } from "@/lib/docs";
 import { describeFidelity, fidelityLabel, getFidelity, styleOptions } from "@/lib/fidelity";
 import { anchor, hasFeature } from "@/lib/manifests";
@@ -37,7 +36,6 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
     styleOptions(slug),
   ]);
   const { name } = styles[style];
-  const crumbs = ["Components"];
 
   if (!fidelity)
     return (
@@ -46,7 +44,6 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
           title={title}
           subtitle={subtitle}
           note={`${name} has no ${title}. Pick a style that has one.`}
-          crumbs={crumbs}
         >
           <StyleMenu options={options} />
         </PageHeader>
@@ -62,35 +59,31 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
     }));
 
   return (
-    <>
-      <main className="content">
-        <PageHeader
-          title={title}
-          subtitle={subtitle}
-          badge={fidelityLabel(fidelity)}
-          crumbs={crumbs}
-          action={
-            <PageActions
-              slug={slug}
-              page={`/components/${slug}`}
-              task={`Build a ${title} in this project that looks and behaves like {app}'s.`}
-              text={prompt}
-              origin={siteUrl}
-              links={docs ? [{ href: docs, label: "ui-sdk Docs" }] : []}
-            />
-          }
-        />
+    <main className="content">
+      <PageHeader
+        title={title}
+        subtitle={subtitle}
+        badge={fidelityLabel(fidelity)}
+        action={
+          <PageActions
+            slug={slug}
+            page={`/components/${slug}`}
+            task={`Build a ${title} in this project that looks and behaves like {app}'s.`}
+            text={prompt}
+            origin={siteUrl}
+            links={docs ? [{ href: docs, label: "ui-sdk Docs" }] : []}
+          />
+        }
+      />
 
-        <Playground slug={slug} options={options}>
-          <LazyDemo slug={slug} />
-        </Playground>
-        <p className="demo-source">{describeFidelity(fidelity)}</p>
+      <Playground slug={slug} options={options}>
+        <LazyDemo slug={slug} />
+      </Playground>
+      <p className="demo-source">{describeFidelity(fidelity)}</p>
 
-        <Examples slug={slug} statics={statics} />
+      <Examples slug={slug} statics={statics} />
 
-        <Pager style={style} href={`/components/${slug}`} />
-      </main>
-      <Toc slug={slug} examples={statics.map(({ id: entry, title: heading }) => ({ id: entry, title: heading }))} before={[]} />
-    </>
+      <Pager style={style} href={`/components/${slug}`} />
+    </main>
   );
 }

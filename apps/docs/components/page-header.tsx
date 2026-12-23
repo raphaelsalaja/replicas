@@ -8,22 +8,12 @@ type PageHeaderProps = {
   // Sits at the end of the title.
   action?: ReactNode;
   note?: ReactNode;
-  crumbs?: string[];
   children?: ReactNode;
 };
 
-export function PageHeader({ title, subtitle, badge, action, note, crumbs, children }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, badge, action, note, children }: PageHeaderProps) {
   return (
     <header className="page-header">
-      {crumbs?.length ? (
-        <nav aria-label="Breadcrumbs">
-          <ol className="crumbs">
-            {crumbs.map((crumb) => (
-              <li key={crumb}>{crumb}</li>
-            ))}
-          </ol>
-        </nav>
-      ) : null}
       <div className="page-title">
         <h1>{title}</h1>
         {badge && <span className="badge">{badge}</span>}

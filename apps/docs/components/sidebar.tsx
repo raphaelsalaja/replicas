@@ -1,13 +1,10 @@
 import { getNavigation, overview } from "@/lib/navigation";
 import { styles } from "@/lib/styles";
-import { BookIcon, GridIcon } from "./icons";
-import { NavLink, NavSection } from "./nav-link";
+import { NavSection } from "./nav-link";
 import type { SearchGroup } from "./search";
-import { SidebarFrame } from "./sidebar-frame";
+import { SiteHeader } from "./site-header";
 
-const overviewIcons: Record<string, React.ReactNode> = { "/": <GridIcon />, "/overview/quick-start": <BookIcon /> };
-
-export async function Sidebar() {
+export async function Header() {
   const { foundations, components } = await getNavigation();
 
   const search: SearchGroup[] = [
@@ -24,22 +21,23 @@ export async function Sidebar() {
   ];
 
   return (
-    <SidebarFrame
-      search={search}
-      primary={
-        <ul className="nav-list nav-primary">
-          {overview.map(({ href, label }) => (
-            <li key={href}>
-              <NavLink href={href} icon={overviewIcons[href]}>
-                {label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      }
-    >
+    <SiteHeader search={search}>
+      <NavSection title="Overview" items={overview} />
       <NavSection title="Foundations" items={foundations} />
       <NavSection title="Components" items={components} />
-    </SidebarFrame>
+    </SiteHeader>
+  );
+}
+
+export async function Sidebar() {
+  const { foundations, components } = await getNavigation();
+
+  return (
+    <aside className="sidebar">
+      <nav className="sidebar-scroll" aria-label="Main Navigation">
+        <NavSection title="Foundations" items={foundations} />
+        <NavSection title="Components" items={components} />
+      </nav>
+    </aside>
   );
 }

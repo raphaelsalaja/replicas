@@ -11,7 +11,7 @@ export default function GlobalNotFound() {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <main className="content">
+        <main className="content not-found">
           <h1>Not Found</h1>
           <p className="subtitle">This page doesn't exist.</p>
           <a href="/overview/quick-start">Go to Quick Start</a>

@@ -21,9 +21,8 @@ export default async function Home({ params }: PageProps<"/[style]">) {
       {styleIds.map((style) => (
         <link key={style} rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
       ))}
-      <main className="content home" data-wide>
+      <main className="content home">
         <PageHeader
-          crumbs={["Overview"]}
           title="Replicas"
           subtitle="Interface styles rebuilt from real apps, written for agents. Pick one to browse its components."
         >

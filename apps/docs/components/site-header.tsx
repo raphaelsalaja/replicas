@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { overview } from "@/lib/navigation-items";
 import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
 import { revealCurrent, useDocsPath } from "./nav-link";
 import { Search, type SearchGroup } from "./search";
@@ -15,18 +16,9 @@ function Logo() {
   );
 }
 
-type SidebarFrameProps = { search: SearchGroup[]; primary: ReactNode; children: ReactNode };
+type SiteHeaderProps = { search: SearchGroup[]; children: ReactNode };
 
-function Preferences() {
-  return (
-    <div className="sidebar-settings">
-      <div className="nav-heading">Preferences</div>
-      <ThemeSwitch />
-    </div>
-  );
-}
-
-export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
+export function SiteHeader({ search, children }: SiteHeaderProps) {
   const [menu, setMenu] = useState(false);
   const [searching, setSearching] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
@@ -66,32 +58,31 @@ export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
   return (
     <>
       <header className="header">
-        <button type="button" className="icon-button" aria-label="Open Menu" aria-expanded={menu} onClick={openMenu}>
-          <MenuIcon />
-        </button>
-        <Logo />
-        <button type="button" className="icon-button" aria-label="Search" onClick={() => setSearching(true)}>
-          <SearchIcon />
-        </button>
-      </header>
-
-      <aside className="sidebar">
-        <div className="sidebar-top">
-          <div className="sidebar-brand">
-            <Logo />
-          </div>
-          <button type="button" className="docs-button search-trigger" onClick={() => setSearching(true)}>
+        <div className="header-content">
+          <Logo />
+          <nav className="header-nav" aria-label="Overview">
+            {overview.map(({ href, label }) => (
+              <Link key={href} href={href} className="header-link" aria-current={path === href ? "page" : undefined}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <button type="button" className="search-trigger" aria-label="Search" onClick={() => setSearching(true)}>
             <SearchIcon />
-            Search documentation
-            <kbd className="docs-kbd">⌘K</kbd>
+            <span>Search</span>
+            <kbd>⌘K</kbd>
           </button>
-          <nav aria-label="Overview">{primary}</nav>
+          <button
+            type="button"
+            className="icon-button menu-trigger"
+            aria-label="Open Menu"
+            aria-expanded={menu}
+            onClick={openMenu}
+          >
+            <MenuIcon />
+          </button>
         </div>
-        <nav className="sidebar-scroll" aria-label="Main navigation">
-          {children}
-          <Preferences />
-        </nav>
-      </aside>
+      </header>
 
       <dialog ref={sheet} className="nav-sheet" aria-label="Menu" onClose={() => setMenu(false)} onClick={onSheetClick}>
         <div className="nav-sheet-panel">
@@ -102,8 +93,7 @@ export function SidebarFrame({ search, primary, children }: SidebarFrameProps) {
             </button>
           </div>
           {menu && (
-            <nav className="nav-sheet-body" aria-label="Main navigation">
-              {primary}
+            <nav className="nav-sheet-body" aria-label="Main Navigation">
               {children}
             </nav>
           )}

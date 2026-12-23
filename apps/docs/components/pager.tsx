@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getNeighbours } from "@/lib/navigation";
 import type { StyleId } from "@/lib/styles";
-import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
+import { PagerArrow } from "./icons";
 
 export async function Pager({ style, href }: { style: StyleId; href: string }) {
   const { previous, next } = await getNeighbours(style, href);
@@ -12,7 +12,7 @@ export async function Pager({ style, href }: { style: StyleId; href: string }) {
       {previous && (
         <Link href={previous.href} className="pager-link" rel="prev">
           <span className="pager-hint">
-            <ArrowLeftIcon />
+            <PagerArrow />
             Previous
           </span>
           {previous.label}
@@ -22,7 +22,7 @@ export async function Pager({ style, href }: { style: StyleId; href: string }) {
         <Link href={next.href} className="pager-link" data-next rel="next">
           <span className="pager-hint">
             Next
-            <ArrowRightIcon />
+            <PagerArrow />
           </span>
           {next.label}
         </Link>

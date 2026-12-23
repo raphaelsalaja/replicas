@@ -8,8 +8,7 @@ import { useDemoState } from "./demo-state";
 import { Preview } from "./preview";
 import { useStyle } from "./style-provider";
 
-export type ExampleEntry = { id: string; title: string };
-export type StaticExample = ExampleEntry & { node: ReactNode };
+export type StaticExample = { id: string; title: string; node: ReactNode };
 
 function sampleSections(style: StyleId, slug: string) {
   const sample = samples[slug];
@@ -21,11 +20,6 @@ function sampleSections(style: StyleId, slug: string) {
     node: values.map((value) => <span key={value}>{sample.render({ [prop]: value })}</span>),
   }));
 }
-
-export const exampleIndex = (style: StyleId, slug: string, statics: ExampleEntry[]): ExampleEntry[] => [
-  ...sampleSections(style, slug).map(({ id, title }) => ({ id, title })),
-  ...statics,
-];
 
 export function Examples({ slug, statics }: { slug: string; statics: StaticExample[] }) {
   const { style } = useStyle();

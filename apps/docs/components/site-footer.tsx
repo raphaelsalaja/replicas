@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { overview } from "@/lib/navigation-items";
 import { useStyle } from "./style-provider";
+import { ThemeSwitch } from "./style-switcher";
 
 export function SiteFooter() {
   const { style } = useStyle();
@@ -20,12 +21,10 @@ export function SiteFooter() {
 
   return (
     <footer className="site-footer">
+      <Link href="/" className="site-footer-mark" aria-label="Replicas" />
       <nav className="site-footer-nav" aria-label="Footer">
-        <Link href="/" className="logo" translate="no">
-          Replicas
-        </Link>
         {columns.map(({ title, links }) => (
-          <div key={title} className="site-footer-column">
+          <div key={title}>
             <span className="site-footer-heading">{title}</span>
             <ul>
               {links.map(({ href, label }) => (
@@ -37,7 +36,7 @@ export function SiteFooter() {
           </div>
         ))}
       </nav>
-      <p className="site-footer-note">Interface styles rebuilt from real apps, written for agents.</p>
+      <ThemeSwitch />
     </footer>
   );
 }

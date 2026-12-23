@@ -71,33 +71,6 @@ export function CheckIcon() {
   );
 }
 
-export function ChevronRightIcon() {
-  return (
-    <svg {...icon}>
-      <path d="M6.5 4.5L10 8L6.5 11.5" {...stroke} />
-    </svg>
-  );
-}
-
-export function GridIcon() {
-  return (
-    <svg {...icon}>
-      <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" {...stroke} />
-      <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" {...stroke} />
-      <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" {...stroke} />
-      <rect x="9" y="9" width="4.5" height="4.5" rx="1" {...stroke} />
-    </svg>
-  );
-}
-
-export function BookIcon() {
-  return (
-    <svg {...icon}>
-      <path d="M8 4.5C6.5 3.3 4.5 3 2.5 3.5V12.5C4.5 12 6.5 12.3 8 13.5M8 4.5C9.5 3.3 11.5 3 13.5 3.5V12.5C11.5 12 9.5 12.3 8 13.5M8 4.5V13.5" {...stroke} />
-    </svg>
-  );
-}
-
 export function InfoIcon() {
   return (
     <svg {...icon}>
@@ -107,18 +80,12 @@ export function InfoIcon() {
   );
 }
 
-export function ArrowLeftIcon() {
+// A chevron whose line slides out on hover, see .pager-arrow.
+export function PagerArrow() {
   return (
-    <svg {...icon}>
-      <path d="M12.5 8H3.5M7 4.5L3.5 8L7 11.5" {...stroke} />
-    </svg>
-  );
-}
-
-export function ArrowRightIcon() {
-  return (
-    <svg {...icon}>
-      <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" {...stroke} />
+    <svg className="pager-arrow" viewBox="0 0 11 10" fill="none" aria-hidden>
+      <rect y="4.25" width="10.5" height="1.5" rx="0.75" fill="currentColor" />
+      <path d="M5.75 1L9.75 5L5.75 9" {...stroke} />
     </svg>
   );
 }

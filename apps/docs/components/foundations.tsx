@@ -10,7 +10,6 @@ import { CodeBlock } from "./code-block";
 import { PageHeader } from "./page-header";
 import { useStyle } from "./style-provider";
 import { StyleMenu } from "./style-switcher";
-import { Toc } from "./toc";
 
 export type Slice = {
   brand?: Token[];
@@ -450,27 +449,24 @@ export function FoundationView({
   const list = sections(slug, data, style);
 
   return (
-    <>
-      <main className="content foundation">
-        <PageHeader crumbs={["Foundations"]} title={title} subtitle={subtitle}>
-          <StyleMenu />
-          <PageActions
-            page={`/foundations/${slug}`}
-            task={`Use {app}'s ${title.toLowerCase()} in this project.`}
-            text={markdown}
-            origin={origin}
-          />
-        </PageHeader>
-        {list.length === 0 && <p className="foundation-empty">{styles[style].name} doesn't define any of these tokens.</p>}
-        {list.map(({ id, title: heading, body }) => (
-          <section key={id} className="foundation-section">
-            <h2 id={id}>{heading}</h2>
-            {body}
-          </section>
-        ))}
-        {footer}
-      </main>
-      <Toc before={list.map(({ id, title: heading, children }) => ({ id, title: heading, children }))} />
-    </>
+    <main className="content foundation">
+      <PageHeader title={title} subtitle={subtitle}>
+        <StyleMenu />
+        <PageActions
+          page={`/foundations/${slug}`}
+          task={`Use {app}'s ${title.toLowerCase()} in this project.`}
+          text={markdown}
+          origin={origin}
+        />
+      </PageHeader>
+      {list.length === 0 && <p className="foundation-empty">{styles[style].name} doesn't define any of these tokens.</p>}
+      {list.map(({ id, title: heading, body }) => (
+        <section key={id} className="foundation-section">
+          <h2 id={id}>{heading}</h2>
+          {body}
+        </section>
+      ))}
+      {footer}
+    </main>
   );
 }
