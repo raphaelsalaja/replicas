@@ -37,7 +37,7 @@ export default async function FoundationPage({ params }: PageProps<"/[style]/fou
       data={data}
       markdown={markdown}
       origin={siteUrl}
-      footer={<Pager href={`/foundations/${slug}`} />}
+      footer={<Pager style={style} href={`/foundations/${slug}`} />}
     />
   );
 }

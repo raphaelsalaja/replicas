@@ -1,14 +1,13 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import type { StyleId } from "./styles";
+import { type StyleId, styleIds } from "./styles";
 
-export type Fidelity = { source: "measured" | "partial" | "derived" | "concept"; from: string; note?: string };
+export type Fidelity = { source: "measured" | "partial" | "derived"; from: string; note?: string };
 
 const lead = {
   measured: "Measured from",
   partial: "Partly measured from",
   derived: "Derived from",
-  concept: "Concept, not a real feature. Designed from",
 };
 
 async function read(style: StyleId): Promise<Record<string, Fidelity>> {
@@ -19,6 +18,14 @@ async function read(style: StyleId): Promise<Record<string, Fidelity>> {
 
 export async function getFidelity(style: StyleId, slug: string): Promise<Fidelity | undefined> {
   return (await read(style))[slug];
+}
+
+// fidelity.json lists every component a style has. One the real app lacks isn't in it, and has no page of its own.
+export const hasComponent = async (style: StyleId, slug: string) => Object.hasOwn(await read(style), slug);
+
+export async function stylesWith(slug: string) {
+  const has = await Promise.all(styleIds.map((style) => hasComponent(style, slug)));
+  return styleIds.filter((_, index) => has[index]);
 }
 
 export async function countMeasured(style: StyleId) {

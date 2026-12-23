@@ -13,10 +13,6 @@
   "tabs": {
     "variant": ["default", "secondary"]
   },
-  "toggle": {
-    "size": ["small", "medium", "large"],
-    "features": ["iconOnly"]
-  },
   "toggle-group": {
     "size": ["small", "medium", "large"]
   },

@@ -162,10 +162,21 @@ const results = readResults(resultsRoot);
 
 const classesIn = (css) => new Set(matches(css, /\.(ui-[\w-]+)/g));
 const required = docsTokens();
-const referenceClasses = classesIn(Object.values(componentCss(reference)).join("\n"));
+const readFidelity = (id) => {
+  const file = path.join(packages, id, "fidelity.json");
+  return existsSync(file) ? JSON.parse(read(file)) : {};
+};
+const referenceCss = componentCss(reference);
 
 let errors = 0;
 let warnings = 0;
+
+const listed = new Set(styles.flatMap((id) => Object.keys(readFidelity(id))));
+for (const slug of slugs)
+  if (!listed.has(slug)) {
+    console.log(`error  no style has a ${slug}`);
+    errors++;
+  }
 
 for (const id of styles) {
   const problems = [];
@@ -184,12 +195,19 @@ for (const id of styles) {
 
   const index = read(path.join(packages, id, "src/components/index.css"));
   const imported = new Set(matches(index, /@import\s+["']\.\/([\w-]+)\.css["']/g));
-  for (const slug of slugs) {
-    if (!components[slug]) error(`components/${slug}.css is missing`);
+  // A style has the components its fidelity.json lists, which are only those the real app has.
+  const fidelity = readFidelity(id);
+  const own = Object.keys(fidelity);
+  for (const slug of own) {
+    if (!slugs.includes(slug)) error(`fidelity.json lists unknown component "${slug}"`);
+    else if (!components[slug]) error(`components/${slug}.css is missing`);
     else if (!imported.has(slug)) error(`components/${slug}.css is not imported from index.css`);
   }
 
+  for (const slug of slugs) if (components[slug] && !own.includes(slug)) error(`components/${slug}.css has no entry in fidelity.json`);
+
   const styled = classesIn(Object.values(components).join("\n"));
+  const referenceClasses = classesIn(own.map((slug) => referenceCss[slug] ?? "").join("\n"));
   for (const name of referenceClasses) if (!styled.has(name)) warn(`.${name} is styled by ${reference} but not here`);
 
   const fallback = new Set(matches(css, /var\((--[\w-]+)\s*,/g));
@@ -204,7 +222,7 @@ for (const id of styles) {
   const manifestFile = path.join(packages, id, "manifest.json");
   const manifest = existsSync(manifestFile) ? JSON.parse(read(manifestFile)) : {};
   for (const [slug, axes] of Object.entries(manifest)) {
-    if (!slugs.includes(slug)) {
+    if (!own.includes(slug)) {
       error(`manifest lists unknown component "${slug}"`);
       continue;
     }
@@ -231,14 +249,13 @@ for (const id of styles) {
     if (unfocused.length) warn(`no keyboard focus rule in: ${unfocused.join(", ")}`);
   }
 
-  const fidelityFile = path.join(packages, id, "fidelity.json");
-  const fidelity = existsSync(fidelityFile) ? JSON.parse(read(fidelityFile)) : {};
   const enrolled = existsSync(path.join(root, "fidelity/targets", `${id}.ts`));
   const unverified = [];
   for (const [slug, entry] of Object.entries(fidelity)) {
     const captured = list(path.join(references, id, slug), ".json");
     const outcomes = (results[id]?.[slug] ?? []).map((result) => result.status);
     const passes = outcomes.length > 0 && outcomes.every((status) => status === "pass");
+    if (entry.source === "concept") error(`${slug} is a concept; a style only has components its app has`);
     if (entry.source !== "measured") {
       unverified.push(slug);
       if (captured.length && passes) warn(`${slug} has references and passes its diff but is marked ${entry.source}`);

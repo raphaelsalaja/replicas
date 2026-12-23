@@ -127,4 +127,6 @@ Both use the same headless Chromium. Capture references and the replica in the s
 
 ## Status in fidelity.json
 
+`fidelity.json` lists the components a style has, which are only those the real app has. When the app has no such component, leave it out: no entry, no CSS and no manifest entry. Its page then names the styles that do have one.
+
 `measured` means a reference exists for the component and the latest diff passes. `scripts/check-contract.mjs --results .match/fidelity/results` enforces that for every style with a file in `fidelity/targets`. For a style without one, the same problems are warnings until its targets are written. Anything not yet backed by a reference stays `partial` or `derived`. The check lists those as not verified, and warns when a component passes but hasn't been marked `measured` yet.
