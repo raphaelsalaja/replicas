@@ -144,7 +144,8 @@ export const canvas = definePrimitive({
 
     const aim = () => {
       const box = boxes.get(context.options().current ?? "");
-      return box ? place(box, 0.6) : everything(READABLE);
+      // A frame is always shown at its full width. One too tall to fit starts at its top.
+      return box ? place(box, Math.min(area().width / box.width, 0.6)) : everything(READABLE);
     };
 
     const fly = (to: Viewport) => {
