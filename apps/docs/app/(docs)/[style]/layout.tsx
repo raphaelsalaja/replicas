@@ -3,8 +3,8 @@ import { Canvas } from "@/components/canvas";
 import { CanvasBar } from "@/components/canvas-bar";
 import { ComponentFrame } from "@/components/component-frame";
 import { FoundationFrame } from "@/components/foundations";
-import { NavSection } from "@/components/nav-link";
-import { StyleGrid, ThemeSwitch } from "@/components/style-switcher";
+import { Layers } from "@/components/nav-link";
+import { Pages } from "@/components/style-switcher";
 import { getBrands } from "@/lib/brand";
 import { getExamples, getStyleComponents } from "@/lib/docs";
 import { getFoundation } from "@/lib/foundations";
@@ -18,7 +18,7 @@ export const generateStaticParams = () => styleIds.map((style) => ({ style }));
 
 const toSearch = ({ href, label, styles }: NavItem) => ({ value: href, label, styles });
 
-// The whole site is one canvas. Each page under it fills the top of the right sidebar and says which frame to show.
+// The whole site is one canvas. Each page under it fills the right sidebar and says which frame to show.
 export default async function StyleLayout({ children, params }: LayoutProps<"/[style]">) {
   const { style } = await params;
   if (!isStyleId(style)) notFound();
@@ -48,22 +48,11 @@ export default async function StyleLayout({ children, params }: LayoutProps<"/[s
         bar={<CanvasBar search={search} />}
         nav={
           <>
-            <NavSection title="Components" items={components} />
-            <NavSection title="Foundations" items={foundations} />
+            <Pages components={components} />
+            <Layers components={components} foundations={foundations} />
           </>
         }
-        panel={
-          <>
-            {children}
-            <StyleGrid components={components} />
-            <div className="control">
-              <span className="control-label" aria-hidden>
-                Theme
-              </span>
-              <ThemeSwitch />
-            </div>
-          </>
-        }
+        panel={children}
         components={own.map(({ slug, title }, index) => (
           <ComponentFrame
             key={slug}

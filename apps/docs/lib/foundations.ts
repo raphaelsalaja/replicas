@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { cache } from "react";
 import { getComponents } from "./docs";
 import type { StyleId } from "./styles";
 
@@ -24,22 +25,25 @@ const stripComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "");
 
 const COLOR = /^(#|rgba?\(|hsla?\(|hwb\(|lch\(|oklch\(|lab\(|oklab\(|color\(|color-mix\(|light-dark\(|transparent$|currentcolor$|white$|black$)/i;
 
+// A file can open the same selector more than once, and later values win as they do in the browser.
 function block(css: string, selector: string) {
-  const start = css.indexOf(`\n${selector} {`) + 1 || (css.startsWith(`${selector} {`) ? 0 : -1);
-  if (start < 0) return new Map<string, string>();
-  let depth = 0;
-  let body = "";
-  for (let i = css.indexOf("{", start); i < css.length; i++) {
-    const char = css[i];
-    if (char === "{") depth++;
-    else if (char === "}") depth--;
-    else if (depth === 1) body += char;
-    if (depth === 0) break;
-  }
   const tokens = new Map<string, string>();
-  for (const declaration of body.split(";")) {
-    const match = declaration.trim().match(/^(--[\w-]+)\s*:\s*([\s\S]+)$/);
-    if (match) tokens.set(match[1], match[2].replace(/\s+/g, " ").trim());
+  const open = `\n${selector} {`;
+  const text = `\n${css}`;
+  for (let start = text.indexOf(open); start >= 0; start = text.indexOf(open, start + open.length)) {
+    let depth = 0;
+    let body = "";
+    for (let i = start + open.length - 1; i < text.length; i++) {
+      const char = text[i];
+      if (char === "{") depth++;
+      else if (char === "}") depth--;
+      else if (depth === 1) body += char;
+      if (depth === 0) break;
+    }
+    for (const declaration of body.split(";")) {
+      const match = declaration.trim().match(/^(--[\w-]+)\s*:\s*([\s\S]+)$/);
+      if (match) tokens.set(match[1], match[2].replace(/\s+/g, " ").trim());
+    }
   }
   return tokens;
 }
@@ -252,4 +256,4 @@ async function load(style: StyleId): Promise<Foundation> {
   };
 }
 
-export const getFoundation = load;
+export const getFoundation = cache(load);

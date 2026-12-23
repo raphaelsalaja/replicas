@@ -7,6 +7,7 @@ import { type ReactNode, useId } from "react";
 import { canvas } from "@/lib/canvas";
 import { MinusIcon, PlusIcon } from "./icons";
 import { useDocsPath } from "./nav-link";
+import { ThemeSwitch } from "./style-switcher";
 
 const Parts = createParts(canvas, {
   surface: "div",
@@ -45,12 +46,13 @@ export function Canvas({ bar, nav, panel, components, foundations }: CanvasProps
       <main className="canvas">
         <div className="canvas-side" data-side="left">
           <div className="canvas-bar">{bar}</div>
-          <nav className="canvas-nav" aria-label="Main Navigation">
-            {nav}
-          </nav>
+          {nav}
         </div>
-        <aside className="canvas-side" data-side="right" aria-label="Style and Prompt">
-          {panel}
+        <aside className="canvas-side" data-side="right" aria-label="Details">
+          <div className="canvas-bar">
+            <ThemeSwitch />
+          </div>
+          <div className="panel">{panel}</div>
         </aside>
         <Parts.Surface className="canvas-surface" aria-label="Canvas">
           <Parts.Pane className="canvas-pane">

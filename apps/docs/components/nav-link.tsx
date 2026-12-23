@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useId, useRef } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import type { NavItem } from "@/lib/navigation";
 import { isStyleId } from "@/lib/styles";
+import { ComponentIcon, FrameIcon } from "./icons";
 import { useStyle } from "./style-provider";
 
 // Built pages have their style in the path and the browser's address does not, so both come out the same here.
@@ -14,49 +15,65 @@ export function useDocsPath() {
   return isStyleId(first) ? `/${rest.join("/")}` : pathname;
 }
 
-function revealCurrent(container: HTMLElement | null) {
-  const link = container?.querySelector('[aria-current="page"]');
-  if (!container || !link) return;
-  const { top, bottom } = link.getBoundingClientRect();
-  const box = container.getBoundingClientRect();
-  if (top < box.top + 64 || bottom > box.bottom - 64) container.scrollTop += top - box.top - box.height / 2;
+// Scrolls a list only when the row is out of its view.
+export function revealRow(row: HTMLElement | null | undefined) {
+  const list = row?.closest<HTMLElement>(".side-list");
+  if (!row || !list) return;
+  const { top, bottom } = row.getBoundingClientRect();
+  const box = list.getBoundingClientRect();
+  if (top < box.top || bottom > box.bottom) list.scrollTop += top - box.top - box.height / 2;
 }
 
-function NavLink({ href, children }: { href: string; children: ReactNode }) {
+// Pointing at a layer outlines its frame, wherever it is on the canvas.
+const outline = (href: string, on: boolean) =>
+  document.querySelector(`.canvas-frame[data-item="${href}"]`)?.toggleAttribute("data-pointed", on);
+
+function Layer({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
   const active = useDocsPath() === href;
   const ref = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     if (!active) return;
-    const frame = requestAnimationFrame(() => revealCurrent(ref.current?.closest<HTMLElement>(".canvas-nav") ?? null));
+    const frame = requestAnimationFrame(() => revealRow(ref.current));
     return () => cancelAnimationFrame(frame);
   }, [active]);
 
   return (
-    <Link ref={ref} href={href} className="nav-link" prefetch={false} aria-current={active ? "page" : undefined}>
-      {children}
+    <Link
+      ref={ref}
+      href={href}
+      className="side-row"
+      prefetch={false}
+      aria-current={active ? "page" : undefined}
+      onPointerEnter={() => outline(href, true)}
+      onPointerLeave={() => outline(href, false)}
+    >
+      {icon}
+      <span>{children}</span>
     </Link>
   );
 }
 
-export function NavSection({ title, items }: { title: string; items: NavItem[] }) {
+export function Layers({ components, foundations }: { components: NavItem[]; foundations: NavItem[] }) {
   const { style } = useStyle();
-  const id = useId();
+  const layers = (items: NavItem[], icon: ReactNode) =>
+    items
+      .filter(({ styles }) => !styles || styles.includes(style))
+      .map(({ href, label }) => (
+        <li key={href}>
+          <Layer href={href} icon={icon}>
+            {label}
+          </Layer>
+        </li>
+      ));
 
   return (
-    <div className="nav-section">
-      <div id={id} className="nav-heading">
-        {title}
+    <nav className="side-section canvas-nav" aria-labelledby="layers">
+      <h2 id="layers">Layers</h2>
+      <div className="side-list">
+        <ul aria-label="Components">{layers(components, <ComponentIcon />)}</ul>
+        <ul aria-label="Foundations">{layers(foundations, <FrameIcon />)}</ul>
       </div>
-      <ul className="nav-list" aria-labelledby={id}>
-        {items
-          .filter(({ styles }) => !styles || styles.includes(style))
-          .map(({ href, label }) => (
-            <li key={href}>
-              <NavLink href={href}>{label}</NavLink>
-            </li>
-          ))}
-      </ul>
-    </div>
+    </nav>
   );
 }

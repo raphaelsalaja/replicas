@@ -33,3 +33,19 @@ export function MinusIcon() {
     </svg>
   );
 }
+
+export function ComponentIcon() {
+  return (
+    <svg {...icon}>
+      <path d="M8 2.75L13.25 8L8 13.25L2.75 8Z" {...stroke} strokeWidth={1.25} />
+    </svg>
+  );
+}
+
+export function FrameIcon() {
+  return (
+    <svg {...icon}>
+      <path d="M5 2.5V13.5M11 2.5V13.5M2.5 5H13.5M2.5 11H13.5" {...stroke} strokeWidth={1.25} />
+    </svg>
+  );
+}

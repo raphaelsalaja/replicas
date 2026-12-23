@@ -64,6 +64,7 @@ export const canvas = definePrimitive({
     let boxes = new Map<string, Box>();
     let flight = 0;
     let press: { x: number; y: number; target: Element } | undefined;
+    let staying = false;
 
     const viewport = createViewport(context, {
       key: "viewport",
@@ -206,12 +207,25 @@ export const canvas = definePrimitive({
       if (options.current === current) return;
       current = options.current;
       kept = undefined;
+      if (staying) {
+        staying = false;
+        keep(viewport.get());
+        return;
+      }
       if (context.store.get().ready && wide().matches) fly(aim());
     });
+
+    // Leaves the canvas where it is, since nothing new was picked to look at.
+    const deselect = () => {
+      if (!boxes.has(context.options().current ?? "")) return;
+      staying = true;
+      context.options().onSelect?.("/");
+    };
 
     return {
       viewport,
       start,
+      deselect,
       fit: () => {
         kept = undefined;
         fly(everything(0));
@@ -224,7 +238,8 @@ export const canvas = definePrimitive({
         if (!press || Math.hypot(event.clientX - press.x, event.clientY - press.y) > 4) return;
         const item = press.target.closest<HTMLElement>("[data-item]")?.dataset.item;
         press = undefined;
-        if (item && item !== context.options().current) context.options().onSelect?.(item);
+        if (!item) deselect();
+        else if (item !== context.options().current) context.options().onSelect?.(item);
       },
     };
   },
@@ -245,6 +260,7 @@ export const canvas = definePrimitive({
         click: (event, { api }) => api.click(event),
         keydown: (event, { el, api }) => {
           if (!wide().matches || event.target !== el || api.viewport.keydown(event)) return;
+          if (event.key === "Escape") return api.deselect();
           const step = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[event.key];
           if (!step || event.metaKey || event.ctrlKey || event.altKey) return;
           event.preventDefault();

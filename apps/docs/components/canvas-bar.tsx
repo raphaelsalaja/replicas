@@ -25,10 +25,8 @@ export function CanvasBar({ search }: { search: SearchGroup[] }) {
       <Link href="/" className="logo" translate="no">
         Replicas
       </Link>
-      <button type="button" className="search-trigger" aria-label="Search" onClick={() => setSearching(true)}>
+      <button type="button" className="icon-button" aria-label="Search" title="Search ⌘K" onClick={() => setSearching(true)}>
         <SearchIcon />
-        <span>Search</span>
-        <kbd>⌘K</kbd>
       </button>
       <Search groups={search} open={searching} onOpenChange={setSearching} />
     </>
