@@ -1,5 +1,5 @@
 import type { CDPSession, Locator, Page } from "@playwright/test";
-import { borrowText, fitContainer, groundOf, marks, PROPERTIES, PSEUDO_PROPERTIES, probe, rasterise, settle, standOn, startFrames, startMotion, stopFrames, stopMotion } from "./probe.ts";
+import { atRest, borrowText, fitContainer, gone, groundOf, marks, PROPERTIES, PSEUDO_PROPERTIES, probe, rasterise, settle, slowTimers, standOn, startFrames, startMotion, stopFrames, stopMotion } from "./probe.ts";
 import type { Animation, Fingerprint, Frame, Mark, Part, PseudoState, Step } from "./types.ts";
 
 const expand = (value: string) =>
@@ -321,17 +321,22 @@ export const played = (name: string, frames: Frame[]): Animation => ({
 
 // The part opening and closing, frame by frame, to set against a recording of the live app.
 export async function frames(page: Page, selector: string, opening: Step[], closing: Step[] = []): Promise<Animation[]> {
-  let out: Animation[] = [];
-  // A busy machine drops frames, and a recording with a hole in it says nothing about the part. It's made again, a few times at most.
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const { animations, stall } = await playThrough(page, selector, opening, closing);
-    out = animations;
-    if (stall <= 40) break;
+  let best = await playThrough(page, selector, opening, closing);
+  // A recording with a hole in it says nothing about the part. It's made again when even one frame is missing, a few times
+  // at most, and the take with the smallest hole counts.
+  for (let attempt = 1; attempt < 5 && best.stall > 25; attempt++) {
+    const take = await playThrough(page, selector, opening, closing);
+    if (take.stall < best.stall) best = take;
   }
-  return out;
+  return best.animations;
 }
 
+// Some popups open in 40ms, which a slow machine draws in a frame or two. Slowed down, every machine draws enough of them.
+const SLOW = 0.1;
+
 async function playThrough(page: Page, selector: string, opening: Step[], closing: Step[]) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Animation.enable");
   const animations: Animation[] = [];
   let stall = 0;
   for (const [name, steps] of [["Opening", opening], ["Closing", closing]] as const) {
@@ -339,13 +344,21 @@ async function playThrough(page: Page, selector: string, opening: Step[], closin
     // The steps that put the part away first aren't what's being watched.
     const last = name === "Opening" ? steps.findLastIndex((step) => "wait" in step) + 1 : 0;
     await run(page, steps.slice(0, last));
+    await cdp.send("Animation.setPlaybackRate", { playbackRate: SLOW });
+    // An opening's timers only hold it back before it moves, so they keep their time.
+    if (name === "Closing") await page.evaluate(slowTimers, SLOW);
     await page.evaluate(startFrames, selector);
     await run(page, steps.slice(last));
-    await page.waitForTimeout(1200);
+    if (name === "Closing") await page.waitForFunction(gone, selector, { timeout: 10_000 }).catch(() => {});
+    else await page.waitForTimeout(1200);
+    await page.waitForFunction(atRest, selector);
     const recorded = await page.evaluate(stopFrames);
+    await page.evaluate(slowTimers, 1);
+    await cdp.send("Animation.setPlaybackRate", { playbackRate: 1 });
     animations.push(played(name, recorded.frames));
     stall = Math.max(stall, recorded.stall);
   }
+  await cdp.detach();
   return { animations, stall };
 }
 

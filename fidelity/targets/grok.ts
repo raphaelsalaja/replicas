@@ -34,7 +34,8 @@ export default {
   platform: "web",
   auth: true,
   login: "https://grok.com",
-  proprietaryFonts: ["X VF", "X Mono VF"],
+  // X VF has no Arabic, so macOS draws that in Geeza Pro. The system font the replica falls back to has its own.
+  proprietaryFonts: ["X VF", "X Mono VF", "Geeza Pro"],
   theme: { mode: "media" },
   targets: [
     {
