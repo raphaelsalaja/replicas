@@ -179,24 +179,42 @@ export async function inlineSprites() {
   }
 }
 
-// Every frame of one element's opacity and scale. fidelity/save.js records the live app the same way.
+// Every frame of one element's opacity and scale, as fidelity/save.js records the live app. Each is timed by the clock the
+// browser animates to, which stands still while a frame is drawn and can be slowed down.
 export function startFrames(selector: string) {
   type Frames = { on: boolean; frames: [number, number, number][]; ticks: number[] };
   const recorder: Frames = { on: true, frames: [], ticks: [] };
   (window as unknown as { __fidelityFrames: Frames }).__fidelityFrames = recorder;
-  const start = performance.now();
+  const now = () => Number(document.timeline.currentTime);
+  const start = now();
   const tick = () => {
-    recorder.ticks.push(performance.now() - start);
+    recorder.ticks.push(now() - start);
     const el = document.querySelector(selector);
     // One kept in the page but not drawn, such as a closed tooltip, has nothing to show.
     if (el?.checkVisibility({ visibilityProperty: true })) {
       const { opacity, scale, transform } = getComputedStyle(el);
       const own = scale === "none" ? 1 : parseFloat(scale);
-      recorder.frames.push([performance.now() - start, Number(opacity), new DOMMatrix(transform === "none" ? undefined : transform).a * own]);
+      recorder.frames.push([now() - start, Number(opacity), new DOMMatrix(transform === "none" ? undefined : transform).a * own]);
     }
     if (recorder.on) requestAnimationFrame(tick);
   };
   tick();
+}
+
+// Timers set from here on run at this rate too, so one that takes a part away once it has faded still waits for the fade.
+export function slowTimers(rate: number) {
+  const own = window as unknown as { __fidelityTimeout?: typeof window.setTimeout };
+  const timeout = (own.__fidelityTimeout ??= window.setTimeout.bind(window));
+  window.setTimeout = (rate === 1 ? timeout : (handler: TimerHandler, delay = 0, ...rest: unknown[]) => timeout(handler, delay / rate, ...rest)) as typeof window.setTimeout;
+}
+
+export function gone(selector: string) {
+  return !document.querySelector(selector)?.checkVisibility({ visibilityProperty: true });
+}
+
+// Whether the part has stopped moving, or has gone.
+export function atRest(selector: string) {
+  return !document.querySelector(selector)?.getAnimations().some(({ playState }) => playState === "running");
 }
 
 // The frames from the last still one before it moved to the first still one after, and the longest the browser went without drawing one.

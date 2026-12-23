@@ -39,7 +39,8 @@ jobs:
   capture:
     needs: styles
     if: needs.styles.outputs.matrix != '[]'
-    runs-on: ubuntu-latest
+    # Many styles set text in macOS's own font, which Linux can't draw.
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
@@ -109,7 +110,8 @@ jobs:
 
   diff:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
-    runs-on: ubuntu-latest
+    # Same reason as the captures: on Linux, text in a macOS font is wider, so every size measured from it is wrong.
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
