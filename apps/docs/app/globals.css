@@ -115,6 +115,8 @@ body {
     .logo,
     .nav-link,
     .header-link,
+    .canvas-panel-head a,
+    .canvas-zoom-button,
     .search-trigger,
     .icon-button,
     .pager-link,
@@ -202,6 +204,7 @@ body {
 
 @supports (animation-timeline: scroll()) {
   .header-content::after {
+    opacity: 0;
     animation: docs-header-line linear both;
     animation-timeline: scroll(root);
     animation-range: 0 24px;
@@ -209,8 +212,8 @@ body {
 }
 
 @keyframes docs-header-line {
-  from {
-    opacity: 0;
+  to {
+    opacity: 1;
   }
 }
 
@@ -1815,6 +1818,240 @@ html:has(.nav-sheet[open]) {
   }
 }
 
+/* Canvas */
+
+.canvas {
+  position: relative;
+  height: calc(100dvh - var(--header-height));
+  border-top: 1px solid var(--docs-border);
+  box-sizing: border-box;
+  background: var(--docs-surface);
+}
+
+.canvas-surface {
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--docs-text);
+    outline-offset: -2px;
+  }
+}
+
+.canvas-pane {
+  position: absolute;
+  inset: 0;
+  overflow: scroll;
+  touch-action: none;
+  pointer-events: none;
+}
+
+.canvas-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  width: max-content;
+  pointer-events: auto;
+
+  /* Hidden until it's been fitted to the window. */
+  &:not([data-ready]) {
+    visibility: hidden;
+  }
+}
+
+.canvas-frame {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+
+  & > h2 {
+    margin: 0;
+    color: var(--docs-muted);
+    font-size: var(--docs-size-sm);
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  & > .preview {
+    overflow: hidden;
+    border-radius: var(--docs-radius-lg);
+    box-shadow: 0 0 0 1px var(--docs-border);
+  }
+
+  & .demo-stage {
+    min-height: 0;
+    padding: 24px 32px 32px;
+  }
+}
+
+/* A component's variants or sizes down the side, its states along the top. */
+.sheet {
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+
+  & th {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+
+  & :is(th, td) {
+    height: 56px;
+    padding: 0 40px 0 0;
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  & thead :is(th, td) {
+    height: 32px;
+  }
+
+  & td > * {
+    vertical-align: middle;
+  }
+}
+
+.canvas-panel {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 280px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--docs-raised);
+  box-shadow: var(--docs-shadow-control);
+  box-sizing: border-box;
+
+  & .theme-switch {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  & .split-button .docs-button:first-child {
+    flex: 1;
+  }
+}
+
+.canvas-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  & h1 {
+    margin: 0;
+    font-size: var(--docs-size-lg);
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.28px;
+  }
+
+  & a {
+    color: var(--docs-muted);
+    font-size: var(--docs-size-sm);
+    text-decoration: none;
+  }
+}
+
+.canvas-zoom {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--docs-radius-pill);
+  background: var(--docs-raised);
+  box-shadow: var(--docs-shadow-control);
+
+  & button {
+    border-radius: var(--docs-radius-pill);
+  }
+
+  & .icon-button svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.canvas-zoom-button {
+  min-width: 48px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--docs-text);
+  font: 500 var(--docs-size-sm) / 20px var(--docs-font);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+@media (max-width: 63.99rem) {
+  .canvas {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 32px;
+    height: auto;
+    padding: 24px var(--page-padding) 48px;
+  }
+
+  .canvas-surface {
+    height: auto;
+    overflow: visible;
+    touch-action: auto;
+    cursor: auto;
+  }
+
+  .canvas-pane,
+  .canvas-world {
+    position: static;
+    overflow: visible;
+    touch-action: auto;
+  }
+
+  .canvas-world {
+    flex-direction: column;
+    align-items: stretch;
+    width: auto;
+    gap: 32px;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  .canvas-frame .demo-stage {
+    justify-content: safe center;
+    overflow-x: auto;
+    padding: 16px 20px 20px;
+  }
+
+  .canvas-panel {
+    position: static;
+    width: auto;
+  }
+
+  .canvas-zoom {
+    display: none;
+  }
+}
+
 /* Home */
 
 .style-cards {
@@ -1972,6 +2209,14 @@ html:has(.nav-sheet[open]) {
 
   .header-link:hover {
     background: var(--docs-surface);
+  }
+
+  .canvas-panel-head a:hover {
+    color: var(--docs-text);
+  }
+
+  .canvas-zoom-button:hover {
+    background: var(--docs-hover);
   }
 
   .search-trigger:hover {

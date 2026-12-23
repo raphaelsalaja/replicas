@@ -80,6 +80,22 @@ export function InfoIcon() {
   );
 }
 
+export function PlusIcon() {
+  return (
+    <svg {...icon}>
+      <path d="M8 3.5V12.5M3.5 8H12.5" {...stroke} />
+    </svg>
+  );
+}
+
+export function MinusIcon() {
+  return (
+    <svg {...icon}>
+      <path d="M3.5 8H12.5" {...stroke} />
+    </svg>
+  );
+}
+
 // A chevron whose line slides out on hover, see .pager-arrow.
 export function PagerArrow() {
   return (

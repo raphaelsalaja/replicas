@@ -4,6 +4,7 @@ import { Menu, MenuCheckboxItem, MenuContent, MenuItemIndicator, MenuTrigger } f
 import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@ui-sdk/react/select";
 import { type ReactNode, useId } from "react";
 import { resolvePlayground } from "@/lib/playgrounds";
+import { titleCase } from "@/lib/title-case";
 import { useDemoState } from "./demo-state";
 import { CheckIcon, ChevronDownIcon, MoonIcon, MoreIcon, SunIcon } from "./icons";
 import { Preview } from "./preview";
@@ -31,8 +32,6 @@ function PreviewTheme() {
     </div>
   );
 }
-
-const titleCase = (value: string) => value.replace(/(^|-)(\w)/g, (_, dash, letter) => `${dash && " "}${letter.toUpperCase()}`);
 
 type PlaygroundProps = { slug: string; options: StyleOption[]; children: ReactNode };
 
