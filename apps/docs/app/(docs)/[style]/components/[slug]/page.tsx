@@ -5,7 +5,7 @@ import { PanelRows, PanelSection } from "@/components/panel-section";
 import { PanelTokens } from "@/components/panel-tokens";
 import { getTokensUsed } from "@/lib/details";
 import { getComponent, getComponents } from "@/lib/docs";
-import { describeFidelity, getFidelity } from "@/lib/fidelity";
+import { hasComponent } from "@/lib/fidelity";
 import { axes, manifests } from "@/lib/manifests";
 import { componentMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
@@ -27,15 +27,15 @@ export async function generateMetadata({ params }: PageProps<"/[style]/component
 export default async function ComponentPage({ params }: PageProps<"/[style]/components/[slug]">) {
   const { slug, style: id } = await params;
   const style = id as StyleId;
-  const [{ title, docs }, prompt, fidelity, tokens] = await Promise.all([
+  const [{ title, docs }, prompt, has, tokens] = await Promise.all([
     getComponent(slug),
     componentMarkdown(style, slug, siteUrl),
-    getFidelity(style, slug),
+    hasComponent(style, slug),
     getTokensUsed(style, slug),
   ]);
   const all = <Link href="/">View All</Link>;
 
-  if (!fidelity)
+  if (!has)
     return <Panel title={title} aside={all} note={`${styles[style].name} has no ${title}. Pick a style that has one.`} />;
 
   const list = (values: string[]) => values.map((value) => titleCase(value.replace(/([a-z])([A-Z])/g, "$1-$2"))).join(", ");
@@ -58,9 +58,6 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
         links: docs ? [{ href: docs, label: "ui-sdk Docs" }] : [],
       }}
     >
-      <PanelSection title="Source">
-        <p>{describeFidelity(fidelity)}</p>
-      </PanelSection>
       {properties.length > 0 && (
         <PanelSection title="Properties">
           <PanelRows rows={properties} />
