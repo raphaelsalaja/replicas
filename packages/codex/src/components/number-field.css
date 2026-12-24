@@ -6,6 +6,8 @@
     gap: 6px;
 
     &[data-disabled] {
+      --input-bg: var(--input-bg-disabled);
+
       opacity: 0.5;
     }
   }

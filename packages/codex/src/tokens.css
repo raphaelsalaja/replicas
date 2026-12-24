@@ -164,6 +164,8 @@
   --danger-bg-hover: rgb(250 66 62 / 0.3);
 
   --input-bg: var(--bg-elevated-control);
+  /* Chromium paints the measured colour yellow at half opacity, so a disabled field has its nearest sRGB one. */
+  --input-bg-disabled: rgb(255 255 255 / 0.96);
   --input-border: rgb(26 28 31 / 0.13);
   --input-border-hover: var(--input-border);
   --input-border-focus: var(--focus-ring);
@@ -485,6 +487,7 @@
   --danger-bg-hover: rgb(250 66 62 / 0.3);
 
   --input-bg: transparent;
+  --input-bg-disabled: transparent;
   --input-border: rgb(255 255 255 / 0.156);
   --input-border-hover: rgb(255 255 255 / 0.3);
   --input-border-focus: rgb(255 255 255 / 0.5);
