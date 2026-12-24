@@ -220,11 +220,11 @@ body {
   }
 }
 
-/* Six pages and the top of the next show, and the rest scroll. */
+/* Close to half of the sidebar, and the rest scroll. */
 .page-list {
   display: flex;
   flex-direction: column;
-  height: 200px;
+  height: 42vh;
   border-bottom: 1px solid var(--docs-border);
 }
 
@@ -1305,13 +1305,42 @@ body {
       border-right: var(--line);
     }
 
-    & > div {
+    & > .cell {
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px 24px;
       white-space: normal;
     }
+  }
+
+  & td {
+    position: relative;
+  }
+
+  /* The app draws nothing for this state. Out of the flow, so the grid keeps its size. */
+  & th[data-same] {
+    position: relative;
+    opacity: 0.6;
+
+    &::before {
+      content: "same as default";
+      position: absolute;
+      font-size: 10px;
+      line-height: 12px;
+      white-space: nowrap;
+    }
+  }
+
+  & thead th[data-same]::before {
+    bottom: 26px;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  & tbody th[data-same]::before {
+    top: calc(50% + 8px);
+    right: 10px;
   }
 
   & tbody tr:last-child td {
@@ -1380,6 +1409,120 @@ body {
   }
 }
 
+.version {
+  & > h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    & > .panel-more {
+      margin: 0 -8px 0 0;
+    }
+  }
+
+  & > p {
+    margin: 0;
+    color: var(--docs-muted);
+  }
+
+  & > .code-block {
+    margin-block: 8px;
+    border-radius: var(--docs-radius);
+    box-shadow: 0 0 0 1px var(--docs-border);
+  }
+
+  & .code {
+    max-height: 280px;
+    padding: 8px 12px;
+    line-height: 16px;
+    white-space: pre;
+  }
+}
+
+.app-links {
+  margin: 0 -8px;
+  padding: 0;
+  list-style: none;
+
+  & a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 8px;
+  }
+}
+
+/* Lies over one picture in an open frame and copies its code. */
+.cell-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: copy;
+
+  & > span {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: var(--docs-component);
+    color: #fff;
+    font: 500 11px / 18px var(--docs-font);
+    opacity: 0;
+  }
+
+  &:focus-visible,
+  &[data-picked] {
+    outline: 2px solid var(--docs-component);
+    outline-offset: -2px;
+  }
+
+  &:is(:focus-visible, [data-picked]) > span {
+    opacity: 1;
+  }
+}
+
+/* A popup's trigger beside what it would belong to in an app. */
+.scene {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 8px;
+
+  & > div:first-child {
+    min-width: 0;
+  }
+
+  & p {
+    margin: 0;
+    line-height: 20px;
+
+    &:first-child {
+      font-weight: var(--font-weight-medium);
+    }
+
+    &:not(:first-child) {
+      color: var(--text-tertiary);
+    }
+  }
+}
+
+.scene-action {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
 /* Popups drawn open where they stand. They come with rules for floating over a page, which this undoes. */
 [data-still] {
   position: relative !important;
@@ -1411,21 +1554,25 @@ body {
   height: 400px;
   outline: 1px solid color-mix(in srgb, currentColor 8%, transparent);
 
-  & > :is(.ui-dialog-backdrop, .ui-alert-dialog-backdrop, .ui-drawer-backdrop) {
+  & > .cell {
+    display: contents;
+  }
+
+  & > .cell > :is(.ui-dialog-backdrop, .ui-alert-dialog-backdrop, .ui-drawer-backdrop) {
     position: absolute !important;
     z-index: 0 !important;
     display: block !important;
     inset: 0 !important;
   }
 
-  & > [data-slot="drawer-viewport"] {
+  & > .cell > [data-slot="drawer-viewport"] {
     position: absolute !important;
     display: flex !important;
     inset: 0 !important;
     justify-content: flex-end;
   }
 
-  & > [data-still] {
+  & > .cell > [data-still] {
     z-index: 1;
   }
 }
@@ -1637,7 +1784,11 @@ body {
 
   & h1 {
     flex: 1;
+    min-width: 0;
     margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: var(--docs-size-title);
     font-weight: 550;
     line-height: 22px;
@@ -1989,6 +2140,13 @@ body {
 }
 
 /* Too small to pan around, so the frames are a list, and a component's own page shows only its frame. */
+/* Wide windows go back by clicking an empty part of the canvas or pressing Escape. */
+@media (min-width: 64rem) {
+  .narrow-only {
+    display: none;
+  }
+}
+
 @media (max-width: 63.99rem) {
   .canvas {
     display: flex;
@@ -2227,6 +2385,14 @@ body {
 
   .code-block:hover .code-copy {
     opacity: 1;
+  }
+
+  .cell-copy:hover {
+    background: color-mix(in srgb, var(--docs-component) 8%, transparent);
+
+    & > span {
+      opacity: 1;
+    }
   }
 }
 

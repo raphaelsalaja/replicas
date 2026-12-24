@@ -4,6 +4,7 @@ import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, C
 import { Dialog, DialogBackdrop, DialogContent } from "@ui-sdk/react/dialog";
 import Link from "next/link";
 import type { StyleId } from "@/lib/styles";
+import { useCompared } from "./nav-link";
 import { useStyle } from "./style-provider";
 
 export type SearchItem = { value: string; label: string; style?: boolean; styles?: StyleId[] };
@@ -13,6 +14,7 @@ type SearchProps = { groups: SearchGroup[]; open: boolean; onOpenChange: (open: 
 
 export function Search({ groups, open, onOpenChange }: SearchProps) {
   const { style, setStyle } = useStyle();
+  const compared = useCompared();
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -33,7 +35,7 @@ export function Search({ groups, open, onOpenChange }: SearchProps) {
                     className="search-item"
                     render={item.style ? undefined : <Link href={item.value} prefetch={false} />}
                     onSelect={() => {
-                      if (item.style) setStyle(item.value as StyleId);
+                      if (item.style) setStyle(item.value as StyleId, compared && `/components/${compared}`);
                       onOpenChange(false);
                     }}
                   >

@@ -7,17 +7,18 @@ const LABEL = 30;
 const STAGE = 96;
 // Room left around a frame. The zoom control floats over the bottom.
 const INSET = { top: 32, right: 40, bottom: 88, left: 40 };
-// Small enough to take in a few rows, large enough to read.
-const READABLE = 0.7;
 const FLIGHT = 450;
 
 type Box = { left: number; top: number; width: number; height: number };
 type Point = { x: number; y: number; target: Element; deep: boolean };
 type CanvasOptions = {
   current?: string;
+  // How far out it may go to show everything, when nothing is open.
+  overview?: number;
   onSelect?: (item: string) => void;
   // A click is for looking at what is under it, so the canvas stays where it is.
   inspecting?: boolean;
+  // Without a point it lets go of whatever was picked, and says whether there was anything.
   onInspect?: (point?: Point) => boolean;
 };
 
@@ -44,11 +45,13 @@ const whileWide = (start: () => (() => void) | undefined) => {
 };
 
 const popup = "[popover], dialog, [class*='backdrop']";
+// Pictures that copy when clicked. They fill most of a frame, so dragging one still moves the canvas.
+const cell = "[data-cell]";
 const control = `a, button, input, textarea, select, label, [role], [tabindex], .ui-slider, .ui-scroll-area, .ui-context-menu-trigger, ${popup}`;
 
 const isControl = (target: Element, surface: Element) => {
   const found = target.closest(control);
-  return found !== null && found !== surface && surface.contains(found);
+  return found !== null && found !== surface && surface.contains(found) && !found.matches(cell);
 };
 
 // A list inside a frame scrolls first, and the canvas pans once it can't go further.
@@ -72,7 +75,7 @@ const sized = {
 
 export const canvas = definePrimitive({
   name: "canvas",
-  options: { current: "string", onSelect: "callback", inspecting: "boolean", onInspect: "callback" },
+  options: { current: "string", overview: "number", onSelect: "callback", inspecting: "boolean", onInspect: "callback" },
   state: (_options: CanvasOptions) => ({ viewport: { x: INSET.left, y: INSET.top, zoom: 1 } as Viewport, ready: false }),
   live: ["viewport", "ready"],
   api: (context) => {
@@ -164,7 +167,7 @@ export const canvas = definePrimitive({
     const aim = () => {
       const box = boxes.get(context.options().current ?? "");
       // A frame is always shown at its full width. One too tall to fit starts at its top.
-      return box ? place(box, Math.min(area().width / box.width, 0.6)) : everything(READABLE);
+      return box ? place(box, Math.min(area().width / box.width, 0.6)) : everything(context.options().overview ?? 0);
     };
 
     const fly = (to: Viewport) => {
@@ -245,8 +248,7 @@ export const canvas = definePrimitive({
       start,
       // Lets go of the part first, then of its component.
       escape: () => {
-        const { inspecting, onInspect } = context.options();
-        if (!(inspecting && onInspect?.())) deselect();
+        if (!context.options().onInspect?.()) deselect();
       },
       fit: () => {
         kept = undefined;
@@ -266,6 +268,10 @@ export const canvas = definePrimitive({
           // Nothing in a frame takes focus while inspecting, and the canvas needs it to hear Escape.
           surface?.focus({ preventScroll: true });
           onInspect?.({ x: event.clientX, y: event.clientY, target, deep: event.metaKey || event.ctrlKey });
+        } else {
+          const picture = target.closest<HTMLElement>(cell);
+          if (picture) return picture.click();
+          onInspect?.();
         }
         if (!item) deselect();
         else if (item !== current) {
@@ -313,7 +319,8 @@ export const canvas = definePrimitive({
         "data-ready": state.ready ? "" : undefined,
       })),
     }),
-    label: slot(sized),
+    // Keyed, because there is one for every frame.
+    label: slot<{ value: string }>({ ...sized, props: { value: "string" } }),
     overlay: slot(sized),
     out: slot({
       attrs: () => ({ type: "button" }),

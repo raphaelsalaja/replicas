@@ -9,6 +9,8 @@ import { ComponentIcon, FrameIcon } from "./icons";
 import { useStyle } from "./style-provider";
 
 // Built pages have their style in the path and the browser's address does not, so both come out the same here.
+export const useCompared = () => useDocsPath().match(/^\/all\/([\w-]+)/)?.[1];
+
 export function useDocsPath() {
   const pathname = usePathname();
   const [, first, ...rest] = pathname.split("/");
@@ -29,7 +31,8 @@ const outline = (href: string, on: boolean) =>
   document.querySelector(`.canvas-frame[data-item="${href}"]`)?.toggleAttribute("data-pointed", on);
 
 function Layer({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
-  const active = useDocsPath() === href;
+  const path = useDocsPath();
+  const active = path === href || (href.startsWith("/all/") && path.startsWith(`${href}/`));
   const ref = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -56,6 +59,8 @@ function Layer({ href, icon, children }: { href: string; icon: ReactNode; childr
 
 export function Layers({ components, foundations }: { components: NavItem[]; foundations: NavItem[] }) {
   const { style } = useStyle();
+  const compared = useCompared();
+  const shown = compared ? components.map((item) => ({ ...item, href: item.href.replace("/components/", "/all/"), styles: undefined })) : components;
   const layers = (items: NavItem[], icon: ReactNode) =>
     items
       .filter(({ styles }) => !styles || styles.includes(style))
@@ -71,8 +76,8 @@ export function Layers({ components, foundations }: { components: NavItem[]; fou
     <nav className="side-section canvas-nav" aria-labelledby="layers">
       <h2 id="layers">Layers</h2>
       <div className="side-list">
-        <ul aria-label="Components" data-components="">{layers(components, <ComponentIcon />)}</ul>
-        <ul aria-label="Foundations">{layers(foundations, <FrameIcon />)}</ul>
+        <ul aria-label="Components" data-components="">{layers(shown, <ComponentIcon />)}</ul>
+        {!compared && <ul aria-label="Foundations">{layers(foundations, <FrameIcon />)}</ul>}
       </div>
     </nav>
   );

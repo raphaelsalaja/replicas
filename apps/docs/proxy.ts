@@ -17,6 +17,12 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
+  // The comparison shows every style, so it is the same page whichever was picked last.
+  if (first === "all") {
+    url.pathname = `/${defaultStyle}${url.pathname}`;
+    return NextResponse.rewrite(url);
+  }
+
   const cookie = request.cookies.get("style")?.value;
   url.pathname = `/${isStyleId(cookie) ? cookie : defaultStyle}${url.pathname}`;
   return NextResponse.rewrite(url);

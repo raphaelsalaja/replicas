@@ -6,15 +6,15 @@ import type { StyleId } from "@/lib/styles";
 /** Draws a component's grids, given the style's own variants and sizes. */
 export type Sheet = (own: { variants: Item[]; sizes: Item[]; shapes: Item[]; has: (feature: string) => boolean }) => ReactNode;
 
-const held = (label: string, states: string): Item => ({ label, props: { "data-force": states } });
+const held = (label: string, states: string): Item => ({ label, props: { "data-force": states }, state: true });
 
 export const normal: Item = { label: "default" };
 export const hover = held("hover", "hover");
 export const active = held("active", "hover active");
 export const focused = held("focused", "focus focus-visible focus-within");
-export const highlighted: Item = { label: "highlighted", props: { "data-highlighted": "" } };
-export const invalid: Item = { label: "invalid", props: { "aria-invalid": true, "data-invalid": "" } };
-export const disabled: Item = { label: "disabled", props: { disabled: true } };
+export const highlighted = held("highlighted", "highlighted");
+export const invalid: Item = { label: "invalid", props: { "aria-invalid": true, "data-invalid": "" }, state: true };
+export const disabled: Item = { label: "disabled", props: { disabled: true }, state: true };
 
 export const controls = [normal, hover, focused, disabled];
 export const inputs = [normal, hover, focused, invalid, disabled];

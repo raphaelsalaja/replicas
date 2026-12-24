@@ -16,11 +16,11 @@ import {
 } from "react";
 import { type Inspection, inspect, partName, partsAround, pickPart, toCss } from "@/lib/inspect";
 import { toHex } from "@/lib/hex";
+import type { StyleId } from "@/lib/styles";
 import { CssCode } from "./css-code";
 import { Field } from "./field";
 import { useDocsPath } from "./nav-link";
 import { PanelRows, PanelSection } from "./panel-section";
-import { useStyle } from "./style-provider";
 
 type Box = { left: number; top: number; width: number; height: number };
 type Picked = { el: HTMLElement; item?: string; box: Box; details: Inspection };
@@ -63,11 +63,12 @@ function measure(el: Element): Box {
   return { left: (box.left - origin.left) / zoom, top: (box.top - origin.top) / zoom, width: box.width / zoom, height: box.height / zoom };
 }
 
+const styleOf = (el: Element) => el.closest<HTMLElement>("[data-style]")?.dataset.style as StyleId;
+
 // Switching style replaces the page, so this is kept for the next one.
 let chosen = false;
 
 export function InspectorProvider({ children }: { children: (inspector: Inspector, dev: boolean) => ReactNode }) {
-  const { style } = useStyle();
   const path = useDocsPath();
   const roomy = useSyncExternalStore(
     subscribe,
@@ -92,9 +93,9 @@ export function InspectorProvider({ children }: { children: (inspector: Inspecto
       if (!(el instanceof HTMLElement)) return;
       over.current = undefined;
       setHovered(undefined);
-      setPicked({ el, item: el.closest<HTMLElement>("[data-item]")?.dataset.item, box: measure(el), details: inspect(el, style) });
+      setPicked({ el, item: el.closest<HTMLElement>("[data-item]")?.dataset.item, box: measure(el), details: inspect(el, styleOf(el)) });
     },
-    [style],
+    [],
   );
 
   const frameOf = (target: EventTarget) => (target as Element).closest?.(".canvas-frame[data-component]");
@@ -126,11 +127,11 @@ export function InspectorProvider({ children }: { children: (inspector: Inspecto
 
   useEffect(() => {
     const observer = new MutationObserver(() =>
-      setPicked((current) => current && { ...current, details: inspect(current.el, style) }),
+      setPicked((current) => current && { ...current, details: inspect(current.el, styleOf(current.el)) }),
     );
     observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
     return () => observer.disconnect();
-  }, [style]);
+  }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

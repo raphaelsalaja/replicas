@@ -52,6 +52,14 @@ export function FileIcon() {
   );
 }
 
+export function AllIcon() {
+  return (
+    <svg {...icon}>
+      <path d="M2.5 2.5H6.5V6.5H2.5ZM9.5 2.5H13.5V6.5H9.5ZM2.5 9.5H6.5V13.5H2.5ZM9.5 9.5H13.5V13.5H9.5Z" {...stroke} />
+    </svg>
+  );
+}
+
 export function ComponentIcon() {
   return (
     <svg {...icon}>

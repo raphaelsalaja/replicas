@@ -3,6 +3,7 @@ import path from "node:path";
 import { extras, type Part } from "./extras";
 import { hasComponent } from "./fidelity";
 import type { StyleId } from "./styles";
+import { titleCase } from "./title-case";
 
 const uiSrc = path.join(process.cwd(), "../../packages/ui/src");
 const sdkDocs = path.join(process.cwd(), "node_modules/@ui-sdk/react/docs/components");
@@ -29,12 +30,6 @@ const subtitles: Record<string, string> = {
   "radio-group": "Choose one option from a short list.",
   "toggle-group": "Share one value across a set of toggle buttons.",
 };
-
-const titleCase = (slug: string) =>
-  slug
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
 
 async function fromSdk(slug: string) {
   const file = path.join(sdkDocs, `${slug}.md`);

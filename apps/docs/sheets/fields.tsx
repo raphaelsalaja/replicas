@@ -50,9 +50,9 @@ const collapsible: Sheet = () => (
       )}
     </PropGrid>
     <PropGrid title="Collapsible trigger" rows={controls} columns={either("open", "defaultOpen")}>
-      {({ defaultOpen, ...props }) =>
-        defaultOpen && props.disabled ? null : (
-          <Collapsible.Root defaultOpen={Boolean(defaultOpen)}>
+      {({ defaultOpen, disabled: off, ...props }) =>
+        defaultOpen && off ? null : (
+          <Collapsible.Root defaultOpen={Boolean(defaultOpen)} disabled={Boolean(off)}>
             <Collapsible.Trigger {...props}>Label</Collapsible.Trigger>
           </Collapsible.Root>
         )
@@ -145,7 +145,7 @@ const numberField: Sheet = () => (
 const otpField: Sheet = () => (
   <PropGrid title="OTP field" rows={[normal, focused, invalid, disabled]} columns={filled}>
     {({ filled: full, disabled: off, "data-force": force, ...props }) => (
-      <OtpField.Root length={4} defaultValue={full ? "2849" : ""} disabled={Boolean(off)} aria-label="Label">
+      <OtpField.Root length={4} defaultValue={full ? "2849" : ""} disabled={Boolean(off)} data-force={force} {...props} aria-label="Label">
         {[0, 1, 2, 3].map((index) => (
           <OtpField.Input key={index} {...props} {...(force && index === (full ? 3 : 0) ? { "data-active": "" } : {})} />
         ))}
@@ -159,7 +159,7 @@ const passwordField: Sheet = () => (
     {({ defaultVisible, disabled: off, ...props }) => (
       <PasswordField.Root defaultValue="correct horse" defaultVisible={Boolean(defaultVisible)} disabled={Boolean(off)} style={field}>
         <PasswordField.Input {...props} aria-label="Label" />
-        <PasswordField.Toggle />
+        <PasswordField.Toggle data-force={props["data-force"] === "hover" ? "hover" : undefined} />
       </PasswordField.Root>
     )}
   </PropGrid>

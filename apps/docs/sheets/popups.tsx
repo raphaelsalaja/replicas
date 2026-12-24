@@ -12,16 +12,21 @@ import {
   Popover,
   PreviewCard,
   Select,
+  Tooltip,
 } from "@replicas/ui";
 import type { ReactNode } from "react";
 import { type Item, PropGrid, type Props } from "@/components/prop-grid";
 import { Stage, still } from "@/components/still";
-import { below, controls, disabled, either, focused, hover, inputs, normal, options, type Sheet } from "./states";
+import { below, controls, disabled, either, focused, highlighted, hover, inputs, normal, options, type Sheet } from "./states";
 
 const values = ["Value one", "Value two", "Value three"];
 const open: Item = { label: "open", props: { open: true } };
 const opened = either("open");
-const popup = (content: ReactNode) => <PropGrid title="Popup">{() => content}</PropGrid>;
+const popup = (title: string, content: ReactNode, code = content) => (
+  <PropGrid title={title} code={() => code}>
+    {() => content}
+  </PropGrid>
+);
 
 const autocompleteList = (
   <Autocomplete.Popup {...still}>
@@ -55,12 +60,11 @@ const autocomplete: Sheet = () => (
       )}
     </PropGrid>
     <PropGrid title="Autocomplete item" rows={options}>
-      {({ "data-highlighted": lit, ...props }) => (
+      {(props) => (
         <Autocomplete.Root open>
           <Autocomplete.Popup {...still}>
             <Autocomplete.List>
-              {/* ui-sdk clears a highlight it didn't set, so this one goes on last. */}
-              <Autocomplete.Item value="Value" {...props} render={(own: object) => <div {...own} data-highlighted={lit as string} />}>
+              <Autocomplete.Item value="Value" {...props}>
                 Value
               </Autocomplete.Item>
             </Autocomplete.List>
@@ -180,7 +184,7 @@ const keys = (
 const menuItems = (
   <>
     <Menu.Item shortcut={keys}>Value</Menu.Item>
-    <Menu.Item data-highlighted="">Value</Menu.Item>
+    <Menu.Item {...highlighted.props}>Value</Menu.Item>
     <Menu.Separator />
     <Menu.Item>Value</Menu.Item>
     <Menu.Item disabled>Value</Menu.Item>
@@ -220,6 +224,7 @@ const menu: Sheet = () => (
 const contextMenu: Sheet = () => (
   <>
     {popup(
+      "Context menu",
       <ContextMenu.Root open>
         <ContextMenu.Popup {...still}>{menuItems}</ContextMenu.Popup>
       </ContextMenu.Root>,
@@ -239,7 +244,19 @@ const menubar: Sheet = () => (
         </Menubar.Root>
       )}
     </PropGrid>
-    <PropGrid title="Menubar">
+    <PropGrid
+      title="Menubar"
+      code={() => (
+        <Menubar.Root>
+          {values.map((value) => (
+            <Menubar.Menu key={value}>
+              <Menubar.Trigger>Menu</Menubar.Trigger>
+              <Menubar.Popup>{menuItems}</Menubar.Popup>
+            </Menubar.Menu>
+          ))}
+        </Menubar.Root>
+      )}
+    >
       {() => (
         <div style={below} className="still-anchor">
           <Menubar.Root>
@@ -268,7 +285,7 @@ const navigationMenu: Sheet = () => (
   <>
     <PropGrid title="Navigation menu trigger" columns={[normal, hover, focused, open, disabled]}>
       {({ open: shown, ...props }) => (
-        <NavigationMenu.Root value={shown ? "a" : ""}>
+        <NavigationMenu.Root defaultValue={shown ? "a" : ""}>
           <NavigationMenu.List>
             <NavigationMenu.Item value="a">
               <NavigationMenu.Trigger {...props}>Label</NavigationMenu.Trigger>
@@ -287,12 +304,22 @@ const navigationMenu: Sheet = () => (
       )}
     </PropGrid>
     {popup(
+      "Navigation menu",
       <NavigationMenu.Root>
         <div className="ui-navigation-menu-positioner ui-navigation-menu-popup" data-open="" data-side="bottom" data-still="">
           <div className="ui-navigation-menu-content" data-open="">
             {links}
           </div>
         </div>
+      </NavigationMenu.Root>,
+      <NavigationMenu.Root>
+        <NavigationMenu.List>
+          <NavigationMenu.Item>
+            <NavigationMenu.Trigger>Label</NavigationMenu.Trigger>
+            <NavigationMenu.Content>{links}</NavigationMenu.Content>
+          </NavigationMenu.Item>
+        </NavigationMenu.List>
+        <NavigationMenu.Popup />
       </NavigationMenu.Root>,
     )}
   </>
@@ -318,7 +345,7 @@ const dialogPopup = (props: Props) => (
 
 const dialog: Sheet = ({ sizes }) => (
   <>
-    <Stage>{dialogPopup({})}</Stage>
+    <Stage title="Dialog">{dialogPopup({})}</Stage>
     {sizes.length > 0 && (
       <PropGrid title="Dialog sizes" rows={sizes}>
         {(props) => <div className="still-alone">{dialogPopup(props)}</div>}
@@ -328,7 +355,7 @@ const dialog: Sheet = ({ sizes }) => (
 );
 
 const alertDialog: Sheet = () => (
-  <Stage>
+  <Stage title="Alert dialog">
     <AlertDialog.Root open>
       <AlertDialog.Popup {...still}>
         <div style={heading}>
@@ -345,7 +372,7 @@ const alertDialog: Sheet = () => (
 );
 
 const drawer: Sheet = () => (
-  <Stage>
+  <Stage title="Drawer">
     <Drawer.Root open>
       <Drawer.Popup {...still}>
         <Drawer.Content style={{ ...heading, padding: 18 }}>
@@ -390,6 +417,7 @@ const previewCard: Sheet = () => (
       )}
     </PropGrid>
     {popup(
+      "Preview card",
       <PreviewCard.Root open>
         <PreviewCard.Popup {...still}>
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -404,7 +432,16 @@ const previewCard: Sheet = () => (
 
 // These two only exist once they open, so their markup is written out here as packages/ui draws it.
 const tooltip: Sheet = () => (
-  <PropGrid title="Tooltip" rows={["top", "right", "bottom", "left"].map((side) => ({ label: side, props: { side } }))} columns={either("shortcut")}>
+  <PropGrid
+    title="Tooltip"
+    rows={["top", "right", "bottom", "left"].map((side) => ({ label: side, props: { side } }))}
+    columns={either("shortcut")}
+    code={({ side, shortcut }) => (
+      <Tooltip content="Label" side={side as "top"} shortcut={shortcut ? "K" : undefined}>
+        <Button>Label</Button>
+      </Tooltip>
+    )}
+  >
     {({ side, shortcut }) => (
       <div className="ui-tooltip-popup" data-side={side as string} data-align="center" data-open="" data-still="">
         <span className="ui-tooltip-label">Label</span>
@@ -415,7 +452,25 @@ const tooltip: Sheet = () => (
 );
 
 const toast: Sheet = () => (
-  <PropGrid title="Toast" rows={either("description")} columns={either("action")}>
+  <PropGrid
+    title="Toast"
+    rows={either("description")}
+    columns={either("action")}
+    code={({ description, action }) =>
+      [
+        "// Inside Toast.Provider",
+        "const toasts = Toast.useToastManager();",
+        "",
+        "toasts.add({",
+        '  title: "Title",',
+        description && '  description: "Description",',
+        action && '  actionProps: { children: "Action" },',
+        "});",
+      ]
+        .filter((line) => typeof line === "string")
+        .join("\n")
+    }
+  >
     {({ description, action }) => (
       <div className="ui-toast-viewport" data-side="bottom" data-align="end" data-still="">
         <div className="ui-toast" data-type="default" data-front="" data-still="">

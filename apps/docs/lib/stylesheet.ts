@@ -36,7 +36,10 @@ const themed = (css: string) =>
 
 // data-force="hover" holds a state on, so the canvas can show every state at once. It is as specific as the state itself.
 const forced = (css: string) =>
-  css.replace(/(?<!hover):(hover|active|focus-visible|focus-within|focus)(?![\w-])/g, (state, name) => `:is(${state}, [data-force~="${name}"])`);
+  css
+    .replaceAll(":has(:focus-visible)", ':is(:has(:focus-visible), [data-force~="focus-visible"])')
+    .replaceAll("[data-highlighted]", ':is([data-highlighted], [data-force~="highlighted"])')
+    .replace(/(?<!hover):(hover|active|focus-visible|focus-within|focus)(?![\w-])/g, (state, name) => `:is(${state}, [data-force~="${name}"])`);
 
 // Fixtures nest a style inside itself, so each style stops at the next [data-style] below it.
 function scope(style: StyleId, css: string): string {

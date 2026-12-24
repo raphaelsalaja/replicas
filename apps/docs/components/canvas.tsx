@@ -3,13 +3,16 @@
 import { createParts } from "@ui-sdk/react/primitive";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useEffect, useId, useState } from "react";
 import { canvas } from "@/lib/canvas";
+import type { NavItem } from "@/lib/navigation";
 import { styleIds } from "@/lib/styles";
+import { getVersion, pickVersion } from "@/lib/version";
 import { ToolbarActions } from "./agent-actions";
+import { ComparedFrames, ComponentFrame, type ComponentFrameProps } from "./component-frame";
 import { ComponentIcon, FitIcon, FrameIcon, MinusIcon, PlusIcon } from "./icons";
 import { InspectorProvider, InspectOutlines, ModeSwitch } from "./inspector";
-import { useDocsPath } from "./nav-link";
+import { useCompared, useDocsPath } from "./nav-link";
 import { Rail } from "./rail";
 import type { SearchGroup } from "./search";
 import { ThemeSwitch } from "./style-switcher";
@@ -27,10 +30,12 @@ const Parts = createParts(canvas, {
 });
 
 // The address of the page a frame belongs to is also what the canvas knows it by.
-export function CanvasFrame({ href, title, children }: { href: string; title: string; children: ReactNode }) {
+type CanvasFrameProps = { href: string; title: string; icon?: ReactNode; children: ReactNode };
+
+export function CanvasFrame({ href, title, icon, children }: CanvasFrameProps) {
   const id = useId();
   const current = useDocsPath() === href;
-  const component = href.startsWith("/components/");
+  const component = !href.startsWith("/foundations/");
 
   return (
     <section
@@ -40,9 +45,9 @@ export function CanvasFrame({ href, title, children }: { href: string; title: st
       data-current={current || undefined}
       aria-labelledby={id}
     >
-      <Parts.Label id={id}>
+      <Parts.Label value={href} id={id}>
         <Link href={href} prefetch={false} aria-current={current ? "page" : undefined}>
-          {component ? <ComponentIcon /> : <FrameIcon />}
+          {icon ?? (component ? <ComponentIcon /> : <FrameIcon />)}
           {title}
         </Link>
       </Parts.Label>
@@ -66,19 +71,27 @@ type CanvasProps = {
   search: SearchGroup[];
   nav: ReactNode;
   panel: ReactNode;
-  components: ReactNode;
+  components: ComponentFrameProps[];
+  catalog: NavItem[];
   foundations: ReactNode;
 };
 
-export function Canvas({ search, nav, panel, components, foundations }: CanvasProps) {
+export function Canvas({ search, nav, panel, components, catalog, foundations }: CanvasProps) {
   const router = useRouter();
   const path = useDocsPath();
+  const compared = useCompared();
+  const apps = catalog.find(({ href }) => href === `/components/${compared}`)?.styles ?? [];
   const [open, setOpen] = useState(!hidden);
+
+  // Another frame was opened, so a version picked in the last one is let go.
+  useEffect(() => {
+    if (getVersion()?.item !== path) pickVersion();
+  }, [path]);
 
   return (
     <InspectorProvider>
       {({ pick, hover }, dev) => (
-        <Parts.Root current={path} onSelect={(href: string) => router.push(href)} inspecting={dev} onInspect={pick}>
+        <Parts.Root current={path} onSelect={(href: string) => router.push(href)} inspecting={dev} onInspect={dev ? pick : () => pickVersion()} overview={compared ? 0.3 : 0.7}>
           <main className="canvas" data-collapsed={!open || undefined} data-dev={dev || undefined}>
             <div className="canvas-side" data-side="left">
               <Rail
@@ -101,6 +114,7 @@ export function Canvas({ search, nav, panel, components, foundations }: CanvasPr
               {panel}
             </aside>
             <Parts.Surface
+              key={compared ?? "app"}
               className="canvas-surface"
               aria-label="Canvas"
               onPointerMove={dev ? hover : undefined}
@@ -109,9 +123,13 @@ export function Canvas({ search, nav, panel, components, foundations }: CanvasPr
               <Parts.Pane className="canvas-pane">
                 <Parts.World className="canvas-world">
                   <div className="canvas-grid" data-grid="">
-                    {components}
+                    {compared ? (
+                      <ComparedFrames slug={compared} apps={apps} />
+                    ) : (
+                      components.map((component) => <ComponentFrame key={component.slug} {...component} />)
+                    )}
                   </div>
-                  <div className="canvas-foundations">{foundations}</div>
+                  {!compared && <div className="canvas-foundations">{foundations}</div>}
                   <Parts.Overlay>
                     <InspectOutlines />
                   </Parts.Overlay>

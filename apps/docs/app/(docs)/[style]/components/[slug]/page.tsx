@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Panel } from "@/components/panel";
-import { PanelRows, PanelSection } from "@/components/panel-section";
-import { PanelTokens } from "@/components/panel-tokens";
-import { getTokensUsed } from "@/lib/details";
+import { ComponentDetails } from "@/components/component-details";
 import { getComponent, getComponents } from "@/lib/docs";
-import { hasComponent } from "@/lib/fidelity";
-import { axes, manifests } from "@/lib/manifests";
-import { componentMarkdown } from "@/lib/markdown";
-import { siteUrl } from "@/lib/site";
 import { type StyleId, styles } from "@/lib/styles";
-import { titleCase } from "@/lib/title-case";
 
 export const dynamicParams = false;
 
@@ -25,47 +17,20 @@ export async function generateMetadata({ params }: PageProps<"/[style]/component
 }
 
 export default async function ComponentPage({ params }: PageProps<"/[style]/components/[slug]">) {
-  const { slug, style: id } = await params;
-  const style = id as StyleId;
-  const [{ title, docs }, prompt, has, tokens] = await Promise.all([
-    getComponent(slug),
-    componentMarkdown(style, slug, siteUrl),
-    hasComponent(style, slug),
-    getTokensUsed(style, slug),
-  ]);
-  const all = <Link href="/">View All</Link>;
-
-  if (!has)
-    return <Panel title={title} aside={all} note={`${styles[style].name} has no ${title}. Pick a style that has one.`} />;
-
-  const list = (values: string[]) => values.map((value) => titleCase(value.replace(/([a-z])([A-Z])/g, "$1-$2"))).join(", ");
-  const features = manifests[style][slug]?.features ?? [];
-  const properties = [
-    ...axes(style, slug).map(({ prop, values }) => ({ label: titleCase(prop), value: list(values) })),
-    ...(features.length ? [{ label: "Options", value: list(features) }] : []),
-  ];
+  const { slug, style } = await params;
 
   return (
-    <Panel
-      title={title}
-      aside={all}
-      actions={{
-        page: `/components/${slug}`,
-        source: `/components/${slug}.md?style=${style}`,
-        task: `Build a ${title} in this project that looks and behaves like {app}'s.`,
-        text: prompt,
-        origin: siteUrl,
-        links: docs ? [{ href: docs, label: "ui-sdk Docs" }] : [],
-      }}
-    >
-      {properties.length > 0 && (
-        <PanelSection title="Properties">
-          <PanelRows rows={properties} />
-        </PanelSection>
-      )}
-      {tokens.map((section) => (
-        <PanelTokens key={section.title} {...section} />
-      ))}
-    </Panel>
+    <ComponentDetails
+      style={style as StyleId}
+      slug={slug}
+      aside={
+        <>
+          <Link href={`/all/${slug}`}>Compare</Link>
+          <Link className="narrow-only" href="/">
+            View All
+          </Link>
+        </>
+      }
+    />
   );
 }

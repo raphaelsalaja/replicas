@@ -1,25 +1,41 @@
 "use client";
 
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
-import { type ReactNode, useEffect, useState } from "react";
-import { styles } from "@/lib/styles";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type StyleId, styles } from "@/lib/styles";
+import { useVersion, versionPrompt } from "@/lib/version";
 import { type PageActionsProps, setPageActions } from "./agent-actions";
 import { ZoomLevel } from "./canvas";
 import { InspectDetails, InspectHint, useDev, usePicked } from "./inspector";
+import { useDocsPath } from "./nav-link";
 import { useStyle } from "./style-provider";
 import { StyleIcon } from "./style-switcher";
+import { VersionDetails } from "./version-details";
 
-type PanelProps = { title: string; aside?: ReactNode; note?: ReactNode; actions?: PageActionsProps; children?: ReactNode };
+// `style` is for a page about another style than the one the canvas shows.
+type PanelProps = { style?: StyleId; icon?: boolean; title: string; aside?: ReactNode; note?: ReactNode; actions?: Omit<PageActionsProps, "style">; children?: ReactNode };
 
 // Each selection is its own page, so the tab someone chose is kept for the next one.
 let chosen = "design";
 
-export function Panel({ title, aside, note, actions, children }: PanelProps) {
-  const { style } = useStyle();
+export function Panel({ style: own, icon = true, title, aside, note, actions: page, children }: PanelProps) {
+  const { style: shown } = useStyle();
+  const style = own ?? shown;
   const [tab, setTab] = useState(chosen);
   const { name, url } = styles[style];
   const { dev } = useDev();
   const picked = usePicked();
+
+  const path = useDocsPath();
+  const last = useVersion();
+  const version = !dev && last?.item === path && last.style === style ? last : undefined;
+
+  // With one version picked, that is all the prompt is about.
+  const actions = useMemo(() => {
+    if (!page) return undefined;
+    const text = version ? versionPrompt(version, title, `${page.origin}${page.source}`) : page.text;
+    return { ...page, style, text };
+  }, [page, style, title, version]);
 
   useEffect(() => setPageActions(actions), [actions]);
 
@@ -47,9 +63,11 @@ export function Panel({ title, aside, note, actions, children }: PanelProps) {
         <ZoomLevel />
       </div>
       <header className="panel-title">
-        <a className="panel-source" href={url} aria-label={`Open ${name}`} title={url.replace(/^https:\/\/(www\.)?/, "")}>
-          <StyleIcon id={style} />
-        </a>
+        {icon && (
+          <a className="panel-source" href={url} aria-label={`Open ${name}`} title={url.replace(/^https:\/\/(www\.)?/, "")}>
+            <StyleIcon id={style} />
+          </a>
+        )}
         <h1>{picked?.name ?? title}</h1>
         {aside}
       </header>
@@ -59,6 +77,7 @@ export function Panel({ title, aside, note, actions, children }: PanelProps) {
         ) : (
           <>
             {dev && <InspectHint />}
+            {version && <VersionDetails version={version} />}
             {note && (
               <div className="panel-section">
                 <p>{note}</p>

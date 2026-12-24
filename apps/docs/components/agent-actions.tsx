@@ -2,15 +2,15 @@
 
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
 import { useState, useSyncExternalStore } from "react";
-import { styles } from "@/lib/styles";
+import { type StyleId, styles } from "@/lib/styles";
 import { ChevronDownIcon } from "./icons";
-import { useStyle } from "./style-provider";
 
 const LIMIT = 9000;
 
 const cursorLink = (text: string) => `cursor://anysphere.cursor-deeplink/prompt?text=${encodeURIComponent(text)}`;
 
 export type PageActionsProps = {
+  style: StyleId;
   page: string;
   // Where the same prompt is served as Markdown.
   source: string;
@@ -55,8 +55,7 @@ export function ToolbarActions() {
   );
 }
 
-function PageActions({ page, source, task, text, origin, links = [], install }: PageActionsProps) {
-  const { style } = useStyle();
+function PageActions({ style, page, source, task, text, origin, links = [], install }: PageActionsProps) {
   const [copied, setCopied] = useState<string | null>(null);
   const instruction = `${task.replace("{app}", styles[style].name)} Follow the spec at ${origin}${source}`;
   const prompt = encodeURIComponent(text).length <= LIMIT ? text : instruction;

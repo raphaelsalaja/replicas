@@ -1,18 +1,21 @@
 "use client";
 
 import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
+import { useRouter } from "next/navigation";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { type StyleId, styleIds, styles } from "@/lib/styles";
 import { styleTiles } from "./style-tiles";
 import type { ThemeChoice } from "@/lib/theme";
 import type { NavItem } from "@/lib/navigation";
-import { DarkIcon, LightIcon, SystemIcon } from "./icons";
-import { revealRow, useDocsPath } from "./nav-link";
+import { AllIcon, DarkIcon, LightIcon, SystemIcon } from "./icons";
+import { revealRow, useCompared, useDocsPath } from "./nav-link";
 import { useStyle } from "./style-provider";
 
 export function StyleIcon({ id }: { id: StyleId }) {
   return <img className="style-icon" src={`data:image/svg+xml,${encodeURIComponent(styleTiles[id])}`} alt="" />;
 }
+
+const all = "all";
 
 // Switching replaces the page. The new list takes back the focus and how far it was scrolled.
 let switched: number | undefined;
@@ -20,8 +23,10 @@ let switched: number | undefined;
 // Each app is a page, as in Figma. One that lacks the component on show stays in place, dimmed.
 export function Pages({ components }: { components: NavItem[] }) {
   const { style, setStyle } = useStyle();
+  const router = useRouter();
   const path = useDocsPath();
-  const component = components.find(({ href }) => href === path);
+  const compared = useCompared();
+  const component = components.find(({ href }) => href === (compared ? `/components/${compared}` : path));
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -43,13 +48,18 @@ export function Pages({ components }: { components: NavItem[] }) {
         className="side-list page-list"
         orientation="vertical"
         aria-labelledby="pages"
-        value={[style]}
+        value={[compared ? all : style]}
         onValueChange={(value: string[]) => {
           if (!value[0]) return;
           switched = ref.current?.scrollTop;
-          setStyle(value[0] as StyleId);
+          if (value[0] === all) router.push(`/all/${component?.href.split("/").pop() ?? "button"}`);
+          else setStyle(value[0] as StyleId, compared && component?.href);
         }}
       >
+        <Toggle className="side-row" value={all} aria-label="All Apps" title="Compare one component in every app">
+          <AllIcon />
+          <span>All Apps</span>
+        </Toggle>
         {styleIds.map((id) => {
           const lacks = component?.styles?.includes(id) === false;
           const { name } = styles[id];

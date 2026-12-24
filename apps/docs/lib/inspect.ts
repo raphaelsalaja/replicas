@@ -79,7 +79,8 @@ function declarations(el: Element): Sheet {
       }
     }
   };
-  for (const sheet of document.styleSheets) if (sheet.href?.includes("/styles/")) walk(sheet.cssRules);
+  const style = el.closest<HTMLElement>("[data-style]")?.dataset.style;
+  for (const sheet of document.styleSheets) if (sheet.href?.endsWith(`/styles/${style}.css`)) walk(sheet.cssRules);
   return found;
 }
 

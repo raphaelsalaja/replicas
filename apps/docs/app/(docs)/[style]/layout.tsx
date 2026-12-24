@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { Canvas } from "@/components/canvas";
-import { ComponentFrame } from "@/components/component-frame";
 import { FoundationFrame } from "@/components/foundations";
 import { Layers } from "@/components/nav-link";
 import { Pages } from "@/components/style-switcher";
@@ -50,9 +49,8 @@ export default async function StyleLayout({ children, params }: LayoutProps<"/[s
           </>
         }
         panel={children}
-        components={own.map(({ slug, title, subtitle }) => (
-          <ComponentFrame key={slug} slug={slug} title={title} subtitle={subtitle} />
-        ))}
+        catalog={components}
+        components={own.map(({ slug, title, subtitle }) => ({ slug, title, subtitle }))}
         foundations={
           <>
             <FoundationFrame slug="brand" data={{ brand, families: typography.families, identity: brands[style] }} />

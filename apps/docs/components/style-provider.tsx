@@ -7,7 +7,8 @@ import type { ThemeChoice } from "@/lib/theme";
 
 type StyleContext = {
   style: StyleId;
-  setStyle: (style: StyleId) => void;
+  // Goes to a page of that style as well, when it is given one.
+  setStyle: (style: StyleId, href?: string) => void;
   themeChoice: ThemeChoice;
   setThemeChoice: (choice: ThemeChoice) => void;
 };
@@ -33,6 +34,19 @@ const withoutTransitions = (change: () => void) => {
   requestAnimationFrame(() => requestAnimationFrame(() => style.remove()));
 };
 
+const subscribeTheme = (callback: () => void) => {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+};
+
+export const useTheme = () =>
+  useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.dataset.theme,
+    () => undefined,
+  );
+
 export function StyleProvider({ children }: { children: ReactNode }) {
   const param = useParams<{ style?: string }>().style;
   const style = isStyleId(param) ? param : defaultStyle;
@@ -41,10 +55,11 @@ export function StyleProvider({ children }: { children: ReactNode }) {
   const scroll = useRef<number>(undefined);
 
   // The address is the same in every style, so the server reads the cookie and the page is fetched again.
-  const setStyle = (next: StyleId) => {
-    if (next === style) return;
+  const setStyle = (next: StyleId, href?: string) => {
+    if (next === style && !href) return;
     document.cookie = `style=${next}; path=/; max-age=31536000; samesite=lax`;
     scroll.current = window.scrollY;
+    if (href) router.push(href);
     router.refresh();
   };
 
