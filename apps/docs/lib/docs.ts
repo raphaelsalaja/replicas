@@ -17,6 +17,19 @@ export type ComponentDoc = {
   docs?: string;
 };
 
+// Components ui-sdk has no page of its own for.
+const subtitles: Record<string, string> = {
+  "checkbox-group": "Share one value across a set of checkboxes, with a parent that checks them all.",
+  "context-menu": "Open a menu of actions at the pointer on right click or long press.",
+  fieldset: "Group related fields under one legend.",
+  form: "Collect fields, check them together and show what needs fixing.",
+  "number-field": "Enter a number by typing, stepping or dragging its label.",
+  "otp-field": "Enter a one-time code, one character to a box.",
+  "preview-card": "Show a preview of a link when it is hovered or focused.",
+  "radio-group": "Choose one option from a short list.",
+  "toggle-group": "Share one value across a set of toggle buttons.",
+};
+
 const titleCase = (slug: string) =>
   slug
     .split("-")
@@ -56,7 +69,7 @@ async function loadComponents(): Promise<ComponentDoc[]> {
       return {
         slug,
         title: sdk?.title ?? titleCase(slug),
-        subtitle: sdk?.subtitle ?? "",
+        subtitle: sdk?.subtitle ?? subtitles[slug] ?? "",
         docs: sdk?.docs,
         source: "replicas" as const,
       };

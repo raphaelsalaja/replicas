@@ -1,10 +1,10 @@
 import { createViewport, definePrimitive, live, type Viewport } from "@ui-sdk/core";
 
 // Frames fill whole cells of one grid, so their edges line up whatever is inside them.
-const CELL = { width: 400, height: 260 };
+const CELL = { width: 200, height: 100 };
 const GAP = 40;
 const LABEL = 30;
-const STAGE = 48;
+const STAGE = 96;
 // Room left around a frame. The zoom control floats over the bottom.
 const INSET = { top: 32, right: 40, bottom: 88, left: 40 };
 // Small enough to take in a few rows, large enough to read.
@@ -62,6 +62,14 @@ function scrollsItself(event: WheelEvent, world: Element) {
   return false;
 }
 
+// For what keeps its size on screen as the canvas is scaled. Set only where it is read: on the world, every element in
+// every frame would be restyled on each step of a zoom. Labels do shrink, but less, so they can be read from far out.
+const sized = {
+  live: live(({ viewport: { zoom } }: { viewport: Viewport }) => ({
+    style: `--label:${Math.min(Math.max(0.75 / zoom, 1), 3).toFixed(2)};--zoomed:${(1 / zoom).toFixed(3)}`,
+  })),
+};
+
 export const canvas = definePrimitive({
   name: "canvas",
   options: { current: "string", onSelect: "callback", inspecting: "boolean", onInspect: "callback" },
@@ -76,7 +84,7 @@ export const canvas = definePrimitive({
     const viewport = createViewport(context, {
       key: "viewport",
       surface: () => context.element("surface"),
-      minZoom: () => 0.1,
+      minZoom: () => 0.05,
       maxZoom: () => 3,
       set: (value, { reason }) => {
         if (reason !== "imperative") {
@@ -112,6 +120,8 @@ export const canvas = definePrimitive({
       const grid = world?.querySelector<HTMLElement>("[data-grid]");
       if (!world || !grid) return;
       const frames = [...grid.querySelectorAll<HTMLElement>("[data-item]")];
+      // Bodies stretch to fill their cells, so they are measured without that.
+      grid.dataset.measuring = "";
       const spans = frames.map((frame) => {
         const body = frame.querySelector<HTMLElement>("[data-body]");
         return {
@@ -119,8 +129,9 @@ export const canvas = definePrimitive({
           rows: Math.ceil(((body?.offsetHeight ?? 0) + STAGE + LABEL + GAP) / (CELL.height + GAP)),
         };
       });
+      delete grid.dataset.measuring;
       const cells = spans.reduce((sum, { columns, rows }) => sum + columns * rows, 0);
-      const columns = Math.max(Math.ceil(Math.sqrt(cells * 1.2)), ...spans.map((span) => span.columns));
+      const columns = Math.max(Math.ceil(Math.sqrt(cells * 1.05)), ...spans.map((span) => span.columns));
       grid.style.gridTemplateColumns = `repeat(${columns}, ${CELL.width}px)`;
       frames.forEach((frame, index) => {
         frame.style.gridArea = `span ${spans[index].rows} / span ${spans[index].columns}`;
@@ -296,11 +307,14 @@ export const canvas = definePrimitive({
     world: slot({
       attrs: () => ({ "data-world": "" }),
       live: live((state, { api }) => ({
-        // Labels shrink less than the canvas does, so they can still be read from far out.
-        style: `${api.viewport.style(state)};--label:${Math.min(Math.max(0.75 / state.viewport.zoom, 1), 3).toFixed(2)};--zoomed:${(1 / state.viewport.zoom).toFixed(3)}`,
+        // Without the variable at its end, which every element in every frame inherits, so each step of a zoom would
+        // restyle them all.
+        style: api.viewport.style(state).replace(/;--canvas-zoom:[^;]*/, ""),
         "data-ready": state.ready ? "" : undefined,
       })),
     }),
+    label: slot(sized),
+    overlay: slot(sized),
     out: slot({
       attrs: () => ({ type: "button" }),
       press: ({ api }) => api.viewport.zoomBy(1 / 1.25, undefined, { reason: "zoom-key" }),

@@ -34,6 +34,10 @@ const dark = '[data-theme="dark"]';
 const themed = (css: string) =>
   css.replaceAll(`:scope${dark}`, `:is(:scope${dark}, ${dark} :scope${own})`).replaceAll(`&${dark}`, `:is(&${dark}, ${dark} &${own})`);
 
+// data-force="hover" holds a state on, so the canvas can show every state at once. It is as specific as the state itself.
+const forced = (css: string) =>
+  css.replace(/(?<!hover):(hover|active|focus-visible|focus-within|focus)(?![\w-])/g, (state, name) => `:is(${state}, [data-force~="${name}"])`);
+
 // Fixtures nest a style inside itself, so each style stops at the next [data-style] below it.
 function scope(style: StyleId, css: string): string {
   const root = `[data-style="${style}"]`;
@@ -41,7 +45,7 @@ function scope(style: StyleId, css: string): string {
   const global = blocks(css).filter(isGlobal);
   const scoped = blocks(css)
     .filter((block) => !isGlobal(block))
-    .map((block) => themed(block.replaceAll(root, ":scope")));
+    .map((block) => forced(themed(block.replaceAll(root, ":scope"))));
   return `${global.join("\n")}\n@scope (${root}) to ([data-style]) {\n${scoped.join("\n")}\n}\n`;
 }
 

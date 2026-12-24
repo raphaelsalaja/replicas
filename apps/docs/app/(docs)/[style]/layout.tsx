@@ -5,9 +5,8 @@ import { FoundationFrame } from "@/components/foundations";
 import { Layers } from "@/components/nav-link";
 import { Pages } from "@/components/style-switcher";
 import { getBrands } from "@/lib/brand";
-import { getExamples, getStyleComponents } from "@/lib/docs";
+import { getStyleComponents } from "@/lib/docs";
 import { getFoundation } from "@/lib/foundations";
-import { hasFeature } from "@/lib/manifests";
 import { getNavigation, type NavItem } from "@/lib/navigation";
 import { isStyleId, styleIds, styles } from "@/lib/styles";
 
@@ -28,7 +27,6 @@ export default async function StyleLayout({ children, params }: LayoutProps<"/[s
     getFoundation(style),
     getBrands(),
   ]);
-  const examples = await Promise.all(own.map(({ slug }) => getExamples(slug)));
   const { brand, colors, typography, radius, shadows, motion } = foundation;
 
   const search = [
@@ -52,13 +50,8 @@ export default async function StyleLayout({ children, params }: LayoutProps<"/[s
           </>
         }
         panel={children}
-        components={own.map(({ slug, title }, index) => (
-          <ComponentFrame
-            key={slug}
-            slug={slug}
-            title={title}
-            examples={examples[index].filter(({ feature }) => !feature || hasFeature(style, slug, feature))}
-          />
+        components={own.map(({ slug, title, subtitle }) => (
+          <ComponentFrame key={slug} slug={slug} title={title} subtitle={subtitle} />
         ))}
         foundations={
           <>

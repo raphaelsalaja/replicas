@@ -204,6 +204,16 @@ function curvePath(value: string) {
 
 const durationMs = (value: string) => Number.parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
 
+// Rules that several components share live in base.css, which has no frame to go to.
+const MotionLink = ({ slug, className, children }: { slug: string; className?: string; children: ReactNode }) =>
+  slug === "base" ? (
+    <span className={className}>{children}</span>
+  ) : (
+    <Link className={className} href={`/components/${slug}`}>
+      {children}
+    </Link>
+  );
+
 function motionSections(motion: Motion, style: StyleId): Section[] {
   const longest = Math.max(...motion.durations.map((token) => durationMs(token.light)), 1);
   const list: (Section | false)[] = [
@@ -262,9 +272,9 @@ function motionSections(motion: Motion, style: StyleId): Section[] {
               <div className="keyframe-detail">
                 <div className="token-meta">
                   <code className="token-name">{name}</code>
-                  <Link className="token-value" href={`/components/${slug}`}>
+                  <MotionLink className="token-value" slug={slug}>
                     {animation ?? slug}
-                  </Link>
+                  </MotionLink>
                 </div>
                 <CodeBlock code={css} />
               </div>
@@ -280,7 +290,7 @@ function motionSections(motion: Motion, style: StyleId): Section[] {
         <div className="foundation-list">
           {motion.components.map(({ slug, title, declarations }) => (
             <div key={slug} className="foundation-row motion-usage">
-              <Link href={`/components/${slug}`}>{title}</Link>
+              <MotionLink slug={slug}>{title}</MotionLink>
               <div className="motion-declarations">
                 {declarations.map((declaration) => (
                   <code key={declaration}>{declaration}</code>

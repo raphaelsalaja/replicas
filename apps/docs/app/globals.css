@@ -1008,7 +1008,7 @@ body {
   grid-template-columns: 160px minmax(0, 1fr);
   align-items: start;
 
-  & > a {
+  & > :is(a, span) {
     color: var(--docs-text);
     font-weight: 600;
     text-decoration: none;
@@ -1095,7 +1095,7 @@ body {
 .canvas-grid {
   display: grid;
   grid-auto-flow: dense;
-  grid-auto-rows: 260px;
+  grid-auto-rows: 100px;
   gap: 40px;
   width: max-content;
 }
@@ -1113,6 +1113,7 @@ body {
 }
 
 .canvas-frame {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1158,13 +1159,20 @@ body {
 
   & .demo-stage {
     flex: 1;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
     min-height: 0;
-    padding: 24px;
+    padding: 48px;
   }
 
-  /* As thick on screen at any zoom. */
-  &[data-pointed] > :is(.preview, .foundation) {
+  /* Around the frame below the label, and as thick on screen at any zoom. */
+  &:is([data-pointed], [data-current]) > h2::after {
+    content: "";
+    position: absolute;
+    inset: 30px 0 0;
     outline: calc(1px * var(--zoomed, 1)) solid var(--docs-brand);
+    pointer-events: none;
   }
 
   &[data-current] {
@@ -1172,8 +1180,8 @@ body {
       color: var(--docs-selected-icon);
     }
 
-    & > :is(.preview, .foundation) {
-      outline: calc(2px * var(--zoomed, 1)) solid var(--docs-brand);
+    & > h2::after {
+      outline-width: calc(2px * var(--zoomed, 1));
     }
   }
 }
@@ -1181,70 +1189,261 @@ body {
 .frame-body {
   display: flex;
   flex: none;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 48px;
   width: max-content;
+
+  /* Takes up what is left of the cells its frame covers. */
+  :not([data-measuring]) > .canvas-frame & {
+    flex: 1;
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+/* A frame is as wide as its grids. The words above them wrap to fit. */
+.frame-head {
+  contain: inline-size;
+  padding-bottom: 24px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+
+  & > h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.02em;
+  }
+
+  & > p {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 20px;
+    text-wrap: pretty;
+  }
+}
+
+.frame-grids {
+  /* Holds the hidden inputs some controls place absolutely, so they scroll with their grid. */
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px 64px;
+  width: max-content;
+  /* The widest grid still wins over this, so none is cut off. */
+  min-width: min-content;
+  max-width: 1280px;
 }
 
 .frame-demo {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.frame-half {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  align-self: center;
+  align-content: center;
   justify-content: center;
   gap: 12px;
-}
-
-.frame-block > h3 {
-  margin: 0 0 8px;
+  box-sizing: border-box;
+  min-width: 384px;
+  min-height: 280px;
+  padding: 32px;
+  border-radius: 4px;
+  background: var(--bg-primary);
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent);
   color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
+  font-family: var(--font-regular);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-normal);
 }
 
-.frame-columns {
-  display: flex;
-  align-items: flex-start;
-  gap: 32px;
-}
+/* Dashed cells with the props that make each one on its row and column. */
+.prop-grid {
+  --line: 1px dashed color-mix(in srgb, var(--docs-component) 50%, transparent);
 
-/* A component's variants or sizes down the side, its states along the top. */
-.sheet {
-  border-collapse: collapse;
-  text-align: left;
+  flex: none;
+  border-collapse: separate;
+  border-spacing: 0;
   white-space: nowrap;
 
+  & td {
+    padding: 0;
+  }
+
   & th {
-    color: var(--text-secondary);
+    padding: 0 0 10px;
+    color: var(--docs-component);
+    font-family: var(--docs-font);
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
+    letter-spacing: 0;
+    text-align: center;
   }
 
-  & :is(th, td) {
-    height: 56px;
-    padding: 0 40px 0 0;
+  & tbody th {
+    padding: 0 10px 0 0;
+    text-align: right;
+  }
+
+  & tbody td {
+    border-top: var(--line);
+    border-left: var(--line);
+    vertical-align: middle;
 
     &:last-child {
-      padding-right: 0;
+      border-right: var(--line);
+    }
+
+    & > div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px;
+      white-space: normal;
     }
   }
 
-  & thead :is(th, td) {
-    height: 32px;
+  & tbody tr:last-child td {
+    border-bottom: var(--line);
   }
 
-  & td > * {
-    vertical-align: middle;
+  & tbody tr:first-child td:first-of-type {
+    border-top-left-radius: 5px;
   }
 
-  &[data-compact] :is(th, td) {
-    height: 48px;
+  & tbody tr:first-child td:last-child {
+    border-top-right-radius: 5px;
+  }
 
-    &:not(:last-child) {
-      padding-right: 24px;
+  & tbody tr:last-child td:first-of-type {
+    border-bottom-left-radius: 5px;
+  }
+
+  & tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 5px;
+  }
+
+  & td[data-empty] {
+    background: color-mix(in srgb, var(--docs-component) 4%, transparent);
+  }
+
+  /* A bracket around the rows or columns a group covers. */
+  & th[data-group] {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      border: 1px solid color-mix(in srgb, var(--docs-component) 70%, transparent);
     }
   }
+
+  & thead th {
+    padding-inline: 10px;
+  }
+
+  & thead th[data-group] {
+    padding-bottom: 20px;
+
+    &::after {
+      right: 10px;
+      bottom: 6px;
+      left: 10px;
+      height: 6px;
+      border-bottom: 0;
+      border-radius: 4px 4px 0 0;
+    }
+  }
+
+  & tbody th[data-group] {
+    padding-right: 28px;
+
+    &::after {
+      top: 10px;
+      right: 8px;
+      bottom: 10px;
+      width: 8px;
+      border-right: 0;
+      border-radius: 4px 0 0 4px;
+    }
+  }
+}
+
+/* Popups drawn open where they stand. They come with rules for floating over a page, which this undoes. */
+[data-still] {
+  position: relative !important;
+  inset: auto !important;
+  z-index: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  text-align: left;
+}
+
+/* On its own because the CSS compiler folds translate into a transform beside it, and the popup's own would win. */
+.frame-grids [data-still] {
+  translate: none !important;
+}
+
+/* A popup as wide as its trigger. Both sit in one column. */
+.still-anchor {
+  --anchor-width: 100%;
+}
+
+.still-stage {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 840px;
+  height: 400px;
+  outline: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+
+  & > :is(.ui-dialog-backdrop, .ui-alert-dialog-backdrop, .ui-drawer-backdrop) {
+    position: absolute !important;
+    z-index: 0 !important;
+    display: block !important;
+    inset: 0 !important;
+  }
+
+  & > [data-slot="drawer-viewport"] {
+    position: absolute !important;
+    display: flex !important;
+    inset: 0 !important;
+    justify-content: flex-end;
+  }
+
+  & > [data-still] {
+    z-index: 1;
+  }
+}
+
+/* Some dialogs are as tall as the window, which says nothing about their size here. */
+.still-alone {
+  & > .ui-dialog-backdrop {
+    display: none;
+  }
+
+  & > [data-still] {
+    max-height: 480px;
+  }
+}
+
+.ui-toast-viewport[data-still] > .ui-toast {
+  margin-inline: auto !important;
 }
 
 .canvas-side {
@@ -1923,7 +2122,6 @@ body {
 
   .canvas-world {
     width: auto;
-    --label: 1 !important;
     transform: none !important;
     visibility: visible !important;
   }
@@ -1947,23 +2145,44 @@ body {
     display: none;
   }
 
-  .canvas-frame[data-current] > :is(.preview, .foundation) {
-    outline: 0;
+  .canvas-frame > h2 {
+    --label: 1 !important;
+
+    &::after {
+      display: none;
+    }
   }
 
   .canvas-frame .demo-stage {
-    justify-content: safe center;
-    overflow-x: auto;
     padding: 20px;
   }
 
   .frame-body {
+    gap: 32px;
+    min-width: 0;
+  }
+
+  /* The grids keep their size and scroll on their own, so the title and demo stay put. */
+  .frame-grids {
     flex-direction: column;
-    gap: 24px;
+    flex-wrap: nowrap;
+    gap: 32px;
+    overflow-x: auto;
+    width: auto;
+    min-width: 0;
+    margin-inline: -20px;
+    padding: 0 20px 4px;
   }
 
   .frame-demo {
-    align-self: flex-start;
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .frame-half {
+    min-width: 0;
+    padding: 24px 16px;
   }
 
   .canvas-nav {

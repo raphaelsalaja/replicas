@@ -18,6 +18,8 @@ const Parts = createParts(canvas, {
   surface: "div",
   pane: "div",
   world: "div",
+  label: "h2",
+  overlay: "div",
   out: "button",
   in: "button",
   level: "button",
@@ -38,12 +40,12 @@ export function CanvasFrame({ href, title, children }: { href: string; title: st
       data-current={current || undefined}
       aria-labelledby={id}
     >
-      <h2 id={id}>
+      <Parts.Label id={id}>
         <Link href={href} prefetch={false} aria-current={current ? "page" : undefined}>
           {component ? <ComponentIcon /> : <FrameIcon />}
           {title}
         </Link>
-      </h2>
+      </Parts.Label>
       {children}
     </section>
   );
@@ -110,7 +112,9 @@ export function Canvas({ search, nav, panel, components, foundations }: CanvasPr
                     {components}
                   </div>
                   <div className="canvas-foundations">{foundations}</div>
-                  <InspectOutlines />
+                  <Parts.Overlay>
+                    <InspectOutlines />
+                  </Parts.Overlay>
                 </Parts.World>
               </Parts.Pane>
             </Parts.Surface>
