@@ -231,8 +231,8 @@ async function load(style: StyleId): Promise<Foundation> {
   const families = named(/font(-family)?-(regular|sans|serif|mono|monospace|display|heading|body|code|text|ui)|^--font-family|^--font$/).filter(
     (token) => /[,"']|ui-|system|sans|serif|mono/i.test(value(token)),
   );
-  const sizes = named(/font-size|^--text-(\d?xs|sm|base|md|lg|\d?xl|micro|mini|small|regular|large|title)/).filter((token) =>
-    isLength(value(token)),
+  const sizes = named(/font-size|^--text-(\d?xs|sm|base|md|lg|\d?xl|micro|mini|small|regular|large|title)/).filter(
+    (token) => isLength(value(token)) && !/line-height|letter-spacing/.test(token.name),
   );
   const weights = named(/font-weight/).filter((token) => /^\d+$|^(normal|bold|medium)$/.test(value(token)));
   const lineHeights = named(/line-height|leading/).filter((token) => isLength(value(token)) || /^[\d.]+$/.test(value(token)));
