@@ -1,0 +1,107 @@
+[data-style="shopify"] {
+  .ui-accordion {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    font-family: var(--p-font-family-sans);
+  }
+
+  .ui-accordion > :not(:first-child) {
+    border-top: var(--p-border-width-025) solid var(--p-color-border-secondary);
+  }
+
+  .ui-accordion-header {
+    margin: 0;
+    font: inherit;
+  }
+
+  .ui-accordion-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-150);
+    width: 100%;
+    min-height: var(--p-height-800, 32px);
+    margin: 0;
+    padding: var(--p-space-100) var(--p-space-200);
+    border: none;
+    border-radius: var(--p-border-radius-option-item);
+    background-color: transparent;
+    color: var(--p-color-text);
+    font-family: inherit;
+    font-size: var(--p-font-size-body-medium);
+    font-weight: var(--p-font-weight-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+    text-align: left;
+    user-select: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: calc(var(--p-border-width-050) * -1);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--p-color-bg-surface-hover);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--p-color-bg-surface-active);
+    }
+
+    &[data-disabled] {
+      color: var(--p-color-text-disabled);
+      cursor: default;
+    }
+  }
+
+  .ui-accordion-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-accordion-chevron {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--p-color-icon-secondary);
+    transition: transform var(--duration-collapsible) var(--ease-out);
+
+    [data-open] > & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .ui-accordion-panel {
+    box-sizing: border-box;
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+    transition: height var(--duration-collapsible) var(--ease-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+
+  .ui-accordion-content {
+    padding: var(--p-space-100) var(--p-space-200) var(--p-space-300);
+    color: var(--p-color-text-secondary);
+    font-size: var(--p-font-size-body-medium);
+    line-height: var(--p-font-line-height-body-medium);
+    letter-spacing: var(--p-font-letter-spacing-body-medium);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-accordion-panel,
+    .ui-accordion-chevron {
+      transition: none;
+    }
+  }
+}

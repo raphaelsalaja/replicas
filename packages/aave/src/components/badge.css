@@ -1,0 +1,56 @@
+[data-style="aave"] {
+  .ui-badge {
+    --badge-color: var(--data-yellow);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 16px;
+    padding: 0 5px 0 5.5px;
+    border-radius: 44px;
+    background-color: transparent;
+    box-shadow: 0 0 0 1.25px var(--badge-color);
+    color: var(--badge-color);
+    font-family: var(--font-regular);
+    font-size: 10px;
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ui-badge[data-variant="default"] {
+    --badge-color: var(--data-yellow);
+  }
+
+  .ui-badge:is([data-variant="pending"], [data-variant="info"]) {
+    --badge-color: var(--purple-1);
+  }
+
+  .ui-badge[data-variant="success"] {
+    --badge-color: var(--valid);
+  }
+
+  .ui-badge[data-variant="warning"] {
+    --badge-color: var(--warning);
+  }
+
+  .ui-badge[data-variant="error"] {
+    --badge-color: var(--danger);
+  }
+
+  .ui-badge[data-variant="cancelled"] {
+    --badge-color: var(--fg-3);
+  }
+
+  .ui-badge-dot {
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}

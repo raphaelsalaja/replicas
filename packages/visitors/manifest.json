@@ -24,5 +24,8 @@
   },
   "progress": {
     "variant": ["default", "warning", "destructive"]
+  },
+  "meter": {
+    "variant": ["default", "warning", "destructive"]
   }
 }

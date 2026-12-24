@@ -42,5 +42,9 @@
   "badge": {
     "variant": ["default", "brand", "success", "warning", "danger", "enterprise", "inverted", "outline", "transparent"],
     "size": ["sm", "md", "lg", "xl"]
+  },
+  "toggle": {
+    "size": ["sm", "md", "lg"],
+    "features": ["iconOnly"]
   }
 }

@@ -28,5 +28,8 @@
   },
   "dialog": {
     "size": ["md", "lg", "xl"]
+  },
+  "badge": {
+    "variant": ["default", "accent", "success", "warn", "danger", "solid"]
   }
 }

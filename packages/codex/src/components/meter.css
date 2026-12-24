@@ -1,0 +1,43 @@
+[data-style="codex"] {
+  .ui-meter {
+    --meter-track: var(--gray-150);
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 8px;
+    width: 240px;
+    max-width: 100%;
+    font-size: var(--font-size-small);
+    line-height: 18px;
+  }
+
+  &[data-theme="dark"] .ui-meter {
+    --meter-track: var(--gray-400);
+  }
+
+  .ui-meter-label {
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+  }
+
+  .ui-meter-value {
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+  }
+
+  .ui-meter-track {
+    grid-column: 1 / -1;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--meter-track);
+  }
+
+  .ui-meter-indicator {
+    border-radius: inherit;
+    background-color: var(--accent);
+    transition: width var(--transition-duration-relaxed) var(--ease-out);
+  }
+}

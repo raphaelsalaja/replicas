@@ -1,0 +1,52 @@
+[data-style="shopify"] {
+  .ui-menubar {
+    display: flex;
+    align-items: center;
+    gap: var(--p-space-050);
+    font-family: var(--p-font-family-sans);
+  }
+
+  .ui-menubar-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--p-space-050);
+    min-height: var(--p-height-700);
+    margin: 0;
+    padding: var(--p-space-150) var(--p-space-300);
+    border: 0;
+    border-radius: var(--p-border-radius-action);
+    background-color: transparent;
+    color: var(--p-color-text);
+    font-family: inherit;
+    font-size: var(--p-font-size-button-label);
+    font-weight: var(--p-font-weight-button-label);
+    line-height: var(--p-font-line-height-button-label);
+    letter-spacing: var(--p-font-letter-spacing-denser);
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition: background-color var(--duration-button) var(--ease-out-emphasized);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--p-color-bg-fill-transparent-hover);
+      }
+    }
+
+    &:active:not([data-disabled]),
+    &[data-open] {
+      background-color: var(--p-color-bg-fill-transparent-active);
+    }
+
+    &:focus-visible {
+      outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+      outline-offset: var(--p-space-025);
+    }
+
+    &[data-disabled] {
+      color: var(--p-color-text-disabled);
+      cursor: default;
+    }
+  }
+}

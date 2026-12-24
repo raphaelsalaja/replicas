@@ -31,5 +31,8 @@
   },
   "meter": {
     "variant": ["default", "health"]
+  },
+  "badge": {
+    "variant": ["default", "pending", "success", "error", "cancelled"]
   }
 }

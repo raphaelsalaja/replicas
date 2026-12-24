@@ -49,5 +49,9 @@
       "pill"
     ],
     "size": ["sm", "md", "lg"]
+  },
+  "toggle": {
+    "size": ["small", "medium", "large"],
+    "features": ["iconOnly"]
   }
 }

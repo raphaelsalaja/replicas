@@ -1,0 +1,85 @@
+[data-style="family"] {
+  .ui-preview-card-trigger {
+    border-radius: 0.125rem;
+    outline: none;
+    color: var(--hyperlink-color);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--focus-color);
+    }
+  }
+
+  .ui-preview-card-positioner {
+    z-index: 2147483647;
+    outline: none;
+  }
+
+  .ui-preview-card-popup {
+    /* The surface is dark in both themes, so its text is light in both. */
+    --surface-text-strong: var(--overlay-selection-color);
+    --surface-text-muted: var(--overlay-selection-color-muted);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 20rem;
+    max-width: var(--available-width);
+    margin: 0.1875rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-menu);
+    outline: none;
+    background: var(--overlay-background);
+    box-shadow: var(--overlay-shadow);
+    backdrop-filter: var(--overlay-filter);
+    color: var(--overlay-color);
+    font-family: var(--font-regular);
+    font-size: var(--font-size-small);
+    line-height: 1.1875rem;
+    letter-spacing: var(--letter-spacing-small);
+    transform-origin: var(--transform-origin);
+    animation: family-preview-card-enter-pop var(--duration-popover) var(--ease-popover) both;
+
+    &[data-ending-style] {
+      animation-name: family-preview-card-exit-pop;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-preview-card-popup {
+      animation-duration: 0s;
+    }
+  }
+}
+
+@keyframes family-preview-card-enter-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes family-preview-card-exit-pop {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

@@ -195,7 +195,7 @@ for (const id of styles) {
 
   const index = read(path.join(packages, id, "src/components/index.css"));
   const imported = new Set(matches(index, /@import\s+["']\.\/([\w-]+)\.css["']/g));
-  // A style has the components its fidelity.json lists, which are only those the real app has.
+  // Every style has every component. One the real app lacks is listed as a concept.
   const fidelity = readFidelity(id);
   const own = Object.keys(fidelity);
   for (const slug of own) {
@@ -204,7 +204,7 @@ for (const id of styles) {
     else if (!imported.has(slug)) error(`components/${slug}.css is not imported from index.css`);
   }
 
-  for (const slug of slugs) if (components[slug] && !own.includes(slug)) error(`components/${slug}.css has no entry in fidelity.json`);
+  for (const slug of slugs) if (!own.includes(slug)) error(`${slug} has no entry in fidelity.json`);
 
   const styled = classesIn(Object.values(components).join("\n"));
   const referenceClasses = classesIn(own.map((slug) => referenceCss[slug] ?? "").join("\n"));
@@ -255,7 +255,11 @@ for (const id of styles) {
     const captured = list(path.join(references, id, slug), ".json");
     const outcomes = (results[id]?.[slug] ?? []).map((result) => result.status);
     const passes = outcomes.length > 0 && outcomes.every((status) => status === "pass");
-    if (entry.source === "concept") error(`${slug} is a concept; a style only has components its app has`);
+    // The app has nothing to compare a concept with.
+    if (entry.source === "concept") {
+      if (captured.length) error(`${slug} is a concept but has references in fidelity/references/${id}/${slug}`);
+      continue;
+    }
     if (entry.source !== "measured") {
       unverified.push(slug);
       if (captured.length && passes) warn(`${slug} has references and passes its diff but is marked ${entry.source}`);

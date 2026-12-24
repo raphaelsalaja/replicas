@@ -1,0 +1,94 @@
+[data-style="family"] {
+  .ui-checkbox {
+    --checkbox-border: var(--hr-color);
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: var(--body-bg);
+    box-shadow: inset 0 0 0 1px var(--checkbox-border);
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--duration-control),
+      background var(--duration-control),
+      box-shadow var(--duration-control),
+      border-color var(--duration-control);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      width: 0.25rem;
+      height: 0.5rem;
+      border: solid #fff;
+      border-width: 0 1.5px 1.5px 0;
+      opacity: 0;
+      transform: translate(-50%, -42%) rotate(45deg) scale(0);
+      transition:
+        transform var(--duration-control),
+        opacity var(--duration-control);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        --checkbox-border: var(--primary);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      transform: scale(0.9);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--focus-color);
+    }
+
+    &:is([data-checked], [data-indeterminate]) {
+      --checkbox-border: var(--primary);
+
+      background: var(--primary);
+    }
+
+    &[data-checked]::after {
+      opacity: 1;
+      transform: translate(-50%, -42%) rotate(45deg);
+    }
+
+    &[data-disabled] {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  .ui-checkbox-indicator {
+    display: flex;
+
+    & svg {
+      width: 0.625rem;
+      height: 0.625rem;
+    }
+  }
+
+  .ui-checkbox:not([data-indeterminate]) .ui-checkbox-indicator {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-checkbox,
+    .ui-checkbox::after {
+      transition: none;
+    }
+  }
+}

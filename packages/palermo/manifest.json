@@ -33,5 +33,9 @@
   "badge": {
     "variant": ["default", "red", "blue", "green", "amber", "yellow", "purple", "orange", "gray", "cyan"],
     "size": ["micro", "small", "default", "large"]
+  },
+  "toggle": {
+    "size": ["micro", "small", "regular", "large"],
+    "features": ["iconOnly"]
   }
 }

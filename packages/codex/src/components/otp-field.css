@@ -1,0 +1,59 @@
+[data-style="codex"] {
+  .ui-otp-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &[data-disabled] {
+      --input-bg: var(--input-bg-disabled);
+
+      opacity: 0.5;
+    }
+  }
+
+  .ui-otp-field-input {
+    --otp-ring: var(--input-border);
+
+    box-sizing: border-box;
+    width: 40px;
+    height: var(--control-2xl);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
+    background-color: var(--input-bg);
+    box-shadow: inset 0 0 0 1px var(--otp-ring);
+    color: var(--input-text);
+    caret-color: var(--text-primary);
+    --otp-caret: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-large);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+    transition: box-shadow var(--transition-duration-basic) var(--ease-basic);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-active]) {
+        --otp-ring: var(--input-border-hover);
+      }
+    }
+
+    &[data-active] {
+      --otp-ring: var(--input-border-focus);
+    }
+
+    &:is([data-invalid], [aria-invalid="true"]) {
+      --otp-ring: var(--input-border-invalid);
+    }
+  }
+
+  .ui-otp-field-separator {
+    width: 8px;
+    height: 1px;
+    border-radius: var(--radius-rounded);
+    background-color: var(--text-tertiary);
+  }
+}
