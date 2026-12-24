@@ -9,6 +9,7 @@ import {
   Checkbox,
   Collapsible,
   Combobox,
+  ContextMenu,
   Dialog,
   Drawer,
   Field,
@@ -578,6 +579,31 @@ export const MenuSpecimen = () => (
       </Menu.Item>
     </Menu.Popup>
   </Menu.Root>
+);
+
+export const ContextMenuSpecimen = () => (
+  <ContextMenu.Root>
+    <ContextMenu.Trigger>Right-click here</ContextMenu.Trigger>
+    <ContextMenu.Popup>
+      <ContextMenu.Item>
+        {icons.pencil}
+        Rename
+      </ContextMenu.Item>
+      <ContextMenu.Item>
+        {icons.copy}
+        Duplicate
+      </ContextMenu.Item>
+      <ContextMenu.Item>
+        {icons.link}
+        Copy link
+      </ContextMenu.Item>
+      <ContextMenu.Separator />
+      <ContextMenu.Item data-variant="destructive">
+        {icons.bin}
+        Delete
+      </ContextMenu.Item>
+    </ContextMenu.Popup>
+  </ContextMenu.Root>
 );
 
 export const MenuCheckboxSpecimen = () => (

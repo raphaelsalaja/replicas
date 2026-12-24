@@ -15,6 +15,7 @@ const ghost = `${demo("variant-ghost")} button[data-kumo-component=Button]`;
 const tabs = `${demo("tabs-segmented")} [role=tablist]`;
 const away: Step = { mouse: [1270, 710] };
 
+const secret = demo("sensitive-input-controlled");
 const input = `${demo("input-bare")} input`;
 const switchOff = `${demo("switch-off")} [role=switch]`;
 const checkbox = (section: string) => `${demo(section)} span[role=checkbox]`;
@@ -29,6 +30,7 @@ const menuOpen = (trigger: string): Step[] => [{ click: trigger }, { waitFor: "[
 const slider = `${demo("slider-basic")} [role=group]`;
 const meter = `${demo("meter-basic")} [role=meter]`;
 const collapsibleTrigger = `${demo("collapsible-basic")} button[data-kumo-part=default-trigger]`;
+const noCopy: Step = { evaluate: `document.querySelectorAll('${secret} [data-kumo-part=copy]').forEach((tab) => tab.remove())` };
 const noBubble: Step = { evaluate: `document.querySelectorAll('${demo("slider-basic")} [data-index] > span:has(output)').forEach((bubble) => bubble.remove())` };
 
 export default {
@@ -406,6 +408,45 @@ export default {
       replica: { url: "/fixture/autocomplete?specimen=Autocomplete" },
       parts: [{ name: "Input", reference: `${demo("autocomplete")} input >> nth=0`, replica: ".ui-autocomplete-input" }],
     },
+    ...[
+      { state: "rest", section: "input-with-label", specimen: "Field", message: { name: "Description", reference: "p", replica: ".ui-field-description" } },
+      { state: "error", section: "input-error-string", specimen: "FieldError", message: { name: "Error", reference: "div.text-kumo-danger", replica: ".ui-field-error" } },
+    ].map(({ state, section, specimen, message }) => ({
+      slug: "field",
+      state,
+      reference: page("input", ...reveal(section)),
+      replica: { url: `/fixture/field?specimen=${specimen}` },
+      parts: [
+        { name: "Field", reference: `${demo(section)} div.grid`, replica: ".ui-field" },
+        { name: "Label", reference: `${demo(section)} label`, replica: ".ui-field-label" },
+        { ...message, reference: `${demo(section)} ${message.reference}` },
+      ],
+    })),
+    {
+      slug: "field",
+      state: "switch",
+      reference: page("field", ...reveal("field-switch")),
+      replica: { url: "/fixture/field?specimen=FieldSwitch" },
+      parts: [
+        { name: "Item", reference: `${demo("field-switch")} div.grid`, replica: ".ui-field-item" },
+        { name: "Label", reference: `${demo("field-switch")} label`, replica: ".ui-field-label" },
+        { name: "Description", reference: `${demo("field-switch")} p`, replica: ".ui-field-description" },
+      ],
+    },
+    ...[
+      { state: "masked", act: () => [] },
+      { state: "masked-focus-visible", act: keyboard },
+      { state: "revealed", act: (selector: string): Step[] => [{ click: selector }, away, { wait: 300 }] },
+    ].map(({ state, act }) => ({
+      slug: "password-field",
+      state,
+      reference: page("sensitive-input", ...reveal("sensitive-input-controlled"), ...act(`${secret} [role=button]`), noCopy),
+      replica: { url: "/fixture/password-field?specimen=PasswordField", setup: act(".ui-password-field-toggle") },
+      parts: [
+        // Kumo pads the text inside the box, the replica the box itself. The text's position shows it either way.
+        { name: "Field", reference: `${secret} div:has(> input)`, replica: ".ui-password-field-input", frame: { replica: ".ui-password-field" }, ignore: ["padding-right"] },
+      ],
+    })),
     {
       slug: "fieldset",
       state: "rest",

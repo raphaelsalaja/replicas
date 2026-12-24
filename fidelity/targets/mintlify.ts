@@ -34,6 +34,16 @@ const open = (selector: string): Step[] => [{ click: selector }, { wait: 800 }, 
 const choose = (selector: string): Step[] => [{ click: selector }, { wait: 800 }, { click: '[role=option]' }, { wait: 800 }, ...open(selector)];
 const reveal = (selector: string): Step[] => [{ wait: 1500 }, { hover: selector }, { wait: 1000 }];
 
+const rightClick = (selector: string, state: string): Step[] => [
+  {
+    evaluate: `(() => { const trigger = document.querySelector(${JSON.stringify(selector)}); const { x, y } = trigger.getBoundingClientRect(); trigger.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: x + 10, clientY: y + 10, button: 2 })); })()`,
+  },
+  { waitFor: "[role=menu]" },
+  { wait: 600 },
+  ...still,
+  ...(state === "highlighted" ? [{ press: "ArrowDown" }, { press: "ArrowDown" }, { wait: 300 }] : []),
+];
+
 type Example = {
   slug: string;
   state?: string;
@@ -133,6 +143,20 @@ export default {
     example({ slug: "menu", state: "open", heading: "Icons and shortcuts", specimen: "Menu", real: item("menu-popup"), ours: ".ui-menu-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
     example({ slug: "menu", state: "checkbox", heading: "Checkbox items", specimen: "MenuCheckbox", real: item("menu-popup"), ours: ".ui-menu-popup", act: open, opener: { real: "button", ours: ".ui-button" } }),
     example({ slug: "menu", state: "highlighted", heading: "Icons and shortcuts", specimen: "Menu", real: item("menu-item", 1), ours: ".ui-menu-item >> nth=1", act: (selector) => [{ click: selector }, { wait: 600 }, { press: "ArrowDown" }, { press: "ArrowDown" }, { wait: 300 }], opener: { real: "button", ours: ".ui-button" } }),
+    // Mentha keeps room for a shortcut with a spacer after the label, not with padding.
+    ...["open", "highlighted"].map(
+      (state): Target => ({
+        slug: "context-menu",
+        state,
+        reference: { url: `${mentha}/context-menu`, setup: [hairline, stage, ...rightClick("main figure [data-component-item=context-menu-trigger]", state)] },
+        replica: { url: "/fixture/context-menu?specimen=ContextMenu", setup: rightClick(".ui-context-menu-trigger", state) },
+        parts: [
+          state === "open"
+            ? { name: "Popup", reference: item("context-menu-popup"), replica: ".ui-context-menu-popup" }
+            : { name: "Item", reference: item("context-menu-item", 1), replica: ".ui-menu-item >> nth=1", ignore: ["padding-right"] },
+        ],
+      }),
+    ),
     example({ slug: "toast", state: "open", heading: "With an action", specimen: "Toast", real: item("toast-card"), ours: ".ui-toast", ignore: moving, act: (selector) => [{ click: selector }, { wait: 900 }], opener: { real: "button", ours: ".ui-button" } }),
     example({ slug: "scroll-area", specimen: "ScrollArea", real: item("scroll-area"), ours: ".ui-scroll-area", act: point }),
     {

@@ -9,7 +9,7 @@
   "checkbox-group": { "source": "measured", "from": "the Checkbox group on mintlify.design/components/checkbox, light and dark" },
   "collapsible": { "source": "measured", "from": "the Collapsible on mintlify.design/components/collapsible, light and dark" },
   "combobox": { "source": "measured", "from": "the Combobox on mintlify.design/components/combobox, at rest, hovered, with keyboard focus and open, light and dark" },
-  "context-menu": { "source": "partial", "from": "the More actions dropdown on mintlify.com/docs/components/accordions, open and with an item highlighted, light and dark", "note": "Mentha has no component for this, so it keeps the values last measured on Mintlify's docs, and nothing compares it now." },
+  "context-menu": { "source": "measured", "from": "the Context menu on mintlify.design, open and with an item highlighted, light and dark" },
   "dialog": { "source": "measured", "from": "the Dialog on mintlify.design/components/dialog, open, light and dark" },
   "drawer": { "source": "measured", "from": "the Drawer on mintlify.design/components/drawer, open, light and dark" },
   "field": { "source": "measured", "from": "the labelled Input on mintlify.design/components/input, at rest and invalid, light and dark" },

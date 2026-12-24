@@ -8,10 +8,13 @@ import {
   Collapsible,
   Combobox,
   Dialog,
+  Field,
   Fieldset,
   Menu,
+  PasswordField,
   Popover,
   Select,
+  Switch,
   Tabs,
   Toast,
   Toolbar,
@@ -126,6 +129,41 @@ export const DialogSpecimen = () => (
 
 const channels = ["Email notifications", "SMS notifications", "Push notifications"];
 const row: CSSProperties = { display: "flex", alignItems: "flex-start", gap: 8, fontSize: 14, lineHeight: 1.5 };
+
+export const FieldSpecimen = () => (
+  <Field.Root style={{ width: "max-content" }}>
+    <Field.Label>Username</Field.Label>
+    <Field.Control placeholder="Choose a username" />
+    <Field.Description>3-20 characters, alphanumeric only</Field.Description>
+  </Field.Root>
+);
+
+export const FieldErrorSpecimen = () => (
+  <Field.Root invalid style={{ width: "max-content" }}>
+    <Field.Label>Email</Field.Label>
+    <Field.Control placeholder="you@example.com" defaultValue="invalid-email" />
+    <Field.Error match>Please enter a valid email address</Field.Error>
+  </Field.Root>
+);
+
+export const FieldSwitchSpecimen = () => (
+  <Field.Root style={{ width: "max-content" }}>
+    <Field.Item>
+      <Field.Label>
+        <Switch />
+        Email notifications
+      </Field.Label>
+      <Field.Description>Get an email when someone joins your team.</Field.Description>
+    </Field.Item>
+  </Field.Root>
+);
+
+export const PasswordFieldSpecimen = () => (
+  <PasswordField.Root defaultValue="my-secret-value" style={{ width: 320 }}>
+    <PasswordField.Input aria-label="Controlled Secret" />
+    <PasswordField.Toggle />
+  </PasswordField.Root>
+);
 
 export const FieldsetSpecimen = () => (
   <Fieldset.Root style={{ width: "max-content" }}>

@@ -583,6 +583,17 @@ export default {
       replica: { setup: [{ click: workspace }, { waitFor: ".ui-navigation-menu-popup" }, { wait: 800 }] },
       parts: navParts,
     },
+    ...["default", "disabled"].map((section) => ({
+      slug: "fieldset",
+      state: section === "default" ? "rest" : section,
+      reference: { url: `${geist}/fieldset` },
+      replica: { url: specimen("fieldset", section === "default" ? "Fieldset" : "FieldsetDisabled") },
+      parts: [
+        { name: "Fieldset", reference: `section:has(#${section}) [data-geist-fieldset]`, replica: ".ui-fieldset", ignore: ["marks", "width", "height", "display", "overflow", "row-gap", "column-gap", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited] },
+        { name: "Padding", reference: `section:has(#${section}) [data-geist-fieldset-content]`, replica: ".ui-fieldset", ignore: ["marks", "width", "height", "display", "box-shadow", "row-gap", "column-gap", "padding-bottom", ...radii, ...inherited] },
+        { name: "Legend", reference: `section:has(#${section}) [data-geist-fieldset] h4`, replica: ".ui-fieldset-legend" },
+      ],
+    })),
     {
       slug: "meter",
       state: "rest",

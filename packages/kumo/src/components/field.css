@@ -24,7 +24,6 @@
 
   .ui-field-item .ui-field-label {
     gap: 8px;
-    font-weight: 400;
     cursor: pointer;
   }
 
@@ -44,10 +43,6 @@
   .ui-field-item {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-
-    & .ui-field-description {
-      padding-left: 24px;
-    }
+    gap: 8px;
   }
 }

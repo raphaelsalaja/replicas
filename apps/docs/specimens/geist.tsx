@@ -10,6 +10,7 @@ import {
   Dialog,
   Drawer,
   Field,
+  Fieldset,
   Input,
   Menu,
   Meter,
@@ -279,6 +280,18 @@ export const FieldErrorSpecimen = () => (
     <Field.Control required placeholder="Enter email address..." />
     <Field.Error match="valueMissing">This email address is already in use.</Field.Error>
   </Field.Root>
+);
+
+export const FieldsetSpecimen = () => (
+  <Fieldset.Root style={{ width: 812 }}>
+    <Fieldset.Legend>Account Settings</Fieldset.Legend>
+  </Fieldset.Root>
+);
+
+export const FieldsetDisabledSpecimen = () => (
+  <Fieldset.Root disabled style={{ width: 812 }}>
+    <Fieldset.Legend>Transfer Project</Fieldset.Legend>
+  </Fieldset.Root>
 );
 
 export const ScrollAreaSpecimen = () => (
