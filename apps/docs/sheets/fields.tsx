@@ -172,7 +172,7 @@ const scrollArea: Sheet = () => (
       return (
         <ScrollArea.Root style={{ width: 200, height: down ? 140 : "auto" }}>
           <ScrollArea.Viewport>
-            <ScrollArea.Content style={{ minWidth: 0, width: down ? "auto" : 480, padding: 12 }}>
+            <ScrollArea.Content style={{ minWidth: 0, width: down ? "auto" : "max-content", padding: 12 }}>
               {down ? Array.from({ length: 10 }, (_, index) => <div key={index}>Row {index + 1}</div>) : lorem}
             </ScrollArea.Content>
           </ScrollArea.Viewport>

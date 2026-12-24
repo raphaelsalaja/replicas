@@ -1,7 +1,7 @@
 import { Panel } from "@/components/panel";
 import { PanelRows, PanelSection } from "@/components/panel-section";
 import { PanelTokens } from "@/components/panel-tokens";
-import { countMeasured } from "@/lib/fidelity";
+import { countSources } from "@/lib/fidelity";
 import { getFoundation, getTokens } from "@/lib/foundations";
 import { skillMarkdown, skillName } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
@@ -12,8 +12,8 @@ export const metadata = { title: { absolute: "Replicas" } };
 export default async function Overview({ params }: PageProps<"/[style]">) {
   const style = (await params).style as StyleId;
   const { name, url } = styles[style];
-  const [{ measured, total }, skill, { brand, typography }, { resolved }] = await Promise.all([
-    countMeasured(style),
+  const [{ measured, concepts, total }, skill, { brand, typography }, { resolved }] = await Promise.all([
+    countSources(style),
     skillMarkdown(style, siteUrl),
     getFoundation(style),
     getTokens(style),
@@ -44,6 +44,7 @@ export default async function Overview({ params }: PageProps<"/[style]">) {
             { label: "Source", value: <a href={url}>{url.replace(/^https:\/\/(www\.)?/, "")}</a> },
             { label: "Components", value: total },
             { label: "Fully Measured", value: measured },
+            { label: "Concepts", value: concepts },
           ]}
         />
       </PanelSection>

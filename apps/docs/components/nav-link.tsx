@@ -30,7 +30,7 @@ export function revealRow(row: HTMLElement | null | undefined) {
 const outline = (href: string, on: boolean) =>
   document.querySelector(`.canvas-frame[data-item="${href}"]`)?.toggleAttribute("data-pointed", on);
 
-function Layer({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
+function Layer({ href, icon, concept, children }: { href: string; icon: ReactNode; concept?: boolean; children: ReactNode }) {
   const path = useDocsPath();
   const active = path === href || (href.startsWith("/all/") && path.startsWith(`${href}/`));
   const ref = useRef<HTMLAnchorElement>(null);
@@ -53,6 +53,7 @@ function Layer({ href, icon, children }: { href: string; icon: ReactNode; childr
     >
       {icon}
       <span>{children}</span>
+      {concept && <span className="concept-tag">Concept</span>}
     </Link>
   );
 }
@@ -60,13 +61,13 @@ function Layer({ href, icon, children }: { href: string; icon: ReactNode; childr
 export function Layers({ components, foundations }: { components: NavItem[]; foundations: NavItem[] }) {
   const { style } = useStyle();
   const compared = useCompared();
-  const shown = compared ? components.map((item) => ({ ...item, href: item.href.replace("/components/", "/all/"), styles: undefined })) : components;
+  const shown = compared ? components.map((item) => ({ ...item, href: item.href.replace("/components/", "/all/"), styles: undefined, concepts: undefined })) : components;
   const layers = (items: NavItem[], icon: ReactNode) =>
     items
       .filter(({ styles }) => !styles || styles.includes(style))
-      .map(({ href, label }) => (
+      .map(({ href, label, concepts }) => (
         <li key={href}>
-          <Layer href={href} icon={icon}>
+          <Layer href={href} icon={icon} concept={concepts?.includes(style)}>
             {label}
           </Layer>
         </li>

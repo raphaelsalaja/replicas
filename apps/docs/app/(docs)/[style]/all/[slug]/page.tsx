@@ -4,7 +4,7 @@ import { Panel } from "@/components/panel";
 import { PanelSection } from "@/components/panel-section";
 import { StyleIcon } from "@/components/style-switcher";
 import { getComponent, getComponents } from "@/lib/docs";
-import { stylesWith } from "@/lib/fidelity";
+import { conceptsOf, stylesWith } from "@/lib/fidelity";
 import { defaultStyle, styleIds, styles } from "@/lib/styles";
 
 export const dynamicParams = false;
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[style]/all/[slug
 
 export default async function AllApps({ params }: PageProps<"/[style]/all/[slug]">) {
   const { slug } = await params;
-  const [{ title, subtitle }, apps] = await Promise.all([getComponent(slug), stylesWith(slug)]);
+  const [{ title, subtitle }, apps, concepts] = await Promise.all([getComponent(slug), stylesWith(slug), conceptsOf(slug)]);
   const lacking = styleIds.filter((id) => !apps.includes(id));
 
   return (
@@ -33,6 +33,7 @@ export default async function AllApps({ params }: PageProps<"/[style]/all/[slug]
               <Link href={`/all/${slug}/${id}`} prefetch={false}>
                 <StyleIcon id={id} />
                 {styles[id].name}
+                {concepts.includes(id) && <span className="concept-tag">Concept</span>}
               </Link>
             </li>
           ))}

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { getTokensUsed } from "@/lib/details";
 import { getComponent } from "@/lib/docs";
-import { hasComponent } from "@/lib/fidelity";
+import { getFidelity } from "@/lib/fidelity";
 import { axes, manifests } from "@/lib/manifests";
 import { componentMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
@@ -15,16 +15,17 @@ type ComponentDetailsProps = { style: StyleId; slug: string; aside: ReactNode };
 
 // What the right sidebar says about one style's component.
 export async function ComponentDetails({ style, slug, aside }: ComponentDetailsProps) {
-  const [{ title, docs }, prompt, has, tokens] = await Promise.all([
+  const [{ title, docs }, prompt, fidelity, tokens] = await Promise.all([
     getComponent(slug),
     componentMarkdown(style, slug, siteUrl),
-    hasComponent(style, slug),
+    getFidelity(style, slug),
     getTokensUsed(style, slug),
   ]);
 
-  if (!has)
+  if (!fidelity)
     return <Panel style={style} title={title} aside={aside} note={`${styles[style].name} has no ${title}. Pick a style that has one.`} />;
 
+  const concept = fidelity.source === "concept";
   const list = (values: string[]) => values.map((value) => titleCase(value.replace(/([a-z])([A-Z])/g, "$1-$2"))).join(", ");
   const features = manifests[style][slug]?.features ?? [];
   const properties = [
@@ -37,10 +38,11 @@ export async function ComponentDetails({ style, slug, aside }: ComponentDetailsP
       style={style}
       title={title}
       aside={aside}
+      concept={concept}
       actions={{
         page: `/components/${slug}`,
         source: `/components/${slug}.md?style=${style}`,
-        task: `Build a ${title} in this project that looks and behaves like {app}'s.`,
+        task: concept ? `Build a ${title} in this project in {app}'s style.` : `Build a ${title} in this project that looks and behaves like {app}'s.`,
         text: prompt,
         origin: siteUrl,
         links: docs ? [{ href: docs, label: "ui-sdk Docs" }] : [],

@@ -50,7 +50,12 @@ export default async function StyleLayout({ children, params }: LayoutProps<"/[s
         }
         panel={children}
         catalog={components}
-        components={own.map(({ slug, title, subtitle }) => ({ slug, title, subtitle }))}
+        components={own.map(({ slug, title, subtitle }) => ({
+          slug,
+          title,
+          subtitle,
+          concept: components.find(({ href }) => href === `/components/${slug}`)?.concepts?.includes(style),
+        }))}
         foundations={
           <>
             <FoundationFrame slug="brand" data={{ brand, families: typography.families, identity: brands[style] }} />

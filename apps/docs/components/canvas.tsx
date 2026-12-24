@@ -30,9 +30,9 @@ const Parts = createParts(canvas, {
 });
 
 // The address of the page a frame belongs to is also what the canvas knows it by.
-type CanvasFrameProps = { href: string; title: string; icon?: ReactNode; children: ReactNode };
+type CanvasFrameProps = { href: string; title: string; icon?: ReactNode; concept?: boolean; children: ReactNode };
 
-export function CanvasFrame({ href, title, icon, children }: CanvasFrameProps) {
+export function CanvasFrame({ href, title, icon, concept, children }: CanvasFrameProps) {
   const id = useId();
   const current = useDocsPath() === href;
   const component = !href.startsWith("/foundations/");
@@ -49,6 +49,7 @@ export function CanvasFrame({ href, title, icon, children }: CanvasFrameProps) {
         <Link href={href} prefetch={false} aria-current={current ? "page" : undefined}>
           {icon ?? (component ? <ComponentIcon /> : <FrameIcon />)}
           {title}
+          {concept && <span className="concept-tag">Concept</span>}
         </Link>
       </Parts.Label>
       {children}
@@ -80,7 +81,7 @@ export function Canvas({ search, nav, panel, components, catalog, foundations }:
   const router = useRouter();
   const path = useDocsPath();
   const compared = useCompared();
-  const apps = catalog.find(({ href }) => href === `/components/${compared}`)?.styles ?? [];
+  const { styles: apps = [], concepts = [] } = catalog.find(({ href }) => href === `/components/${compared}`) ?? {};
   const [open, setOpen] = useState(!hidden);
 
   // Another frame was opened, so a version picked in the last one is let go.
@@ -124,7 +125,7 @@ export function Canvas({ search, nav, panel, components, catalog, foundations }:
                 <Parts.World className="canvas-world">
                   <div className="canvas-grid" data-grid="">
                     {compared ? (
-                      <ComparedFrames slug={compared} apps={apps} />
+                      <ComparedFrames slug={compared} apps={apps} concepts={concepts} />
                     ) : (
                       components.map((component) => <ComponentFrame key={component.slug} {...component} />)
                     )}

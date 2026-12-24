@@ -2,11 +2,12 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getBrands } from "./brand";
 import { getComponent, getComponents, getDemoCode, getStyleComponents } from "./docs";
-import { describeFidelity, getFidelity, hasComponent, stylesWith } from "./fidelity";
+import { conceptsOf, describeFidelity, getAllFidelity, getFidelity, hasComponent, stylesWith } from "./fidelity";
+import { conceptNote } from "./concept";
 import { type FoundationSlug, foundationPages } from "./foundation-pages";
 import { getFoundation, getTokens, type Token } from "./foundations";
 import { axes } from "./manifests";
-import { type StyleId, styleIds, styles } from "./styles";
+import { type StyleId, styles } from "./styles";
 
 const packages = path.join(process.cwd(), "..", "..", "packages");
 const read = (...parts: string[]) => readFile(path.join(packages, ...parts), "utf8").catch(() => undefined);
@@ -26,8 +27,8 @@ function tokenTable(tokens: Token[]) {
   ].join("\n");
 }
 
-const intro = (style: StyleId) =>
-  `Measured from the running ${styles[style].name} app (${host(styles[style].url)}). Keep every value exact. Map the tokens onto the project's own theme variables instead of hard-coding them.`;
+const exact = "Keep every value exact. Map the tokens onto the project's own theme variables instead of hard-coding them.";
+const intro = (style: StyleId) => `Measured from the running ${styles[style].name} app (${host(styles[style].url)}). ${exact}`;
 
 async function missingMarkdown(style: StyleId, slug: string, origin: string) {
   const [{ title }, others] = await Promise.all([getComponent(slug), stylesWith(slug)]);
@@ -57,7 +58,9 @@ export async function componentMarkdown(style: StyleId, slug: string, origin: st
   return [
     `# ${name} ${title}`,
     subtitle,
-    `Build a ${title} in this project that looks and behaves like ${name}'s. ${intro(style)} ${behaviour}`,
+    fidelity?.source === "concept"
+      ? `Build a ${title} in this project in ${name}'s style. ${conceptNote(style, title)} Its tokens are measured from the app, its layout isn't. ${exact} ${behaviour}`
+      : `Build a ${title} in this project that looks and behaves like ${name}'s. ${intro(style)} ${behaviour}`,
     fidelity && `Fidelity: ${describeFidelity(fidelity)}`,
     variants.length && ["## Variants", variants.map(({ prop, values }) => `- \`${prop}\`: ${values.map((value) => `\`${value}\``).join(", ")}`).join("\n")].join("\n\n"),
     ["## Tokens", tokenTable(tokens.filter((token) => used.has(token.name)).map(resolved))].join("\n\n"),
@@ -146,10 +149,11 @@ export async function foundationMarkdown(style: StyleId, slug: FoundationSlug) {
 
 export async function skillMarkdown(style: StyleId, origin: string) {
   const { name, url } = styles[style];
-  const [tokens, brand, components] = await Promise.all([
+  const [tokens, brand, components, fidelity] = await Promise.all([
     read(style, "src", "tokens.css"),
     getBrands().then((brands) => brands[style]),
     getStyleComponents(style),
+    getAllFidelity(style),
   ]);
 
   return [
@@ -182,7 +186,9 @@ export async function skillMarkdown(style: StyleId, origin: string) {
     tokens && ["## Tokens", fence("css", tokens)].join("\n\n"),
     [
       "## Components",
-      components.map(({ slug, title }) => `- [${title}](${markdownUrl(origin, `/components/${slug}`, style)})`).join("\n"),
+      components
+        .map(({ slug, title }) => `- [${title}](${markdownUrl(origin, `/components/${slug}`, style)})${fidelity[slug].source === "concept" ? ` (concept, not in ${name})` : ""}`)
+        .join("\n"),
     ].join("\n\n"),
   ]
     .filter(Boolean)
@@ -192,7 +198,7 @@ export async function skillMarkdown(style: StyleId, origin: string) {
 export async function quickStartMarkdown(origin: string) {
   return [
     "# Replicas",
-    "Interface styles rebuilt from real apps and written for agents. Each style is measured from the running app: tokens, type, radius, shadows and the CSS of every component. Nothing to install. Hand your agent the parts it needs.",
+    "Interface styles rebuilt from real apps and written for agents. Each style is measured from the running app: tokens, type, radius, shadows and the CSS of every component. A component its app lacks is a concept, designed in that style and marked as one. Nothing to install. Hand your agent the parts it needs.",
     "## Prompts",
     `Every component page has a prompt with that component's tokens, CSS and structure for the chosen style. Its Markdown lives at the same path with \`.md\` and a \`style\` parameter, for example ${markdownUrl(origin, "/components/menu", "linear")}.`,
     "## Skills",
@@ -207,11 +213,11 @@ export async function quickStartMarkdown(origin: string) {
 
 export async function llmsTxt(origin: string) {
   const components = await getComponents();
-  const having = await Promise.all(components.map(({ slug }) => stylesWith(slug)));
+  const concepts = await Promise.all(components.map(({ slug }) => conceptsOf(slug)));
   const ids = Object.keys(styles) as StyleId[];
   return [
     "# Replicas",
-    "> Interface styles rebuilt from real apps, written for agents. Every page below is Markdown. Add `?style=<id>` to foundations and component pages to pick a style. A style only has the components its app has.",
+    "> Interface styles rebuilt from real apps, written for agents. Every page below is Markdown. Add `?style=<id>` to foundations and component pages to pick a style. A component its app lacks is a concept: designed in that style, not copied from the app.",
     `Styles: ${ids.map((style) => `\`${style}\` (${styles[style].name})`).join(", ")}.`,
     ["## Skills", ids.map((style) => `- [${styles[style].name}](${origin}/skills/${style}/SKILL.md): the whole ${styles[style].name} style as a skill`).join("\n")].join("\n\n"),
     ["## Overview", `- [Quick Start](${markdownUrl(origin, "/overview/quick-start")})`].join("\n\n"),
@@ -225,7 +231,7 @@ export async function llmsTxt(origin: string) {
       "## Components",
       components
         .map(({ slug, title, subtitle }, index) => {
-          const only = having[index].length < styleIds.length ? ` Only in ${having[index].join(", ")}.` : "";
+          const only = concepts[index].length ? ` A concept in ${concepts[index].join(", ")}.` : "";
           return `- [${title}](${markdownUrl(origin, `/components/${slug}`)}): ${subtitle}${only}`;
         })
         .join("\n"),

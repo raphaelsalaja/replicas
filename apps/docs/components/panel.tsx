@@ -13,12 +13,12 @@ import { StyleIcon } from "./style-switcher";
 import { VersionDetails } from "./version-details";
 
 // `style` is for a page about another style than the one the canvas shows.
-type PanelProps = { style?: StyleId; icon?: boolean; title: string; aside?: ReactNode; note?: ReactNode; actions?: Omit<PageActionsProps, "style">; children?: ReactNode };
+type PanelProps = { style?: StyleId; icon?: boolean; title: string; aside?: ReactNode; note?: ReactNode; concept?: boolean; actions?: Omit<PageActionsProps, "style">; children?: ReactNode };
 
 // Each selection is its own page, so the tab someone chose is kept for the next one.
 let chosen = "design";
 
-export function Panel({ style: own, icon = true, title, aside, note, actions: page, children }: PanelProps) {
+export function Panel({ style: own, icon = true, title, aside, note, concept, actions: page, children }: PanelProps) {
   const { style: shown } = useStyle();
   const style = own ?? shown;
   const [tab, setTab] = useState(chosen);
@@ -33,9 +33,9 @@ export function Panel({ style: own, icon = true, title, aside, note, actions: pa
   // With one version picked, that is all the prompt is about.
   const actions = useMemo(() => {
     if (!page) return undefined;
-    const text = version ? versionPrompt(version, title, `${page.origin}${page.source}`) : page.text;
+    const text = version ? versionPrompt(version, title, `${page.origin}${page.source}`, concept) : page.text;
     return { ...page, style, text };
-  }, [page, style, title, version]);
+  }, [page, style, title, version, concept]);
 
   useEffect(() => setPageActions(actions), [actions]);
 

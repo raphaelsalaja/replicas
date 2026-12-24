@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useMemo } from "react";
+import { conceptNote } from "@/lib/concept";
 import { type StyleId, styles } from "@/lib/styles";
 import { drawSheet } from "@/sheets";
 import { CanvasFrame } from "./canvas";
@@ -28,19 +29,20 @@ function Body({ item, style, compact, children }: BodyProps) {
   );
 }
 
-export type ComponentFrameProps = { slug: string; title: string; subtitle: string };
+export type ComponentFrameProps = { slug: string; title: string; subtitle: string; concept?: boolean };
 
 // Laid out like a component page in a Figma kit: every state in dashed grids, then the component working in both themes.
-export function ComponentFrame({ slug, title, subtitle }: ComponentFrameProps) {
+export function ComponentFrame({ slug, title, subtitle, concept }: ComponentFrameProps) {
   const { style } = useStyle();
   const item = `/components/${slug}`;
 
   return (
-    <CanvasFrame href={item} title={title}>
+    <CanvasFrame href={item} title={title} concept={concept}>
       <Body item={item} style={style}>
         <header className="frame-head">
           <h3>{title}</h3>
           <p>{subtitle}</p>
+          {concept && <p>{conceptNote(style, title)}</p>}
         </header>
         <div className="frame-grids">{drawSheet(style, slug)}</div>
         <div className="frame-demo">
@@ -58,7 +60,7 @@ export function ComponentFrame({ slug, title, subtitle }: ComponentFrameProps) {
 }
 
 // One component as every app draws it. Their states are left to the app's own page, so they can all be seen at once.
-export function ComparedFrames({ slug, apps }: { slug: string; apps: StyleId[] }) {
+export function ComparedFrames({ slug, apps, concepts }: { slug: string; apps: StyleId[]; concepts: StyleId[] }) {
   return (
     <>
       {apps.map((style) => (
@@ -67,7 +69,7 @@ export function ComparedFrames({ slug, apps }: { slug: string; apps: StyleId[] }
       {apps.map((style) => {
         const item = `/all/${slug}/${style}`;
         return (
-          <CanvasFrame key={style} href={item} title={styles[style].name} icon={<StyleIcon id={style} />}>
+          <CanvasFrame key={style} href={item} title={styles[style].name} icon={<StyleIcon id={style} />} concept={concepts.includes(style)}>
             <Body item={item} style={style} compact>
               <div className="frame-grids">{drawSheet(style, slug)}</div>
             </Body>
