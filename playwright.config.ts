@@ -32,6 +32,6 @@ export default defineConfig({
         url: "http://localhost:3000",
         reuseExistingServer: !process.env.CI,
         stdout: "pipe",
-        timeout: 300_000,
+        timeout: 600_000,
       },
 });
