@@ -98,6 +98,8 @@ pnpm fidelity:reference geist   # capture references from the real web app
 pnpm fidelity:check geist       # capture the replica and list every value that differs
 ```
 
+Set `FIDELITY_URL` to check against docs on another port, such as `FIDELITY_URL=http://localhost:3012 pnpm fidelity`. The suites then use that server and start none of their own.
+
 `FIDELITY_WORKERS` sets how many pages are captured at once (4 by default for `fidelity:reference`, 6 for `fidelity:check`).
 
 `fidelity:check` takes any number of slugs after the style. In place of one style it takes several, such as `geist,clerk`, or `all`. It prints only what differs, then how many failed and how many passed with a picture that differs. `fidelity:reference` and `fidelity:desktop` take an optional slug and state, such as `pnpm fidelity:reference geist button primary-focus-visible`, to recapture one target without rewriting the rest.
