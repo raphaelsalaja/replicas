@@ -11,7 +11,7 @@ async function inline(file: string): Promise<string> {
     const body = local ? await inline(path.resolve(path.dirname(file), target)) : "";
     css = css.replace(statement, () => body);
   }
-  return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n");
+  return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s+/g, "\n");
 }
 
 function blocks(css: string): string[] {
