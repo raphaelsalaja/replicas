@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "incremental": true,
+    "typeRoots": ["../apps/docs/node_modules/@types"],
+    "types": ["node"]
+  },
+  "include": ["**/*.ts", "../visual/*.ts", "../playwright.config.ts"]
+}

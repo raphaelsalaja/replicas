@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "pnpm --filter docs dev",
     "build": "pnpm --filter docs build",
+    "typecheck": "pnpm --filter docs typecheck",
     "check:contract": "node scripts/check-contract.mjs",
     "visual": "playwright test --project visual",
     "visual:update": "playwright test --project visual --update-snapshots",

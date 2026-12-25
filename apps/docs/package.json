@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p ../../fidelity"
   },
   "dependencies": {
     "@replicas/aave": "workspace:*",
