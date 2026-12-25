@@ -16,7 +16,7 @@ function load(key: string, factory: () => Promise<Module>, name: string) {
 }
 
 export function LazyDemo({ slug }: { slug: string }) {
-  const Component = load(slug, () => import(`../demos/${slug}.tsx`), "default");
+  const Component = load(slug, async () => (await import("./demos")).demos[`../demos/${slug}.tsx`], "default");
   return (
     <Suspense>
       <Component />
