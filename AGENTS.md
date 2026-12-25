@@ -10,7 +10,7 @@ Before using ui-sdk, follow the `ui-sdk` skill. `@ui-sdk/react` isn't installed 
 
 - The shell is zsh. One glob that matches nothing aborts the whole command line, so never leave one unquoted. Quote patterns and paths with brackets: `--include='*.ts'`, `'apps/docs/app/(docs)/[style]/page.tsx'`.
 - To list files, use `git ls-files 'packages/*/src/*.css'` instead of `ls` with a glob. To search, use `git grep -n <pattern> -- '*.ts' '*.css'`. Both skip `node_modules` and other sessions' worktrees.
-- Python has no PIL or numpy. Measure images with `magick`, or in Node with `pngjs` and `pixelmatch` from the root.
+- Python has no PIL or numpy. Measure images with `magick`, or in Node with `pngjs` from the root.
 
 ## Commits
 
