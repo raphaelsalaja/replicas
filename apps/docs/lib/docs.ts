@@ -16,6 +16,15 @@ export type ComponentDoc = {
   docs?: string;
 };
 
+// What ui-sdk calls a component that has another name here.
+const sdkNames: Record<string, string> = {
+  "number-field": "number-input",
+  "otp-field": "otp-input",
+  "password-field": "password-input",
+  "preview-card": "hover-card",
+  "radio-group": "radio",
+};
+
 // Components ui-sdk has no page of its own for.
 const subtitles: Record<string, string> = {
   badge: "A small status label for counts, states and categories.",
@@ -23,11 +32,6 @@ const subtitles: Record<string, string> = {
   "context-menu": "Open a menu of actions at the pointer on right click or long press.",
   fieldset: "Group related fields under one legend.",
   form: "Collect fields, check them together and show what needs fixing.",
-  "number-field": "Enter a number by typing, stepping or dragging its label.",
-  "otp-field": "Enter a one-time code, one character to a box.",
-  "password-field": "A password input with a button that shows and hides what's typed.",
-  "preview-card": "Show a preview of a link when it is hovered or focused.",
-  "radio-group": "Choose one option from a short list.",
   "toggle-group": "Share one value across a set of toggle buttons.",
 };
 
@@ -57,7 +61,7 @@ async function loadComponents(): Promise<ComponentDoc[]> {
   const slugs = files.map((file) => file.slice(0, -4));
   const docs = await Promise.all(
     slugs.map(async (slug) => {
-      const sdk = await fromSdk(slug);
+      const sdk = await fromSdk(sdkNames[slug] ?? slug);
       return {
         slug,
         title: titleCase(slug),
