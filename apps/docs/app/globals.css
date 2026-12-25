@@ -98,7 +98,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-:is(
+:where(
     .tool,
     .field,
     .side-row,
