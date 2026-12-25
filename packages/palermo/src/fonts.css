@@ -1,5 +1,3 @@
-@import "@fontsource-variable/geist-mono";
-
 /* The -latin file is cut from the full one by scripts/subset-fonts.sh. */
 @font-face {
   font-family: "Profound Inter";
