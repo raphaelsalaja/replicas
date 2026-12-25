@@ -49,6 +49,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
   const scroll = useRef<number>(undefined);
 
   // The address is the same in every style, so the server reads the cookie and the page is fetched again.
+  // Links to these pages need `prefetch={false}`: Next keeps the old style's route, and prefetching it never ends.
   const setStyle = (next: StyleId, href?: string) => {
     if (next === style && !href) return;
     document.cookie = `style=${next}; path=/; max-age=31536000; samesite=lax`;

@@ -209,7 +209,7 @@ const MotionLink = ({ slug, className, children }: { slug: string; className?: s
   slug === "base" ? (
     <span className={className}>{children}</span>
   ) : (
-    <Link className={className} href={`/components/${slug}`}>
+    <Link className={className} href={`/components/${slug}`} prefetch={false}>
       {children}
     </Link>
   );

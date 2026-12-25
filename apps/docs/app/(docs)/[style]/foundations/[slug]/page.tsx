@@ -24,7 +24,7 @@ export default async function FoundationPage({ params }: PageProps<"/[style]/fou
   return (
     <Panel
       title={title}
-      aside={<Link href="/">View All</Link>}
+      aside={<Link href="/" prefetch={false}>View All</Link>}
       note={subtitle}
       actions={{
         page: `/foundations/${slug}`,

@@ -26,7 +26,7 @@ export default async function ComponentPage({ params }: PageProps<"/[style]/comp
       aside={
         <>
           <Link href={`/all/${slug}`}>Compare</Link>
-          <Link className="narrow-only" href="/">
+          <Link className="narrow-only" href="/" prefetch={false}>
             View All
           </Link>
         </>
