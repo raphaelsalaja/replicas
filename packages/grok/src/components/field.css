@@ -22,10 +22,6 @@
     }
   }
 
-  .ui-field-item .ui-field-label {
-    color: var(--grok-text-primary);
-  }
-
   .ui-field-description {
     margin: 0;
     color: var(--grok-text-chrome);
