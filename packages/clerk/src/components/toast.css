@@ -15,7 +15,7 @@
     --shrink: calc(1 - var(--scale));
     --height: var(--toast-front-height, var(--toast-height));
     --offset-y: calc(
-      var(--toast-offset) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-y)
+      var(--toast-offset) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-y, 0px)
     );
     box-sizing: border-box;
     position: absolute;
@@ -36,9 +36,9 @@
     user-select: none;
     outline: 0;
     transform-origin: bottom center;
-    transform: translateX(var(--toast-swipe-x))
+    transform: translateX(var(--toast-swipe-x, 0px))
       translateY(
-        calc(var(--toast-swipe-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
+        calc(var(--toast-swipe-y, 0px) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))
       )
       scale(var(--scale));
     transition:
@@ -57,7 +57,7 @@
 
     &[data-expanded] {
       height: var(--toast-height);
-      transform: translateX(var(--toast-swipe-x)) translateY(var(--offset-y));
+      transform: translateX(var(--toast-swipe-x, 0px)) translateY(var(--offset-y));
     }
 
     &[data-starting-style],
@@ -73,11 +73,11 @@
       opacity: 0;
 
       &[data-swipe-direction="down"] {
-        transform: translateY(calc(var(--toast-swipe-y) + 100% + 16px));
+        transform: translateY(calc(var(--toast-swipe-y, 0px) + 100% + 16px));
       }
 
       &[data-swipe-direction="right"] {
-        transform: translateX(calc(var(--toast-swipe-x) + 100% + 16px)) translateY(var(--offset-y));
+        transform: translateX(calc(var(--toast-swipe-x, 0px) + 100% + 16px)) translateY(var(--offset-y));
       }
     }
 

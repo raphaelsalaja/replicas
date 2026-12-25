@@ -12,7 +12,7 @@
     --gap: 8px;
     --toast-ring: lch(0% 0 0 / 0.088);
     --offset-y: calc(
-      var(--toast-offset) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-y)
+      var(--toast-offset) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-y, 0px)
     );
     box-sizing: border-box;
     position: absolute;
@@ -31,7 +31,7 @@
     -webkit-font-smoothing: antialiased;
     cursor: default;
     user-select: none;
-    transform: translateX(var(--toast-swipe-x)) translateY(var(--offset-y));
+    transform: translateX(var(--toast-swipe-x, 0px)) translateY(var(--offset-y));
     transition:
       transform var(--duration-toast) ease,
       opacity var(--duration-toast) ease,
@@ -75,11 +75,11 @@
       }
 
       &[data-swipe-direction="down"] {
-        transform: translateY(calc(var(--toast-swipe-y) + 100% + 16px));
+        transform: translateY(calc(var(--toast-swipe-y, 0px) + 100% + 16px));
       }
 
       &[data-swipe-direction="right"] {
-        transform: translateX(calc(var(--toast-swipe-x) + 100% + 16px)) translateY(var(--offset-y));
+        transform: translateX(calc(var(--toast-swipe-x, 0px) + 100% + 16px)) translateY(var(--offset-y));
       }
     }
 
