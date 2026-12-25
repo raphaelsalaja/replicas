@@ -230,6 +230,8 @@
   --color-elevation-80: #272c34;
 
   --color-text-emphasized: var(--color-neutral-1000);
+  --color-text-legacy: var(--color-text-subdued);
+  --color-text-legacy-hovered: var(--color-text);
   --color-text-on-action-primary: var(--color-neutral-900);
   --color-text-on-action-primary-pressed: var(--color-neutral-900);
 
@@ -264,6 +266,7 @@
   --shadow-form: 0 1px 1px 0 rgba(0, 0, 0, 0.32);
   --shadow-form-pressed: 0 -1px 1px 0 rgba(0, 0, 0, 0.32);
   --shadow-focus: 0 0 0 4px rgba(43, 157, 246, 0.36);
+  --shadow-legacy-keyline: 0 0 0 1px var(--color-border);
 
   --surface-bg: var(--color-elevation-40);
   --dialog-bg: var(--color-elevation-20);
