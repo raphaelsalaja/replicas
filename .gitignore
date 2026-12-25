@@ -5,3 +5,6 @@ next-env.d.ts
 .DS_Store
 .match
 fidelity/references/**/*.png
+.claude/*
+!.claude/settings.json
+!.claude/skills
