@@ -53,6 +53,4 @@ export const hasFeature = (style: StyleId, slug: string, feature: string) =>
 
 export const anchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-const plurals: Record<string, string> = { variant: "Variants", size: "Sizes", shape: "Shapes", tone: "Tones" };
-
-export const axisTitle = (prop: string) => plurals[prop] ?? `${prop[0].toUpperCase()}${prop.slice(1)}s`;
+export const axisTitle = (prop: string) => `${prop[0].toUpperCase()}${prop.slice(1)}s`;

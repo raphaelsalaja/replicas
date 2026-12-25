@@ -7,7 +7,7 @@ import { titleCase } from "./title-case";
 const uiSrc = path.join(process.cwd(), "../../packages/ui/src");
 const sdkDocs = path.join(process.cwd(), "node_modules/@ui-sdk/react/docs/components");
 // Shared helpers, not components.
-const skipped = new Set(["portal.tsx", "utils.tsx", "items.tsx", "popup.tsx"]);
+const skipped = new Set(["portal.tsx", "items.tsx"]);
 
 export type ComponentDoc = {
   slug: string;
@@ -35,9 +35,8 @@ async function fromSdk(slug: string) {
   const file = path.join(sdkDocs, `${slug}.md`);
   const md = await readFile(file, "utf8").catch(() => "");
   if (!md) return undefined;
-  const title = md.match(/^# (.+)$/m)?.[1] ?? titleCase(slug);
   const subtitle = md.split("\n").find((line) => line.trim() && !line.startsWith("#") && !line.startsWith("```"))?.trim() ?? "";
-  return { title, subtitle, docs: `https://ui-sdk.dev/docs/components/${slug}` };
+  return { subtitle, docs: `https://ui-sdk.dev/docs/components/${slug}` };
 }
 
 let components: Promise<ComponentDoc[]> | undefined;
@@ -61,7 +60,7 @@ async function loadComponents(): Promise<ComponentDoc[]> {
       const sdk = await fromSdk(slug);
       return {
         slug,
-        title: sdk?.title ?? titleCase(slug),
+        title: titleCase(slug),
         subtitle: sdk?.subtitle ?? subtitles[slug] ?? "",
         docs: sdk?.docs,
       };

@@ -1,10 +1,11 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useRef } from "react";
 import { toJsx } from "@/lib/jsx";
 import { cssOf, getVersion, pickVersion, usePickedVersion } from "@/lib/version";
 import { useFrame } from "./frame-context";
 import { useDev } from "./inspector";
+import { useCopied } from "./use-copied";
 
 type CellProps = { id: string; title: string; labels?: string[]; code: ReactNode; children: ReactNode };
 
@@ -14,23 +15,14 @@ export function Cell({ id: key, title, labels = [], code, children }: CellProps)
   const { dev } = useDev();
   const id = `${item}#${key}`;
   const picked = usePickedVersion(id);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy: write } = useCopied();
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 1500);
-    return () => clearTimeout(timer);
-  }, [copied]);
-
-  const copy = async () => {
+  const copy = () => {
     const jsx = typeof code === "string" ? code : toJsx(code);
     if (ref.current && getVersion()?.id !== id) pickVersion({ id, item, style, title, labels, code: jsx, css: cssOf(ref.current, style) });
     // A browser can refuse the clipboard. The code still shows in the sidebar, with its own Copy.
-    await navigator.clipboard.writeText(jsx).then(
-      () => setCopied(true),
-      () => {},
-    );
+    write(jsx);
   };
 
   return (
@@ -50,7 +42,7 @@ export function Cell({ id: key, title, labels = [], code, children }: CellProps)
             if (event.detail === 0 || !matchMedia("(min-width: 64rem)").matches) copy();
           }}
         >
-          <span role="status">{copied ? "Copied" : "Copy"}</span>
+          <span role="status">{copied ?? "Copy"}</span>
         </button>
       )}
     </>

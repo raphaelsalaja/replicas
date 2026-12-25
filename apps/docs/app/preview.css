@@ -16,12 +16,6 @@
   touch-action: manipulation;
 }
 
-/* Components wrap the way their style says, not the way the docs' prose does. */
-.preview,
-.style-scope {
-  text-wrap: wrap;
-}
-
 .style-scope {
   border-radius: var(--docs-radius-lg);
   box-shadow: 0 0 0 1px var(--docs-border);

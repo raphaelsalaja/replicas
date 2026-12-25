@@ -2,7 +2,7 @@
 
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
-import { type StyleId, styles } from "@/lib/styles";
+import { host, type StyleId, styles } from "@/lib/styles";
 import { useVersion, versionPrompt } from "@/lib/version";
 import { type PageActionsProps, setPageActions } from "./agent-actions";
 import { ZoomLevel } from "./canvas";
@@ -64,7 +64,7 @@ export function Panel({ style: own, icon = true, title, aside, note, concept, ac
       </div>
       <header className="panel-title">
         {icon && (
-          <a className="panel-source" href={url} aria-label={`Open ${name}`} title={url.replace(/^https:\/\/(www\.)?/, "")}>
+          <a className="panel-source" href={url} aria-label={`Open ${name}`} title={host(url)}>
             <StyleIcon id={style} />
           </a>
         )}

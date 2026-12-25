@@ -88,15 +88,12 @@ export function InspectorProvider({ children }: { children: (inspector: Inspecto
     setHovered(undefined);
   }, []);
 
-  const open = useCallback(
-    (el: Element) => {
-      if (!(el instanceof HTMLElement)) return;
-      over.current = undefined;
-      setHovered(undefined);
-      setPicked({ el, item: el.closest<HTMLElement>("[data-item]")?.dataset.item, box: measure(el), details: inspect(el, styleOf(el)) });
-    },
-    [],
-  );
+  const open = (el: Element) => {
+    if (!(el instanceof HTMLElement)) return;
+    over.current = undefined;
+    setHovered(undefined);
+    setPicked({ el, item: el.closest<HTMLElement>("[data-item]")?.dataset.item, box: measure(el), details: inspect(el, styleOf(el)) });
+  };
 
   const frameOf = (target: EventTarget) => (target as Element).closest?.(".canvas-frame[data-component]");
 

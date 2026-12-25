@@ -17,7 +17,7 @@ const Context = createContext<StyleContext | null>(null);
 
 const subscribe = (callback: () => void) => {
   const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, { attributeFilter: ["data-theme-choice"] });
+  observer.observe(document.documentElement, { attributeFilter: ["data-theme-choice", "data-theme"] });
   return () => observer.disconnect();
 };
 
@@ -34,15 +34,9 @@ const withoutTransitions = (change: () => void) => {
   requestAnimationFrame(() => requestAnimationFrame(() => style.remove()));
 };
 
-const subscribeTheme = (callback: () => void) => {
-  const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  return () => observer.disconnect();
-};
-
 export const useTheme = () =>
   useSyncExternalStore(
-    subscribeTheme,
+    subscribe,
     () => document.documentElement.dataset.theme,
     () => undefined,
   );
@@ -65,7 +59,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
 
   // Next scrolls to the top because it sees a new page. This runs after that and before the browser paints.
   useLayoutEffect(() => {
-    if (style && scroll.current !== undefined) window.scrollTo({ top: scroll.current, behavior: "instant" });
+    if (scroll.current !== undefined) window.scrollTo({ top: scroll.current, behavior: "instant" });
     scroll.current = undefined;
   }, [style]);
 

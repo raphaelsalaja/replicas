@@ -1,9 +1,10 @@
 "use client";
 
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
-import { useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { type StyleId, styles } from "@/lib/styles";
 import { ChevronDownIcon } from "./icons";
+import { useCopied } from "./use-copied";
 
 const LIMIT = 9000;
 
@@ -56,19 +57,13 @@ export function ToolbarActions() {
 }
 
 function PageActions({ style, page, source, task, text, origin, links = [], install }: PageActionsProps) {
-  const [copied, setCopied] = useState<string | null>(null);
+  const { copied, copy } = useCopied();
   const instruction = `${task.replace("{app}", styles[style].name)} Follow the spec at ${origin}${source}`;
   const prompt = encodeURIComponent(text).length <= LIMIT ? text : instruction;
 
-  const copy = async (value: string, label: string) => {
-    await navigator.clipboard.writeText(value);
-    setCopied(label);
-    setTimeout(() => setCopied(null), 1500);
-  };
-
   return (
     <div className="toolbar-actions">
-      <button type="button" className="copy-button" onClick={() => copy(text, "Copied")}>
+      <button type="button" className="copy-button" onClick={() => copy(text)}>
         <span className="copy-label" data-copied={copied ? "" : undefined}>
           <span>Copy Prompt</span>
           {copied && <span>{copied}</span>}
