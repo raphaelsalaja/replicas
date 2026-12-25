@@ -82,7 +82,7 @@ type CanvasProps = {
   panel: ReactNode;
   components: ComponentFrameProps[];
   catalog: NavItem[];
-  foundations: ReactNode;
+  foundations?: ReactNode;
 };
 
 export function Canvas({ search, nav, panel, components, catalog, foundations }: CanvasProps) {
