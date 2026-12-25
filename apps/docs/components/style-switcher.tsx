@@ -17,8 +17,9 @@ export function StyleIcon({ id }: { id: StyleId }) {
 
 const all = "all";
 
-// Switching replaces the page. The new list takes back the focus and how far it was scrolled.
-let switched: number | undefined;
+// Switching replaces the page. The new list takes back how far it was scrolled, and the focus if it did the switching.
+let scrolled = 0;
+let refocus = false;
 
 // Each app is a page, as in Figma.
 export function Pages({ components }: { components: NavItem[] }) {
@@ -31,13 +32,17 @@ export function Pages({ components }: { components: NavItem[] }) {
 
   useLayoutEffect(() => {
     const list = ref.current;
-    const row = list?.querySelector<HTMLElement>("[data-pressed]");
-    if (list && switched !== undefined) {
-      list.scrollTop = switched;
-      row?.focus({ preventScroll: true });
-    }
-    switched = undefined;
-    revealRow(row);
+    if (!list) return;
+    const row = list.querySelector<HTMLElement>("[data-pressed]");
+    list.scrollTop = scrolled;
+    // The row is out of view only when something else switched. All Apps is the first row, so showing it would send the
+    // list back to the top.
+    if (refocus) row?.focus({ preventScroll: true });
+    else if (!compared) revealRow(row);
+    refocus = false;
+    return () => {
+      scrolled = list.scrollTop;
+    };
   }, []);
 
   return (
@@ -51,7 +56,7 @@ export function Pages({ components }: { components: NavItem[] }) {
         value={[compared ? all : style]}
         onValueChange={(value: string[]) => {
           if (!value[0]) return;
-          switched = ref.current?.scrollTop;
+          refocus = true;
           if (value[0] === all) router.push(`/all/${component?.href.split("/").pop() ?? "button"}`);
           else setStyle(value[0] as StyleId, compared && component?.href);
         }}
