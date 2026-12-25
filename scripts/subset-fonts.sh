@@ -13,7 +13,7 @@ cut() {
 }
 
 for font in aave/src/fonts/InterVariable family/src/fonts/InterVariable linear/src/fonts/InterVariable \
-  laravel/src/fonts/Inter-Regular laravel/src/fonts/Inter-Medium laravel/src/fonts/Inter-SemiBold \
+  laravel/src/fonts/Inter-Regular laravel/src/fonts/Inter-Medium \
   visitors/src/fonts/OpenRunde-Regular visitors/src/fonts/OpenRunde-Medium visitors/src/fonts/OpenRunde-Semibold; do
   cut "$font.woff2" "$font-latin.woff2"
 done
