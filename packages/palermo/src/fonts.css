@@ -1,9 +1,11 @@
 @import "@fontsource-variable/geist-mono";
 
+/* The same file as https://static.tryprofound.com/fonts/InterVariable.woff2, from the address Interfere and Mintlify load it
+   from, so a page that shows them all downloads it once. */
 @font-face {
   font-family: "Profound Inter";
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url("https://static.tryprofound.com/fonts/InterVariable.woff2") format("woff2");
+  src: url("https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1") format("woff2");
 }
