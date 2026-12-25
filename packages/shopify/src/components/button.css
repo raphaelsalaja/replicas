@@ -76,6 +76,12 @@
       0 0.125rem 1.25rem 0 #00000008,
       0 0.3125rem 1.25rem 0 #00000008,
       0 0.5rem 3.75rem 0 #00000008;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--p-color-bg-surface-hover);
+      }
+    }
   }
 
   .ui-button[data-size="large"] {
