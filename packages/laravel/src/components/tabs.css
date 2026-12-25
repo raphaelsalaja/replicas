@@ -109,7 +109,7 @@
       display: none;
     }
 
-    &:hover:not([data-disabled]) {
+    &:hover:not([data-disabled], [data-selected]) {
       background-color: var(--background-color-hovered);
       color: var(--text-color-default);
     }
