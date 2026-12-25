@@ -127,7 +127,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+        # GitHub runs five macOS jobs at a time, so a sixth would wait for a whole shard to finish. Linear is its own
+        # project and takes as long as a quarter of the rest.
+        include:
+          - name: 1
+            args: --project=fidelity --shard=1/4
+          - name: 2
+            args: --project=fidelity --shard=2/4
+          - name: 3
+            args: --project=fidelity --shard=3/4
+          - name: 4
+            args: --project=fidelity --shard=4/4
+          - name: linear
+            args: --project=fidelity-true-scale
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -137,11 +149,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm fidelity --shard=${{ matrix.shard }}/8
+      - run: pnpm exec playwright test ${{ matrix.args }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fidelity-shard-${{ matrix.shard }}
+          name: fidelity-shard-${{ matrix.name }}
           path: .match/fidelity/
           if-no-files-found: ignore
 
