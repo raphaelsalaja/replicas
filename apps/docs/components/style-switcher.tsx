@@ -4,7 +4,7 @@ import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { type StyleId, styleIds, styles } from "@/lib/styles";
-import { styleTiles } from "./style-tiles";
+import tiles from "./style-tiles.svg";
 import type { ThemeChoice } from "@/lib/theme";
 import type { NavItem } from "@/lib/navigation";
 import { AllIcon, DarkIcon, LightIcon, SystemIcon } from "./icons";
@@ -12,7 +12,7 @@ import { revealRow, useCompared, useDocsPath } from "./nav-link";
 import { useStyle } from "./style-provider";
 
 export function StyleIcon({ id }: { id: StyleId }) {
-  return <img className="style-icon" src={`data:image/svg+xml,${encodeURIComponent(styleTiles[id])}`} alt="" />;
+  return <img className="style-icon" src={`${tiles.src}#${id}`} alt="" />;
 }
 
 const all = "all";
