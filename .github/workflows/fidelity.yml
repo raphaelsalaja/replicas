@@ -106,6 +106,20 @@ jobs:
           title: "chore(fidelity): refresh references"
           body: Values recaptured from the real apps by a manual run of the fidelity workflow. The screenshots are in this run's references artifacts. Merging this makes the PR diff check compare against them.
 
+  # The shards build only the fixtures they open, so this checks that the whole site still builds.
+  docs:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
   diff:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
     # Same reason as the captures: on Linux, text in a macOS font is wider, so every size measured from it is wrong.

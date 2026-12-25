@@ -7,6 +7,8 @@ const style = `(?<style>${styleIds.join("|")})`;
 const config: NextConfig = {
   transpilePackages: ["@replicas/ui"],
   agentRules: false,
+  // A build of only the fixtures has route types for only the fixtures, which the other pages fail against.
+  typescript: { ignoreBuildErrors: process.env.FIXTURES_ONLY === "1" },
   experimental: {
     globalNotFound: true,
   },

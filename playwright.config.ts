@@ -5,6 +5,9 @@ const browser = {
   deviceScaleFactor: 2,
 };
 
+// The diff only opens fixtures, and prerendering every docs page takes minutes. The workflow's docs job builds the whole site.
+const fixtures = "FIXTURES_ONLY=1 pnpm --filter docs build --debug-build-paths='app/[style]/fixture/**,app/styles/**'";
+
 export default defineConfig({
   outputDir: ".match/visual-results",
   fullyParallel: true,
@@ -23,8 +26,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: process.env.CI ? "pnpm build && pnpm --filter docs start" : "pnpm dev",
-    url: "http://localhost:3000",
+    command: process.env.CI ? `${fixtures} && FIXTURES_ONLY=1 pnpm --filter docs start` : "pnpm dev",
+    // A build of only the fixtures has no home page to wait for.
+    url: "http://localhost:3000/styles/linear.css",
     reuseExistingServer: !process.env.CI,
     stdout: "pipe",
     timeout: 600_000,
