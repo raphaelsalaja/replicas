@@ -152,7 +152,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-tabs-tab {
+    .ui-tabs-tab,
+    .ui-tabs-list[data-variant="segmented"] .ui-tabs-tab {
       transition-duration: 0s;
     }
   }

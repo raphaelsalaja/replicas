@@ -242,7 +242,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-button {
+    .ui-button[data-variant="outline"] {
       transition: none;
     }
 
