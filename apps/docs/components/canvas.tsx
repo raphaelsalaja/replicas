@@ -35,12 +35,12 @@ const never = () => () => {};
 
 /**
  * Whether to draw a frame. The canvas stays hidden until the browser has laid it out, so a page's HTML holds only the
- * frame it is about, or all of them when it is about none.
+ * frame it is about, or every component when it is about none.
  */
 export function useDrawn(href: string) {
   const path = useDocsPath();
   // One answer, and not a "loaded" beside it: a frame that is already drawn would see that change and draw itself again.
-  return useSyncExternalStore(never, () => true, () => path === href || path === "/");
+  return useSyncExternalStore(never, () => true, () => path === href || (path === "/" && !href.startsWith("/foundations/")));
 }
 
 export function CanvasFrame({ href, title, icon, concept, children }: CanvasFrameProps) {
