@@ -1,9 +1,8 @@
 export type Theme = "light" | "dark";
 
-export type PseudoState = "hover" | "focus" | "focus-visible" | "focus-within" | "active";
+export type PseudoState = "hover" | "active";
 
 export type Step =
-  | { goto: string }
   | { click: string }
   | { hover: string }
   | { mouse: [number, number] }
@@ -55,9 +54,6 @@ export type Target = {
   force?: PseudoState[];
   parts: Part[];
   motion?: Motion;
-  themes?: Theme[];
-  /** Keep the replica's own text instead of borrowing the reference's before capture. */
-  keepText?: boolean;
   /** The font the live text is set in, when the replica can't ship it. How much room that text takes isn't verified. */
   foreignFont?: string;
 };
@@ -76,6 +72,8 @@ export type StyleTargets = {
   env?: string[];
   proprietaryFonts?: string[];
   theme: ThemeSwitch;
+  /** The themes the app has, when it isn't both. */
+  themes?: Theme[];
   /** Draw at a true 2x scale, where a 0.5px border stays 0.5px. An emulated 2x rounds it up to 1px. */
   trueScale?: boolean;
   desktop?: { app: string; executable: string; args?: string[]; page?: string };
@@ -136,7 +134,6 @@ export type Capture = {
   capturedAt: string;
   parts: Record<string, Fingerprint | null>;
   motion?: Animation[];
-  borrowed?: { borrowed: boolean; replica: number; reference: number };
 };
 
 export type Status = "Match" | "Differs" | "Not Verified";
@@ -150,5 +147,4 @@ export type Result = {
   theme: Theme;
   status: "pass" | "differs" | "missing";
   values: Value[];
-  pixels?: { ratio: number; size: string; patches?: { count: number; from: number[]; to: number[] } };
 };

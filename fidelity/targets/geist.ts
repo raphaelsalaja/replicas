@@ -589,8 +589,8 @@ export default {
       reference: { url: `${geist}/fieldset` },
       replica: { url: specimen("fieldset", section === "default" ? "Fieldset" : "FieldsetDisabled") },
       parts: [
-        { name: "Fieldset", reference: `section:has(#${section}) [data-geist-fieldset]`, replica: ".ui-fieldset", ignore: ["marks", "width", "height", "display", "overflow", "row-gap", "column-gap", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited] },
-        { name: "Padding", reference: `section:has(#${section}) [data-geist-fieldset-content]`, replica: ".ui-fieldset", ignore: ["marks", "width", "height", "display", "box-shadow", "row-gap", "column-gap", "padding-bottom", ...radii, ...inherited] },
+        { name: "Fieldset", reference: `section:has(#${section}) [data-geist-fieldset]`, replica: ".ui-fieldset", ignore: ["marks", "width", "height", "row-gap", "column-gap", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited] },
+        { name: "Padding", reference: `section:has(#${section}) [data-geist-fieldset-content]`, replica: ".ui-fieldset", ignore: ["marks", "width", "height", "box-shadow", "row-gap", "column-gap", "padding-bottom", ...radii, ...inherited] },
         { name: "Legend", reference: `section:has(#${section}) [data-geist-fieldset] h4`, replica: ".ui-fieldset-legend" },
       ],
     })),
@@ -607,9 +607,9 @@ export default {
       reference: { url: `${geist}/context-card`, setup: [...hover(contextTop), { waitFor: contextCard }, { wait: 600 }] },
       replica: { url: specimen("preview-card", "PreviewCard"), setup: [...hover(".ui-preview-card-trigger"), { waitFor: ".ui-preview-card-popup" }, { wait: 600 }] },
       parts: [
-        { name: "Card", reference: contextCard, replica: ".ui-preview-card-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "transform", "translate", "transition"] },
-        { name: "Content", reference: `${contextCard} div.p-3`, replica: ".ui-preview-card-popup", ignore: ["height", "background-color", "box-shadow", "row-gap", "column-gap", "transform", "translate", "transition", ...radii] },
-        { name: "Tip", reference: `${contextCard} > div:has(> svg)`, replica: ".ui-preview-card-popup >> nth=0::before", ignore: ["background-color", "background-image", "rotate", "transform", "translate"] },
+        { name: "Card", reference: contextCard, replica: ".ui-preview-card-popup", ignore: ["height", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "transform", "transition"] },
+        { name: "Content", reference: `${contextCard} div.p-3`, replica: ".ui-preview-card-popup", ignore: ["height", "background-color", "box-shadow", "row-gap", "column-gap", "transform", "transition", ...radii] },
+        { name: "Tip", reference: `${contextCard} > div:has(> svg)`, replica: ".ui-preview-card-popup >> nth=0::before", ignore: ["background-color", "background-image", "transform"] },
       ],
     },
     {

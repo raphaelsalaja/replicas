@@ -58,7 +58,7 @@ try {
   for (const target of config.targets) {
     if (only && target.slug !== only) continue;
     if (state && target.state !== state) continue;
-    for (const theme of themesOf(target)) {
+    for (const theme of themesOf(config)) {
       const label = `${target.slug} ${target.state} ${theme}`;
       try {
         await applyTheme(page, config, theme, "reference");

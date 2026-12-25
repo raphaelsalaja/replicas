@@ -7,11 +7,11 @@ import { openSaved } from "./saved.ts";
 import type { Capture, Frame, StyleTargets, Target, Theme } from "./types.ts";
 
 export const root = path.resolve(import.meta.dirname, "../..");
-export const referencesDir = process.env.FIDELITY_REFERENCES ? path.resolve(process.env.FIDELITY_REFERENCES) : path.join(root, "fidelity/references");
+const referencesDir = process.env.FIDELITY_REFERENCES ? path.resolve(process.env.FIDELITY_REFERENCES) : path.join(root, "fidelity/references");
 export const matchDir = path.join(root, ".match");
 export const resultsDir = path.join(matchDir, "fidelity/results");
 
-export const themesOf = (target: Target): Theme[] => target.themes ?? ["light", "dark"];
+export const themesOf = (config: StyleTargets): Theme[] => config.themes ?? ["light", "dark"];
 export const fileOf = (target: Target, theme: Theme) => `${target.state}-${theme}`;
 export const referenceFile = (style: string, target: Target, theme: Theme, ext: "json" | "png") =>
   path.join(referencesDir, style, target.slug, `${fileOf(target, theme)}.${ext}`);
@@ -56,20 +56,14 @@ export async function captureSide(
 
   const saved = side === "reference" && spec.page ? await openSaved(page, config.style, spec.page, theme) : undefined;
   if (url && !saved) await open(page, side === "replica" ? `/${config.style}${url.startsWith("/") ? url : `/${url}`}` : url);
-  if (side === "replica") {
-    await page.evaluate((value) => {
-      document.documentElement.dataset.theme = value;
-    }, theme);
-  } else if (config.theme.mode === "steps" && !saved) {
-    await run(page, config.theme[theme]);
-  }
+  if (side === "reference" && config.theme.mode === "steps" && !saved) await run(page, config.theme[theme]);
   await page.evaluate(() => document.fonts.ready);
   await run(page, spec.setup);
   await page.evaluate(inlineSprites);
 
   const lead = target.parts[0];
   const texts = reference?.parts[lead.name]?.marks?.filter((mark) => mark.kind === "text").map((mark) => mark.text ?? "");
-  const borrowed = side === "replica" && texts && !target.keepText ? await borrow(page, lead.frame?.replica ?? lead.replica, texts) : undefined;
+  if (side === "replica" && texts) await borrow(page, lead.frame?.replica ?? lead.replica, texts);
 
   const { box, ground } = reference?.parts[lead.name] ?? {};
   if (side === "replica" && ground) await stand(page, lead.frame?.replica ?? lead.replica, ground);
@@ -112,6 +106,5 @@ export async function captureSide(
     capturedAt: saved?.at ?? new Date().toISOString(),
     parts,
     ...(animations ? { motion: animations } : {}),
-    ...(borrowed ? { borrowed } : {}),
   };
 }

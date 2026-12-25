@@ -85,8 +85,8 @@ Each run starts a separate instance of the app with remote debugging on, using i
 - Cursor starts signed out in that profile, so only the sign-in screen is captured until you sign in there once.
 - Codex reads its login from `~/.codex`, so it opens signed in.
 - Neither app follows an emulated colour scheme, so desktop targets are light only. Dark needs a theme switch inside the app.
-- The references are captured on macOS, and CI compares them there, fonts included. Linux can't render the system font, so a diff run there marks the rendered font of desktop targets, and of any web reference rendered in a macOS system font such as SF or Menlo, as not verified. Text in those fonts is wider there too, so its sizes differ.
-- A font the replica can't ship, such as Grok's X VF, goes in the style's `proprietaryFonts`. Its rendered font is not verified on any platform. The replica falls back to the system font, so text can wrap differently on Linux, where heights in those targets are not verified. Where only some of a site's pages use such a font, as Clerk's docs do, name it in the target's `foreignFont` instead: the position and size of each piece of text, and of the parts themselves, are then not verified, while the words, size, weight, colour, icons and boxes still have to match.
+- The references are captured on macOS, and CI compares them there, fonts included.
+- A font the replica can't ship, such as Grok's X VF, goes in the style's `proprietaryFonts`. Its rendered font is not verified on any platform. Where only some of a site's pages use such a font, as Clerk's docs do, name it in the target's `foreignFont` instead: the position and size of each piece of text, and of the parts themselves, are then not verified, while the words, size, weight, colour, icons and boxes still have to match.
 - An `outline: auto` focus ring draws in the platform's own colour, so its colour isn't compared when both sides use it.
 
 ## Working locally
@@ -123,10 +123,9 @@ Both use the same headless Chromium. Capture references and the replica in the s
 - Animations pair with their closest match on the other side, so the same property animating more than once is compared one to one. A target's `motion.ignore` drops animations whose `property duration easing` starts with a listed prefix, for motion that belongs to content only one side has.
 - A sampled duration is skipped when the reference also recorded that property exactly. A keyframe value that still holds a `var()` is Not Verified.
 - When the reference has a sub-pixel border that the current Chromium draws as 1px, the element's height and width, and its pseudo-elements', allow that difference.
-- Off macOS, a `::placeholder` height measured in a macOS system font is Not Verified, like the rendered font.
 
 ## Status in fidelity.json
 
 Every style has every component, and `fidelity.json` lists them all. When the real app has no such component, mark it `concept`: `from` says which of the app's parts it is designed from, and `note` says where the app was searched. A concept has no target and no references, and the site and its prompts say it isn't copied from the app.
 
-`measured` means a reference exists for the component and the latest diff passes. `scripts/check-contract.mjs --results .match/fidelity/results` enforces that for every style with a file in `fidelity/targets`. For a style without one, the same problems are warnings until its targets are written. Anything not yet backed by a reference stays `partial` or `derived`. The check lists those as not verified, and warns when a component passes but hasn't been marked `measured` yet.
+`measured` means a reference exists for the component and the latest diff passes. `scripts/check-contract.mjs --results .match/fidelity/results` enforces that. Anything not yet backed by a reference stays `partial` or `derived`. The check lists those as not verified, and warns when a component passes but hasn't been marked `measured` yet.

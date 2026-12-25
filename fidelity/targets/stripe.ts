@@ -4,7 +4,6 @@ const app = "https://dashboard.stripe.com/$STRIPE_ACCOUNT/test";
 const products = `${app}/products`;
 const customers = `${app}/customers`;
 const settingsUser = `${app}/settings/user`;
-const themes = ["light" as const];
 const inherited = ["color", "font-size", "font-weight", "line-height"];
 
 const consent: Step[] = [
@@ -48,10 +47,10 @@ export default {
   login: "https://dashboard.stripe.com/login",
   env: ["STRIPE_ACCOUNT"],
   theme: { mode: "media" },
+  themes: ["light"],
   targets: [
     {
       slug: "button",
-      themes,
       state: "primary",
       reference: { url: products, setup: [...consent, { waitFor: addProduct }] },
       replica: { url: "/fixture/button?variant=primary&children=Add%20a%20product" },
@@ -59,7 +58,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "primary-hover",
       reference: { url: products, setup: [...consent, { waitFor: addProduct }] },
       replica: { url: "/fixture/button?variant=primary&children=Add%20a%20product" },
@@ -68,7 +66,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "secondary",
       reference: { url: products, setup: [...consent, { waitFor: createProduct }] },
       replica: { url: "/fixture/button?children=Create%20product" },
@@ -76,7 +73,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "secondary-hover",
       reference: { url: products, setup: [...consent, { waitFor: createProduct }] },
       replica: { url: "/fixture/button?children=Create%20product" },
@@ -85,7 +81,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "primary-focus-visible",
       reference: { url: products, setup: [...consent, { waitFor: addProduct }, { tabTo: addProduct }, { wait: 300 }] },
       replica: { url: "/fixture/button?variant=primary&children=Add%20a%20product", setup: [{ tabTo: ".ui-button" }, { wait: 300 }] },
@@ -93,7 +88,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "secondary-focus-visible",
       reference: { url: products, setup: [...consent, { waitFor: createProduct }, { tabTo: createProduct }, { wait: 300 }] },
       replica: { url: "/fixture/button?children=Create%20product", setup: [{ tabTo: ".ui-button" }, { wait: 300 }] },
@@ -101,7 +95,6 @@ export default {
     },
     {
       slug: "input",
-      themes,
       state: "focus-visible",
       reference: { url: customers, setup: [...openCustomer, { tabTo: "input[data-testid=customer-stripe-profile-input]" }, { wait: 300 }] },
       replica: { url: "/fixture/input?placeholder=%40acmeinc", setup: [{ tabTo: ".ui-input" }, { wait: 300 }] },
@@ -109,23 +102,20 @@ export default {
     },
     {
       slug: "tabs",
-      themes,
       state: "focus-visible",
       reference: { url: products, setup: [...consent, { waitFor: productsTab }, { tabTo: productsTab }, { wait: 300 }] },
       replica: { setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { wait: 300 }] },
-      parts: [{ name: "Active", reference: productsTab, replica: ".ui-tabs-tab[data-selected]", ignore: ["margin-left"] }],
+      parts: [{ name: "Active", reference: productsTab, replica: ".ui-tabs-tab[data-selected]" }],
     },
     {
       slug: "tabs",
-      themes,
       state: "focus-pointer",
       reference: { url: products, setup: [...consent, { waitFor: productsTab }, { click: productsTab }, { wait: 600 }] },
       replica: { setup: [{ click: ".ui-tabs-tab[data-selected]" }, { wait: 600 }] },
-      parts: [{ name: "Active", reference: productsTab, replica: ".ui-tabs-tab[data-selected]", ignore: ["margin-left"] }],
+      parts: [{ name: "Active", reference: productsTab, replica: ".ui-tabs-tab[data-selected]" }],
     },
     {
       slug: "menu",
-      themes,
       state: "open-highlighted",
       reference: { url: products, setup: [...consent, { focus: createMenu }, { press: "Enter" }, { waitFor: menuLayer }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
       replica: { setup: [{ focus: '.ui-button:has-text("Account")' }, { press: "Enter" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
@@ -133,7 +123,6 @@ export default {
     },
     {
       slug: "input",
-      themes,
       state: "rest",
       reference: { url: customers, setup: openCustomer },
       replica: { url: "/fixture/input?placeholder=%40acmeinc" },
@@ -141,7 +130,6 @@ export default {
     },
     {
       slug: "checkbox",
-      themes,
       state: "checked",
       reference: { url: customers, setup: openCustomer },
       replica: { url: "/fixture/checkbox?defaultChecked=true" },
@@ -149,7 +137,6 @@ export default {
     },
     {
       slug: "checkbox",
-      themes,
       state: "unchecked",
       reference: { url: customers, setup: openCustomer },
       replica: { url: "/fixture/checkbox" },
@@ -157,11 +144,10 @@ export default {
     },
     {
       slug: "dialog",
-      themes,
       state: "open",
       reference: { url: customers, setup: openCustomer },
       replica: { setup: [{ click: "text=Remove member" }, { waitFor: ".ui-dialog-popup" }, { wait: 600 }] },
-      parts: [{ name: "Popup", reference: dialog, replica: ".ui-dialog-popup", compareWidth: true, ignore: ["height", "display", "row-gap", "column-gap", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited] }],
+      parts: [{ name: "Popup", reference: dialog, replica: ".ui-dialog-popup", compareWidth: true, ignore: ["height", "row-gap", "column-gap", "padding-top", "padding-right", "padding-bottom", "padding-left", ...inherited] }],
       motion: {
         part: "Popup",
         reference: [...settled, { click: 'text="Add customer"' }],
@@ -171,25 +157,22 @@ export default {
     },
     {
       slug: "tabs",
-      themes,
       state: "rest",
       reference: { url: products, setup: [...consent, { waitFor: '[data-testid="secondary-nav-tab-products.allProducts"]' }] },
       parts: [
-        { name: "Active", reference: '[data-testid="secondary-nav-tab-products.allProducts"]', replica: ".ui-tabs-tab[data-selected]", ignore: ["margin-left"] },
+        { name: "Active", reference: '[data-testid="secondary-nav-tab-products.allProducts"]', replica: ".ui-tabs-tab[data-selected]" },
         { name: "Tab", reference: '[data-testid="secondary-nav-tab-products.features"]', replica: ".ui-tabs-tab:not([data-selected])" },
       ],
     },
     {
       slug: "badge",
-      themes,
       state: "neutral",
       reference: { url: settingsUser, setup: [...consent, { waitFor: 'span[tabindex="0"]:has-text("Global setting")' }] },
       replica: { url: "/fixture/badge?variant=neutral&children=Global%20setting" },
-      parts: [{ name: "Badge", reference: 'span[tabindex="0"]:has-text("Global setting")', replica: ".ui-badge", ignore: ["margin-top", "transform"] }],
+      parts: [{ name: "Badge", reference: 'span[tabindex="0"]:has-text("Global setting")', replica: ".ui-badge", ignore: ["transform"] }],
     },
     {
       slug: "avatar",
-      themes,
       state: "small",
       reference: { url: products, setup: [...consent, { waitFor: "[data-testid=raw-account-avatar]" }] },
       replica: { url: "/fixture/avatar?size=small" },
@@ -197,7 +180,6 @@ export default {
     },
     {
       slug: "menu",
-      themes,
       state: "open",
       reference: { url: products, setup: [...consent, { click: createMenu }, { waitFor: menuLayer }, { wait: 600 }, { mouse: [4, 400] }] },
       replica: { setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { mouse: [4, 400] }] },
@@ -213,7 +195,6 @@ export default {
     },
     {
       slug: "tooltip",
-      themes,
       state: "open",
       reference: { url: products, setup: [...consent, { hover: createMenu }, { waitFor: "[role=tooltip]" }, { wait: 400 }] },
       replica: { setup: [{ hover: '.ui-button:has-text("Search")' }, { waitFor: ".ui-tooltip-popup" }, { wait: 400 }] },
@@ -221,7 +202,6 @@ export default {
     },
     {
       slug: "separator",
-      themes,
       state: "rest",
       reference: { url: radar, setup: [...consent, { waitFor: screeningRow }] },
       replica: { url: "/fixture/separator" },
@@ -229,7 +209,6 @@ export default {
     },
     {
       slug: "toggle",
-      themes,
       state: "rest",
       reference: { url: branding, setup: toggleReady },
       replica: { url: "/fixture/toggle?children=Embedded" },
@@ -240,7 +219,6 @@ export default {
     },
     {
       slug: "toggle",
-      themes,
       state: "pressed",
       reference: { url: branding, setup: toggleReady },
       replica: { url: "/fixture/toggle?children=Stripe-hosted&defaultPressed=true" },
@@ -251,7 +229,6 @@ export default {
     },
     {
       slug: "toggle",
-      themes,
       state: "hover",
       reference: { url: branding, setup: [...toggleReady, { hover: toggleItem("embedded") }, { wait: 400 }] },
       replica: { url: "/fixture/toggle?children=Embedded", setup: [{ hover: ".ui-toggle" }, { wait: 400 }] },
@@ -262,7 +239,6 @@ export default {
     },
     {
       slug: "toggle",
-      themes,
       state: "focus-visible",
       reference: { url: branding, setup: [...toggleReady, { tabTo: "[data-testid=embedded-preview-toggle]" }, { wait: 300 }] },
       replica: { url: "/fixture/toggle?children=Embedded", setup: [{ tabTo: ".ui-toggle" }, { wait: 300 }] },
@@ -270,7 +246,6 @@ export default {
     },
     {
       slug: "toggle-group",
-      themes,
       state: "rest",
       reference: { url: branding, setup: toggleReady },
       replica: { url: "/fixture/toggle-group?items=Stripe-hosted,Embedded&pressed=Stripe-hosted" },
@@ -278,11 +253,10 @@ export default {
     },
     {
       slug: "drawer",
-      themes,
       state: "open",
       reference: { url: createSheet, setup: sheetReady },
       replica: { setup: [{ click: "text=File details" }, { waitFor: ".ui-drawer-popup" }, { wait: 800 }] },
-      parts: [{ name: "Popup", reference: sheet, replica: ".ui-drawer-popup", ignore: ["height", "display", "flex-direction", ...paddings, "row-gap", "column-gap", "transition"] }],
+      parts: [{ name: "Popup", reference: sheet, replica: ".ui-drawer-popup", ignore: ["height", ...paddings, "row-gap", "column-gap", "transition"] }],
     },
   ],
 } satisfies StyleTargets;

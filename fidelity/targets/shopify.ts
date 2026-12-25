@@ -66,24 +66,6 @@ const contactChoice = 's-choice-list[name="customerContactMethod"]';
 
 const adminTokens = {
   "--p-font-feature-settings": `"calt" on, "ss03" on, "cv09" on, "cv02" on, "cv03" on, "cv04" on`,
-  "--p-color-switch-track": "#ddd",
-  "--p-color-switch-thumb": "#fff",
-  "--p-color-switch-track-border": "#0000",
-  "--p-color-switch-track-engaged": "#ddd",
-  "--p-color-switch-thumb-engaged": "#fff",
-  "--p-color-switch-track-border-engaged": "#0000",
-  "--p-color-switch-track-hover": "#d0d0d0",
-  "--p-color-switch-track-engaged-hover": "#d0d0d0",
-  "--p-color-switch-track-active": "#c0c0c0",
-  "--p-color-switch-track-checked": "#101010",
-  "--p-color-switch-thumb-checked": "#fff",
-  "--p-color-switch-track-checked-hover": "#0a0a0a",
-  "--p-color-switch-track-checked-engaged-hover": "#0a0a0a",
-  "--p-color-switch-track-disabled": "#00000008",
-  "--p-color-switch-thumb-disabled": "#fff",
-  "--p-shadow-switch-track":
-    "inset 0rem 0rem 0rem .03125rem #00000005, 0rem 0rem 0rem .0625rem #ffffff8c, 0rem .0625rem 0rem 0rem #fff, 0rem 0rem .5rem 0rem #00000005, inset 0rem .0625rem .125rem 0rem #00000005",
-  "--p-shadow-switch-thumb": "0 .0625rem .0625rem -.03125rem #0000000f, 0 .125rem .125rem -.0625rem #0000000f, 0 .25rem .25rem -.125rem #0000000f, 0 .125rem .5rem 0 #0000000f",
 };
 const rootTokens = Object.entries(adminTokens)
   .map(([name, value]) => `${name}:${value}`)
@@ -109,18 +91,14 @@ const html = `<!doctype html>
 </div>
 <div class="row">
 <s-badge tone="info" id="badge-info">Info</s-badge>
-<s-badge tone="success" id="badge-success">Active</s-badge>
 <s-badge tone="caution" id="badge-caution">Caution</s-badge>
 <s-badge tone="warning" id="badge-warning">Unfulfilled</s-badge>
 <s-badge tone="critical" id="badge-critical">Overdue</s-badge>
-<s-spinner id="spinner"></s-spinner>
 </div>
 <div class="row">
-<s-switch label="Track quantity" id="s-off"></s-switch>
 <s-choice-list label="Fulfillment" id="radio"><s-choice value="a" selected>Ship</s-choice><s-choice value="b">Pickup</s-choice></s-choice-list>
 </div>
 <div class="row">
-<s-text-area label="Description" placeholder="Describe" rows="3" id="f-area"></s-text-area>
 <s-progress value="48" max="100" id="progress"></s-progress>
 </div>
 <div class="row">
@@ -132,14 +110,12 @@ const html = `<!doctype html>
 <s-button commandFor="f-modal" id="f-open">Discard</s-button>
 </div>
 <s-modal id="f-modal" heading="Discard changes?" size="small"><s-paragraph>Changes will be lost.</s-paragraph><s-button slot="primary-action" variant="primary" tone="critical">Discard</s-button><s-button slot="secondary-actions">Cancel</s-button></s-modal>
-<s-table id="f-page" paginate hasNextPage hasPreviousPage><s-table-header-row><s-table-header>Product</s-table-header></s-table-header-row><s-table-body><s-table-row><s-table-cell>Shirt</s-table-cell></s-table-row></s-table-body></s-table>
 </s-section>
 </s-page>
 </body>
 </html>`;
 
 const harness = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
-const themes = ["light" as const];
 const ready = { waitFor: "#b-primary button.button" };
 const runtime = { url: harness, setup: [ready, { wait: 500 }] };
 const content = ["width", "height"];
@@ -159,11 +135,10 @@ const button = (state: string, ref: Ref, host: string, query: string, fill = fal
       ]
     : [{ name: "Button", reference: selector, replica: ".ui-button" }];
   return [
-    { slug: "button", state, themes, reference: ref, replica: { url }, parts },
+    { slug: "button", state, reference: ref, replica: { url }, parts },
     {
       slug: "button",
       state: `${state}-hover`,
-      themes,
       reference: { url: ref.url, setup: [...ref.setup, { hover: selector }, { wait: 600 }] },
       replica: { url, setup: [{ hover: ".ui-button" }, { wait: 600 }] },
       parts,
@@ -174,7 +149,6 @@ const button = (state: string, ref: Ref, host: string, query: string, fill = fal
 const badge = (tone: string, ref: Ref = runtime, host = `#badge-${tone}`): Target => ({
   slug: "badge",
   state: tone,
-  themes,
   reference: ref,
   replica: { url: `/fixture/badge?variant=${tone}&children=Label` },
   parts: [{ name: "Badge", reference: `${host} div.badge`, replica: ".ui-badge" }],
@@ -198,12 +172,12 @@ export default {
   login: "https://accounts.shopify.com/lookup",
   env: ["SHOPIFY_STORE"],
   theme: { mode: "media" },
+  themes: ["light"],
   targets: [
     ...button("primary", customersPage, addCustomer, "variant=primary&children=Add%20customer"),
     {
       slug: "button",
       state: "primary-focus-visible",
-      themes,
       reference: tab(customersPage, addCustomer),
       replica: tabReplica("/fixture/button?variant=primary&children=Add%20customer", ".ui-button"),
       parts: [{ name: "Button", reference: `${addCustomer} :is(a, button).button:visible`, replica: ".ui-button" }],
@@ -211,7 +185,6 @@ export default {
     {
       slug: "button",
       state: "primary-focus-pointer",
-      themes,
       reference: { url: harness, setup: [ready, { wait: 500 }, { click: "#b-primary button.button" }, { mouse: [4, 4] }, { wait: 400 }] },
       replica: { url: "/fixture/button?variant=primary&children=Save", setup: [{ click: ".ui-button" }, { mouse: [4, 4] }, { wait: 400 }] },
       parts: [{ name: "Button", reference: "#b-primary button.button", replica: ".ui-button" }],
@@ -219,7 +192,6 @@ export default {
     {
       slug: "button",
       state: "critical-focus-visible",
-      themes,
       reference: tab(runtime, "#b-critical"),
       replica: tabReplica("/fixture/button?variant=critical&children=Delete", ".ui-button"),
       parts: [{ name: "Button", reference: "#b-critical button.button", replica: ".ui-button" }],
@@ -227,7 +199,6 @@ export default {
     {
       slug: "toggle",
       state: "off-focus-visible",
-      themes,
       reference: tab(runtime, "#pb-off"),
       replica: tabReplica("/fixture/toggle?children=Bold", ".ui-toggle"),
       parts: [
@@ -239,7 +210,6 @@ export default {
     {
       slug: "switch",
       state: "on-focus-visible",
-      themes,
       reference: tab(createPage, inventorySwitch),
       replica: tabReplica("/fixture/switch?defaultChecked=true", ".ui-switch"),
       parts: [
@@ -250,7 +220,6 @@ export default {
     {
       slug: "radio-group",
       state: "focus-visible",
-      themes,
       reference: tab(runtime, "#radio"),
       replica: tabReplica("/fixture/radio-group", ".ui-radio-group-item[data-checked]"),
       parts: [{ name: "Checked", reference: "#radio input.radio:checked", replica: ".ui-radio-group-item[data-checked]" }],
@@ -258,7 +227,6 @@ export default {
     {
       slug: "input",
       state: "focus-visible",
-      themes,
       reference: tab(createPage, 's-internal-text-field[name="title"]'),
       replica: tabReplica("/fixture/input?placeholder=Short%20sleeve%20t-shirt", ".ui-input"),
       parts: [{ name: "Input", reference: title, replica: ".ui-input" }],
@@ -266,7 +234,6 @@ export default {
     {
       slug: "select",
       state: "focus-visible",
-      themes,
       reference: tab(generalPage, unitSelect),
       replica: tabReplica("/fixture/select", ".ui-select-trigger"),
       parts: [
@@ -277,7 +244,6 @@ export default {
     {
       slug: "checkbox",
       state: "off-focus-visible",
-      themes,
       reference: tab(generalPage, `${offCheckbox} input`),
       replica: tabReplica("/fixture/checkbox", ".ui-checkbox"),
       parts: [{ name: "Checkbox", reference: `${offCheckbox} .Polaris-Checkbox__Backdrop`, replica: ".ui-checkbox" }],
@@ -289,7 +255,6 @@ export default {
     {
       slug: "toggle",
       state: "off",
-      themes,
       reference: runtime,
       replica: { url: "/fixture/toggle?children=Bold" },
       parts: [
@@ -300,7 +265,6 @@ export default {
     {
       slug: "toggle",
       state: "on",
-      themes,
       reference: runtime,
       replica: { url: "/fixture/toggle?defaultPressed=true&children=Bold" },
       parts: [
@@ -312,7 +276,6 @@ export default {
     {
       slug: "input",
       state: "rest",
-      themes,
       reference: createPage,
       replica: { url: "/fixture/input?placeholder=Short%20sleeve%20t-shirt" },
       parts: [{ name: "Input", reference: title, replica: ".ui-input" }],
@@ -320,7 +283,6 @@ export default {
     {
       slug: "select",
       state: "rest",
-      themes,
       reference: generalPage,
       replica: { url: "/fixture/select" },
       parts: [
@@ -331,7 +293,6 @@ export default {
     {
       slug: "switch",
       state: "on",
-      themes,
       reference: createPage,
       replica: { url: "/fixture/switch?defaultChecked=true" },
       parts: [
@@ -342,7 +303,6 @@ export default {
     {
       slug: "switch",
       state: "off",
-      themes,
       reference: page(create, title, [{ evaluate: uncheck }]),
       replica: { url: "/fixture/switch" },
       parts: [
@@ -353,7 +313,6 @@ export default {
     {
       slug: "checkbox",
       state: "off",
-      themes,
       reference: generalPage,
       replica: { url: "/fixture/checkbox" },
       parts: [{ name: "Checkbox", reference: ".Polaris-Checkbox:has(input:not(:checked)) .Polaris-Checkbox__Backdrop", replica: ".ui-checkbox" }],
@@ -361,7 +320,6 @@ export default {
     {
       slug: "checkbox",
       state: "on",
-      themes,
       reference: generalPage,
       replica: { url: "/fixture/checkbox?defaultChecked=true" },
       parts: [{ name: "Checkbox", reference: ".Polaris-Checkbox:has(input:checked) .Polaris-Checkbox__Backdrop", replica: ".ui-checkbox" }],
@@ -369,7 +327,6 @@ export default {
     {
       slug: "badge",
       state: "neutral",
-      themes,
       reference: createPage,
       replica: { url: "/fixture/badge?variant=neutral&children=Yes" },
       parts: [{ name: "Badge", reference: "s-internal-badge div.badge", replica: ".ui-badge" }],
@@ -382,7 +339,6 @@ export default {
     {
       slug: "avatar",
       state: "base",
-      themes,
       reference: generalPage,
       replica: { url: "/fixture/avatar" },
       parts: [{ name: "Avatar", reference: 's-avatar[size="base"] span.avatar', replica: ".ui-avatar", compareWidth: true, ignore: ["background-color", "color"] }],
@@ -390,19 +346,17 @@ export default {
     {
       slug: "tabs",
       state: "rest",
-      themes,
       reference: productsPage,
       replica: { url: "/fixture/tabs" },
       parts: [
         { name: "Active", reference: "button#all.Polaris-Tabs__Tab--active", replica: ".ui-tabs-tab[data-selected]", ignore: [...content, "background-color", "color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "font-size", "font-weight", "line-height", "letter-spacing"] },
         { name: "Ring", reference: "button#all.Polaris-Tabs__Tab--active::after", replica: ".ui-tabs-tab[data-selected]::after", ignore: ["color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "font-size", "font-weight", "line-height", "letter-spacing"] },
-        { name: "Label", reference: "button#all span.Polaris-Text--root", replica: ".ui-tabs-tab[data-selected]", ignore: [...content, ...inner, ...radius, "background-color", "color", "display", "align-items", "justify-content", "cursor", "position"] },
+        { name: "Label", reference: "button#all span.Polaris-Text--root", replica: ".ui-tabs-tab[data-selected]", ignore: [...content, ...inner, ...radius, "background-color", "color"] },
       ],
     },
     {
       slug: "radio-group",
       state: "rest",
-      themes,
       reference: checkoutPage,
       replica: { url: "/fixture/radio-group" },
       parts: [
@@ -413,7 +367,6 @@ export default {
     {
       slug: "progress",
       state: "rest",
-      themes,
       reference: runtime,
       replica: { url: "/fixture/progress" },
       parts: [
@@ -424,7 +377,6 @@ export default {
     {
       slug: "field",
       state: "rest",
-      themes,
       reference: runtime,
       parts: [
         { name: "Label", reference: "#f-affix label.label", replica: ".ui-field-label" },
@@ -434,21 +386,18 @@ export default {
     {
       slug: "fieldset",
       state: "rest",
-      themes,
       reference: runtime,
       parts: [{ name: "Legend", reference: "#f-multi div.choice-list-label", replica: ".ui-fieldset-legend" }],
     },
     {
       slug: "number-field",
       state: "rest",
-      themes,
       reference: runtime,
       parts: [{ name: "Group", reference: "#f-number div.input-wrapper", replica: ".ui-number-field-group", ignore: [...padding, "column-gap", "row-gap"] }],
     },
     {
       slug: "alert-dialog",
       state: "open",
-      themes,
       reference: { url: harness, setup: [ready, { wait: 500 }, { click: "#f-open button.button" }, { waitFor: "#f-modal dialog.modal" }, { wait: 600 }] },
       replica: { url: "/fixture/alert-dialog?specimen=AlertDialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-alert-dialog-popup" }, { wait: 800 }] },
       parts: [{ name: "Popup", reference: "#f-modal dialog.modal", replica: ".ui-alert-dialog-popup", compareWidth: true, ignore: ["height"] }],
@@ -456,7 +405,6 @@ export default {
     {
       slug: "separator",
       state: "horizontal",
-      themes,
       reference: generalPage,
       replica: { url: "/fixture/separator?orientation=horizontal" },
       parts: [{ name: "Separator", reference: "s-divider hr:visible", replica: ".ui-separator" }],
@@ -464,7 +412,6 @@ export default {
     {
       slug: "popover",
       state: "open",
-      themes,
       reference: page(create, title, [{ click: 's-clickable-chip[aria-label="Collections"] button.content-button' }, { waitFor: "s-popover div.popover:visible" }]),
       replica: { url: "/fixture/popover", setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 600 }] },
       parts: [{ name: "Popup", reference: "s-popover div.popover.has-popover-anchor:visible", replica: ".ui-popover-popup", ignore: [...content, ...padding, "min-height", "row-gap", "column-gap"] }],
@@ -472,7 +419,6 @@ export default {
     {
       slug: "tooltip",
       state: "open",
-      themes,
       reference: page(create, title, [{ hover: 's-internal-button[icon="chevron-left"] a.button' }, { waitFor: "#P0-0-breadcrumb-back-tooltip div.tooltip" }]),
       replica: { setup: [{ hover: '.ui-button:has-text("Search")' }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
       parts: [{ name: "Popup", reference: "#P0-0-breadcrumb-back-tooltip div.tooltip", replica: ".ui-tooltip-popup", ignore: content }],
@@ -480,7 +426,6 @@ export default {
     {
       slug: "menu",
       state: "open",
-      themes,
       reference: page(products, addProduct, [{ click: storeMenu }, { waitFor: "s-popover ul[role=menu]:visible" }]),
       replica: { url: "/fixture/menu", setup: [{ click: "text=Account" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }] },
       parts: [
@@ -491,7 +436,6 @@ export default {
     {
       slug: "dialog",
       state: "open",
-      themes,
       reference: page(products, addProduct, [{ click: importButton }, { waitFor: ".Polaris-Modal-Dialog__Modal" }]),
       replica: { url: "/fixture/dialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 800 }] },
       parts: [{ name: "Popup", reference: ".Polaris-Modal-Dialog__Modal", replica: ".ui-dialog-popup", ignore: ["height", ...padding] }],

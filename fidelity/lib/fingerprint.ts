@@ -11,8 +11,7 @@ const expand = (value: string) =>
 
 export async function run(page: Page, steps: Step[] = []) {
   for (const step of steps) {
-    if ("goto" in step) await page.goto(expand(step.goto), { waitUntil: "domcontentloaded" });
-    else if ("click" in step) await page.locator(step.click).first().click();
+    if ("click" in step) await page.locator(step.click).first().click();
     else if ("hover" in step) await page.locator(step.hover).first().hover();
     else if ("mouse" in step) await page.mouse.move(...step.mouse);
     else if ("focus" in step) await page.locator(step.focus).first().focus();
@@ -165,7 +164,7 @@ async function draw(page: Page, cdp: CDPSession, painted: Painted, locator: Loca
     if (!owner) continue;
     if (name === "-webkit-progress-value") {
       const bar = await progressValue(cdp, owner);
-      if (bar) Object.assign(mark, bar.styles ? { styles: bar.styles } : {}, { x: round(bar.x - origin.left), y: round(bar.y - origin.top), width: round(bar.width), height: round(bar.height) });
+      if (bar) Object.assign(mark, { styles: bar.styles, x: round(bar.x - origin.left), y: round(bar.y - origin.top), width: round(bar.width), height: round(bar.height) });
       continue;
     }
     const { node } = await cdp.send("DOM.describeNode", { nodeId: owner, depth: 0 });
@@ -378,9 +377,7 @@ export async function borrow(page: Page, selector: string, texts: string[]) {
   try {
     await locator.waitFor({ state: "visible", timeout: 10_000 });
   } catch {
-    return undefined;
+    return;
   }
-  const result = await locator.evaluate(borrowText, texts);
-  if (result.borrowed) await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  return result;
+  if (await locator.evaluate(borrowText, texts)) await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }

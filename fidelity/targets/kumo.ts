@@ -2,7 +2,7 @@ import type { Step, StyleTargets } from "../lib/types.ts";
 
 const site = "https://kumo-ui.com/components";
 const demo = (section: string) => `[data-vr-section="${section}"]`;
-const page = (slug: string, ...setup: Step[]) => ({ url: `${site}/${slug}`, setup: [{ goto: `${site}/${slug}` }, { wait: 600 }, ...setup] });
+const page = (slug: string, ...setup: Step[]) => ({ url: `${site}/${slug}`, setup: [{ wait: 600 }, ...setup] });
 const reveal = (section: string): Step[] => [
   { evaluate: `document.querySelector('${demo(section)}').scrollIntoView({ block: "center" })` },
   { wait: 600 },

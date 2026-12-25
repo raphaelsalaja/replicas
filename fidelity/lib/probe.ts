@@ -495,7 +495,7 @@ export function marks(el: Element) {
     from.forEach((node, i) => {
       const style = getComputedStyle(node);
       const target = to[i];
-      for (const name of ["class", "style", "id", "aria-hidden", "data-testid", "role", "focusable", ...keep.filter((name) => !["d", "r", "cx", "cy", "x", "y", "rx", "ry"].includes(name))]) target.removeAttribute(name);
+      for (const name of ["class", "style", "id", "aria-hidden", "data-testid", "role", "focusable", ...keep.filter((name) => !geometry.includes(name))]) target.removeAttribute(name);
       for (const name of keep) {
         if (i === 0 && [...geometry, "opacity", "display", "visibility"].includes(name)) continue;
         // Geometry written as an attribute is already on the copy. Only CSS-set geometry needs writing down,
@@ -513,7 +513,7 @@ export function marks(el: Element) {
       if (!source) return;
       const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
       group.setAttribute("style", node.getAttribute("style") ?? "");
-      group.append(...[...source.cloneNode(true).childNodes]);
+      group.append(...source.cloneNode(true).childNodes);
       node.replaceWith(group);
     });
     const box = svg.viewBox.baseVal;
@@ -734,7 +734,7 @@ export function marks(el: Element) {
         const left = Math.min(...boxes.map((b) => b.left));
         const top = Math.min(...boxes.map((b) => b.top));
         const drawn = new DOMRect(left, top, Math.max(...boxes.map((b) => b.right)) - left, Math.max(...boxes.map((b) => b.bottom)) - top);
-        if (drawn.width * drawn.height === 0 && drawn.width + drawn.height === 0) continue;
+        if (drawn.width + drawn.height === 0) continue;
         const inner = getComputedStyle(shapes[0]);
         const styles = pick(style, ["opacity"]);
         styles.fill = normalize(inner.fill);
@@ -850,7 +850,7 @@ export function borrowText(el: Element, texts: string[]) {
     if (rect.width * rect.height < 2) continue;
     runs.push(node);
   }
-  if (runs.length !== texts.length) return { borrowed: false, replica: runs.length, reference: texts.length };
+  if (runs.length !== texts.length) return false;
   runs.forEach((node, i) => {
     if (!(node instanceof Text)) {
       if (node.value) node.value = texts[i];
@@ -860,7 +860,7 @@ export function borrowText(el: Element, texts: string[]) {
     const [, lead, , trail] = (node.textContent ?? "").match(/^(\s*)([\s\S]*?)(\s*)$/) ?? [];
     node.textContent = `${lead ?? ""}${texts[i]}${trail ?? ""}`;
   });
-  return { borrowed: true, replica: runs.length, reference: texts.length };
+  return true;
 }
 
 // Runs on a blank page. Rasterises each icon at 8x where it sits, so a stroked svg, a filled svg and a CSS mask

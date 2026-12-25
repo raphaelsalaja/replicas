@@ -6,7 +6,7 @@ import type { Theme } from "./types.ts";
 type Saved = { url: string; at: string; html: string; css: { media?: string; text: string }[] };
 
 const folder = path.resolve(import.meta.dirname, "../../.match/fidelity/pages");
-export const savedFile = (style: string, name: string, theme: Theme) => path.join(folder, style, `${name}-${theme}.json`);
+const savedFile = (style: string, name: string, theme: Theme) => path.join(folder, style, `${name}-${theme}.json`);
 export const hasSaved = (style: string, name: string, theme: Theme) => existsSync(savedFile(style, name, theme));
 
 // Reopens a page saved from a signed-in app: its markup and stylesheets, with scroll, typed values, focus and open layers put back. Its scripts are gone, so it stays in the state it was saved in.

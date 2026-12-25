@@ -205,15 +205,6 @@ const newIssue: Step[] = [
 
 // The agent's chat. What was said in it is swapped for neutral words, and the parts a replica has no place for are taken out.
 const inChat = (script: string): Step => ({ evaluate: `{ ${script} }` });
-const steps = inChat(`
-    const card = document.querySelector('[aria-label="Activity steps"]').parentElement.parentElement;
-    card.id = "tool-steps";
-    const region = card.querySelector('[aria-label="Trace steps"]');
-    for (const row of [...region.children].slice(1)) row.remove();
-    const [inline, full] = region.querySelectorAll("code");
-    inline.closest("div").remove();
-    region.querySelector("svg").parentElement.remove();
-    full.textContent = "node --version";`);
 // Linear's own cut of Inter sets the digits in "5.5" 0.4px closer, so the models go by their first names.
 const named = `for (const name of document.querySelectorAll('button[aria-label^="Model:"] span, [role=dialog] span')) if (!name.children.length) name.textContent = name.textContent.replace(/ [\\d.]+$/, "");`;
 const modelMenu = "[role=dialog][aria-label=Menu]";
@@ -342,9 +333,9 @@ const targets: Target[] = [
     reference: { page: "checks" },
     replica: specimen("checkbox-group", "CheckboxGroup"),
     parts: [
-      { name: "Group", reference: "#grid > div", replica: ".ui-checkbox-group-group", compareWidth: true, ignore: ["display", "margin-top", "column-gap", ...inherited] },
-      { name: "Ticked", reference: "#grid div:has(> input[aria-checked=true])", replica: ".ui-checkbox[data-checked]", ignore: ["margin-right", ...inherited] },
-      { name: "Empty", reference: "#grid div:has(> input):not(:has(> input[aria-checked=true]))", replica: ".ui-checkbox:not([data-checked])", ignore: ["margin-right", ...inherited] },
+      { name: "Group", reference: "#grid > div", replica: ".ui-checkbox-group-group", compareWidth: true, ignore: ["column-gap", ...inherited] },
+      { name: "Ticked", reference: "#grid div:has(> input[aria-checked=true])", replica: ".ui-checkbox[data-checked]", ignore: [...inherited] },
+      { name: "Empty", reference: "#grid div:has(> input):not(:has(> input[aria-checked=true]))", replica: ".ui-checkbox:not([data-checked])", ignore: [...inherited] },
     ],
   },
   {
@@ -554,7 +545,7 @@ const targets: Target[] = [
     reference: { page: "toast", setup: [plain("[data-sonner-toast] [role=status] > div:first-child svg"), words("[data-sonner-toast] [role=status] span > span:first-child", "Copied to clipboard")] },
     replica: specimen("toast", "Toast", [{ click: "button" }, { waitFor: ".ui-toast" }, { mouse: [4, 4] }, { wait: 800 }]),
     parts: [
-      { name: "Toast", reference: "[data-sonner-toast] div:has(> [role=status])", replica: ".ui-toast", ignore: [...inherited, "transition", "outline"] },
+      { name: "Toast", reference: "[data-sonner-toast] div:has(> [role=status])", replica: ".ui-toast", ignore: [...inherited, "transition"] },
       { name: "Shadow", reference: "[data-sonner-toast] div:has(> [role=status])::after", replica: ".ui-toast::after", ignore: inherited },
       { name: "Slide", reference: "[data-sonner-toast]", replica: ".ui-toast", ignore: allBut("transition") },
     ],
@@ -601,9 +592,6 @@ const targets: Target[] = [
     replica: specimen("field", "FieldError"),
     parts: [{ name: "Error", reference: 'span[aria-label^="Organize your workspace"]', replica: ".ui-field-error", ignore: ["width"] }],
   },
-
-
-
   {
     slug: "slider",
     state: "rest",
@@ -685,7 +673,7 @@ const targets: Target[] = [
     replica: specimen("accordion", "Accordion"),
     parts: [
       { name: "Section", reference: "#sections .collapsible-section", replica: ".ui-accordion > *", compareWidth: true, ignore: ["padding-left", "transition", ...inherited] },
-      { name: "Heading", reference: "#sections .collapsible-heading", replica: ".ui-accordion-trigger", compareWidth: true, ignore: ["padding-left", "margin-left", "transition", "marks", ...gaps, ...inherited] },
+      { name: "Heading", reference: "#sections .collapsible-heading", replica: ".ui-accordion-trigger", compareWidth: true, ignore: ["padding-left", "transition", "marks", ...gaps, ...inherited] },
     ],
   },
   {
@@ -693,20 +681,8 @@ const targets: Target[] = [
     state: "closed",
     reference: { page: "image", setup: [sections] },
     replica: specimen("accordion", "Accordion"),
-    parts: [{ name: "Heading", reference: "#sections .collapsible-section + .collapsible-section .collapsible-heading", replica: ".ui-accordion > * + * .ui-accordion-trigger", compareWidth: true, ignore: ["padding-left", "margin-left", "transition", ...gaps, ...inherited] }],
+    parts: [{ name: "Heading", reference: "#sections .collapsible-section + .collapsible-section .collapsible-heading", replica: ".ui-accordion > * + * .ui-accordion-trigger", compareWidth: true, ignore: ["padding-left", "transition", ...gaps, ...inherited] }],
   },
-  ...[
-  ].map(({ slug, name, chart }) => ({
-    slug,
-    state: "axis",
-    reference: { page: "parts" },
-    replica: specimen(slug, name),
-    // The labels are drawn text here, so their colour is a fill, which the pictures compare.
-    parts: [
-      { name: "Day", reference: `${chart} span`, replica: ".recharts-xAxis-tick-labels text", ignore: allBut("font-size", "font-weight", "font-family", "letter-spacing") },
-      { name: "Amount", reference: `${chart} canvas ~ div:has(+ div)`, replica: ".recharts-yAxis-tick-labels text", ignore: allBut("font-size", "font-weight", "font-family", "letter-spacing") },
-    ],
-  })),
   {
     slug: "form",
     state: "rest",
@@ -724,7 +700,7 @@ const targets: Target[] = [
     reference: emailPage,
     replica: specimen("otp-field", "OtpField"),
     // Linear types its code straight into one input, so what's inside the box has no match.
-    parts: [{ name: "Field", reference: emailInput, replica: ".ui-otp-field", ignore: ["width", "marks", "display", ...gaps, "line-height"] }],
+    parts: [{ name: "Field", reference: emailInput, replica: ".ui-otp-field", ignore: ["width", "marks", ...gaps, "line-height"] }],
   },
   {
     slug: "drawer",
@@ -732,7 +708,7 @@ const targets: Target[] = [
     reference: { page: "drawer" },
     replica: specimen("drawer", "Drawer", [{ click: "button" }, { wait: 700 }]),
     parts: [
-      { name: "Popup", reference: "#drawer-surface", replica: ".ui-drawer-popup", compareWidth: true, ignore: ["marks", "display", "background-color", ...inherited] },
+      { name: "Popup", reference: "#drawer-surface", replica: ".ui-drawer-popup", compareWidth: true, ignore: ["marks", "background-color", ...inherited] },
       { name: "Fill", reference: "#drawer-panel", replica: ".ui-drawer-popup", ignore: [...allBut("background-color"), "transition"] },
       { name: "Backdrop", reference: "#drawer-backdrop", replica: ".ui-drawer-backdrop", compareWidth: true, ignore: ["marks", ...inherited] },
     ],
@@ -750,8 +726,8 @@ const targets: Target[] = [
     reference: siteMenuOpen,
     replica: siteMenuSpecimen,
     parts: [
-      { name: "Popup", reference: siteMenu, replica: ".ui-navigation-menu-popup", ignore: ["marks", "width", "height", "display", "transition", ...inherited] },
-      { name: "Panel", reference: `${siteMenu}::before`, replica: ".ui-navigation-menu-popup::before", ignore: ["marks", "height", "display", ...inherited] },
+      { name: "Popup", reference: siteMenu, replica: ".ui-navigation-menu-popup", ignore: ["marks", "width", "height", "transition", ...inherited] },
+      { name: "Panel", reference: `${siteMenu}::before`, replica: ".ui-navigation-menu-popup::before", ignore: ["marks", "height", ...inherited] },
       { name: "Links", reference: "[class*=_subItems] [class*=_groupLinks]", replica: ".ui-navigation-menu-content", ignore: [...allBut("row-gap"), "transition"] },
       { name: "Open trigger", reference: product, replica: ".ui-navigation-menu-trigger", compareWidth: true },
       { name: "Trigger", reference: 'header button:has-text("Resources")', replica: "li + li .ui-navigation-menu-trigger", compareWidth: true },

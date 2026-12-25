@@ -84,7 +84,7 @@ const padding = ["padding-top", "padding-right", "padding-bottom", "padding-left
 // The same goes for the words in a tab or a segment, which carry part of its side padding.
 const label = ["padding-left", "padding-right"];
 // What a toast paints sits on a card inside the part that moves.
-const moving = ["transition", "transition-property", "transition-duration", "transition-timing-function", "transition-delay"];
+const moving = ["transition"];
 const uncaret: Step = { evaluate: `document.head.insertAdjacentHTML("beforeend", "<style>.ui-otp-field-caret{display:none}</style>")` };
 // The marker is measured as the page loads, before the example moves to the frame's edge. Choosing again measures it there.
 const reselect = (selector: string): Step[] => [{ click: `${selector} >> button >> nth=1` }, { wait: 400 }, { click: `${selector} >> button >> nth=0` }, { wait: 600 }, ...still];

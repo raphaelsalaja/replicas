@@ -1,8 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
-import type { Animation, Capture, Fingerprint, Frame, Mark, Part, Result, Target, Value } from "./types.ts";
+import type { Animation, Box, Capture, Fingerprint, Frame, Mark, Part, Result, Target, Value } from "./types.ts";
 
 export const title = (value: string) =>
   value
@@ -33,7 +32,6 @@ function tokens(value: string): Token[] {
 const equivalent: Record<string, string> = {
   normal: "0px",
   "matrix(1, 0, 0, 1, 0, 0)": "none",
-  "0px none rgba(0, 0, 0, 0)": "none",
   round: "superellipse(1)",
 };
 
@@ -45,7 +43,6 @@ export function same(property: string, reference: string, rebuild: string, slack
   const a = scale(equivalent[reference] ?? reference);
   const b = scale(equivalent[rebuild] ?? rebuild);
   if (a === b) return true;
-  if (property === "letter-spacing" && [a, b].every((v) => v === "0px" || v === "normal")) return true;
   const ta = tokens(a);
   const tb = tokens(b);
   if (ta.length !== tb.length) return false;
@@ -82,8 +79,10 @@ const TEXT = [
 ];
 const TRANSITION = ["transition-property", "transition-duration", "transition-timing-function", "transition-delay"];
 
+const SIDES = ["top", "right", "bottom", "left"];
 const hiddenBorder = (styles: Styles, side: string) =>
   zero(styles[`border-${side}-width`]) || styles[`border-${side}-style`] === "none" || rgba(styles[`border-${side}-color`])[3] === 0;
+const borderless = (styles: Styles) => SIDES.every((side) => hiddenBorder(styles, side));
 const hiddenOutline = (styles: Styles) => styles["outline-style"] === "none" || zero(styles["outline-width"]);
 const focusRing = (styles: Styles) =>
   styles["outline-style"] === "auto" && /^rgba\((0, 95, 204|153, 200, 255|16, 16, 16|238, 238, 238), 1\)$/.test(styles["outline-color"] ?? "");
@@ -104,13 +103,13 @@ type Styles = Record<string, string>;
 const clipped = (styles: Styles) =>
   styles["background-clip"] === "padding-box" &&
   (rgba(styles["background-color"])[3] > 0 || (styles["background-image"] ?? "none") !== "none") &&
-  ["top", "right", "bottom", "left"].some((side) => !zero(styles[`border-${side}-width`]) && styles[`border-${side}-style`] !== "none" && rgba(styles[`border-${side}-color`])[3] < 1);
+  SIDES.some((side) => !zero(styles[`border-${side}-width`]) && styles[`border-${side}-style`] !== "none" && rgba(styles[`border-${side}-color`])[3] < 1);
 
 const covers = (styles?: Styles) =>
   !!styles &&
   styles.content !== "none" &&
   styles.position === "absolute" &&
-  ["top", "right", "bottom", "left"].every((side) => styles[side] === "0px");
+  SIDES.every((side) => styles[side] === "0px");
 
 const rgba = (value = "") => value.match(/rgba\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)/)?.slice(1, 5).map(Number) ?? [0, 0, 0, 0];
 
@@ -126,12 +125,7 @@ const paints = (styles: Styles) =>
   (rgba(styles["background-color"])[3] > 0 ||
     shadowOf(styles["box-shadow"]) !== "none" ||
     (styles["background-image"] ?? "none") !== "none" ||
-    ["top", "right", "bottom", "left"].some(
-      (side) =>
-        !zero(styles[`border-${side}-width`]) &&
-        styles[`border-${side}-style`] !== "none" &&
-        rgba(styles[`border-${side}-color`])[3] > 0,
-    ) ||
+    !borderless(styles) ||
     (styles["outline-style"] ?? "none") !== "none" ||
     !/^(""|none|normal)?$/.test(styles.content ?? ""));
 
@@ -177,18 +171,17 @@ function paint(fingerprint: Fingerprint) {
   return { fill: `rgba(${fill.join(", ")})`, shadow: shadowOf(shadows.join(", ")), blend };
 }
 
+const spans = (mark: Mark | undefined, box: Box): mark is Mark =>
+  mark?.kind === "box" && mark.x === 0 && mark.y === 0 && Math.abs(mark.width - box.width) < 0.5 && Math.abs(mark.height - box.height) < 0.5;
+
 const lined = ({ box, styles, marks }: Fingerprint) => {
   const [first] = marks ?? [];
   return (
-    first?.kind === "box" &&
-    first.x === 0 &&
-    first.y === 0 &&
-    Math.abs(first.width - box.width) < 0.5 &&
-    Math.abs(first.height - box.height) < 0.5 &&
+    spans(first, box) &&
     rgba(first.styles["background-color"])[3] > 0 &&
     (first.styles["background-image"] ?? "none") === "none" &&
     shadowOf(`${first.styles["box-shadow"]}, ${first.over ?? "none"}`) === "none" &&
-    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(first.styles, side)) &&
+    borderless(first.styles) &&
     ["top-left", "top-right", "bottom-right", "bottom-left"].every((corner) => first.styles[`border-${corner}-radius`] === styles[`border-${corner}-radius`])
   );
 };
@@ -200,16 +193,11 @@ const lift = (fingerprint: Fingerprint): Fingerprint => {
   const fill = over([r, g, b, a * Number(styles.opacity ?? 1)], rgba(fingerprint.styles["background-color"]));
   // A shadow laid over that fill on a layer of the same size, such as a pressed button's inset, is the component's own shadow too.
   const [next] = marks;
-  const { box } = fingerprint;
   const shade =
-    next?.kind === "box" &&
-    next.x === 0 &&
-    next.y === 0 &&
-    Math.abs(next.width - box.width) < 0.5 &&
-    Math.abs(next.height - box.height) < 0.5 &&
+    spans(next, fingerprint.box) &&
     rgba(next.styles["background-color"])[3] === 0 &&
     (next.styles["background-image"] ?? "none") === "none" &&
-    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(next.styles, side)) &&
+    borderless(next.styles) &&
     shadowOf(`${next.styles["box-shadow"]}, ${next.over ?? "none"}`) !== "none"
       ? shadowOf(`${next.styles["box-shadow"]}, ${next.over ?? "none"}`)
       : undefined;
@@ -226,7 +214,7 @@ const family = (font: string) =>
     ? "San Francisco"
     : font.replace(/ (Thin|Extra ?Light|Light|Regular|Medium|Semi ?Bold|Bold|Extra ?Bold|Black|Variable)$/i, "");
 
-type Context = { folded?: string[]; merged?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: number; marked?: boolean; whole?: boolean; snap?: { width: number; height: number } };
+type Context = { folded?: string[]; merged?: string[]; text?: boolean; children?: number; transitions?: boolean; pill?: Box; marked?: boolean; whole?: boolean; snap?: { width: number; height: number } };
 
 function snapOf(reference: Styles, rebuild: Styles) {
   const side = (edge: string) => {
@@ -253,12 +241,12 @@ function compareStyles(label: string, part: Part, reference: Styles, rebuild: St
     // An svg drawn as a background is compared as an icon mark, wherever the other side draws it.
     if (property === "background-image" && context.marked && [a, b].every((v) => v === "none" || v.includes("data:image/svg+xml"))) continue;
     if (property === "box-shadow") row(title(property), shadowOf(a), shadowOf(b), property);
-    else if (/^min-(height|width)$/.test(property) && [a, b].every((v) => v === "auto" || v === "0px")) continue;
-    else if (/radius$/.test(property) && context.pill && [a, b].every((v) => parseFloat(v) >= context.pill!)) continue;
+    else if (property === "min-height" && [a, b].every((v) => v === "auto" || v === "0px")) continue;
+    else if (/radius$/.test(property) && context.pill && [a, b].every((v) => pill(v, context.pill!))) continue;
     else row(title(property), a, b, property);
   }
   if (context.transitions !== false && !part.ignore?.includes("transition")) {
-    const borders = ["top", "right", "bottom", "left"].every((side) => hiddenBorder(reference, side) && hiddenBorder(rebuild, side));
+    const borders = borderless(reference) && borderless(rebuild);
     const unseen = (property: string) =>
       (borders && /^border(-color)?$/.test(property)) || (!!context.folded?.length && /^(background-color|box-shadow)$/.test(property));
     row("Transition", transitions(reference, unseen), transitions(rebuild, unseen), "transition");
@@ -282,7 +270,7 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
   const pseudos = pseudoPart ? [] : [...new Set([...Object.keys(reference.pseudo), ...Object.keys(rebuild.pseudo)])];
   const layered = pseudos.some((pseudo) => covers(reference.pseudo[pseudo]) || covers(rebuild.pseudo[pseudo]));
   const folded = layered ? ["background-color", "box-shadow", "mix-blend-mode"] : [];
-  const pill = Math.min(reference.box.width, reference.box.height, rebuild.box.width, rebuild.box.height) / 2 || undefined;
+  const smaller = { width: Math.min(reference.box.width, rebuild.box.width), height: Math.min(reference.box.height, rebuild.box.height) };
   const snap = snapOf(reference.styles, rebuild.styles);
   // An empty box that paints only a fill looks the same whether its strength is in opacity or in the fill's
   // alpha (ui-sdk owns a drawer backdrop's opacity, so its dim moves into the colour). Compare the product.
@@ -290,7 +278,7 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
     children === 0 &&
     text === false &&
     shadowOf(fingerprint.styles["box-shadow"]) === "none" &&
-    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(fingerprint.styles, side));
+    borderless(fingerprint.styles);
   const faded =
     !layered &&
     flat(reference) &&
@@ -301,7 +289,7 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
   const merged = faded ? ["opacity", "background-color"] : [];
   // A specimen holds the same content as the real example, so its overall width has to agree as well.
   const whole = !!(reference.marks && rebuild.marks) && /[?&]specimen=/.test(target.replica?.url ?? "");
-  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, merged, text, children, transitions: !animated, pill, snap, marked: !!(reference.marks && rebuild.marks), whole });
+  const values = compareStyles(part.name, part, reference.styles, rebuild.styles, { folded, merged, text, children, transitions: !animated, pill: smaller, snap, marked: !!(reference.marks && rebuild.marks), whole });
   if (faded) {
     const effective = (styles: Styles) => {
       const [r, g, b, a] = rgba(styles["background-color"]);
@@ -345,7 +333,7 @@ function compareFingerprint(part: Part, reference: Fingerprint | null, rebuild: 
         text: pseudo === "::placeholder" ? true : !/^(""|none|normal)?$/.test(a.content ?? b.content ?? ""),
         children: 0,
         transitions: !animated,
-        pill: cover ? pill : undefined,
+        pill: cover ? smaller : undefined,
         snap,
       }),
     );
@@ -419,7 +407,7 @@ function joinBoxes(marks: Mark[]) {
       rgba(last.styles["background-color"])[3] === 0 &&
       shadowOf(mark.styles["box-shadow"]) === "none" &&
       (mark.over ?? "none") === "none" &&
-      ["top", "right", "bottom", "left"].every((side) => hiddenBorder(mark.styles, side));
+      borderless(mark.styles);
     if (fills) out[out.length - 1] = { ...last, styles: { ...last.styles, "background-color": mark.styles["background-color"] } };
     else out.push(mark);
   }
@@ -436,10 +424,10 @@ function joinLayers(marks: Mark[]) {
     layer.y !== null &&
     frame.x !== null &&
     frame.y !== null &&
-    ["top", "right", "bottom", "left"].every((side) => hiddenBorder(layer.styles, side)) &&
+    borderless(layer.styles) &&
     rgba(frame.styles["background-color"])[3] === 0 &&
     (frame.styles["background-image"] ?? "none") === "none" &&
-    ["top", "right", "bottom", "left"].some((side) => width(frame, side) > 0) &&
+    SIDES.some((side) => width(frame, side) > 0) &&
     Math.abs(layer.x - (frame.x + width(frame, "left"))) < 0.5 &&
     Math.abs(layer.y - (frame.y + width(frame, "top"))) < 0.5 &&
     Math.abs(layer.width - (frame.width - width(frame, "left") - width(frame, "right"))) < 0.5 &&
@@ -497,10 +485,10 @@ const markName = (mark: Mark, index: number) =>
   mark.kind === "text" ? `Text "${(mark.text ?? "").slice(0, 24)}"` : `${title(mark.kind)} ${index + 1} (${mark.tag})`;
 
 // A radius of at least half the box draws a pill, whether it is written as 9999px or 50%.
-const pill = (value: string, mark: Mark) => {
-  const half = Math.min(mark.width, mark.height) / 2;
+const pill = (value: string, box: Box, slack = 0) => {
+  const half = Math.min(box.width, box.height) / 2;
   const radius = value.endsWith("%") ? (parseFloat(value) / 100) * half * 2 : parseFloat(value);
-  return half > 0 && radius >= half - 0.5;
+  return half > 0 && radius >= half - slack;
 };
 
 // How far apart two marks are, used only to decide which replica mark stands for which reference mark.
@@ -531,8 +519,7 @@ const shows = (mark: Mark) =>
     (tints(mark) ||
       (mark.styles["background-image"] ?? "none") !== "none" ||
       shadowOf(`${mark.styles["box-shadow"]}, ${mark.over ?? "none"}`) !== "none" ||
-      (!!mark.styles["outline-style"] && !hiddenOutline(mark.styles)) ||
-      !["top", "right", "bottom", "left"].every((side) => hiddenBorder(mark.styles, side))));
+      !borderless(mark.styles)));
 
 function compareMarks(part: Part, reference: Mark[], rebuild: Mark[]): Value[] {
   const values: Value[] = [];
@@ -576,7 +563,7 @@ function compareMarks(part: Part, reference: Mark[], rebuild: Mark[]): Value[] {
       else if (property === "line-height" && a.lines === 1 && b.lines === 1 && a.y !== null && b.y !== null) continue;
       else if (property === "font-variant-numeric" && !/\d/.test(a.text ?? "")) continue;
       else if (irrelevant(property, a.styles, b.styles)) continue;
-      else if (/radius$/.test(property) && pill(x, a) && pill(y, b)) continue;
+      else if (/radius$/.test(property) && pill(x, a, 0.5) && pill(y, b, 0.5)) continue;
       else row(title(property), x, y, property);
     }
   }
@@ -593,7 +580,7 @@ const describe = (animation: Animation) => `${animation.property} ${animation.du
 // Two recordings never land on the same frames, so each of the app's frames only has to be a value the replica passes
 // through within one frame of that moment. Where the two start is found first: a click reaches each side at its own time.
 const FRAME = 17;
-export function compareFrames(a: Frame[], b: Frame[]): { off: number; at: number; start: number } {
+function compareFrames(a: Frame[], b: Frame[]): { off: number; at: number } {
   const reach = [0, 0.04, 0.0012];
   const at = (t: number, key: 1 | 2) => {
     const next = b.findIndex(([time]) => time > t);
@@ -606,14 +593,14 @@ export function compareFrames(a: Frame[], b: Frame[]): { off: number; at: number
     const values = [at(t - FRAME, key), at(t + FRAME, key), ...b.filter(([time]) => Math.abs(time - t) <= FRAME).map((frame) => frame[key])];
     return [Math.min(...values), Math.max(...values)];
   };
-  let best = { off: Infinity, at: 0, start: 0 };
+  let best = { off: Infinity, at: 0 };
   for (let start = -FRAME; start <= FRAME; start += 2) {
-    let worst = { off: 0, at: 0, start };
+    let worst = { off: 0, at: 0 };
     for (const frame of a)
       for (const key of [1, 2] as const) {
         const [low, high] = passes(frame[0] + start, key);
         const off = Math.max(low - frame[key], frame[key] - high, 0) / reach[key];
-        if (off > worst.off) worst = { off, at: frame[0], start };
+        if (off > worst.off) worst = { off, at: frame[0] };
       }
     if (worst.off < best.off) best = worst;
   }
@@ -706,7 +693,7 @@ export function compare(target: Target, reference: Capture, rebuild: Capture): V
 // Values only cover the properties the probe reads, so the two pictures are the alarm for the ones it doesn't.
 // A pixel counts when nothing like it lies within a CSS pixel on the other side, and only solid patches of
 // those are reported: antialiasing leaves thin edges, a missing fade or a wrong fill leaves an area.
-export function patches(a: PNG, b: PNG) {
+function patches(a: PNG, b: PNG) {
   const reach = 2;
   const block = 4;
   const width = Math.min(a.width, b.width);
@@ -736,20 +723,12 @@ export function pixels(referencePng: string, rebuildPng: string) {
   if (!existsSync(referencePng) || !existsSync(rebuildPng)) return undefined;
   const a = PNG.sync.read(readFileSync(referencePng));
   const b = PNG.sync.read(readFileSync(rebuildPng));
-  const width = Math.min(a.width, b.width);
-  const height = Math.min(a.height, b.height);
-  const crop = (png: PNG) => {
-    const out = new PNG({ width, height });
-    PNG.bitblt(png, out, 0, 0, width, height, 0, 0);
-    return out.data;
-  };
-  const changed = pixelmatch(crop(a), crop(b), null, width, height, { threshold: 0.1 });
-  return { ratio: Math.round((changed / (width * height)) * 10000) / 10000, size: `${a.width}x${a.height} vs ${b.width}x${b.height}`, patches: patches(a, b) };
+  return { patches: patches(a, b) };
 }
 
 const comparePage = path.resolve(import.meta.dirname, "../compare.html");
 
-export type CompareState = { name: string; reference: string; rebuild: string };
+type CompareState = { name: string; reference: string; rebuild: string };
 
 export function writeCompare(
   dir: string,

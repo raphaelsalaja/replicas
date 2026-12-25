@@ -7,7 +7,7 @@ const tabsList = "main [data-slot=tabs-list]";
 const away: Step = { mouse: [1270, 710] };
 const keyboard = (selector: string): Step[] => [{ tabTo: selector }, { wait: 300 }];
 const pointer = (selector: string): Step[] => [{ click: selector }, away, { wait: 300 }];
-const page = (slug: string, ...setup: Step[]) => ({ url: `${site}/${slug}`, setup: [{ goto: `${site}/${slug}` }, { wait: 600 }, ...setup] });
+const page = (slug: string, ...setup: Step[]) => ({ url: `${site}/${slug}`, setup: [{ wait: 600 }, ...setup] });
 const primary = button("primary", "Primary");
 const inputGroup = "main [data-slot=input-group][data-size=md]";
 const box = (label: string) => `main [role=checkbox][aria-labelledby=${label}-label]`;

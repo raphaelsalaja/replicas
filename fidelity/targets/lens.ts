@@ -4,7 +4,6 @@ const dashboard = "https://developer.lens.xyz";
 const apps = `${dashboard}/apps`;
 const create = `${dashboard}/apps/new`;
 const detail = `${dashboard}/apps/$LENS_APP`;
-const themes = ["light" as const];
 
 const mask: Step = {
   evaluate: `const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -41,21 +40,20 @@ const frame = [
   "border-bottom-right-radius",
   "border-bottom-left-radius",
   "transition",
-  "overflow",
 ];
-const type = ["color", "font-size", "font-weight", "line-height", "letter-spacing", "caret-color"];
+const type = ["color", "font-size", "font-weight", "line-height", "letter-spacing"];
 const padding = ["padding-top", "padding-right", "padding-bottom", "padding-left"];
-const chevron = ["padding-right", "background-image", "background-position", "background-repeat", "background-size"];
+const chevron = ["padding-right", "background-image"];
 const outline = ["outline-style", "outline-width", "outline-color", "outline-offset"];
 const usernames = `${dashboard}/usernames/new`;
 const namespace: Step[] = [{ waitFor: "input#request\\.namespace" }, { wait: 600 }];
-const stack = ["row-gap", "column-gap", "flex-direction", "justify-content"];
+const stack = ["row-gap", "column-gap"];
 const ownerTitle = '[role="dialog"] [class*="yIktlW__info"] h5';
 const ownerText = '[role="dialog"] [class*="yIktlW__info"] p';
 const replicaAlert: Step[] = [{ click: ".ui-button" }, { waitFor: ".ui-alert-dialog-popup" }, { wait: 800 }];
 const replicaPopover: Step[] = [{ click: ".ui-button" }, { waitFor: ".ui-popover-popup" }, { wait: 600 }];
 const nameLabel = 'label:has(input#metadata\\.name) [class*="Kwz0aG__content"]';
-const flexText = ["display", "align-items", "row-gap", "column-gap"];
+const flexText = ["row-gap", "column-gap"];
 const legendText = [
   "height",
   "padding-bottom",
@@ -74,11 +72,11 @@ export default {
   auth: true,
   env: ["LENS_APP"],
   theme: { mode: "media" },
+  themes: ["light"],
   targets: [
     {
       slug: "button",
       state: "white-focus-visible",
-      themes,
       reference: { url: detail, setup: [...ready, { tabTo: white }, { wait: 300 }] },
       replica: { url: "/fixture/button?variant=white&children=Copy%20Address", setup: [{ tabTo: ".ui-button" }, { wait: 300 }] },
       parts: [{ name: "Button", reference: white, replica: ".ui-button" }],
@@ -86,7 +84,6 @@ export default {
     {
       slug: "button",
       state: "white-focus-pointer",
-      themes,
       reference: { url: detail, setup: [...ready, { click: white }, { mouse: [4, 4] }, { wait: 400 }] },
       replica: { url: "/fixture/button?variant=white&children=Copy%20Address", setup: [{ click: ".ui-button" }, { mouse: [4, 4] }, { wait: 400 }] },
       parts: [{ name: "Button", reference: white, replica: ".ui-button" }],
@@ -94,18 +91,16 @@ export default {
     {
       slug: "input",
       state: "focus-visible",
-      themes,
       reference: { url: create, setup: [...form, { tabTo: "input#metadata\\.name" }, { wait: 300 }] },
       replica: { url: "/fixture/input?placeholder=App%20Name", setup: [{ tabTo: ".ui-input" }, { wait: 300 }] },
       parts: [
-        { name: "Frame", reference: "[data-lens-input-container]:has(input#metadata\\.name)", replica: ".ui-input", ignore: [...type, ...padding, "display", "align-items", "column-gap", "row-gap"] },
+        { name: "Frame", reference: "[data-lens-input-container]:has(input#metadata\\.name)", replica: ".ui-input", ignore: [...type, ...padding, "column-gap", "row-gap"] },
         { name: "Input", reference: "input#metadata\\.name", replica: ".ui-input", ignore: [...frame, ...outline] },
       ],
     },
     {
       slug: "select",
       state: "profile-focus-visible",
-      themes,
       reference: { url: detail, setup: [...ready, { tabTo: profile }, { wait: 300 }] },
       replica: { url: "/fixture/select?variant=profile", setup: [{ tabTo: ".ui-select-trigger" }, { wait: 300 }] },
       parts: [{ name: "Trigger", reference: profile, replica: ".ui-select-trigger", ignore: chevron }],
@@ -113,7 +108,6 @@ export default {
     {
       slug: "switch",
       state: "focus-visible",
-      themes,
       reference: { url: detail, setup: [...ready, { tabTo: toggle }, { wait: 300 }] },
       replica: { url: "/fixture/switch", setup: [{ tabTo: ".ui-switch" }, { wait: 300 }] },
       parts: [
@@ -124,7 +118,6 @@ export default {
     {
       slug: "tabs",
       state: "focus-visible",
-      themes,
       reference: { url: detail, setup: [...ready, { tabTo: active }, { wait: 300 }] },
       replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { wait: 300 }] },
       parts: [
@@ -135,7 +128,6 @@ export default {
     {
       slug: "checkbox",
       state: "focus-visible",
-      themes,
       reference: { url: detail, setup: [...owner, { tabTo: '[role="dialog"] button[role="checkbox"]' }, { wait: 300 }] },
       replica: { url: "/fixture/checkbox", setup: [{ tabTo: ".ui-checkbox" }, { wait: 300 }] },
       parts: [{ name: "Box", reference: '[role="dialog"] button[role="checkbox"]', replica: ".ui-checkbox" }],
@@ -143,7 +135,6 @@ export default {
     {
       slug: "menu",
       state: "item-highlighted",
-      themes,
       reference: { url: detail, setup: [...menu, { press: "ArrowDown" }, { wait: 300 }] },
       replica: { setup: [...replicaMenu, { press: "ArrowDown" }, { wait: 300 }] },
       parts: [{ name: "Item", reference: '[role="menu"] [role="menuitem"][data-highlighted]', replica: ".ui-menu-item[data-highlighted]" }],
@@ -151,7 +142,6 @@ export default {
     {
       slug: "button",
       state: "white",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/button?variant=white&children=Copy%20Address" },
       parts: [{ name: "Button", reference: white, replica: ".ui-button" }],
@@ -159,7 +149,6 @@ export default {
     {
       slug: "button",
       state: "white-hover",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/button?variant=white&children=Copy%20Address" },
       force: ["hover"],
@@ -168,7 +157,6 @@ export default {
     {
       slug: "button",
       state: "ghost",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/button?variant=ghost&children=Change" },
       parts: [{ name: "Button", reference: ghost, replica: ".ui-button" }],
@@ -176,7 +164,6 @@ export default {
     {
       slug: "button",
       state: "ghost-hover",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/button?variant=ghost&children=Change" },
       force: ["hover"],
@@ -185,7 +172,6 @@ export default {
     {
       slug: "button",
       state: "light",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/button?variant=light&children=Disable%20verification" },
       parts: [{ name: "Button", reference: light, replica: ".ui-button" }],
@@ -193,7 +179,6 @@ export default {
     {
       slug: "button",
       state: "light-hover",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/button?variant=light&children=Disable%20verification" },
       force: ["hover"],
@@ -202,7 +187,6 @@ export default {
     {
       slug: "button",
       state: "green",
-      themes,
       reference: { url: create, setup: form },
       replica: { url: "/fixture/button?variant=green&children=Create%20App" },
       parts: [{ name: "Button", reference: green, replica: ".ui-button", ignore: ["height"] }],
@@ -210,7 +194,6 @@ export default {
     {
       slug: "button",
       state: "green-hover",
-      themes,
       reference: { url: create, setup: form },
       replica: { url: "/fixture/button?variant=green&children=Create%20App" },
       force: ["hover"],
@@ -219,29 +202,26 @@ export default {
     {
       slug: "input",
       state: "rest",
-      themes,
       reference: { url: create, setup: form },
       replica: { url: "/fixture/input?placeholder=App%20Name" },
       parts: [
-        { name: "Frame", reference: "[data-lens-input-container]:has(input#metadata\\.name)", replica: ".ui-input", ignore: [...type, ...padding, "display", "align-items", "column-gap", "row-gap"] },
+        { name: "Frame", reference: "[data-lens-input-container]:has(input#metadata\\.name)", replica: ".ui-input", ignore: [...type, ...padding, "column-gap", "row-gap"] },
         { name: "Input", reference: "input#metadata\\.name", replica: ".ui-input", ignore: frame },
       ],
     },
     {
       slug: "input",
       state: "hover",
-      themes,
       reference: { url: create, setup: form },
       replica: { url: "/fixture/input?placeholder=App%20Name" },
       force: ["hover"],
       parts: [
-        { name: "Frame", reference: "[data-lens-input-container]:has(input#metadata\\.name)", replica: ".ui-input", ignore: [...type, ...padding, "display", "align-items", "column-gap", "row-gap"] },
+        { name: "Frame", reference: "[data-lens-input-container]:has(input#metadata\\.name)", replica: ".ui-input", ignore: [...type, ...padding, "column-gap", "row-gap"] },
       ],
     },
     {
       slug: "select",
       state: "profile",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/select?variant=profile" },
       parts: [{ name: "Trigger", reference: profile, replica: ".ui-select-trigger", ignore: chevron }],
@@ -249,7 +229,6 @@ export default {
     {
       slug: "select",
       state: "profile-hover",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/select?variant=profile" },
       force: ["hover"],
@@ -258,7 +237,6 @@ export default {
     {
       slug: "menu",
       state: "open",
-      themes,
       reference: { url: detail, setup: menu },
       replica: { setup: replicaMenu },
       parts: [
@@ -269,7 +247,6 @@ export default {
     {
       slug: "menu",
       state: "item-hover",
-      themes,
       reference: { url: detail, setup: menu },
       replica: { setup: replicaMenu },
       force: ["hover"],
@@ -278,13 +255,12 @@ export default {
     {
       slug: "tabs",
       state: "rest",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/tabs" },
       parts: [
         { name: "List", reference: '[role="tablist"]', replica: ".ui-tabs-list", ignore: ["box-shadow", "height"] },
         { name: "Active", reference: active, replica: ".ui-tabs-tab[data-selected]", ignore: ["content"] },
-        { name: "Active spacer", reference: `${active}::before`, replica: ".ui-tabs-tab[data-selected]::before", ignore: ["content"] },
+        { name: "Active spacer", reference: `${active}::before`, replica: ".ui-tabs-tab[data-selected]::before" },
         { name: "Underline", reference: `${active} [class*="UlixXW__underline"]`, replica: ".ui-tabs-tab[data-selected]::after" },
         { name: "Inactive", reference: inactive, replica: ".ui-tabs-tab:not([data-selected])", ignore: ["content"] },
       ],
@@ -292,7 +268,6 @@ export default {
     {
       slug: "tabs",
       state: "hover",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/tabs" },
       force: ["hover"],
@@ -301,7 +276,6 @@ export default {
     {
       slug: "switch",
       state: "off",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/switch" },
       parts: [
@@ -312,7 +286,6 @@ export default {
     {
       slug: "switch",
       state: "hover",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/switch" },
       force: ["hover"],
@@ -324,7 +297,6 @@ export default {
     {
       slug: "checkbox",
       state: "rest",
-      themes,
       reference: { url: detail, setup: owner },
       replica: { url: "/fixture/checkbox" },
       parts: [{ name: "Box", reference: '[role="dialog"] button[role="checkbox"]', replica: ".ui-checkbox" }],
@@ -332,7 +304,6 @@ export default {
     {
       slug: "checkbox",
       state: "hover",
-      themes,
       reference: { url: detail, setup: owner },
       replica: { url: "/fixture/checkbox" },
       force: ["hover"],
@@ -341,7 +312,6 @@ export default {
     {
       slug: "dialog",
       state: "open",
-      themes,
       reference: { url: detail, setup: owner },
       replica: { url: "/fixture/dialog?size=large", setup: replicaDialog },
       parts: [{ name: "Popup", reference: '[role="dialog"]', replica: ".ui-dialog-popup", ignore: ["height", "transform", ...padding] }],
@@ -349,7 +319,6 @@ export default {
     {
       slug: "tooltip",
       state: "open",
-      themes,
       reference: { url: create, setup: tooltip },
       replica: { setup: replicaTooltip },
       parts: [{ name: "Popup", reference: tip, replica: ".ui-tooltip-popup", ignore: ["height"] }],
@@ -357,7 +326,6 @@ export default {
     {
       slug: "avatar",
       state: "rest",
-      themes,
       reference: { url: detail, setup: ready },
       replica: { url: "/fixture/avatar" },
       parts: [{ name: "Avatar", reference: '[class*="3r9KwW__avatar"]', replica: ".ui-avatar" }],
@@ -365,7 +333,6 @@ export default {
     {
       slug: "badge",
       state: "testnet",
-      themes,
       reference: { url: apps, setup: list },
       replica: { url: "/fixture/badge?variant=testnet&children=Testnet%20Mode" },
       parts: [{ name: "Badge", reference: '[class*="vw9BAG__badge"]', replica: ".ui-badge", ignore: ["opacity", "transform", "position"] }],
@@ -373,7 +340,6 @@ export default {
     {
       slug: "alert-dialog",
       state: "open",
-      themes,
       reference: { url: detail, setup: owner },
       replica: { url: "/fixture/alert-dialog", setup: replicaAlert },
       parts: [
@@ -386,30 +352,26 @@ export default {
     {
       slug: "popover",
       state: "open",
-      themes,
       reference: { url: detail, setup: menu },
       replica: { url: "/fixture/popover", setup: replicaPopover },
-      parts: [{ name: "Popup", reference: '[role="menu"]', replica: ".ui-popover-popup", ignore: ["height", "min-width", "max-width", ...padding, ...stack] }],
+      parts: [{ name: "Popup", reference: '[role="menu"]', replica: ".ui-popover-popup", ignore: ["height", ...padding, ...stack] }],
     },
     {
       slug: "field",
       state: "rest",
-      themes,
       reference: { url: create, setup: form },
       replica: { url: "/fixture/field" },
-      parts: [{ name: "Label", reference: nameLabel, replica: ".ui-field-label", ignore: ["justify-content", ...flexText] }],
+      parts: [{ name: "Label", reference: nameLabel, replica: ".ui-field-label", ignore: [...flexText] }],
     },
     {
       slug: "form",
       state: "rest",
-      themes,
       reference: { url: create, setup: form },
       parts: [{ name: "Form", reference: '[class*="TFAyLW__inputs"]', replica: ".ui-form", ignore: ["height"] }],
     },
     {
       slug: "fieldset",
       state: "rest",
-      themes,
       reference: { url: usernames, setup: namespace },
       replica: { url: "/fixture/fieldset" },
       parts: [

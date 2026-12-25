@@ -2,7 +2,6 @@ import type { Step, StyleTargets } from "../lib/types.ts";
 
 const search = 'button[aria-label="Search"][data-variant="ghost"][data-size="md"]';
 const mode = 'button[aria-label^="Switch mode"][data-variant="ghost"][data-size="lg"]';
-const themes = ["light" as const];
 const gutter = ["padding-left", "padding-right"];
 
 const away: Step[] = [{ evaluate: "document.activeElement?.blur()" }, { mouse: [1600, 1000] }, { wait: 300 }];
@@ -79,6 +78,7 @@ export default {
   source: "Codex for Mac",
   platform: "desktop",
   theme: { mode: "media" },
+  themes: ["light"],
   desktop: {
     app: "Codex",
     executable: "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
@@ -87,7 +87,6 @@ export default {
   targets: [
     {
       slug: "button",
-      themes,
       state: "danger-focus-visible",
       reference: { setup: [...account, { tabTo: deleteButton }, { wait: 400 }] },
       replica: { url: dangerUrl, setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
@@ -95,7 +94,6 @@ export default {
     },
     {
       slug: "select",
-      themes,
       state: "trigger",
       reference: { setup: general },
       replica: { url: "/fixture/select" },
@@ -103,7 +101,6 @@ export default {
     },
     {
       slug: "select",
-      themes,
       state: "trigger-focus-visible",
       reference: { setup: [...general, { tabTo: selectTrigger }, { wait: 400 }] },
       replica: { url: "/fixture/select", setup: [{ tabTo: ".ui-select-trigger" }, { wait: 400 }] },
@@ -111,7 +108,6 @@ export default {
     },
     {
       slug: "switch",
-      themes,
       state: "off",
       reference: { setup: general },
       replica: { url: "/fixture/switch?aria-label=Setting" },
@@ -119,7 +115,6 @@ export default {
     },
     {
       slug: "switch",
-      themes,
       state: "off-focus-visible",
       reference: { setup: [...general, { tabTo: switchOff }, { wait: 400 }] },
       replica: { url: "/fixture/switch?aria-label=Setting", setup: [{ tabTo: ".ui-switch" }, { wait: 400 }] },
@@ -127,7 +122,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "ghost-icon",
       reference: { setup: [{ waitFor: search }] },
       replica: { url: "/fixture/button?variant=ghost&size=small&iconOnly=true&aria-label=Search&children=%E2%8C%95" },
@@ -135,7 +129,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "ghost-icon-hover",
       reference: { setup: [{ waitFor: search }] },
       replica: { url: "/fixture/button?variant=ghost&size=small&iconOnly=true&aria-label=Search&children=%E2%8C%95" },
@@ -144,7 +137,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "ghost",
       reference: { setup: [{ waitFor: mode }] },
       replica: { url: "/fixture/button?variant=ghost&size=medium&children=Codex" },
@@ -152,7 +144,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "ghost-hover",
       reference: { setup: [{ waitFor: mode }] },
       replica: { url: "/fixture/button?variant=ghost&size=medium&children=Codex" },
@@ -161,7 +152,6 @@ export default {
     },
     {
       slug: "switch",
-      themes,
       state: "off-hover",
       reference: { setup: [...general, { hover: switchOff }, { wait: 400 }] },
       replica: { url: "/fixture/switch?aria-label=Setting", setup: [{ hover: ".ui-switch" }, { wait: 400 }] },
@@ -169,7 +159,6 @@ export default {
     },
     {
       slug: "switch",
-      themes,
       state: "on",
       reference: { setup: personalization },
       replica: { url: "/fixture/switch?aria-label=Setting&defaultChecked=true" },
@@ -177,7 +166,6 @@ export default {
     },
     {
       slug: "switch",
-      themes,
       state: "on-disabled",
       reference: { setup: general },
       replica: { url: "/fixture/switch?aria-label=Setting&defaultChecked=true&disabled=true" },
@@ -185,7 +173,6 @@ export default {
     },
     {
       slug: "select",
-      themes,
       state: "trigger-hover",
       reference: { setup: [...general, { hover: selectTrigger }, { wait: 400 }] },
       replica: { url: "/fixture/select", setup: [{ hover: ".ui-select-trigger" }, { wait: 400 }] },
@@ -193,7 +180,6 @@ export default {
     },
     {
       slug: "select",
-      themes,
       state: "open-highlighted",
       reference: { setup: [...general, ...menuOpen, { press: "ArrowDown" }, { wait: 300 }] },
       replica: { url: "/fixture/select", setup: [{ focus: ".ui-select-trigger" }, { press: "Enter" }, { waitFor: ".ui-select-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
@@ -206,7 +192,6 @@ export default {
     },
     {
       slug: "menu",
-      themes,
       state: "open-highlighted",
       reference: { setup: [...general, ...menuOpen, { press: "ArrowDown" }, { wait: 300 }] },
       replica: { setup: [{ focus: '.ui-button:has-text("Account")' }, { press: "Enter" }, { waitFor: ".ui-menu-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
@@ -218,7 +203,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "secondary",
       reference: { setup: personalization },
       replica: { url: manageUrl },
@@ -226,7 +210,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "secondary-hover",
       reference: { setup: [...personalization, { hover: manage }, { wait: 400 }] },
       replica: { url: manageUrl, setup: [{ hover: ".ui-button" }, { wait: 400 }] },
@@ -234,7 +217,6 @@ export default {
     },
     {
       slug: "button",
-      themes,
       state: "secondary-focus-visible",
       reference: { setup: [...personalization, { tabTo: manage }, { wait: 400 }] },
       replica: { url: manageUrl, setup: [{ tabTo: ".ui-button" }, { wait: 400 }] },
@@ -242,7 +224,6 @@ export default {
     },
     {
       slug: "tabs",
-      themes,
       state: "rest",
       reference: { setup: usage },
       replica: { url: "/fixture/tabs" },
@@ -250,7 +231,6 @@ export default {
     },
     {
       slug: "tabs",
-      themes,
       state: "tab-hover",
       reference: { setup: [...usage, { hover: tabIdle }, { wait: 400 }] },
       replica: { url: "/fixture/tabs", setup: [{ hover: ".ui-tabs-tab:not([data-selected]) >> nth=0" }, { wait: 400 }] },
@@ -258,7 +238,6 @@ export default {
     },
     {
       slug: "tabs",
-      themes,
       state: "focus-visible",
       reference: { setup: [...usage, { tabTo: tabActive }, { wait: 400 }] },
       replica: { url: "/fixture/tabs", setup: [{ tabTo: ".ui-tabs-tab[data-selected]" }, { wait: 400 }] },
@@ -266,7 +245,6 @@ export default {
     },
     {
       slug: "tabs",
-      themes,
       state: "focus-pointer",
       reference: { setup: [...usage, { click: tabActive }, { wait: 400 }, { mouse: [1600, 1000] }, { wait: 300 }] },
       replica: { url: "/fixture/tabs", setup: [{ click: ".ui-tabs-tab[data-selected]" }, { mouse: [1270, 10] }, { wait: 400 }] },
@@ -274,14 +252,12 @@ export default {
     },
     {
       slug: "toggle-group",
-      themes,
       state: "rest",
       reference: { setup: usage },
       parts: segmentParts,
     },
     {
       slug: "toggle-group",
-      themes,
       state: "item-hover",
       reference: { setup: [...usage, { hover: segmentOff }, { wait: 400 }] },
       replica: { setup: [{ hover: segmentParts[2].replica }, { wait: 400 }] },
@@ -289,7 +265,6 @@ export default {
     },
     {
       slug: "toggle-group",
-      themes,
       state: "focus-visible",
       reference: { setup: [...usage, { tabTo: segmentOn }, { wait: 400 }] },
       replica: { setup: [{ tabTo: segmentParts[1].replica }, { wait: 400 }] },
@@ -297,7 +272,6 @@ export default {
     },
     {
       slug: "progress",
-      themes,
       state: "rest",
       reference: { setup: usage },
       replica: { url: "/fixture/progress" },
@@ -305,14 +279,12 @@ export default {
     },
     {
       slug: "combobox",
-      themes,
       state: "trigger",
       reference: { setup: general },
       parts: [{ name: "Trigger", reference: language, replica: ".ui-combobox-trigger", ignore: ["width"] }],
     },
     {
       slug: "combobox",
-      themes,
       state: "trigger-focus-visible",
       reference: { setup: [...general, { tabTo: language }, { wait: 400 }] },
       replica: { setup: [{ tabTo: ".ui-combobox-trigger" }, { wait: 400 }] },
@@ -320,7 +292,6 @@ export default {
     },
     {
       slug: "combobox",
-      themes,
       state: "open-highlighted",
       reference: { setup: [...general, ...languageOpen, { press: "ArrowDown" }, { wait: 300 }] },
       replica: { setup: [{ click: ".ui-combobox-trigger" }, { waitFor: ".ui-combobox-popup" }, { wait: 600 }, { press: "ArrowDown" }, { wait: 300 }] },
@@ -333,7 +304,6 @@ export default {
     },
     {
       slug: "popover",
-      themes,
       state: "open",
       reference: { setup: [...general, ...languageOpen] },
       replica: { url: "/fixture/popover", setup: [{ click: "text=Project status" }, { waitFor: ".ui-popover-popup" }, { wait: 600 }] },
@@ -341,7 +311,6 @@ export default {
     },
     {
       slug: "tooltip",
-      themes,
       state: "open",
       reference: { setup: [...general, { hover: usageRail }, { waitFor: tooltip }, { wait: 600 }] },
       replica: { url: "/fixture/tooltip?page", setup: [{ hover: ".demo-stage >> nth=0 >> .ui-button >> nth=0" }, { waitFor: ".ui-tooltip-popup" }, { wait: 600 }] },
@@ -349,7 +318,6 @@ export default {
     },
     {
       slug: "alert-dialog",
-      themes,
       state: "open",
       reference: { setup: dialogOpen },
       replica: { url: "/fixture/alert-dialog", setup: [{ click: "text=Delete project" }, { waitFor: ".ui-alert-dialog-popup" }, { wait: 900 }] },
@@ -362,7 +330,6 @@ export default {
     },
     {
       slug: "dialog",
-      themes,
       state: "open",
       reference: { setup: dialogOpen },
       replica: { url: "/fixture/dialog", setup: [{ click: ".ui-button" }, { waitFor: ".ui-dialog-popup" }, { wait: 900 }] },
@@ -374,7 +341,6 @@ export default {
     },
     {
       slug: "input",
-      themes,
       state: "rest",
       reference: { setup: git },
       replica: { url: inputUrl },
@@ -382,7 +348,6 @@ export default {
     },
     {
       slug: "input",
-      themes,
       state: "hover",
       reference: { setup: [...git, { hover: branchPrefix }, { wait: 400 }] },
       replica: { url: inputUrl, setup: [{ hover: ".ui-input" }, { wait: 400 }] },
@@ -390,7 +355,6 @@ export default {
     },
     {
       slug: "input",
-      themes,
       state: "focus-visible",
       reference: { setup: [...git, { tabTo: branchPrefix }, { wait: 400 }] },
       replica: { url: inputUrl, setup: [{ tabTo: ".ui-input" }, { wait: 400 }] },
