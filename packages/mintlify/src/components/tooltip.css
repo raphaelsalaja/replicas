@@ -1,14 +1,14 @@
-[data-style="mintlify"] {
-  @keyframes mintlify-tooltip-fade-in {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
+@keyframes mintlify-tooltip-fade-in {
+  from {
+    opacity: 0;
   }
 
+  to {
+    opacity: 1;
+  }
+}
+
+[data-style="mintlify"] {
   .ui-tooltip-popup {
     box-sizing: border-box;
     display: flex;
