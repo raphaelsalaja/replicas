@@ -37,7 +37,7 @@
       }
     }
 
-    &[data-popup-open] {
+    &[data-open] {
       background-color: color-mix(in srgb, var(--button-hover), var(--button-bg));
     }
 
