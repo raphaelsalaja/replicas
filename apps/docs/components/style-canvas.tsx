@@ -34,12 +34,17 @@ export async function StyleCanvas({ style, foundations: frames, children }: Styl
       }
       panel={children}
       catalog={components}
-      components={own.map(({ slug, title, subtitle }) => ({
-        slug,
-        title,
-        subtitle,
-        concept: components.find(({ href }) => href === `/components/${slug}`)?.concepts?.includes(style),
-      }))}
+      // The comparison draws one component in every app instead, so its pages don't carry this list either.
+      components={
+        frames
+          ? own.map(({ slug, title, subtitle }) => ({
+              slug,
+              title,
+              subtitle,
+              concept: components.find(({ href }) => href === `/components/${slug}`)?.concepts?.includes(style),
+            }))
+          : []
+      }
       foundations={frames}
     />
   );
