@@ -2240,7 +2240,7 @@ body {
     color: var(--docs-text);
   }
 
-  .copy-button:hover {
+  .copy-button:not([data-empty]):hover {
     background: var(--docs-brand-hover);
   }
 
