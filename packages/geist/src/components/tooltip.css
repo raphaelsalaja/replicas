@@ -4,7 +4,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 24px;
     border-radius: var(--radius-kbd);
     font-family: "Geist", Arial;
     font-weight: var(--font-weight-normal);
