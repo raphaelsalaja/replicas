@@ -358,6 +358,8 @@
   --p-color-button-primary-text-critical: #fff6f8;
   --p-color-button-primary-text-disabled: #121212;
   --p-color-button-primary-text-hover: #121212;
+  --p-color-checkbox-bg-surface-disabled: #ffffff0f;
+  --p-color-checkbox-icon-disabled: #1a1a1a;
   --p-color-choice-bg-checked: #fcfcfc;
   --p-color-choice-bg-checked-hover: #eee;
   --p-color-choice-icon: #121212;
@@ -374,6 +376,8 @@
   --p-color-input-bg-surface-hover: #222;
   --p-color-input-border: #585858;
   --p-color-input-border-hover: #707070;
+  --p-color-radio-button-bg-surface-disabled: #ffffff0f;
+  --p-color-radio-button-icon-disabled: #1a1a1a;
   --p-color-scrollbar-thumb-active: #c6c6c6;
   --p-color-scrollbar-thumb-bg: #707070;
   --p-color-switch-thumb: initial;

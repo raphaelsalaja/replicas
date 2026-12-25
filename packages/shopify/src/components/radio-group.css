@@ -64,7 +64,7 @@
       cursor: default;
 
       &::after {
-        background-color: var(--p-color-radio-button-bg-surface-disabled);
+        background-color: transparent;
       }
 
       &[data-checked]::after {
