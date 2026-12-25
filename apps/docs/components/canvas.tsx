@@ -39,8 +39,8 @@ const never = () => () => {};
  */
 export function useDrawn(href: string) {
   const path = useDocsPath();
-  const loaded = useSyncExternalStore(never, () => true, () => false);
-  return loaded || path === href || path === "/";
+  // One answer, and not a "loaded" beside it: a frame that is already drawn would see that change and draw itself again.
+  return useSyncExternalStore(never, () => true, () => path === href || path === "/");
 }
 
 export function CanvasFrame({ href, title, icon, concept, children }: CanvasFrameProps) {
