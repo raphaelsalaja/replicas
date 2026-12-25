@@ -8,7 +8,7 @@ const plain = (css: string) => css.replace(/\/\*[\s\S]*?\*\/|"[^"]*"|'[^']*'/g, 
 type Part = { lead: string; head: string; body?: string; tail: string };
 
 // The statements and blocks of a piece of CSS, each with the comments above it and any after it on its line.
-function split(css: string): Part[] {
+export function split(css: string): Part[] {
   const text = plain(css);
   const parts: Part[] = [];
   let depth = 0;
@@ -41,7 +41,7 @@ function closing(selector: string, open: number) {
   return text.length;
 }
 
-function members(selector: string) {
+export function members(selector: string) {
   const text = plain(selector);
   const out: string[] = [];
   let depth = 0;

@@ -3,7 +3,7 @@ import path from "node:path";
 import { getComponents } from "./docs";
 import { packages, readPackage, stripComments } from "./files";
 import { once } from "./once";
-import { getRecipe } from "./recipe";
+import { getRecipe, members, split } from "./recipe";
 import type { StyleId } from "./styles";
 
 export type Token = { name: string; light: string; dark: string };
@@ -179,6 +179,40 @@ function balanced(css: string, open: number) {
   return css.slice(open);
 }
 
+const AT_RULE = /^@(media|supports|container|layer)\b/;
+
+// The `animation` that plays each set of keyframes. A rule that only swaps `animation-name` keeps the rest from the rule it refines.
+function animations(css: string) {
+  const rules: { selector: string; property: string; value: string }[] = [];
+  const walk = (body: string, selector: string) => {
+    for (const { head, body: inner } of split(body)) {
+      if (inner === undefined) {
+        const match = head.match(/^(animation|animation-name)\s*:\s*([\s\S]+?);?$/);
+        if (match) rules.push({ selector, property: match[1], value: match[2].replace(/\s+/g, " ") });
+      } else if (AT_RULE.test(head)) walk(inner, selector);
+      else if (!head.startsWith("@")) walk(inner, head.includes("&") ? head.replaceAll("&", selector) : `${selector} ${head}`.trim());
+    }
+  };
+  walk(css, "");
+
+  const played = new Map<string, string>();
+  const full = rules.filter(({ property }) => property === "animation");
+  const nameIn = (value: string) => value.split(" ").find((word) => /^[a-z]\w*(-\w+)+$/.test(word) && !/^(ease|step|alternate)-/.test(word));
+  for (const value of full.flatMap((rule) => members(rule.value).map((part) => part.trim()))) {
+    const name = nameIn(value);
+    if (name && !played.has(name)) played.set(name, value);
+  }
+  for (const { selector, property, value: name } of rules) {
+    if (property !== "animation-name" || played.has(name)) continue;
+    const refined = full
+      .filter((rule) => selector.startsWith(rule.selector) && /^($|[:[.])/.test(selector.slice(rule.selector.length)))
+      .sort((a, b) => b.selector.length - a.selector.length)[0];
+    const replaced = refined && nameIn(refined.value);
+    if (replaced) played.set(name, refined.value.replace(replaced, name));
+  }
+  return played;
+}
+
 async function motion(style: StyleId, tokens: Token[]): Promise<Motion> {
   const dir = path.join(packages, style, "src", "components");
   const files = (await readdir(dir)).filter((file) => file.endsWith(".css") && file !== "index.css");
@@ -192,9 +226,11 @@ async function motion(style: StyleId, tokens: Token[]): Promise<Motion> {
   );
   const titles = new Map((await getComponents()).map(({ slug, title }) => [slug, title]));
 
+  const played = sheets.map(({ css }) => animations(css));
+
   const keyframes: Keyframes[] = [];
   const components: MotionUsage[] = [];
-  for (const { slug, css, recipe } of sheets) {
+  for (const [index, { slug, css, recipe }] of sheets.entries()) {
     const declarations = new Set<string>();
     for (const [, property, raw] of recipe.matchAll(/(?:^|[;{\s])([a-z-]+)\s*:\s*([^;{}]+)(?=[;}])/g)) {
       const declared = raw.replace(/\s+/g, " ").trim();
@@ -202,9 +238,7 @@ async function motion(style: StyleId, tokens: Token[]): Promise<Motion> {
     }
     for (const match of css.matchAll(/@keyframes\s+([\w-]+)\s*\{/g)) {
       const name = match[1];
-      const animation = [...declarations]
-        .find((declaration) => declaration.startsWith("animation:") && new RegExp(`\\b${name}\\b`).test(declaration))
-        ?.replace(/^animation: /, "");
+      const animation = [played[index], ...played].find((map) => map.has(name))?.get(name);
       keyframes.push({ name, slug, css: `@keyframes ${name} ${balanced(css, match.index + match[0].length - 1)}`, animation });
     }
     if (declarations.size) components.push({ slug, title: titles.get(slug) ?? slug, declarations: [...declarations] });
