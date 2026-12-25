@@ -1081,6 +1081,23 @@ body {
   &:not([data-ready]) {
     visibility: hidden;
   }
+
+  /* All but the open one, or the first of the overview, which lib/first-frame.ts has put in place already. */
+  [data-first] &:not([data-ready]) {
+    --docs-frame: var(--first-width);
+
+    transform: var(--first-place) !important;
+    transform-origin: 0 0 !important;
+
+    & .canvas-frame:is([data-current], [data-first="overview"] .canvas-grid > :first-child) {
+      visibility: visible;
+
+      & > h2 {
+        --label: var(--first-label) !important;
+        --zoomed: var(--first-zoomed) !important;
+      }
+    }
+  }
 }
 
 /* lib/canvas.ts sets where each frame goes and how wide they all are. */
@@ -1088,11 +1105,16 @@ body {
   position: absolute;
 }
 
+/* lib/canvas.ts moves these below the grid. */
 .canvas-foundations {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: flex;
   align-items: flex-start;
   gap: 40px;
-  margin-top: 120px;
+  width: max-content;
+  transform: translateY(0);
 
   & > .canvas-frame {
     flex: none;
@@ -2221,7 +2243,11 @@ body {
     gap: 24px;
     width: auto !important;
     height: auto !important;
-    margin: 0;
+  }
+
+  .canvas-foundations {
+    position: static;
+    transform: none !important;
   }
 
   .canvas-frame,

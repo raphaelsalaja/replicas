@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useId, useSyncExternalStore } from "react";
 import { canvas } from "@/lib/canvas";
+import { firstFrameScript, OVERVIEW } from "@/lib/first-frame";
 import type { NavItem } from "@/lib/navigation";
 import { styleIds } from "@/lib/styles";
 import { getVersion, pickVersion } from "@/lib/version";
@@ -13,6 +14,7 @@ import { ComparedFrames, ComponentFrame, type ComponentFrameProps } from "./comp
 import { ComponentIcon, FitIcon, FrameIcon, MinusIcon, PlusIcon } from "./icons";
 import { InspectorProvider, InspectOutlines, ModeSwitch } from "./inspector";
 import { useCompared, useDocsPath } from "./nav-link";
+import { useStyle } from "./style-provider";
 import { ThemeSwitch } from "./style-switcher";
 
 const Parts = createParts(canvas, {
@@ -40,6 +42,12 @@ export function useDrawn(href: string) {
   const path = useDocsPath();
   // One answer, and not a "loaded" beside it: a frame that is already drawn would see that change and draw itself again.
   return useSyncExternalStore(never, () => true, () => path === href || (path === "/" && !href.startsWith("/foundations/")));
+}
+
+// Only in the page's HTML. By the time the browser draws a page itself, the canvas is there to place its frames.
+function FirstFrame() {
+  const served = useSyncExternalStore(never, () => false, () => true);
+  return served && <script dangerouslySetInnerHTML={{ __html: firstFrameScript }} />;
 }
 
 export function CanvasFrame({ href, title, icon, concept, children }: CanvasFrameProps) {
@@ -88,6 +96,7 @@ export function Canvas({ search, nav, panel, components, catalog, foundations }:
   const router = useRouter();
   const path = useDocsPath();
   const compared = useCompared();
+  const { style } = useStyle();
   const { concepts = [] } = catalog.find(({ href }) => href === `/components/${compared}`) ?? {};
 
   // Another frame was opened, so a version picked in the last one is let go.
@@ -98,7 +107,7 @@ export function Canvas({ search, nav, panel, components, catalog, foundations }:
   return (
     <InspectorProvider>
       {({ pick, hover }, dev) => (
-        <Parts.Root current={path} onSelect={(href: string) => router.push(href)} inspecting={dev} onInspect={dev ? pick : () => pickVersion()} overview={compared ? 0.3 : 0.7}>
+        <Parts.Root style={compared ? undefined : style} current={path} onSelect={(href: string) => router.push(href)} inspecting={dev} onInspect={dev ? pick : () => pickVersion()} overview={compared ? 0.3 : OVERVIEW}>
           <main className="canvas" data-dev={dev || undefined}>
             <div className="canvas-side" data-side="left">
               <div className="outline-head">
@@ -126,12 +135,13 @@ export function Canvas({ search, nav, panel, components, catalog, foundations }:
                       components.map((component) => <ComponentFrame key={component.slug} {...component} />)
                     )}
                   </div>
-                  {!compared && <div className="canvas-foundations">{foundations}</div>}
+                  {!compared && <div className="canvas-foundations" data-below="">{foundations}</div>}
                   <Parts.Overlay>
                     <InspectOutlines />
                   </Parts.Overlay>
                 </Parts.World>
               </Parts.Pane>
+              <FirstFrame />
             </Parts.Surface>
             <div className="toolbar">
               <div className="toolbar-search">{search}</div>

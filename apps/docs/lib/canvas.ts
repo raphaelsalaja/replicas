@@ -1,15 +1,18 @@
 import { createViewport, definePrimitive, live, type Viewport } from "@ui-sdk/core";
+import { dropFirstFrame, INSET, widthKey } from "./first-frame";
 
 const GAP = 40;
+// From the bottom of the grid to the foundations.
+const BELOW = 120;
 // How much wider than tall the columns come out, to suit the space between the sidebars.
 const SHAPE = 1.4;
-// Room left around a frame. The zoom control floats over the bottom.
-const INSET = { top: 32, right: 40, bottom: 88, left: 40 };
 const FLIGHT = 450;
 
 type Box = { left: number; top: number; width: number; height: number };
 type Point = { x: number; y: number; target: Element; deep: boolean };
 type CanvasOptions = {
+  // Whose frames these are, when they are all one style's.
+  style?: string;
   current?: string;
   // How far out it may go to show everything, when nothing is open.
   overview?: number;
@@ -73,7 +76,7 @@ const sized = {
 
 export const canvas = definePrimitive({
   name: "canvas",
-  options: { current: "string", overview: "number", onSelect: "callback", inspecting: "boolean", onInspect: "callback" },
+  options: { style: "string", current: "string", overview: "number", onSelect: "callback", inspecting: "boolean", onInspect: "callback" },
   state: (_options: CanvasOptions) => ({ viewport: { x: INSET.left, y: INSET.top, zoom: 1 } as Viewport, ready: false }),
   live: ["viewport", "ready"],
   api: (context) => {
@@ -126,6 +129,9 @@ export const canvas = definePrimitive({
       world.style.removeProperty("--docs-frame");
       const width = Math.max(...frames.map((frame) => frame.offsetWidth));
       world.style.setProperty("--docs-frame", `${width}px`);
+      const style = context.options().style;
+      // Storage can be turned off or full. The next page's first frame then starts at the narrowest any style has.
+      if (style) try { localStorage.setItem(widthKey(style), String(width)); } catch {}
 
       const heights = frames.map((frame) => frame.offsetHeight + GAP);
       const total = heights.reduce((sum, height) => sum + height, 0);
@@ -153,11 +159,16 @@ export const canvas = definePrimitive({
         frame.style.top = `${spots[index].top}px`;
       });
       grid.style.width = `${tops.length * (width + GAP) - GAP}px`;
-      grid.style.height = `${Math.max(...tops) - GAP}px`;
+      const height = Math.max(...tops) - GAP;
+      grid.style.height = `${height}px`;
+      // Moved down there, not laid out there. The browser would count them as shifting each time the grid came out taller.
+      const below = world.querySelector<HTMLElement>("[data-below]");
+      const drop = height + BELOW;
+      if (below) below.style.transform = `translateY(${drop}px)`;
       boxes = new Map(
         [...world.querySelectorAll<HTMLElement>("[data-item]")].map((frame) => [
           frame.dataset.item ?? "",
-          { left: frame.offsetLeft, top: frame.offsetTop, width: frame.offsetWidth, height: frame.offsetHeight },
+          { left: frame.offsetLeft, top: frame.offsetTop + (below?.contains(frame) ? drop : 0), width: frame.offsetWidth, height: frame.offsetHeight },
         ]),
       );
     };
@@ -229,6 +240,7 @@ export const canvas = definePrimitive({
       if (!surface) return;
       settle();
       context.store.set({ ready: true });
+      dropFirstFrame();
       const observer = new ResizeObserver(settle);
       observer.observe(surface);
       for (const body of surface.querySelectorAll("[data-body]")) observer.observe(body);
