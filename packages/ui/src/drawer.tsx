@@ -10,6 +10,7 @@ import {
   DrawerTrigger,
 } from "@ui-sdk/react/drawer";
 import { type ComponentProps, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
@@ -17,23 +18,36 @@ const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : bas
 type RootProps = ComponentProps<typeof SdkDrawer>;
 
 /** A style sets its own spring with `--drawer-response` and `--drawer-damping`. Without them the kit's spring stays. */
-function useSpring(container: ReturnType<typeof usePopupContainer>) {
-  const [spring, setSpring] = useState<RootProps["physics"]>();
-
-  useEffect(() => {
-    const styles = getComputedStyle(container instanceof Element ? container : document.documentElement);
-    const response = parseFloat(styles.getPropertyValue("--drawer-response"));
-    const dampingRatio = parseFloat(styles.getPropertyValue("--drawer-damping"));
-    setSpring(response && dampingRatio ? { response, dampingRatio } : undefined);
-  }, [container]);
-
-  return spring;
+function springOf(element: Element): RootProps["physics"] {
+  const styles = getComputedStyle(element);
+  const response = parseFloat(styles.getPropertyValue("--drawer-response"));
+  const dampingRatio = parseFloat(styles.getPropertyValue("--drawer-damping"));
+  return response && dampingRatio ? { response, dampingRatio } : undefined;
 }
 
-function Root({ side = "right", ...props }: RootProps) {
+function Root({ side = "right", onOpenChange, ...props }: RootProps) {
   const container = usePopupContainer();
-  const spring = useSpring(container);
-  return <SdkDrawer container={container} side={side} physics={spring} {...props} />;
+  const [spring, setSpring] = useState<RootProps["physics"]>();
+  const readSpring = (target?: EventTarget | null) => {
+    const element = [container, target].find((item) => item instanceof Element);
+    setSpring(springOf(element ?? document.documentElement));
+  };
+
+  useEffect(() => readSpring(), [container]);
+
+  return (
+    <SdkDrawer
+      container={container}
+      side={side}
+      physics={spring}
+      onOpenChange={(open, details) => {
+        // The trigger may be the first thing here that sits inside the style. The kit reads the spring before the next render.
+        if (open) flushSync(() => readSpring(details.event?.target));
+        onOpenChange?.(open, details);
+      }}
+      {...props}
+    />
+  );
 }
 
 function Popup({ className, children, ...props }: Omit<ComponentProps<typeof DrawerContent>, "className"> & { className?: string }) {
