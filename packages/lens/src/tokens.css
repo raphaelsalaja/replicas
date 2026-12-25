@@ -3,44 +3,28 @@
 
   --lens-blackberry-black: #2c2d30;
   --lens-blackberry-black-a01: #2c2d3003;
-  --lens-blackberry-black-a02: #2c2d3005;
   --lens-blackberry-black-a03: #2c2d3008;
   --lens-blackberry-black-a05: #2c2d300d;
   --lens-blackberry-black-a1: #2c2d301a;
   --lens-blackberry-black-a2: #2c2d3033;
   --lens-blackberry-black-a3: #2c2d304d;
   --lens-blackberry-black-a4: #2c2d3066;
-  --lens-blackberry-black-a5: #2c2d3080;
   --lens-blackberry-black-a6: #2c2d3099;
-  --lens-blackberry-black-a7: #2c2d30b3;
   --lens-blackberry-black-a8: #2c2d30cc;
-  --lens-blackberry-black-a9: #2c2d30e6;
 
   --lens-white: #fff;
   --lens-white-a1: #ffffff1a;
-  --lens-white-a2: #fff3;
-  --lens-white-a3: #ffffff4d;
   --lens-white-a5: #ffffff80;
-  --lens-white-a8: #fffc;
 
   --lens-red: #f00020;
-  --lens-red-a1: #f000201a;
   --lens-red-a5: #f0002080;
   --lens-green: #00caa0;
-  --lens-green-a1: #00caa01a;
-  --lens-green-a2: #00caa033;
-  --lens-orange: #ffc000;
-  --lens-orange-a1: #ffc0001a;
-  --lens-orange-a2: #ffc00033;
   --lens-blue: rgb(0 144 255);
   --lens-blue-a1: rgb(0 144 255 / 10%);
-  --lens-purple: #6f42c1;
 
   --lens-text-primary: var(--lens-blackberry-black);
   --lens-text-secondary: var(--lens-blackberry-black-a6);
   --lens-text-tertiary: var(--lens-blackberry-black-a3);
-  --lens-text-quaternary: var(--lens-blackberry-black-a1);
-  --lens-text-warning: var(--lens-orange);
   --lens-text-strong: color(display-p3 0.0883 0.0883 0.0883);
 
   --lens-text-menu-primary: var(--lens-blackberry-black);
@@ -51,14 +35,10 @@
   --lens-background-primary: #fff;
   --lens-background-secondary: #fcfcfc;
   --lens-background-tertiary: #fafafa;
-  --lens-background-quaternary: #f4f4f4;
-  --lens-background-quinary: #f2f2f2;
-  --lens-background-warning: linear-gradient(0deg, var(--lens-orange-a1) 0%, var(--lens-orange-a1) 100%), #fff;
   --lens-background-overlay: var(--lens-blackberry-black-a6);
 
   --lens-stroke: var(--lens-blackberry-black-a05);
   --lens-stroke-light: var(--lens-blackberry-black-a03);
-  --lens-stroke-warning: var(--lens-orange-a2);
 
   --lens-hairline: #0000000d;
   --lens-hairline-hover: #0000001a;
@@ -76,55 +56,11 @@
   --lens-avatar-bg: #f6f7f9;
   --lens-badge-testnet: color(display-p3 0.8621 0.5103 0.3136);
   --lens-placeholder: #c3c3c3;
-  --lens-chevron: #373737;
   --lens-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23373737' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M11.75 6.25 8.25 9.75 4.75 6.25'/%3E%3C/svg%3E");
 
-  --lens-code-bg: #fcfcfc;
-  --lens-code-header: #fff;
-  --lens-code-stroke: #ededed;
-  --lens-code-text: #24292e;
-  --lens-code-muted: #8494a4;
-  --lens-code-icon: #848281;
-  --lens-code-inline: #474645;
-  --lens-ring-code: 0 0 0 1px var(--lens-code-stroke);
-  --lens-tracking-code-tab: -0.15px;
-  --lens-code-title: #878787;
-  --lens-code-highlight: #ddefff;
-  --lens-code-pill-bg: #fafafa;
-  --lens-code-pill-ring: inset 0 0 0 1px #e8e8e8;
-  --lens-syntax-keyword: #d73a49;
-  --lens-syntax-string: #005cc5;
-  --lens-syntax-function: #6f42c1;
-
-  --lens-docs-heading: #1a1a1a;
-  --lens-docs-body: #5f5f5f;
-  --lens-docs-muted: #848281;
-  --lens-docs-step: rgb(55 55 55 / 80%);
-  --lens-tracking-palette: -0.09px;
-
-  --lens-callout-success-bg: rgb(12 172 55 / 7%);
-  --lens-callout-success-stroke: rgb(4 169 51 / 11%);
-  --lens-callout-success-text: rgb(58 121 83);
-  --lens-callout-warning-bg: rgb(255 190 10 / 9%);
-  --lens-callout-warning-stroke: rgb(255 192 0 / 20%);
-  --lens-callout-warning-icon: rgb(246 195 15);
-  --lens-callout-danger-bg: rgb(255 25 49 / 4%);
-  --lens-callout-danger-stroke: rgb(240 0 32 / 12%);
-  --lens-callout-danger-text: rgb(196 30 48);
-
-  --lens-ring-card: inset 0 0 0 1px rgb(0 0 0 / 10%), 0 1px 2px rgb(0 0 0 / 2%);
-  --lens-shadow-palette: 0 2px 8px rgb(0 0 0 / 4%), 0 0 0 1px var(--lens-hairline);
-
-  --lens-box-shadow-menu: 0 1px 5px 0 #0000000d;
-  --lens-box-shadow-button: 0 1px 2px 0 #00000005;
-  --lens-box-shadow-focus: 0 0 0 1px #2c2d3033 inset, 0 0 0 3px #2c2d301a;
-  --lens-box-shadow-danger: 0 0 0 1px #ef001f80 inset, 0 0 0 3px #ef001f1a;
   --lens-box-shadow-toast: 0 2px 8px 0 #0000000a;
   --lens-box-shadow-light: 0 1px 2px 0 #00000005;
-  --lens-box-shadow-strong: 0 1px 2px 0 #0000000d;
   --lens-box-shadow-heavy: 0 2px 12px 0 #00000014;
-  --lens-box-shadow-dropdown: 0 1px 5px 0 #2c2d300d, 0 0 0 1px #2c2d300d;
-  --lens-box-shadow-notifications: 0 2px 28px 0 #0000000a;
   --lens-box-shadow-thumb: 0 1px 3px #0000000d;
 
   --lens-ring-control: 0 1px 2px #00000005, 0 0 #2c2d3005, 0 0 0 1px var(--lens-hairline);
@@ -138,56 +74,36 @@
   --lens-ring-option: 0 1px 1px #00000008, 0 0 0 1px #00000012;
 
   --lens-focus-element: 0 0 0 1px var(--lens-white), 0 0 0 3px var(--lens-blackberry-black), 0 1px 1px 0 #00000008;
-  --lens-focus-input: 0 0 0 1px #2c2d3033 inset, 0 0 0 3px #2c2d301a;
-  --lens-focus-input-error: 0 0 0 1px var(--lens-red-a5) inset, 0 0 0 3px var(--lens-red-a1);
   --lens-focus-switch: 0 0 0 2px #fff, 0 0 0 3px #2c2d301a, 0 0 0 6px #2c2d301a;
 
   --lens-tracking-12: -0.09px;
   --lens-tracking-13: -0.00315856em;
   --lens-tracking-14: -0.00622354em;
   --lens-tracking-16: -0.0109598em;
-  --lens-tracking-21: -0.0175609em;
-
-  --header-height: 44px;
 
   --duration-short: 0.2s;
-  --duration-medium: 0.3s;
-  --duration-long: 0.8s;
   --duration-popup: 0.18s;
   --duration-overlay: 0.1s;
-  --duration-copy: 0.22s;
   --duration-dialog: 0.4s;
   --duration-toast: 0.4s;
   --duration-drawer: 0.5s;
-  --duration-pulse: 1s;
   --duration-spinner: 1s;
   --duration-progress: 400ms;
 
   --ease-snappy: cubic-bezier(0.175, 0.885, 0.32, 1.1);
   --ease-smooth: cubic-bezier(0.19, 1, 0.22, 1);
-  --ease-relaxed: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  --ease-swift-out: cubic-bezier(0.175, 0.885, 0.32, 1.1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  --ease-spring-row: linear(0, 0.0162, 0.0575, 0.1154, 0.1831, 0.2556, 0.3294, 0.4017, 0.4708, 0.5356, 0.5953, 0.6497, 0.6986, 0.7422, 0.7808, 0.8146, 0.844, 0.8694, 0.8913, 0.9101, 0.926, 0.9394, 0.9507, 0.9602, 0.968, 0.9745, 0.9799, 0.9843, 0.9878, 0.9907, 0.993, 0.9949, 0.9963, 0.9974, 0.9983, 0.999, 0.9995, 0.9998, 1.0001, 1.0003, 1);
-  --duration-spring-row: 391ms;
   --ease-spring-content: linear(0, 0.0275, 0.0934, 0.179, 0.272, 0.3647, 0.4527, 0.5332, 0.6053, 0.6685, 0.7233, 0.7702, 0.8101, 0.8436, 0.8717, 0.895, 0.9144, 0.9303, 0.9435, 0.9542, 0.963, 0.9701, 0.9759, 0.9806, 0.9844, 0.9875, 0.99, 0.992, 0.9936, 0.9949, 0.9959, 0.9967, 0.9974, 0.9979, 0.9984, 0.9987, 0.999, 0.9992, 0.9993, 0.9995, 1);
   --duration-spring-content: 390ms;
 
   --bg-primary: var(--lens-background-primary);
-  --bg-secondary: var(--lens-background-secondary);
-  --bg-tertiary: var(--lens-background-tertiary);
-  --bg-quaternary: var(--lens-background-quaternary);
-  --bg-sidebar: var(--lens-background-primary);
 
-  --border-primary: var(--lens-stroke-light);
   --border-secondary: var(--lens-stroke);
-  --border-tertiary: var(--lens-blackberry-black-a1);
 
   --text-primary: var(--lens-text-primary);
   --text-secondary: var(--lens-text-secondary);
   --text-tertiary: var(--lens-text-tertiary);
-  --text-quaternary: var(--lens-text-quaternary);
 
   --surface-bg: var(--lens-background-primary);
   --surface-border: var(--lens-stroke);
@@ -195,95 +111,35 @@
   --surface-text: var(--lens-text-menu-secondary);
   --surface-text-strong: var(--lens-text-menu-primary);
   --surface-text-muted: var(--lens-text-menu-tertiary);
-  --surface-highlight: var(--lens-blackberry-black-a03);
 
   --dialog-bg: var(--lens-background-primary);
-  --dialog-text: var(--lens-text-primary);
-  --overlay: var(--lens-background-overlay);
 
   --accent: var(--lens-green);
-  --accent-hover: var(--lens-green);
   --accent-text: var(--lens-white);
 
-  --chip-bg: var(--lens-background-primary);
-  --chip-bg-hover: var(--lens-background-tertiary);
-  --chip-text: var(--lens-text-menu-secondary);
-  --chip-ring: var(--lens-hairline);
-  --chip-ring-hover: var(--lens-hairline-hover);
-
-  --ghost-text: var(--lens-text-secondary);
-  --ghost-text-hover: var(--lens-text-primary);
-  --ghost-bg-hover: var(--lens-blackberry-black-a05);
-
-  --switch-bg: var(--lens-switch-track);
   --switch-thumb: var(--lens-white);
 
   --bg-hover: var(--lens-blackberry-black-a03);
   --text-faint: var(--lens-text-tertiary);
 
-  --button-secondary-bg: var(--lens-white);
-  --button-secondary-bg-hover: var(--lens-white-hover);
-  --button-ring: var(--lens-hairline);
-  --button-ring-hover: var(--lens-hairline-hover);
-  --button-ghost-border: var(--lens-stroke);
-  --button-tab-active: var(--lens-blackberry-black-a03);
-  --button-circle-bg: var(--lens-background-quaternary);
-
   --danger: var(--lens-red);
-  --danger-hover: var(--lens-red);
-  --danger-text: var(--lens-text-menu-destructive);
-  --danger-bg-hover: var(--lens-red-tint);
-
-  --input-bg: var(--lens-white);
-  --input-border: var(--lens-hairline);
-  --input-border-hover: var(--lens-hairline-hover);
-  --input-text: var(--lens-text-primary);
-
-  --status-blue: var(--lens-blue);
-  --status-green: var(--lens-green);
-  --status-amber: var(--lens-orange);
-  --status-red: var(--lens-red);
-
-  --shadow-low: var(--lens-box-shadow-button);
-  --shadow-menu: var(--lens-ring-popup);
-  --shadow-dialog: var(--lens-box-shadow-light);
 
   --focus-ring: var(--lens-blackberry-black-a3);
 
   --font-regular:
     "Lens Inter", "Lens Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     sans-serif;
-  --font-monospace: "SF Mono", SFMono-Regular, ui-monospace, Consolas, "Liberation Mono", Menlo, Courier, monospace;
 
-  --font-size-micro: 0.75rem;
   --font-size-mini: 0.75rem;
   --font-size-small: 0.8125rem;
   --font-size-regular: 0.875rem;
-  --font-size-large: 1rem;
-  --font-size-title3: 1.0625rem;
-  --font-size-title2: 1.3125rem;
-  --font-size-title1: 2rem;
 
-  --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
 
   --radius-control: 8px;
   --radius-menu: 8px;
-  --radius-dialog: 10px;
   --radius-rounded: 9999px;
-
-  --speed-quick: var(--duration-overlay);
-  --speed-highlight-fade-out: var(--duration-short);
-  --speed-regular: var(--duration-short);
-  --speed-slow: var(--duration-dialog);
-
-  --ease-out-quad: ease-out;
-  --ease-out-cubic: ease;
-  --ease-out-quint: var(--ease-smooth);
-  --ease-in-out-quad: ease-in-out;
 }
 
 [data-style="lens"][data-theme="dark"] {
@@ -291,44 +147,27 @@
 
   --lens-blackberry-black: #ececed;
   --lens-blackberry-black-a01: #ececed05;
-  --lens-blackberry-black-a02: #ececed08;
   --lens-blackberry-black-a03: #ececed0d;
   --lens-blackberry-black-a05: #ececed14;
   --lens-blackberry-black-a1: #ececed1f;
   --lens-blackberry-black-a2: #ececed38;
   --lens-blackberry-black-a3: #ececed54;
   --lens-blackberry-black-a4: #ececed6b;
-  --lens-blackberry-black-a5: #ececed85;
   --lens-blackberry-black-a6: #ececed9e;
-  --lens-blackberry-black-a7: #ecececb8;
   --lens-blackberry-black-a8: #ecececd1;
-  --lens-blackberry-black-a9: #ececede8;
 
   --lens-white: #1c1d1f;
   --lens-white-a1: #1c1d1f1a;
-  --lens-white-a2: #1c1d1f33;
-  --lens-white-a3: #1c1d1f4d;
   --lens-white-a5: #1c1d1f80;
-  --lens-white-a8: #1c1d1fcc;
 
   --lens-red: #ff3b4f;
-  --lens-red-a1: #ff3b4f1f;
   --lens-red-a5: #ff3b4f80;
-  --lens-green: #00caa0;
-  --lens-green-a1: #00caa01f;
-  --lens-green-a2: #00caa038;
-  --lens-orange-a1: #ffc0001a;
-  --lens-orange-a2: #ffc00038;
-  --lens-purple: #b392f0;
 
   --lens-text-strong: #f4f4f5;
 
   --lens-background-primary: #1c1d1f;
   --lens-background-secondary: #202123;
   --lens-background-tertiary: #242527;
-  --lens-background-quaternary: #2a2b2e;
-  --lens-background-quinary: #2e2f32;
-  --lens-background-warning: linear-gradient(0deg, var(--lens-orange-a1) 0%, var(--lens-orange-a1) 100%), #1c1d1f;
   --lens-background-overlay: #000000a3;
 
   --lens-hairline: #ffffff14;
@@ -342,51 +181,11 @@
   --lens-count-bg: #2a2b2e;
   --lens-avatar-bg: #2a2b2e;
   --lens-placeholder: #6b6c70;
-  --lens-chevron: #c8c8ca;
   --lens-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23c8c8ca' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M11.75 6.25 8.25 9.75 4.75 6.25'/%3E%3C/svg%3E");
 
-  --lens-code-bg: #202123;
-  --lens-code-header: #1c1d1f;
-  --lens-code-stroke: #ffffff14;
-  --lens-code-text: #e1e4e8;
-  --lens-code-muted: #6e7681;
-  --lens-code-icon: #9a9998;
-  --lens-code-inline: #c8c7c6;
-  --lens-code-title: #8d8c8b;
-  --lens-code-highlight: rgb(56 139 253 / 15%);
-  --lens-code-pill-bg: #242527;
-  --lens-code-pill-ring: inset 0 0 0 1px #ffffff17;
-  --lens-syntax-keyword: #f97583;
-  --lens-syntax-string: #79b8ff;
-  --lens-syntax-function: #b392f0;
-
-  --lens-docs-heading: #f4f4f5;
-  --lens-docs-body: #a3a3a6;
-  --lens-docs-muted: #8d8c8b;
-  --lens-docs-step: #ececedcc;
-
-  --lens-callout-success-bg: rgb(44 194 86 / 9%);
-  --lens-callout-success-stroke: rgb(44 194 86 / 18%);
-  --lens-callout-success-text: rgb(118 204 146);
-  --lens-callout-warning-bg: rgb(255 190 10 / 9%);
-  --lens-callout-warning-stroke: rgb(255 192 0 / 20%);
-  --lens-callout-warning-icon: rgb(246 195 15);
-  --lens-callout-danger-bg: rgb(255 59 79 / 8%);
-  --lens-callout-danger-stroke: rgb(255 59 79 / 20%);
-  --lens-callout-danger-text: rgb(255 122 135);
-
-  --lens-ring-card: inset 0 0 0 1px #ffffff1a, 0 1px 2px #00000026;
-  --lens-shadow-palette: 0 8px 24px #00000052, 0 0 0 1px var(--lens-hairline);
-
-  --lens-box-shadow-menu: 0 1px 5px 0 #00000040;
-  --lens-box-shadow-button: 0 1px 2px 0 #00000026;
-  --lens-box-shadow-focus: 0 0 0 1px #ececed38 inset, 0 0 0 3px #ececed1f;
   --lens-box-shadow-toast: 0 2px 8px 0 #00000052;
   --lens-box-shadow-light: 0 1px 2px 0 #00000026;
-  --lens-box-shadow-strong: 0 1px 2px 0 #00000040;
   --lens-box-shadow-heavy: 0 2px 12px 0 #00000066;
-  --lens-box-shadow-dropdown: 0 1px 5px 0 #00000040, 0 0 0 1px #ffffff14;
-  --lens-box-shadow-notifications: 0 2px 28px 0 #00000052;
   --lens-box-shadow-thumb: 0 1px 3px #00000040;
 
   --lens-ring-control: 0 1px 2px #00000026, 0 0 #0000, 0 0 0 1px var(--lens-hairline);
@@ -400,6 +199,5 @@
   --lens-ring-option: 0 1px 1px #00000026, 0 0 0 1px #ffffff1c;
 
   --lens-focus-element: 0 0 0 1px var(--lens-white), 0 0 0 3px var(--lens-blackberry-black), 0 1px 1px 0 #00000026;
-  --lens-focus-input: 0 0 0 1px #ececed38 inset, 0 0 0 3px #ececed1f;
   --lens-focus-switch: 0 0 0 2px #1c1d1f, 0 0 0 3px #ececed1f, 0 0 0 6px #ececed1f;
 }

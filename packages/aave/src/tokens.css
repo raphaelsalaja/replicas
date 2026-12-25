@@ -12,7 +12,6 @@
   --bg-3: #fff;
   --bg-4: #f2f2f2;
   --bg-5: #f1f1f1;
-  --bg-6: #ebebeb;
   --bg-1-light: #fafafa;
 
   --border-0: #0000000f;
@@ -20,19 +19,14 @@
   --border-2: #0000001a;
 
   --selected: #0000000a;
-  --selected-0: #00000005;
   --selected-1: #0000000a;
   --selected-2: #00000014;
-  --selected-3: #000000f2;
 
   --elevated-0: #fff;
   --elevated-1: #fafafa;
   --elevated-2: #fff;
-  --elevated-3: #f2f2f2;
 
-  --sunken-0: #fcfcfc;
   --sunken-1: #f2f2f2;
-  --sunken-2: #f1f1f1;
 
   --button-fg-1: #fff;
   --button-fg-2: #000;
@@ -50,64 +44,26 @@
   --shadow-color-low: #00000008;
   --shadow-color-medium: #0000000d;
   --shadow-color-high: #00000012;
-  --shadow-color-strong: #0000001c;
   --shadow-stroke-1: #0000000f;
   --shadow-stroke-2: #00000014;
 
   --table-item-hover-2: #f4f4f4;
   --surface-seg-control: #fff;
   --surface-seg-control-group: #f2f2f2;
-  --checkbox-border: #cfcece;
   --tooltip-bg: #ffffffe6;
-  --overlay-secondary-bg: #fff;
-  --overlay-secondary-selection: #0000000a;
   --overlay-scrim: #0003;
   --overlay-backdrop: #000000b3;
-  --scrim: #f7f6f6cc;
 
-  --blue-1: #0d7bec;
-  --blue-2: #3d9bff;
-  --blue-3: #b8dfff;
-  --yellow-1: #f5a800;
-  --yellow-2: #ffc61a;
-  --yellow-3: #ffe9a0;
-  --red-1: #eb4200;
-  --red-2: #ff7a38;
-  --red-3: #ffd2ae;
   --purple-1: #716ef3;
-  --purple-2: #9b99ff;
-  --purple-3: #e0dfff;
-  --green-1: #068c7c;
-  --green-2: #2bada4;
-  --green-3: #b4eae5;
 
-  --data-red: #ff4760;
-  --data-orange: #ff7029;
   --data-yellow: #dba400;
-  --data-green: #00bd68;
-  --data-blue: #38b0f5;
-  --data-purple: #837aff;
-  --data-teal: #05b4c7;
-  --data-azure: #4797ff;
-  --data-pink: #eb47cf;
-
-  --data-deposits: var(--data-purple);
-  --data-borrows: var(--data-orange);
-  --data-balance: var(--data-azure);
-  --data-liquidity: var(--data-teal);
-  --data-utilization: var(--data-pink);
-  --data-positive: var(--data-green);
-  --data-negative: var(--data-red);
 
   --primary: var(--purple-1);
   --valid: #66c399;
   --warning: #ff8e00;
-  --verified: #4dafff;
   --focus-color: #007aff80;
   --card-radius: 0.625rem;
 
-  --ease-swift: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  --duration-swift: 0.8s;
   --ease-snappy: cubic-bezier(0.175, 0.885, 0.32, 1.1);
   --duration-snappy: 0.22s;
   --ease-smooth: cubic-bezier(0.19, 1, 0.22, 1);
@@ -115,47 +71,24 @@
   --ease-in-out-base: cubic-bezier(0.25, 0.1, 0.25, 1);
   --settle-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-hover-card: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-range: cubic-bezier(0.175, 0.885, 0.32, 1);
   --ease-popup: ease;
   --ease-toggle: ease-in-out;
-  --ease-pulse: ease-in-out;
   --ease-toast: var(--ease-in-out-base);
   --ease-toast-exit: ease-in;
-  --ease-fade-out: ease-out;
   --ease-shake: ease-out;
-  --row-hover-duration: 30ms;
-  --duration-input: 70ms;
-  --duration-fade-out: 75ms;
   --duration-quick: 0.1s;
   --duration-button: 0.18s;
   --duration-dialog: 0.2s;
   --duration-hover-card: 0.25s;
-  --sidebar-duration: 0.3s;
   --duration-toast: 0.4s;
-  --pulse-duration: 1.25s;
-  --duration-range: 1.4s;
-  --duration-collapse: 0.1s;
-  --ease-collapse: ease;
-  --duration-chevron: 0.2s;
-  --ease-spring-default: linear(0, 0.036, 0.128, 0.2546, 0.3978, 0.5432, 0.6804, 0.8022, 0.9044, 0.9854, 1.0454, 1.086, 1.1098, 1.1196, 1.1185, 1.1097, 1.0957, 1.079, 1.0615, 1.0445, 1.0291, 1.0158, 1.0051, 0.997, 0.9912, 0.9877, 0.9859, 0.9856, 0.9863, 0.9878, 0.9897, 0.9918, 0.9939, 0.9958, 0.9975, 0.9989, 1, 1.0008, 1.0013, 1.0016, 1.0017, 1.0017, 1.0015, 1.0013, 1.0011, 1);
-  --duration-spring-default: 0.57s;
-  --ease-spring-firm: linear(0, 0.0273, 0.0939, 0.1816, 0.2781, 0.3753, 0.4679, 0.553, 0.6291, 0.6956, 0.7528, 0.8012, 0.8416, 0.875, 0.9023, 0.9244, 0.942, 0.9561, 0.9671, 0.9757, 0.9823, 0.9873, 0.9912, 0.994, 0.9961, 0.9976, 0.9986, 1);
-  --duration-spring-firm: 0.35s;
 
   --bg-primary: var(--bg-1);
-  --bg-secondary: var(--bg-2);
-  --bg-tertiary: var(--bg-4);
-  --bg-quaternary: var(--bg-3);
-  --bg-sidebar: var(--bg-1);
 
-  --border-primary: var(--border-0);
   --border-secondary: var(--border-1);
-  --border-tertiary: var(--border-2);
 
   --text-primary: var(--fg-1);
   --text-secondary: var(--fg-2);
   --text-tertiary: var(--fg-3);
-  --text-quaternary: var(--fg-4);
 
   --surface-bg: var(--elevated-2);
   --surface-border: var(--shadow-stroke-1);
@@ -163,25 +96,13 @@
   --surface-text: var(--fg-2);
   --surface-text-strong: var(--fg-1);
   --surface-text-muted: var(--fg-3);
-  --surface-highlight: var(--selected-1);
 
   --dialog-bg: var(--elevated-1);
   --dialog-text: var(--fg-3);
   --overlay: var(--overlay-backdrop);
 
   --accent: var(--purple-1);
-  --accent-hover: var(--purple-2);
   --accent-text: #fff;
-
-  --chip-bg: var(--bg-4);
-  --chip-bg-hover: var(--bg-6);
-  --chip-text: var(--fg-1);
-  --chip-ring: var(--border-0);
-  --chip-ring-hover: var(--border-1);
-
-  --ghost-text: var(--fg-2);
-  --ghost-text-hover: var(--fg-1);
-  --ghost-bg-hover: var(--selected);
 
   --switch-bg: var(--fg-4);
   --switch-thumb: var(--bg-1-light);
@@ -189,18 +110,7 @@
   --bg-hover: var(--table-item-hover-2);
   --text-faint: var(--fg-5);
 
-  --button-secondary-bg: var(--button-bg-2);
-  --button-secondary-bg-hover: #f8f8f8;
-  --button-ring: var(--border-secondary-btn);
-  --button-ring-hover: var(--border-2);
-  --button-ghost-border: var(--border-2);
-  --button-tab-active: var(--bg-4);
-  --button-circle-bg: var(--bg-4);
-
   --danger: #ff5147;
-  --danger-hover: var(--red-1);
-  --danger-text: var(--red-1);
-  --danger-bg-hover: #ff514714;
 
   --input-bg: transparent;
   --input-border: var(--border-1);
@@ -209,21 +119,9 @@
 
   --card-bg: var(--elevated-0);
 
-  --code-bg: var(--sunken-1);
-  --code-ring: var(--border-0);
-  --code-radius: 6px;
-
   --hover-card-bg: #f8f7f7;
   --hover-card-shadow: inset 0 0 0 1px var(--border-0), 0 16px 32px 0 #00000012;
-  --menu-item-text: var(--fg-3);
-  --ring-track: color-mix(in srgb, var(--fg-1) 8%, transparent);
 
-  --status-blue: var(--blue-1);
-  --status-green: var(--valid);
-  --status-amber: var(--warning);
-  --status-red: var(--danger);
-
-  --shadow-low: 0 2px 4px 0 var(--shadow-color-low);
   --shadow-menu: 0 2px 14px 0 var(--shadow-color-low), 0 0 0 1px var(--shadow-stroke-1);
   --shadow-dialog: 0 0 0 1px var(--shadow-stroke-2), 0 6px 32px 0 var(--shadow-color-high);
   --shadow-card: 0 2px 4px 0 var(--shadow-color-low), 0 0 0 1px var(--shadow-stroke-1);
@@ -232,41 +130,24 @@
   --focus-ring: var(--focus-color);
 
   --font-regular: "Aave Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  --font-monospace: "SF Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
 
-  --font-size-micro: 0.6875rem;
   --font-size-mini: 0.75rem;
   --font-size-small: 0.875rem;
   --font-size-regular: 1rem;
   --font-size-large: 1.125rem;
-  --font-size-title3: 1.5rem;
-  --font-size-title2: 1.75rem;
-  --font-size-title1: 2.25rem;
 
-  --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-weight-bold: 700;
 
   --wght-regular: "wght" 460, "opsz" 15;
   --wght-medium: "wght" 550, "opsz" 17;
-  --weight-regular: 460;
-  --weight-medium: 550;
 
   --radius-control: 10px;
   --radius-menu: 12px;
   --radius-dialog: 16px;
   --radius-rounded: 9999px;
 
-  --speed-quick: var(--duration-quick);
-  --speed-highlight-fade-out: var(--duration-quick);
-  --speed-regular: var(--duration-dialog);
-  --speed-slow: var(--duration-smooth);
-
-  --ease-out-quad: var(--ease-fade-out);
-  --ease-out-cubic: var(--ease-hover-card);
-  --ease-out-quint: var(--ease-smooth);
   --ease-in-out-quad: var(--settle-ease);
 }
 
@@ -274,11 +155,6 @@
   [data-style="aave"] {
     --purple-1: color(display-p3 0.443137 0.431373 0.952941);
     --data-yellow: color(display-p3 0.858824 0.643137 0);
-    --data-blue: color(display-p3 0.219608 0.690196 0.960784);
-    --data-purple: color(display-p3 0.513726 0.478431 1);
-    --data-teal: color(display-p3 0.0196078 0.705882 0.780392);
-    --data-azure: color(display-p3 0.278431 0.592157 1);
-    --data-pink: color(display-p3 0.921569 0.278431 0.811765);
   }
 }
 
@@ -296,26 +172,20 @@
   --bg-3: #1f1e1e;
   --bg-4: #2a2828;
   --bg-5: #393737;
-  --bg-6: #494646;
 
   --border-0: #ffffff0f;
   --border-1: #ffffff14;
   --border-2: #ffffff1f;
 
   --selected: #ffffff0f;
-  --selected-0: #ffffff08;
   --selected-1: #ffffff0f;
   --selected-2: #ffffff1a;
-  --selected-3: #fffffff2;
 
   --elevated-0: #1a1919;
   --elevated-1: #1a1919;
   --elevated-2: #1f1e1e;
-  --elevated-3: #2a2828;
 
-  --sunken-0: #151414;
   --sunken-1: #0006;
-  --sunken-2: #fff;
 
   --button-fg-1: #000;
   --button-fg-2: #fff;
@@ -333,57 +203,24 @@
   --shadow-color-low: #00000026;
   --shadow-color-medium: #0000004d;
   --shadow-color-high: #00000059;
-  --shadow-color-strong: #00000080;
   --shadow-stroke-1: #ffffff14;
   --shadow-stroke-2: #ffffff1a;
 
   --table-item-hover-2: #282727;
   --surface-seg-control: #2a2828;
   --surface-seg-control-group: #0006;
-  --checkbox-border: #3b3838;
   --tooltip-bg: #ffffff1a;
-  --overlay-secondary-bg: #171717;
-  --overlay-secondary-selection: #2f2f2f;
   --overlay-scrim: #17171766;
-  --scrim: #474343cc;
 
-  --blue-1: #1a88f8;
-  --blue-2: #48abff;
-  --blue-3: #a9e7ff;
-  --yellow-1: #ffc42c;
-  --yellow-2: #ffd631;
-  --yellow-3: #fff7ae;
-  --red-1: #f24900;
-  --red-2: #ff8947;
-  --red-3: #ffc693;
   --purple-1: #9391f7;
-  --purple-2: #bcbbff;
-  --purple-3: #e2e0ff;
-  --green-1: #1f807b;
-  --green-2: #63bbb6;
-  --green-3: #9debe7;
 
-  --data-red: #e05269;
-  --data-orange: #e68662;
   --data-yellow: #fdc75a;
-  --data-green: #66c399;
-  --data-blue: #88d5ed;
-  --data-purple: #a5a3ff;
-  --data-teal: #8de3cc;
-  --data-azure: #5bc4ff;
-  --data-pink: #e1a4d9;
-
-  --button-secondary-bg-hover: #292828;
-  --danger-bg-hover: #ff51471a;
 
   --hover-card-bg: var(--bg-3);
   --hover-card-shadow: inset 0 0 0 1px var(--border-1), 0 16px 32px 0 #00000059;
-  --menu-item-text: var(--fg-2);
 
   --wght-regular: "wght" 400, "opsz" 14;
   --wght-medium: "wght" 500, "opsz" 16;
-  --weight-regular: 400;
-  --weight-medium: 500;
 }
 
 @supports (color: color(display-p3 1 1 1)) {
