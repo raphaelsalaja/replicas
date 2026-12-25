@@ -17,3 +17,9 @@ Before using ui-sdk, follow the `ui-sdk` skill. `@ui-sdk/react` isn't installed 
 - Commit straight to `main`. Don't create a branch, open a pull request or push unless asked. In a worktree that already has its own branch, stay on that branch.
 - Use conventional commits with a scope, such as `fix(linear): …`, and no attribution lines.
 - Stage the files you changed by name.
+
+## Checking work
+
+- `pnpm fidelity:check <style> [slug...]` checks only the components you changed. It takes several styles (`geist,clerk`) or `all` and captures six pages at once, so don't write a sweep script or loop over slugs. It needs the docs running, and `FIDELITY_URL` says where.
+- `pnpm typecheck` checks the docs app and the fidelity code. Plain `tsc` fails in a new worktree, before Next has written its route types.
+- Run anything longer than a minute in the background, in a call of its own, and carry on until it reports back. Don't `sleep`, poll a log or put it at the end of an edit script.
