@@ -3,6 +3,8 @@
     position: fixed;
     z-index: 1;
     top: var(--grok-space-4);
+    /* ui-sdk pins the region to the bottom too, which would stretch it over the page. */
+    bottom: auto;
     left: 50%;
     width: 356px;
     max-width: calc(100vw - 32px);
