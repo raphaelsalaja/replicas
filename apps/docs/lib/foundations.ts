@@ -58,7 +58,9 @@ function resolve(value: string, tokens: Map<string, string>, seen: string[] = []
 const isColor = (value: string) => COLOR.test(value) && !/\s-?[\d.]+(px|rem)\b/.test(value);
 const isLength = (value: string) => /^-?[\d.]+(px|rem|em|%)$|^0$|^calc\(/.test(value);
 
-const VENDOR = /^(ds|color|cursor|clerk|mint|kumo)-/;
+const VENDOR = /^(ds|color|cursor|clerk|mint|kumo|p|lens|grok|ca?)-/;
+// Notion cuts every word in a name to three letters.
+const SHORT: Record<string, string> = { bac: "background", tex: "text", bor: "border", ico: "icon", sha: "shadow", foc: "focus", blu: "blue", gre: "green", yel: "yellow", swi: "switch", toa: "toast", bet: "beta" };
 const STEP = /^(.+?)-(a?)(\d+)$/;
 const ROLES: Record<string, string> = {
   bg: "Background",
@@ -123,7 +125,8 @@ function classify(name: string): { section: ColorSection; title: string } {
   while (VENDOR.test(bare)) bare = bare.replace(VENDOR, "");
   const step = bare.match(STEP);
   if (step && /^[a-z]+(-alpha)?$/.test(step[1]) && !ROLES[step[1]]) return { section: "Palette", title: titleCase(step[2] ? `${step[1]}-a` : step[1]) };
-  const head = bare.split("-")[0];
+  const first = bare.split(/-|(?=[A-Z])/)[0];
+  const head = SHORT[first] ?? first;
   if (HUES.has(head)) return { section: "Palette", title: titleCase(head) };
   if (ROLES[head]) return { section: "Roles", title: ROLES[head] };
   return { section: "Components", title: titleCase(head) };
