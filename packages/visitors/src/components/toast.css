@@ -101,12 +101,8 @@
     overflow: hidden;
     transition: opacity var(--duration-dialog) var(--ease-in-out);
 
-    &[data-behind] {
+    .ui-toast:not([data-front], [data-expanded]) > & {
       opacity: 0;
-    }
-
-    &[data-expanded] {
-      opacity: 1;
     }
   }
 

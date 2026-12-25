@@ -101,12 +101,8 @@
     overflow: hidden;
     transition: opacity var(--cursor-duration-slow) var(--ease-sharp);
 
-    &[data-behind] {
+    .ui-toast:not([data-front], [data-expanded]) > & {
       opacity: 0;
-    }
-
-    &[data-expanded] {
-      opacity: 1;
     }
   }
 

@@ -120,14 +120,9 @@
     padding-right: 24px;
     transition: opacity var(--duration-toast-content);
 
-    &[data-behind] {
+    .ui-toast:not([data-front], [data-expanded]) > & {
       pointer-events: none;
       opacity: 0;
-    }
-
-    &[data-expanded] {
-      pointer-events: auto;
-      opacity: 1;
     }
   }
 
