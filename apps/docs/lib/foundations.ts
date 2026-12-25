@@ -56,6 +56,11 @@ function resolve(value: string, tokens: Map<string, string>, seen: string[] = []
 }
 
 const isColor = (value: string) => COLOR.test(value) && !/\s-?[\d.]+(px|rem)\b/.test(value);
+// Two lengths or more beside a colour, in either order. A border has one length, and spacing has no colour.
+const isShadow = (value: string) => {
+  const words = value.replace(/\((?:[^()]|\([^()]*\))*\)/g, "").split(",")[0].split(" ");
+  return /\d(px|rem|em)\b/.test(value) && words.filter((word) => /^-?[\d.]+(px|rem|em)?$/.test(word)).length > 1 && words.some((word) => /^(#|(?!inset$)[a-z])/i.test(word));
+};
 const isLength = (value: string) => /^-?[\d.]+(px|rem|em|%)$|^0$|^calc\(/.test(value);
 
 const VENDOR = /^(ds|color|cursor|clerk|mint|kumo|p|lens|grok|ca?)-/;
@@ -219,7 +224,7 @@ async function load(style: StyleId): Promise<Foundation> {
   const tokens = await getTokens(style);
   const named = (pattern: RegExp) => tokens.filter((token) => pattern.test(token.name));
 
-  const shadows = named(/shadow|elevation/).filter((token) => /\d(px|rem)\b/.test(token.light));
+  const shadows = tokens.filter((token) => isShadow(token.light) || isShadow(token.dark));
   const radius = named(/radius|rounded/).filter((token) => isLength(token.light));
   const families = named(/font(-family)?-(regular|sans|serif|mono|monospace|display|heading|body|code|text|ui)|^--font-family|^--font$/).filter(
     (token) => /[,"']|ui-|system|sans|serif|mono/i.test(token.light),
