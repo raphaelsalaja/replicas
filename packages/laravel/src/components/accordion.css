@@ -5,7 +5,7 @@
     width: 100%;
   }
 
-  .ui-accordion-item {
+  .ui-accordion > [data-slot="accordion-item"] {
     border-bottom: 1px solid var(--border-color-weaker);
 
     &:last-child {
