@@ -243,9 +243,7 @@
   }
 
   .ui-button > .ui-button-spinner {
-    animation:
-      interfere-button-spinner-in var(--duration-spring-button) var(--ease-spring-button),
-      interfere-spinner-spin var(--duration-spinner) steps(12) infinite;
+    animation: interfere-button-spinner-in var(--duration-spring-button) var(--ease-spring-button);
 
     @media (prefers-reduced-motion: reduce) {
       animation: none;
