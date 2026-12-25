@@ -37,7 +37,7 @@
       outline-offset: 0;
     }
 
-    &[aria-invalid="true"] {
+    .ui-otp-field:where(:has([aria-invalid="true"])) & {
       border-color: var(--grok-danger);
     }
   }

@@ -41,7 +41,7 @@
       box-shadow: var(--lens-ring-field-focus);
     }
 
-    &[data-invalid] {
+    .ui-otp-field:where(:has([aria-invalid="true"])) & {
       box-shadow: var(--lens-ring-field-error);
     }
   }

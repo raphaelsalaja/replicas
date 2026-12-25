@@ -41,7 +41,7 @@
       box-shadow: var(--shadow-low-focus);
     }
 
-    &[data-invalid] {
+    &:has([aria-invalid="true"]) {
       border-color: var(--number-field-invalid);
     }
 

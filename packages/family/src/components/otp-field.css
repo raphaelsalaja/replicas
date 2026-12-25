@@ -46,7 +46,7 @@
       transition-duration: var(--duration-control);
     }
 
-    &:is([data-invalid], [aria-invalid="true"]) {
+    .ui-otp-field:where(:has([aria-invalid="true"])) & {
       --otp-ring: var(--danger);
     }
   }

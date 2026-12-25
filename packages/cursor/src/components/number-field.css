@@ -41,7 +41,7 @@
       border-color: var(--cursor-stroke-primary);
     }
 
-    &[data-invalid] {
+    &:has(.ui-number-field-input[aria-invalid="true"]) {
       border-color: var(--cursor-red);
     }
   }

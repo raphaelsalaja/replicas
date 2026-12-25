@@ -37,7 +37,7 @@
       box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--color-kumo-focus) 50%, transparent);
     }
 
-    &[data-invalid] {
+    &:has(.ui-number-field-input[aria-invalid="true"]) {
       box-shadow: 0 0 0 1px var(--color-kumo-danger);
     }
   }

@@ -38,7 +38,7 @@
       box-shadow: 0 0 0 3px var(--border-color-brand-weak);
     }
 
-    &[data-invalid] {
+    .ui-otp-field:where(:has([aria-invalid="true"])) & {
       border-color: var(--border-color-danger);
     }
   }

@@ -48,7 +48,7 @@
       --number-field-ring: var(--input-border-focus);
     }
 
-    &[data-invalid] {
+    &:has(.ui-number-field-input[aria-invalid="true"]) {
       --number-field-ring: var(--input-border-invalid);
     }
   }

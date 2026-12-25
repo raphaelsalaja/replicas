@@ -43,11 +43,11 @@
       box-shadow: var(--clerk-shadow-input-focus);
     }
 
-    &[data-invalid] {
+    .ui-otp-field:where(:has([aria-invalid="true"])) & {
       box-shadow: var(--clerk-shadow-input-invalid);
     }
 
-    &[data-invalid][data-active] {
+    .ui-otp-field:where(:has([aria-invalid="true"])) &[data-active] {
       box-shadow: var(--clerk-shadow-input-invalid-focus);
     }
 

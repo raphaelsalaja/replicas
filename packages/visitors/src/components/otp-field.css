@@ -53,7 +53,7 @@
       outline-color: var(--purple-4);
     }
 
-    &:is([data-invalid], [aria-invalid="true"]) {
+    .ui-otp-field:where(:has([aria-invalid="true"])) & {
       border-color: var(--red-4);
     }
 

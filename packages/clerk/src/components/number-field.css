@@ -46,11 +46,11 @@
       box-shadow: var(--clerk-shadow-input-focus);
     }
 
-    &[data-invalid] {
+    &:has([aria-invalid="true"]) {
       box-shadow: var(--clerk-shadow-input-invalid);
     }
 
-    &[data-invalid]:has(.ui-number-field-input:focus) {
+    &:has(.ui-number-field-input[aria-invalid="true"]:focus) {
       box-shadow: var(--clerk-shadow-input-invalid-focus);
     }
   }

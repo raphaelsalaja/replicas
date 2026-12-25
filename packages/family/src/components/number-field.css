@@ -46,7 +46,7 @@
       box-shadow: inset 0 0 0 2px var(--number-field-ring);
     }
 
-    &[data-invalid] {
+    &:has(.ui-number-field-input[aria-invalid="true"]) {
       --number-field-ring: var(--danger);
     }
   }

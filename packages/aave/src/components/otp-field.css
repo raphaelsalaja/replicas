@@ -46,7 +46,7 @@
       background-color: var(--bg-2);
     }
 
-    &[data-invalid] {
+    .ui-otp-field:where(:has([aria-invalid="true"])) & {
       --input-ring: var(--danger);
     }
   }

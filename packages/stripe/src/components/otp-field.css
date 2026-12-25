@@ -38,7 +38,7 @@
       --focus-shadow: var(--shadow-focus);
     }
 
-    &[aria-invalid="true"] {
+    .ui-otp-field:where(:has([aria-invalid="true"])) & {
       --keyline: var(--color-border-form-error);
     }
 

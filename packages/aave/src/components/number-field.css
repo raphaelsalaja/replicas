@@ -52,7 +52,7 @@
       background-color: var(--bg-2);
     }
 
-    &[data-invalid] {
+    &:has(.ui-number-field-input[aria-invalid="true"]) {
       --input-ring: var(--danger);
     }
   }

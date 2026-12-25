@@ -43,7 +43,7 @@
       pointer-events: none;
     }
 
-    &[data-invalid]::after {
+    &:has([aria-invalid="true"])::after {
       box-shadow: var(--mint-shadow-weak-destructive);
     }
   }

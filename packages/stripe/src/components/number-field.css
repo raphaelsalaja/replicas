@@ -41,7 +41,7 @@
       --focus-shadow: var(--shadow-focus);
     }
 
-    &[data-invalid] {
+    &:has([aria-invalid="true"]) {
       --keyline: var(--color-border-form-error);
     }
 

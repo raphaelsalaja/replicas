@@ -41,7 +41,7 @@
       box-shadow: var(--mint-shadow-weak-focus);
     }
 
-    &:is([data-invalid], [aria-invalid="true"]) {
+    .ui-otp-field:where(:has([aria-invalid="true"])) & {
       box-shadow: var(--mint-shadow-weak-destructive);
     }
   }

@@ -40,7 +40,7 @@
       box-shadow: var(--shadow-low-focus);
     }
 
-    &[data-invalid] {
+    .ui-otp-field:where(:has([aria-invalid="true"])) & {
       border-color: var(--color-fill-red);
     }
   }

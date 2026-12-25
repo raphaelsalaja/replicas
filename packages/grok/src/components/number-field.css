@@ -41,7 +41,7 @@
       border-color: color-mix(in oklab, var(--grok-border-secondary), var(--grok-border-primary));
     }
 
-    &[data-invalid] {
+    &:has([aria-invalid="true"]) {
       border-color: var(--grok-danger);
     }
   }

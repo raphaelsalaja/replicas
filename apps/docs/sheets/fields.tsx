@@ -132,7 +132,7 @@ const numberField: Sheet = () => (
   <PropGrid title="Number field" rows={inputs} columns={filled}>
     {({ filled: full, disabled: off, ...props }) => (
       <NumberField.Root defaultValue={full ? 100 : undefined} disabled={Boolean(off)}>
-        <NumberField.Group {...props}>
+        <NumberField.Group data-force={props["data-force"]}>
           <NumberField.Decrement />
           <NumberField.Input {...props} placeholder="0" aria-label="Label" />
           <NumberField.Increment />
@@ -147,7 +147,7 @@ const otpField: Sheet = () => (
     {({ filled: full, disabled: off, "data-force": force, ...props }) => (
       <OtpField.Root length={4} defaultValue={full ? "2849" : ""} disabled={Boolean(off)} data-force={force} {...props} aria-label="Label">
         {[0, 1, 2, 3].map((index) => (
-          <OtpField.Input key={index} {...props} {...(force && index === (full ? 3 : 0) ? { "data-active": "" } : {})} />
+          <OtpField.Input key={index} {...(force && index === (full ? 3 : 0) ? { "data-active": "" } : {})} />
         ))}
       </OtpField.Root>
     )}

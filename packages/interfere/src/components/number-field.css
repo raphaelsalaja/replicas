@@ -55,7 +55,7 @@
         var(--s-default);
     }
 
-    &[data-invalid] {
+    &:has([aria-invalid="true"]) {
       background-color: var(--color-danger-subtle);
       box-shadow:
         0 0 0 0.5px var(--color-danger-border-subtle) inset,
@@ -96,7 +96,7 @@
       color: var(--color-tertiary-foreground);
     }
 
-    .ui-number-field-group[data-invalid] & {
+    &[aria-invalid="true"] {
       color: var(--color-on-danger-subtle-foreground);
     }
 
