@@ -13,7 +13,6 @@ import "@replicas/palermo/fonts.css";
 import "@replicas/shopify/fonts.css";
 import "@replicas/stripe/fonts.css";
 import "@replicas/visitors/fonts.css";
-import { NuqsAdapter } from "nuqs/adapters/next/app";
 import type { ReactNode } from "react";
 import type { StyleId } from "@/lib/styles";
 import { themeScript } from "@/lib/theme";
@@ -28,9 +27,7 @@ export function Document({ style, children }: { style?: StyleId; children: React
       </head>
       <body>
         {style && <link rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />}
-        <NuqsAdapter>
-          <StyleProvider>{children}</StyleProvider>
-        </NuqsAdapter>
+        <StyleProvider>{children}</StyleProvider>
       </body>
     </html>
   );
