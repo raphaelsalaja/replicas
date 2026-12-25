@@ -1,8 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { packages, stripComments } from "./files";
 import type { StyleId } from "./styles";
-
-const packages = path.join(process.cwd(), "..", "..", "packages");
 
 async function inline(file: string): Promise<string> {
   let css = await readFile(file, "utf8");
@@ -11,7 +10,7 @@ async function inline(file: string): Promise<string> {
     const body = local ? await inline(path.resolve(path.dirname(file), target)) : "";
     css = css.replace(statement, () => body);
   }
-  return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n\s+/g, "\n");
+  return stripComments(css).replace(/\n\s+/g, "\n");
 }
 
 function blocks(css: string): string[] {
@@ -39,7 +38,7 @@ const forced = (css: string) =>
   css
     .replaceAll(":has(:focus-visible)", ':is(:has(:focus-visible), [data-force~="focus-visible"])')
     .replaceAll("[data-highlighted]", ':is([data-highlighted], [data-force~="highlighted"])')
-    .replace(/(?<!hover):(hover|active|focus-visible|focus-within|focus)(?![\w-])/g, (state, name) => `:is(${state}, [data-force~="${name}"])`);
+    .replace(/:(hover|active|focus-visible|focus-within|focus)(?![\w-])/g, (state, name) => `:is(${state}, [data-force~="${name}"])`);
 
 // Fixtures nest a style inside itself, so each style stops at the next [data-style] below it.
 function scope(style: StyleId, css: string): string {

@@ -33,12 +33,3 @@ export function LazySpecimen({ style, name }: { style: string; name: string }) {
     </Suspense>
   );
 }
-
-export function LazyExample({ slug, name }: { slug: string; name: string }) {
-  const Component = load(`${slug}#${name}`, () => import(`../examples/${slug}.tsx`), name);
-  return (
-    <Suspense>
-      <Component />
-    </Suspense>
-  );
-}

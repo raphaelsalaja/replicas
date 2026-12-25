@@ -138,12 +138,6 @@ body {
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
-
-  &[data-variant="primary"] {
-    background: var(--docs-brand);
-    box-shadow: none;
-    color: #ffffff;
-  }
 }
 
 /* The icon buttons in the toolbar. */
@@ -164,11 +158,6 @@ body {
   & svg {
     width: 16px;
     height: 16px;
-  }
-
-  &[aria-pressed="true"] {
-    background: var(--docs-selected);
-    color: var(--docs-selected-icon);
   }
 }
 
@@ -482,43 +471,6 @@ body {
   background: var(--docs-bg);
 }
 
-.code-body {
-  position: relative;
-}
-
-.code-block-titled {
-  margin-block: 24px;
-  border-radius: var(--docs-radius-lg);
-  background: var(--docs-surface);
-  box-shadow: 0 0 0 1px var(--docs-border);
-
-  & .code-body {
-    background: var(--docs-bg);
-  }
-}
-
-.code-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: 44px;
-  padding: 0 16px 0 12px;
-  border-bottom: 1px solid var(--docs-border);
-  box-sizing: border-box;
-}
-
-.code-title {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--docs-text);
-  font-size: var(--docs-size-sm);
-  font-weight: 450;
-  line-height: 24px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .code-copy {
   position: absolute;
   z-index: 3;
@@ -526,12 +478,6 @@ body {
   right: 8px;
   opacity: 0;
   transition: opacity 150ms ease;
-
-  &[data-titled] {
-    position: static;
-    flex: none;
-    opacity: 1;
-  }
 }
 
 .code-copy:focus-visible {
@@ -670,11 +616,8 @@ body {
 
 .logo-actions {
   display: flex;
-  gap: 8px;
-}
-
-.logo-actions {
   justify-content: flex-end;
+  gap: 8px;
 
   & button {
     display: inline-flex;
@@ -946,28 +889,16 @@ body {
 }
 
 .keyframe-row {
-  display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
-  gap: 24px;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--docs-border);
-
-  &:last-child {
-    border-bottom: 0;
-  }
+  align-items: stretch;
 }
 
 .keyframe-stage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   height: 120px;
+  min-height: 0;
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--docs-border);
   border-radius: var(--docs-radius);
-  background: var(--bg-primary);
-  color: var(--text-primary);
 }
 
 .keyframe-box {
@@ -1035,14 +966,10 @@ body {
   letter-spacing: var(--docs-tracking);
 }
 
-.canvas-surface,
-.menu {
-  letter-spacing: normal;
-}
-
 .canvas-surface {
   position: relative;
   grid-area: 1 / 2;
+  letter-spacing: normal;
   overflow: clip;
   touch-action: none;
   user-select: none;
@@ -1275,6 +1202,7 @@ body {
   white-space: nowrap;
 
   & td {
+    position: relative;
     padding: 0;
   }
 
@@ -1310,10 +1238,6 @@ body {
       padding: 20px 24px;
       white-space: normal;
     }
-  }
-
-  & td {
-    position: relative;
   }
 
   /* The app draws nothing for this state. Out of the flow, so the grid keeps its size. */
@@ -1416,11 +1340,6 @@ body {
     & > .panel-more {
       margin: 0 -8px 0 0;
     }
-  }
-
-  & > p {
-    margin: 0;
-    color: var(--docs-muted);
   }
 
   & > .code-block {
@@ -1581,10 +1500,6 @@ body {
     display: flex !important;
     inset: 0 !important;
     justify-content: flex-end;
-  }
-
-  & > .cell > [data-still] {
-    z-index: 1;
   }
 }
 
@@ -2109,7 +2024,6 @@ body {
   color: var(--docs-selected-icon);
 }
 
-/* Too small to pan around, so the frames are a list, and a component's own page shows only its frame. */
 /* Wide windows go back by clicking an empty part of the canvas or pressing Escape. */
 @media (min-width: 64rem) {
   .narrow-only {
@@ -2117,6 +2031,7 @@ body {
   }
 }
 
+/* Too small to pan around, so the frames are a list, and a component's own page shows only its frame. */
 @media (max-width: 63.99rem) {
   .canvas {
     display: flex;
@@ -2138,7 +2053,6 @@ body {
   }
 
   .canvas-side[data-side="left"] {
-    flex-direction: column;
     gap: 8px;
     border: 0;
     background: none;
@@ -2284,7 +2198,6 @@ body {
     flex-wrap: nowrap;
     gap: 32px;
     overflow-x: auto;
-    width: auto;
     min-width: 0;
     margin-inline: -20px;
     padding: 0 20px 4px;
@@ -2309,11 +2222,11 @@ body {
 /* States */
 
 @media (hover: hover) and (pointer: fine) {
-  .tool:not([aria-pressed="true"]):hover,
+  .tool:hover,
   .panel-tab:not([aria-selected="true"]):hover,
   .zoom-level:hover,
   .panel-more:hover,
-  .docs-button:not([data-variant="primary"]):hover,
+  .docs-button:hover,
   .logo-actions button:hover {
     background: var(--docs-fill);
     color: var(--docs-text);
@@ -2327,8 +2240,7 @@ body {
     color: var(--docs-text);
   }
 
-  .copy-button:hover,
-  .docs-button[data-variant="primary"]:hover {
+  .copy-button:hover {
     background: var(--docs-brand-hover);
   }
 

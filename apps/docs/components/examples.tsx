@@ -1,13 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { anchor, axes, axisTitle } from "@/lib/manifests";
 import { samples } from "@/lib/samples";
 import type { StyleId } from "@/lib/styles";
 import { Preview } from "./preview";
 import { useStyle } from "./style-provider";
-
-export type StaticExample = { id: string; title: string; node: ReactNode };
 
 function sampleSections(style: StyleId, slug: string) {
   const sample = samples[slug];
@@ -20,9 +17,9 @@ function sampleSections(style: StyleId, slug: string) {
   }));
 }
 
-export function Examples({ slug, statics }: { slug: string; statics: StaticExample[] }) {
+export function Examples({ slug }: { slug: string }) {
   const { style } = useStyle();
-  const sections = [...sampleSections(style, slug), ...statics.map((example) => ({ ...example, stack: false }))];
+  const sections = sampleSections(style, slug);
   if (sections.length === 0) return null;
 
   return (

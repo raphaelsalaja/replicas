@@ -1,10 +1,9 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { hasComponent } from "./fidelity";
-import type { StyleId } from "./styles";
+import { packages } from "./files";
 import { titleCase } from "./title-case";
 
-const uiSrc = path.join(process.cwd(), "../../packages/ui/src");
+const uiSrc = path.join(packages, "ui", "src");
 const sdkDocs = path.join(process.cwd(), "node_modules/@ui-sdk/react/docs/components");
 // Shared helpers, not components.
 const skipped = new Set(["portal.tsx", "items.tsx"]);
@@ -50,12 +49,6 @@ export const getComponents = () => {
   return components;
 };
 
-export async function getStyleComponents(style: StyleId) {
-  const components = await getComponents();
-  const has = await Promise.all(components.map(({ slug }) => hasComponent(style, slug)));
-  return components.filter((_, index) => has[index]);
-}
-
 async function loadComponents(): Promise<ComponentDoc[]> {
   const files = (await readdir(uiSrc)).filter((file) => file.endsWith(".tsx") && !skipped.has(file));
   const slugs = files.map((file) => file.slice(0, -4));
@@ -79,27 +72,7 @@ export async function getComponent(slug: string) {
   return listed;
 }
 
-export type ExampleDoc = { name: string; title: string; feature?: string };
-
-const spaced = (name: string) => name.replace(/(?<=[a-z0-9])(?=[A-Z])/g, " ");
-
-export async function getExamples(slug: string): Promise<ExampleDoc[]> {
-  const source = await readFile(path.join(process.cwd(), "examples", `${slug}.tsx`), "utf8").catch(() => "");
-  const features = Object.fromEntries(
-    [...(source.match(/^export const features = \{(.*)\};$/m)?.[1] ?? "").matchAll(/(\w+): "([\w-]+)"/g)].map(
-      ([, name, feature]) => [name, feature],
-    ),
-  );
-  return source
-    .split(/^(?=export function )/m)
-    .slice(1)
-    .map((chunk) => {
-      const name = chunk.match(/^export function (\w+)/)?.[1] ?? "";
-      return { name, title: spaced(name), feature: features[name] };
-    });
-}
-
 export async function getDemoCode(slug: string) {
-  const code = await readFile(path.join(process.cwd(), "demos", `${slug}.tsx`), "utf8").catch(() => undefined);
-  return code?.replace(/^"use client";\n+/, "").trim();
+  const code = await readFile(path.join(process.cwd(), "demos", `${slug}.tsx`), "utf8");
+  return code.replace(/^"use client";\n+/, "").trim();
 }

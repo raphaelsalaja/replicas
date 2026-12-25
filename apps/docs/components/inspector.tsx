@@ -14,6 +14,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { type Box, type Point, wide } from "@/lib/canvas";
 import { type Inspection, inspect, partName, partsAround, pickPart, toCss } from "@/lib/inspect";
 import { toHex } from "@/lib/hex";
 import type { StyleId } from "@/lib/styles";
@@ -22,9 +23,7 @@ import { Field } from "./field";
 import { useDocsPath } from "./nav-link";
 import { PanelRows, PanelSection } from "./panel-section";
 
-type Box = { left: number; top: number; width: number; height: number };
 type Picked = { el: HTMLElement; item?: string; box: Box; details: Inspection };
-type Point = { x: number; y: number; target: Element; deep: boolean };
 type Inspector = {
   picked?: Picked;
   hovered?: Box;
@@ -47,9 +46,8 @@ function useInspector() {
 }
 
 // There is only room to point at things and read about them side by side in a wide window.
-const wide = "(min-width: 64rem)";
 const subscribe = (callback: () => void) => {
-  const query = matchMedia(wide);
+  const query = wide();
   query.addEventListener("change", callback);
   return () => query.removeEventListener("change", callback);
 };
@@ -72,7 +70,7 @@ export function InspectorProvider({ children }: { children: (inspector: Inspecto
   const path = useDocsPath();
   const roomy = useSyncExternalStore(
     subscribe,
-    () => matchMedia(wide).matches,
+    () => wide().matches,
     () => true,
   );
   const [on, setOn] = useState(chosen);

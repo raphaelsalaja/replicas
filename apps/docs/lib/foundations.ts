@@ -1,6 +1,7 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { getComponents } from "./docs";
+import { packages, readPackage, stripComments } from "./files";
 import { once } from "./once";
 import { getRecipe } from "./recipe";
 import type { StyleId } from "./styles";
@@ -20,9 +21,6 @@ export type Foundation = {
   typography: Typography;
   motion: Motion;
 };
-
-const packages = path.join(process.cwd(), "..", "..", "packages");
-const stripComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "");
 
 const COLOR = /^(#|rgba?\(|hsla?\(|hwb\(|lch\(|oklch\(|lab\(|oklab\(|color\(|color-mix\(|light-dark\(|transparent$|currentcolor$|white$|black$)/i;
 
@@ -112,13 +110,12 @@ const ROLES: Record<string, string> = {
 const HUES = new Set(
   "red orange amber yellow lime green teal cyan sky blue indigo violet purple magenta pink rose tomato gray grey black white".split(" "),
 );
-const WORDS: Record<string, string> = { bg: "Background", fg: "Foreground", a: "Alpha", kbd: "Kbd" };
 const SECTIONS: ColorSection[] = ["Palette", "Roles", "Components"];
 
 const titleCase = (id: string) =>
   id
     .split("-")
-    .map((word) => WORDS[word] ?? word[0].toUpperCase() + word.slice(1))
+    .map((word) => word === "a" ? "Alpha" : word[0].toUpperCase() + word.slice(1))
     .join(" ");
 
 function classify(name: string): { section: ColorSection; title: string } {
@@ -149,27 +146,14 @@ function group(tokens: Token[]): TokenGroup[] {
   );
 }
 
-export const getTokens = once(async (style: StyleId) => {
-  const css = stripComments(await readFile(path.join(packages, style, "src", "tokens.css"), "utf8"));
+// Each value as it resolves in its theme.
+export const getTokens = once(async (style: StyleId): Promise<Token[]> => {
+  const css = stripComments(await readPackage(style, "src", "tokens.css"));
   const light = block(css, `[data-style="${style}"]`);
   const dark = block(css, `[data-style="${style}"][data-theme="dark"]`);
   const all = new Map([...light, ...dark]);
   const lit = new Map([...dark, ...light]);
-  const tokens: Token[] = [...new Set([...light.keys(), ...dark.keys()])].map((name) => ({
-    name,
-    light: light.get(name) ?? dark.get(name) ?? "",
-    dark: dark.get(name) ?? light.get(name) ?? "",
-  }));
-  const resolved = (token: Token): Token => ({
-    name: token.name,
-    light: resolve(token.light, lit),
-    dark: resolve(token.dark, all),
-  });
-  const expand = (text: string): string => {
-    const next = text.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (match, name, fallback) => all.get(name) ?? fallback ?? match);
-    return next === text ? text : expand(next);
-  };
-  return { tokens, resolved, expand, value: (token: Token) => resolve(token.light, all) };
+  return [...all].map(([name, value]) => ({ name, light: resolve(lit.get(name) ?? value, lit), dark: resolve(value, all) }));
 });
 
 const EASING = /^(cubic-bezier|linear|steps)\(|^(ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end)$/;
@@ -187,19 +171,22 @@ function balanced(css: string, open: number) {
   return css.slice(open);
 }
 
-async function motion(style: StyleId, tokens: Token[], value: (token: Token) => string, resolved: (token: Token) => Token): Promise<Motion> {
+async function motion(style: StyleId, tokens: Token[]): Promise<Motion> {
   const dir = path.join(packages, style, "src", "components");
-  const files = (await readdir(dir).catch(() => [])).filter((file) => file.endsWith(".css") && file !== "index.css");
+  const files = (await readdir(dir)).filter((file) => file.endsWith(".css") && file !== "index.css");
   const sheets = await Promise.all(
-    files.map(async (file) => ({ slug: file.slice(0, -4), css: stripComments(await readFile(path.join(dir, file), "utf8")) })),
+    files.map(async (file) => {
+      const slug = file.slice(0, -4);
+      const css = stripComments(await readPackage(style, "src", "components", file));
+      // base.css is no component, so what it says is all there is to it.
+      return { slug, css, recipe: slug === "base" ? css : stripComments(await getRecipe(style, slug)) };
+    }),
   );
   const titles = new Map((await getComponents()).map(({ slug, title }) => [slug, title]));
 
   const keyframes: Keyframes[] = [];
   const components: MotionUsage[] = [];
-  for (const { slug, css } of sheets) {
-    // base.css is no component, so what it says is all there is to it.
-    const recipe = slug === "base" ? css : stripComments(await getRecipe(style, slug));
+  for (const { slug, css, recipe } of sheets) {
     const declarations = new Set<string>();
     for (const [, property, raw] of recipe.matchAll(/(?:^|[;{\s])([a-z-]+)\s*:\s*([^;{}]+)(?=[;}])/g)) {
       const declared = raw.replace(/\s+/g, " ").trim();
@@ -216,10 +203,9 @@ async function motion(style: StyleId, tokens: Token[], value: (token: Token) => 
   }
 
   return {
-    easings: tokens.filter((token) => EASING.test(value(token))).map(resolved),
+    easings: tokens.filter((token) => EASING.test(token.light)),
     durations: tokens
-      .filter((token) => DURATION.test(value(token)) && !/delay/.test(token.name))
-      .map(resolved)
+      .filter((token) => DURATION.test(token.light) && !/delay/.test(token.name))
       .sort((a, b) => ms(a.light) - ms(b.light)),
     keyframes,
     components: components.sort((a, b) => a.title.localeCompare(b.title)),
@@ -227,23 +213,23 @@ async function motion(style: StyleId, tokens: Token[], value: (token: Token) => 
 }
 
 async function load(style: StyleId): Promise<Foundation> {
-  const { tokens, value, resolved } = await getTokens(style);
+  const tokens = await getTokens(style);
   const named = (pattern: RegExp) => tokens.filter((token) => pattern.test(token.name));
 
-  const shadows = named(/shadow|elevation/).filter((token) => /\d(px|rem)\b/.test(value(token)));
-  const radius = named(/radius|rounded/).filter((token) => isLength(value(token)));
+  const shadows = named(/shadow|elevation/).filter((token) => /\d(px|rem)\b/.test(token.light));
+  const radius = named(/radius|rounded/).filter((token) => isLength(token.light));
   const families = named(/font(-family)?-(regular|sans|serif|mono|monospace|display|heading|body|code|text|ui)|^--font-family|^--font$/).filter(
-    (token) => /[,"']|ui-|system|sans|serif|mono/i.test(value(token)),
+    (token) => /[,"']|ui-|system|sans|serif|mono/i.test(token.light),
   );
   const sizes = named(/font-size|^--text-(\d?xs|sm|base|md|lg|\d?xl|micro|mini|small|regular|large|title)/).filter(
-    (token) => isLength(value(token)) && !/line-height|letter-spacing/.test(token.name),
+    (token) => isLength(token.light) && !/line-height|letter-spacing/.test(token.name),
   );
-  const weights = named(/font-weight/).filter((token) => /^\d+$|^(normal|bold|medium)$/.test(value(token)));
-  const lineHeights = named(/line-height|leading/).filter((token) => isLength(value(token)) || /^[\d.]+$/.test(value(token)));
-  const tracking = named(/letter-spacing|tracking/).filter((token) => isLength(value(token)));
+  const weights = named(/font-weight/).filter((token) => /^\d+$|^(normal|bold|medium)$/.test(token.light));
+  const lineHeights = named(/line-height|leading/).filter((token) => isLength(token.light) || /^[\d.]+$/.test(token.light));
+  const tracking = named(/letter-spacing|tracking/).filter((token) => isLength(token.light));
 
   const typographic = new Set([...families, ...sizes, ...weights, ...lineHeights, ...tracking, ...shadows].map((token) => token.name));
-  const colors = tokens.filter((token) => !typographic.has(token.name) && isColor(value(token)));
+  const colors = tokens.filter((token) => !typographic.has(token.name) && isColor(token.light));
   const core = ["--bg-primary", "--text-primary", "--accent"].flatMap((name) => colors.filter((token) => token.name === name));
   const brand = colors
     .filter((token) => /brand|accent|primary/.test(token.name) && !/hover|active|pressed|disabled|focus|text|border|-bg-|soft|subtle/.test(token.name))
@@ -256,7 +242,7 @@ async function load(style: StyleId): Promise<Foundation> {
     radius,
     shadows,
     typography: { families, sizes, weights, lineHeights, tracking },
-    motion: await motion(style, tokens, value, resolved),
+    motion: await motion(style, tokens),
   };
 }
 

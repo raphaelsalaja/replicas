@@ -8,8 +8,8 @@ const BELOW = 120;
 const SHAPE = 1.4;
 const FLIGHT = 450;
 
-type Box = { left: number; top: number; width: number; height: number };
-type Point = { x: number; y: number; target: Element; deep: boolean };
+export type Box = { left: number; top: number; width: number; height: number };
+export type Point = { x: number; y: number; target: Element; deep: boolean };
 type CanvasOptions = {
   // Whose frames these are, when they are all one style's.
   style?: string;
@@ -28,7 +28,7 @@ type CanvasOptions = {
 let kept: { zoom: number; item: string; x: number; y: number } | undefined;
 
 // Below this the frames are a plain list that scrolls with the page.
-const wide = () => matchMedia("(min-width: 64rem)");
+export const wide = () => matchMedia("(min-width: 64rem)");
 
 const whileWide = (start: () => (() => void) | undefined) => {
   const query = wide();

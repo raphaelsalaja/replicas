@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useRef } from "react";
+import { wide } from "@/lib/canvas";
 import { toJsx } from "@/lib/jsx";
 import { cssOf, getVersion, pickVersion, usePickedVersion } from "@/lib/version";
 import { useFrame } from "./frame-context";
@@ -39,7 +40,7 @@ export function Cell({ id: key, title, labels = [], code, children }: CellProps)
           aria-label={`Copy ${[title, ...labels].join(", ")}`}
           // In a wide window a click may be the end of a drag, so the canvas decides and clicks this itself.
           onClick={(event) => {
-            if (event.detail === 0 || !matchMedia("(min-width: 64rem)").matches) copy();
+            if (event.detail === 0 || !wide().matches) copy();
           }}
         >
           <span role="status">{copied ?? "Copy"}</span>

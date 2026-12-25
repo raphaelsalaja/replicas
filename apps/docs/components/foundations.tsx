@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { type CSSProperties, type ReactNode, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Brand, Logo } from "@/lib/brand";
 import { type FoundationSlug, foundationPages } from "@/lib/foundation-pages";
 import type { Motion, Token, TokenGroup, Typography } from "@/lib/foundations";
-import { styles, type StyleId } from "@/lib/styles";
+import { host, styles, type StyleId } from "@/lib/styles";
 import { CanvasFrame, useDrawn } from "./canvas";
 import { CodeBlock } from "./code-block";
 import { useStyle } from "./style-provider";
+import { useCopied } from "./use-copied";
 
 export type Slice = {
-  brand?: Token[];
   families?: Token[];
   colors?: TokenGroup[];
   typography?: Typography;
@@ -46,10 +46,10 @@ function TokenMeta({ token }: { token: Token }) {
   );
 }
 
-function Swatches({ tokens, large }: { tokens: Token[]; large?: boolean }) {
+function Swatches({ tokens }: { tokens: Token[] }) {
   const { style } = useStyle();
   return (
-    <div className="swatches" data-large={large || undefined}>
+    <div className="swatches">
       {tokens.map((token) => (
         <div key={token.name} className="swatch">
           <div className="swatch-color" data-style={style}>
@@ -97,13 +97,7 @@ function Rows({ tokens, css }: { tokens: Token[]; css: (name: string) => CSSProp
 }
 
 function LogoCard({ logo, kind, file }: { logo: Logo; kind: "wordmark" | "icon"; file: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    await navigator.clipboard.writeText(logo.svg);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
+  const { copied, copy } = useCopied();
 
   const download = () => {
     const url = URL.createObjectURL(new Blob([logo.svg], { type: "image/svg+xml" }));
@@ -119,8 +113,8 @@ function LogoCard({ logo, kind, file }: { logo: Logo; kind: "wordmark" | "icon";
         <div className="logo-tile" data-tone="dark" dangerouslySetInnerHTML={{ __html: logo.dark ?? logo.svg }} />
       </div>
       <div className="logo-actions">
-        <button type="button" onClick={copy}>
-          {copied ? "Copied" : "Copy SVG"}
+        <button type="button" onClick={() => copy(logo.svg)}>
+          {copied ?? "Copy SVG"}
         </button>
         <button type="button" onClick={download}>
           Download
@@ -265,8 +259,8 @@ function motionSections(motion: Motion, style: StyleId): Section[] {
       body: (
         <div className="foundation-list">
           {motion.keyframes.map(({ name, slug, css, animation }) => (
-            <div key={name} className="keyframe-row">
-              <button type="button" className="keyframe-stage" data-style={style} aria-label={`Play ${name}`}>
+            <div key={name} className="foundation-row keyframe-row">
+              <button type="button" className="foundation-stage keyframe-stage" data-style={style} aria-label={`Play ${name}`}>
                 <span className="keyframe-box" style={{ "--preview": animation ?? `${name} 1s ease both` } as CSSProperties} />
               </button>
               <div className="keyframe-detail">
@@ -306,37 +300,34 @@ function motionSections(motion: Motion, style: StyleId): Section[] {
 }
 
 function brandSections(data: Slice, style: StyleId): Section[] {
-  const { name, url } = styles[style];
   const identity = data.identity;
-  const slug = (identity?.name ?? name).toLowerCase().replace(/\s+/g, "-");
-  const source = identity?.source ?? url;
+  if (!identity) return [];
+  const slug = identity.name.toLowerCase().replace(/\s+/g, "-");
   const list: (Section | false | undefined)[] = [
-    !!identity?.naming && { id: "naming", title: "Naming", body: <p>{identity.naming}</p> },
+    !!identity.naming && { id: "naming", title: "Naming", body: <p>{identity.naming}</p> },
     {
       id: "wordmark",
       title: "Wordmark",
-      body: identity?.wordmark ? (
+      body: identity.wordmark ? (
         <LogoCard logo={identity.wordmark} kind="wordmark" file={`${slug}-wordmark`} />
       ) : (
         <div className="foundation-stage" data-style={style}>
-          <span className="wordmark">{identity?.name ?? name}</span>
+          <span className="wordmark">{identity.name}</span>
         </div>
       ),
     },
-    identity?.icon && {
+    identity.icon && {
       id: "icon",
       title: "Icon",
       body: <LogoCard logo={identity.icon} kind="icon" file={`${slug}-icon`} />,
     },
-    identity?.colors.length
-      ? { id: "colors", title: "Colors", body: <BrandColors colors={identity.colors} /> }
-      : { id: "core-colors", title: "Core Colors", body: <Swatches tokens={data.brand ?? []} large /> },
+    { id: "colors", title: "Colors", body: <BrandColors colors={identity.colors} /> },
     {
       id: "typefaces",
       title: "Typefaces",
       body: (
         <>
-          {identity?.typeface && <p>{identity.typeface} is the brand typeface. The interface uses:</p>}
+          {identity.typeface && <p>{identity.typeface} is the brand typeface. The interface uses:</p>}
           <Families tokens={data.families ?? []} />
         </>
       ),
@@ -346,7 +337,7 @@ function brandSections(data: Slice, style: StyleId): Section[] {
       title: "Reference",
       body: (
         <p>
-          From <a href={source}>{source.replace(/^https:\/\/(www\.)?/, "")}</a>.
+          From <a href={identity.source}>{host(identity.source)}</a>.
         </p>
       ),
     },

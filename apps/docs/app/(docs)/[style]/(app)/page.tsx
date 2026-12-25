@@ -2,25 +2,24 @@ import { Panel } from "@/components/panel";
 import { PanelRows, PanelSection } from "@/components/panel-section";
 import { PanelTokens } from "@/components/panel-tokens";
 import { countSources } from "@/lib/fidelity";
-import { getFoundation, getTokens } from "@/lib/foundations";
+import { getFoundation } from "@/lib/foundations";
 import { skillMarkdown, skillName } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
-import { type StyleId, styles } from "@/lib/styles";
+import { host, type StyleId, styles } from "@/lib/styles";
 
 export const metadata = { title: { absolute: "Replicas" } };
 
 export default async function Overview({ params }: PageProps<"/[style]">) {
   const style = (await params).style as StyleId;
   const { name, url } = styles[style];
-  const [{ measured, concepts, total }, skill, { brand, typography }, { resolved }] = await Promise.all([
+  const [{ measured, concepts, total }, skill, { brand, typography }] = await Promise.all([
     countSources(style),
     skillMarkdown(style, siteUrl),
     getFoundation(style),
-    getTokens(style),
   ]);
   const sections = [
-    { title: "Colors", tokens: brand.map(resolved), swatches: true },
-    { title: "Typography", tokens: typography.families.map(resolved) },
+    { title: "Colors", tokens: brand, swatches: true },
+    { title: "Typography", tokens: typography.families },
   ].filter(({ tokens }) => tokens.length > 0);
   const source = `/skills/${style}/SKILL.md`;
   const folder = `.cursor/skills/${skillName(style)}`;
@@ -41,7 +40,7 @@ export default async function Overview({ params }: PageProps<"/[style]">) {
       <PanelSection title="Page">
         <PanelRows
           rows={[
-            { label: "Source", value: <a href={url}>{url.replace(/^https:\/\/(www\.)?/, "")}</a> },
+            { label: "Source", value: <a href={url}>{host(url)}</a> },
             { label: "Components", value: total },
             { label: "Fully Measured", value: measured },
             { label: "Concepts", value: concepts },

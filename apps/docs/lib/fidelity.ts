@@ -1,5 +1,5 @@
-import path from "node:path";
-import { once, readIfThere } from "./once";
+import { readPackage } from "./files";
+import { once } from "./once";
 import { type StyleId, styleIds } from "./styles";
 
 export type Fidelity = { source: "measured" | "partial" | "derived" | "concept"; from: string; note?: string };
@@ -11,23 +11,18 @@ const lead = {
   concept: "A concept, not in the app. Designed from",
 };
 
-export const getAllFidelity = once(async (style: StyleId): Promise<Record<string, Fidelity>> => {
-  const file = path.join(process.cwd(), "..", "..", "packages", style, "fidelity.json");
-  const json = await readIfThere(file);
-  return json ? JSON.parse(json) : {};
-});
+export const getAllFidelity = once(
+  async (style: StyleId): Promise<Record<string, Fidelity>> => JSON.parse(await readPackage(style, "fidelity.json")),
+);
 
-export async function getFidelity(style: StyleId, slug: string): Promise<Fidelity | undefined> {
+export async function getFidelity(style: StyleId, slug: string): Promise<Fidelity> {
   return (await getAllFidelity(style))[slug];
 }
-
-// fidelity.json lists every component a style has. One the real app lacks is in it as a concept.
-export const hasComponent = async (style: StyleId, slug: string) => Object.hasOwn(await getAllFidelity(style), slug);
 
 // The styles whose app lacks a component, so theirs is designed rather than copied.
 export const conceptsOf = once(async (slug: string) => {
   const all = await Promise.all(styleIds.map((style) => getFidelity(style, slug)));
-  return styleIds.filter((_, index) => all[index]?.source === "concept");
+  return styleIds.filter((_, index) => all[index].source === "concept");
 });
 
 export async function countSources(style: StyleId) {

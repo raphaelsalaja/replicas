@@ -1,4 +1,4 @@
-import { getFoundation, getTokens, type Token } from "./foundations";
+import { getFoundation, type Token } from "./foundations";
 import { getRecipe } from "./recipe";
 import type { StyleId } from "./styles";
 
@@ -6,13 +6,9 @@ export type TokenSection = { title: string; tokens: Token[]; swatches?: boolean 
 
 // The tokens a component's CSS uses, sorted the way the foundations are.
 export async function getTokensUsed(style: StyleId, slug: string): Promise<TokenSection[]> {
-  const [css, { colors, typography, radius, shadows, motion }, { resolved }] = await Promise.all([
-    getRecipe(style, slug),
-    getFoundation(style),
-    getTokens(style),
-  ]);
+  const [css, { colors, typography, radius, shadows, motion }] = await Promise.all([getRecipe(style, slug), getFoundation(style)]);
   const used = new Set([...css.matchAll(/var\((--[\w-]+)/g)].map(([, name]) => name));
-  const pick = (tokens: Token[]) => tokens.filter(({ name }) => used.has(name)).map(resolved);
+  const pick = (tokens: Token[]) => tokens.filter(({ name }) => used.has(name));
   const { families, sizes, weights, lineHeights, tracking } = typography;
 
   return [

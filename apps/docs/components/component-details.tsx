@@ -5,7 +5,7 @@ import { getFidelity } from "@/lib/fidelity";
 import { axes, manifests } from "@/lib/manifests";
 import { componentMarkdown } from "@/lib/markdown";
 import { siteUrl } from "@/lib/site";
-import { type StyleId, styles } from "@/lib/styles";
+import type { StyleId } from "@/lib/styles";
 import { titleCase } from "@/lib/title-case";
 import { Panel } from "./panel";
 import { PanelRows, PanelSection } from "./panel-section";
@@ -21,9 +21,6 @@ export async function ComponentDetails({ style, slug, aside }: ComponentDetailsP
     getFidelity(style, slug),
     getTokensUsed(style, slug),
   ]);
-
-  if (!fidelity)
-    return <Panel style={style} title={title} aside={aside} note={`${styles[style].name} has no ${title}. Pick a style that has one.`} />;
 
   const concept = fidelity.source === "concept";
   const list = (values: string[]) => values.map((value) => titleCase(value.replace(/([a-z])([A-Z])/g, "$1-$2"))).join(", ");
