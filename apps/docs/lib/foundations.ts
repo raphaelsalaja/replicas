@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
 import { getComponents } from "./docs";
+import { getRecipe } from "./recipe";
 import type { StyleId } from "./styles";
 
 export type Token = { name: string; light: string; dark: string };
@@ -196,8 +197,10 @@ async function motion(style: StyleId, tokens: Token[], value: (token: Token) => 
   const keyframes: Keyframes[] = [];
   const components: MotionUsage[] = [];
   for (const { slug, css } of sheets) {
+    // base.css is no component, so what it says is all there is to it.
+    const recipe = slug === "base" ? css : stripComments(await getRecipe(style, slug));
     const declarations = new Set<string>();
-    for (const [, property, raw] of css.matchAll(/(?:^|[;{\s])([a-z-]+)\s*:\s*([^;{}]+)(?=[;}])/g)) {
+    for (const [, property, raw] of recipe.matchAll(/(?:^|[;{\s])([a-z-]+)\s*:\s*([^;{}]+)(?=[;}])/g)) {
       const declared = raw.replace(/\s+/g, " ").trim();
       if (MOTION_PROPERTY.test(property) && !/^(none|0s?|initial|unset)$/.test(declared)) declarations.add(`${property}: ${declared}`);
     }

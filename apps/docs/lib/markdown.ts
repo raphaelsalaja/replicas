@@ -7,6 +7,7 @@ import { conceptNote } from "./concept";
 import { type FoundationSlug, foundationPages } from "./foundation-pages";
 import { getFoundation, getTokens, type Token } from "./foundations";
 import { axes } from "./manifests";
+import { getRecipe } from "./recipe";
 import { type StyleId, styles } from "./styles";
 
 const packages = path.join(process.cwd(), "..", "..", "packages");
@@ -33,7 +34,7 @@ const intro = (style: StyleId) => `Measured from the running ${styles[style].nam
 export async function componentMarkdown(style: StyleId, slug: string, origin: string) {
   const [{ title, subtitle }, css, structure, demo, { tokens, resolved }, fidelity] = await Promise.all([
     getComponent(slug),
-    read(style, "src", "components", `${slug}.css`),
+    getRecipe(style, slug),
     read("ui", "src", `${slug}.tsx`),
     getDemoCode(slug),
     getTokens(style),

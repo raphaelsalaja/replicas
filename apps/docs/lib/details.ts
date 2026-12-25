@@ -1,15 +1,13 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { getFoundation, getTokens, type Token } from "./foundations";
+import { getRecipe } from "./recipe";
 import type { StyleId } from "./styles";
 
 export type TokenSection = { title: string; tokens: Token[]; swatches?: boolean };
 
-// The tokens a component's own CSS uses, sorted the way the foundations are.
+// The tokens a component's CSS uses, sorted the way the foundations are.
 export async function getTokensUsed(style: StyleId, slug: string): Promise<TokenSection[]> {
-  const file = path.join(process.cwd(), "..", "..", "packages", style, "src", "components", `${slug}.css`);
   const [css, { colors, typography, radius, shadows, motion }, { resolved }] = await Promise.all([
-    readFile(file, "utf8").catch(() => ""),
+    getRecipe(style, slug),
     getFoundation(style),
     getTokens(style),
   ]);
