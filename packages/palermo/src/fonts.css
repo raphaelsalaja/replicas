@@ -1,11 +1,20 @@
 @import "@fontsource-variable/geist-mono";
 
-/* The same file as https://static.tryprofound.com/fonts/InterVariable.woff2, from the address Interfere and Mintlify load it
-   from, so a page that shows them all downloads it once. */
+/* The -latin file is cut from the full one by scripts/subset-fonts.sh. */
+@font-face {
+  font-family: "Profound Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./fonts/InterVariable-4.1-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2002-200B, U+2010-2015, U+2018-201E, U+2020-2022, U+2026, U+202F, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+21E7, U+2212, U+2303, U+2318, U+2325-2326, U+232B;
+}
+
 @font-face {
   font-family: "Profound Inter";
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
   src: url("https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1") format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02C5, U+02C7-02D9, U+02DB, U+02DD-052F, U+0E3F, U+1D00-2001, U+2016-2017, U+201F, U+2023-2025, U+2027, U+2031-2038, U+203B-2043, U+2045-20AB, U+20AD-2121, U+2123-2189, U+2194-21E5, U+21EA-2211, U+221A-2298, U+2304-2305, U+2327, U+2380-27FA, U+2913, U+2A38-2B24, U+2C62-2C7F, U+2DFF-2E18, U+A69F-A7FF, U+A92E, U+E000-E2DC, U+EE01-EEE1, U+F6C3, U+FE20-FEFF, U+1F12F-1F16B, U+1F850-1F852;
 }
