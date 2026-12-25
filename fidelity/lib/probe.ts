@@ -154,6 +154,43 @@ export function settle(el: Element) {
   });
 }
 
+// React leaves keys of its own on every element it has taken over. What it was handed as raw HTML, such as highlighted
+// code, never gets any, so there the element that holds it has to be taken over instead. React can also drop a component the
+// server drew and draw it again a third of a second later, which leaves an empty stage until then.
+export function hydrated() {
+  if (!document.querySelector(".demo-stage") || document.querySelector(".demo-stage:empty")) return false;
+  const props = (el: Element) => Object.entries(el).find(([key]) => key.startsWith("__reactProps$"))?.[1];
+  const taken = (el: Element) => {
+    if (props(el)) return true;
+    let owner = el.parentElement;
+    while (owner && !props(owner)) owner = owner.parentElement;
+    return !!owner && !!props(owner).dangerouslySetInnerHTML;
+  };
+  const all = [...document.querySelectorAll(".fixture, .fixture *")];
+  return all.length > 0 && all.every(taken);
+}
+
+// Resolves once nothing has changed or moved for a tenth of a second, or after `limit`. What loops forever doesn't count.
+export function still(limit: number) {
+  return new Promise<void>((resolve) => {
+    const started = performance.now();
+    let since = started;
+    const observer = new MutationObserver(() => {
+      since = performance.now();
+    });
+    observer.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+    const check = () => {
+      const now = performance.now();
+      const moving = document.getAnimations().some((a) => a.playState === "running" && a.effect?.getComputedTiming().endTime !== Infinity);
+      if (moving) since = now;
+      if (now - since < 100 && now - started < limit) return void requestAnimationFrame(check);
+      observer.disconnect();
+      resolve();
+    };
+    requestAnimationFrame(check);
+  });
+}
+
 // Icons kept in a sprite file can't be read through <use>, so their shapes are brought into the page first.
 export async function inlineSprites() {
   const uses = [...document.querySelectorAll<SVGUseElement>("svg use")].flatMap((use) => {

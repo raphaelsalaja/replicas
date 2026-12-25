@@ -1,5 +1,5 @@
-import type { CDPSession, Locator, Page } from "@playwright/test";
-import { atRest, borrowText, fitContainer, gone, groundOf, marks, PROPERTIES, PSEUDO_PROPERTIES, probe, rasterise, settle, slowTimers, standOn, startFrames, startMotion, stopFrames, stopMotion } from "./probe.ts";
+import type { BrowserContext, CDPSession, Locator, Page } from "@playwright/test";
+import { atRest, borrowText, fitContainer, gone, groundOf, hydrated, marks, PROPERTIES, PSEUDO_PROPERTIES, probe, rasterise, settle, slowTimers, standOn, startFrames, startMotion, still, stopFrames, stopMotion } from "./probe.ts";
 import type { Animation, Fingerprint, Frame, Mark, Part, PseudoState, Step } from "./types.ts";
 
 const expand = (value: string) =>
@@ -9,15 +9,19 @@ const expand = (value: string) =>
     return env;
   });
 
-export async function run(page: Page, steps: Step[] = []) {
-  for (const step of steps) {
+// `brisk` ends a wait as soon as the page stops moving. A live app can be waiting on its server, so only a replica gets that,
+// and not straight after a hover or a focus, which can take a moment to open something.
+export async function run(page: Page, steps: Step[] = [], brisk = false) {
+  for (const [i, step] of steps.entries()) {
+    const before = steps[i - 1] ?? {};
+    const delayed = "hover" in before || "mouse" in before || "focus" in before || "tabTo" in before;
     if ("click" in step) await page.locator(step.click).first().click();
     else if ("hover" in step) await page.locator(step.hover).first().hover();
     else if ("mouse" in step) await page.mouse.move(...step.mouse);
     else if ("focus" in step) await page.locator(step.focus).first().focus();
     else if ("tabTo" in step) await tabTo(page, step.tabTo);
     else if ("press" in step) await page.keyboard.press(step.press);
-    else if ("wait" in step) await page.waitForTimeout(step.wait);
+    else if ("wait" in step) await (brisk && !delayed ? page.evaluate(still, step.wait) : page.waitForTimeout(step.wait));
     else if ("waitFor" in step) await page.locator(step.waitFor).first().waitFor();
     else if ("evaluate" in step) await page.evaluate(step.evaluate);
   }
@@ -42,6 +46,12 @@ async function tabTo(page: Page, selector: string) {
 export async function open(page: Page, url: string) {
   await page.goto(expand(url), { waitUntil: "load" });
   await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
+}
+
+// A fixture has nothing to fetch once React has taken over all of it, so there is no need to wait for a quiet network.
+export async function openFixture(page: Page, url: string) {
+  await page.goto(url, { waitUntil: "load" });
+  await page.waitForFunction(hydrated, undefined, { timeout: 5000 }).catch(() => {});
 }
 
 async function nodeId(cdp: CDPSession, selector: string) {
@@ -150,6 +160,11 @@ async function progressValue(cdp: CDPSession, owner: number) {
   return result.value as { x: number; y: number; width: number; height: number; styles: Record<string, string> } | undefined;
 }
 
+// Icons are drawn on an empty page, away from the styles of the one they came from. A context can lend one to every test
+// in it. Any other, such as a desktop app someone has open, gets a page that closes straight after.
+const blanks = new WeakMap<BrowserContext, Page>();
+export const lendBlank = async (context: BrowserContext) => blanks.set(context, await context.newPage());
+
 // Gives pseudo-elements a position, which the page itself can't read, and measures every icon by its ink.
 async function draw(page: Page, cdp: CDPSession, painted: Painted, locator: Locator): Promise<Mark[]> {
   const origin = await locator.evaluate((el) => {
@@ -198,7 +213,8 @@ async function draw(page: Page, cdp: CDPSession, painted: Painted, locator: Loca
   const icons = painted.filter((mark) => mark.art?.matrix);
   const inks: Awaited<ReturnType<typeof rasterise>> = [];
   if (icons.length) {
-    const blank = await page.context().newPage();
+    const lent = blanks.get(page.context());
+    const blank = lent ?? (await page.context().newPage());
     try {
       inks.push(
         ...(await blank.evaluate(
@@ -207,7 +223,7 @@ async function draw(page: Page, cdp: CDPSession, painted: Painted, locator: Loca
         )),
       );
     } finally {
-      await blank.close();
+      if (!lent) await blank.close();
     }
   }
   const out: Mark[] = [];

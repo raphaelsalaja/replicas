@@ -1,8 +1,9 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
 import { applyTheme, captureSide, fileOf, matchDir, referenceFile, resultsDir, themesOf } from "../lib/capture.ts";
 import { compare } from "../lib/diff.ts";
+import { test } from "../lib/test.ts";
 import type { Capture, Result } from "../lib/types.ts";
 import { selected } from "../targets/index.ts";
 

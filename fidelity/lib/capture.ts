@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Page } from "@playwright/test";
-import { borrow, fingerprint, fit, frames, motion, open, played, run, stand, type Side } from "./fingerprint.ts";
+import { borrow, fingerprint, fit, frames, motion, open, openFixture, played, run, stand, type Side } from "./fingerprint.ts";
 import { inlineSprites } from "./probe.ts";
 import { openSaved } from "./saved.ts";
 import type { Capture, Frame, StyleTargets, Target, Theme } from "./types.ts";
@@ -22,7 +22,7 @@ export const launchOptions = (config: StyleTargets) => (config.trueScale ? { arg
 export async function applyTheme(page: Page, config: StyleTargets, theme: Theme, side: Side) {
   await page.emulateMedia({ colorScheme: theme });
   if (side === "replica") {
-    await page.context().addInitScript((value) => {
+    await page.addInitScript((value) => {
       document.cookie = `theme=${value}; path=/`;
     }, theme);
     return;
@@ -55,10 +55,11 @@ export async function captureSide(
   const url = side === "reference" ? spec.url : (spec.url ?? `/fixture/${target.slug}?page`);
 
   const saved = side === "reference" && spec.page ? await openSaved(page, config.style, spec.page, theme) : undefined;
-  if (url && !saved) await open(page, side === "replica" ? `/${config.style}${url.startsWith("/") ? url : `/${url}`}` : url);
+  if (url && side === "replica") await openFixture(page, `/${config.style}${url.startsWith("/") ? url : `/${url}`}`);
+  else if (url && !saved) await open(page, url);
   if (side === "reference" && config.theme.mode === "steps" && !saved) await run(page, config.theme[theme]);
   await page.evaluate(() => document.fonts.ready);
-  await run(page, spec.setup);
+  await run(page, spec.setup, side === "replica");
   await page.evaluate(inlineSprites);
 
   const lead = target.parts[0];
@@ -70,7 +71,7 @@ export async function captureSide(
   if (side === "replica" && box && reference?.parts[lead.name]?.marks && !lead.compareWidth) await fit(page, lead.replica, box.width);
   // Resizing or rewording can slide the component out from under the pointer.
   const pointer = spec.setup?.findLastIndex((step) => "hover" in step || "mouse" in step || "click" in step) ?? -1;
-  if (side === "replica" && spec.setup?.[pointer] && "hover" in spec.setup[pointer]) await run(page, spec.setup.slice(pointer));
+  if (side === "replica" && spec.setup?.[pointer] && "hover" in spec.setup[pointer]) await run(page, spec.setup.slice(pointer), true);
 
   mkdirSync(path.dirname(screenshot), { recursive: true });
   const parts: Capture["parts"] = {};
