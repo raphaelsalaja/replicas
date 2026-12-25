@@ -9,8 +9,11 @@ const browser = {
 const server = process.env.FIDELITY_URL;
 const url = server ?? "http://localhost:3000";
 
-// The diff only opens fixtures, and prerendering every docs page takes minutes. The workflow's docs job builds the whole site.
+// The suites only open fixtures. Building those takes seconds, and a built page costs half the CPU of one from the dev server.
+// In CI, the workflow's docs job builds the whole site.
 const fixtures = "FIXTURES_ONLY=1 pnpm --filter docs build --debug-build-paths='app/[style]/fixture/**,app/styles/**'";
+// That build leaves next-env.d.ts knowing only the fixture routes, so tsc and editors would fail on every other page.
+const types = "pnpm --filter docs exec next typegen";
 
 export default defineConfig({
   outputDir: ".match/visual-results",
@@ -32,7 +35,7 @@ export default defineConfig({
   webServer: server
     ? undefined
     : {
-        command: process.env.CI ? `${fixtures} && FIXTURES_ONLY=1 pnpm --filter docs start` : "pnpm dev",
+        command: `${fixtures} && ${types} && FIXTURES_ONLY=1 pnpm --filter docs start`,
         // A build of only the fixtures has no home page to wait for.
         url: `${url}/styles/linear.css`,
         reuseExistingServer: !process.env.CI,

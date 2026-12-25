@@ -9,6 +9,8 @@ const config: NextConfig = {
   agentRules: false,
   // A build of only the fixtures has route types for only the fixtures, which the other pages fail against.
   typescript: { ignoreBuildErrors: process.env.FIXTURES_ONLY === "1" },
+  // It also gets a folder of its own, so a test run never replaces a full build.
+  distDir: process.env.FIXTURES_ONLY === "1" ? ".next/fixtures" : undefined,
   experimental: {
     globalNotFound: true,
   },
