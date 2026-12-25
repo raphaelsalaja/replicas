@@ -61,10 +61,6 @@
       font-size: var(--font-size-mini);
     }
 
-    &[data-size="normal"] {
-      height: 32px;
-    }
-
     &[data-size="large"] {
       height: 44px;
       padding: 12px;

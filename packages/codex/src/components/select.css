@@ -148,10 +148,6 @@
     }
   }
 
-  .ui-select-positioner {
-    outline: none;
-  }
-
   .ui-select-popup {
     --list-height: var(--available-height);
 
@@ -183,10 +179,6 @@
     &[data-ending-style] {
       transition-duration: var(--duration-menu-exit);
       transition-timing-function: var(--cubic-exit);
-    }
-
-    &[data-side="none"] {
-      transition: none;
     }
   }
 

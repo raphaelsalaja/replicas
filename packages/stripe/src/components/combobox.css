@@ -64,10 +64,6 @@
     }
   }
 
-  .ui-combobox-positioner {
-    outline: none;
-  }
-
   .ui-combobox-popup {
     --list-height: var(--available-height);
     --popover-shift: 0, calc(-1 * var(--translate-popover));

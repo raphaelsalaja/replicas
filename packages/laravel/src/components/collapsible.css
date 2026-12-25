@@ -35,7 +35,6 @@
     width: 8px;
     height: 8px;
     flex-shrink: 0;
-    color: currentColor;
     transform: rotate(-90deg);
     transition: transform var(--default-transition-duration) var(--ease-in-out);
 

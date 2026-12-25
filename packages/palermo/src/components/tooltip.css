@@ -5,13 +5,7 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 4px;
     border-radius: var(--radius-kbd);
-    background-color: var(--color-bg-primary);
-    box-shadow: var(--shadow-low);
-    color: var(--text-tertiary);
     font-family: var(--font-system);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
@@ -56,10 +50,6 @@
     &[data-ending-style] {
       opacity: 0;
     }
-  }
-
-  .ui-tooltip-label {
-    font-weight: var(--font-weight-medium);
   }
 
   .ui-tooltip-popup > kbd {

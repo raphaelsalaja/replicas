@@ -6,6 +6,7 @@
     justify-content: center;
     min-width: 20px;
     height: 20px;
+    margin-right: -4px;
     padding: 0 4px;
     border-radius: var(--radius-2);
     background-color: var(--bg-a2);
@@ -64,10 +65,6 @@
 
   .ui-tooltip-label {
     font-weight: var(--font-weight-normal);
-  }
-
-  .ui-tooltip-popup > kbd {
-    margin-right: -4px;
   }
 
   @media (prefers-reduced-motion: reduce) {

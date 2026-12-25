@@ -29,10 +29,6 @@
     --avatar-size: var(--p-height-600);
   }
 
-  .ui-avatar:is([data-size="base"], [data-size="medium"]) {
-    --avatar-size: var(--p-height-700);
-  }
-
   .ui-avatar[data-size="large"] {
     --avatar-size: var(--p-height-800);
   }

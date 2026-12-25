@@ -107,10 +107,6 @@
     }
   }
 
-  .ui-select-positioner {
-    outline: none;
-  }
-
   .ui-select-popup {
     box-sizing: border-box;
     display: flex;

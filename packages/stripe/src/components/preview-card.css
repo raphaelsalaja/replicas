@@ -17,10 +17,6 @@
     }
   }
 
-  .ui-preview-card-positioner {
-    outline: none;
-  }
-
   .ui-preview-card-popup {
     --popover-shift: 0, calc(-1 * var(--translate-popover));
 

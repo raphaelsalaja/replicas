@@ -45,11 +45,6 @@
     }
   }
 
-  .ui-combobox-positioner {
-    z-index: 2147483647;
-    outline: 0;
-  }
-
   .ui-combobox-popup {
     --list-height: var(--available-height);
 

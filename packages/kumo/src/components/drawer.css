@@ -12,7 +12,7 @@
     }
 
     &[data-ending-style] {
-      transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms);
+      transition-duration: 400ms;
     }
 
     &[data-dragging] {
@@ -50,7 +50,7 @@
     }
 
     &[data-ending-style] {
-      transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms);
+      transition-duration: 400ms;
     }
 
     &[data-dragging] {

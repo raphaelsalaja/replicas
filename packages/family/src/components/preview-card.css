@@ -17,11 +17,6 @@
     }
   }
 
-  .ui-preview-card-positioner {
-    z-index: 2147483647;
-    outline: none;
-  }
-
   .ui-preview-card-popup {
     /* The surface is dark in both themes, so its text is light in both. */
     --surface-text-strong: var(--overlay-selection-color);

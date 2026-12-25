@@ -90,11 +90,6 @@
     transition: none;
   }
 
-  .ui-button[data-size="medium"] {
-    --button-height: var(--control-md);
-    --button-gutter: 16px;
-  }
-
   .ui-button[data-size="large"] {
     --button-height: var(--control-lg);
     --button-gutter: 20px;
@@ -114,12 +109,6 @@
     --button-bg-hover: var(--accent-hover);
     --button-bg-active: var(--accent-hover);
     --button-border: var(--border-secondary);
-  }
-
-  .ui-button:is(:not([data-variant]), [data-variant="secondary"]) {
-    --button-bg: var(--button-secondary-bg);
-    --button-bg-hover: var(--button-secondary-bg-hover);
-    --button-bg-active: var(--button-secondary-bg-hover);
   }
 
   .ui-button[data-variant="outline"] {

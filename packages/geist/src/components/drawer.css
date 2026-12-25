@@ -37,10 +37,7 @@
       opacity var(--duration-normal) var(--ease-in-out),
       transform var(--duration-normal) var(--ease-in-out);
 
-    &[data-starting-style] {
-      opacity: 0;
-    }
-
+    &[data-starting-style],
     &[data-ending-style] {
       opacity: 0;
     }

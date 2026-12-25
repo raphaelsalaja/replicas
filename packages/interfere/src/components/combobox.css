@@ -73,11 +73,6 @@
     }
   }
 
-  .ui-combobox-positioner {
-    z-index: 100;
-    outline: none;
-  }
-
   .ui-combobox-popup {
     box-sizing: border-box;
     display: flex;

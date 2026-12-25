@@ -31,8 +31,7 @@
     }
   }
 
-  &[data-theme="dark"] .ui-badge[data-variant="default"],
-  &[data-theme="dark"] .ui-badge:not([data-variant]) {
+  &[data-theme="dark"] .ui-badge[data-variant="default"] {
     background-color: var(--bg-2);
   }
 

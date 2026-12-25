@@ -56,26 +56,6 @@
     }
   }
 
-  .ui-input:is([data-variant="title"], [data-variant="description"]) {
-    padding: 0;
-    background-color: transparent;
-
-    &[data-disabled] {
-      color: var(--text-color-weak);
-    }
-  }
-
-  .ui-input[data-variant="title"] {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: 28px;
-  }
-
-  .ui-input[data-variant="description"] {
-    color: var(--text-color-default);
-    line-height: 20px;
-  }
-
   /* Keys and other machine text are set in the mono face, as on the textarea. */
   .ui-input[data-font="mono"] {
     font-family: var(--font-mono);

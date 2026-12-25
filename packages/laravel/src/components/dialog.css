@@ -68,10 +68,6 @@
       max-width: 448px;
     }
 
-    &[data-size="lg"] {
-      max-width: 512px;
-    }
-
     &[data-size="xl"] {
       max-width: 576px;
     }

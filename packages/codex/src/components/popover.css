@@ -1,8 +1,4 @@
 [data-style="codex"] {
-  .ui-popover-positioner {
-    outline: none;
-  }
-
   .ui-popover-popup {
     box-sizing: border-box;
     display: flex;

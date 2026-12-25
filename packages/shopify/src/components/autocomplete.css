@@ -44,10 +44,6 @@
     box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-input-border);
   }
 
-  .ui-autocomplete-positioner {
-    outline: none;
-  }
-
   .ui-autocomplete-popup {
     --list-height: var(--available-height);
 

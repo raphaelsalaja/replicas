@@ -1,8 +1,4 @@
 [data-style="aave"] {
-  .ui-menu-positioner {
-    outline: none;
-  }
-
   .ui-menu-popup {
     box-sizing: border-box;
     min-width: 178px;
@@ -16,7 +12,6 @@
     line-height: 1;
     -webkit-font-smoothing: antialiased;
     outline: none;
-    transform: scale(1);
     transform: scale(1);
     transform-origin: var(--transform-origin);
     transition:
@@ -55,10 +50,6 @@
       background-color: var(--selected);
       opacity: 0;
       transition: opacity 0.05s;
-    }
-
-    &[data-highlighted] {
-      transition: none;
     }
 
     &[data-highlighted] {

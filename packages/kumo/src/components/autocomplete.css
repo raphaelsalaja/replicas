@@ -32,10 +32,6 @@
     }
   }
 
-  .ui-autocomplete-positioner {
-    outline: none;
-  }
-
   .ui-autocomplete-popup {
     box-sizing: border-box;
     display: flex;

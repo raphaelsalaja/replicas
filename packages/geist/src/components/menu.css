@@ -1,8 +1,4 @@
 [data-style="geist"] {
-  .ui-menu-positioner {
-    outline: none;
-  }
-
   .ui-menu-popup {
     box-sizing: border-box;
     min-width: 200px;

@@ -101,10 +101,6 @@
     line-height: 24px;
   }
 
-  .ui-select-positioner {
-    outline: none;
-  }
-
   .ui-select-popup {
     --list-height: var(--available-height);
     --select-enter-y: -8px;

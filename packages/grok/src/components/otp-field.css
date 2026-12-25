@@ -33,9 +33,6 @@
 
     &[data-active] {
       border-color: color-mix(in oklab, var(--grok-border-secondary), var(--grok-border-primary));
-    }
-
-    &[data-active] {
       outline: 1px solid var(--grok-border-focus-primary);
       outline-offset: 0;
     }

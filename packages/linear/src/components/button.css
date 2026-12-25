@@ -52,7 +52,6 @@
 
     &:focus-visible {
       outline: 1px solid var(--focus-ring);
-      outline-offset: 0;
     }
 
     &[data-disabled] {
@@ -72,9 +71,6 @@
   }
 
   .ui-button[data-size="medium"] {
-    height: 28px;
-    padding: 0 10px;
-
     /* A leading icon sits a little closer to the edge than text does. */
     &:not([data-icon-only]):has(> svg:first-child) {
       padding-left: 8px;

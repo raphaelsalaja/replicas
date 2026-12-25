@@ -73,12 +73,6 @@
     border-radius: 6px;
   }
 
-  .ui-input:is([data-variant="default"], [data-variant="elevated"], [data-variant="ghost"])[data-size="lg"] {
-    height: 28px;
-    padding: 0 8px;
-    border-radius: 8px;
-  }
-
   .ui-input:is([data-variant="default"], [data-variant="elevated"], [data-variant="ghost"])[data-size="xl"] {
     height: 32px;
     padding: 0 8px;
@@ -93,10 +87,6 @@
     font-weight: var(--font-weight-normal);
     line-height: 18px;
     letter-spacing: 0;
-
-    &::placeholder {
-      color: color-mix(in srgb, var(--text-secondary) 50%, transparent);
-    }
   }
 
   .ui-input[data-variant="flat"] {

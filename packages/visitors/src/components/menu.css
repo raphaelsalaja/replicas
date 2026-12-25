@@ -1,8 +1,4 @@
 [data-style="visitors"] {
-  .ui-menu-positioner {
-    outline: none;
-  }
-
   .ui-menu-popup {
     --menu-enter-x: 0px;
     --menu-enter-y: -8px;

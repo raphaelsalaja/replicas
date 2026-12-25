@@ -1,8 +1,4 @@
 [data-style="palermo"] {
-  .ui-popover-positioner {
-    outline: none;
-  }
-
   .ui-popover-popup {
     --ghost-text: var(--popup-text);
     --chip-text: var(--popup-text);

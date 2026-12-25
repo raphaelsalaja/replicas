@@ -39,10 +39,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .ui-tooltip-label {
-    font-weight: var(--font-weight-normal);
-  }
-
   .ui-tooltip-popup > kbd {
     margin-right: -6px;
   }

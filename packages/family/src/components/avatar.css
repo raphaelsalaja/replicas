@@ -26,10 +26,6 @@
     --avatar-size: 1.5rem;
   }
 
-  .ui-avatar[data-size="medium"] {
-    --avatar-size: 2rem;
-  }
-
   .ui-avatar[data-size="large"] {
     --avatar-size: 2.5rem;
   }

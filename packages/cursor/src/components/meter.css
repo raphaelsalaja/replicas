@@ -1,5 +1,6 @@
 [data-style="cursor"] {
   .ui-meter {
+    --meter-fill: var(--accent);
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: baseline;
@@ -30,10 +31,6 @@
     overflow: hidden;
     border-radius: 2px;
     background-color: var(--cursor-stroke-secondary);
-  }
-
-  .ui-meter {
-    --meter-fill: var(--accent);
   }
 
   .ui-meter[data-variant="neutral"] {

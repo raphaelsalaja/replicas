@@ -70,8 +70,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ui-dialog-popup {
-      &[data-starting-style],
-      &[data-ending-style] {
+      &[data-starting-style] {
         transform: none;
       }
     }

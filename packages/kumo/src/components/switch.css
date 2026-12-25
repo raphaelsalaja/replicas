@@ -1,7 +1,7 @@
 [data-style="kumo"] {
   .ui-switch {
     --switch-height: 18px;
-    --switch-track: var(--color-neutral-200);
+    --switch-track: var(--switch-bg);
     --switch-ring-width: 1px;
     --switch-ring: var(--color-neutral-300);
     --switch-knob: var(--color-kumo-base);
@@ -62,7 +62,6 @@
   }
 
   &[data-theme="dark"] .ui-switch {
-    --switch-track: var(--color-neutral-700);
     --switch-ring: var(--color-neutral-600);
 
     &[data-checked] {

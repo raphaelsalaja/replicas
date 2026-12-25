@@ -48,10 +48,6 @@
     }
   }
 
-  .ui-tooltip-label {
-    font-weight: inherit;
-  }
-
   .ui-tooltip-popup > kbd {
     margin-right: -0.25rem;
   }

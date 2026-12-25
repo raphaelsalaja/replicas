@@ -75,17 +75,8 @@
   }
 
   .ui-navigation-menu-positioner {
-    box-sizing: border-box;
     z-index: 2147483647;
-    width: var(--viewport-width);
-    height: var(--viewport-height);
     max-width: var(--available-width);
-    outline: none;
-    transition:
-      top var(--duration-snappy-out) var(--ease-snappy-out),
-      left var(--duration-snappy-out) var(--ease-snappy-out),
-      width var(--duration-snappy-out) var(--ease-snappy-out),
-      height var(--duration-snappy-out) var(--ease-snappy-out);
 
     &::before {
       content: "";
@@ -135,6 +126,8 @@
     font-family: var(--font-regular);
     transform-origin: var(--transform-origin);
     transition:
+      top var(--duration-snappy-out) var(--ease-snappy-out),
+      left var(--duration-snappy-out) var(--ease-snappy-out),
       width var(--duration-snappy-out) var(--ease-snappy-out),
       height var(--duration-snappy-out) var(--ease-snappy-out);
     animation: family-navigation-menu-enter-pop var(--duration-popover) var(--ease-popover) both;
@@ -142,13 +135,6 @@
     &[data-ending-style] {
       animation-name: family-navigation-menu-exit-pop;
     }
-  }
-
-  .ui-navigation-menu-viewport {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
   }
 
   .ui-navigation-menu-content {
@@ -194,10 +180,6 @@
     &[data-current] {
       color: var(--overlay-selection-color);
     }
-  }
-
-  .ui-navigation-menu-title {
-    font-weight: inherit;
   }
 
   .ui-navigation-menu-description {

@@ -71,10 +71,6 @@ const runtimeVars = new Set([
   "--available-height",
   "--transform-origin",
   "--side-offset",
-  "--popup-width",
-  "--popup-height",
-  "--positioner-width",
-  "--positioner-height",
   "--viewport-width",
   "--viewport-height",
   "--active-tab-width",
@@ -83,14 +79,10 @@ const runtimeVars = new Set([
   "--active-tab-right",
   "--active-tab-top",
   "--active-tab-bottom",
-  "--nested-dialogs",
-  "--nested-drawers",
-  "--bleed",
   "--avatar-size",
-  "--progress",
 ]);
 const isRuntimeVar = (name) =>
-  runtimeVars.has(name) || /^--(toast|drawer|scroll-area|slider|progress|meter|nested)-/.test(name);
+  runtimeVars.has(name) || /^--(toast|drawer|scroll-area|slider|progress|meter)-/.test(name);
 
 function docsTokens() {
   const used = new Set();
@@ -150,7 +142,7 @@ function readResults(dir) {
   const out = {};
   if (!dir || !existsSync(dir)) return out;
   for (const style of readdirSync(dir))
-    for (const slug of existsSync(path.join(dir, style)) ? readdirSync(path.join(dir, style)) : [])
+    for (const slug of readdirSync(path.join(dir, style)))
       for (const file of list(path.join(dir, style, slug), ".json")) {
         out[style] ??= {};
         (out[style][slug] ??= []).push(JSON.parse(read(path.join(dir, style, slug, file))));
@@ -240,16 +232,12 @@ for (const id of styles) {
     }
   }
 
-  const sharedFocus = list(path.join(packages, id, "src"), ".css").some((file) => /:focus-visible/.test(read(path.join(packages, id, "src", file))));
-  if (!sharedFocus) {
-    const unfocused = focusable.filter((slug) => {
-      const sheet = (sheets[slug] ?? [slug]).map((name) => components[name] ?? "").join("\n");
-      return sheet && !focusRule.test(sheet);
-    });
-    if (unfocused.length) warn(`no keyboard focus rule in: ${unfocused.join(", ")}`);
-  }
+  const unfocused = focusable.filter((slug) => {
+    const sheet = (sheets[slug] ?? [slug]).map((name) => components[name] ?? "").join("\n");
+    return sheet && !focusRule.test(sheet);
+  });
+  if (unfocused.length) warn(`no keyboard focus rule in: ${unfocused.join(", ")}`);
 
-  const enrolled = existsSync(path.join(root, "fidelity/targets", `${id}.ts`));
   const unverified = [];
   for (const [slug, entry] of Object.entries(fidelity)) {
     const captured = list(path.join(references, id, slug), ".json");
@@ -265,9 +253,8 @@ for (const id of styles) {
       if (captured.length && passes) warn(`${slug} has references and passes its diff but is marked ${entry.source}`);
       continue;
     }
-    const claim = enrolled ? error : warn;
-    if (!captured.length) claim(`${slug} is marked measured but has no reference in fidelity/references/${id}/${slug}`);
-    else if (outcomes.includes("differs")) claim(`${slug} is marked measured but its diff differs from the reference`);
+    if (!captured.length) error(`${slug} is marked measured but has no reference in fidelity/references/${id}/${slug}`);
+    else if (outcomes.includes("differs")) error(`${slug} is marked measured but its diff differs from the reference`);
   }
   if (unverified.length) warn(`not verified against the real app: ${unverified.join(", ")}`);
 

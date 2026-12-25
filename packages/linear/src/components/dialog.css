@@ -78,10 +78,6 @@
         content: none;
       }
     }
-
-    &[data-size="large"] {
-      max-width: 750px;
-    }
   }
 
   .ui-dialog-title {

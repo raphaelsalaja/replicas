@@ -1,9 +1,4 @@
 [data-style="family"] {
-  .ui-popover-positioner {
-    z-index: 2147483647;
-    outline: none;
-  }
-
   .ui-popover-popup {
     box-sizing: border-box;
     display: flex;

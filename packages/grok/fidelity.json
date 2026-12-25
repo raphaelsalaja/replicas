@@ -30,7 +30,7 @@
   "scroll-area": { "source": "concept", "from": "Grok's chat column and tertiary border colour", "note": "Grok uses native scrollbars; built from the chat column and tertiary border colour." },
   "select": { "source": "measured", "from": "Grok's settings language select", "note": "Rest, open, keyboard focus and the keyboard-highlighted item are measured; the chevron is the trigger's ::after. The open list's rendered font reads Geeza Pro on Grok because its language names include Arabic script. X-VF isn't shipped." },
   "separator": { "source": "measured", "from": "the divider under the Thought trace in Grok's reply, light and dark" },
-  "slider": { "source": "concept", "from": "Grok's accent blue and secondary track", "note": "No slider on the pages reached; built from the accent blue and secondary track." },
+  "slider": { "source": "concept", "from": "Grok's primary fill and secondary track", "note": "No slider on the pages reached; built from the primary fill and secondary track." },
   "switch": { "source": "measured", "from": "Grok's appearance settings switches", "note": "Rendered font differs: X-VF is proprietary and isn't shipped." },
   "tabs": { "source": "measured", "from": "Grok's settings tabs", "note": "Rendered font differs: X-VF is proprietary and isn't shipped." },
   "toast": { "source": "concept", "from": "Grok's menu surface and shadow", "note": "No toast appeared in the session." },

@@ -1,8 +1,4 @@
 [data-style="stripe"] {
-  .ui-popover-positioner {
-    outline: none;
-  }
-
   .ui-popover-popup {
     --popover-shift: 0, calc(-1 * var(--translate-popover));
 
@@ -65,8 +61,6 @@
   .ui-popover-description {
     margin: 0;
     color: var(--color-text-subdued);
-    font-size: var(--font-label-medium);
     font-weight: var(--font-weight-normal);
-    line-height: var(--line-height-medium);
   }
 }

@@ -21,10 +21,6 @@
     }
   }
 
-  .ui-preview-card-positioner {
-    outline: none;
-  }
-
   .ui-preview-card-popup {
     box-sizing: border-box;
     display: flex;
@@ -49,7 +45,6 @@
       animation: aave-hover-card-out var(--duration-hover-card) var(--ease-hover-card) forwards;
     }
   }
-
 }
 
 @keyframes aave-hover-card-in {

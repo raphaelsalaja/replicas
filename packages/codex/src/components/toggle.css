@@ -87,11 +87,6 @@
     font-size: var(--font-size-small);
   }
 
-  .ui-toggle[data-size="medium"] {
-    --toggle-height: var(--control-md);
-    --toggle-gutter: 16px;
-  }
-
   .ui-toggle[data-size="large"] {
     --toggle-height: var(--control-lg);
     --toggle-gutter: 20px;

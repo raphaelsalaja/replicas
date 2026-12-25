@@ -1,9 +1,4 @@
 [data-style="mintlify"] {
-  .ui-menu-positioner {
-    z-index: 50;
-    outline: none;
-  }
-
   .ui-menu-popup {
     box-sizing: border-box;
     display: flex;

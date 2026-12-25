@@ -78,10 +78,6 @@
       }
     }
 
-    &:is([data-size="md"], [data-size="medium"]) {
-      height: 36px;
-    }
-
     &:is([data-size="lg"], [data-size="large"]) {
       height: 40px;
     }

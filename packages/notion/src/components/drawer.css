@@ -2,7 +2,6 @@
   .ui-drawer-backdrop {
     position: fixed;
     inset: 0;
-    background-color: transparent;
   }
 
   .ui-drawer-popup {

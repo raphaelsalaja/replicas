@@ -215,12 +215,6 @@
     cursor: wait;
   }
 
-  .ui-button[data-loading][data-variant="primary"] {
-    background-color: var(--p-color-button-primary-bg-disabled);
-    background-image: none;
-    box-shadow: none;
-  }
-
   .ui-button-spinner {
     flex-shrink: 0;
     width: 11px;
@@ -236,9 +230,7 @@
     .ui-button-spinner {
       animation: none;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
     .ui-button:active:not([data-disabled]) {
       transform: none;
     }

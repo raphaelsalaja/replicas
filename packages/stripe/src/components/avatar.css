@@ -35,10 +35,6 @@
     line-height: var(--line-height-small);
   }
 
-  .ui-avatar[data-size="medium"] {
-    --avatar-size: 32px;
-  }
-
   .ui-avatar[data-size="large"] {
     --avatar-size: 40px;
 

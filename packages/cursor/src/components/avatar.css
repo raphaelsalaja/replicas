@@ -30,12 +30,6 @@
     font-size: 8px;
   }
 
-  .ui-avatar:is([data-size="md"], [data-size="medium"]) {
-    width: 20px;
-    height: 20px;
-    font-size: 9px;
-  }
-
   .ui-avatar:is([data-size="lg"], [data-size="large"]) {
     width: 24px;
     height: 24px;

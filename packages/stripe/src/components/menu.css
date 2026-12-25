@@ -1,8 +1,4 @@
 [data-style="stripe"] {
-  .ui-menu-positioner {
-    outline: none;
-  }
-
   .ui-menu-popup {
     --popover-shift: 0, calc(-1 * var(--translate-popover));
 

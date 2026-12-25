@@ -67,11 +67,6 @@
     }
   }
 
-  .ui-toggle:is([data-size="md"], [data-size="medium"]) {
-    height: 36px;
-    padding: 0 14px;
-  }
-
   .ui-toggle[data-size="large"] {
     height: 40px;
     padding: 0 18px;

@@ -38,10 +38,6 @@
       box-shadow var(--duration-otp) var(--ease-otp),
       color var(--duration-otp) var(--ease-otp);
 
-    &::placeholder {
-      color: var(--input-placeholder);
-    }
-
     &[data-active] {
       --otp-ring: var(--primary);
 

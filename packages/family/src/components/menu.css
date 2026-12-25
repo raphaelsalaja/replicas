@@ -1,9 +1,4 @@
 [data-style="family"] {
-  .ui-menu-positioner {
-    z-index: 2147483647;
-    outline: none;
-  }
-
   .ui-menu-popup {
     --menu-background: var(--overlay-background);
 

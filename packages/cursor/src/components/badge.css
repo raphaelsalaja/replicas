@@ -27,10 +27,6 @@
     padding: 0 4px;
   }
 
-  .ui-badge:is([data-size="md"], [data-size="medium"]) {
-    padding: 2px 4px;
-  }
-
   .ui-badge-dot {
     flex-shrink: 0;
     width: 6px;
@@ -40,9 +36,6 @@
   }
 
   .ui-badge:is([data-variant="secondary"], [data-variant="default"]) {
-    background-color: var(--cursor-bg-tertiary);
-    color: var(--text-primary);
-
     & .ui-badge-dot {
       background-color: var(--cursor-icon-tertiary);
     }

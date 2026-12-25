@@ -55,10 +55,6 @@
     box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-input-border);
   }
 
-  .ui-combobox-positioner {
-    outline: none;
-  }
-
   .ui-combobox-popup {
     --list-height: var(--available-height);
 

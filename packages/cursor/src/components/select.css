@@ -117,10 +117,6 @@
     background-color: transparent;
   }
 
-  .ui-select-positioner {
-    outline: none;
-  }
-
   .ui-select-popup {
     --list-height: var(--available-height);
 

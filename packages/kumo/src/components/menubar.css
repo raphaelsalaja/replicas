@@ -48,8 +48,7 @@
       border-bottom-right-radius: 8px;
     }
 
-    &[data-open],
-    &[aria-pressed="true"] {
+    &[data-open] {
       z-index: 2;
       background-color: var(--color-kumo-base);
       box-shadow: var(--shadow-xs);

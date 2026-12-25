@@ -8,8 +8,6 @@
     height: 20px;
     padding: 0 5px;
     border-radius: 4px;
-    background: var(--lens-count-bg);
-    color: var(--lens-text-secondary);
     font-family: inherit;
     font-size: 12px;
     font-weight: 500;
@@ -42,10 +40,6 @@
     &[data-ending-style] {
       animation: lens-tooltip-exit var(--duration-overlay) ease forwards;
     }
-  }
-
-  .ui-tooltip-label {
-    font-weight: 400;
   }
 
   .ui-tooltip-popup > kbd {

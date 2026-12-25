@@ -15,10 +15,6 @@
     gap: 2px;
   }
 
-  .ui-tabs-list[data-size="lg"] {
-    gap: 6px;
-  }
-
   .ui-tabs-tab {
     box-sizing: border-box;
     display: inline-flex;

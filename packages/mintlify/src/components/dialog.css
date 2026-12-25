@@ -51,10 +51,6 @@
       transition-duration: 0.12s, var(--duration-short);
       transition-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
     }
-
-    &[data-size="large"] {
-      width: 640px;
-    }
   }
 
   .ui-dialog-title {

@@ -7,11 +7,6 @@
     opacity: var(--drawer-dim);
     transition: opacity var(--duration-popover) var(--ease-popover);
 
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-    }
-
     &[data-dragging] {
       transition-duration: 0s;
     }

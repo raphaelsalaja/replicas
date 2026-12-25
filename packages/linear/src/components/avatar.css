@@ -30,10 +30,6 @@
     --avatar-size: 18px;
   }
 
-  .ui-avatar:is([data-size="regular"], [data-size="medium"]) {
-    --avatar-size: 24px;
-  }
-
   .ui-avatar[data-size="large"] {
     --avatar-size: 32px;
   }

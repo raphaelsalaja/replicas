@@ -9,6 +9,7 @@
 
 [data-style="cursor"] {
   .ui-progress {
+    --progress-fill: var(--accent);
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: baseline;
@@ -40,10 +41,6 @@
     overflow: hidden;
     border-radius: 2px;
     background-color: var(--cursor-stroke-secondary);
-  }
-
-  .ui-progress {
-    --progress-fill: var(--accent);
   }
 
   .ui-progress:not([data-variant]):has(.ui-progress-indicator[data-indeterminate]) {

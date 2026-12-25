@@ -56,10 +56,6 @@
     }
   }
 
-  .ui-dialog-popup:is([data-size="md"], [data-size="small"]) {
-    max-width: 480px;
-  }
-
   .ui-dialog-popup:is([data-size="lg"], [data-size="large"]) {
     max-width: 720px;
     border-color: var(--grok-border-secondary);

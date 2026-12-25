@@ -47,10 +47,6 @@
     }
   }
 
-  .ui-combobox-positioner {
-    outline: none;
-  }
-
   .ui-combobox-popup {
     --list-height: var(--available-height);
 

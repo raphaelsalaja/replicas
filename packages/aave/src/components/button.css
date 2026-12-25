@@ -105,7 +105,6 @@
     --button-shadow: none;
 
     gap: 6px;
-    padding-inline: 0;
     border-radius: 0;
     overflow: visible;
     transition:
@@ -134,11 +133,6 @@
       width: 16px;
       height: 16px;
     }
-  }
-
-  .ui-button:is([data-size="md"], [data-size="medium"]) {
-    height: 36px;
-    padding: 0 14px;
   }
 
   .ui-button:is([data-size="lg"], [data-size="large"]) {

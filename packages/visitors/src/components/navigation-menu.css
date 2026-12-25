@@ -57,14 +57,7 @@
   }
 
   .ui-navigation-menu-positioner {
-    box-sizing: border-box;
-    width: var(--viewport-width);
-    height: var(--viewport-height);
     max-width: var(--available-width);
-    outline: none;
-    transition:
-      top var(--duration-dialog) var(--ease-in-out),
-      left var(--duration-dialog) var(--ease-in-out);
 
     &::before {
       content: "";
@@ -119,6 +112,8 @@
     transition:
       opacity var(--duration-popup) var(--ease-enter),
       scale var(--duration-popup) var(--ease-enter),
+      top var(--duration-dialog) var(--ease-in-out),
+      left var(--duration-dialog) var(--ease-in-out),
       width var(--duration-dialog) var(--ease-in-out),
       height var(--duration-dialog) var(--ease-in-out);
 
@@ -127,13 +122,6 @@
       opacity: 0;
       scale: 0.95;
     }
-  }
-
-  .ui-navigation-menu-viewport {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
   }
 
   .ui-navigation-menu-content {
@@ -185,7 +173,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ui-navigation-menu-trigger,
-    .ui-navigation-menu-positioner,
     .ui-navigation-menu-popup {
       transition-duration: 0s;
     }

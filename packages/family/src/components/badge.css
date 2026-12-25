@@ -33,11 +33,6 @@
     --badge-color: var(--danger);
   }
 
-  .ui-badge[data-variant="info"] {
-    --badge-background: var(--body-bg-secondary);
-    --badge-color: var(--body-color-muted);
-  }
-
   &[data-theme="dark"] .ui-badge:is([data-variant="success"], [data-variant="primary"]) {
     --badge-background: color-mix(in srgb, var(--primary) 12%, transparent);
   }

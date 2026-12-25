@@ -19,10 +19,6 @@
     }
   }
 
-  .ui-preview-card-positioner {
-    outline: none;
-  }
-
   .ui-preview-card-popup {
     --preview-enter-y: -8px;
 

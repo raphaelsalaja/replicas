@@ -25,10 +25,6 @@
     --avatar-size: 20px;
   }
 
-  .ui-avatar[data-size="medium"] {
-    --avatar-size: 24px;
-  }
-
   .ui-avatar[data-size="large"] {
     --avatar-size: 32px;
   }

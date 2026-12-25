@@ -21,7 +21,7 @@
     align-items: center;
     gap: var(--p-space-150);
     width: 100%;
-    min-height: var(--p-height-800, 32px);
+    min-height: var(--p-height-800);
     margin: 0;
     padding: var(--p-space-100) var(--p-space-200);
     border: none;

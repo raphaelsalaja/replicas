@@ -1,8 +1,4 @@
 [data-style="cursor"] {
-  .ui-menu-positioner {
-    outline: none;
-  }
-
   .ui-menu-popup {
     box-sizing: border-box;
     min-width: 200px;

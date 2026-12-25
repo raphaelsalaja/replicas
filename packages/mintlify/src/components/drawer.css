@@ -12,7 +12,7 @@
     }
 
     &[data-ending-style] {
-      transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--duration-drawer-exit));
+      transition-duration: var(--duration-drawer-exit);
     }
 
     &[data-dragging] {
@@ -47,7 +47,7 @@
     }
 
     &[data-ending-style] {
-      transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--duration-drawer-exit));
+      transition-duration: var(--duration-drawer-exit);
     }
 
     &[data-dragging] {

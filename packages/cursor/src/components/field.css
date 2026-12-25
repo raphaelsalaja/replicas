@@ -24,10 +24,6 @@
 
   .ui-field-item .ui-field-label {
     font-weight: var(--font-weight-normal);
-
-    &:not([data-disabled]) {
-      color: var(--text-primary);
-    }
   }
 
   .ui-field-description {

@@ -38,11 +38,6 @@
     user-select: none;
   }
 
-  .ui-slider[data-size="sm"] .ui-slider-control {
-    height: 24px;
-    border-radius: 6px;
-  }
-
   .ui-slider-track {
     position: relative;
     width: 100%;
@@ -58,10 +53,6 @@
     box-shadow:
       0 0 0 1px var(--color-kumo-line),
       var(--shadow-sm);
-
-    .ui-slider[data-size="sm"] & {
-      border-radius: 4px;
-    }
   }
 
   .ui-slider-thumb {

@@ -69,7 +69,6 @@
     font-size: var(--font-size-title3);
     font-weight: var(--font-weight-medium);
     line-height: 1.2;
-    text-align: center;
   }
 
   @media (prefers-reduced-motion: reduce) {

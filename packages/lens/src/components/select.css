@@ -70,11 +70,6 @@
     padding-block: 6px;
   }
 
-  .ui-select-positioner {
-    z-index: 2147483647;
-    outline: 0;
-  }
-
   .ui-select-popup {
     --list-height: var(--available-height);
 

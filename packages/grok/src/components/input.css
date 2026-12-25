@@ -42,10 +42,6 @@
       height: var(--grok-control-height-lg);
     }
 
-    &:is([data-size="xl"], [data-size="normal"]) {
-      height: var(--grok-control-height-xl);
-    }
-
     &:is([data-size="2xl"], [data-size="large"], [data-size="xlarge"]) {
       height: var(--grok-control-height-2xl);
       padding: 0 var(--grok-space-3-5);

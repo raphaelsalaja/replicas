@@ -60,7 +60,7 @@
     }
   }
 
-  .ui-badge:is([data-variant="violet"], [data-variant="purple"]) {
+  .ui-badge[data-variant="violet"] {
     --badge-bg: var(--mint-surface-special-violet);
     --badge-text: var(--mint-text-special-violet);
     --badge-icon: var(--mint-icon-special-violet);
@@ -90,26 +90,26 @@
     --badge-icon: var(--mint-icon-special-crimson);
   }
 
-  .ui-badge:is([data-variant="info"], [data-variant="blue"]) {
+  .ui-badge[data-variant="info"] {
     --badge-bg: var(--mint-surface-alert-info);
     --badge-text: var(--mint-text-alert-info);
     --badge-icon: var(--mint-icon-alert-info);
   }
 
   /* Mentha writes a success badge in its icon green, not the darker text green. */
-  .ui-badge:is([data-variant="success"], [data-variant="green"]) {
+  .ui-badge[data-variant="success"] {
     --badge-bg: var(--mint-surface-alert-success);
     --badge-text: var(--mint-icon-alert-success);
     --badge-icon: var(--mint-icon-alert-success);
   }
 
-  .ui-badge:is([data-variant="warning"], [data-variant="yellow"], [data-variant="orange"]) {
+  .ui-badge[data-variant="warning"] {
     --badge-bg: var(--mint-surface-alert-warning);
     --badge-text: var(--mint-text-alert-warning);
     --badge-icon: var(--mint-icon-alert-warning);
   }
 
-  .ui-badge:is([data-variant="destructive"], [data-variant="error"], [data-variant="red"]) {
+  .ui-badge:is([data-variant="destructive"], [data-variant="error"]) {
     --badge-bg: var(--mint-surface-alert-destructive);
     --badge-text: var(--mint-text-alert-destructive);
     --badge-icon: var(--mint-icon-alert-destructive);

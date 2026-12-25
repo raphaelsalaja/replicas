@@ -39,10 +39,6 @@
     }
   }
 
-  .ui-autocomplete-positioner {
-    outline: none;
-  }
-
   .ui-autocomplete-popup {
     --list-height: var(--available-height);
 

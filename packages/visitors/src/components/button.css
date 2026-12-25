@@ -78,11 +78,6 @@
     line-height: 16px;
   }
 
-  .ui-button:is([data-size="sm"], [data-size="medium"]) {
-    height: 32px;
-    padding: 0 10px;
-  }
-
   .ui-button:is([data-size="default"], [data-size="large"]) {
     height: 44px;
     padding: 0 20px;

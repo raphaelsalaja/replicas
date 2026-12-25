@@ -11,7 +11,7 @@
     border: var(--p-border-width-0165) solid var(--p-color-switch-track-border, var(--p-color-input-border));
     border-radius: var(--p-border-radius-full);
     background-color: var(--p-color-switch-track, var(--p-color-input-bg-surface));
-    box-shadow: var(--p-shadow-switch-track, none);
+    box-shadow: var(--p-shadow-switch-track);
     cursor: pointer;
     transition:
       background-color var(--duration-choice) var(--ease-in-out),

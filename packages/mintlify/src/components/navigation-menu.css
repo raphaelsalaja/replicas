@@ -77,11 +77,7 @@
   }
 
   .ui-navigation-menu-positioner {
-    box-sizing: border-box;
-    width: var(--viewport-width);
-    height: var(--viewport-height);
     max-width: var(--available-width);
-    outline: none;
 
     &::before {
       content: "";
@@ -135,13 +131,6 @@
     outline: none;
   }
 
-  .ui-navigation-menu-viewport {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-  }
-
   .ui-navigation-menu-content {
     box-sizing: border-box;
     display: flex;
@@ -190,7 +179,6 @@
   }
 
   .ui-navigation-menu-description {
-    margin-top: 0;
     color: var(--mint-gray-600);
     font-size: var(--font-size-mini);
     line-height: 16px;

@@ -29,10 +29,6 @@
     --avatar-size: 20px;
   }
 
-  .ui-avatar:is([data-size="md"], [data-size="medium"]) {
-    --avatar-size: 28px;
-  }
-
   .ui-avatar:is([data-size="lg"], [data-size="large"]) {
     --avatar-size: 40px;
   }

@@ -28,7 +28,7 @@
       }
     }
 
-    &:is([data-popup-open], [data-open]) {
+    &[data-open] {
       background-color: color-mix(in srgb, var(--mint-hover-ink) 2%, var(--mint-surface-1));
     }
 
@@ -59,11 +59,6 @@
       flex-shrink: 0;
       color: var(--mint-icon-base);
     }
-  }
-
-  .ui-combobox-positioner {
-    z-index: 50;
-    outline: none;
   }
 
   .ui-combobox-popup {
@@ -266,32 +261,19 @@
   }
 
   .ui-combobox-field .ui-combobox-input {
-    box-sizing: border-box;
     flex: 1;
-    width: 100%;
     min-width: 0;
-    height: 32px;
-    margin: 0;
     padding: 6px 6px 6px 8px;
-    border: 0;
     border-radius: 0;
     background: none;
     box-shadow: none;
-    color: var(--mint-text-strong);
     font: inherit;
     letter-spacing: inherit;
-    outline: none;
-
-    &::placeholder {
-      color: var(--mint-text-weak);
-      opacity: 1;
-    }
   }
 
   /* A button that opens a list, at the end of the field it belongs to. */
   .ui-combobox-field .ui-combobox-trigger {
     display: flex;
-    align-items: center;
     justify-content: center;
     width: 26px;
     height: 26px;

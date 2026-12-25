@@ -101,10 +101,6 @@
     --button-ring-hover: var(--chip-ring-hover);
   }
 
-  .ui-select-positioner {
-    outline: none;
-  }
-
   .ui-select-popup {
     --list-height: var(--available-height);
     --select-popup-ring: lch(86.337% 0.019 352.3);

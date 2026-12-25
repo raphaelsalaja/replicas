@@ -4,17 +4,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 4px 8px;
-    border: 0;
-    border-radius: var(--radius-md);
-    background-color: var(--kbd-bg);
-    color: var(--codex-description);
     font-family: inherit;
-    font-size: var(--font-size-mini);
     font-weight: var(--font-weight-normal);
-    line-height: 1;
   }
 
   .ui-tooltip-popup {
@@ -53,10 +44,6 @@
     &[data-instant] {
       transition: none;
     }
-  }
-
-  .ui-tooltip-label {
-    font-weight: var(--font-weight-normal);
   }
 
   .ui-tooltip-popup > kbd {

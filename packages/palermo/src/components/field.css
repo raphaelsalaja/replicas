@@ -22,10 +22,6 @@
     }
   }
 
-  .ui-field-item .ui-field-label {
-    font-weight: var(--font-weight-medium);
-  }
-
   .ui-field-description {
     margin: 0;
     color: var(--text-tertiary);

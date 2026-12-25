@@ -89,10 +89,6 @@
     }
   }
 
-  .ui-select-positioner {
-    outline: none;
-  }
-
   .ui-select-popup {
     --list-height: var(--available-height);
     --popover-shift: 0, calc(-1 * var(--translate-popover));

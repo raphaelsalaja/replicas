@@ -31,12 +31,6 @@
     line-height: 12px;
   }
 
-  .ui-badge:is([data-variant="gray"], [data-variant="default"]) {
-    border-color: var(--border-color-weak);
-    background-color: var(--background-color-weak);
-    color: var(--text-color-default);
-  }
-
   .ui-badge[data-variant="brand"] {
     border-color: var(--border-color-brand-weak);
     background-color: var(--background-color-brand-weak);

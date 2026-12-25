@@ -46,10 +46,6 @@
     max-width: 320px;
   }
 
-  .ui-dialog-popup[data-size="md"] {
-    max-width: 400px;
-  }
-
   .ui-dialog-popup[data-size="lg"] {
     max-width: 480px;
   }

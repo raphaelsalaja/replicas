@@ -64,10 +64,6 @@
     }
   }
 
-  .ui-select-positioner {
-    outline: none;
-  }
-
   .ui-select-popup {
     --list-height: var(--available-height);
 
@@ -93,10 +89,6 @@
     &[data-side="top"] {
       translate: 0 -2px;
       transform-origin: bottom center;
-    }
-
-    &[data-side="none"] {
-      animation: none;
     }
   }
 

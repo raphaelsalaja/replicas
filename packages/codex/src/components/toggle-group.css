@@ -98,10 +98,6 @@
     --toggle-group-line-height: var(--line-height-mini);
   }
 
-  .ui-toggle-group-group[data-size="toolbar"] {
-    --toggle-group-height: var(--control-sm);
-  }
-
   .ui-toggle-group-group[data-size="medium"] {
     --toggle-group-height: var(--control-md);
     --toggle-group-gutter: 16px;

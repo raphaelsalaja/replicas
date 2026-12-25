@@ -20,11 +20,6 @@
     }
   }
 
-  .ui-preview-card-positioner {
-    z-index: 50;
-    outline: none;
-  }
-
   .ui-preview-card-popup {
     box-sizing: border-box;
     display: flex;

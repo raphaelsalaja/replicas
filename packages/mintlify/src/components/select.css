@@ -79,7 +79,7 @@
       }
     }
 
-    &:is([data-popup-open], [data-open]) {
+    &[data-open] {
       background-color: color-mix(in srgb, var(--mint-hover-ink) 2%, var(--mint-surface-1));
     }
 
@@ -109,11 +109,6 @@
     &:not(:focus-visible)::after {
       box-shadow: none;
     }
-  }
-
-  .ui-select-positioner {
-    z-index: 50;
-    outline: none;
   }
 
   .ui-select-popup {

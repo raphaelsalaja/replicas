@@ -60,10 +60,6 @@
     letter-spacing: var(--grok-letter-spacing-chrome);
   }
 
-  .ui-toggle:is([data-size="md"], [data-size="medium"]) {
-    height: var(--grok-control-height-md);
-  }
-
   .ui-toggle:is([data-size="lg"], [data-size="large"]) {
     height: var(--grok-control-height-lg);
     padding: 1px var(--grok-space-3);

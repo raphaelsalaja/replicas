@@ -61,10 +61,6 @@
       --dialog-width: 368px;
     }
 
-    &[data-size="medium"] {
-      --dialog-width: 496px;
-    }
-
     &[data-size="large"] {
       --dialog-width: 648px;
     }

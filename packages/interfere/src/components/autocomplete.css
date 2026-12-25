@@ -58,11 +58,6 @@
     background-color: var(--white-a2);
   }
 
-  .ui-autocomplete-positioner {
-    z-index: 100;
-    outline: none;
-  }
-
   .ui-autocomplete-popup {
     --list-height: var(--available-height);
 

@@ -40,12 +40,6 @@
     }
   }
 
-  .ui-switch[data-size="md"] {
-    --switch-travel: 12px;
-    width: 32px;
-    height: 20px;
-  }
-
   .ui-switch[data-size="lg"] {
     --switch-travel: 14px;
     width: 38px;

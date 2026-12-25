@@ -50,10 +50,6 @@
     }
   }
 
-  .ui-combobox-positioner {
-    outline: none;
-  }
-
   .ui-combobox-popup {
     --list-height: var(--available-height);
 
@@ -120,10 +116,6 @@
     overscroll-behavior: contain;
     scroll-padding-block: 4px;
     outline: none;
-
-    &:empty {
-      padding: 0;
-    }
   }
 
   .ui-combobox-item {

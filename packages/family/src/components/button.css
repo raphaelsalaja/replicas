@@ -97,7 +97,7 @@
     }
   }
 
-  .ui-button:is([data-variant="secondary"], [data-variant="tab"], [data-variant="circle"]) {
+  .ui-button[data-variant="secondary"] {
     --button-color: var(--body-color);
     --button-background: var(--button-secondary-background);
     --button-overlay: var(--button-secondary-overlay);
@@ -112,7 +112,6 @@
     --button-color: var(--body-color);
     --button-background: var(--body-bg);
     --button-border-color: var(--hr-color);
-    --button-shadow-color: var(--hr-color);
 
     box-shadow:
       0 0 0 1px var(--button-border-color),
@@ -142,7 +141,7 @@
     }
   }
 
-  .ui-button:is([data-variant="text"], [data-variant="ghost"], [data-variant="link"], [data-variant="borderless"], [data-variant="muted"]) {
+  .ui-button:is([data-variant="text"], [data-variant="ghost"]) {
     --button-color: var(--body-color);
     --button-background: transparent;
     --button-border-color: var(--hr-color);
@@ -169,13 +168,13 @@
     }
   }
 
-  .ui-button:is([data-variant="danger"], [data-variant="dangerous"]) {
+  .ui-button[data-variant="danger"] {
     --button-color: #fff;
     --button-background: var(--danger);
     --button-focus: var(--danger);
   }
 
-  .ui-button:is([data-variant="danger-secondary"], [data-variant="dangerous-borderless"]) {
+  .ui-button[data-variant="danger-secondary"] {
     --button-color: var(--danger);
     --button-background: var(--button-danger-secondary-background);
     --button-overlay: var(--button-danger-secondary-overlay);

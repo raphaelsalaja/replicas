@@ -1,8 +1,4 @@
 [data-style="kumo"] {
-  .ui-menu-positioner {
-    outline: none;
-  }
-
   .ui-menu-popup {
     box-sizing: border-box;
     min-width: 144px;

@@ -60,30 +60,21 @@
     border-radius: var(--grok-radius-full);
   }
 
-  .ui-button:is([data-size="md"], [data-size="medium"]) {
-    height: var(--grok-control-height-md);
-  }
-
   .ui-button:is([data-size="lg"], [data-size="large"]) {
     height: var(--grok-control-height-lg);
     padding: 1px var(--grok-space-3);
     border-radius: var(--grok-radius-lg);
-
-    & svg {
-      width: var(--grok-icon-size-lg);
-      height: var(--grok-icon-size-lg);
-    }
   }
 
   .ui-button[data-size="xl"] {
     height: var(--grok-control-height-xl);
     padding: 1px var(--grok-space-3-5);
     border-radius: var(--grok-radius-lg);
+  }
 
-    & svg {
-      width: var(--grok-icon-size-lg);
-      height: var(--grok-icon-size-lg);
-    }
+  .ui-button:is([data-size="lg"], [data-size="large"], [data-size="xl"]) svg {
+    width: var(--grok-icon-size-lg);
+    height: var(--grok-icon-size-lg);
   }
 
   .ui-button[data-size="2xl"] {

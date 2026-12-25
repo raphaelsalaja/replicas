@@ -1,7 +1,7 @@
 {
   "accordion": { "source": "measured", "from": "the Accordion on mintlify.design/components/accordion, closed, open, hovered and with keyboard focus, light and dark" },
   "alert-dialog": { "source": "measured", "from": "the alert Dialog on mintlify.design/components/dialog, open, light and dark" },
-  "autocomplete": { "source": "partial", "from": "the docs dropdowns and the dashboard input group", "note": "The only public typeahead is the docs search palette, measured as Command palette." },
+  "autocomplete": { "source": "partial", "from": "the docs dropdowns and the dashboard input group", "note": "The only public typeahead is the docs search palette." },
   "avatar": { "source": "measured", "from": "the Avatars on mintlify.design/components/avatar, every size, light and dark" },
   "badge": { "source": "measured", "from": "the Badges on mintlify.design/components/badge, every colour and both sizes, light and dark" },
   "button": { "source": "measured", "from": "the Buttons on mintlify.design/components/button, every variant with hover, keyboard focus, disabled and loading, light and dark" },

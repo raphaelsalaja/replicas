@@ -22,10 +22,6 @@
     white-space: nowrap;
   }
 
-  .ui-badge[data-variant="default"] {
-    --badge-color: var(--data-yellow);
-  }
-
   .ui-badge:is([data-variant="pending"], [data-variant="info"]) {
     --badge-color: var(--purple-1);
   }
