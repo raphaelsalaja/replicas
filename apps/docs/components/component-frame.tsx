@@ -2,9 +2,9 @@
 
 import { type ReactNode, useMemo } from "react";
 import { conceptNote } from "@/lib/concept";
-import { type StyleId, styles } from "@/lib/styles";
+import { type StyleId, styleIds, styles } from "@/lib/styles";
 import { drawSheet } from "@/sheets";
-import { CanvasFrame } from "./canvas";
+import { CanvasFrame, useDrawn } from "./canvas";
 import { FrameContext } from "./frame-context";
 import { useDev } from "./inspector";
 import { LazyDemo } from "./lazy-demo";
@@ -14,16 +14,17 @@ import { Scene } from "./scene";
 import { useStyle } from "./style-provider";
 import { StyleIcon } from "./style-switcher";
 
-type BodyProps = { item: string; style: StyleId; compact?: boolean; children: ReactNode };
+type BodyProps = { item: string; style: StyleId; compact?: boolean; children: () => ReactNode };
 
 function Body({ item, style, compact, children }: BodyProps) {
   const { dev } = useDev();
   const current = useDocsPath() === item;
+  const drawn = useDrawn(item);
 
   return (
     <Preview style={style}>
       <div className="frame-body" data-body="" inert={dev}>
-        <FrameContext value={useMemo(() => ({ item, style, compact, current }), [item, style, compact, current])}>{children}</FrameContext>
+        <FrameContext value={useMemo(() => ({ item, style, compact, current }), [item, style, compact, current])}>{drawn && children()}</FrameContext>
       </div>
     </Preview>
   );
@@ -39,39 +40,43 @@ export function ComponentFrame({ slug, title, subtitle, concept }: ComponentFram
   return (
     <CanvasFrame href={item} title={title} concept={concept}>
       <Body item={item} style={style}>
-        <header className="frame-head">
-          <h3>{title}</h3>
-          <p>{subtitle}</p>
-          {concept && <p>{conceptNote(style, title)}</p>}
-        </header>
-        <div className="frame-grids">{drawSheet(style, slug)}</div>
-        <div className="frame-demo">
-          {["light", "dark"].map((theme) => (
-            <div key={theme} className="frame-half" data-style={style} data-theme={theme}>
-              <Scene slug={slug}>
-                <LazyDemo slug={slug} />
-              </Scene>
+        {() => (
+          <>
+            <header className="frame-head">
+              <h3>{title}</h3>
+              <p>{subtitle}</p>
+              {concept && <p>{conceptNote(style, title)}</p>}
+            </header>
+            <div className="frame-grids">{drawSheet(style, slug)}</div>
+            <div className="frame-demo">
+              {["light", "dark"].map((theme) => (
+                <div key={theme} className="frame-half" data-style={style} data-theme={theme}>
+                  <Scene slug={slug}>
+                    <LazyDemo slug={slug} />
+                  </Scene>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
       </Body>
     </CanvasFrame>
   );
 }
 
 // One component as every app draws it. Their states are left to the app's own page, so they can all be seen at once.
-export function ComparedFrames({ slug, apps, concepts }: { slug: string; apps: StyleId[]; concepts: StyleId[] }) {
+export function ComparedFrames({ slug, concepts }: { slug: string; concepts: StyleId[] }) {
   return (
     <>
-      {apps.map((style) => (
+      {styleIds.map((style) => (
         <link key={style} rel="stylesheet" href={`/styles/${style}.css`} precedence="style" />
       ))}
-      {apps.map((style) => {
+      {styleIds.map((style) => {
         const item = `/all/${slug}/${style}`;
         return (
           <CanvasFrame key={style} href={item} title={styles[style].name} icon={<StyleIcon id={style} />} concept={concepts.includes(style)}>
             <Body item={item} style={style} compact>
-              <div className="frame-grids">{drawSheet(style, slug)}</div>
+              {() => <div className="frame-grids">{drawSheet(style, slug)}</div>}
             </Body>
           </CanvasFrame>
         );

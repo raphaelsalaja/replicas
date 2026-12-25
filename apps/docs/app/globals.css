@@ -99,7 +99,6 @@ body {
 }
 
 :is(
-    .logo,
     .tool,
     .field,
     .side-row,
@@ -147,7 +146,7 @@ body {
   }
 }
 
-/* The icon buttons in the rail, the toolbar and beside Copy Prompt. */
+/* The icon buttons in the toolbar. */
 .tool {
   display: inline-flex;
   flex-shrink: 0;
@@ -295,13 +294,6 @@ body {
     outline-offset: -4px;
   }
 
-  &[data-lacking] {
-    color: var(--docs-muted);
-
-    & .style-icon {
-      opacity: 0.35;
-    }
-  }
 }
 
 /* Menus are dark in both themes, as Figma's are. */
@@ -1034,17 +1026,13 @@ body {
 .canvas {
   position: relative;
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr) 241px;
+  grid-template-columns: 241px minmax(0, 1fr) 241px;
   height: 100dvh;
   overflow: clip;
   background: var(--docs-surface);
   font-size: var(--docs-size);
   line-height: 16px;
   letter-spacing: var(--docs-tracking);
-
-  &[data-collapsed] {
-    grid-template-columns: 49px minmax(0, 1fr) 241px;
-  }
 }
 
 .canvas-surface,
@@ -1074,11 +1062,15 @@ body {
   position: absolute;
   inset: 0;
   overflow: scroll;
+  /* Frames drawn above the open one would otherwise scroll it away. */
+  overflow-anchor: none;
   touch-action: none;
   pointer-events: none;
 }
 
 .canvas-world {
+  --docs-frame: min-content;
+
   position: absolute;
   top: 0;
   left: 0;
@@ -1091,13 +1083,9 @@ body {
   }
 }
 
-/* lib/canvas.ts sets the columns and how many cells each frame takes. */
-.canvas-grid {
-  display: grid;
-  grid-auto-flow: dense;
-  grid-auto-rows: 100px;
-  gap: 40px;
-  width: max-content;
+/* lib/canvas.ts sets where each frame goes and how wide they all are. */
+.canvas-grid > .canvas-frame {
+  position: absolute;
 }
 
 .canvas-foundations {
@@ -1108,7 +1096,6 @@ body {
 
   & > .canvas-frame {
     flex: none;
-    width: 760px;
   }
 }
 
@@ -1116,7 +1103,7 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  width: var(--docs-frame);
 
   /* Stands on the frame and grows upwards into the gap as the canvas shrinks. */
   & > h2 {
@@ -1191,17 +1178,10 @@ body {
   flex: none;
   flex-direction: column;
   gap: 48px;
-  width: max-content;
-
-  /* Takes up what is left of the cells its frame covers. */
-  :not([data-measuring]) > .canvas-frame & {
-    flex: 1;
-    align-self: stretch;
-    width: 100%;
-  }
+  width: 100%;
 }
 
-/* A frame is as wide as its grids. The words above them wrap to fit. */
+/* A frame is as wide as its widest grid. The words above them wrap to fit. */
 .frame-head {
   contain: inline-size;
   padding-bottom: 24px;
@@ -1231,10 +1211,6 @@ body {
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 56px 64px;
-  width: max-content;
-  /* The widest grid still wins over this, so none is cut off. */
-  min-width: min-content;
-  max-width: 1280px;
 }
 
 .frame-demo {
@@ -1435,7 +1411,8 @@ body {
     max-height: 280px;
     padding: 8px 12px;
     line-height: 16px;
-    white-space: pre;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -1606,6 +1583,7 @@ body {
 
 .canvas-side {
   display: flex;
+  flex-direction: column;
   grid-row: 1;
   min-width: 0;
   min-height: 0;
@@ -1618,59 +1596,8 @@ body {
 
   &[data-side="right"] {
     grid-column: 3;
-    flex-direction: column;
     border-left: 1px solid var(--docs-border);
   }
-
-  .canvas[data-collapsed] > &[data-side="left"] {
-    border: 0;
-
-    & .outline {
-      display: none;
-    }
-  }
-}
-
-.rail {
-  display: flex;
-  flex-shrink: 0;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  box-sizing: border-box;
-  width: 49px;
-  border-right: 1px solid var(--docs-border);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin: 16px 0 20px;
-  border-radius: var(--docs-radius);
-  color: var(--docs-text);
-  text-decoration: none;
-
-  &::before {
-    width: 18px;
-    height: 18px;
-    border-radius: 5px;
-    background: currentColor;
-    content: "";
-  }
-
-  & > span {
-    display: none;
-  }
-}
-
-.outline {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
 }
 
 .outline-head {
@@ -1907,10 +1834,18 @@ body {
   }
 }
 
+/* The name is what tells two values apart, so a long value gives way first. */
 .field-value {
-  max-width: 60%;
+  flex: 1 1 0;
+  min-width: 25%;
+
+  .field-swatch ~ & {
+    flex: 1 0 auto;
+  }
+
   overflow: hidden;
   color: var(--docs-muted);
+  text-align: right;
   text-overflow: ellipsis;
 }
 
@@ -1926,7 +1861,7 @@ body {
 }
 
 .field-name {
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2087,6 +2022,7 @@ body {
   }
 }
 
+.toolbar-search,
 .toolbar-zoom {
   display: flex;
   gap: 8px;
@@ -2190,28 +2126,10 @@ body {
     }
   }
 
-  .rail {
-    flex-direction: row;
-    justify-content: space-between;
-    width: auto;
-    border: 0;
-  }
-
-  .logo {
-    gap: 8px;
-    width: auto;
-    margin: 0;
-    font-size: var(--docs-size-title);
-    font-weight: 550;
-
-    & > span {
-      display: inline;
-    }
-  }
-
-  .rail-file,
   .outline-head {
-    display: none;
+    height: auto;
+    padding: 0;
+    border: 0;
   }
 
   /* Every page at a glance, by its icon. The details below say which one it is. */
@@ -2301,11 +2219,14 @@ body {
     flex-direction: column;
     align-items: stretch;
     gap: 24px;
-    width: auto;
+    width: auto !important;
+    height: auto !important;
     margin: 0;
   }
 
-  .canvas-foundations > .canvas-frame {
+  .canvas-frame,
+  .canvas-grid > .canvas-frame {
+    position: static;
     width: auto;
   }
 
@@ -2367,7 +2288,6 @@ body {
   .zoom-level:hover,
   .panel-more:hover,
   .docs-button:not([data-variant="primary"]):hover,
-  .logo:hover,
   .logo-actions button:hover {
     background: var(--docs-fill);
     color: var(--docs-text);

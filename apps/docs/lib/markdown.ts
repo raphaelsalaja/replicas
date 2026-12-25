@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getBrands } from "./brand";
 import { getComponent, getComponents, getDemoCode, getStyleComponents } from "./docs";
-import { conceptsOf, describeFidelity, getAllFidelity, getFidelity, hasComponent, stylesWith } from "./fidelity";
+import { conceptsOf, describeFidelity, getAllFidelity, getFidelity } from "./fidelity";
 import { conceptNote } from "./concept";
 import { type FoundationSlug, foundationPages } from "./foundation-pages";
 import { getFoundation, getTokens, type Token } from "./foundations";
@@ -30,18 +30,7 @@ function tokenTable(tokens: Token[]) {
 const exact = "Keep every value exact. Map the tokens onto the project's own theme variables instead of hard-coding them.";
 const intro = (style: StyleId) => `Measured from the running ${styles[style].name} app (${host(styles[style].url)}). ${exact}`;
 
-async function missingMarkdown(style: StyleId, slug: string, origin: string) {
-  const [{ title }, others] = await Promise.all([getComponent(slug), stylesWith(slug)]);
-  const { name } = styles[style];
-  return [
-    `# ${name} ${title}`,
-    `${name} has no ${title}, so there is nothing to copy. These styles have one:`,
-    others.map((other) => `- [${styles[other].name}](${markdownUrl(origin, `/components/${slug}`, other)})`).join("\n"),
-  ].join("\n\n");
-}
-
 export async function componentMarkdown(style: StyleId, slug: string, origin: string) {
-  if (!(await hasComponent(style, slug))) return missingMarkdown(style, slug, origin);
   const [{ title, subtitle }, css, structure, demo, { tokens, resolved }, fidelity] = await Promise.all([
     getComponent(slug),
     read(style, "src", "components", `${slug}.css`),
@@ -160,7 +149,7 @@ export async function skillMarkdown(style: StyleId, origin: string) {
     [
       "---",
       `name: ${skillName(style)}`,
-      `description: Build interfaces that look like ${name} (${host(url)}), using its measured colours, type, radius, shadows, motion and component recipes. Use when asked to match ${name}'s design or to make UI look like ${name}.`,
+      `description: Build interfaces that look like ${name} (${host(url)}), using its measured colors, type, radius, shadows, motion and component recipes. Use when asked to match ${name}'s design or to make UI look like ${name}.`,
       "---",
     ].join("\n"),
     `# ${name} style`,
@@ -171,7 +160,7 @@ export async function skillMarkdown(style: StyleId, origin: string) {
         "1. Add the tokens below to the project's theme, light and dark.",
         "2. Before building a component, fetch its recipe from the list at the end and follow its CSS exactly.",
         "3. Use the project's own component library for behaviour. Its behaviour comes from ui-sdk.",
-        `4. For the full brand, colour, type, radius, shadow and motion tables, fetch ${markdownUrl(origin, "/foundations/brand", style)} and the other foundations pages listed in ${origin}/llms.txt.`,
+        `4. For the full brand, color, type, radius, shadow and motion tables, fetch ${markdownUrl(origin, "/foundations/brand", style)} and the other foundations pages listed in ${origin}/llms.txt.`,
       ].join("\n"),
     ].join("\n\n"),
     brand &&

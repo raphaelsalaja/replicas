@@ -3,7 +3,7 @@
 import { createParts } from "@ui-sdk/react/primitive";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { type ReactNode, useEffect, useId, useSyncExternalStore } from "react";
 import { canvas } from "@/lib/canvas";
 import type { NavItem } from "@/lib/navigation";
 import { styleIds } from "@/lib/styles";
@@ -13,8 +13,7 @@ import { ComparedFrames, ComponentFrame, type ComponentFrameProps } from "./comp
 import { ComponentIcon, FitIcon, FrameIcon, MinusIcon, PlusIcon } from "./icons";
 import { InspectorProvider, InspectOutlines, ModeSwitch } from "./inspector";
 import { useCompared, useDocsPath } from "./nav-link";
-import { Rail } from "./rail";
-import type { SearchGroup } from "./search";
+import { Search, type SearchGroup } from "./search";
 import { ThemeSwitch } from "./style-switcher";
 
 const Parts = createParts(canvas, {
@@ -31,6 +30,18 @@ const Parts = createParts(canvas, {
 
 // The address of the page a frame belongs to is also what the canvas knows it by.
 type CanvasFrameProps = { href: string; title: string; icon?: ReactNode; concept?: boolean; children: ReactNode };
+
+const never = () => () => {};
+
+/**
+ * Whether to draw a frame. The canvas stays hidden until the browser has laid it out, so a page's HTML holds only the
+ * frame it is about, or all of them when it is about none.
+ */
+export function useDrawn(href: string) {
+  const path = useDocsPath();
+  const loaded = useSyncExternalStore(never, () => true, () => false);
+  return loaded || path === href || path === "/";
+}
 
 export function CanvasFrame({ href, title, icon, concept, children }: CanvasFrameProps) {
   const id = useId();
@@ -65,9 +76,6 @@ export function ZoomLevel() {
   );
 }
 
-// Switching style replaces the page, so this is kept for the next one.
-let hidden = false;
-
 type CanvasProps = {
   search: SearchGroup[];
   nav: ReactNode;
@@ -81,8 +89,7 @@ export function Canvas({ search, nav, panel, components, catalog, foundations }:
   const router = useRouter();
   const path = useDocsPath();
   const compared = useCompared();
-  const { styles: apps = [], concepts = [] } = catalog.find(({ href }) => href === `/components/${compared}`) ?? {};
-  const [open, setOpen] = useState(!hidden);
+  const { concepts = [] } = catalog.find(({ href }) => href === `/components/${compared}`) ?? {};
 
   // Another frame was opened, so a version picked in the last one is let go.
   useEffect(() => {
@@ -93,23 +100,13 @@ export function Canvas({ search, nav, panel, components, catalog, foundations }:
     <InspectorProvider>
       {({ pick, hover }, dev) => (
         <Parts.Root current={path} onSelect={(href: string) => router.push(href)} inspecting={dev} onInspect={dev ? pick : () => pickVersion()} overview={compared ? 0.3 : 0.7}>
-          <main className="canvas" data-collapsed={!open || undefined} data-dev={dev || undefined}>
+          <main className="canvas" data-dev={dev || undefined}>
             <div className="canvas-side" data-side="left">
-              <Rail
-                search={search}
-                open={open}
-                onOpenChange={(value) => {
-                  hidden = !value;
-                  setOpen(value);
-                }}
-              />
-              <div className="outline">
-                <div className="outline-head">
-                  <p translate="no">Replicas</p>
-                  <p>{styleIds.length} Styles</p>
-                </div>
-                {nav}
+              <div className="outline-head">
+                <p translate="no">Replicas</p>
+                <p>{styleIds.length} Styles</p>
               </div>
+              {nav}
             </div>
             <aside className="canvas-side" data-side="right" aria-label="Details">
               {panel}
@@ -125,7 +122,7 @@ export function Canvas({ search, nav, panel, components, catalog, foundations }:
                 <Parts.World className="canvas-world">
                   <div className="canvas-grid" data-grid="">
                     {compared ? (
-                      <ComparedFrames slug={compared} apps={apps} concepts={concepts} />
+                      <ComparedFrames slug={compared} concepts={concepts} />
                     ) : (
                       components.map((component) => <ComponentFrame key={component.slug} {...component} />)
                     )}
@@ -138,6 +135,9 @@ export function Canvas({ search, nav, panel, components, catalog, foundations }:
               </Parts.Pane>
             </Parts.Surface>
             <div className="toolbar">
+              <div className="toolbar-search">
+                <Search groups={search} />
+              </div>
               <div className="toolbar-zoom" role="group" aria-label="Zoom">
                 <Parts.Fit className="tool" aria-label="Zoom to Fit" title="Zoom to Fit">
                   <FitIcon />

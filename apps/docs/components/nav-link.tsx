@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 import type { NavItem } from "@/lib/navigation";
 import { isStyleId } from "@/lib/styles";
-import { ComponentIcon, FrameIcon } from "./icons";
+import { ComponentIcon, ConceptIcon, FrameIcon } from "./icons";
 import { useStyle } from "./style-provider";
 
 // Built pages have their style in the path and the browser's address does not, so both come out the same here.
@@ -47,13 +47,13 @@ function Layer({ href, icon, concept, children }: { href: string; icon: ReactNod
       href={href}
       className="side-row"
       prefetch={false}
+      title={concept ? "A concept, not in the app" : undefined}
       aria-current={active ? "page" : undefined}
       onPointerEnter={() => outline(href, true)}
       onPointerLeave={() => outline(href, false)}
     >
-      {icon}
+      {concept ? <ConceptIcon /> : icon}
       <span>{children}</span>
-      {concept && <span className="concept-tag">Concept</span>}
     </Link>
   );
 }
@@ -61,17 +61,15 @@ function Layer({ href, icon, concept, children }: { href: string; icon: ReactNod
 export function Layers({ components, foundations }: { components: NavItem[]; foundations: NavItem[] }) {
   const { style } = useStyle();
   const compared = useCompared();
-  const shown = compared ? components.map((item) => ({ ...item, href: item.href.replace("/components/", "/all/"), styles: undefined, concepts: undefined })) : components;
+  const shown = compared ? components.map((item) => ({ ...item, href: item.href.replace("/components/", "/all/"), concepts: undefined })) : components;
   const layers = (items: NavItem[], icon: ReactNode) =>
-    items
-      .filter(({ styles }) => !styles || styles.includes(style))
-      .map(({ href, label, concepts }) => (
-        <li key={href}>
-          <Layer href={href} icon={icon} concept={concepts?.includes(style)}>
-            {label}
-          </Layer>
-        </li>
-      ));
+    items.map(({ href, label, concepts }) => (
+      <li key={href}>
+        <Layer href={href} icon={icon} concept={concepts?.includes(style)}>
+          {label}
+        </Layer>
+      </li>
+    ));
 
   return (
     <nav className="side-section canvas-nav" aria-labelledby="layers">

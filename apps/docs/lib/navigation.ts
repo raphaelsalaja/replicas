@@ -1,13 +1,13 @@
 import { getComponents } from "./docs";
-import { conceptsOf, stylesWith } from "./fidelity";
+import { conceptsOf } from "./fidelity";
 import { foundationPages } from "./foundation-pages";
 import type { StyleId } from "./styles";
 
-export type NavItem = { href: string; label: string; styles?: StyleId[]; concepts?: StyleId[] };
+export type NavItem = { href: string; label: string; concepts?: StyleId[] };
 
 const byLabel = (a: NavItem, b: NavItem) => a.label.localeCompare(b.label);
 
-// Every style's pages. An item with `styles` is only in those, and is a concept in `concepts`.
+// The same pages in every style. A component is a concept in the styles its `concepts` lists.
 export async function getNavigation() {
   const foundations: NavItem[] = Object.entries(foundationPages).map(([slug, { title }]) => ({
     href: `/foundations/${slug}`,
@@ -17,7 +17,6 @@ export async function getNavigation() {
     (await getComponents()).map(async ({ slug, title }) => ({
       href: `/components/${slug}`,
       label: title,
-      styles: await stylesWith(slug),
       concepts: await conceptsOf(slug),
     })),
   );

@@ -1,6 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { extras, type Part } from "./extras";
 import { hasComponent } from "./fidelity";
 import type { StyleId } from "./styles";
 import { titleCase } from "./title-case";
@@ -14,18 +13,19 @@ export type ComponentDoc = {
   slug: string;
   title: string;
   subtitle: string;
-  source: "replicas";
   docs?: string;
 };
 
 // Components ui-sdk has no page of its own for.
 const subtitles: Record<string, string> = {
+  badge: "A small status label for counts, states and categories.",
   "checkbox-group": "Share one value across a set of checkboxes, with a parent that checks them all.",
   "context-menu": "Open a menu of actions at the pointer on right click or long press.",
   fieldset: "Group related fields under one legend.",
   form: "Collect fields, check them together and show what needs fixing.",
   "number-field": "Enter a number by typing, stepping or dragging its label.",
   "otp-field": "Enter a one-time code, one character to a box.",
+  "password-field": "A password input with a button that shows and hides what's typed.",
   "preview-card": "Show a preview of a link when it is hovered or focused.",
   "radio-group": "Choose one option from a short list.",
   "toggle-group": "Share one value across a set of toggle buttons.",
@@ -55,32 +55,25 @@ export async function getStyleComponents(style: StyleId) {
 
 async function loadComponents(): Promise<ComponentDoc[]> {
   const files = (await readdir(uiSrc)).filter((file) => file.endsWith(".tsx") && !skipped.has(file));
-  const slugs = [...new Set([...files.map((file) => file.slice(0, -4)), ...Object.keys(extras)])];
+  const slugs = files.map((file) => file.slice(0, -4));
   const docs = await Promise.all(
     slugs.map(async (slug) => {
-      const extra = extras[slug];
-      if (extra) return { slug, title: extra.title, subtitle: extra.subtitle, source: "replicas" as const };
       const sdk = await fromSdk(slug);
       return {
         slug,
         title: sdk?.title ?? titleCase(slug),
         subtitle: sdk?.subtitle ?? subtitles[slug] ?? "",
         docs: sdk?.docs,
-        source: "replicas" as const,
       };
     }),
   );
   return docs.sort((a, b) => a.title.localeCompare(b.title));
 }
 
-export type ComponentPageDoc = ComponentDoc & { anatomy?: string; parts: Part[] };
-
-export async function getComponent(slug: string): Promise<ComponentPageDoc> {
-  const extra = extras[slug];
-  if (extra) return { slug, source: "replicas", ...extra };
+export async function getComponent(slug: string) {
   const listed = (await getComponents()).find((component) => component.slug === slug);
   if (!listed) throw new Error(`Unknown component: ${slug}`);
-  return { ...listed, parts: [] };
+  return listed;
 }
 
 export type ExampleDoc = { name: string; title: string; feature?: string };

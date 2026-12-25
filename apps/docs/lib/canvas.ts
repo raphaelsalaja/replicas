@@ -1,10 +1,8 @@
 import { createViewport, definePrimitive, live, type Viewport } from "@ui-sdk/core";
 
-// Frames fill whole cells of one grid, so their edges line up whatever is inside them.
-const CELL = { width: 200, height: 100 };
 const GAP = 40;
-const LABEL = 30;
-const STAGE = 96;
+// How much wider than tall the columns come out, to suit the space between the sidebars.
+const SHAPE = 1.4;
 // Room left around a frame. The zoom control floats over the bottom.
 const INSET = { top: 32, right: 40, bottom: 88, left: 40 };
 const FLIGHT = 450;
@@ -118,27 +116,44 @@ export const canvas = definePrimitive({
       }
     };
 
+    // Columns of one width, read down and then across, so the frames keep the order they have in the list.
     const pack = () => {
       const world = context.element("world");
       const grid = world?.querySelector<HTMLElement>("[data-grid]");
       if (!world || !grid) return;
       const frames = [...grid.querySelectorAll<HTMLElement>("[data-item]")];
-      // Bodies stretch to fill their cells, so they are measured without that.
-      grid.dataset.measuring = "";
-      const spans = frames.map((frame) => {
-        const body = frame.querySelector<HTMLElement>("[data-body]");
-        return {
-          columns: Math.ceil(((body?.offsetWidth ?? 0) + STAGE + GAP) / (CELL.width + GAP)),
-          rows: Math.ceil(((body?.offsetHeight ?? 0) + STAGE + LABEL + GAP) / (CELL.height + GAP)),
-        };
-      });
-      delete grid.dataset.measuring;
-      const cells = spans.reduce((sum, { columns, rows }) => sum + columns * rows, 0);
-      const columns = Math.max(Math.ceil(Math.sqrt(cells * 1.05)), ...spans.map((span) => span.columns));
-      grid.style.gridTemplateColumns = `repeat(${columns}, ${CELL.width}px)`;
+      // As wide as the widest thing in any of them.
+      world.style.removeProperty("--docs-frame");
+      const width = Math.max(...frames.map((frame) => frame.offsetWidth));
+      world.style.setProperty("--docs-frame", `${width}px`);
+
+      const heights = frames.map((frame) => frame.offsetHeight + GAP);
+      const total = heights.reduce((sum, height) => sum + height, 0);
+      const columns = Math.min(Math.max(Math.round(Math.sqrt((SHAPE * total) / (width + GAP))), 1), frames.length);
+      // The lowest the columns can end and still hold every frame.
+      const fill = (limit: number) => {
+        const tops = [0];
+        const spots = heights.map((height) => {
+          if (tops[tops.length - 1] + height > limit) tops.push(0);
+          const top = tops[tops.length - 1];
+          tops[tops.length - 1] += height;
+          return { column: tops.length - 1, top };
+        });
+        return { tops, spots };
+      };
+      let [low, high] = [Math.max(...heights), total];
+      while (high - low > 1) {
+        const middle = (low + high) / 2;
+        if (fill(middle).tops.length > columns) low = middle;
+        else high = middle;
+      }
+      const { tops, spots } = fill(high);
       frames.forEach((frame, index) => {
-        frame.style.gridArea = `span ${spans[index].rows} / span ${spans[index].columns}`;
+        frame.style.left = `${spots[index].column * (width + GAP)}px`;
+        frame.style.top = `${spots[index].top}px`;
       });
+      grid.style.width = `${tops.length * (width + GAP) - GAP}px`;
+      grid.style.height = `${Math.max(...tops) - GAP}px`;
       boxes = new Map(
         [...world.querySelectorAll<HTMLElement>("[data-item]")].map((frame) => [
           frame.dataset.item ?? "",

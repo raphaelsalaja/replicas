@@ -11,12 +11,15 @@ const SHOWN = 6;
 
 const never = () => () => {};
 
+// The first of a list of fonts is the one that names it.
+const short = (value: string) => value.match(/^(["'])(.+?)\1,/)?.[2] ?? value;
+
 // Only a browser can turn every kind of CSS colour into hex, so the value is empty until there is one.
 function Value({ value, color, className }: { value: string; color?: boolean; className?: string }) {
   const hex = useSyncExternalStore(
     never,
-    () => (color ? toHex(value) : value),
-    () => (color ? "" : value),
+    () => (color ? toHex(value) : short(value)),
+    () => (color ? "" : short(value)),
   );
   return <span className={className}>{hex}</span>;
 }

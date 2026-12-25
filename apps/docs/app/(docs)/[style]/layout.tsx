@@ -4,7 +4,7 @@ import { FoundationFrame } from "@/components/foundations";
 import { Layers } from "@/components/nav-link";
 import { Pages } from "@/components/style-switcher";
 import { getBrands } from "@/lib/brand";
-import { getStyleComponents } from "@/lib/docs";
+import { getComponents } from "@/lib/docs";
 import { getFoundation } from "@/lib/foundations";
 import { getNavigation, type NavItem } from "@/lib/navigation";
 import { isStyleId, styleIds, styles } from "@/lib/styles";
@@ -13,7 +13,7 @@ export const dynamicParams = false;
 
 export const generateStaticParams = () => styleIds.map((style) => ({ style }));
 
-const toSearch = ({ href, label, styles }: NavItem) => ({ value: href, label, styles });
+const toSearch = ({ href, label }: NavItem) => ({ value: href, label });
 
 // The whole site is one canvas. Each page under it fills the right sidebar and says which frame to show.
 export default async function StyleLayout({ children, params }: LayoutProps<"/[style]">) {
@@ -22,7 +22,7 @@ export default async function StyleLayout({ children, params }: LayoutProps<"/[s
 
   const [{ foundations, components }, own, foundation, brands] = await Promise.all([
     getNavigation(),
-    getStyleComponents(style),
+    getComponents(),
     getFoundation(style),
     getBrands(),
   ]);

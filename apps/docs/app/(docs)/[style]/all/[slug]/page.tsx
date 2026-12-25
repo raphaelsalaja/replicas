@@ -4,7 +4,7 @@ import { Panel } from "@/components/panel";
 import { PanelSection } from "@/components/panel-section";
 import { StyleIcon } from "@/components/style-switcher";
 import { getComponent, getComponents } from "@/lib/docs";
-import { conceptsOf, stylesWith } from "@/lib/fidelity";
+import { conceptsOf } from "@/lib/fidelity";
 import { defaultStyle, styleIds, styles } from "@/lib/styles";
 
 export const dynamicParams = false;
@@ -21,14 +21,13 @@ export async function generateMetadata({ params }: PageProps<"/[style]/all/[slug
 
 export default async function AllApps({ params }: PageProps<"/[style]/all/[slug]">) {
   const { slug } = await params;
-  const [{ title, subtitle }, apps, concepts] = await Promise.all([getComponent(slug), stylesWith(slug), conceptsOf(slug)]);
-  const lacking = styleIds.filter((id) => !apps.includes(id));
+  const [{ title, subtitle }, concepts] = await Promise.all([getComponent(slug), conceptsOf(slug)]);
 
   return (
     <Panel title={title} icon={false} note={subtitle}>
-      <PanelSection title={`${apps.length} Apps`}>
+      <PanelSection title={`${styleIds.length} Apps`}>
         <ul className="app-links">
-          {apps.map((id) => (
+          {styleIds.map((id) => (
             <li key={id}>
               <Link href={`/all/${slug}/${id}`} prefetch={false}>
                 <StyleIcon id={id} />
@@ -39,11 +38,6 @@ export default async function AllApps({ params }: PageProps<"/[style]/all/[slug]
           ))}
         </ul>
       </PanelSection>
-      {lacking.length > 0 && (
-        <PanelSection title={`Not In ${lacking.length} ${lacking.length === 1 ? "App" : "Apps"}`}>
-          <p>{lacking.map((id) => styles[id].name).join(", ")}</p>
-        </PanelSection>
-      )}
     </Panel>
   );
 }

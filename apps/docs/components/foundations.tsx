@@ -6,7 +6,7 @@ import type { Brand, Logo } from "@/lib/brand";
 import { type FoundationSlug, foundationPages } from "@/lib/foundation-pages";
 import type { Motion, Token, TokenGroup, Typography } from "@/lib/foundations";
 import { styles, type StyleId } from "@/lib/styles";
-import { CanvasFrame } from "./canvas";
+import { CanvasFrame, useDrawn } from "./canvas";
 import { CodeBlock } from "./code-block";
 import { useStyle } from "./style-provider";
 
@@ -441,12 +441,14 @@ function sections(slug: FoundationSlug, data: Slice, style: StyleId): Section[] 
 
 export function FoundationFrame({ slug, data }: { slug: FoundationSlug; data: Slice }) {
   const { style } = useStyle();
-  const list = sections(slug, data, style);
+  const href = `/foundations/${slug}`;
+  const drawn = useDrawn(href);
+  const list = drawn ? sections(slug, data, style) : [];
 
   return (
-    <CanvasFrame href={`/foundations/${slug}`} title={foundationPages[slug].title}>
-      <div className="foundation">
-        {list.length === 0 && <p className="foundation-empty">{styles[style].name} doesn't define any of these tokens.</p>}
+    <CanvasFrame href={href} title={foundationPages[slug].title}>
+      <div className="foundation" data-body="">
+        {drawn && list.length === 0 && <p className="foundation-empty">{styles[style].name} doesn't define any of these tokens.</p>}
         {list.map(({ id, title, body }) => (
           <section key={id}>
             <h3>{title}</h3>

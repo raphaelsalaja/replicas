@@ -43,15 +43,6 @@ export function FitIcon() {
   );
 }
 
-export function FileIcon() {
-  return (
-    <svg {...icon}>
-      <path d="M9.5 1.5H4.5A1 1 0 0 0 3.5 2.5V13.5A1 1 0 0 0 4.5 14.5H11.5A1 1 0 0 0 12.5 13.5V4.5Z" {...stroke} />
-      <path d="M9.5 1.5V4.5H12.5" {...stroke} />
-    </svg>
-  );
-}
-
 export function AllIcon() {
   return (
     <svg {...icon}>
@@ -64,6 +55,15 @@ export function ComponentIcon() {
   return (
     <svg {...icon}>
       <path d="M8 2.75L13.25 8L8 13.25L2.75 8Z" {...stroke} />
+    </svg>
+  );
+}
+
+// Dashed, because the app has none to copy.
+export function ConceptIcon() {
+  return (
+    <svg {...icon}>
+      <path d="M8 2.75L13.25 8L8 13.25L2.75 8Z" pathLength={16} strokeDasharray="2.4 1.6" strokeDashoffset={1.2} {...stroke} />
     </svg>
   );
 }

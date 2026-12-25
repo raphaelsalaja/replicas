@@ -20,7 +20,7 @@ const all = "all";
 // Switching replaces the page. The new list takes back the focus and how far it was scrolled.
 let switched: number | undefined;
 
-// Each app is a page, as in Figma. One that lacks the component on show stays in place, dimmed.
+// Each app is a page, as in Figma.
 export function Pages({ components }: { components: NavItem[] }) {
   const { style, setStyle } = useStyle();
   const router = useRouter();
@@ -60,23 +60,12 @@ export function Pages({ components }: { components: NavItem[] }) {
           <AllIcon />
           <span>All Apps</span>
         </Toggle>
-        {styleIds.map((id) => {
-          const lacks = component?.styles?.includes(id) === false;
-          const { name } = styles[id];
-          return (
-            <Toggle
-              key={id}
-              className="side-row"
-              value={id}
-              aria-label={lacks ? `${name}, no ${component?.label}` : name}
-              title={lacks ? `${name} has no ${component?.label}` : undefined}
-              data-lacking={lacks || undefined}
-            >
-              <StyleIcon id={id} />
-              <span>{name}</span>
-            </Toggle>
-          );
-        })}
+        {styleIds.map((id) => (
+          <Toggle key={id} className="side-row" value={id} aria-label={styles[id].name}>
+            <StyleIcon id={id} />
+            <span>{styles[id].name}</span>
+          </Toggle>
+        ))}
       </ToggleGroup>
     </section>
   );
