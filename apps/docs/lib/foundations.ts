@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { cache } from "react";
 import { getComponents } from "./docs";
+import { once } from "./once";
 import { getRecipe } from "./recipe";
 import type { StyleId } from "./styles";
 
@@ -149,11 +149,12 @@ function group(tokens: Token[]): TokenGroup[] {
   );
 }
 
-export async function getTokens(style: StyleId) {
+export const getTokens = once(async (style: StyleId) => {
   const css = stripComments(await readFile(path.join(packages, style, "src", "tokens.css"), "utf8"));
   const light = block(css, `[data-style="${style}"]`);
   const dark = block(css, `[data-style="${style}"][data-theme="dark"]`);
   const all = new Map([...light, ...dark]);
+  const lit = new Map([...dark, ...light]);
   const tokens: Token[] = [...new Set([...light.keys(), ...dark.keys()])].map((name) => ({
     name,
     light: light.get(name) ?? dark.get(name) ?? "",
@@ -161,7 +162,7 @@ export async function getTokens(style: StyleId) {
   }));
   const resolved = (token: Token): Token => ({
     name: token.name,
-    light: resolve(token.light, new Map([...dark, ...light])),
+    light: resolve(token.light, lit),
     dark: resolve(token.dark, all),
   });
   const expand = (text: string): string => {
@@ -169,7 +170,7 @@ export async function getTokens(style: StyleId) {
     return next === text ? text : expand(next);
   };
   return { tokens, resolved, expand, value: (token: Token) => resolve(token.light, all) };
-}
+});
 
 const EASING = /^(cubic-bezier|linear|steps)\(|^(ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end)$/;
 const DURATION = /^[\d.]+m?s$/;
@@ -259,4 +260,4 @@ async function load(style: StyleId): Promise<Foundation> {
   };
 }
 
-export const getFoundation = cache(load);
+export const getFoundation = once(load);
