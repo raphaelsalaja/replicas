@@ -532,7 +532,7 @@ body {
     font-size: var(--docs-size-base);
   }
 
-  & p {
+  & p:not(.type-sample) {
     margin: 0 0 16px;
   }
 
