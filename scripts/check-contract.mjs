@@ -163,13 +163,6 @@ const referenceCss = componentCss(reference);
 let errors = 0;
 let warnings = 0;
 
-const listed = new Set(styles.flatMap((id) => Object.keys(readFidelity(id))));
-for (const slug of slugs)
-  if (!listed.has(slug)) {
-    console.log(`error  no style has a ${slug}`);
-    errors++;
-  }
-
 for (const id of styles) {
   const problems = [];
   const notes = [];

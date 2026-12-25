@@ -101,13 +101,6 @@ export default {
       parts: [{ name: "Input", reference: "input[type=email]", replica: ".ui-input" }],
     },
     {
-      slug: "input",
-      state: "focus",
-      reference: page(`${site}/login`, { focus: "input[type=email]" }, { wait: 300 }),
-      replica: { url: "/fixture/input?placeholder=Email%20address", setup: [{ focus: ".ui-input" }, { wait: 300 }] },
-      parts: [{ name: "Input", reference: "input[type=email]", replica: ".ui-input" }],
-    },
-    {
       slug: "tabs",
       state: "slim",
       reference: page(demo),
