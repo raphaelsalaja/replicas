@@ -14,7 +14,7 @@ import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-type RootProps = ComponentProps<typeof SdkDrawer> & { swipeDirection?: "left" | "right" | "up" | "down" };
+type RootProps = ComponentProps<typeof SdkDrawer>;
 
 /** A style sets its own spring with `--drawer-response` and `--drawer-damping`. Without them the kit's spring stays. */
 function useSpring(container: ReturnType<typeof usePopupContainer>) {
@@ -30,11 +30,10 @@ function useSpring(container: ReturnType<typeof usePopupContainer>) {
   return spring;
 }
 
-function Root({ swipeDirection = "right", side, ...props }: RootProps) {
-  const edge = side ?? (swipeDirection === "up" ? "top" : swipeDirection === "down" ? "bottom" : swipeDirection);
+function Root({ side = "right", ...props }: RootProps) {
   const container = usePopupContainer();
   const spring = useSpring(container);
-  return <SdkDrawer container={container} side={edge} physics={spring} {...props} />;
+  return <SdkDrawer container={container} side={side} physics={spring} {...props} />;
 }
 
 function Popup({ className, children, ...props }: Omit<ComponentProps<typeof DrawerContent>, "className"> & { className?: string }) {

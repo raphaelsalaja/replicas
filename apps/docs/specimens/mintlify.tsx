@@ -62,9 +62,6 @@ const status = {
   destructive: solid(
     `${square}M7.942 7.058a.625.625 0 0 0-.884.884L9.116 10l-2.058 2.058a.625.625 0 0 0 .884.884L10 10.884l2.058 2.058a.625.625 0 0 0 .884-.884L10.884 10l2.058-2.058a.625.625 0 0 0-.884-.884L10 9.116z`,
   ),
-  tray: solid(
-    "M14.375 16.25a.625.625 0 0 1 0 1.25h-8.75a.625.625 0 0 1 0-1.25zM3.125 5c.345 0 .625.28.625.625v8.75a.625.625 0 0 1-1.25 0v-8.75c0-.345.28-.625.625-.625zM16.875 5c.345 0 .625.28.625.625v8.75a.625.625 0 0 1-1.25 0v-8.75c0-.345.28-.625.625-.625zM12.708 5.833c.806 0 1.459.653 1.459 1.459v5.416c0 .806-.653 1.459-1.459 1.459H7.292a1.458 1.458 0 0 1-1.459-1.459V7.292c0-.806.653-1.459 1.459-1.459zM14.375 2.5a.625.625 0 0 1 0 1.25h-8.75a.625.625 0 0 1 0-1.25z",
-  ),
 };
 
 const icons = {
@@ -73,18 +70,11 @@ const icons = {
   dots: stroke(
     "M8 8.67a.67.67 0 1 0 0-1.34.67.67 0 0 0 0 1.34zM13.5 8.67a.67.67 0 1 0 0-1.34.67.67 0 0 0 0 1.34zM2.5 8.67a.67.67 0 1 0 0-1.34.67.67 0 0 0 0 1.34z",
   ),
-  file: stroke(
-    "M3.17 13.5v-11c0-.37.3-.67.67-.67h8.33c.37 0 .67.3.67.67v7.9c0 1.71-2.41 1.71-3.44 1.03l-.74.73A6.4 6.4 0 0 1 4 14.17M12.83 10.4v.24c0 .51-.16 1-.47 1.41a5.3 5.3 0 0 1-4.24 2.12H3.83a.67.67 0 0 1-.66-.67",
-  ),
-  globe: stroke(
-    "M14.33 8A6.33 6.33 0 1 1 1.67 8a6.33 6.33 0 0 1 12.66 0zM8 14.33c-1.47 0-2.67-2.83-2.67-6.33S6.53 1.67 8 1.67 10.67 4.5 10.67 8 9.47 14.33 8 14.33zM14 8H2",
-  ),
   link: stroke(
     "M6.75 9.25a2.75 2.75 0 0 0 3.9 0l2-2a2.75 2.75 0 0 0-3.9-3.9l-.75.75M9.25 6.75a2.75 2.75 0 0 0-3.9 0l-2 2a2.75 2.75 0 0 0 3.9 3.9l.75-.75",
   ),
   open: stroke("M5 11 11 5M6 5h5v5"),
   pencil: stroke("M2.75 13.25l.6-2.9 7.4-7.4a1.4 1.4 0 0 1 2 0l.9.9a1.4 1.4 0 0 1 0 2l-7.4 7.4zM9.5 4.25l2.25 2.25"),
-  play: stroke("M4.5 3.25v9.5L12 8z"),
   plus: stroke("M8 4.5V8M8 8v3.5M8 8H4.5M8 8h3.5"),
   updown: stroke("M5.33 6 8 3.33 10.67 6M5.33 10 8 12.67 10.67 10"),
 };
@@ -102,16 +92,6 @@ const keys = {
     9,
     "M9 9V6.5A2.5 2.5 0 1 0 6.5 9H9zM9 9h6M9 9v6M15 9V6.5A2.5 2.5 0 1 1 17.5 9H15zM15 9v6M15 15H9M15 15v2.5a2.5 2.5 0 1 0 2.5-2.5H15zM9 15v2.5A2.5 2.5 0 1 1 6.5 15H9z",
   ),
-  down: glyph("5 3 14 18", 7, 9, "M12 4v16M6 14l6 6 6-6"),
-  enter: glyph("3 4 18 16", 9, 8, "M20 5v8a2 2 0 0 1-2 2H5M8 11l-4 4 4 4"),
-  option: glyph("3 4 18 16", 9, 8, "M4 5h2.84a2 2 0 0 1 1.74 1.01l6.84 11.98A2 2 0 0 0 17.16 19H20M20 5h-4"),
-  shift: glyph(
-    "1.076 1.854 21.847 19.146",
-    10.923,
-    9.573,
-    "M2.4 11.26l8.93-8.14a1 1 0 0 1 1.34 0l8.93 8.14c.67.62.23 1.74-.68 1.74H17v5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-5H3.08c-.91 0-1.35-1.12-.68-1.74z",
-  ),
-  up: glyph("5 3 14 18", 7, 9, "M12 20V4M6 10l6-6 6 6"),
 };
 
 const row: CSSProperties = { display: "flex", alignItems: "center", gap: 8 };
@@ -229,15 +209,6 @@ export const SeparatorSpecimen = () => (
     <Separator />
   </div>
 );
-
-export const SpinnerSpecimen = () => {
-  const [loading, setLoading] = useState(false);
-  return (
-    <Button variant="primary" loading={loading} onClick={() => setLoading(true)}>
-      Save
-    </Button>
-  );
-};
 
 export const SwitchSpecimen = () => (
   <Field.Root style={{ width: 320 }}>
@@ -634,7 +605,7 @@ export const MenuCheckboxSpecimen = () => (
 function MovePage() {
   const manager = Toast.useToastManager();
   return (
-    <Button variant="secondary" onClick={() => manager.add({ title: "Page moved to trash.", actionProps: { children: "Undo" } })}>
+    <Button variant="secondary" onClick={() => manager.add({ title: "Page moved to trash.", action: { label: "Undo" } })}>
       Delete page
     </Button>
   );

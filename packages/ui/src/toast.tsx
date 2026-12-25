@@ -1,13 +1,13 @@
 "use client";
 
-import { Toast as SdkToast, ToastAction, ToastClose, ToastDescription, ToastRegion, ToastTitle, createToaster } from "@ui-sdk/react/toast";
+import { Toast as SdkToast, ToastAction, type ToastActionData, ToastClose, ToastDescription, ToastRegion, ToastTitle, createToaster } from "@ui-sdk/react/toast";
 import { createContext, type ReactNode, use, useState } from "react";
 
 type ToastOptions = {
   title: string;
   description?: string;
   icon?: ReactNode;
-  actionProps?: { children?: ReactNode };
+  action?: ToastActionData<ReactNode>;
 };
 
 type Manager = {
@@ -23,7 +23,7 @@ function Provider({ children }: { children: ReactNode }) {
       toaster(toast.title, {
         description: toast.description,
         data: toast.icon,
-        action: toast.actionProps?.children ? { label: toast.actionProps.children } : undefined,
+        action: toast.action,
       });
     },
   };
@@ -63,5 +63,4 @@ function useToastManager() {
 export const Toast = {
   Provider,
   useToastManager,
-  createToastManager: createToaster,
 };

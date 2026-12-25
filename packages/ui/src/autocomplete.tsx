@@ -10,17 +10,13 @@ import {
   AutocompleteSeparator,
 } from "@ui-sdk/react/autocomplete";
 import type { ComponentProps, ReactNode } from "react";
-import { ItemsProvider, useListChildren } from "./items";
+import { useListChildren } from "./items";
 import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
-function Root({ items, children, ...props }: ComponentProps<typeof SdkAutocomplete>) {
-  return (
-    <SdkAutocomplete container={usePopupContainer()} items={items} {...props}>
-      <ItemsProvider items={items as readonly unknown[] | undefined}>{children}</ItemsProvider>
-    </SdkAutocomplete>
-  );
+function Root(props: ComponentProps<typeof SdkAutocomplete>) {
+  return <SdkAutocomplete container={usePopupContainer()} {...props} />;
 }
 
 function Input({ className, ...props }: Omit<ComponentProps<typeof AutocompleteInput>, "className"> & { className?: string }) {

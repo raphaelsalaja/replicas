@@ -9,7 +9,7 @@ function SaveChanges() {
     toastManager.add({
       title: "Changes saved",
       description: "Your profile has been updated.",
-      actionProps: { children: "Undo" },
+      action: { label: "Undo" },
     });
   };
 

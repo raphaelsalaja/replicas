@@ -138,13 +138,7 @@ export const SelectSpecimen = () => (
   </Select.Root>
 );
 
-export const SelectChipSpecimen = () => (
-  <Select.Root defaultValue="All">
-    <Select.Trigger variant="chip" style={{ width: 100 }}>
-      <Select.Value />
-    </Select.Trigger>
-  </Select.Root>
-);
+export const SelectChipSpecimen = () => <OptionSelect value="All" />;
 
 const statuses = ["Backlog", "Todo", "In Progress", "In Review", "Done", "Canceled"];
 
@@ -193,7 +187,6 @@ export const ButtonSecondaryLargeSpecimen = () => (
 );
 
 // On a settings card, where Linear's text is a step brighter in dark mode.
-// On one of the settings pages' cards.
 export const ButtonBorderlessSpecimen = () => (
   <div style={{ ...onCard, alignItems: "flex-start", padding: 16 }}>
     <Button variant="borderless" size="normal">

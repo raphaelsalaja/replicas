@@ -71,48 +71,6 @@ const icons = {
       <path d="M13.5 6L18 10.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   ),
-  search: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M11 18C14.866 18 18 14.866 18 11C18 7.13401 14.866 4 11 4C7.13401 4 4 7.13401 4 11C4 14.866 7.13401 18 11 18Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-      <path d="M20 20L16.05 16.05" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    </svg>
-  ),
-  bolt: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M6.12946 12.4188L12.292 3.79125C12.9183 2.91443 14.2976 3.51201 14.0863 4.5686L13.1196 9.40194C13.0577 9.71134 13.2944 10 13.6099 10H17.0568C17.8702 10 18.3433 10.9194 17.8705 11.5812L11.708 20.2088C11.0817 21.0856 9.7024 20.488 9.91372 19.4314L10.8804 14.5981C10.9423 14.2887 10.7056 14 10.3901 14H6.94319C6.12982 14 5.65669 13.0806 6.12946 12.4188Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
-    </svg>
-  ),
-  globe: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
-      <path d="M12 21C10.067 21 8.5 16.9706 8.5 12C8.5 7.02944 10.067 3 12 3C13.933 3 15.5 7.02944 15.5 12C15.5 16.9706 13.933 21 12 21Z" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
-      <path d="M21 12H3" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
-    </svg>
-  ),
-  documents: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M11 3H13.7574C14.553 3 15.3161 3.31607 15.8787 3.87868L19.1213 7.12132C19.6839 7.68393 20 8.44699 20 9.24264V15C20 16.6569 18.6569 18 17 18H11C9.34315 18 8 16.6569 8 15V6C8 4.34315 9.34315 3 11 3Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M17 18C17 19.6569 15.6569 21 14 21H8C6.34315 21 5 19.6569 5 18V9C5 7.34315 6.34315 6 8 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M15 3V6C15 7.10457 15.8954 8 17 8H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  ),
-  plus: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M12 5.5V12M12 12V18.5M12 12H5.5M12 12H18.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    </svg>
-  ),
-  userPlus: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M11 20H7.75C6.09315 20 4.69455 18.6232 5.20302 17.0463C6.12257 14.1946 8.42872 12 12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <circle cx="12" cy="7.75" r="4.25" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
-      <path d="M18 14V20M21 17H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    </svg>
-  ),
-  copy: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M15 9V5.25C15 4.00736 13.9926 3 12.75 3H5.25C4.00736 3 3 4.00736 3 5.25V12.75C3 13.9926 4.00736 15 5.25 15H9M11.25 9H18.75C19.9926 9 21 10.0074 21 11.25V18.75C21 19.9926 19.9926 21 18.75 21H11.25C10.0074 21 9 19.9926 9 18.75V11.25C9 10.0074 10.0074 9 11.25 9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  ),
   bold: (
     <svg viewBox="0 0 16 16" fill="none" aria-hidden>
       <path d="M4 7.33268C4 7.70088 4.29848 7.99935 4.66667 7.99935H8.66667C10.1394 7.99935 11.3333 6.80542 11.3333 5.33268C11.3333 3.85992 10.1394 2.66602 8.66667 2.66602H4.66667C4.29848 2.66602 4 2.9645 4 3.33268V7.33268Z" stroke="currentColor" strokeWidth="1.33333" strokeLinecap="square" strokeLinejoin="round"/>
@@ -162,42 +120,6 @@ const icons = {
   comment: (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden>
       <path d="M14.9998 8.99999H8.99976M14.9998 13H8.99976M11.9977 20.5358L14.7377 18.2657C14.9171 18.1171 15.1427 18.0358 15.3757 18.0358L17.002 18.0358C18.6588 18.0358 20.002 16.6926 20.002 15.0358V7C20.002 5.34314 18.6588 4 17.0019 4L7.00195 4.00002C5.3451 4.00002 4.00195 5.34317 4.00195 7.00002V15.0358C4.00195 16.6926 5.3451 18.0358 7.00195 18.0358H8.65157C8.8865 18.0358 9.11393 18.1185 9.29398 18.2694L11.9977 20.5358Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  ),
-  info: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M11 11H12V16M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M12 7.25C11.5858 7.25 11.25 7.58579 11.25 8C11.25 8.41421 11.5858 8.75 12 8.75C12.4142 8.75 12.75 8.41421 12.75 8C12.75 7.58579 12.4142 7.25 12 7.25Z" fill="currentColor" stroke="currentColor" strokeWidth="0.5"/>
-    </svg>
-  ),
-  warning: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M12 8.8846V11.9192M12 15H12.01M9.48223 4.43254L3.45153 14.3633C2.22395 16.3848 3.64405 19 5.9693 19H18.0307C20.3559 19 21.7761 16.3848 20.5485 14.3633L14.5178 4.43254C13.3578 2.52249 10.6422 2.52249 9.48223 4.43254ZM12.25 15C12.25 15.1381 12.1381 15.25 12 15.25C11.8619 15.25 11.75 15.1381 11.75 15C11.75 14.8619 11.8619 14.75 12 14.75C12.1381 14.75 12.25 14.8619 12.25 15Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    </svg>
-  ),
-  chevronDown: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M6 9.5L12 15.5L18 9.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  ),
-  folder: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M8.75736 4H6C4.34315 4 3 5.34315 3 7V16C3 17.6569 4.34315 19 6 19H18C19.6569 19 21 17.6569 21 16V9C21 7.34315 19.6569 6 18 6H13.2426C12.447 6 11.6839 5.68393 11.1213 5.12132L10.8787 4.87868C10.3161 4.31607 9.55301 4 8.75736 4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M21 13C21 11.3431 19.6569 10 18 10H6C4.34315 10 3 11.3431 3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  ),
-  folderOpen: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M3 8.5V7C3 5.34315 4.34315 4 6 4H8.75736C9.55301 4 10.3161 4.31607 10.8787 4.87868L11.1213 5.12132C11.6839 5.68393 12.447 6 13.2426 6H18.5C19.8807 6 21 7.11929 21 8.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M1.45453 14.6727C0.989352 13.3702 1.95495 12 3.33801 12H20.662C22.0451 12 23.0106 13.3702 22.5455 14.6727L21.474 17.6727C21.1898 18.4687 20.4358 19 19.5906 19H4.40944C3.56421 19 2.81024 18.4687 2.52595 17.6727L1.45453 14.6727Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  ),
-  file: (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M12.1716 3H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H16C17.6569 21 19 19.6569 19 18V9.82843C19 9.29799 18.7893 8.78929 18.4142 8.41421L13.5858 3.58579C13.2107 3.21071 12.702 3 12.1716 3Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-      <path d="M13 3.5V7C13 8.10457 13.8954 9 15 9H18.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-      <path d="M9 13H12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-      <path d="M9 17H15.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
     </svg>
   ),
   close: (
@@ -383,7 +305,7 @@ export const DialogSpecimen = () => (
 );
 
 export const DrawerSpecimen = () => (
-  <Drawer.Root swipeDirection="right">
+  <Drawer.Root side="right">
     <Drawer.Trigger render={<Button>Edit segment</Button>} />
     <Drawer.Popup style={{ display: "flex", flexDirection: "column" }}>
       <div style={{ ...row, boxSizing: "border-box", justifyContent: "space-between", height: 44, padding: "0 18px 0 16px", borderBottom: line, background: "var(--color-bg-primary)" }}>
@@ -436,7 +358,7 @@ export const PopoverSpecimen = () => (
       <div style={{ ...row, justifyContent: "flex-end", marginTop: 12 }}>
         <Popover.Close render={<Button variant="ghost" size="small" />}>Cancel</Popover.Close>
         <Button variant="primary" size="small">
-          {icons.copy}
+          {icons.duplicate}
           Copy link
         </Button>
       </div>

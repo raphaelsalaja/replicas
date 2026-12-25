@@ -37,4 +37,4 @@ export { Toast } from "./toast";
 export { Toggle, type ToggleProps } from "./toggle";
 export { ToggleGroup } from "./toggle-group";
 export { Toolbar } from "./toolbar";
-export { Tooltip, TooltipProvider } from "./tooltip";
+export { Tooltip } from "./tooltip";

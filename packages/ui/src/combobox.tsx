@@ -13,8 +13,8 @@ import {
   ComboboxValue,
   type ComboboxProps,
 } from "@ui-sdk/react/combobox";
-import { type ComponentProps, createContext, type ReactNode, type Ref, use, useCallback, useEffect, useState } from "react";
-import { ItemsProvider, useListChildren } from "./items";
+import { type ComponentProps, createContext, type ReactNode, type Ref, use, useEffect, useState } from "react";
+import { useListChildren } from "./items";
 import { usePopupContainer } from "./popup";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
@@ -35,7 +35,7 @@ const merge =
     }
   };
 
-function Root<T = string>({ items, children, onOpenChangeComplete, onOpenChange, onQueryChange, ...props }: ComboboxProps<T>) {
+function Root<T = string>({ children, onOpenChangeComplete, onOpenChange, onQueryChange, ...props }: ComboboxProps<T>) {
   const [trigger, setTrigger] = useState<HTMLElement | null>(null);
   const [inside, setInside] = useState(false);
   // A search field inside the popup starts empty on every open, rather than holding the chosen label.
@@ -44,7 +44,6 @@ function Root<T = string>({ items, children, onOpenChangeComplete, onOpenChange,
   return (
     <SdkCombobox
       container={usePopupContainer()}
-      items={items}
       {...(searching ? { query: search } : {})}
       onQueryChange={(query, details) => {
         setSearch(query);
@@ -61,9 +60,7 @@ function Root<T = string>({ items, children, onOpenChangeComplete, onOpenChange,
       {...props}
     >
       <SharedContext value={{ trigger, setTrigger, setInside }}>
-        <AnchorContext value={inside ? trigger : null}>
-          <ItemsProvider items={items as readonly unknown[] | undefined}>{children}</ItemsProvider>
-        </AnchorContext>
+        <AnchorContext value={inside ? trigger : null}>{children}</AnchorContext>
       </SharedContext>
     </SdkCombobox>
   );
@@ -71,9 +68,7 @@ function Root<T = string>({ items, children, onOpenChangeComplete, onOpenChange,
 
 function Trigger({ className, ref, ...props }: Omit<ComponentProps<typeof ComboboxTrigger>, "className"> & { className?: string }) {
   const shared = use(SharedContext);
-  const setTrigger = shared?.setTrigger;
-  const register = useCallback((el: HTMLElement | null) => setTrigger?.(el), [setTrigger]);
-  return <ComboboxTrigger ref={merge(ref, register)} className={join("ui-combobox-trigger", className)} {...props} />;
+  return <ComboboxTrigger ref={merge(ref, shared?.setTrigger)} className={join("ui-combobox-trigger", className)} {...props} />;
 }
 
 type PopupProps = Omit<ComponentProps<typeof ComboboxContent>, "className"> & { className?: string };

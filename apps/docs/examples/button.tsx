@@ -38,5 +38,5 @@ export function DisabledState() {
 }
 
 export function LinkAsButton() {
-  return <Button nativeButton={false} render={<a href="#" />}>Open docs</Button>;
+  return <Button render={<a href="#" />}>Open docs</Button>;
 }

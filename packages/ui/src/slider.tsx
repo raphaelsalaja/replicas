@@ -11,23 +11,8 @@ function Label({ className, ...props }: ComponentProps<"span">) {
   return <span className={join("ui-slider-label", className)} {...props} />;
 }
 
-type ValueState = { text: string; value: number | readonly number[] };
-
-function Value({
-  className,
-  children,
-  ...props
-}: Omit<ComponentProps<typeof SliderValue>, "className" | "children"> & {
-  className?: string;
-  children?: ReactNode | ((formatted: string, values: readonly number[]) => ReactNode);
-}) {
-  return (
-    <SliderValue className={join("ui-slider-value", className)} {...props}>
-      {typeof children === "function"
-        ? (state: ValueState) => children(state.text, Array.isArray(state.value) ? state.value : [state.value])
-        : children}
-    </SliderValue>
-  );
+function Value({ className, ...props }: Omit<ComponentProps<typeof SliderValue>, "className"> & { className?: string }) {
+  return <SliderValue className={join("ui-slider-value", className)} {...props} />;
 }
 
 function Thumb({ className, ...props }: Omit<ComponentProps<typeof SliderThumb>, "className"> & { className?: string }) {

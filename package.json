@@ -10,7 +10,6 @@
     "visual": "playwright test --project visual",
     "visual:update": "playwright test --project visual --update-snapshots",
     "fidelity": "playwright test --project 'fidelity*'",
-    "fidelity:capture": "FIDELITY_NO_SERVER=1 playwright test --project capture",
     "fidelity:summary": "node fidelity/summary.ts",
     "fidelity:login": "node fidelity/login.ts",
     "fidelity:desktop": "node fidelity/desktop.ts",
@@ -20,7 +19,6 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/pngjs": "^6.0.5",
-    "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0"
   }
 }

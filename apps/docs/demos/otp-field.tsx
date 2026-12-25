@@ -17,7 +17,7 @@ export default function OtpFieldDemo() {
         {Array.from({ length: LENGTH }, (_, index) => (
           <Fragment key={index}>
             {index === LENGTH / 2 ? <OtpField.Separator /> : null}
-            <OtpField.Input aria-label={index === 0 ? undefined : `Character ${index + 1} of ${LENGTH}`} />
+            <OtpField.Input />
           </Fragment>
         ))}
       </OtpField.Root>

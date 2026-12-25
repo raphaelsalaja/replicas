@@ -10,12 +10,7 @@ function Root(props: ComponentProps<typeof SdkPopover>) {
   return <SdkPopover container={usePopupContainer()} {...props} />;
 }
 
-type PopupProps = Omit<ComponentProps<typeof PopoverContent>, "className"> & {
-  className?: string;
-  side?: ComponentProps<typeof PopoverContent>["side"];
-  align?: ComponentProps<typeof PopoverContent>["align"];
-  sideOffset?: number;
-};
+type PopupProps = Omit<ComponentProps<typeof PopoverContent>, "className"> & { className?: string };
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 4, ...props }: PopupProps) {
   return (

@@ -14,12 +14,7 @@ function Trigger({ className, ...props }: Omit<ComponentProps<typeof HoverCardTr
   return <HoverCardTrigger className={join("ui-preview-card-trigger", className)} {...props} />;
 }
 
-type PopupProps = Omit<ComponentProps<typeof HoverCardContent>, "className"> & {
-  className?: string;
-  side?: ComponentProps<typeof HoverCardContent>["side"];
-  align?: ComponentProps<typeof HoverCardContent>["align"];
-  sideOffset?: number;
-};
+type PopupProps = Omit<ComponentProps<typeof HoverCardContent>, "className"> & { className?: string };
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 8, ...props }: PopupProps) {
   return <HoverCardContent className={join("ui-preview-card-popup", className)} side={side} align={align} sideOffset={sideOffset} {...props} />;

@@ -8,7 +8,6 @@ export type ButtonProps = Omit<ComponentProps<typeof SdkButton>, "className"> & 
   size?: string;
   iconOnly?: boolean;
   loading?: boolean;
-  nativeButton?: boolean;
 };
 
 // Each run of words gets a span, so a style can space them apart from an icon on either side. It lays out as if it
@@ -45,7 +44,6 @@ export function Button({
   iconOnly = false,
   loading = false,
   disabled,
-  nativeButton: _nativeButton,
   children,
   ...props
 }: ButtonProps) {

@@ -4,10 +4,6 @@ import { Tooltip as SdkTooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/r
 import type { ReactElement, ReactNode } from "react";
 import { usePopupContainer } from "./popup";
 
-export function TooltipProvider({ children }: { children: ReactNode }) {
-  return children;
-}
-
 type TooltipProps = {
   children: ReactElement;
   content: ReactNode;

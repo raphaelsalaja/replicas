@@ -464,7 +464,7 @@ const toast: Sheet = () => (
         "toasts.add({",
         '  title: "Title",',
         description && '  description: "Description",',
-        action && '  actionProps: { children: "Action" },',
+        action && '  action: { label: "Action" },',
         "});",
       ]
         .filter((line) => typeof line === "string")

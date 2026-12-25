@@ -10,12 +10,7 @@ function Root(props: ComponentProps<typeof SdkMenu>) {
   return <SdkMenu container={usePopupContainer()} {...props} />;
 }
 
-type PopupProps = Omit<ComponentProps<typeof MenuContent>, "className"> & {
-  className?: string;
-  side?: ComponentProps<typeof MenuContent>["side"];
-  align?: ComponentProps<typeof MenuContent>["align"];
-  sideOffset?: number;
-};
+type PopupProps = Omit<ComponentProps<typeof MenuContent>, "className"> & { className?: string };
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 4, ...props }: PopupProps) {
   return <MenuContent className={join("ui-menu-popup", className)} side={side} align={align} sideOffset={sideOffset} {...props} />;

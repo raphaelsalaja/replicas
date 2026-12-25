@@ -1,5 +1,5 @@
 import { Progress as SdkProgress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@ui-sdk/react/progress";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -16,21 +16,8 @@ function Label({ className, ...props }: Omit<ComponentProps<typeof ProgressLabel
   return <ProgressLabel className={join("ui-progress-label", className)} {...props} />;
 }
 
-function Value({
-  className,
-  children,
-  ...props
-}: Omit<ComponentProps<typeof ProgressValue>, "className" | "children"> & {
-  className?: string;
-  children?: ReactNode | ((formatted: string, value: number | null) => ReactNode);
-}) {
-  return (
-    <ProgressValue className={join("ui-progress-value", className)} {...props}>
-      {typeof children === "function"
-        ? (state: { text: string; value: number | null }) => children(state.text, state.value)
-        : children}
-    </ProgressValue>
-  );
+function Value({ className, ...props }: Omit<ComponentProps<typeof ProgressValue>, "className"> & { className?: string }) {
+  return <ProgressValue className={join("ui-progress-value", className)} {...props} />;
 }
 
 function Track({ className, ...props }: Omit<ComponentProps<typeof ProgressTrack>, "className"> & { className?: string }) {

@@ -44,10 +44,7 @@ function Link({ className, description, children, ...props }: LinkProps) {
   );
 }
 
-type PopupProps = Omit<ComponentProps<typeof NavigationMenuViewport>, "className"> & {
-  className?: string;
-  sideOffset?: number;
-};
+type PopupProps = Omit<ComponentProps<typeof NavigationMenuViewport>, "className"> & { className?: string };
 
 function Popup({ className, side = "bottom", align = "start", sideOffset = 4, style, ...props }: PopupProps) {
   return (
