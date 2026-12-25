@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import { getComponents } from "@/lib/docs";
-import { getNavigation, type NavItem } from "@/lib/navigation";
-import { type StyleId, styles } from "@/lib/styles";
+import { getNavigation } from "@/lib/navigation";
+import type { StyleId } from "@/lib/styles";
 import { Canvas } from "./canvas";
 import { Layers } from "./nav-link";
+import { Search } from "./search";
 import { Pages } from "./style-switcher";
-
-const toSearch = ({ href, label }: NavItem) => ({ value: href, label });
 
 type StyleCanvasProps = { style: StyleId; foundations?: ReactNode; children: ReactNode };
 
@@ -14,18 +13,10 @@ type StyleCanvasProps = { style: StyleId; foundations?: ReactNode; children: Rea
 export async function StyleCanvas({ style, foundations: frames, children }: StyleCanvasProps) {
   const [{ foundations, components }, own] = await Promise.all([getNavigation(), getComponents()]);
 
-  const search = [
-    { value: "Components", items: components.map(toSearch) },
-    { value: "Foundations", items: foundations.map(toSearch) },
-    {
-      value: "Styles",
-      items: Object.entries(styles).map(([id, { name }]) => ({ value: id, label: `Switch to ${name}`, style: true })),
-    },
-  ];
-
   return (
     <Canvas
-      search={search}
+      // The same lists as the sidebar, which makes them one copy in the page.
+      search={<Search components={components} foundations={foundations} />}
       nav={
         <>
           <Pages components={components} />

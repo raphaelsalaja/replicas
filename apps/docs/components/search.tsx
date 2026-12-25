@@ -4,17 +4,25 @@ import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, C
 import { Dialog, DialogBackdrop, DialogContent, DialogTrigger } from "@ui-sdk/react/dialog";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { StyleId } from "@/lib/styles";
+import type { NavItem } from "@/lib/navigation";
+import { type StyleId, styleIds, styles } from "@/lib/styles";
 import { SearchIcon } from "./icons";
 import { useCompared } from "./nav-link";
 import { useStyle } from "./style-provider";
 
-export type SearchGroup = { value: string; items: { value: string; label: string; style?: boolean }[] };
+type SearchGroup = { value: string; items: { value: string; label: string; style?: boolean }[] };
 
-export function Search({ groups }: { groups: SearchGroup[] }) {
+const toItem = ({ href, label }: NavItem) => ({ value: href, label });
+
+export function Search({ components, foundations }: { components: NavItem[]; foundations: NavItem[] }) {
   const { setStyle } = useStyle();
   const compared = useCompared();
   const [open, setOpen] = useState(false);
+  const groups: SearchGroup[] = [
+    { value: "Components", items: components.map(toItem) },
+    { value: "Foundations", items: foundations.map(toItem) },
+    { value: "Styles", items: styleIds.map((id) => ({ value: id, label: `Switch to ${styles[id].name}`, style: true })) },
+  ];
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

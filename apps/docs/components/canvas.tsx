@@ -13,7 +13,6 @@ import { ComparedFrames, ComponentFrame, type ComponentFrameProps } from "./comp
 import { ComponentIcon, FitIcon, FrameIcon, MinusIcon, PlusIcon } from "./icons";
 import { InspectorProvider, InspectOutlines, ModeSwitch } from "./inspector";
 import { useCompared, useDocsPath } from "./nav-link";
-import { Search, type SearchGroup } from "./search";
 import { ThemeSwitch } from "./style-switcher";
 
 const Parts = createParts(canvas, {
@@ -77,7 +76,7 @@ export function ZoomLevel() {
 }
 
 type CanvasProps = {
-  search: SearchGroup[];
+  search: ReactNode;
   nav: ReactNode;
   panel: ReactNode;
   components: ComponentFrameProps[];
@@ -135,9 +134,7 @@ export function Canvas({ search, nav, panel, components, catalog, foundations }:
               </Parts.Pane>
             </Parts.Surface>
             <div className="toolbar">
-              <div className="toolbar-search">
-                <Search groups={search} />
-              </div>
+              <div className="toolbar-search">{search}</div>
               <div className="toolbar-zoom" role="group" aria-label="Zoom">
                 <Parts.Fit className="tool" aria-label="Zoom to Fit" title="Zoom to Fit">
                   <FitIcon />
