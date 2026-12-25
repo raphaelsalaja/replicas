@@ -19,7 +19,7 @@
     }
   }
 
-  .ui-input:is([data-variant="default"], :not([data-variant])) {
+  .ui-input:not([data-variant="title"], [data-variant="description"]) {
     min-height: 30px;
     padding: 0 var(--p-space-300);
     border-radius: var(--p-border-radius-control);
@@ -54,7 +54,7 @@
     }
   }
 
-  &[data-theme="dark"] .ui-input:is([data-variant="default"], :not([data-variant])):not(:focus-visible, [data-invalid], [aria-invalid="true"]) {
+  &[data-theme="dark"] .ui-input:not([data-variant="title"], [data-variant="description"], :focus-visible, [data-invalid], [aria-invalid="true"]) {
     box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-input-border);
   }
 

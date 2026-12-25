@@ -16,7 +16,7 @@
     }
   }
 
-  .ui-input[data-variant="default"] {
+  .ui-input[data-variant] {
     height: 32px;
     padding: 8px 11px;
     border: 1px solid var(--border-color-default);

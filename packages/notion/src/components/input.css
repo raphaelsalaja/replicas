@@ -19,7 +19,7 @@
     }
   }
 
-  .ui-input[data-variant="default"] {
+  .ui-input:not([data-variant="title"]) {
     height: 28px;
     padding: 4px 10px;
     border-radius: var(--radius-control);
