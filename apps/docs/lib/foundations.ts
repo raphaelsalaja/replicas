@@ -48,12 +48,12 @@ function block(css: string, selector: string) {
   return tokens;
 }
 
-function resolve(value: string, tokens: Map<string, string>, seen = new Set<string>()): string {
-  const match = value.match(/^var\((--[\w-]+)(?:\s*,\s*(.+))?\)$/);
-  if (!match || seen.has(match[1])) return value;
-  seen.add(match[1]);
-  const next = tokens.get(match[1]) ?? match[2];
-  return next ? resolve(next, tokens, seen) : value;
+// Follows every reference, also those inside a function, so a value still means the same on its own.
+function resolve(value: string, tokens: Map<string, string>, seen: string[] = []): string {
+  return value.replace(/var\((--[\w-]+)(?:\s*,\s*((?:[^()]|\([^()]*\))*))?\)/g, (match, name, fallback) => {
+    const next = seen.includes(name) ? undefined : (tokens.get(name) ?? fallback);
+    return next ? resolve(next, tokens, [...seen, name]) : match;
+  });
 }
 
 const isColor = (value: string) => COLOR.test(value) && !/\s-?[\d.]+(px|rem)\b/.test(value);
